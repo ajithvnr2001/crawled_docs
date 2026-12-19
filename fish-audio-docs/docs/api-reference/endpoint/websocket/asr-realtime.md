@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime/
 title: WebSocket Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:01.105619+00:00
+fetched_at: 2026-12-19T13:26:31.826959+00:00
 ---
 
 # WebSocket Realtime Speech to Text - Fish Audio
@@ -124,7 +124,9 @@ Session Started
           "tag_audio_events": true,  
           "speaker_turns": false,  
           "text_format": "written",  
+          "verbatim": true,  
           "primary_speaker": false,  
+          "diarization_mode": "standard",  
           "vad_events": false,  
           "eot_events": false  
         }  
@@ -274,7 +276,9 @@ Configure Result
           "tag_audio_events": true,  
           "speaker_turns": false,  
           "text_format": "written",  
+          "verbatim": true,  
           "primary_speaker": false,  
+          "diarization_mode": "standard",  
           "vad_events": false,  
           "eot_events": false  
         }  
@@ -403,7 +407,7 @@ A browser cannot see why an upgrade was refused: the `WebSocket` fires `error`, 
 
 ### Sessions and billing
 
-Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as Realtime ASR. `transcribe-stream-2` is billed at a launch promotion price of $0.12 / session hour through December 31, 2026, and $0.26 / session hour from January 1, 2027 (08:00 UTC); `transcribe-stream-1` is $0.36 / session hour. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as Realtime ASR. `transcribe-stream-2` is billed at a launch promotion price of $0.12 / session hour through December 31, 2026, and $0.26 / session hour from January 1, 2027 (08:00 UTC); `transcribe-stream-1` is $0.36 / session hour. On `transcribe-stream-2`, setting `results.diarization_mode: "pro"` adds $0.06 / session hour, billed per second while Pro diarization is active (see Diarization mode). See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
 ### Refused connections
 
@@ -489,14 +493,16 @@ Field| Required| Default| Description
 `results.tag_audio_events`| No| `true`| `false` removes sound tags such as `[laughter]` from the text. See Sound tags.  
 `results.speaker_turns`| No| `false`| `true` adds a structured `speaker_turns` list to `draft`, `eager_end_of_turn` and `committed` (when `diarize` is not `false`). See Speaker turns.  
 `results.text_format`| No| `"written"`| `transcribe-stream-2` only. The style for numbers, amounts and times: `"spoken"` (words) or `"written"` (digits and symbols); `null` is the same as leaving it out. `transcribe-stream-1` refuses it (including `null`) with `invalid_config`.  
+`results.verbatim`| No| `true`| `transcribe-stream-2` only. `true` keeps filler words, stutters, repetitions, and false starts; `false` removes filler sounds, stutters, accidental repetitions, and short false starts (`null` is the same as leaving it out). `transcribe-stream-1` refuses it (including `true` and `null`) with `invalid_config`. See Verbatim.  
 `results.primary_speaker`| No| `false`| `transcribe-stream-2` only. `true` transcribes the person speaking to your agent and leaves out other voices in the background, using acoustic primary-speaker filtering on finalized multi-speaker turns (`null` is the same as leaving it out). `transcribe-stream-1` refuses it (including `null`) with `invalid_config`. See Primary speaker.  
+`results.diarization_mode`| No| `"standard"`| `transcribe-stream-2` only. `"standard"` (built-in speaker tags, included in the session price) or `"pro"` (enhanced multi-speaker separation, +$0.06 / session hour add-on); `null` is the same as leaving it out. `transcribe-stream-1` refuses it (including `"standard"` and `null`) with `invalid_config`. See Diarization mode.  
 `results.vad_events`| No| `false`| `true` sends `vad` messages.  
 `results.eot_events`| No| `false`| `true` sends `eot_prob` messages.  
 `context.history`| No| `[]`| Earlier conversation, oldest first: up to 32 items of `{ "role": "user" | "assistant", "text": str }`, each up to 2,000 characters.  
 `context.terms`| No| `[]`| Up to 100 terms of up to 32 characters each: names, products and jargon to recognize.  
 `client_reference_id`| No| | Your own ID for the session, up to 256 characters. It is recorded with the session and not sent back.  
   
-A value of the wrong type for `ignore_timestamps`, `tag_audio_events`, `speaker_turns` or `primary_speaker` (each takes `true` or `false`, or `null` where accepted as leaving the field out), `text_format` (`"spoken"`, `"written"` or `null`), `diarize` (anything other than those listed), or `language_hints` (a non-array on either model, or an invalid entry on `transcribe-stream-2`), is `invalid_config`. So is an unknown field, including a misspelled one; the error’s `message` names the field. `invalid_config` closes the connection with 4400. Send only the fields listed here: not every other field is refused, so check `session_started.config`, which shows the settings in effect.
+A value of the wrong type for `ignore_timestamps`, `tag_audio_events`, `speaker_turns`, `verbatim` or `primary_speaker` (each takes `true` or `false`, or `null` where accepted as leaving the field out), `text_format` (`"spoken"`, `"written"` or `null`), `diarization_mode` (`"standard"`, `"pro"` or `null`), `diarize` (anything other than those listed), or `language_hints` (a non-array on either model, or an invalid entry on `transcribe-stream-2`), is `invalid_config`. So is an unknown field, including a misspelled one; the error’s `message` names the field. `invalid_config` closes the connection with 4400. Send only the fields listed here: not every other field is refused, so check `session_started.config`, which shows the settings in effect.
 
 #### Audio format
 
@@ -559,9 +565,9 @@ Commit the current turn now, with `reason: "finalize"`. In `auto` mode, the serv
     }
     
 
-Change settings during the session. `language_hints`, `turn_detection`, `results` and `context` take the same values as in `config`; every field is optional, and a field you leave out (or send as `null`) keeps its current value. Send `language_hints: []` on `transcribe-stream-2` to clear an active hint and return to automatic language detection. On `transcribe-stream-1`, sending `results.text_format` or `results.primary_speaker` (including `null`) gets `configured` with `ok: false`. `context` accepts `terms` only, and the new list replaces the old one; send earlier lines with `context_add`. The server answers with `configured`. If any value is invalid, nothing in the message is applied. `audio`, `protocol_version` and `client_reference_id` are fixed for the session: to change them, open a new session. A `configure` with an unknown field, with an `audio`, `protocol_version` or `client_reference_id` that differs from the session’s, or with `context.history` gets `configured` with `ok: false`, and nothing in it is applied. Repeating `audio`, `protocol_version` or `client_reference_id` unchanged is accepted. As with `config`, send only the fields listed here; `configured.config` shows the full settings in effect.
+Change settings during the session. `language_hints`, `turn_detection`, `results` and `context` take the same values as in `config`; every field is optional, and a field you leave out (or send as `null`) keeps its current value. Send `language_hints: []` on `transcribe-stream-2` to clear an active hint and return to automatic language detection. On `transcribe-stream-1`, sending `results.text_format`, `results.verbatim`, `results.primary_speaker` or `results.diarization_mode` (including `null`) gets `configured` with `ok: false`. `context` accepts `terms` only, and the new list replaces the old one; send earlier lines with `context_add`. The server answers with `configured`. If any value is invalid, nothing in the message is applied. `audio`, `protocol_version` and `client_reference_id` are fixed for the session: to change them, open a new session. A `configure` with an unknown field, with an `audio`, `protocol_version` or `client_reference_id` that differs from the session’s, or with `context.history` gets `configured` with `ok: false`, and nothing in it is applied. Repeating `audio`, `protocol_version` or `client_reference_id` unchanged is accepted. As with `config`, send only the fields listed here; `configured.config` shows the full settings in effect.
 
-  * A change to `language_hints`, `ignore_timestamps`, `diarize`, `tag_audio_events`, `speaker_turns`, `text_format` or `primary_speaker` applies to turns that open (`speech_start`) after `configured`. A turn that is already open keeps the settings it started with, so its `eager_end_of_turn` and `committed` always agree.
+  * A change to `language_hints`, `ignore_timestamps`, `diarize`, `tag_audio_events`, `speaker_turns`, `text_format`, `verbatim`, `primary_speaker` or `diarization_mode` applies to turns that open (`speech_start`) after `configured`. A turn that is already open keeps the settings it started with, so its `eager_end_of_turn` and `committed` always agree.
   * When `mode` changes to or from `auto`, the server first settles its turn decisions on the audio already sent, so `configured` can take a few seconds.
   * A turn’s `user_turn` status follows the mode it opened in: a turn opened in `vad` or `manual` mode is always a user turn and gets no `user_turn_taken`. How an open turn ends follows the current mode.
   * Switching away from `auto` settles an open turn that has no `user_turn_taken` yet: it becomes a user turn (`user_turn_taken` is sent) if there was speech in about the last second; otherwise it is committed at once with `user_turn: false`.
@@ -817,6 +823,17 @@ With `results.speaker_turns: true` (and `diarize` not `false`), `draft`, `eager_
 
 On `transcribe-stream-2`, with `results.primary_speaker: true`, acoustic primary-speaker filtering runs on finalized turns (`eager_end_of_turn` and `committed`) where multiple speakers are detected, keeping the primary speaker and filtering out quieter background speakers. Single-speaker turns are unaffected and add no latency. Live `draft` messages are not filtered. `results.primary_speaker` defaults to `false` on `transcribe-stream-2` (`null` is the same as leaving it out), can be toggled in `configure` for subsequent turns, and is echoed in `session_started.config.results` and `configured.config.results`. `transcribe-stream-1` refuses `results.primary_speaker` (any value, including `false` and `null`) with `invalid_config` in `config` (close 4400) or `configured` with `ok: false` in `configure`, and omits the key from config echoes.
 
+### Diarization mode
+
+On `transcribe-stream-2`, set `results.diarization_mode` to `"pro"` (default `"standard"`) for enhanced multi-speaker separation whenever `diarize` is not `false`.
+
+  * **Live drafts and revisions:** with `results.diarization_mode: "pro"`, speaker numbers in `draft` messages are provisional and may refine before `committed`. Each `committed` message is final and is never re-sent; however, a speaker’s assigned number in later turns can occasionally change when new audio contradicts an earlier attribution, and usually returns to the earlier number within a few turns, though this is not guaranteed.
+  * **Mid-session changes:** `results.diarization_mode` defaults to `"standard"` on `transcribe-stream-2` (`null` is the same as leaving it out), can be changed in `configure` for subsequent turns, and is echoed in `session_started.config.results` and `configured.config.results`.
+  * **Add-on billing (+$0.06 / session hour):** `"standard"` is included in the session price. `"pro"` adds $0.06 / session hour, billed per second as a separate Realtime ASR line item (`diarization-pro`) while Pro diarization is active alongside the `transcribe-stream-2` session charge. Starting a session in `"pro"` (with `diarize` not `false`) bills from session start; enabling `"pro"` mid-session (or turning `diarize` on while in `"pro"`) starts metering when it activates rather than retroactively; switching back from `"pro"` to `"standard"` (or turning `diarize` off) mid-session keeps the add-on active for the rest of the session.
+  * **Model support:** `transcribe-stream-1` refuses `results.diarization_mode` (any value, including `"standard"` and `null`) with `invalid_config` in `config` (close 4400) or `configured` with `ok: false` in `configure`, and omits the key from config echoes.
+
+
+
 ## Sound tags
 
 `text` can contain sound tags in square brackets, such as `[laughter]`, `[laughs]`, `[sighs]` or `[pause]`, in every turn detection mode and whether `diarize` is on or off. The set is open: a tag can be any short description, sometimes several words long or in the language of the speech. A tag can also come in full-width square brackets (U+FF3B and U+FF3D) or lenticular brackets (U+3010 and U+3011) instead of `[` and `]`. A turn’s text can be a tag alone. Tags are sounds, not words. Strip them when you need only the words, for example for search, word counts, or deciding whether there is anything to answer: remove every match of the regular expression `\[[^\[\]]*\]|\uFF3B[^\uFF3B\uFF3D]*\uFF3D|\u3010[^\u3010\u3011]*\u3011`, then trim the text and collapse runs of whitespace into one space. If you keep them for a language model, tell it that they are sounds, and do not answer a turn that holds only tags. Or send `results.tag_audio_events: false` to get no sound tags at all. Every tag, in any of the three kinds of brackets and whatever is inside it, is then removed from every text of the turn (`draft`, `eager_end_of_turn` and `committed`), as are the `words` entries that belong to a tag, and whitespace is collapsed and trimmed as with `diarize: false`:
@@ -825,6 +842,18 @@ On `transcribe-stream-2`, with `results.primary_speaker: true`, acoustic primary
   * An opening bracket that nothing closes depends on the message. In a `draft` it is taken for the start of a tag that is still being written: it and the rest of that draft, speaker tags included, are not shown until a later draft closes it. In `eager_end_of_turn` and `committed`, the turn’s final text, only that bracket is removed: the text after it is shown, and its `words` are kept.
 
 Speaker tags still depend on `diarize` alone. A turn that holds only tags still gets its `committed`, without a language, and with a `text` that is empty with `diarize: false`, or holds only the turn’s speaker tags with `diarize` on.
+
+## Verbatim
+
+On `transcribe-stream-2`, set `results.verbatim` to `false` (default `true`) to leave out filler sounds (such as “um” and “uh”), stutters, accidental repetitions, and short false starts. It applies to `draft`, `eager_end_of_turn` and `committed` at no extra cost.
+
+  * **Non-rewriting:** with `false`, words are only removed, never reworded or replaced. Meaningful words stay, and so does a short reply or backchannel such as `Mm-hmm`. The model decides what counts as a filler or false start, so it can occasionally leave one in or remove a short word that was meant.
+  * **Languages:** disfluency removal is strongest on English speech; Chinese and Japanese are more conservative.
+  * **Live drafts:** mid-turn fillers are suppressed in `draft` messages as they arrive. A filler right at the start of a turn can occasionally appear in an early `draft` before being dropped once more speech follows; `committed` reflects the cleaned turn.
+  * **Mid-session changes:** `results.verbatim` defaults to `true` on `transcribe-stream-2` (`null` is the same as leaving it out), can be toggled in `configure` for subsequent turns, and is echoed in `session_started.config.results` and `configured.config.results`.
+  * **Model support:** `transcribe-stream-1` refuses `results.verbatim` (any value, including `true` and `null`) with `invalid_config` in `config` (close 4400) or `configured` with `ok: false` in `configure`, and omits the key from config echoes.
+
+
 
 ## Language
 
@@ -1052,7 +1081,9 @@ Session Started
           "tag_audio_events": true,  
           "speaker_turns": false,  
           "text_format": "written",  
+          "verbatim": true,  
           "primary_speaker": false,  
+          "diarization_mode": "standard",  
           "vad_events": false,  
           "eot_events": false  
         }  
@@ -1202,7 +1233,9 @@ Configure Result
           "tag_audio_events": true,  
           "speaker_turns": false,  
           "text_format": "written",  
+          "verbatim": true,  
           "primary_speaker": false,  
+          "diarization_mode": "standard",  
           "vad_events": false,  
           "eot_events": false  
         }  

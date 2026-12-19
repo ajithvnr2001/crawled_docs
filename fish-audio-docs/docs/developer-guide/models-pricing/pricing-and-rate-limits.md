@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:31.090382+00:00
+fetched_at: 2026-12-19T13:26:32.365653+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -112,6 +112,7 @@ Model Name| Price through December 31, 2026 (USD)| Price from January 1, 2027 (U
 `transcribe-1-pro`| $0.36 / audio hour| $0.36 / audio hour  
 `transcribe-1`| $0.36 / audio hour| Retired: served and billed as `transcribe-2-pro`  
 `transcribe-stream-2` (Realtime ASR, recommended)| $0.12 / session hour (launch price)| $0.26 / session hour  
+Pro speaker diarization (`results.diarization_mode: "pro"` add-on for `transcribe-stream-2`)| +$0.06 / session hour| +$0.06 / session hour  
 `transcribe-stream-1` (Realtime ASR)| $0.36 / session hour| $0.36 / session hour  
   
 For recordings, we recommend `transcribe-2-pro`, which handles multi-speaker conversations (speaker markers and speaker turns), long recordings, and inline emotion cues, and adds language hints, written or spoken numbers, a verbatim option, and key terms. All three file models use the [Speech to Text API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text). Send the `model: transcribe-2-pro` or `model: transcribe-1-pro` HTTP header to select a Pro model; a request whose `model` header is missing or not an exact match is served and billed as `transcribe-1`. See [Transcribe 2](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2). Through December 31, 2026 (until January 1, 2027, 00:00 PT / 08:00 UTC), `transcribe-2-pro` is billed at a launch promotion price of $0.06 / audio hour. From then on, it is billed at the list price of $0.16 / audio hour. `transcribe-stream-1` and `transcribe-stream-2` transcribe live audio with [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) and are billed as their own line item, Realtime ASR, separate from file transcription. Send the `model: transcribe-stream-2` header (or, from a browser, `?model=transcribe-stream-2` in the WebSocket URL) to select `transcribe-stream-2`; a connection that names no model, or a well-formed name that is not an exact match, is served and billed as `transcribe-stream-1`. Through December 31, 2026, `transcribe-stream-2` is billed at a launch promotion price of $0.12 / session hour. From January 1, 2027, 08:00 UTC, it is billed at the list price of $0.26 / session hour. **How ASR billing works for files (`transcribe-2-pro`, `transcribe-1-pro`, `transcribe-1`):**
@@ -125,6 +126,7 @@ For recordings, we recommend `transcribe-2-pro`, which handles multi-speaker con
 
   * Charges are based on session duration, billed per second at the price of the session’s model, once per session
   * Session duration is the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second
+  * On `transcribe-stream-2`, setting `results.diarization_mode: "pro"` (when `results.diarize` is not `false`) adds $0.06 / session hour, billed per second as a separate Realtime ASR line item (`diarization-pro`) while Pro diarization is active in the session. Starting in `"pro"` bills from session start; enabling `"pro"` mid-session (or turning `results.diarize` on while in `"pro"`) starts metering when it activates rather than retroactively; and switching back to `"standard"` (or turning `results.diarize` off) keeps the add-on active for the rest of the session. See [Diarization mode](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#diarization-mode).
 
 
 

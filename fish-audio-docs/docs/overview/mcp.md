@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:26.784152+00:00
+fetched_at: 2026-12-19T13:26:32.177835+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -38,7 +38,7 @@ The Fish Audio Account MCP server lets your AI assistant browse the voice librar
   * Sign in with your Fish Audio account through OAuth in the browser and choose the team the connection can access.
   * Check the selected team’s credits before generating. Some audio tools can use API credit when plan credits are unavailable.
 
-
+For agent drafts, call analytics, publishing and phone calls, add the separate [Voice Agents connection](https://docs.fish.audio/overview/mcp/voice-agents). You can use either connection on its own.
 
 ## Connect
 
@@ -171,7 +171,7 @@ In UTF-8, English letters, digits, and basic punctuation are one byte each, and 
   * If no voice is specified, a curated default voice for the requested language is used.
   * Local files for transcription or cloning go to temporary storage that is deleted after 7 days, while files you upload as inputs for image or video generation are kept in your workspace.
   * The agent asks you to approve an image or video estimate before it generates; if the credit price changes before it submits, nothing is charged and the agent asks you again.
-  * Every account sees the same tools, and plan requirements are checked when a tool runs.
+  * The tools you see depend on the connection. The server checks permissions and plan requirements when you use a tool.
   * Video (including lip sync and talking avatars) needs a Plus plan or higher, and Audiobooks export needs a paid plan.
   * Free plans limit how many images you can generate, and your [plan](https://fish.audio/app/billing) sets how many private or unlisted voices you can keep.
   * The estimate or quote tells you when a request is over your plan, before anything is charged.

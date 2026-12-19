@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/troubleshooting/
 title: Troubleshoot CLI commands - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:19.299534+00:00
+fetched_at: 2026-12-19T13:26:30.981136+00:00
 ---
 
 # Troubleshoot CLI commands - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * Read the result
   * Recover an interrupted operation
+  * Check local audio
   * Fix local setup
 
 
@@ -48,21 +49,49 @@ Exit| Common cause| Next step
 `5`| Connection failure, rate limit, or temporary service error| Back off before retrying reads. Verify the outcome of writes first.  
 `130`| Interrupted command| Check for partial output. A single Ctrl-C during microphone capture requests the final transcript.  
   
+For `confirmation_required`, the CLI stopped before submitting the operation. Review the target and authorization before rerunning. For [Voice Agents](https://docs.fish.audio/cli/agents#test-and-publish), non-interactive publishing and dialing require `--yes`. Deletion requires `--confirm-name` with the exact current name.
+
 ## Recover an interrupted operation
 
-A retryable connection error can occur after a request was accepted. Never automatically repeat a paid request or a write based on `retryable` alone.
+A retryable connection error can occur after a request was accepted. Never automatically repeat a paid request or a write based on `retryable` alone. For `synthesis_unconfirmed`, the CLI exits with `1` and sets `error.retryable` to `false`. Check the saved file and team usage before sending another paid request. If present, `error.retry_after` is a string containing a delay in seconds or an HTTP date. It does not tell you whether the first request was billed.
 
 Operation| Check before retrying  
 ---|---  
 Synthesis or transcription| Check the saved result and team usage. Repeating the request may incur another charge.  
 Agent tests| [Resume with the batch ID](https://docs.fish.audio/cli/ci#resume-a-batch).  
 Top-up| Use the [original checkout reference or request ID](https://docs.fish.audio/cli/authentication#top-up-api-credit).  
-Outbound call| Reuse the original `--idempotency-key` with the same request.  
+Agent publish or delete| Check the live version or look up the agent before retrying.  
+Outbound call| Check sessions first. Recover within 24 hours with the original `--idempotency-key` and identical body.  
   
+## Check local audio
+
+Check decoding and player availability silently, without signing in or spending credit.
+    
+    
+    fa doctor audio
+    
+
+To check a specific recording, replace `narration.mp3` with your local file. In scripts, read `decoded`, `player`, and `played` from the JSON result.
+    
+    
+    fa doctor audio narration.mp3 --json
+    
+
+Add `--play` to hear the chime or the file you supplied.
+    
+    
+    fa doctor audio --play
+    
+
+  * For `player_unavailable`, check your `PATH`. On Linux, install `ffplay` or `mpv`. Linux checks the output device only during playback.
+  * For `decode_failed`, try an MP3 or PCM WAV file.
+  * For `device_unavailable` or silent playback, check the selected output, volume, and mute setting. A successful player exit cannot confirm you heard sound.
+
+On a machine without audio output, use `fa tts` with `-o FILE` and omit `--play`.
+
 ## Fix local setup
 
   * **Command not found** — Check [the install directory](https://docs.fish.audio/cli/installation) and reopen the terminal.
-  * **No audio device** — Save with `-o hello.mp3`. On Linux, install `ffplay` or `mpv` for local playback.
   * **Browser login failed** — Run `fa auth login` again for a fresh code. On a headless runner, use [a team API key](https://docs.fish.audio/cli/authentication).
 
 

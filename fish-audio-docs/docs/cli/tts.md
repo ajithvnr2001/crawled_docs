@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/tts/
 title: Generate and play speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.892194+00:00
+fetched_at: 2026-12-19T13:26:31.207376+00:00
 ---
 
 # Generate and play speech - Fish Audio
@@ -15,6 +15,8 @@ Back to top
 
   * Choose a model and a voice
   * Choose the output
+  * Read a synthesis receipt
+  * Compare two recordings offline
   * Stream text as it becomes available
   * Apply pronunciation dictionaries
   * Edit audio and run full-duplex speech
@@ -27,11 +29,11 @@ Audio
 
 Copy pageCopy page
 
-Pick a voice, save audio or subtitles, and stream text to Fish Audio over WebSocket.
+Pick a voice, save audio or subtitles, stream text over WebSocket, and compare recordings offline.
 
 Copy pageCopy page
 
-[Sign in or set a team key](https://docs.fish.audio/cli/authentication) with `tts:write`. Each synthesis uses API credit. Add `--use-api-key` to select the environment key explicitly.
+To synthesize speech, [sign in or set a team key](https://docs.fish.audio/cli/authentication) with `tts:write`. Each synthesis uses API credit. Add `--use-api-key` to select the environment key explicitly. Local playback and comparison work without an account.
 
 ## Choose a model and a voice
 
@@ -63,7 +65,29 @@ The CLI refuses to overwrite existing audio or subtitle files. To generate an MP
     fa tts --file script.txt -o narration.mp3 --srt narration.srt --json
     
 
-For word timings use `--timestamps --json` and read `timing.segments` in seconds. Check `timing.alignment_status` before using captions. Run `fa play narration.mp3` to listen again offline. During playback, `ttfa_ms` measures the time from validated input until the player accepts its first frame. Device buffering may delay audible sound. For save-only requests, `ttfa_ms` is `null`.
+For word timings use `--timestamps --json` and read `timing.segments` in seconds. Check `timing.alignment_status` before using captions.
+
+## Read a synthesis receipt
+
+With `--json`, read `file`, `bytes`, and `duration_seconds` from stdout after a successful save. The receipt records the settings you requested. For example, `speed` is `null` if you omitted `--speed`.
+
+`voice_source`| How the voice was selected  
+---|---  
+`service_default`| The service chose the voice.  
+`voice_id`| `voice_id` contains the ID passed to `--voice`.  
+`inline`| You supplied a reference recording and text.  
+  
+During playback, `ttfa_ms` measures the time from validated input until the player accepts its first frame. Device buffering may delay audible sound. For save-only requests, `ttfa_ms` is `null`. If the result is uncertain, [check usage before retrying](https://docs.fish.audio/cli/troubleshooting#recover-an-interrupted-operation).
+
+## Compare two recordings offline
+
+Use `fa play narration.mp3` to replay a saved file. To listen to two takes side by side, replace the filenames below with two local MP3 or PCM WAV files.
+    
+    
+    fa play a.wav --compare b.wav
+    
+
+Playback starts with **A**. Press **A** or **B** to play that recording from the beginning. **Space** stops playback or replays the current take. **Enter** prints the selected path and exits. **Esc** or **Q** exits without choosing. Both files stay unchanged on your device. Comparison needs an interactive terminal. In CI, with redirected streams, or with `--json`, it exits with code `2` (`interactive_required`). To check a file silently in a script, use [`fa doctor audio`](https://docs.fish.audio/cli/troubleshooting#check-local-audio).
 
 ## Stream text as it becomes available
 

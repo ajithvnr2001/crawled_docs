@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:27.336898+00:00
+fetched_at: 2026-12-19T13:26:31.318911+00:00
 ---
 
 # Streaming Speech to Text - Fish Audio
@@ -98,8 +98,10 @@ Two models serve this endpoint, with the same turn detection, messages, and limi
   * **`transcribe-stream-2` (recommended)**: send `model: transcribe-stream-2` or `?model=transcribe-stream-2`, written exactly. Adds: 
     * **`language_hints`** : pass a single language hint (from 52 supported codes), the language you expect such as `["en"]`, in `config` or `configure` to guide recognition.
     * **`results.text_format`** : choose `"written"` (the default) for digits and symbols, or `"spoken"` for words, the way they were said, in `config` or `configure`.
+    * **`results.verbatim`** : default `true` keeps filler words, stutters, repetitions, and false starts; set to `false` to leave them out without rewording, in `config` or `configure` (no extra cost). See [Verbatim](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#verbatim).
     * **`results.primary_speaker`** : `true` transcribes the person speaking to your agent and leaves out background voices, using opt-in acoustic primary-speaker filtering on finalized multi-speaker turns (`config` or `configure`).
-  * **`transcribe-stream-1`** : the default when you name no model, or a [well-formed](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#choose-the-model) name that is not an exact match. This includes `transcribe-2-pro`, the model for recordings, which this endpoint does not serve. Refuses `results.text_format` and `results.primary_speaker` with `invalid_config` (or `configured` with `ok: false`), and ignores well-typed `language_hints`.
+    * **`results.diarization_mode`** : choose `"standard"` (the default, built-in speaker tags included in the session price) or `"pro"` (enhanced multi-speaker separation, +$0.06 / session hour add-on) in `config` or `configure`.
+  * **`transcribe-stream-1`** : the default when you name no model, or a [well-formed](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#choose-the-model) name that is not an exact match. This includes `transcribe-2-pro`, the model for recordings, which this endpoint does not serve. Refuses `results.text_format`, `results.verbatim`, `results.primary_speaker` and `results.diarization_mode` with `invalid_config` (or `configured` with `ok: false`), and ignores well-typed `language_hints`.
 
 Both models also support structured [`results.speaker_turns`](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#speaker-turns). `session_started.config.model` names the model that serves the session. See the [Transcribe 2 model card](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#benchmarks) for benchmarks.
 
@@ -305,7 +307,7 @@ Send 16-bit little-endian PCM, mono, at 8000, 12000, 16000, 22050, 24000, 32000,
 
 ### Speakers
 
-Transcripts contain speaker tags such as `<|speaker:0|>`, stable within a session. Strip them, or send `results.diarize: false` (`diarize=False` in the Python SDK, `diarize: false` in the TypeScript SDK) for plain text. Whitespace right after a tag can vary, so trim the text after you strip the tags. Set `results.speaker_turns: true` for a structured [`speaker_turns`](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#speaker-turns) list alongside `text`, or `results.primary_speaker: true` on `transcribe-stream-2` to keep the primary speaker and filter out quieter background speakers on finalized multi-speaker turns. Transcripts can also contain sound tags such as `[laughter]` or `[pause]`. Strip them too, or send `results.tag_audio_events: false` to remove them; see [Sound tags](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#sound-tags).
+Transcripts contain speaker tags such as `<|speaker:0|>`, stable within a session. Strip them, or send `results.diarize: false` (`diarize=False` in the Python SDK, `diarize: false` in the TypeScript SDK) for plain text. Whitespace right after a tag can vary, so trim the text after you strip the tags. Set `results.speaker_turns: true` for a structured [`speaker_turns`](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#speaker-turns) list alongside `text`, or `results.primary_speaker: true` on `transcribe-stream-2` to keep the primary speaker and filter out quieter background speakers on finalized multi-speaker turns. For enhanced multi-speaker separation on `transcribe-stream-2`, set `results.diarization_mode: "pro"` (+$0.06 / session hour add-on; see [Diarization mode](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#diarization-mode)). Transcripts can also contain sound tags such as `[laughter]` or `[pause]`. Strip them too, or send `results.tag_audio_events: false` to remove them; see [Sound tags](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#sound-tags).
 
 ### Keys and browsers
 
@@ -332,6 +334,7 @@ A session lasts up to 3 hours and a turn up to 60 seconds (past 50 seconds of tu
 Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as their own line item, Realtime ASR:
 
   * **`transcribe-stream-2`** : launch promotion price of $0.12 / session hour through December 31, 2026; $0.26 / session hour from January 1, 2027 (08:00 UTC).
+  * **Pro speaker diarization (`results.diarization_mode: "pro"` on `transcribe-stream-2`)**: +$0.06 / session hour add-on, billed per second as a separate Realtime ASR line item (`diarization-pro`) while Pro diarization is active.
   * **`transcribe-stream-1`** : $0.36 / session hour.
 
 See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).

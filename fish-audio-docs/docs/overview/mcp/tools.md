@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/tools/
 title: MCP Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:29.538095+00:00
+fetched_at: 2026-12-19T13:26:31.621651+00:00
 ---
 
 # MCP Tools - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * Voices
   * Speech and transcription
+    * Word timestamps for generated speech
   * Sound effects
   * File uploads
   * Images and video
@@ -34,7 +35,7 @@ What each tool on the Fish Audio MCP server does, grouped by area
 
 Copy pageCopy page
 
-These are the tools the [Fish Audio MCP server](https://docs.fish.audio/overview/mcp) exposes. Naming one in a prompt helps when you want to steer a step, for example “List my own voices with `search_voices`.” The agent gets each tool’s arguments and full description from the server when your client connects; the tables show the first sentence of each description. Costs are in [Credits](https://docs.fish.audio/overview/mcp#credits), and plan requirements in [Good to know](https://docs.fish.audio/overview/mcp#good-to-know).
+These are the tools the [Fish Audio MCP server](https://docs.fish.audio/overview/mcp) exposes. Naming one in a prompt helps when you want to steer a step, for example “List my own voices with `search_voices`.” The tables show the first sentence of each description for the standard connection. Clients can load the full descriptions on demand. See [Voice Agents](https://docs.fish.audio/overview/mcp/voice-agents) for the dedicated connection. Costs are in [Credits](https://docs.fish.audio/overview/mcp#credits), and plan requirements in [Good to know](https://docs.fish.audio/overview/mcp#good-to-know).
 
 ## Voices
 
@@ -60,6 +61,20 @@ Tool| What it does| Read-only| Charges credits
 `list_speech_history`| List your recent speech generations in this workspace, newest first, with each one’s status, the start of its text and, once done, its audio_url.| Yes|   
 `speech_to_text`| Transcribe speech audio to text.| | Yes  
   
+### Word timestamps for generated speech
+
+Ask your assistant to use `text_to_speech` with `timestamps: true` when you need captions or word highlighting.
+
+> Use `text_to_speech` with `model: s3-pro`, `language: en` and `timestamps: true` to say “The blue fish swims.” Give me the audio link and a table of each word’s start and end times.
+
+The same generation returns `audio_url` and `segments`. Each segment has `text`, `start`, and `end` in seconds from the start of the complete audio. The engine determines word boundaries. The timings can differ from the input spelling when numbers or abbreviations are spoken aloud.
+
+  * If the task is still running, wait `poll_after_seconds` and call `get_speech` with the returned `task_id`. You can recover a lost task ID with `list_speech_history`.
+  * A page contains up to 100 segments. While `next_segment_offset` is non-null, pass it as `segment_offset` to `get_speech` with the same `task_id`. Reading pages costs no additional credits.
+  * Check `timestamps_status`. With `available`, use the returned timings. With `partial` or `unavailable`, some or all timings are missing. The audio is still usable. Do not invent missing timings or regenerate automatically.
+
+Timings are off by default. For audio already generated without them, use `speech_to_text` with `model: pro` and `timestamps: true` for a separately billed transcription. If you need timing updates during playback, use the [HTTP streaming endpoint](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps).
+
 ## Sound effects
 
 Effects are queued: `generate_sound_effect` returns task ids, and `get_audio_task` returns the audio when it is ready.
@@ -157,4 +172,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/mcp/tools.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/mcp/tools)
 
-[Overview](https://docs.fish.audio/overview/mcp)[Models and prices](https://docs.fish.audio/overview/mcp/models)
+[Overview](https://docs.fish.audio/overview/mcp)[Voice Agents](https://docs.fish.audio/overview/mcp/voice-agents)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/phone-numbers/
 title: Phone Numbers for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.220948+00:00
+fetched_at: 2026-12-19T13:26:32.310134+00:00
 ---
 
 # Phone Numbers for Voice Agents - Fish Audio
@@ -77,7 +77,7 @@ Request
       }'
     
 
-Returns `201` with the number object, the same shape the list endpoint returns. The number lands in your default workspace, and its monthly price is billed in daily slices; see [Pricing](https://docs.fish.audio/agents/pricing).
+Returns `201` with the number object, the same shape the list endpoint returns. The number lands in your default workspace. Its first month of rental is charged before the number is bought, and a balance that does not cover it answers `402`. See [Pricing](https://docs.fish.audio/agents/pricing).
 
 Field| Description  
 ---|---  
@@ -129,7 +129,7 @@ Field| Description
 `label`| Free-form label you assign  
 `agent_id`| The agent that answers calls to this number; `null` when unbound  
 `status`| `provisioning`, `active`, or `error`  
-`status_reason`| Why the number is in `error`, `null` in any other status. `out_of_credit` means your API credit could not pay the number’s daily fee, so it refuses calls until you top up and is released after 30 unpaid days. Your team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means a purchase or import did not finish. Release the number and add it again.  
+`status_reason`| Why the number is in `error`, `null` in any other status. `out_of_credit` means your API credit could not pay the number’s monthly fee, so it refuses calls until you top up and is released after 30 unpaid days. Your team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means a purchase or import did not finish. Release the number and add it again.  
 `unpaid_release_at`| When a number in `out_of_credit` is released if its fee is still unpaid. The first daily check after this time releases it. `null` for any other number.  
 `sip_origination_uri`| `sip` numbers: the address your carrier’s trunk origination points at, the same for all your `sip` numbers. `null` for other providers, and when no address is configured. See [Bring your own number](https://docs.fish.audio/agents/telephony/byo-sip#read-the-address-your-trunk-points-at).  
 `whatsapp_phone_number_id`| `whatsapp` numbers: the number’s Phone number ID at Meta, the one in your Meta app’s WhatsApp settings. `null` for other providers.  
@@ -221,7 +221,7 @@ The response is the updated number object.
 
 ## Release a number
 
-Release a number back to the provider’s inventory. Returns `204`, daily billing stops, and the number disappears from the API immediately.
+Release a number back to the provider’s inventory. Returns `204`, and the number disappears from the API immediately. Its rental is no longer charged, and the month already paid is not refunded.
 
 Request
     

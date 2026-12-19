@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/reference/
 title: CLI command reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:19.137943+00:00
+fetched_at: 2026-12-19T13:26:31.083926+00:00
 ---
 
 # CLI command reference - Fish Audio
@@ -57,7 +57,9 @@ For scripts, prefer `--json`, check the [exit code](https://docs.fish.audio/cli/
 
 ## Automation and command selection
 
-  * **Headless confirmations** — Confirm the target, cost and intent before using `--yes` without a terminal for these commands (`fa agent phone buy`, `fa agent phone release`, `fa agent call start`, `fa agent call end`, `fa voice delete`, `fa model delete`, `fa dictionary archive`, `fa auth revoke-exposed`, and `fa api call DELETE`), or `--confirm-name "EXACT_NAME"` to `fa agent delete`. Missing confirmation exits with code `2`.
+  * **Local audio** — Use [`fa doctor audio FILE --json`](https://docs.fish.audio/cli/troubleshooting#check-local-audio) for silent diagnostics. [`fa play A --compare B`](https://docs.fish.audio/cli/tts#compare-two-recordings-offline) requires an interactive terminal.
+  * **Agent confirmations** — Without a terminal, `fa agent publish`, `fa agent call start` and `fa agent create-phone-call` require `--yes`. This also applies when reading `--body -`. For `fa agent delete`, use `--confirm-name "EXACT_NAME"`. Missing confirmation exits with `2`.
+  * **Other scripted actions** — Review the target and cost before passing `--yes` to `fa agent phone buy`, `fa agent phone release`, `fa agent call end`, `fa voice delete`, `fa model delete`, `fa dictionary archive`, `fa auth revoke-exposed` or `fa api call DELETE`.
   * **Outbound campaigns** — Use `fa agent campaign` and `fa agent do-not-call`. [Confirmation rules](https://docs.fish.audio/cli/agents#outbound-campaigns) apply to both grouped and flat commands, including in interactive terminals.
   * **Agent shortcuts vs flat operations** — `fa agent phone` and `fa agent call` expose task flags for common telephony actions. Use the flat API subcommands (such as `fa agent purchase-or-import-phone-number --body` or `fa agent create-phone-call --body`) when you need full JSON request body overrides.
   * **`fa voice` vs `fa model`** — Use [`fa voice`](https://docs.fish.audio/cli/voices) for workspace voices (`--mine`, `--workspace`, `--from-design`) and public search; use `fa model` for direct `/model` CRUD (`--wait`, `--visibility unlist`, `--clear-tags`).
@@ -81,7 +83,7 @@ fa agent
   * `fa agent update-draft-config [OPTIONS] --body <FILE|-> <agent_id>` — `--json` `--use-api-key`
   * `fa agent list-deployments [OPTIONS] <agent_id>` — `--cursor` `--json` `--use-api-key` `--page` `--include-total` `--page-size`
   * `fa agent test-custom-llm-endpoint [OPTIONS] <agent_id>` — `--json` `--use-api-key`
-  * `fa agent publish [OPTIONS] <agent_id>` — `--body` `--json` `--use-api-key` `--summary`
+  * `fa agent publish [OPTIONS] <agent_id>` — `--body` `--json` `--use-api-key` `--yes` `--summary`
   * `fa agent list-test-batches [OPTIONS] <agent_id>` — `--cursor` `--json` `--use-api-key` `--page-size`
   * `fa agent get-test-batch [OPTIONS] <agent_id> <batch_id>` — `--include-runs` `--json` `--use-api-key`
   * `fa agent update-test-batch [OPTIONS] --body <FILE|-> <agent_id> <batch_id>` — `--json` `--use-api-key`
@@ -123,7 +125,7 @@ fa agent
   * `fa agent update-knowledge-source [OPTIONS] <source_id>` — `--json` `--source` `--use-api-key` `--name` `--description` `--folder-id`
   * `fa agent list-agents-using-knowledge-source [OPTIONS] <source_id>` — `--json` `--use-api-key`
   * `fa agent list-llm-models [OPTIONS]` — `--json` `--use-api-key`
-  * `fa agent create-phone-call [OPTIONS] --body <FILE|->` — `--idempotency-key` `--json` `--use-api-key`
+  * `fa agent create-phone-call [OPTIONS] --body <FILE|->` — `--idempotency-key` `--json` `--use-api-key` `--yes`
   * `fa agent list-phone-numbers [OPTIONS]` — `--json` `--phone-number` `--use-api-key` `--agent-id` `--cursor` `--page` `--include-total` `--page-size`
   * `fa agent purchase-or-import-phone-number [OPTIONS] --body <FILE|->` — `--json` `--use-api-key`
   * `fa agent release-phone-number [OPTIONS] <phone_number_id>` — `--json` `--use-api-key`
@@ -301,6 +303,13 @@ fa dictionary
 
 
 
+fa doctor
+
+  * `fa doctor [OPTIONS] <COMMAND>` — `--json`
+  * `fa doctor audio [OPTIONS] [FILE]` — `--json` `--play`
+
+
+
 fa duplex
 
   * `fa duplex [OPTIONS] <COMMAND>` — `--json`
@@ -327,7 +336,7 @@ fa model
 
 fa play
 
-  * `fa play [OPTIONS] <FILE>` — `--json`
+  * `fa play [OPTIONS] <FILE>` — `--compare` `--json`
 
 
 
@@ -348,7 +357,8 @@ fa tts
 
 fa update
 
-  * `fa update [OPTIONS]` — `--check` `--json` `--version` `--force` `--yes` `--base-url`
+  * `fa update [OPTIONS] [COMMAND]` — `--json` `--check` `--version` `--force` `--yes` `--base-url`
+  * `fa update policy [OPTIONS] [MODE]` — `--json`
 
 
 

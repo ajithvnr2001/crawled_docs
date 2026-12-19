@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:31.444891+00:00
+fetched_at: 2026-12-19T13:26:31.444213+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,36 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Realtime Speech to Text: Verbatim removal
+
+Fish Audio
+
+December 19, 2026
+
+## Realtime Speech to Text: Verbatim removal
+
+`transcribe-stream-2` on `wss://api.fish.audio/v1/asr/realtime` now supports `results.verbatim` (boolean, default `true`) in `config` and `configure` at no extra cost.
+
+  * **`true` (default)** keeps filler words, stutters, repetitions, and false starts.
+  * **`false`** leaves out filler sounds (such as “um” and “uh”), stutters, accidental repetitions, and short false starts without rewording, across `draft`, `eager_end_of_turn` and `committed`.
+
+`transcribe-stream-1` refuses `results.verbatim` (any value, including `true` and `null`) with `invalid_config` in `config` or `configured` with `ok: false` in `configure`.[Verbatim reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#verbatim) | [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)
+
+Realtime Speech to Text: Pro speaker diarization
+
+Fish Audio
+
+December 18, 2026
+
+## Realtime Speech to Text: Pro speaker diarization
+
+`transcribe-stream-2` on `wss://api.fish.audio/v1/asr/realtime` now supports `results.diarization_mode` (`"standard"` or `"pro"`, default `"standard"`) in `config` and `configure`.
+
+  * **`"standard"`** uses built-in speaker tags and is included in the `transcribe-stream-2` session price.
+  * **`"pro"`** enables enhanced multi-speaker separation whenever `results.diarize` is not `false`, at **+$0.06 / session hour** , billed per second as a separate Realtime ASR line item (`diarization-pro`) while Pro diarization is active.
+
+`transcribe-stream-1` refuses `results.diarization_mode` (any value, including `"standard"` and `null`) with `invalid_config` in `config` or `configured` with `ok: false` in `configure`.[Diarization mode reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#diarization-mode) | [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models)
 
 JavaScript SDK: one-time tokens are sent once
 

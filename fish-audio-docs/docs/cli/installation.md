@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/installation/
 title: Install and update the CLI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.015509+00:00
+fetched_at: 2026-12-19T13:26:31.911203+00:00
 ---
 
 # Install and update the CLI - Fish Audio
@@ -18,6 +18,7 @@ Back to top
     * Homebrew
     * APT
   * Update
+    * Update notices
   * Uninstall
 
 
@@ -34,7 +35,7 @@ Copy pageCopy page
 
 ## Install the latest release
 
-Use the installer for your platform. It downloads the latest stable release and verifies its SHA-256 checksum.
+Use the installer for your platform. It downloads the latest stable release and verifies its SHA-256 checksum. Fresh installs using the commands below enable update notices. The CLI never installs an update in the background.
 
 macOS or Linux
 
@@ -101,7 +102,7 @@ Once the repository is configured, install the CLI.
 
 ## Update
 
-For a script installation, run `fa update --check` to inspect whether a newer release is available, then run `fa update` to download, verify, and install it in place without prompting.
+Run `fa update --check` to see whether your installation channel has a newer version for your platform. For a script installation, `fa update` downloads, verifies, and installs the latest stable release without prompting.
     
     
     fa update --check
@@ -110,6 +111,10 @@ For a script installation, run `fa update --check` to inspect whether a newer re
     
 
 Package-managed installations refuse `fa update` (exit `2`). For Homebrew, run `brew upgrade fishaudio/tap/fishaudio`. For APT, run `sudo apt update && sudo apt install --only-upgrade fishaudio`.
+
+### Update notices
+
+Run `fa update policy` to see the effective setting, its source, and the upgrade command. Use `fa update policy notify` to enable notices or `fa update policy off` to disable them. Both command names share your user preference. The official installers enable notices on new, unpinned installations. An upgrade keeps your previous choice. Homebrew, APT, mirror, pinned, and source installations default to off. With notices enabled, a successful online command in an interactive terminal can start a daily background check of public version metadata on GitHub. A later command prints one notice per new version to stderr. CI, pipes, JSON output, and offline commands skip these checks. For a single process, set `FISHAUDIO_UPDATE_CHECK=0` to disable checks or `FISHAUDIO_UPDATE_CHECK=1` to enable them. This overrides the saved preference. You can always check explicitly with `fa update --check`.
 
 ## Uninstall
 
