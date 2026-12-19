@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/managed-rules/check-for-exposed-credentials/configure-terraform/
 title: Configure exposed credentials checks using Terraform \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:43.956838+00:00
+fetched_at: 2026-12-19T07:36:53.206896+00:00
 ---
 
 # Configure exposed credentials checks using Terraform · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:16:43.956838+00:00
 
 # Configure exposed credentials checks using Terraform
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/managed-rules/check-for-exposed-credentials/configure-terraform/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd a custom rule to check for exposed credentialsMore resources
 
@@ -106,7 +106,7 @@ Terraform code snippets below refer to the v4 SDK only.
 
 ## More resources
 
-For additional Terraform configuration examples, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/).
+For additional Terraform configuration examples, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-custom-rules/).
 
 [PreviousConfigure via API](https://developers.cloudflare.com/waf/managed-rules/check-for-exposed-credentials/configure-api/)[NextTest your configuration](https://developers.cloudflare.com/waf/managed-rules/check-for-exposed-credentials/test-configuration/)
 

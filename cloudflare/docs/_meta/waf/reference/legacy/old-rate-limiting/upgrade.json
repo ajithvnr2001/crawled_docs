@@ -3,8 +3,5 @@
   "file": "waf/reference/legacy/old-rate-limiting/upgrade.md",
   "title": "Rate limiting (previous version) upgrade \u00b7 Cloudflare Web Application Firewall (WAF) docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:16:47.023742+00:00",
-  "html_len": 168702,
-  "md_len": 19627,
-  "depth": 0
+  "fetched_at": "2026-12-19T07:36:52.703390+00:00"
 }

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/terraform/troubleshooting/rule-id-changes/
 title: Rule IDs change when I modify a ruleset \u00b7 Cloudflare Terraform docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:01.384457+00:00
+fetched_at: 2026-12-19T07:36:53.923781+00:00
 ---
 
 # Rule IDs change when I modify a ruleset · Cloudflare Terraform docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:16:01.384457+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Terraform](https://developers.cloudflare.com/terraform/)
   3. /Troubleshooting
-  4. /Rule IDs change when making updates
+  4. /Rule IDs change when I modify a ruleset
 
 
 
 # Rule IDs change when I modify a ruleset
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/terraform/troubleshooting/rule-id-changes/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow to keep the same rule ID between modificationscf-terraforming support for ref field values
 
@@ -40,11 +40,11 @@ Once you set the `ref` field of a rule, changing the `ref` field value will make
 
 By default, when you create a rule, its `ref` value will be equal to the rule ID. You can set `ref` values via Cloudflare API.
 
-When you [import your existing Cloudflare configuration to Terraform](https://developers.cloudflare.com/terraform/advanced-topics/import-cloudflare-resources/) using [`cf-terraforming` ↗︎](https://github.com/cloudflare/cf-terraforming), the generated Terraform configuration will have `ref` values for each rule, with the same value as the rule ID.
+When you [import your existing Cloudflare configuration to Terraform](https://developers.cloudflare.com/terraform/configure-resources/bring-existing-configuration-into-terraform/) using [`cf-terraforming` ↗︎](https://github.com/cloudflare/cf-terraforming), the generated Terraform configuration will have `ref` values for each rule, with the same value as the rule ID.
 
 If you manually created your Terraform configuration and your rules' configuration does not have a `ref` field, add a `ref` field to each rule so that each ruleset modification does not generate new rule IDs.
 
-[PreviousCreate DNS records error](https://developers.cloudflare.com/terraform/troubleshooting/authentication-error-dns-records/)
+[Previous403 Authentication error when creating DNS records](https://developers.cloudflare.com/terraform/troubleshooting/authentication-error-dns-records/)
 
 Was this helpful?
 

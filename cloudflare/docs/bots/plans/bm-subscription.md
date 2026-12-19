@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/bots/plans/bm-subscription/
 title: Plans \u2014 Bot Management for Enterprise \u00b7 Cloudflare bot solutions docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:34.086432+00:00
+fetched_at: 2026-12-19T07:36:50.942854+00:00
 ---
 
 # Plans — Bot Management for Enterprise · Cloudflare bot solutions docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:05:34.086432+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Bots](https://developers.cloudflare.com/bots/)
   3. /[Plans](https://developers.cloudflare.com/bots/plans/)
-  4. /Bm Subscription
+  4. /Enterprise Bot Management
 
 
 
 # Enterprise Bot Management
 
-Last updated Apr 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/bots/plans/bm-subscription/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBot settings vs. custom rulesHow do I get started?
 
@@ -35,7 +35,9 @@ To learn more about features and functionality, select a plan.
 **Control**|  Ability to restrict by path, IP address, and more.   
   
 Access to [bot score](https://developers.cloudflare.com/bots/concepts/bot-score/), [JA3/JA4 fingerprint](https://developers.cloudflare.com/bots/additional-configurations/ja3-ja4-fingerprint/), [bot tags](https://developers.cloudflare.com/bots/concepts/bot-tags/) fields, and [detection IDs](https://developers.cloudflare.com/bots/additional-configurations/detection-ids/).  
-**Additional features**| [Block AI bots](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/),   
+**Additional features**| [Precursor](https://developers.cloudflare.com/cloudflare-challenges/precursor/),   
+[Turnstile Enterprise](https://developers.cloudflare.com/turnstile/),   
+[Block AI bots](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/),   
 [AI Labyrinth](https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/),   
 [Instruct AI bot traffic with `robots.txt`](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/),   
 [Definitely and Likely automated bots](https://developers.cloudflare.com/bots/concepts/bot-score/#bot-groupings),   

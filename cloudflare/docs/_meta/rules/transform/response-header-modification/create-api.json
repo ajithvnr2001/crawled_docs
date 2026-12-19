@@ -3,8 +3,5 @@
   "file": "rules/transform/response-header-modification/create-api.md",
   "title": "Create a response header transform rule via API \u00b7 Cloudflare Rules docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:14:57.790695+00:00",
-  "html_len": 185539,
-  "md_len": 16945,
-  "depth": 0
+  "fetched_at": "2026-12-19T07:36:54.481516+00:00"
 }

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/reference/browser-binding-api/
 title: Browser binding API \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:52.753183+00:00
+fetched_at: 2026-12-19T07:36:55.298970+00:00
 ---
 
 # Browser binding API · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:52.753183+00:00
 
 # Browser binding API
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSession methodsAcquire and connect to a session Session optionsDevTools methodsNext steps
 
@@ -41,7 +41,7 @@ cloudflare.config.tsts
     	name: "browser-binding-example",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-15",
+    	compatibilityDate: "2026-12-19",
     	compatibilityFlags: ["nodejs_compat"],
     	env: {
     		BROWSER: bindings.browser(),
@@ -58,7 +58,7 @@ Wrangler
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-15",
+      "compatibility_date": "2026-12-19",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -72,7 +72,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-19"
     compatibility_flags = ["nodejs_compat"]
     
     [browser]
@@ -96,10 +96,23 @@ Method | Description
   
 ## Acquire and connect to a session
 
-`acquire()` returns session metadata. Use `connectSession()` to get a session-pinned Fetcher, then open a WebSocket upgrade and send Chrome DevTools Protocol (CDP) commands.
+`acquire()` returns session metadata. Use `connectSession()` to get a session-pinned Fetcher, then open a WebSocket upgrade and send Chrome DevTools Protocol (CDP) commands. The upgrade request can use any URL, because Browser Run routes it by session, not by hostname.
 
 src/index.jsjs
     
+    
+    // Browser Run ignores the URL. The Fetcher is already tied to the session.
+    async function openCdpSocket(webSocket) {
+    	const response = await webSocket.fetch("http://host", {
+    		headers: { Upgrade: "websocket" },
+    	});
+    	if (!response.webSocket) {
+    		throw new Error("Browser Run did not return a WebSocket");
+    	}
+    
+    	response.webSocket.accept();
+    	return response.webSocket;
+    }
     
     let nextCdpCommandId = 0;
     
@@ -149,16 +162,7 @@ src/index.jsjs
     	async fetch(request, env) {
     		const session = await env.BROWSER.acquire({ targets: true });
     		const connection = await env.BROWSER.connectSession(session.sessionId);
-    		const response = await connection.webSocket.fetch(
-    			"https://browser-binding.invalid",
-    			{ headers: { Upgrade: "websocket" } },
-    		);
-    		if (!response.webSocket) {
-    			throw new Error("Browser Run did not return a WebSocket");
-    		}
-    
-    		const socket = response.webSocket;
-    		socket.accept();
+    		const socket = await openCdpSocket(connection.webSocket);
     
     		try {
     			await sendCdpCommand(socket, "Page.navigate", {
@@ -178,6 +182,19 @@ src/index.tsts
     
     interface Env {
     	BROWSER: BrowserRun;
+    }
+    
+    // Browser Run ignores the URL. The Fetcher is already tied to the session.
+    async function openCdpSocket(webSocket: Fetcher): Promise<WebSocket> {
+    	const response = await webSocket.fetch("http://host", {
+    		headers: { Upgrade: "websocket" },
+    	});
+    	if (!response.webSocket) {
+    		throw new Error("Browser Run did not return a WebSocket");
+    	}
+    
+    	response.webSocket.accept();
+    	return response.webSocket;
     }
     
     type CdpResponse = {
@@ -238,16 +255,7 @@ src/index.tsts
     	async fetch(request: Request, env: Env): Promise<Response> {
     		const session = await env.BROWSER.acquire({ targets: true });
     		const connection = await env.BROWSER.connectSession(session.sessionId);
-    		const response = await connection.webSocket.fetch(
-    			"https://browser-binding.invalid",
-    			{ headers: { Upgrade: "websocket" } },
-    		);
-    		if (!response.webSocket) {
-    			throw new Error("Browser Run did not return a WebSocket");
-    		}
-    
-    		const socket = response.webSocket;
-    		socket.accept();
+    		const socket = await openCdpSocket(connection.webSocket);
     
     		try {
     			await sendCdpCommand(socket, "Page.navigate", {
@@ -262,21 +270,12 @@ src/index.tsts
     	},
     };
 
-Use `launch()` when you do not need to separate acquisition from connection:
+Use `launch()` when you do not need to separate acquisition from connection. This example reuses `openCdpSocket()` and `sendCdpCommand()` from the previous example:
     
     
     async function useLaunch(env) {
     	const session = await env.BROWSER.launch();
-    	const response = await session.webSocket.fetch(
-    		"https://browser-binding.invalid",
-    		{ headers: { Upgrade: "websocket" } },
-    	);
-    	if (!response.webSocket) {
-    		throw new Error("Browser Run did not return a WebSocket");
-    	}
-    
-    	const socket = response.webSocket;
-    	socket.accept();
+    	const socket = await openCdpSocket(session.webSocket);
     
     	try {
     		return await sendCdpCommand(socket, "Browser.getVersion");
@@ -293,16 +292,7 @@ Use `launch()` when you do not need to separate acquisition from connection:
     
     async function useLaunch(env: Env): Promise<unknown> {
     	const session = await env.BROWSER.launch();
-    	const response = await session.webSocket.fetch(
-    		"https://browser-binding.invalid",
-    		{ headers: { Upgrade: "websocket" } },
-    	);
-    	if (!response.webSocket) {
-    		throw new Error("Browser Run did not return a WebSocket");
-    	}
-    
-    	const socket = response.webSocket;
-    	socket.accept();
+    	const socket = await openCdpSocket(session.webSocket);
     
     	try {
     		return await sendCdpCommand(socket, "Browser.getVersion");

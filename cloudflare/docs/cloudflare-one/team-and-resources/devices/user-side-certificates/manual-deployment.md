@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/
 title: Install certificate manually \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:19.848763+00:00
+fetched_at: 2026-12-19T07:36:49.410797+00:00
 ---
 
 # Install certificate manually · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Install certificate manually
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Download a Cloudflare root certificate2\. Verify the downloaded certificate SHA1 SHA2563\. (Optional) Convert the certificate4\. Add the certificate to operating systems macOS Windows Linux iOS Android ChromeOS5\. Add the certificate to applications Browsers Mobile device management (MDM) software Programming languages and runtimes Development tools and package managers Command-line tools IDEs and development environments Cloud and infrastructure tools Enterprise applications
 
@@ -32,7 +32,7 @@ This procedure is only required to enable specific Cloudflare Zero Trust feature
 
 If your device does not support [certificate installation via the Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/automated-deployment/), you can manually install a Cloudflare certificate. You must add the certificate to both the system keychain and to individual application stores. These steps must be performed on each new device that is to be subject to HTTP filtering.
 
-Zero Trust will only inspect traffic using installed certificates set to [**Available** and **In-Use**](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#activate-a-root-certificate).
+For Gateway to inspect traffic, end-user devices must trust the certificate selected for inspection. Without Regional Services configured, select one account-wide certificate. With Regional Services configured, select a certificate for each processing region where TLS inspection is enabled. Refer to [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/).
 
 To install a certificate manually, you must:
 

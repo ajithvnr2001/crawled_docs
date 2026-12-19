@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/terraform/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare Terraform docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:00.968293+00:00
+fetched_at: 2026-12-19T07:36:53.947840+00:00
 ---
 
 # Troubleshooting · Cloudflare Terraform docs
@@ -11,13 +11,14 @@ fetched_at: 2026-10-08T07:16:00.968293+00:00
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Terraform](https://developers.cloudflare.com/terraform/)
-  3. /Troubleshooting
+  3. /[Terraform](https://developers.cloudflare.com/terraform/)
+  4. /Troubleshooting
 
 
 
 # Troubleshooting
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/terraform/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 The following pages are useful for troubleshooting Terraform issues.
 

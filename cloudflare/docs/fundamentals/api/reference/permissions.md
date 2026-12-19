@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/api/reference/permissions/
 title: API token permissions \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:57.900610+00:00
+fetched_at: 2026-12-19T07:36:51.706074+00:00
 ---
 
 # API token permissions · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Cloudflare's API
 
 # API token permissions
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUser permissionsAccount permissionsZone permissions
 
@@ -75,7 +75,7 @@ For examples, refer to [Use the MoQ API](https://developers.cloudflare.com/moq/u
 
 Note
 
-The `AI Gateway Read`, `Run`, and `Edit` permissions are account-scoped only — they cannot be restricted to a single gateway. For details, refer to [Authenticated Gateway](https://developers.cloudflare.com/ai-gateway/configuration/authentication/).
+The `AI Gateway Read`, `Run`, and `Edit` permissions apply to every gateway in the account. To limit a token to specific gateways, use the **Individual AI Gateway** permissions on an account-owned token. For details, refer to [Scope a token to specific gateways](https://developers.cloudflare.com/ai-gateway/configuration/authentication/#scope-a-token-to-specific-gateways).
 
 Name | Description  
 ---|---  

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/upgrade/
 title: Rate limiting (previous version) upgrade \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:47.023525+00:00
+fetched_at: 2026-12-19T07:36:52.702998+00:00
 ---
 
 # Rate limiting (previous version) upgrade · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ ReferenceLegacy features
 
 # Rate limiting (previous version) upgrade
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/upgrade/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMain differencesImportant remarks about the upgrade Relevant changes in the dashboard Relevant changes for API users Relevant changes for Terraform users Replace your configuration with cf-terraformingMore resources
 
@@ -113,7 +113,7 @@ The [`cloudflare_ruleset` ↗︎](https://registry.terraform.io/providers/cloudf
 
 Until the sunset date for the `cloudflare_rate_limit` Terraform resource, you can use this resource to create, edit, and delete rate limiting rules created in the previous version (which Cloudflare upgraded to the new version). However, if you start using the `cloudflare_ruleset` Terraform resource to manage a rule created in the previous version, or if you edit such a rule in the Cloudflare dashboard – including changing the rule order – you will no longer be able to manage this rule (upgraded from the previous version and then updated using the new resource) using the old Terraform resource. In this case, you will need to completely switch to the `cloudflare_ruleset` Terraform resource for managing this specific rule.
 
-Refer to the Terraform documentation for [examples of configuring the new rate limiting rules using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/rate-limiting-rules/).
+Refer to the Terraform documentation for [examples of configuring the new rate limiting rules using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/rate-limiting-rules/).
 
 ### Replace your configuration with cf-terraforming
 
@@ -205,7 +205,7 @@ You must remove rate limiting rules configured through the `cloudflare_rate_limi
 
 For details on importing Cloudflare resources to Terraform and using the `cf-terraforming` tool, refer to the following resources:
 
-  * [Import Cloudflare resources](https://developers.cloudflare.com/terraform/advanced-topics/import-cloudflare-resources/)
+  * [Import Cloudflare resources](https://developers.cloudflare.com/terraform/configure-resources/bring-existing-configuration-into-terraform/)
   * [`cf-terraforming` GitHub repository ↗︎](https://github.com/cloudflare/cf-terraforming)
 
 

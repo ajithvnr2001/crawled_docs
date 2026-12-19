@@ -1,11 +1,11 @@
 ---
 url: https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/
-title: IP validation \u00b7 Cloudflare bot solutions docs
+title: IP list validation \u00b7 Cloudflare bot solutions docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:34.467413+00:00
+fetched_at: 2026-12-19T07:36:50.998947+00:00
 ---
 
-# IP validation · Cloudflare bot solutions docs
+# IP list validation · Cloudflare bot solutions docs
 
 > Source: https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/
 
@@ -16,72 +16,37 @@ fetched_at: 2026-10-08T07:05:34.467413+00:00
 Reference
 
   4. /Bot verification methods
-  5. /IP validation
+  5. /IP list validation
 
 
 
-# IP validation
+# IP list validation
 
-Last updated Apr 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPublic IP ListReverse DNSGeneric user-agents
+OverviewRequirements
 
-The IP validation method aims to identify all of the IP addresses that a bot may use to send requests. IP validation is only used as a verification method for [verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/).
+IP list validation identifies a bot by the IP addresses it sends requests from, together with its user agent. It is only used to verify [verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/).
 
-Cloudflare can achieve this in two ways:
+You host a public list of the IP addresses or ranges your bot uses (for example, [Googlebot's list ↗︎](https://developers.google.com/static/search/apis/ipranges/googlebot.json)).
 
-  * **Using IP list provided by the bot owner** : The bot owner can host a public list of IP ranges (for example, [Googlebot's list ↗︎](https://developers.google.com/static/search/apis/ipranges/googlebot.json)). Cloudflare fetches and uses this list directly for validation.
-  * **Using Domain-based reverse DNS** : The bot owner can provide a domain (or set of domains) that their bot requests originate from. Cloudflare collects the IP addresses observed in the requests with the bot's user agent, and performs reverse DNS lookups. If the reverse DNS of an IP resolves to one of the provided domains, Cloudflare considers it valid and stores it.
+If your IP addresses have reverse DNS records under your own domain, you can use [reverse DNS validation](https://developers.cloudflare.com/bots/reference/bot-verification/reverse-dns-validation/) instead.
 
+## Requirements
 
+To verify a bot using an IP list, provide the URL of a public list of the IP addresses or CIDR ranges your bot uses, in plain-text, `JSON`, or `CSV` format. Also provide the user agents your bot sends and user-agent patterns that match them. The user-agent patterns you provide must be distinct.
 
-## Public IP List
+Your IP list URL must:
 
-To verify a bot using a public IP list, you need to provide:
-
-  * A fixed and limited set of IP addresses, which can be verified via publicly accessible plain-text, `JSON`, or `CSV`.
-  * IP addresses used solely by the bot owner.
-  * A user-agent match pattern.
-
-
-
-## Reverse DNS
-
-To verify a bot using reverse DNS, you need to provide:
-
-  * A list of domain suffixes to validate DNS records.
-  * IP addresses should have PTR records set correctly.
-  * A user-agent match pattern.
+  * Be hosted on a domain you own. Shared hosting domains where anyone can create a site do not count.
+  * Use HTTPS with a valid, publicly trusted certificate.
+  * Be reachable without a login, challenge, CAPTCHA, or WAF, geographic, or IP-based blocking. If the list is hosted on a Cloudflare zone, exclude its URL from challenges and [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/).
+  * Contain at least one IP address or range, and only addresses used by this bot. Do not include example addresses or other text that looks like an IP address.
+  * Stay available at a stable URL after approval. If the URL stops working, your bot may lose its verified status.
 
 
 
-## Generic user-agents
-
-User-agent patterns that match generic user-agents will be rejected by the Verified Bots API. When you add a user-agent pattern that is considered very common to the Verified Bot form, you may encounter an error message that will prompt you to correct the user-agent before you can submit again.
-
-Generic user-agents include:
-
-  * `Dart`
-  * `Go-http-client`
-  * `GuzzleHttp`
-  * `Google Chrome`
-  * `Mozilla Firefox`
-  * `Safari`
-  * `Nessus`
-  * `Websocket++`
-  * `cloudflare-go`
-  * `fasthttp`
-  * `got`
-  * `nginx-ssl early hints`
-  * `node`
-  * `node-fetch`
-  * `okhttp`
-  * `python-requests`
-  * `uTorrent`
-
-
-
-[PreviousWeb Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/)[NextBot Management variables](https://developers.cloudflare.com/bots/reference/bot-management-variables/)
+[PreviousWeb Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/)[NextReverse DNS validation](https://developers.cloudflare.com/bots/reference/bot-verification/reverse-dns-validation/)
 
 Was this helpful?
 

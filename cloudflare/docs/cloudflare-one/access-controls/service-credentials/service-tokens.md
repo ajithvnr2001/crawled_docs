@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/
 title: Service tokens \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T13:18:20.726255+00:00
+fetched_at: 2026-12-19T07:36:51.450593+00:00
 ---
 
 # Service tokens · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-16T13:18:20.726255+00:00
 
 # Service tokens
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a service token Client Secret formatTag service tokens Add or edit tags Authorize service tokens by tagConnect your service to Access RequestStrict service token authenticationRotate service token secretsRecover a leaked service tokenRenew service tokensManage inactive service tokensTurn a service token on or offRevoke service tokensSet a token expiration alertReceive leaked service token alerts
 
@@ -367,6 +367,10 @@ Strict service token authentication is a Zero Trust organization setting that ap
 
 
 Zero Trust organizations created on or after `2026-10-05` have strict service token authentication turned on by default and cannot turn it off. Cloudflare recommends that existing organizations turn it on as well.
+
+From November 11 through December 14, 2026, Cloudflare turned on this setting for organizations that had never created a service token. Cloudflare skipped organizations that had previously created a token, even if they later deleted it. This update did not affect existing traffic.
+
+If Cloudflare turned on the setting for your organization, your [audit logs](https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/) may show an `access_update_organization` event from `admin` with no email address. The event shows `strict_service_token_auth` changing from `false` to `true`. Cloudflare made this change; the event does not indicate unauthorized access.
 
 Note
 

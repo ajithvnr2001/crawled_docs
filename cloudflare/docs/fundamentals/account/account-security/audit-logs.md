@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/
 title: Audit Logs - version 2 \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:48.609345+00:00
+fetched_at: 2026-12-19T07:36:48.522897+00:00
 ---
 
 # Audit Logs - version 2 · Cloudflare Fundamentals docs
@@ -22,9 +22,9 @@ Accounts
 
 # Audit Logs - version 2
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewKey featuresRetentionAccess Audit Logs API Dashboard LogpushResource History What Resource History gives you Use Resource History in the dashboard Use Resource History via the APIAudit Log structure Initiation type Activity ScopeExample how to query Audit LogsCommon terms and definitions Actor Action Account Resource Audit Log ID
+OverviewKey featuresRetentionRegional storageAccess Audit Logs API Dashboard LogpushResource History What Resource History gives you Use Resource History in the dashboard Use Resource History via the APIAudit Log structure Initiation type Activity ScopeExample how to query Audit LogsCommon terms and definitions Actor Action Account Resource Audit Log ID
 
 Cloudflare Audit Logs are account-based. All user-initiated actions are recorded automatically across both the Cloudflare API and dashboard. System-initiated logs are also captured to reflect actions taken automatically by Cloudflare systems, such as configuration updates, background processes, or internal policy enforcement.
 
@@ -64,6 +64,21 @@ Audit Logs (version 2) provide a unified and standardized system for tracking an
 Note
 
 Approximately 30 days of logs from the Beta period (back to ~February 8, 2026) are available at GA. These Beta logs will expire on ~April 9, 2026. Logs generated after GA will be retained for the full 18 months. Older logs remain available in Audit Logs v1.
+
+## Regional storage
+
+Audit logs record actions that administrators and Cloudflare systems take on your account. They are not End User Customer Logs, so [Customer Metadata Boundary (CMB)](https://developers.cloudflare.com/data-localization/metadata-boundary/) localization commitments in the [Service Specific Terms for our Data Localization Suite ↗︎](https://www.cloudflare.com/service-specific-terms-other-terms/#data-localization-suite-cloudflares-regional-services-geo-key-manager-and-keyless-ssl) do not apply to them.
+
+If your account uses US or EU CMB, Cloudflare stores enriched account-level Audit Logs v2 records in your selected region and delivers them through Logpush from that region. Outside FedRAMP High, some audit log data is also processed or stored outside your selected region:
+
+  * **Raw events for account-level audit logs.** Cloudflare may send raw events outside your selected region and buffer them there while it identifies the account and adds account details. Raw copies can stay in that buffer after Cloudflare stores the enriched record in your region. The buffer keeps them for at most 14 days and then deletes them automatically. Other than these raw events, account-level Audit Logs v2 records are stored in your selected region.
+  * **Organization-level audit logs.** Organization-level audit logs record actions on a Cloudflare Organization, not on a single account. The accounts in an organization can use different CMB settings, so Cloudflare stores these logs in both the US and the EU.
+
+
+
+For FedRAMP High accounts, Cloudflare processes and stores Audit Logs v2 data only in the United States. For details, refer to [Cloudflare for Government ↗︎](https://www.cloudflare.com/cloudflare-for-government/).
+
+Audit Logs v1 continues to record account events alongside v2 and does not support regional storage.
 
 ## Access Audit Logs
 

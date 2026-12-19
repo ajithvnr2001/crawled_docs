@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/transform/
 title: Transform Rules \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:55.339124+00:00
+fetched_at: 2026-12-19T07:36:54.904496+00:00
 ---
 
 # Transform Rules · Cloudflare Rules docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:14:55.339124+00:00
 
 # Transform Rules
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/transform/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet startedAvailabilityTransform Rules evaluationTroubleshooting
 
@@ -64,7 +64,7 @@ Alternatively, create a transform rule from scratch in the dashboard or via Clou
 
 
 
-For Terraform examples, refer to [Transform Rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/transform-rules/).
+For Terraform examples, refer to [Transform Rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/rules/transform-rules/).
 
 Refer to [Rules language](https://developers.cloudflare.com/ruleset-engine/rules-language/) for more information on building expressions for Transform Rules.
 
@@ -101,7 +101,7 @@ Using Cloudflare challenges along with Rules features such as Transform Rules ma
 
 ## Troubleshooting
 
-When troubleshooting Transform Rules, use [Cloudflare Trace](https://developers.cloudflare.com/rules/trace-request/) to determine if a rule is triggering for a specific URL.
+When troubleshooting Transform Rules, use [Rules simulator](https://developers.cloudflare.com/rules/simulator/) to determine if a rule is triggering for a specific URL.
 
 [PreviousWhen to use Snippets vs Workers](https://developers.cloudflare.com/rules/snippets/when-to-use/)[NextOverview](https://developers.cloudflare.com/rules/transform/url-rewrite/)
 

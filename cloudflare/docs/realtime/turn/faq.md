@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/turn/faq/
 title: FAQ \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:37.866867+00:00
+fetched_at: 2026-12-19T07:36:48.297966+00:00
 ---
 
 # FAQ · Cloudflare Realtime docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:14:37.866867+00:00
 
 # FAQ
 
-Last updated Jul 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/turn/faq/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewGeneral What is Cloudflare Realtime TURN pricing? How exactly is it calculated? Is Realtime TURN HIPAA/GDPR/FedRAMP compliant? Is Cloudflare Realtime TURN FIPS 140-3 compliant? What regions does Cloudflare Realtime TURN operate at? What is the difference between Cloudflare Realtime TURN with a enterprise plan vs self-serve (pay with your credit card) plans? Does Cloudflare Realtime TURN run in the Cloudflare China Network? How long does it take for TURN activity to be available in analytics?Architecture and use cases What data can Cloudflare access when TURN is used with WebRTC? Is Realtime TURN end-to-end encrypted? Does Cloudflare Realtime TURN use the Cloudflare Backbone or is there any "magic" Cloudflare do to speed connection up? When should I use TURN versus SFU? Is there overhead to using SFU compared to forcing TURN relay on every connection? If only one peer connects through TURN, will latency be the same as when both peers relay through TURN? Can I use Cloudflare Realtime TURN for robotics and teleoperation?Technical I need to allowlist (whitelist) Cloudflare Realtime TURN IP addresses. Which IP addresses should I use? I would like to hardcode IP addresses used for TURN in my application to save a DNS lookup I see that TURN IP are published above. Do you also publish IPs for STUN? Does Cloudflare Realtime TURN support the expired IETF RFC draft "draft-uberti-behave-turn-rest-00"? I am observing packet loss when using Cloudflare Realtime TURN - how can I debug this? I plan to use Realtime TURN at scale. What is the rate at which I can issue credentials? What is the maximum value I can use for TURN credential expiry time? Does Realtime TURN support IPv6? Does Realtime TURN issue IPv6 relay addresses? Does Realtime TURN support TCP relaying? I am unable to make CreatePermission or ChannelBind requests with certain IP addresses. Why is that? What is the maximum duration limit for a TURN allocation? How often does Cloudflare perform maintenance on a server that is actively handling a TURN allocation? What is the impact of this? What will happen if TURN credentials expire while the TURN allocation is in use?
+OverviewGeneral What is Cloudflare Realtime TURN pricing? How exactly is it calculated? Is Realtime TURN HIPAA/GDPR/FedRAMP compliant? Is Cloudflare Realtime TURN FIPS 140-3 compliant? What regions does Cloudflare Realtime TURN operate at? What is the difference between Cloudflare Realtime TURN with a enterprise plan vs self-serve (pay with your credit card) plans? Does Cloudflare Realtime TURN run in the Cloudflare China Network? How long does it take for TURN activity to be available in analytics?Architecture and use cases What data can Cloudflare access when TURN is used with WebRTC? Is Realtime TURN end-to-end encrypted? Does Cloudflare Realtime TURN use the Cloudflare Backbone or is there any "magic" Cloudflare do to speed connection up? When should I use TURN versus SFU? Is there overhead to using SFU compared to forcing TURN relay on every connection? If only one peer connects through TURN, will latency be the same as when both peers relay through TURN? Can I use Cloudflare Realtime TURN for robotics and teleoperation?Technical I need to allowlist (whitelist) Cloudflare Realtime TURN IP addresses. Which IP addresses should I use? I would like to hardcode IP addresses used for TURN in my application to save a DNS lookup I see that TURN IP are published above. Do you also publish IPs for STUN? Does Cloudflare Realtime TURN support the expired IETF RFC draft "draft-uberti-behave-turn-rest-00"? I am observing packet loss when using Cloudflare Realtime TURN - how can I debug this? I plan to use Realtime TURN at scale. What is the rate at which I can issue credentials? What is the maximum value I can use for TURN credential expiry time? Does Realtime TURN support IPv6? Does Realtime TURN issue IPv6 relay addresses? Does Realtime TURN support TCP relaying? I am unable to make CreatePermission or ChannelBind requests with certain IP addresses. Why is that? What is the maximum duration limit for a TURN allocation? How often does Cloudflare perform maintenance on a server that is actively handling a TURN allocation? What is the impact of this? What will happen if TURN credentials expire while the TURN allocation is in use? My allocation continues relaying data after my TURN credential expires. Why is this?
 
 ## General
 
@@ -176,6 +176,8 @@ Packet loss is normal in UDP and can happen occasionally even on reliable connec
 
 There is no defined limit for credential issuance. Start at 500 credentials/sec and scale up linearly. Ensure you use more than 50% of the issued credentials.
 
+At high rates, use a TURN key whose secret starts with `k1` and [reuse the cookie](https://developers.cloudflare.com/realtime/turn/generate-credentials/#reuse-the-cookie-at-high-request-rates) that the credentials endpoint returns. Keys with a 64-character hexadecimal secret need to be [replaced](https://developers.cloudflare.com/realtime/turn/generate-credentials/#replace-a-hexadecimal-turn-key) first.
+
 ### What is the maximum value I can use for TURN credential expiry time?
 
 You can set a expiration time for a credential up to 48 hours in the future. If you need your TURN allocation to last longer than this, you will need to [update ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setConfiguration) the TURN credentials.
@@ -209,6 +211,12 @@ Even though this is not common, in certain scenarios TURN allocations may be dis
 ### What will happen if TURN credentials expire while the TURN allocation is in use?
 
 Cloudflare Realtime will immediately stop billing and recording usage for analytics. After a short delay, the connection will be disconnected.
+
+### My allocation continues relaying data after my TURN credential expires. Why is this?
+
+Cloudflare Realtime TURN validates credential expiration asynchronously to keep connection setup fast and maintain high availability. As a result, an active allocation can relay data briefly after the credential expires. A new Allocate request with an expired credential can also succeed briefly before Cloudflare closes the allocation.
+
+Cloudflare does not bill for traffic relayed after credential expiration. Refresh requests with an expired credential fail. To keep an allocation active, send a Refresh request with a new valid credential.
 
 [PreviousAnalytics](https://developers.cloudflare.com/realtime/turn/analytics/)
 

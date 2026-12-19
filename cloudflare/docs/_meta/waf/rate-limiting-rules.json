@@ -3,8 +3,5 @@
   "file": "waf/rate-limiting-rules.md",
   "title": "Rate limiting rules \u00b7 Cloudflare Web Application Firewall (WAF) docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:16:45.378432+00:00",
-  "html_len": 154341,
-  "md_len": 10487,
-  "depth": 0
+  "fetched_at": "2026-12-19T07:36:53.161917+00:00"
 }

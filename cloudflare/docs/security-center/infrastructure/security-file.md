@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security-center/infrastructure/security-file/
 title: Set up your security.txt file \u00b7 Cloudflare Security Center docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:12.802016+00:00
+fetched_at: 2026-12-19T07:36:54.313984+00:00
 ---
 
 # Set up your security.txt file · Cloudflare Security Center docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:12.802016+00:00
 
 # Set up your security.txt file
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin Cloudflare CLI (cf) API TerraformCreate or update your security.txt fileStop serving or delete your security.txt fileFile fields
 
@@ -42,7 +42,7 @@ Replace `$ZONE_ID` with your [zone ID](https://developers.cloudflare.com/fundame
 
 ### Terraform
 
-[Set up the Cloudflare Terraform provider](https://developers.cloudflare.com/terraform/tutorial/initialize-terraform/) with an API token that has **Zone Settings Write** permission for your zone.
+[Set up the Cloudflare Terraform provider](https://developers.cloudflare.com/terraform/get-started/set-up-the-provider/) with an API token that has **Zone Settings Write** permission for your zone.
 
 ## Create or update your security.txt file
 

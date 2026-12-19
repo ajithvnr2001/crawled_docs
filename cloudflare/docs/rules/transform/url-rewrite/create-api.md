@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/transform/url-rewrite/create-api/
 title: Create a URL rewrite rule via API \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:58.349535+00:00
+fetched_at: 2026-12-19T07:36:54.225785+00:00
 ---
 
 # Create a URL rewrite rule via API · Cloudflare Rules docs
@@ -22,13 +22,13 @@ fetched_at: 2026-10-08T07:14:58.349535+00:00
 
 # Create a URL rewrite rule via API
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/transform/url-rewrite/create-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasic rule settingsProcedureExample requestsRequired API token permissions
 
 Use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/rulesets-api/) to create URL Rewrite Rules via API. Refer to the [Rules examples gallery](https://developers.cloudflare.com/rules/transform/examples/?operation=Rewrite+URL) for common use cases.
 
-If you are using Terraform, refer to [Transform Rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/transform-rules/#create-a-url-rewrite-rule).
+If you are using Terraform, refer to [Transform Rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/rules/transform-rules/#create-a-url-rewrite-rule).
 
 ## Basic rule settings
 
@@ -67,7 +67,10 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Account Custom Error Rules Write`
   * `Response Compression Write`
+  * `Account Custom Pages Write`
+  * `Custom Pages Write`
   * `Config Settings Write`
   * `Dynamic URL Redirects Write`
   * `Cache Settings Write`
@@ -86,7 +89,6 @@ At least one of the following [token permissions](https://developers.cloudflare.
   * `Zone WAF Write`
   * `Account WAF Write`
   * `Account Rulesets Write`
-  * `Logs Write`
   * `Logs Write`
 
 Update a zone rulesetbash
@@ -158,7 +160,10 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Account Custom Error Rules Write`
   * `Response Compression Write`
+  * `Account Custom Pages Write`
+  * `Custom Pages Write`
   * `Config Settings Write`
   * `Dynamic URL Redirects Write`
   * `Cache Settings Write`
@@ -177,7 +182,6 @@ At least one of the following [token permissions](https://developers.cloudflare.
   * `Zone WAF Write`
   * `Account WAF Write`
   * `Account Rulesets Write`
-  * `Logs Write`
   * `Logs Write`
 
 Update a zone rulesetbash
@@ -252,7 +256,7 @@ The API token used in API requests to manage URL Rewrite Rules must have at leas
 
 
 
-[PreviousCreate a rule in the dashboard](https://developers.cloudflare.com/rules/transform/url-rewrite/create-dashboard/)[NextCreate a rule using Terraform ↗︎](https://developers.cloudflare.com/terraform/additional-configurations/transform-rules/#create-a-url-rewrite-rule)
+[PreviousCreate a rule in the dashboard](https://developers.cloudflare.com/rules/transform/url-rewrite/create-dashboard/)[NextCreate a rule using Terraform ↗︎](https://developers.cloudflare.com/terraform/examples-by-product/rules/transform-rules/#create-a-url-rewrite-rule)
 
 Was this helpful?
 

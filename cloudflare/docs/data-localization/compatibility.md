@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/compatibility/
 title: Cloudflare product compatibility \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:47.074775+00:00
+fetched_at: 2026-12-19T07:36:48.817862+00:00
 ---
 
 # Cloudflare product compatibility · Cloudflare Data Localization Suite docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-15T21:23:47.074775+00:00
 
 # Product compatibility
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewApplication PerformanceApplication SecurityDeveloper PlatformNetwork ServicesPlatformZero Trust
 
@@ -228,7 +228,7 @@ With CMB set to EU, the Zone Dashboard **Caching** > **Tiered Cache** > **Smart 
 
   42. DLP is part of Gateway HTTP, however, [DLP detection entries](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/) are not available outside US region when using Customer Metadata Boundary. ↩
 
-  43. You can [bring your own certificate ↗︎](https://blog.cloudflare.com/bring-your-certificates-cloudflare-gateway/) to Gateway but these cannot yet be restricted to a specific region. ↩
+  43. Gateway supports Geo Key Manager for both Cloudflare-managed and customer-managed Gateway CA certificates when [Regional Services](https://developers.cloudflare.com/data-localization/regional-services/) is configured for Cloudflare One. Regional Services is part of the [Cloudflare Data Localization Suite (DLS)](https://developers.cloudflare.com/data-localization/). Each processing region where TLS inspection is enabled requires its own Gateway certificate, and a certificate assigned to one region cannot be selected for another. Configure regional Gateway certificates in Cloudflare One. No separate Geo Key Manager setup is required. Refer to [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/). ↩
 
   44. Gateway HTTP (web traffic filtering) supports Regional Services. Gateway DNS (domain name filtering) does not yet support regionalization.   
 ICMP proxy (forwarding network diagnostic traffic like ping) and Mesh proxy are not available to Regional Services users. [File Sandboxing](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/) (an add-on that quarantines and scans suspicious files in an isolated environment) is incompatible with DLS. ↩

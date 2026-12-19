@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/faq/
 title: SSL/TLS FAQ \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-10T14:39:26.291965+00:00
+fetched_at: 2026-12-19T07:36:55.746442+00:00
 ---
 
 # SSL/TLS FAQ · Cloudflare SSL/TLS docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-10T14:39:26.291965+00:00
 
 # SSL/TLS FAQ
 
-Last updated Oct 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewGeneral Does Cloudflare issue both RSA and ECDSA certificates? Are Cloudflare SSL certificates shared? If I have multiple Cloudflare certificates, which one is used? Why do I see a Cloudflare certificate when an SSL certificate is installed at my website?Certificate authorities (CAs) Which certificate authorities does Cloudflare use? Are there any CA limitations I should know about? I do not want to use the CAs that Cloudflare partners with. What can I do? I am missing the CAs that Cloudflare uses in my trust store. What should I do?CAA records What is CAA and how can I create one? How does Cloudflare evaluate CAA records? What are the dangers of setting CAA records? What CAA records do I need to allow issuance from Cloudflare CAs?Universal SSL I am using Universal SSL and I would like to use a different CA. How can I do that? Does Cloudflare issue both RSA and ECDSA certificates for Universal certificates? RSA certificate missing after upgrading from Free to a paid plan
+OverviewGeneral Does Cloudflare issue both RSA and ECDSA certificates? Are Cloudflare SSL certificates shared? If I have multiple Cloudflare certificates, which one is used? Why do I see a Cloudflare certificate when an SSL certificate is installed at my website?Certificate authorities (CAs) Which certificate authorities does Cloudflare use? Are there any CA limitations I should know about? I do not want to use the CAs that Cloudflare partners with. What can I do? I am missing the CAs that Cloudflare uses in my trust store. What should I do?CAA records What is CAA and how can I create one? How does Cloudflare evaluate CAA records? What are the dangers of setting CAA records? What CAA records do I need to allow issuance from Cloudflare CAs?Universal SSL I am using Universal SSL and I would like to use a different CA. How can I do that? Does Cloudflare issue both RSA and ECDSA certificates for Universal certificates? RSA certificate missing after upgrading from Free to a paid plan Will my _acme-challenge CNAME record conflict with Cloudflare's automatic certificate-validation TXT records?
 
 Refer to this page for frequently asked questions about Cloudflare SSL/TLS certificate offerings and the CAs that Cloudflare partners with.
 
@@ -118,6 +118,29 @@ If you need an RSA certificate before the next renewal, you can:
 
 
 For more details, refer to [Certificate type](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/#certificate-type).
+
+### Will my `_acme-challenge` `CNAME` record conflict with Cloudflare's automatic certificate-validation `TXT` records?
+
+No. When Cloudflare performs [DNS-01 validation ↗︎](https://www.rfc-editor.org/rfc/rfc8555#section-8.4) for a Universal SSL certificate, it may temporarily add `TXT` records at `_acme-challenge.<YOUR_DOMAIN>`. If you have configured a `CNAME` record at that hostname to delegate validation to another provider, Cloudflare automatically combines both sets of validation records when answering `TXT` queries.
+
+The certificate authority can access both:
+
+  * The temporary `TXT` records added by Cloudflare.
+  * The `TXT` records published at your `CNAME` target.
+
+
+
+For example, if your `CNAME` target contains `provider-token` and Cloudflare adds `cloudflare-token`, a `TXT` query for `_acme-challenge.example.com` returns the equivalent of:
+    
+    
+    _acme-challenge.example.com. TXT "cloudflare-token"
+    _acme-challenge.example.com. TXT "provider-token"
+
+Cloudflare does not return the `CNAME` record alongside these `TXT` records and removes duplicate records.
+
+You do not need to enable `CNAME` flattening or change your existing DNS configuration. Cloudflare combines the records dynamically when answering the query. It does not modify your `CNAME` record or the records at its target.
+
+This behavior applies specifically to external `TXT` queries for `_acme-challenge` hostnames. It does not change `CNAME` handling for other record types or hostnames.
 
 [PreviousMixed content errors](https://developers.cloudflare.com/ssl/troubleshooting/mixed-content-errors/)[NextChangelog](https://developers.cloudflare.com/ssl/changelog/)
 

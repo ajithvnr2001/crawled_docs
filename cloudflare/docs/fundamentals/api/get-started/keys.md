@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/api/get-started/keys/
 title: Get Global API key (legacy) \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-14T06:59:23.941446+00:00
+fetched_at: 2026-12-19T07:36:47.449463+00:00
 ---
 
 # Get Global API key (legacy) · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Cloudflare's API
 
 # Get Global API key (legacy)
 
-Last updated Oct 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLimitationsView your Global API keyChange your Global API key
 
@@ -55,10 +55,10 @@ For these reasons, Global API key is not recommended for new customers. Current 
 
 To retrieve your Global API key:
 
-  1. In the Cloudflare dashboard, go to **My Profile** > **API Tokens**.
+  1. In the Cloudflare dashboard, select your profile icon in the top-right corner > **Settings**. In the settings window, go to **User settings** > **API credentials** > **API keys**.
 
-[ Go to **API Tokens** ↗ ](https://dash.cloudflare.com/profile/api-tokens)
-  2. In the **API Keys** section, click `View` button of **Global API Key**.
+[ Go to **API keys** ↗ ](https://dash.cloudflare.com/?to=/:account/settings/profile/api-keys)
+  2. Next to **Global API Key** , select **View**.
 
 
 
@@ -67,14 +67,12 @@ To retrieve your Global API key:
 
 If your API key might be compromised, change your API key:
 
-  1. Log in to the Cloudflare dashboard.
+  1. In the Cloudflare dashboard, select your profile icon in the top-right corner > **Settings**. In the settings window, go to **User settings** > **API credentials** > **API keys**.
 
-[ Go to **Account home** ↗ ](https://dash.cloudflare.com/?to=/:account/home)
-  2. Go to **My Profile** > **API Tokens**.
+[ Go to **API keys** ↗ ](https://dash.cloudflare.com/?to=/:account/settings/profile/api-keys)
+  2. Find your key.
 
-  3. In the **API Keys** section, find your key.
-
-  4. Select **Change**.
+  3. Select **Change**.
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/clientless-access/terraform/publish-apps-with-terraform/
 title: Publish applications with Terraform \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:45.656394+00:00
+fetched_at: 2026-12-19T07:36:54.711215+00:00
 ---
 
 # Publish applications with Terraform · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Clientless Access
 
 # Publish applications with Terraform
 
-Last updated Jun 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/clientless-access/terraform/publish-apps-with-terraform/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Terraform configuration directory2\. Declare providers and variables3\. Configure Cloudflare resources Add published application to Cloudflare Tunnel Create an Access application Create an Access policy4\. Deploy Terraform
 
@@ -101,7 +101,7 @@ Find the Tunnel ID
 
 Caution
 
-To prevent accidentally exposing your Cloudflare credentials, do not save this file in your version control system. Learn more about [tracking a Terraform configuration](https://developers.cloudflare.com/terraform/tutorial/track-history/).
+To prevent accidentally exposing your Cloudflare credentials, do not save this file in your version control system. Learn more about [storing credentials safely](https://developers.cloudflare.com/terraform/get-started/create-api-tokens/#store-credentials-safely).
 
 ## 3\. Configure Cloudflare resources
 

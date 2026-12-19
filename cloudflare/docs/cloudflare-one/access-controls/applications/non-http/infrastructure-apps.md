@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/
 title: Add an infrastructure application \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:05.370059+00:00
+fetched_at: 2026-12-19T07:36:50.589992+00:00
 ---
 
 # Add an infrastructure application · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-07T11:11:05.370059+00:00
 
 # Add an infrastructure application
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Add a target Tag targets Filter and sort targets by tag2\. Add an infrastructure application3\. (Recommended) Modify order of precedence in Gateway4\. (Optional) Require independent MFA5\. Configure the server6\. Connect as a user Connect to different VNET Display available targetsRevoke a user's sessionTag targetsGranular target permissionsTarget criteria Operators Legacy formatInfrastructure policy selectors
+OverviewPrerequisites1\. Add a target Tag targets Filter and sort targets by tag2\. Add an infrastructure application3\. (Recommended) Modify order of precedence in Gateway4\. (Optional) Require independent MFA5\. Configure the server6\. Connect as a user Connect to different VNET Display available targetsRevoke a user's sessionTarget types Supported connection methods IP targets Hostname targets  Manage targetsTag targetsGranular target permissionsTarget criteria Operators Legacy formatInfrastructure policy selectors
 
 Feature availability
 
@@ -47,7 +47,7 @@ ChromeOS | ✅
   
 Access for Infrastructure gives you granular control over how users access individual servers, clusters, or databases. You can configure how users authenticate to the resource and control the ports, protocols, and usernames they can use.
 
-You can also organize targets with tags and define applications that match targets by hostname, tag, or both. Access logs and command logs help you audit access and support compliance workflows.
+Users can connect to each target by its IP address or by its hostname. For the differences, refer to Target types. You can organize targets with tags and define applications that match targets by hostname, tag, or both. Access logs and command logs help you audit access and support compliance workflows.
 
 Note
 
@@ -62,35 +62,47 @@ Access for Infrastructure currently supports [SSH](https://developers.cloudflare
 
 ## 1\. Add a target
 
-A target represents a single resource in your infrastructure (such as a server, Kubernetes cluster, database, or container) that users will connect to through Cloudflare.
+A target represents a single resource in your infrastructure (such as a server, Kubernetes cluster, database, or container) that users connect to through Cloudflare.
+
+Users can connect to a target by its IP address or by its hostname. To choose between them, refer to [Target types](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-types).
 
 Targets are protocol-agnostic, meaning that you do not need to define a new target for each protocol that runs on the server. To create a new target: 
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Targets**.
-  2. Select **Add a target**.
-  3. In **Target hostname** , enter a user-friendly name for the target. We recommend using the server hostname, for example `production-server`. The target hostname does not need to be unique and can be reused for multiple targets. Hostnames are used to define the targets secured by an Access application; they are not used for DNS address resolution. 
+  2. Select **Add target**.
+  3. Choose the target type: 
+     * **Hostname** (beta): Users connect to the server by name, such as `ssh.internal.local`. The target keeps working when the server's IP address changes.
+     * **IP** : Users connect to the server by its IP address.
+  4. In **Hostname** , enter the name of the target: 
+     * For a hostname target, enter the exact hostname that users connect to, for example `ssh.internal.local`. The hostname must be in [standard form](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form) and unique among the hostname targets in your account.
 
-Hostname format restrictions
+     * For an IP target, enter a label that Access applications use to select the target. We recommend the server's hostname, for example `production-server`. The label does not need to be unique and is not used for DNS resolution.
 
-     * Case insensitive
-     * Contain no more than 253 characters
-     * Contain only alphanumeric characters, `-`, or `.` (no spaces allowed)
-     * Start and end with an alphanumeric character
-  4. In **IP addresses** , enter the IPv4 and/or IPv6 address of the target resource. The dropdown menu will not populate until you type in the full IP address. 
+Hostname format restrictions for IP targets
 
-Note
+       * Case insensitive
+       * Contain no more than 253 characters
+       * Contain only alphanumeric characters, `-`, or `.` (no spaces allowed)
+       * Start and end with an alphanumeric character
+  5. Configure routing or IP addresses: 
+     * For a hostname target, choose the hostname route that carries its traffic. If a route already covers the hostname, the dashboard selects it. To give the hostname its own route instead, select **Create an exact route** and choose a Cloudflare Tunnel or Mesh node. If no route covers the hostname, you must create an exact route.
 
-If the target IP does not appear in the dropdown, go to **Networking** > **Routes** and confirm that the IP routes through Cloudflare Tunnel.
+     * For an IP target, enter the IPv4 or IPv6 address, or both, in **IP addresses**. The dropdown menu populates after you type the full IP address. Select the IP address and the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. No other target can use the same IP address and virtual network pair.
 
-  5. In the dropdown menu, select the IP address and [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. This IP address and virtual network pairing is now assigned to this target and cannot be reused in another target by design.
+If the IP address does not appear in the dropdown, go to **Networking** > **Routes** and confirm that a route covers it.
+
   6. (Optional) In **Tags** , add key-value tags to organize your target. For example, use `environment`, `team`, or `region` to group targets and match them later in [target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria). Each tag key can only appear once on a target. For example, a single target can have `environment:production` or `environment:staging`, but not both.
   7. Select **Add target**.
 
 
 
+If Cloudflare saves the target but cannot create the exact route, the dashboard shows the error. Select **Retry route** to try again.
+
 Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
 
-Create the target with [`cf zero-trust access targets create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-create):
+`cf` cannot create hostname targets yet. To create a hostname target, use the dashboard or the API.
+
+Create an IP target with [`cf zero-trust access targets create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-create):
     
     
     cf zero-trust access targets create \
@@ -99,16 +111,18 @@ Create the target with [`cf zero-trust access targets create`](https://developer
       --ip-ipv4-virtual-network-id <VIRTUAL_NETWORK_ID> \
       --tags '{"environment":"production","team":"platform"}'
 
-  * `--hostname`: The **Target hostname**. Hostnames do not need to be unique and are not used for DNS resolution.
+  * `--hostname`: The label for the IP target. It does not need to be unique and is not used for DNS resolution.
   * `--ip-ipv4-ip-addr` and `--ip-ipv6-ip-addr`: The IPv4 and IPv6 addresses of the target. Pass at least one.
   * `--ip-ipv4-virtual-network-id` and `--ip-ipv6-virtual-network-id`: (Optional) The [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. If you omit these options, the target uses your default virtual network.
   * `--tags`: (Optional) Key-value tags for the target. Each key can only appear once on a target.
 
 
 
-To add many targets at once, pass a JSON array of targets to `cf zero-trust access targets bulk-create --body @targets.json`.
+To add many targets at once, pass a JSON array of targets to `cf zero-trust access targets bulk-create --body "$(cat targets.json)"`.
 
-Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
+Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint.
+
+To create an IP target:
 
 Required API token permissions
 
@@ -139,6 +153,22 @@ Create new targetbash
     				"team": "platform"
     		}
     	}'
+
+To create a hostname target, set `target_type` to `hostname` and send `hostname` without an `ip` field. If you omit `target_type`, it defaults to `ip`.
+    
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/infrastructure/targets" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"target_type": "hostname",
+    		"hostname": "ssh.internal.local",
+    		"tags": {
+    				"environment": "production"
+    		}
+    	}'
+
+Creating a hostname target does not create a route. If no route covers the hostname, [create an exact hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#create-a-hostname-route) for it so that you do not unintentionally expose subdomains under the hostname.
 
 The `tags` field is optional. Use [Resource Tagging](https://developers.cloudflare.com/resource-tagging/) to manage tags. Each key can only appear once per target.
 
@@ -248,6 +278,7 @@ Access for Infrastructure only supports assigning one protocol per port. You can
 
      * **SSH user** : Enter the UNIX usernames that users can log in as (for example, `root` or `ec2-user`).
      * **Allow users to log in as their email alias** : (Optional) When selected, users who match your policy definition will be able to access the target using their lowercased email address prefix. For example, `Jdoe@company.com` could log in as `jdoe`.
+     * **Allowed SSH actions** : Choose what users can do after they connect: **Interactive shell** , **Remote command execution** , **SFTP** , and **Port forwarding**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
 
 Note
 
@@ -289,7 +320,13 @@ infra-app.jsonjson
          			"connection_rules": {
          				"ssh": {
          					"usernames": ["root", "ec2-user"],
-         					"allow_email_alias": false
+         					"allow_email_alias": false,
+         					"capabilities": {
+         						"shell": true,
+         						"exec": true,
+         						"sftp": false,
+         						"local_port_forwarding": false
+         					}
          				}
          			}
          		}
@@ -299,9 +336,10 @@ infra-app.jsonjson
      * `target_criteria`: The targets that the application covers, and the **Protocol** and **Port** used to connect. Match targets by hostname, tag, or both with `include`, `require`, and `exclude`. To cover more than one port, add another entry. For details, refer to [Target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria).
      * `connection_rules.ssh.usernames`: The **SSH user** names that users can log in as.
      * `connection_rules.ssh.allow_email_alias`: Corresponds to **Allow users to log in as their email alias**.
+     * `connection_rules.ssh.capabilities`: Corresponds to **Allowed SSH actions**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
   2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
          
-         cf zero-trust access applications create --body @infra-app.json
+         cf zero-trust access applications create --body "$(cat infra-app.json)"
 
 
 
@@ -314,7 +352,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access App Admin`
   * `Access: Apps Write`
   * `Zero Trust Write`
   * `Access: Apps and Policies Write`
@@ -378,7 +415,13 @@ Add an Access applicationbash
     										"usernames": [
     												"root",
     												"ec2-user"
-    										]
+    										],
+    										"capabilities": {
+    												"shell": true,
+    												"exec": true,
+    												"sftp": false,
+    												"local_port_forwarding": false
+    										}
     								}
     						}
     				}
@@ -480,7 +523,20 @@ For SSH, this includes trusting the Cloudflare SSH CA and, if your server restri
 
 ## 6\. Connect as a user
 
-Users connect to the target's IP address using their preferred client software. The user must be logged into the Cloudflare One Client on their device, but no other system configuration is required. You can optionally configure a [private DNS resolver](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/) to allow connections to the target's private hostname.
+Users connect to targets with their preferred client software while logged in to the Cloudflare One Client. No other system configuration is required.
+
+  * For an IP target, users connect to the target's IP address.
+
+  * For a hostname target, users connect to the target's hostname. For example:
+        
+        ssh alice@ssh.internal.local
+
+
+
+
+When a connection matches a target that is covered by an application's target criteria, the user must pass that application's policies, or Access denies the connection.
+
+For browser-based RDP, users connect without the Cloudflare One Client. Refer to [Connect as a user](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/rdp/rdp-browser/#6-connect-as-a-user) in the RDP guide.
 
 ### Connect to different VNET
 
@@ -509,26 +565,118 @@ Users can use `warp-cli` to display a list of targets they can access. On the de
     warp-cli target list
     
     
-    ╭──────────────────────────────────────┬──────────┬───────┬───────────────────────┬──────────────────────┬────────────╮
-    │ Target ID                            │ Protocol │ Port  │ Attributes            │ IP (Virtual Network) │ Usernames  │
-    ├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ SSH      │ 22    │ hostname: do-target   │ 10.116.0.3 (a1net)   │ alice      │
-    ├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ SSH      │ 23    │ hostname: do-target   │ 10.116.0.3 (a1net)   │ root       │
-    ├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-    │ 01943cff-6130-7989-8bff-cbc02b59a2b1 │ SSH      │ 80    │ hostname: az-target   │ 172.16.0.0 (b1net)   │ alice, bob │
-    ╰──────────────────────────────────────┴──────────┴───────┴───────────────────────┴──────────────────────┴────────────╯
+    ╭──────────────────────────────────────┬────────────────────┬──────────┬──────┬───────────┬──────────────────────┬────────────┬──────────────────╮
+    │ Target ID                            │ Hostname           │ Protocol │ Port │ Tags      │ IP (Virtual Network) │ Usernames  │ Temporary Access │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ do-target          │ SSH      │ 22   │           │ 10.116.0.3 (a1net)   │ alice      │ False            │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ do-target          │ SSH      │ 23   │           │ 10.116.0.3 (a1net)   │ root       │ False            │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 01943cff-6130-7989-8bff-cbc02b59a2b1 │ az-target          │ SSH      │ 80   │           │ 172.16.0.0 (b1net)   │ alice, bob │ False            │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b │ ssh.internal.local │ SSH      │ 22   │ env: prod │                      │ alice      │ False            │
+    ╰──────────────────────────────────────┴────────────────────┴──────────┴──────┴───────────┴──────────────────────┴────────────┴──────────────────╯
+
+For a hostname target, such as `ssh.internal.local` in the example, the **Hostname** column shows the hostname users connect to and the **IP (Virtual Network)** column is empty.
 
 You can optionally add flags to filter the output. For example:
     
     
-    warp-cli target list --attribute hostname=do-target --username root
+    warp-cli target list --hostname do-target --username root
 
 To view all available filters, type `warp-cli target list --help`.
 
 ## Revoke a user's session
 
 To revoke a user's access to all infrastructure targets, you can either [revoke the user from Zero Trust](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) or revoke their device. Cloudflare does not currently support revoking a user's session for a specific target.
+
+## Target types
+
+Each target is either an IP target or a hostname target. The type decides how users connect to the target and how Cloudflare reaches it:
+
+| IP target | Hostname target (beta)  
+---|---|---  
+Users connect to | The target's IP address | The target's hostname, such as `ssh.internal.local`  
+**Hostname** field | A label that applications use to select targets. Not used for DNS. | The hostname users connect to  
+**Hostname** must be unique | No | Yes, among hostname targets in your account  
+Reached through | A CIDR route that covers the IP address | A hostname route that covers the hostname  
+When the IP address changes | Update the target | No change to the target  
+  
+Applications select both types the same way, by the **Hostname** field, by tag, or both. For details, refer to Target criteria.
+
+### Supported connection methods
+
+Connection method | Target types | Cloudflare One Client required | Client mode (when required)  
+---|---|---|---  
+[SSH with Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/) | IP, Hostname (beta) | Yes | Traffic and DNS mode (or Traffic only mode for IP targets)  
+[Browser-based RDP](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/rdp/rdp-browser/) | IP, Hostname (beta) | No | Not applicable  
+  
+### IP targets
+
+An IP target identifies a server by its IPv4 address, IPv6 address, or both, paired with a [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/). Each IP address and virtual network pair can belong to only one target. IP targets fit servers with stable IP addresses, reached through a [CIDR route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#add-a-cidr-route).
+
+### Hostname targets Beta
+
+A hostname target fits infrastructure that changes often, such as autoscaling groups or servers that are regularly replaced or re-provisioned. When the server's IP address changes, update its DNS record instead of the target.
+
+#### How hostname targets work
+
+A hostname target works together with a hostname route:
+
+  * The **target** decides which Access applications and policies apply to a connection.
+  * The [**hostname route**](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#add-a-hostname-route) makes the hostname reachable and picks the Cloudflare Tunnel or Mesh node that carries its traffic.
+
+
+
+A hostname target does not contain a route, and creating one does not create a route, in the same way that an IP target relies on a separate CIDR route.
+
+When a user connects, Gateway answers the device's DNS query with an initial resolved IP. Cloudflare then resolves the hostname to the server's current private IP address through the DNS resolver on the host running `cloudflared` or the Mesh node, or through a Gateway resolver policy. For setup, refer to [Configure DNS resolution](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/#2-configure-dns-resolution).
+
+#### Routes and hostname targets
+
+Any hostname route that covers the target's hostname can carry its traffic. For example, suppose you have a suffix route on `internal.local` and a hostname target for `ssh.internal.local`:
+
+  * Connections to `ssh.internal.local` use the suffix route, and the target's application policies apply. You do not need a separate route.
+  * Connections to `db.internal.local` also use the suffix route, but the `ssh.internal.local` target does not match them.
+
+
+
+To route only the target's hostname, use an [exact route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#match-types).
+
+If no route covers the hostname, Cloudflare still saves the target, and applications can select it in target criteria. Users cannot reach it until you add a route.
+
+To see which route reaches a target, check the **Route** and **Connector** columns on the **Targets** page. For a hostname target, **Route** shows the covering route and its match type, such as `exact: ssh.internal.local` or `suffix: internal.local`. If no route covers the target, **Route** shows **No matching route**. To add one, open the target and select **Create exact route**.
+
+#### Other paths to the server
+
+Caution
+
+Access applies a hostname target only to connections made by its exact hostname. Connections to the server's IP address never match a hostname target.
+
+If the server's IP address is also reachable, for example through a CIDR route, a connection to that IP address is regular private network traffic. Gateway evaluates it against your network policies and allows it unless a policy blocks it. The **Access Infrastructure Target** policy from step 3 does not match it. The same happens when a device resolves the hostname outside Gateway, for example through [Local Domain Fallback](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/local-domains/).
+
+To control this path, do one of the following:
+
+  * Create an IP target for the server, so that application policies also apply to connections by IP address.
+  * Remove the CIDR route, if nothing else needs it.
+
+
+
+Avoid using a Gateway [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) to block the server's IP address. Gateway evaluates network policies against the private IP address even for connections by hostname, so the policy also blocks users who connect by hostname.
+
+#### Hostname format
+
+A hostname target must be in [standard form](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form). Cloudflare rejects a hostname that is not in standard form, and the dashboard suggests a corrected version.
+
+### Manage targets
+
+Changes to a target apply to new connections only. Existing connections continue until they close.
+
+  * **Change a target's type** : You cannot change the type of an existing target. To convert an IP target, create the hostname target first, then delete the IP target. Applications keep matching the server the whole time.
+  * **Rename a target** : Renaming a target does not update existing application target criteria. Applications that matched the old hostname stop matching the target until you update their target criteria to include the new hostname. Routes do not change.
+  * **Delete a target** : Deleting a target does not delete or change routes, because one route can serve several targets. To delete a route, use the [**Routes** page](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/), the tunnel's **Routes** tab, or the Mesh node detail page.
+
+
 
 ## Tag targets
 
@@ -575,6 +723,8 @@ Update targetbash
     		}
     	}'
 
+To update a hostname target, include `target_type: "hostname"` and `hostname`, and leave out `ip`.
+
 Each target supports one value per tag key. For more information on managing tags, refer to [Resource Tagging](https://developers.cloudflare.com/resource-tagging/how-to/manage-tags/).
 
 ## Granular target permissions
@@ -585,7 +735,7 @@ This is useful for organizations that want to give teams visibility into their o
 
 ## Target criteria
 
-Use target criteria to define which targets an infrastructure application covers. Each target criteria entry includes a protocol, a port, and selectors that match targets by hostname, tag, or both.
+Use target criteria to define which targets an infrastructure application (or a self-hosted application that uses target criteria) covers. Each entry includes a protocol, a port, and selectors that match IP and hostname targets by hostname, tag, or both. Existing target criteria match hostname targets without changes.
 
 The `target_attributes` selector only supports `hostname` in both the legacy and operator-based formats. Cloudflare rejects any other `target_attributes` key.
 

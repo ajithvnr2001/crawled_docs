@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/tutorials/postman/
 title: Postman \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:49.318516+00:00
+fetched_at: 2026-12-19T07:36:47.169087+00:00
 ---
 
 # Postman · Cloudflare R2 docs
@@ -20,7 +20,7 @@ fetched_at: 2026-10-08T07:12:49.318516+00:00
 
 Learn how to configure Postman to interact with R2.
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/tutorials/postman/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Purchase R22\. Explore R2 in Postman3\. Configure your R2 credentials4\. Create a bucket5\. Add an object6\. Get an object
 
@@ -119,7 +119,7 @@ After a few seconds, you should receive a `200 OK` response.
 
 ## 6\. Get an object
 
-It only takes a few more more clicks to download our cat friend using the `GetObject` request.
+It only takes a few more clicks to download our cat friend using the `GetObject` request.
 
   1. Select the **Cloudflare R2** folder dropdown arrow > **Objects** folder dropdown arrow > **`GET`GetObject**.
   2. Select **Send**.

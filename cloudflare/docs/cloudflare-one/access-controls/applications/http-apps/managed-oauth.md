@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/
 title: Managed OAuth \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:19.715914+00:00
+fetched_at: 2026-12-19T07:36:51.572274+00:00
 ---
 
 # Managed OAuth · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-04T08:48:19.715914+00:00
 
 # Managed OAuth
 
-Last updated Nov 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisitesEnable managed OAuth on a self-hosted applicationEnable managed OAuth on an MCP server applicationEnable managed OAuth on an MCP server portalManaged OAuth settingsAuthorization flow Token format Multi-domain applicationsManaged OAuth vs service tokens
+OverviewPrerequisitesEnable managed OAuth on a self-hosted applicationEnable managed OAuth on an MCP server applicationEnable managed OAuth on an MCP server portalManaged OAuth settingsAuthorization flow Token format Multi-domain applicationsDevice authorization grant Enable the device flow Use the device flow in a clientManaged OAuth vs service tokens
 
 When you protect an application with Cloudflare Access, by default non-browser clients — such as CLIs, AI agents, SDKs, and scripts — cannot complete the browser-based login redirect. They receive a `302` redirect with no usable token or authorization endpoint.
 
@@ -56,6 +56,10 @@ If you run your own OAuth server behind an Access application and rely on your o
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Access: Apps Read`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
      * `Access: Apps and Policies Read`
 Get an Access applicationbash
@@ -69,6 +73,8 @@ Get an Access applicationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
 Update an Access applicationbash
     
@@ -105,6 +111,10 @@ Do not enable Managed OAuth for third-party MCP server code that already handles
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Access: Apps Read`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
      * `Access: Apps and Policies Read`
 Get an Access applicationbash
@@ -118,6 +128,8 @@ Get an Access applicationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
 Update an Access applicationbash
     
@@ -152,6 +164,10 @@ Managed OAuth is available on [MCP server portals](https://developers.cloudflare
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Access: Apps Read`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
      * `Access: Apps and Policies Read`
 Get an Access applicationbash
@@ -165,6 +181,8 @@ Get an Access applicationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
 Update an Access applicationbash
     
@@ -221,6 +239,10 @@ Access token lifetime | `grant.access_token_lifetime`
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Access: Apps Read`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
      * `Access: Apps and Policies Read`
 Get an Access applicationbash
@@ -234,6 +256,8 @@ Get an Access applicationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Apps Write`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
 Update an Access applicationbash
     
@@ -273,7 +297,7 @@ The authorization flow proceeds as follows:
 
 This endpoint conforms to [RFC 8414 ↗︎](https://datatracker.ietf.org/doc/html/rfc8414) and [RFC 9728 ↗︎](https://datatracker.ietf.org/doc/html/rfc9728) and returns the authorization and token endpoint URLs for the application.
 
-  2. The client initiates an authorization code flow. It opens the user's browser to the Access authorization endpoint, where the user logs in to their IdP as usual.
+  2. The client initiates an authorization code flow. It opens the user's browser to the Access authorization endpoint, where the user logs in to their IdP as usual. For supported clients that cannot receive a browser callback, use the device authorization grant instead.
 
   3. Access issues an OAuth access token to the client. The client uses this token in subsequent requests to the protected application.
 
@@ -297,6 +321,71 @@ This is useful when you have multiple internal services that share a common trus
 Note
 
 Consolidating domains into a single Access application means all domains share the same Access policies. If you need per-domain policy separation, use separate applications with the [Linked App Token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/linked-app-token/) pattern instead.
+
+## Device authorization grant
+
+Use the [OAuth 2.0 Device Authorization Grant (RFC 8628) ↗︎](https://www.rfc-editor.org/rfc/rfc8628) when a client cannot open a browser or receive a callback. For example, a command-line tool running over SSH can show a short code that the user approves in a browser on another device. This flow still requires a user. For unattended access, use service tokens.
+
+### Enable the device flow
+
+The device flow is off by default. You can turn it on for a self-hosted or MCP server application that uses Managed OAuth. MCP server portals and Access for SaaS applications do not support this flow.
+
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Applications**.
+  2. Open the application you want to edit and go to **Additional settings** > **OAuth**.
+  3. Turn on **Managed OAuth** if it is off, then turn on **Allow device authorization**.
+  4. Select **Save**.
+
+
+
+  1. Retrieve the existing application configuration with `GET /accounts/{account_id}/access/apps/{app_id}`.
+
+  2. Merge the following fields into the existing configuration. Keep the other application and OAuth settings.
+         
+         {
+           "oauth_configuration": {
+             "enabled": true,
+             "device_authorization": {
+               "enabled": true
+             }
+           }
+         }
+
+  3. Send the updated configuration in a `PUT` request to `/accounts/{account_id}/access/apps/{app_id}`.
+
+
+
+
+### Use the device flow in a client
+
+Use a registered OAuth client that supports RFC 8628 and [RFC 8707 resource indicators ↗︎](https://datatracker.ietf.org/doc/html/rfc8707). The examples use a public client with no client secret.
+
+  1. Read `device_authorization_endpoint` and `token_endpoint` from the OAuth authorization server metadata. The metadata advertises the grant for the organization, not each application. If the device authorization endpoint returns `unauthorized_client`, check that the device flow is enabled for the requested application.
+
+  2. Send a form-encoded request to `device_authorization_endpoint`. Set `resource` to the protected application URL.
+         
+         curl "$DEVICE_AUTHORIZATION_ENDPOINT" \
+           --data-urlencode "client_id=$CLIENT_ID" \
+           --data-urlencode "resource=https://app.example.com"
+
+  3. Show the user `verification_uri` and `user_code` from the response. If you offer `verification_uri_complete` as a link, still show the code so the user can compare it with the code on the consent page. Keep `device_code` private; the user does not need it.
+
+  4. The user opens the verification page, signs in to Access, and approves or denies the request. Access evaluates sign-in policies, including device posture and source IP, against the approving browser's device and network, not the machine running the client.
+
+  5. Poll `token_endpoint` with `device_code` from the response and the same client ID. Wait at least `interval` seconds before polling and between requests. Keep polling on `authorization_pending`. On `slow_down`, add five seconds to the interval and keep using the longer interval. Stop when the user denies the request or the code expires (`expires_in`).
+         
+         curl "$TOKEN_ENDPOINT" \
+           --data-urlencode "client_id=$CLIENT_ID" \
+           --data-urlencode "grant_type=urn:ietf:params:oauth:grant-type:device_code" \
+           --data-urlencode "device_code=$DEVICE_CODE"
+
+  6. After approval, use the returned `access_token` in the `Authorization: Bearer` header when calling the protected application.
+
+
+
+
+Caution
+
+Only approve sign-ins you started. Before approving, check that the code matches the one your client shows and that you recognize the client and application. Do not enter or approve a code someone else sends you.
 
 ## Managed OAuth vs service tokens
 

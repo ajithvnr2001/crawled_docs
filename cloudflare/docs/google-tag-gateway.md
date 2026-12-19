@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/google-tag-gateway/
 title: Google tag gateway for advertisers \u00b7 Google tag gateway for advertisers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-10T14:39:28.180536+00:00
+fetched_at: 2026-12-19T07:36:51.744060+00:00
 ---
 
 # Google tag gateway for advertisers · Google tag gateway for advertisers docs
@@ -16,9 +16,9 @@ fetched_at: 2026-10-10T14:39:28.180536+00:00
 
 # Google tag gateway for advertisers
 
-Last updated Oct 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPricingGet started Configure in Google Tag Manager Configure in the Cloudflare dashboardVerify your setupZone-level configuration Handle subdomain-specific logic with triggersRelated resources
+OverviewPricingGet started Configure in Google Tag Manager Configure in the Cloudflare dashboardVerify your setupZone-level configuration Turn off Google tag gateway for specific hostnames Handle subdomain-specific logic with triggersRelated resources
 
 Google tag gateway for advertisers allows website owners using Cloudflare as a CDN to get the most out of ad measurement tools with just a few clicks. It allows you to deploy Google scripts using your own domain, enhancing data privacy and improving signal measurement recovery. Unlike standard setups where tags are requested from a Google domain, Google tag gateway for advertisers loads the tag from your domain and sends measurement events to your domain, where they are forwarded to Google.
 
@@ -77,7 +77,20 @@ After a successful setup, the **Google tag gateway** screen in your Google tag s
 
 ## Zone-level configuration
 
-Google tag gateway for advertisers is configured at the zone level. When you enable it for a zone (for example, `example.com`), it applies to all hostnames and subdomains within that zone, including custom hostnames. Currently, it is not possible to enable or disable the feature for individual subdomains independently. [Configuration Rules](https://developers.cloudflare.com/rules/configuration-rules/) cannot be used to control or disable the tag injection on specific subdomains.
+Google tag gateway for advertisers is configured at the zone level. When you enable it for a zone (for example, `example.com`), it applies to all hostnames and subdomains within that zone, including custom hostnames.
+
+### Turn off Google tag gateway for specific hostnames
+
+To run Google tag gateway on some hostnames only, keep it enabled for the zone and create a [configuration rule](https://developers.cloudflare.com/rules/configuration-rules/) with the [Disable Google tag gateway](https://developers.cloudflare.com/rules/configuration-rules/settings/#disable-google-tag-gateway) setting for the hostnames where it should not run. For example, to run it only on `shop.example.com`:
+
+  * **When incoming requests match** : Custom filter expression 
+    * Using the Expression Editor: `(http.host ne "shop.example.com")`
+  * **Then the settings are** : 
+    * **Setting** : Disable Google tag gateway
+
+
+
+On matching requests, Google tag gateway does not inject the tag and does not proxy requests to the measurement path. If your own page code loads the Google tag from a hostname's measurement path, for example because you set up the first-party tag manually, keep Google tag gateway on for that hostname. Otherwise requests to that path go to your origin instead of Google, and the tags stop reporting.
 
 ### Handle subdomain-specific logic with triggers
 

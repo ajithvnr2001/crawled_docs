@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/managed-rules/deploy-api/
 title: Deploy a WAF managed ruleset via API for a zone \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:43.568486+00:00
+fetched_at: 2026-12-19T07:36:52.981468+00:00
 ---
 
 # Deploy a WAF managed ruleset via API for a zone · Cloudflare Web Application Firewall (WAF) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:43.568486+00:00
 
 # Deploy a WAF managed ruleset via API (zone)
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/managed-rules/deploy-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExampleNext stepsMore resources
 
@@ -28,7 +28,7 @@ Deploy WAF managed rulesets to the `http_request_firewall_managed` phase. Other 
 
 The [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/#available-managed-rulesets) page includes the IDs of the different WAF managed rulesets. You will need this information when deploying the rulesets via API.
 
-If you are using Terraform, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/).
+If you are using Terraform, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/).
 
 ## Example
 
@@ -150,7 +150,7 @@ For instructions on deploying a managed ruleset at the account level via API, re
 
 For more information on working with managed rulesets via API, refer to [Work with managed rulesets](https://developers.cloudflare.com/ruleset-engine/managed-rulesets/) in the Ruleset Engine documentation.
 
-[PreviousDeploy in the dashboard](https://developers.cloudflare.com/waf/managed-rules/deploy-zone-dashboard/)[NextDeploy using Terraform ↗︎](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/)
+[PreviousDeploy in the dashboard](https://developers.cloudflare.com/waf/managed-rules/deploy-zone-dashboard/)[NextDeploy using Terraform ↗︎](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/)
 
 Was this helpful?
 

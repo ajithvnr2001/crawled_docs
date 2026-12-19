@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/
 title: Application Library \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:27.823164+00:00
+fetched_at: 2026-12-19T07:36:52.481711+00:00
 ---
 
 # Application Library · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:27.823164+00:00
 
 # Application Library
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView application details Overview Findings Policies UsageReview applicationsApplication confidence scorecards Scoring methodology Automated scoring infrastructure
 
@@ -31,6 +31,8 @@ The App Library groups [Do Not Inspect applications](https://developers.cloudfla
 You can also [create custom applications](https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/custom-applications/) to identify internal services or applications that are not in the Cloudflare-managed catalog. Use custom applications in [DNS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/#application), [HTTP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#application), and [Network](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/#application) policies with the existing **Application** selector.
 
 To manage applications with the API or Terraform, refer to [Required API token permissions](https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/custom-applications/#required-api-token-permissions).
+
+To review third-party OAuth applications and their permissions, use the separate [Permission grants](https://developers.cloudflare.com/cloudflare-one/team-and-resources/permission-grants/) view.
 
 ## View application details
 

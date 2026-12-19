@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/
 title: Model aliases \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.945344+00:00
+fetched_at: 2026-12-19T07:36:51.109313+00:00
 ---
 
 # Model aliases · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:52.945344+00:00
 
 # Model aliases
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startCreate an aliasRouting algorithmCall an aliasConfigure an alias through the APILimits and errors
 
@@ -41,7 +41,7 @@ For conditional branches, percentage splits, or limits within a routing flow, us
 
   * [Create a gateway](https://developers.cloudflare.com/ai-gateway/get-started/) and turn on [authentication](https://developers.cloudflare.com/ai-gateway/configuration/authentication/).
   * Configure [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) or [store provider keys](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/) for the models you want to use.
-  * To call the REST API, create a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Account** > **Workers AI** > **Read** permission. This differs from the AI Gateway permissions used to manage aliases.
+  * Create a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the **AI Gateway Run** and **AI Gateway Edit** permissions. Run lets you call aliases through the REST API, and Edit lets you create and manage them.
 
 
 
@@ -121,7 +121,7 @@ To override the alias's routing preferences for one request, add `options.routin
 
 ## Configure an alias through the API
 
-Alias configuration uses `/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases` under the Cloudflare API's `/client/v4` prefix. These operations require AI Gateway permissions, rather than the Workers AI permission used for inference.
+Alias configuration uses `/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases` under the Cloudflare API's `/client/v4` prefix.
 
 Method | Path suffix | Operation  
 ---|---|---  

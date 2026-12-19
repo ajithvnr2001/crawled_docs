@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/reference/robots-txt/
 title: robots.txt and sitemaps \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:39.149326+00:00
+fetched_at: 2026-12-19T07:36:55.208058+00:00
 ---
 
 # robots.txt and sitemaps · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:39.149326+00:00
 
 # robots.txt and sitemaps
 
-Last updated Jun 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/reference/robots-txt/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIdentifying Browser Run requestsBest practices for robots.txt Reference your sitemap Set a crawl delayBlocking crawlers with robots.txt Block all bots from your entire site Block only the /crawl endpoint Block the /crawl endpoint on specific pathsBest practices for sitemaps Sitemap index files Caching headers RecommendationsRelated resources
 
@@ -83,6 +83,8 @@ robots.txttxt
     Sitemap: https://example.com/sitemap.xml
 
 The value is in seconds. A `crawl-delay` of 2 means the crawler waits two seconds between requests.
+
+Crawls of your own site with [`ownedZoneCrawl`](https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/#crawl-your-own-site-faster) ignore `crawl-delay`. This applies only to zones in the same Cloudflare account that runs the crawl.
 
 ## Blocking crawlers with robots.txt
 

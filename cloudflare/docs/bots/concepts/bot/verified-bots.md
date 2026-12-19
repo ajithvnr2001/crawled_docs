@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/bots/concepts/bot/verified-bots/
 title: Verified bots \u00b7 Cloudflare bot solutions docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:08.746144+00:00
+fetched_at: 2026-12-19T07:36:49.464167+00:00
 ---
 
 # Verified bots · Cloudflare bot solutions docs
@@ -22,9 +22,9 @@ Concepts
 
 # Verified bots
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewClassificationBecoming a Verified bot Track your submission Breach of policyLegacy categoriesAvailability
+OverviewClassificationBecoming a Verified bot Eligibility Bot documentation Track your submission Update an existing verified bot Breach of policyLegacy categoriesAvailability
 
 A Verified bot is a bot or agent that Cloudflare has confirmed is **transparent about who it is and what it does** : it represents itself honestly and does not abuse the access that honesty earns. Examples include search engine crawlers, monitoring services, and user-driven agents.
 
@@ -60,6 +60,7 @@ Ads Verification | Ad placement verification and ad fraud detection.
 Social / Link Preview | Link previews for social platforms and messaging apps.  
 Feed Fetching | RSS readers, podcast aggregators, and news feed bots.  
 Monitoring & Operations | Uptime monitoring, webhooks, and health checks.  
+Other | Behavior that fits none of the other categories.  
   
 Search, Agent, and Training are also available as managed presets you can act on across all plans. For more information, refer to [AI bots](https://developers.cloudflare.com/bots/concepts/bot/#ai-bots).
 
@@ -78,23 +79,56 @@ You can request for your bot or agent to be added to Cloudflare's bots and agent
 
 Once Cloudflare approves a Verified bot, it should appear in [BotBase](https://developers.cloudflare.com/bots/botbase/), shared through [Cloudflare Radar's bots and agents directory ↗︎](https://radar.cloudflare.com/verified-bots).
 
+### Eligibility
+
+The operator of a bot must be an organization or business, not an individual who runs the bot for their own use.
+
+The submission must come from the operator or someone it has authorized.
+
+### Bot documentation
+
+Your submission must link to a working public page that describes what your bot does. The page must not require a login or password.
+
+The documentation must be consistent with your privacy policy, terms, and product pages, and with the categories in your submission.
+
 ### Track your submission
 
 After submitting, track your application's progress in the Cloudflare dashboard under [BotBase > Submission history ↗︎](https://dash.cloudflare.com/?to=/:account/application-security/botbase/history).
 
 Status | Meaning  
 ---|---  
-Waiting For Review | Cloudflare has received your submission and it is queued for review.  
-Accepted | Your bot was approved and will appear in BotBase and Radar's bots and agents directory.  
+Waiting for review | Your submission is queued for review.  
+Under review | Your submission is being reviewed. You cannot edit it until the review is complete.  
+Changes requested | Your submission needs changes. Open the submission in the dashboard to see what to change, edit it, and save it to return it for review.  
+Approved | Your bot was approved and will appear in BotBase and Radar's bots and agents directory.  
 Rejected | Your submission was declined. Open the submission in the dashboard to see the reason.  
 Cancelled | The submission was withdrawn.  
   
 The bot must be Verified using one of the following validation methods:
 
   * [Web Bot Auth](https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/)
-  * [IP validation](https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/)
+  * [IP list validation](https://developers.cloudflare.com/bots/reference/bot-verification/ip-validation/)
+  * [Reverse DNS validation](https://developers.cloudflare.com/bots/reference/bot-verification/reverse-dns-validation/)
 
 
+
+### Update an existing verified bot
+
+To change a bot that is already verified, such as its verification method, IP list, key directory, user agents, or categories, edit the bot instead of creating a new submission. Cloudflare declines a new submission for an already verified bot as a duplicate.
+
+Only the user who owns the bot, in the account that owns it, can edit the bot. Other users on the same account do not see the bot under **My bots**.
+
+  1. In the Cloudflare dashboard, go to the **BotBase** page.
+
+[ Go to **BotBase** ↗ ](https://dash.cloudflare.com/?to=/:account/application-security/botbase/directory)
+  2. On the **Bots directory** tab, filter the list to _My bots_.
+
+  3. In the row for your bot, open the actions menu and select **Edit bot**.
+
+
+
+
+If your bot is not listed under **My bots** , for example because it was verified before BotBase existed, contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to have it assigned to your account.
 
 ### Breach of policy
 

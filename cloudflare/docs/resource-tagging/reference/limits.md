@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/resource-tagging/reference/limits/
 title: Limits and validation \u00b7 Cloudflare Resource Tagging docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:19.809631+00:00
+fetched_at: 2026-12-19T07:36:52.384381+00:00
 ---
 
 # Limits and validation · Cloudflare Resource Tagging docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-04T08:48:19.809631+00:00
 
 # Limits and validation
 
-Last updated Nov 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAPI limitsCase sensitivityTag key validation Allowed Not allowed ExamplesPagination
+OverviewAPI limitsCase sensitivityTag key validation Allowed Not allowed ExamplesPaginationUsage attributionCloudflare-managed API token
 
 ## API limits
 
@@ -93,6 +93,23 @@ Paginated endpoints:
 
 
 Refer to [Filter resources by tag](https://developers.cloudflare.com/resource-tagging/how-to/filter-resources/#pagination) for pagination examples.
+
+## Usage attribution
+
+Cloudflare adds tags to R2 and Queues usage records when the usage is recorded. Some usage may not have the tags you expect:
+
+  * **Tag changes are not instant.** The Tagging API saves your tags before they are available for usage attribution. Operations shortly after a change can be recorded with the previous tags, or with no tags. A `GET` request that returns the new tags does not mean new usage has them.
+  * **Tagging an R2 bucket creates a billed operation.** Before saving tags on an R2 bucket, Cloudflare checks that the bucket exists. Each tag update records a `HeadBucket` request, which is a billed [Class B operation](https://developers.cloudflare.com/r2/pricing/#class-b-operations). This request carries the bucket's previous tags, or no tags if you are tagging the bucket for the first time.
+
+
+
+To reduce untagged usage, create and tag resources when you onboard a tenant, not when the tenant first uses them.
+
+## Cloudflare-managed API token
+
+Your account may include an account API token named `Cloudflare Resource Tagging System - Read Only`. Resource Tagging creates this token to check whether tagged resources still exist.
+
+Cloudflare manages this token and does not show you its value. You do not need to create or rotate it.
 
 [PreviousSupported resource types](https://developers.cloudflare.com/resource-tagging/reference/resource-types/)[NextError codes](https://developers.cloudflare.com/resource-tagging/reference/error-codes/)
 

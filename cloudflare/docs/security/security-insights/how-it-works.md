@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security/security-insights/how-it-works/
 title: How it works \u00b7 Security dashboard docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:34:56.473253+00:00
+fetched_at: 2026-12-19T07:36:53.994598+00:00
 ---
 
 # How it works · Security dashboard docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-10T16:34:56.473253+00:00
 
 # How it works
 
-Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewScan propertiesScan frequencyEnable or disable scansStart a new scan
 
@@ -81,33 +81,46 @@ Use an [API token](https://developers.cloudflare.com/fundamentals/api/get-starte
 
   1. To check the current setting, send a `GET` request:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Security Center Insights Write`
+     * `Account Security Center Insights Read`
 Retrieves Account Statebash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
-         	--request GET \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
+    	--request GET \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
   2. To turn on automatic scans, send a `PUT` request with `scans_enabled` set to `true`:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Security Center Insights Write`
 Updates Account Statebash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
-         	--request PUT \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-         	--json '{
-         		"scans_enabled": true
-         	}'
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
+    	--request PUT \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"scans_enabled": true
+    	}'
 
 To turn off automatic scans, use the same endpoint with `scans_enabled` set to `false`:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Security Center Insights Write`
 Updates Account Statebash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
-         	--request PUT \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-         	--json '{
-         		"scans_enabled": false
-         	}'
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
+    	--request PUT \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"scans_enabled": false
+    	}'
 
   3. Confirm that the response returns the intended value in `result.scans_enabled`. Both `GET` and `PUT` return the account's scan state. The `scans_enabled` boolean is required in every `PUT` request.
 
@@ -137,7 +150,7 @@ To turn off automatic scans, set `--scans-enabled` to `false`:
 
 
 
-  1. [Set up the Cloudflare Terraform provider](https://developers.cloudflare.com/terraform/tutorial/initialize-terraform/). Authenticate with an API token that has **Account Security Center Insights Edit** permission scoped to your account.
+  1. [Set up the Cloudflare Terraform provider](https://developers.cloudflare.com/terraform/get-started/set-up-the-provider/). Authenticate with an API token that has **Account Security Center Insights Edit** permission scoped to your account.
 
   2. Add the following account-level resource to your Terraform configuration:
          
@@ -175,6 +188,12 @@ Accounts on all plans can start on-demand scans, subject to [Roles and permissio
 
 
 To start a full account scan through the API, send a `POST` request with an empty JSON object. Use an API token with **Account Security Center Insights Edit** permission scoped to the account:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Account Security Center Insights Write`
 
 Start On-Demand Account Scanbash
     

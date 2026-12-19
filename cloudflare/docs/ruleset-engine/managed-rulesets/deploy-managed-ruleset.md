@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ruleset-engine/managed-rulesets/deploy-managed-ruleset/
 title: Deploy a managed ruleset \u00b7 Cloudflare Ruleset Engine docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:01.713344+00:00
+fetched_at: 2026-12-19T07:36:54.105281+00:00
 ---
 
 # Deploy a managed ruleset · Cloudflare Ruleset Engine docs
@@ -18,13 +18,13 @@ fetched_at: 2026-10-08T07:15:01.713344+00:00
 
 # Deploy a managed ruleset
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ruleset-engine/managed-rulesets/deploy-managed-ruleset/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy a managed ruleset to a phase at the zone level ExampleDeploy a managed ruleset to a phase at the account level Example
 
 You can deploy a managed ruleset at the zone level or at the account level. To deploy a managed ruleset to a phase, use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/rulesets-api/).
 
-If you are using Terraform, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/) for more information.
+If you are using Terraform, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/) for more information.
 
 If you are using the Cloudflare dashboard, refer to the following pages:
 
@@ -172,6 +172,10 @@ The following example deploys the [Cloudflare Managed Ruleset](https://developer
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Custom Error Rules Write`
+     * `Account Custom Error Rules Read`
+     * `Account Custom Pages Write`
+     * `Account Custom Pages Read`
      * `Account WAF Write`
      * `Account WAF Read`
      * `Account Rulesets Read`
@@ -206,6 +210,8 @@ Get an account entry point rulesetbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Custom Error Rules Write`
+     * `Account Custom Pages Write`
      * `Account WAF Write`
      * `Account Rulesets Write`
 Create an account ruleset rulebash
@@ -263,6 +269,8 @@ Managed rulesets deployed at the account level will only apply to incoming traff
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Custom Error Rules Write`
+     * `Account Custom Pages Write`
      * `Account WAF Write`
      * `Account Rulesets Write`
 Create an account rulesetbash

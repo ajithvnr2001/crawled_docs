@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/account/rate-limiting-rulesets/
 title: Rate limiting rulesets \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:31.384478+00:00
+fetched_at: 2026-12-19T07:36:53.761838+00:00
 ---
 
 # Rate limiting rulesets · Cloudflare Web Application Firewall (WAF) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:31.384478+00:00
 
 # Rate limiting rulesets
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/account/rate-limiting-rulesets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewNext steps
 
@@ -44,9 +44,9 @@ For instructions on creating and deploying a rate limiting ruleset, refer to the
 
 
 
-For Terraform examples, refer to [Rate limiting rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/rate-limiting-rules/).
+For Terraform examples, refer to [Rate limiting rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/rate-limiting-rules/).
 
-[PreviousUse Terraform ↗︎](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/#create-and-deploy-a-custom-ruleset)[NextCreate in the dashboard](https://developers.cloudflare.com/waf/account/rate-limiting-rulesets/create-dashboard/)
+[PreviousUse the API](https://developers.cloudflare.com/waf/account/custom-rulesets/create-api/)[NextCreate in the dashboard](https://developers.cloudflare.com/waf/account/rate-limiting-rulesets/create-dashboard/)
 
 Was this helpful?
 

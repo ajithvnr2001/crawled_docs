@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/detections/ai-security-for-apps/terraform-examples/
 title: Terraform configuration examples \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:05.224833+00:00
+fetched_at: 2026-12-19T07:36:53.506802+00:00
 ---
 
 # Terraform configuration examples · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-13T09:17:05.224833+00:00
 
 # Terraform configuration examples
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable AI Security for AppsDefine custom topicsAdd custom rules to block harmful promptsMore resources
 
@@ -132,7 +132,7 @@ For more rule examples, refer to [Example mitigation rules](https://developers.c
 
 ## More resources
 
-For additional Terraform configuration examples, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/).
+For additional Terraform configuration examples, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-custom-rules/).
 
 [PreviousAvailable fields](https://developers.cloudflare.com/waf/detections/ai-security-for-apps/fields/)[NextOverview](https://developers.cloudflare.com/waf/detections/threat-intelligence/)
 

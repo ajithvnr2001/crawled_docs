@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/account/custom-rulesets/
 title: Custom rulesets (account level) \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:23.667856+00:00
+fetched_at: 2026-12-19T07:36:53.669274+00:00
 ---
 
 # Custom rulesets (account level) · Cloudflare Web Application Firewall (WAF) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:23.667856+00:00
 
 # Custom rulesets (account level)
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/account/custom-rulesets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewNext steps
 
@@ -39,7 +39,7 @@ Refer to the following pages for more information on working with custom ruleset
 
 
 
-For Terraform examples, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/#create-and-deploy-a-custom-ruleset).
+For Terraform examples, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-custom-rules/#create-and-deploy-a-custom-ruleset).
 
 [PreviousOverview](https://developers.cloudflare.com/waf/account/)[NextUse the dashboard](https://developers.cloudflare.com/waf/account/custom-rulesets/create-dashboard/)
 

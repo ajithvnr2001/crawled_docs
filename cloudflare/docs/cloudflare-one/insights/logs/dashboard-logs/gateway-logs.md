@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/
 title: Gateway activity logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:24.065998+00:00
+fetched_at: 2026-12-19T07:36:48.751341+00:00
 ---
 
 # Gateway activity logs · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:24.065998+00:00
 
 # Gateway activity logs
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView Gateway activity logsSelective loggingDNS logs Explanation of the fields Resolver decisionsNetwork logs Explanation of the fieldsHTTP logs Explanation of the fields Enhanced file detection Isolate requestsLimitations
 
@@ -356,6 +356,22 @@ Field | Description
 **Direction** | Upload or download direction of the detected file.  
 **Action** | The Action Gateway applied to the request.  
   
+#### AV scan details
+
+Anti-virus (AV) scan results appear in the **AV scan summary** side panel of an HTTP log, with one entry per file scan. The HTTP request list also has an AV column. To see AV results, [turn on AV scanning](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/antivirus-scanning/#get-started). Requests with no file scan show no AV scan summary.
+
+Field | Description  
+---|---  
+**Direction** | Upload or download direction, shown in the scan heading.  
+**Result** | Overall result of the file scan, such as Clean, Malicious, or Not scanned.  
+**Scan status** | Status of the file scan.  
+**Verdict** | AV verdict for the file: _Unknown_ , _Clean_ , _Malicious_ , or _Suspicious_.  
+**Findings** | Category and malware type of each AV finding, in the format `Malware: <type>`.  
+**Scan conditions** | Conditions recorded for the file scan.  
+**SHA-256** | SHA-256 hash of the scanned file.  
+  
+To filter HTTP logs by AV results, use the **AV verdict** filter (_Unknown_ , _Clean_ , _Malicious_ , or _Suspicious_) and the **AV scan status** filter. Both filters are single-select and support the equals and not-equals operators. The chart does not change when AV filters are applied.
+
 ### Enhanced file detection
 
 Enhanced file detection is an optional feature that extracts more file information from HTTP traffic. When turned on, Gateway reads file information from the HTTP body rather than the HTTP headers, providing greater accuracy and reliability. This feature may have a minor impact on performance for file-heavy organizations.

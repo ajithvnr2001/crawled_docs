@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ruleset-engine/managed-rulesets/override-managed-ruleset/
 title: Override a managed ruleset \u00b7 Cloudflare Ruleset Engine docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:02.078470+00:00
+fetched_at: 2026-12-19T07:36:54.268287+00:00
 ---
 
 # Override a managed ruleset · Cloudflare Ruleset Engine docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:02.078470+00:00
 
 # Override a managed ruleset
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ruleset-engine/managed-rulesets/override-managed-ruleset/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWork with overridesExamples Rule override example Ruleset override exampleMore resources
 
@@ -28,8 +28,8 @@ For example, to test a managed ruleset before enforcing it, consider executing t
 
 If you are using Terraform, refer to the following pages:
 
-  * [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/#configure-overrides)
-  * [DDoS managed rulesets configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/ddos-managed-rulesets/)
+  * [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/#configure-overrides)
+  * [DDoS managed rulesets configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/ddos-managed-rulesets/)
 
 
 
@@ -113,7 +113,10 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Account Custom Error Rules Write`
   * `Response Compression Write`
+  * `Account Custom Pages Write`
+  * `Custom Pages Write`
   * `Config Settings Write`
   * `Dynamic URL Redirects Write`
   * `Cache Settings Write`
@@ -132,7 +135,6 @@ At least one of the following [token permissions](https://developers.cloudflare.
   * `Zone WAF Write`
   * `Account WAF Write`
   * `Account Rulesets Write`
-  * `Logs Write`
   * `Logs Write`
 
 Update a zone entry point rulesetbash
@@ -171,6 +173,8 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Account Custom Error Rules Write`
+  * `Account Custom Pages Write`
   * `Mass URL Redirects Write`
   * `Magic Firewall Write`
   * `L4 DDoS Managed Ruleset Write`

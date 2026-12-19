@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/
 title: SSH with Access for Infrastructure \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:41.046585+00:00
+fetched_at: 2026-12-19T07:36:50.873822+00:00
 ---
 
 # SSH with Access for Infrastructure · Cloudflare One docs
@@ -22,9 +22,9 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # SSH with Access for Infrastructure
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Connect the server to Cloudflare2\. Set up the client3\. Route server IPs through the Cloudflare One Client4\. Add a target5\. Add an infrastructure application6\. (Recommended) Configure network policies Catch-all block policy Allow Access infrastructure targets7\. Configure SSH server Generate a Cloudflare SSH CA Save the public key Modify your sshd_config file Reload your SSH server8\. (Optional) Require independent MFA for SSH9\. Connect as a userSSH command logs Download encrypted SSH logs Export SSH logs with LogpushPost-quantum encryptionKnown limitations SSH features Session durationTroubleshooting 1\. Review Access policies 2\. Check client routing 3\. Check target connection 4\. Confirm user existence on the server 5\. Debug sshd_config file misconfiguration 6\. Get help
+Overview1\. Connect the server to Cloudflare2\. Set up the client3\. Route traffic to the server Route by IP address Route by hostname 4\. Add a target5\. Add an infrastructure application6\. (Recommended) Configure network policies Catch-all block policy Allow Access infrastructure targets7\. Configure SSH server Generate a Cloudflare SSH CA Save the public key Modify your sshd_config file Reload your SSH server8\. (Optional) Require independent MFA for SSH9\. Connect as a userAllowed SSH actions  Available actions Backward compatibility Multiple matching policies Block file transfers Port forwarding security Denied actions Configure allowed SSH actionsSSH command logs Download encrypted SSH logs Export SSH logs with LogpushPost-quantum encryptionKnown limitations SSH features Session durationTroubleshooting 1\. Review Access policies 2\. Check client routing 3\. Check target connection 4\. Confirm user existence on the server 5\. Debug sshd_config file misconfiguration 6\. Get help
 
 [Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/) provides granular control over how users can connect to your SSH servers. Like the [self-managed SSH keys](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/) method, it uses the Cloudflare One Client on user devices and Cloudflare Tunnel on the server to create a secure, private connection through Cloudflare's network. Access for Infrastructure adds application-level policies with per-target and per-username controls, as well as SSH command logging.
 
@@ -39,10 +39,12 @@ Furthermore, Access for Infrastructure replaces traditional SSH keys with short-
 
 
 
-  3. In the Cloudflare dashboard, go to **Networking** > **Routes**.
+  3. (IP targets only) Add a Tunnel CIDR route for the server. If you use hostname targets, skip steps 3 and 4.
+
+In the Cloudflare dashboard, go to **Networking** > **Routes**.
 
 [ Go to **Routes** ↗ ](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
-  4. Select **Create route** > **Tunnel CIDR**. Select the tunnel you just created, enter the IP or CIDR address of your server (typically a private IP, but public IPs are also allowed), and select **Create route**.
+  4. (IP targets only) Select **Create route** > **Tunnel CIDR**. Select the tunnel you just created, enter the IP or CIDR address of your server (typically a private IP, but public IPs are also allowed), and select **Create route**.
 
 
 
@@ -57,7 +59,11 @@ To connect your devices to Cloudflare:
 
 
 
-## 3\. Route server IPs through the Cloudflare One Client
+## 3\. Route traffic to the server
+
+How you route traffic depends on the type of target you create in step 4: route the server's IP address for an IP target, or its hostname for a hostname target.
+
+### Route by IP address
 
 By default, WARP excludes traffic bound for [RFC 1918 space ↗︎](https://datatracker.ietf.org/doc/html/rfc1918), which are IP addresses typically used in private networks and not reachable from the Internet. In order for the Cloudflare One Client to send traffic to your SSH server, you must configure [Split Tunnels](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/) so that the IP/CIDR of your SSH server routes through the Cloudflare One Client.
 
@@ -93,37 +99,81 @@ If you are using **Include** mode:
 
 
 
+### Route by hostname Beta
+
+To connect to the server through a [hostname target](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#hostname-targets):
+
+  1. Make sure a [hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#add-a-hostname-route) covers the hostname. If none does, you can create an exact route when you add the target in step 4.
+  2. Configure devices to send the initial resolved IPs and DNS queries for the hostname to Cloudflare. Refer to the [private hostname prerequisites](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/#prerequisites).
+  3. Make sure the host running `cloudflared` (or your [Mesh node](https://developers.cloudflare.com/mesh/features/routes/#configure-dns-resolution)) can resolve the hostname to the server's private IP address. For `cloudflared`, refer to [Configure DNS resolution](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/#2-configure-dns-resolution).
+
+
+
+If a CIDR route also covers the server, connections to its IP address skip the hostname target. Refer to [Other paths to the server](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#other-paths-to-the-server).
+
 ## 4\. Add a target
 
-A target represents a single resource in your infrastructure (such as a server, Kubernetes cluster, database, or container) that users will connect to through Cloudflare.
+A target represents a single resource in your infrastructure (such as a server, Kubernetes cluster, database, or container) that users connect to through Cloudflare.
+
+Users can connect to a target by its IP address or by its hostname. To choose between them, refer to [Target types](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-types).
 
 Targets are protocol-agnostic, meaning that you do not need to define a new target for each protocol that runs on the server. To create a new target: 
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Targets**.
-  2. Select **Add a target**.
-  3. In **Target hostname** , enter a user-friendly name for the target. We recommend using the server hostname, for example `production-server`. The target hostname does not need to be unique and can be reused for multiple targets. Hostnames are used to define the targets secured by an Access application; they are not used for DNS address resolution. 
+  2. Select **Add target**.
+  3. Choose the target type: 
+     * **Hostname** (beta): Users connect to the server by name, such as `ssh.internal.local`. The target keeps working when the server's IP address changes.
+     * **IP** : Users connect to the server by its IP address.
+  4. In **Hostname** , enter the name of the target: 
+     * For a hostname target, enter the exact hostname that users connect to, for example `ssh.internal.local`. The hostname must be in [standard form](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form) and unique among the hostname targets in your account.
 
-Hostname format restrictions
+     * For an IP target, enter a label that Access applications use to select the target. We recommend the server's hostname, for example `production-server`. The label does not need to be unique and is not used for DNS resolution.
 
-     * Case insensitive
-     * Contain no more than 253 characters
-     * Contain only alphanumeric characters, `-`, or `.` (no spaces allowed)
-     * Start and end with an alphanumeric character
-  4. In **IP addresses** , enter the IPv4 and/or IPv6 address of the target resource. The dropdown menu will not populate until you type in the full IP address.
+Hostname format restrictions for IP targets
 
+       * Case insensitive
+       * Contain no more than 253 characters
+       * Contain only alphanumeric characters, `-`, or `.` (no spaces allowed)
+       * Start and end with an alphanumeric character
+  5. Configure routing or IP addresses: 
+     * For a hostname target, choose the hostname route that carries its traffic. If a route already covers the hostname, the dashboard selects it. To give the hostname its own route instead, select **Create an exact route** and choose a Cloudflare Tunnel or Mesh node. If no route covers the hostname, you must create an exact route.
 
+     * For an IP target, enter the IPv4 or IPv6 address, or both, in **IP addresses**. The dropdown menu populates after you type the full IP address. Select the IP address and the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. No other target can use the same IP address and virtual network pair.
 
-Note
+If the IP address does not appear in the dropdown, go to **Networking** > **Routes** and confirm that a route covers it.
 
-If the target IP does not appear in the dropdown, go to **Networking** > **Routes** and confirm that the IP routes through Cloudflare Tunnel.
-
-  5. In the dropdown menu, select the IP address and [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. This IP address and virtual network pairing is now assigned to this target and cannot be reused in another target by design.
   6. (Optional) In **Tags** , add key-value tags to organize your target. For example, use `environment`, `team`, or `region` to group targets and match them later in [target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria). Each tag key can only appear once on a target. For example, a single target can have `environment:production` or `environment:staging`, but not both.
   7. Select **Add target**.
 
 
 
-Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
+If Cloudflare saves the target but cannot create the exact route, the dashboard shows the error. Select **Retry route** to try again.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+`cf` cannot create hostname targets yet. To create a hostname target, use the dashboard or the API.
+
+Create an IP target with [`cf zero-trust access targets create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-create):
+    
+    
+    cf zero-trust access targets create \
+      --hostname infra-access-target \
+      --ip-ipv4-ip-addr 198.51.100.10 \
+      --ip-ipv4-virtual-network-id <VIRTUAL_NETWORK_ID> \
+      --tags '{"environment":"production","team":"platform"}'
+
+  * `--hostname`: The label for the IP target. It does not need to be unique and is not used for DNS resolution.
+  * `--ip-ipv4-ip-addr` and `--ip-ipv6-ip-addr`: The IPv4 and IPv6 addresses of the target. Pass at least one.
+  * `--ip-ipv4-virtual-network-id` and `--ip-ipv6-virtual-network-id`: (Optional) The [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. If you omit these options, the target uses your default virtual network.
+  * `--tags`: (Optional) Key-value tags for the target. Each key can only appear once on a target.
+
+
+
+To add many targets at once, pass a JSON array of targets to `cf zero-trust access targets bulk-create --body "$(cat targets.json)"`.
+
+Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint.
+
+To create an IP target:
 
 Required API token permissions
 
@@ -154,6 +204,22 @@ Create new targetbash
     				"team": "platform"
     		}
     	}'
+
+To create a hostname target, set `target_type` to `hostname` and send `hostname` without an `ip` field. If you omit `target_type`, it defaults to `ip`.
+    
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/infrastructure/targets" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"target_type": "hostname",
+    		"hostname": "ssh.internal.local",
+    		"tags": {
+    				"environment": "production"
+    		}
+    	}'
+
+Creating a hostname target does not create a route. If no route covers the hostname, [create an exact hostname route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#create-a-hostname-route) for it so that you do not unintentionally expose subdomains under the hostname.
 
 The `tags` field is optional. Use [Resource Tagging](https://developers.cloudflare.com/resource-tagging/) to manage tags. Each key can only appear once per target.
 
@@ -222,12 +288,68 @@ Access for Infrastructure only supports assigning one protocol per port. You can
 
      * **SSH user** : Enter the UNIX usernames that users can log in as (for example, `root` or `ec2-user`).
      * **Allow users to log in as their email alias** : (Optional) When selected, users who match your policy definition will be able to access the target using their lowercased email address prefix. For example, `Jdoe@company.com` could log in as `jdoe`.
+     * **Allowed SSH actions** : Choose what users can do after they connect: **Interactive shell** , **Remote command execution** , **SFTP** , and **Port forwarding**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
 
 Note
 
 Cloudflare will not create new users on the target. UNIX users must already be present on the server.
 
   14. Select **Add application**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Create a JSON file that describes the application and its policy. Infrastructure applications do not support reusable policies, so define the policy inline in the `policies` array:
+
+infra-app.jsonjson
+         
+         {
+         	"name": "Example infrastructure app",
+         	"type": "infrastructure",
+         	"session_duration": "24h",
+         	"target_criteria": [
+         		{
+         			"port": 22,
+         			"protocol": "SSH",
+         			"include": {
+         				"target_attributes": { "hostname": ["infra-access-target"] },
+         				"tags": { "environment": ["production", "staging"] }
+         			},
+         			"require": {
+         				"tags": { "team": ["platform"] }
+         			}
+         		}
+         	],
+         	"policies": [
+         		{
+         			"name": "Allow a specific email",
+         			"decision": "allow",
+         			"include": [{ "email": { "email": "jdoe@example.com" } }],
+         			"connection_rules": {
+         				"ssh": {
+         					"usernames": ["root", "ec2-user"],
+         					"allow_email_alias": false,
+         					"capabilities": {
+         						"shell": true,
+         						"exec": true,
+         						"sftp": false,
+         						"local_port_forwarding": false
+         					}
+         				}
+         			}
+         		}
+         	]
+         }
+
+     * `target_criteria`: The targets that the application covers, and the **Protocol** and **Port** used to connect. Match targets by hostname, tag, or both with `include`, `require`, and `exclude`. To cover more than one port, add another entry. For details, refer to [Target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria).
+     * `connection_rules.ssh.usernames`: The **SSH user** names that users can log in as.
+     * `connection_rules.ssh.allow_email_alias`: Corresponds to **Allow users to log in as their email alias**.
+     * `connection_rules.ssh.capabilities`: Corresponds to **Allowed SSH actions**. For details, refer to [Allowed SSH actions](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#allowed-ssh-actions).
+  2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+         
+         cf zero-trust access applications create --body "$(cat infra-app.json)"
 
 
 
@@ -240,7 +362,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access App Admin`
   * `Access: Apps Write`
   * `Zero Trust Write`
   * `Access: Apps and Policies Write`
@@ -304,7 +425,13 @@ Add an Access applicationbash
     										"usernames": [
     												"root",
     												"ec2-user"
-    										]
+    										],
+    										"capabilities": {
+    												"shell": true,
+    												"exec": true,
+    												"sftp": false,
+    												"local_port_forwarding": false
+    										}
     								}
     						}
     				}
@@ -419,6 +546,21 @@ To generate a Cloudflare SSH CA and get its public key:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: SSH Auditing Edit** permission.
+
+  1. Check whether your account already has a Cloudflare SSH CA:
+         
+         cf zero-trust access infrastructure ssh-ca list
+
+  2. If the output is empty, generate the SSH CA with [`cf zero-trust access infrastructure ssh-ca create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-infrastructure-ssh-ca-create):
+         
+         cf zero-trust access infrastructure ssh-ca create
+
+  3. Copy the `public_key` value in the output.
+
+
+
+
   1. [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the following permissions:
 
 Type | Item | Permission  
@@ -457,7 +599,7 @@ At least one of the following [token permissions](https://developers.cloudflare.
   * `Zero Trust Read`
   * `Zero Trust Write`
 
-List SSH Certificate Authorities (CA)bash
+Get the SSH Certificate Authority (CA)bash
     
     
     curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/gateway_ca" \
@@ -559,13 +701,185 @@ Users can use any SSH client while logged in to the Cloudflare One Client. If th
     
     ssh <username>@<target IP>
 
-Access for Infrastructure also supports `scp`, `sftp`, and `rsync` commands. Refer to Known limitations for a list of unsupported SSH commands and features.
+For a hostname target, connect to its hostname instead:
+    
+    
+    ssh <username>@ssh.internal.local
 
-To learn more about user connections, refer to the [Access for Infrastructure documentation](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#4-connect-as-a-user).
+Access for Infrastructure also supports `scp`, `sftp`, `rsync`, and port forwarding, subject to the policy's allowed SSH actions. Refer to Known limitations for a list of unsupported SSH commands and features.
+
+For more information on user connections, refer to [Connect as a user](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#6-connect-as-a-user).
+
+## Allowed SSH actions Beta
+
+A single SSH connection can carry several types of activity, such as an interactive shell, file transfers, and port forwarding. Allowed SSH actions control which of these activities users can perform after they connect.
+
+You configure allowed SSH actions on each Access policy. This lets you grant different permissions to different groups of users on the same targets.
+
+### Available actions
+
+Action | API field | Description | Example clients  
+---|---|---|---  
+**Interactive shell** | `shell` | Opens an interactive terminal on the target. | `ssh <username>@<target IP>`  
+**Remote command execution** | `exec` | Runs a single command without opening an interactive terminal. | `ssh <username>@<target IP> 'ls -la'`, Ansible, `rsync`, `scp -O`  
+**SFTP** | `sftp` | Transfers files with the SSH File Transfer Protocol (SFTP). | `sftp`, `scp` on OpenSSH 9.0 and later, WinSCP, Cyberduck  
+**Port forwarding** | `local_port_forwarding` | Forwards TCP connections from the user's device to hosts that the target can reach. Covers local, dynamic, and standard I/O forwarding. | `ssh -L`, `ssh -D`, `ssh -W`  
+  
+### Backward compatibility
+
+A policy without allowed SSH actions configured allows interactive shell, remote command execution, and SFTP, and denies port forwarding. This applies to:
+
+  * Policies created before allowed SSH actions were available.
+  * Policies created or updated with the API or Terraform without `capabilities`.
+
+
+
+These policies keep this behavior until you configure allowed SSH actions on them.
+
+### Multiple matching policies
+
+If a user matches more than one policy, they can perform any action allowed by at least one of those policies. To prevent an action, make sure that none of the user's matching policies allow it.
+
+### Block file transfers
+
+On OpenSSH 9.0 and later, `scp` uses SFTP. The **SFTP** action controls both `sftp` and `scp` on these clients.
+
+Remote command execution can run any command on the target, including `rsync` and legacy `scp` (`scp -O` or clients older than OpenSSH 9.0). To block all file transfers, deny both **SFTP** and **Remote command execution**.
+
+### Port forwarding security
+
+Caution
+
+Port forwarding lets users reach any host and port that the target can reach. This traffic bypasses Gateway and other Access policies. Cloudflare logs only the destination host and port, not the forwarded traffic.
+
+Port forwarding gives users network access from the target. It does not open a new port on the target. A dynamic forward (`ssh -D`) turns the connection into a SOCKS proxy, so a user can reach many destinations through one forward. A user who forwards with `ssh -g` also lets other devices on their local network use the forward.
+
+To limit what users can reach through port forwarding:
+
+  * Configure [`PermitOpen` ↗︎](https://man.openbsd.org/sshd_config#PermitOpen) or [`AllowTcpForwarding` ↗︎](https://man.openbsd.org/sshd_config#AllowTcpForwarding) in the target's `sshd_config` file. The target's SSH server opens each forward as the logged-in user, so these settings apply.
+  * Use network segmentation to restrict which hosts the target can reach.
+
+
+
+### Denied actions
+
+When a user attempts a denied action, the request is refused before it reaches the target. Other activity on the same connection keeps working.
+
+SSH clients do not receive a reason for the denial. For example:
+
+  * If a user opens a shell without permission, OpenSSH prints `shell request failed on channel 0` and closes the connection.
+  * If a user forwards a port without permission, OpenSSH prints `open failed: administratively prohibited`.
+
+
+
+Allowed SSH actions are evaluated when the user connects. Policy changes apply to new connections, not to connections that are already open.
+
+### Configure allowed SSH actions
+
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Applications**.
+  2. Select an existing infrastructure application and choose **Configure** , or create a new infrastructure application.
+  3. Create a new policy or select an existing policy to edit.
+  4. In **Connection context** , go to **Allowed SSH actions** and turn on each action that you want to allow.
+  5. Save the policy.
+
+
+
+Set the `capabilities` object in the policy's `connection_rules.ssh`. Each field is a boolean, and at least one field must be `true`. Omitted fields default to `false`.
+
+The following example updates a policy on an infrastructure application. The policy allows SFTP and port forwarding, and denies interactive shell and remote command execution:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Access: Policies Write`
+  * `Zero Trust Write`
+  * `Access: Apps and Policies Write`
+
+Update an Access application policybash
+    
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/apps/$APP_ID/policies/$POLICY_ID" \
+    	--request PUT \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"name": "Allow database tunnels",
+    		"decision": "allow",
+    		"include": [
+    				{
+    						"group": {
+    								"id": "<GROUP_ID>"
+    						}
+    				}
+    		],
+    		"connection_rules": {
+    				"ssh": {
+    						"usernames": [
+    								"ubuntu"
+    						],
+    						"capabilities": {
+    								"shell": false,
+    								"exec": false,
+    								"sftp": true,
+    								"local_port_forwarding": true
+    						}
+    				}
+    		}
+    	}'
+
+Caution
+
+A `PUT` request replaces the entire policy. If the request omits `capabilities`, the policy resets to the backward-compatible behavior. To avoid this, send a `GET` request first and include the existing `capabilities` object in your `PUT` request.
+
+Using the `connection_rules` attribute within an inline policy on a [`cloudflare_zero_trust_access_application` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/zero_trust_access_application) resource, set the `capabilities` attribute. For example, the following policy allows SFTP and port forwarding, and denies interactive shell and remote command execution:
+    
+    
+    resource "cloudflare_zero_trust_access_application" "infra-app" {
+    	account_id = var.cloudflare_account_id
+    	name       = "Example infrastructure app"
+    	type       = "infrastructure"
+    
+    	target_criteria = [{
+    		port     = 22
+    		protocol = "SSH"
+    		target_attributes = {
+    			hostname = ["infra-access-target"]
+    		}
+    	}]
+    
+    	policies = [{
+    		name     = "Allow database tunnels"
+    		decision = "allow"
+    		include = [{
+    			group = {
+    				id = "<GROUP_ID>"
+    			}
+    		}]
+    		connection_rules = {
+    			ssh = {
+    				usernames = ["ubuntu"]
+    				capabilities = {
+    					shell                 = false
+    					exec                  = false
+    					sftp                  = true
+    					local_port_forwarding = true
+    				}
+    			}
+    		}
+    	}]
+    }
+
+Caution
+
+Terraform provider versions that do not support `capabilities` reset the policy to the backward-compatible behavior whenever they update it. This includes actions configured in the dashboard.
 
 ## SSH command logs
 
 SSH command logs contain the actual SSH commands that a user ran on the target. Customers on all plans can store SSH logs on Cloudflare and download the logs from the dashboard. Downloadable logs are encrypted using a public key provided by the customer and are not visible to Cloudflare. Delivery of downloadable SSH logs is best effort; for guaranteed delivery, Enterprise customers can configure a Logpush job to send SSH logs to storage destinations. Logpush payloads are not encrypted with a customer-provided public key.
+
+For port forwards, SSH command logs record the destination host and port of each forward. The contents of forwarded traffic are not logged. In Logpush, these values appear in the `DestinationHost` and `DestinationPort` fields.
+
+Requests for a denied SSH action do not appear in SSH command logs. The exception is a denied port forward, which appears in the logs like an allowed forward.
 
 ### Download encrypted SSH logs
 
@@ -665,7 +979,7 @@ Cloudflare's SSH proxy defaults to post-quantum encryption across both ingress a
 
 The following SSH features are not supported:
 
-  * Local and remote port forwarding
+  * Remote port forwarding (`ssh -R`)
   * `ProxyJump`
   * SSH agent forwarding
   * X11 forwarding
@@ -721,15 +1035,17 @@ As an end user, run [`warp-cli target list`](https://developers.cloudflare.com/c
     warp-cli target list
     
     
-    ╭──────────────────────────────────────┬──────────┬───────┬───────────────────────┬──────────────────────┬────────────╮
-    │ Target ID                            │ Protocol │ Port  │ Attributes            │ IP (Virtual Network) │ Usernames  │
-    ├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ SSH      │ 22    │ hostname: do-target   │ 10.116.0.3 (a1net)   │ alice      │
-    ├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ SSH      │ 23    │ hostname: do-target   │ 10.116.0.3 (a1net)   │ root       │
-    ├──────────────────────────────────────┼──────────┼───────┼───────────────────────┼──────────────────────┼────────────┤
-    │ 01943cff-6130-7989-8bff-cbc02b59a2b1 │ SSH      │ 80    │ hostname: az-target   │ 172.16.0.0 (b1net)   │ alice, bob │
-    ╰──────────────────────────────────────┴──────────┴───────┴───────────────────────┴──────────────────────┴────────────╯
+    ╭──────────────────────────────────────┬────────────────────┬──────────┬──────┬───────────┬──────────────────────┬────────────┬──────────────────╮
+    │ Target ID                            │ Hostname           │ Protocol │ Port │ Tags      │ IP (Virtual Network) │ Usernames  │ Temporary Access │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ do-target          │ SSH      │ 22   │           │ 10.116.0.3 (a1net)   │ alice      │ False            │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 0193f22a-9df3-78e3-b5bb-7ab631903306 │ do-target          │ SSH      │ 23   │           │ 10.116.0.3 (a1net)   │ root       │ False            │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 01943cff-6130-7989-8bff-cbc02b59a2b1 │ az-target          │ SSH      │ 80   │           │ 172.16.0.0 (b1net)   │ alice, bob │ False            │
+    ├──────────────────────────────────────┼────────────────────┼──────────┼──────┼───────────┼──────────────────────┼────────────┼──────────────────┤
+    │ 5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b │ ssh.internal.local │ SSH      │ 22   │ env: prod │                      │ alice      │ False            │
+    ╰──────────────────────────────────────┴────────────────────┴──────────┴──────┴───────────┴──────────────────────┴────────────┴──────────────────╯
 
   * If the target appears in the list, confirm that the username you are attempting to connect with is shown in the output. If the username is not shown, an administrator must find the Access policy associated with the target and add that username to the Access policy. An administrator should have created an Access policy in [substep 9 of step 5: Add an infrastructure application](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/#5-add-an-infrastructure-application). If the username is shown, that means the Access policy should be granting access. Continue to check client routing.
 
@@ -773,7 +1089,9 @@ If you are still having connection issues after auditing your Access policies, c
 
 ### 2\. Check client routing
 
-The target's IP address must route through the Cloudflare One Client. A device can receive a different Split Tunnel configuration than expected if it matches another device profile.
+For a hostname target, follow the [private hostname troubleshooting steps](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/#troubleshooting) instead.
+
+For an IP target, the target's IP address must route through the Cloudflare One Client. A device can receive a different Split Tunnel configuration than expected if it matches another device profile.
 
 To check the active profile and its Split Tunnel configuration:
 
@@ -799,7 +1117,9 @@ To check the status of your tunnel:
 [ Go to **Routes** ↗ ](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
   2. Search your IP to find the route and its associated tunnel.
 
-This IP will be visible in the `warp-cli target list` output in the previous step. If you are an admin, you can also go to **Networks** > **Targets** and find the IP next to your Hostname.
+This IP will be visible in the `warp-cli target list` output in the previous step. If you are an admin, you can also go to **Zero Trust** > **Access controls** > **Targets** and find the IP in the **Address** column next to your target.
+
+For a hostname target, [test a route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#test-a-route) with the hostname instead. The **Winning route** shows the tunnel.
 
   3. Select the tunnel name in the **Connector** column to open the tunnel detail page.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/account-limits/
 title: Account limits \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:00.761364+00:00
+fetched_at: 2026-12-19T07:36:49.987465+00:00
 ---
 
 # Account limits · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-10T16:35:00.761364+00:00
 
 # Account limits
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccessApplication LibraryGatewayData Loss Prevention (DLP)Cloudflare TunnelCloudflare MeshDigital Experience Monitoring (DEX)CertificatesMaximum number of charactersCloudflare One Client
 
@@ -34,7 +34,7 @@ Rule groups | 300
 Rules per rule group | 1,000  
 IP addresses per rule | 1,000  
 mTLS root certificates | 50  
-Service tokens | 50  
+Service tokens | 1,000  
 Identity providers | 50  
 Reusable policies | 500  
 Rules per application | 1,000  
@@ -46,6 +46,8 @@ Custom domains per MCP portal | 5
 MCP portal session inactivity timeout | 24 hours  
 Upstream MCP tool call timeout | 60 seconds (not configurable)  
   
+The infrastructure targets limit counts IP and hostname targets together.
+
 ## Application Library
 
 Feature | Zero Trust Free | Zero Trust Pay-as-you-go | Zero Trust Enterprise  

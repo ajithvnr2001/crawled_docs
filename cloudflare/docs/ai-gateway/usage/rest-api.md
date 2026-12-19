@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/rest-api/
 title: REST API \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:17.977025+00:00
+fetched_at: 2026-12-19T07:36:51.193369+00:00
 ---
 
 # REST API · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-26T10:37:17.977025+00:00
 
 # REST API
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointsAuthenticationModel naming/ai/run — universal endpoint Call a Workers AI model Background requests and webhooks/ai/v1/chat/completions — OpenAI compatible OpenAI SDK/ai/v1/responses — OpenAI Responses API/ai/v1/messages — Anthropic compatibleProvider tools and web searchSpecify a gatewayPer-request configurationRelated resources
 
@@ -47,11 +47,16 @@ Claude Code sends requests using the Anthropic Messages API. It cannot use the O
 
 ## Authentication
 
-Authenticate with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Account** > **Workers AI** > **Read** permission. Pass it in the `Authorization` header.
+Authenticate with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/). Pass it in the `Authorization` header. The token needs one of the following permissions:
 
-All `/accounts/{account_id}/ai/*` endpoints require the Workers AI permission. This applies to third-party models and to Workers AI (`@cf/`) models. A token that holds only an `AI Gateway` permission returns `401` with error code `10000`.
+  * **Workers AI Read** : works on every `/accounts/{account_id}/ai/*` endpoint, with or without a gateway.
+  * **AI Gateway Run** , or **Individual AI Gateway Run** on the gateway: works on `/ai/run`, `/ai/run/{model}`, and `/ai/v1/*` when the request names a gateway in the `cf-aig-gateway-id` header. For details, refer to [Scope a token to specific gateways](https://developers.cloudflare.com/ai-gateway/configuration/authentication/#scope-a-token-to-specific-gateways).
 
-The `AI Gateway` permissions apply to the `/accounts/{account_id}/ai-gateway/*` endpoints, which manage gateway configuration, logs, and routes.
+
+
+This applies to third-party models and to Workers AI (`@cf/`) models. A token with only an AI Gateway permission returns `401` with error code `10000` if the request does not name a gateway, or on `/ai/run/proxy` and web search.
+
+The other `AI Gateway` permissions apply to the `/accounts/{account_id}/ai-gateway/*` endpoints, which manage gateway configuration, logs, and routes.
 
 Note
 

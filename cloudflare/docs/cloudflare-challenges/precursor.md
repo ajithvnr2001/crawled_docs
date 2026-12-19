@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-challenges/precursor/
 title: Precursor \u00b7 Cloudflare challenges docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:56.455069+00:00
+fetched_at: 2026-12-19T07:36:52.098992+00:00
 ---
 
 # Precursor · Cloudflare challenges docs
@@ -17,9 +17,9 @@ fetched_at: 2026-12-03T00:04:56.455069+00:00
 
 # Precursor
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow it works Precursor modes Precursor InterstitialGet startedUse Precursor with APIsContent Security PolicyRelationship to JavaScript DetectionsRelationship to ChallengesRelationship to the cf_clearance cookieVisibility in Security Analytics
+OverviewHow it works Precursor modes Precursor InterstitialGet startedUse Precursor with APIsContent Security PolicyRelationship to JavaScript DetectionsRelationship to ChallengesRelationship to the cf_clearance cookieVisibility in Security Analytics Interstitial outcome charts
 
 Precursor is a client-side, session-based verification system. It continuously evaluates visitor behavior instead of relying on a single Challenge event. This helps detect automation that appears legitimate in individual requests but exhibits non-human patterns across a session.
 
@@ -167,7 +167,25 @@ Precursor is tightly integrated with [`cf_clearance`](https://developers.cloudfl
 
 ## Visibility in Security Analytics
 
-Once Precursor runs on a zone, its detections appear in the zone's Analytics view. To open it, select your zone in the Cloudflare dashboard, then go to **Security** > **Analytics** > **Traffic** > **Bot analysis**. The bot score distribution and WAF rule-match counts now include Precursor's detections.
+Once Precursor runs on a zone, its detections and interstitial analytics appear in the zone's **Security** > **Analytics** view:
+
+  * **Traffic** > **Bot analysis** : The bot score distribution and WAF rule-match counts include Precursor's detections.
+
+  * **Sessions** : View monitored Precursor sessions and Precursor Interstitial outcome charts.
+
+[ Go to **Analytics** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/security/analytics)
+
+
+
+### Interstitial outcome charts
+
+On the **Sessions** tab, three charts show how Precursor Interstitials behave across your zone. Interstitial outcome data is retained for 7 days across all plans. Select a time range within the last 7 days to view these charts.
+
+  * **Interstitials shown over time** : Requests where Cloudflare showed a Precursor Interstitial, grouped by outcome.
+  * **Interstitials not shown over time** : Requests where Cloudflare did not show a Precursor Interstitial, grouped by outcome.
+  * **Interstitial outcomes by path** : Ranks top request paths by total requests and shows the breakdown across all four outcomes.
+
+
 
 For more information, refer to [Security Analytics](https://developers.cloudflare.com/waf/analytics/security-analytics/).
 

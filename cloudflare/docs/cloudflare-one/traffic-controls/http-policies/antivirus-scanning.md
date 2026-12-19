@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/antivirus-scanning/
 title: AV scanning \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:09.175755+00:00
+fetched_at: 2026-12-19T07:36:48.622832+00:00
 ---
 
 # AV scanning · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-08T12:58:09.175755+00:00
 
 # AV scanning
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewGet started Cloudflare One Client block notificationsFile scan criteriaOpt content out from scanningCompatibility Supported compressed file types Non-scannable files
+OverviewGet started Cloudflare One Client block notificationsLogsFile scan criteriaOpt content out from scanningCompatibility Supported compressed file types Non-scannable files
 
 Cloudflare Gateway can scan files for malware as users upload or download them. Anti-virus (AV) scanning runs inline — Gateway inspects files as they pass through the proxy and blocks any file that contains a known malicious payload.
 
@@ -108,6 +108,17 @@ Connection ID | ID of the proxy connection for which the redirect took effect. |
 Request ID | ID of the HTTP request for which the redirect took effect. | `&cf_request_id=f8dc6fd3-a7a5-44dd-8b77-08430bb4fac3`  
   
 Ensure that your operating system allows notifications for the Cloudflare One Client. Your device may not display notifications if focus, do not disturb, or screen sharing settings are turned on. To turn on client notifications on macOS devices running DisplayLink software, you may have to allow system notifications when mirroring your display. For more information, refer to the [macOS documentation ↗︎](https://support.apple.com/guide/mac-help/change-notifications-settings-mh40583/mac).
+
+## Logs
+
+Gateway records AV scan results in [HTTP logs](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#http-logs):
+
+  * **Dashboard** : In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Insights** > **Logs** > **HTTP request logs**. Filter by **AV verdict** or **AV scan status** to find scanned files. For the fields, refer to [AV scan details](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#av-scan-details).
+  * **Logpush** : Add [`AVScans`](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/gateway_http/#avscans) to `output_options.field_names` in a Gateway HTTP Logpush job. Logpush does not send the field unless you list it. Each `AVScans` entry includes `direction`, `scan_status`, `verdict`, `findings`, `scan_conditions`, and `sha256`.
+
+
+
+A Clean verdict does not mean Gateway allowed the request. Other policies that run after antivirus evaluation, like continuous body scanning for [DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/), may still later block the request. For more information, refer to [Order of enforcement](https://developers.cloudflare.com/cloudflare-one/traffic-controls/order-of-enforcement/#http-policies).
 
 ## File scan criteria
 

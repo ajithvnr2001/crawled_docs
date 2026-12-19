@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/custom-rules/custom-rulesets/
 title: Custom rulesets (zone level) \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T06:28:15.154131+00:00
+fetched_at: 2026-12-19T07:36:53.282196+00:00
 ---
 
 # Custom rulesets (zone level) · Cloudflare Web Application Firewall (WAF) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-17T06:28:15.154131+00:00
 
 # Custom rulesets (zone level)
 
-Last updated Oct 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate and deploy a custom ruleset in the dashboardEdit a custom ruleset in the dashboardDelete a custom ruleset in the dashboardDeploy a custom ruleset via the API 1\. Create custom ruleset 2\. Deploy custom rulesetNext stepsMore resources
 
@@ -32,7 +32,7 @@ At the zone level, all customers can create and deploy custom rulesets. Custom r
 
 Use case: Different teams managing different sets of custom rules
 
-Consider creating custom rulesets instead of managing individual custom rules at the zone level to allow different teams in your company to manage different sets of rules independently, including [via Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/#create-and-deploy-a-custom-ruleset).
+Consider creating custom rulesets instead of managing individual custom rules at the zone level to allow different teams in your company to manage different sets of rules independently, including [via Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-custom-rules/#create-and-deploy-a-custom-ruleset).
 
 ## Create and deploy a custom ruleset in the dashboard
 

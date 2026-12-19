@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/terraform/troubleshooting/authentication-error-dns-records/
 title: 403 Authentication error when creating DNS records \u00b7 Cloudflare Terraform docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:01.112330+00:00
+fetched_at: 2026-12-19T07:36:53.854696+00:00
 ---
 
 # 403 Authentication error when creating DNS records · Cloudflare Terraform docs
@@ -12,31 +12,19 @@ fetched_at: 2026-10-08T07:16:01.112330+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Terraform](https://developers.cloudflare.com/terraform/)
   3. /Troubleshooting
-  4. /Create DNS records error
+  4. /403 Authentication error when creating DNS records
 
 
 
 # 403 Authentication error when creating DNS records
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/terraform/troubleshooting/authentication-error-dns-records/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-When creating DNS records using Terraform, the API returns the following error:
+When creating DNS records using Terraform, the API returns a `403` error with `Authentication error (10000)`.
 
-`Error: failed to create DNS record: HTTP status 403: Authentication error (10000)`
+This means your API token does not have the **DNS: Edit** permission for the zone. Add the permission to the token, and run `terraform apply` again.
 
-This is caused by an error in your code syntax, when you are not using index `[0]` for the zones. Find an example below and a more detailed thread on [GitHub ↗︎](https://github.com/cloudflare/terraform-provider-cloudflare/issues/913).
-
-Instead of this:
-    
-    
-    zone_id = data.cloudflare_zones.example_com.id
-
-Use this:
-    
-    
-    zone_id = data.cloudflare_zones.example_com.zones[0].id`
-
-[PreviousRemote R2 backend](https://developers.cloudflare.com/terraform/advanced-topics/remote-backend/)[NextRule IDs change when making updates](https://developers.cloudflare.com/terraform/troubleshooting/rule-id-changes/)
+[PreviousWorkers ↗︎](https://developers.cloudflare.com/workers/platform/infrastructure-as-code/)[NextRule IDs change when I modify a ruleset](https://developers.cloudflare.com/terraform/troubleshooting/rule-id-changes/)
 
 Was this helpful?
 

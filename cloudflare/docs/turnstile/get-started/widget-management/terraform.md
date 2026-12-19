@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/turnstile/get-started/widget-management/terraform/
 title: Create and manage widgets using Terraform \u00b7 Cloudflare Turnstile docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.151573+00:00
+fetched_at: 2026-12-19T07:36:53.631055+00:00
 ---
 
 # Create and manage widgets using Terraform · Cloudflare Turnstile docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-17T10:23:34.151573+00:00
 
 # Create and manage widgets using Terraform
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSetup 1\. Configure provider 2\. Define widgets 3\. Environment variablesTerraform commands Initialize and plan Manage changesAdvanced Terraform configuration Multiple environments Widget with Enterprise featuresImport existing widgets
 
@@ -212,7 +212,7 @@ Destroy widgetsshell
 
 ## Import existing widgets
 
-Use [`cf-terraforming`](https://developers.cloudflare.com/terraform/advanced-topics/import-cloudflare-resources/#cf-terraforming) to import existing widgets.
+Use [`cf-terraforming`](https://developers.cloudflare.com/terraform/configure-resources/bring-existing-configuration-into-terraform/) to import existing widgets.
 
 Install cf-terraformingshell
     

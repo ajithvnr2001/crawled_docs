@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/logs/logpush/examples/example-logpush-python/
 title: Manage Logpush with Python \u00b7 Cloudflare Logs docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:11.009456+00:00
+fetched_at: 2026-12-19T07:36:47.265040+00:00
 ---
 
 # Manage Logpush with Python · Cloudflare Logs docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:11.009456+00:00
 
 # Manage Logpush with Python
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/logs/logpush/examples/example-logpush-python/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 You can manage your Cloudflare Logpush service using Python. In the script below you can find example requests to create a job, retrieve job details, update job settings, and delete a Logpush job.
 
@@ -45,8 +45,8 @@ The examples below are for zone-scoped datasets. Account-scoped datasets should 
     logpush_url = url + "/zones/%s/logpush" % zone_id
     
     headers = {
-      'X-Auth-Email': <EMAIL>,
-      'X-Auth-Key': <API_KEY>,
+      'X-Auth-Email': x_auth_email,
+      'X-Auth-Key': x_auth_key,
       'Content-Type': 'application/json'
     }
     

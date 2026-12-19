@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ddos-protection/managed-rulesets/http/http-overrides/configure-api/
 title: Configure HTTP DDoS Attack Protection via API \u00b7 Cloudflare DDoS Protection docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:54.032672+00:00
+fetched_at: 2026-12-19T07:36:55.125161+00:00
 ---
 
 # Configure HTTP DDoS Attack Protection via API · Cloudflare DDoS Protection docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:10:54.032672+00:00
 
 # Configure via API
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ddos-protection/managed-rulesets/http/http-overrides/configure-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure an override for the HTTP DDoS Attack Protection managed ruleset Creating multiple rulesExample API calls Zone-level configuration example Account-level configuration example
 
@@ -30,7 +30,7 @@ Configure the HTTP DDoS Attack Protection managed ruleset by defining overrides 
 
 Each zone has the HTTP DDoS Attack Protection managed ruleset enabled by default. This means that you do not need to deploy the managed ruleset to the `ddos_l7` phase ruleset explicitly. You only have to create a rule in the phase ruleset to deploy the managed ruleset if you need to configure overrides.
 
-If you are using Terraform, refer to [DDoS managed rulesets configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/ddos-managed-rulesets/#example-configure-http-ddos-attack-protection).
+If you are using Terraform, refer to [DDoS managed rulesets configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/ddos-managed-rulesets/#example-configure-http-ddos-attack-protection).
 
 ## Configure an override for the HTTP DDoS Attack Protection managed ruleset
 
@@ -240,7 +240,7 @@ Response
 
 For more information on defining overrides for managed rulesets using the Rulesets API, refer to [Override a managed ruleset](https://developers.cloudflare.com/ruleset-engine/managed-rulesets/override-managed-ruleset/) in the Ruleset Engine documentation.
 
-[PreviousConfigure in the dashboard](https://developers.cloudflare.com/ddos-protection/managed-rulesets/http/http-overrides/configure-dashboard/)[NextConfigure using Terraform ↗︎](https://developers.cloudflare.com/terraform/additional-configurations/ddos-managed-rulesets/#example-configure-http-ddos-attack-protection)
+[PreviousConfigure in the dashboard](https://developers.cloudflare.com/ddos-protection/managed-rulesets/http/http-overrides/configure-dashboard/)[NextConfigure using Terraform ↗︎](https://developers.cloudflare.com/terraform/examples-by-product/security/ddos-managed-rulesets/#example-configure-http-ddos-attack-protection)
 
 Was this helpful?
 

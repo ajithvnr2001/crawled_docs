@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/configuration-rules/settings/
 title: Configuration Rules settings \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.093192+00:00
+fetched_at: 2026-12-19T07:36:51.826865+00:00
 ---
 
 # Configuration Rules settings · Cloudflare Rules docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-25T10:59:49.093192+00:00
 
 # Configuration Rules settings
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAutomatic HTTPS RewritesBrowser Integrity CheckDisable Real User Monitoring (RUM)Disable ZarazEmail ObfuscationFontsHotlink ProtectionI'm Under AttackMarkdown for AgentsOpportunistic EncryptionPolishRequest Body BufferingResponse Body BufferingRocket LoaderSSL
+OverviewAutomatic HTTPS RewritesBrowser Integrity CheckDisable Google tag gatewayDisable Real User Monitoring (RUM)Disable ZarazEmail ObfuscationFontsHotlink ProtectionI'm Under AttackMarkdown for AgentsOpportunistic EncryptionPolishRequest Body BufferingResponse Body BufferingRocket LoaderSSL
 
 You can change the configuration settings described below in a configuration rule.
 
@@ -58,6 +58,29 @@ API configuration examplejson
     
     "action_parameters": {
       "bic": true
+    }
+
+Refer to [Create a configuration rule via API](https://developers.cloudflare.com/rules/configuration-rules/create-api/#example-requests) for complete API examples.
+
+## Disable Google tag gateway
+
+[Google tag gateway for advertisers](https://developers.cloudflare.com/google-tag-gateway/) serves Google measurement tags from your own domain. It is configured for the whole zone, so it applies to every hostname by default.
+
+Use this setting to turn off Google tag gateway for matching requests, for example on hostnames that use their own tagging setup. On matching requests, Google tag gateway does not inject the tag and does not proxy requests to the measurement path.
+
+Caution
+
+If your own page code loads the Google tag from a hostname's measurement path, keep Google tag gateway on for that hostname. Otherwise requests to that path go to your origin instead of Google, and the tags stop reporting.
+
+API information
+
+API configuration property name: `"disable_google_tag_gateway"` (boolean).
+
+API configuration examplejson
+    
+    
+    "action_parameters": {
+      "disable_google_tag_gateway": true
     }
 
 Refer to [Create a configuration rule via API](https://developers.cloudflare.com/rules/configuration-rules/create-api/#example-requests) for complete API examples.

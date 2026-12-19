@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/transform/response-header-modification/
 title: Response Header Transform Rules \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:37.285602+00:00
+fetched_at: 2026-12-19T07:36:54.526783+00:00
 ---
 
 # Response Header Transform Rules · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:37.285602+00:00
 
 # Response Header Transform Rules
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewImportant remarksTroubleshooting
 
@@ -57,7 +57,7 @@ Through Response Header Transform Rules you can:
 
 
 
-You can create a response header transform rule [in the dashboard](https://developers.cloudflare.com/rules/transform/response-header-modification/create-dashboard/), [via API](https://developers.cloudflare.com/rules/transform/response-header-modification/create-api/), or [using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/transform-rules/#create-a-response-header-transform-rule).
+You can create a response header transform rule [in the dashboard](https://developers.cloudflare.com/rules/transform/response-header-modification/create-dashboard/), [via API](https://developers.cloudflare.com/rules/transform/response-header-modification/create-api/), or [using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/rules/transform-rules/#create-a-response-header-transform-rule).
 
 For more complex response header modifications, consider using [Snippets](https://developers.cloudflare.com/rules/snippets/).
 

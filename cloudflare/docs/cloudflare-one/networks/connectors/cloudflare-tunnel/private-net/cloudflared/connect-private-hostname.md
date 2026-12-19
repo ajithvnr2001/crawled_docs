@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/connect-private-hostname/
 title: Connect a private hostname \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T06:51:30.314755+00:00
+fetched_at: 2026-12-19T07:36:50.299681+00:00
 ---
 
 # Connect a private hostname · Cloudflare One docs
@@ -22,9 +22,9 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # Connect a private hostname
 
-Last updated Oct 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSupported on-ramps/off-ramps Device connectivity Private network connectivityConnect a private hostname Prerequisites 1\. Connect the application to Cloudflare 2\. Configure DNS resolution 3\. (Recommended) Filter network traffic with Gateway 4\. Test the connectionLimitations Google Chrome restricts access to private hostnames
+OverviewSupported on-ramps/off-ramps Device connectivity Private network connectivityHow hostnames matchConnect a private hostname Prerequisites 1\. Connect the application to Cloudflare 2\. Configure DNS resolution 3\. (Recommended) Filter network traffic with Gateway 4\. Test the connectionLimitations Google Chrome restricts access to private hostnames
 
 Instead of managing static IP lists and routes, you can connect users to private HTTP and non-HTTP applications using their hostnames (for example, `wiki.internal.local`). Private hostname routes are especially useful when the application has an unknown or ephemeral IP, which often occurs when infrastructure is provisioned by a third-party cloud provider.
 
@@ -108,6 +108,12 @@ Connector | Compatibility | Minimum version
 [Cloudflare Mesh](https://developers.cloudflare.com/mesh/features/routes/#hostname-routes) | ✅ | 2026.6.822.0 (Linux)  
 [Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/) | ❌ |   
   
+## How hostnames match
+
+A hostname route is either a suffix route or an exact route. A suffix route (**Hostname and subdomains** , the default) covers the hostname and every subdomain. An exact route (**Only this hostname**) covers that hostname only.
+
+When several routes cover a hostname, an exact route takes precedence, followed by the longest suffix route. For details, refer to [Match types](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#match-types) and [Route precedence](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#route-precedence). To check which route handles a hostname, [test a route](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#test-a-route).
+
 ## Connect a private hostname
 
 This section covers how to enable remote access to a private hostname application using `cloudflared`.
@@ -116,7 +122,7 @@ This section covers how to enable remote access to a private hostname applicatio
 
 Before you can connect to private hostnames, you must enable the Gateway proxy.
 
-  1. Go to **Traffic policies** > **Traffic settings**.
+  1. Go to **Traffic controls** > **Traffic settings**.
   2. In **Proxy and inspection** , turn on **Allow Secure Web Gateway to proxy traffic**.
   3. Select **TCP**.
   4. Select **UDP** (required to proxy traffic to internal DNS resolvers).
@@ -203,15 +209,20 @@ Cloudflare WAN
 
 Hostname format restrictions
 
-     * **Character limit:** Must be less than 255 characters.
+     * **Character limit:** Must be at most 255 characters.
      * **Supported wildcards:** A single wildcard (`*`) is allowed, and it must represent a full DNS label. Example: `*.internal.local`
      * **Unsupported wildcards:** The following wildcard formats are not supported: 
        * Partial wildcards such as `*-dev.internal.local` or `dev-*.internal.local`.
        * Wildcards in the middle, such as `foo*bar.internal.local` or `foo.*.internal.local`.
        * Multiple wildcards in the hostname, such as `*.*.internal.local`.
-     * **Wildcard trimming** : Leading wildcards (`*`) are trimmed off and an implicit dot (`.`) is assumed. For example, `*.internal.local` is saved as `internal.local` but will match all subdomains at the wildcard level (covers `foo.internal.local` but not `foo.bar.internal.local`).
+     * **Wildcard trimming:** Leading wildcards (`*`) are trimmed off, because a **Hostname and subdomains** route already covers every subdomain. For example, `*.internal.local` is saved as `internal.local`, which covers `internal.local`, `foo.internal.local`, and `foo.bar.internal.local`.
      * **Dot trimming:** Leading and ending dots (`.`) are allowed but trimmed off.
-  10. Select **Save**.
+     * **Only this hostname:** Wildcards and trimming apply only to **Hostname and subdomains** routes. An **Only this hostname** route requires a hostname in [standard form](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form).
+  10. In **Match** , choose what the route covers:
+
+     * **Hostname and subdomains** (default): The hostname and every subdomain.
+     * **Only this hostname** : The hostname only. The hostname must be in [standard form](https://developers.cloudflare.com/cloudflare-one/networks/routes/add-routes/#standard-hostname-form).
+  11. Select **Save**.
 
 
 
@@ -245,7 +256,7 @@ If you need `cloudflared` to use a specific internal DNS server that is differen
 
   2. To create a resolver policy:
 
-     1. Go to **Traffic policies** > **Resolver policies**.
+     1. Go to **Traffic controls** > **Resolver policies**.
      2. Select **Create a policy**.
      3. Create an expression that matches the private hostname: Selector| Operator| Value  
 ---|---|---  

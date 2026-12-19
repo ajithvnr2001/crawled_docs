@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/account/custom-rulesets/create-api/
 title: Create a WAF custom ruleset using the API \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:24.944657+00:00
+fetched_at: 2026-12-19T07:36:53.569551+00:00
 ---
 
 # Create a WAF custom ruleset using the API · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:16:24.944657+00:00
 
 # Create a custom ruleset using the API
 
-Last updated Sep 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/account/custom-rulesets/create-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuota limits Redistribute rules across rulesetsProcedure 1\. Create a custom ruleset 2\. Deploy the custom rulesetNext stepsMore resources
 
@@ -63,7 +63,7 @@ To deploy custom rules at the account level:
 
 Use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/rulesets-api/) to work with custom rulesets using the API.
 
-If you are using Terraform, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/#create-and-deploy-a-custom-ruleset).
+If you are using Terraform, refer to [WAF custom rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-custom-rules/#create-and-deploy-a-custom-ruleset).
 
 ## Procedure
 
@@ -82,6 +82,8 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Account Custom Error Rules Write`
+  * `Account Custom Pages Write`
   * `Account WAF Write`
   * `Account Rulesets Write`
 
@@ -116,6 +118,10 @@ To deploy the custom ruleset, add a rule with `"action": "execute"` to the `http
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Custom Error Rules Write`
+     * `Account Custom Error Rules Read`
+     * `Account Custom Pages Write`
+     * `Account Custom Pages Read`
      * `Account WAF Write`
      * `Account WAF Read`
      * `Account Rulesets Read`
@@ -151,6 +157,8 @@ The following request creates a rule that executes the custom ruleset with ID `<
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Custom Error Rules Write`
+     * `Account Custom Pages Write`
      * `Account WAF Write`
      * `Account Rulesets Write`
 Create an account ruleset rulebash
@@ -177,6 +185,8 @@ At the account level, you can only apply custom rulesets to incoming traffic of 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Account Custom Error Rules Write`
+     * `Account Custom Pages Write`
      * `Account WAF Write`
      * `Account Rulesets Write`
 Create an account rulesetbash
@@ -220,7 +230,7 @@ For instructions on creating a custom ruleset at the zone level via API, refer t
 
 For more information on working with custom rulesets, refer to [Work with custom rulesets](https://developers.cloudflare.com/ruleset-engine/custom-rulesets/) in the Ruleset Engine documentation.
 
-[PreviousUse the dashboard](https://developers.cloudflare.com/waf/account/custom-rulesets/create-dashboard/)[NextUse Terraform ↗︎](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/#create-and-deploy-a-custom-ruleset)
+[PreviousUse the dashboard](https://developers.cloudflare.com/waf/account/custom-rulesets/create-dashboard/)[NextOverview](https://developers.cloudflare.com/waf/account/rate-limiting-rulesets/)
 
 Was this helpful?
 

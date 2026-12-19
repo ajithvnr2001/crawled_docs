@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/
 title: Account API tokens \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:05.804592+00:00
+fetched_at: 2026-12-19T07:36:47.407391+00:00
 ---
 
 # Account API tokens · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Cloudflare's API
 
 # Account API tokens
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate an account owned tokenVerify an Account API tokenCompatibility matrix
 
@@ -42,15 +42,16 @@ Account members may only grant account API tokens permissions which are a subset
 
   1. Log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) and select your account.
 
-  2. Go to **Manage account** > **Account API tokens**. If your dashboard shows the new **Settings** view, go to **Manage account** > **Settings** , or select your profile icon > **Settings**. Then, under **Account settings** , select **Account API tokens**.
+  2. Go to **Manage account** > **Settings**. You can also select your profile icon in the top-right corner > **Settings**. In the settings window, under **Account settings** , go to **Access management** > **Account API tokens**.
 
+[ Go to **Account API tokens** ↗ ](https://dash.cloudflare.com/?to=/:account/settings/api-tokens)
   3. Select **Create token**.
 
   4. Keep the generated token name, or enter a name that describes how the token is used.
 
   5. Under **Permission policies** , select a template or **Start from scratch**. The templates and permissions available to you depend on your membership roles. A template can create more than one policy, for example one for the account, one for all zones, and one for specific resources.
 
-  6. Choose the scope of the policy. Options include **Entire Account** , **All Domains** , **Specified Domains** , **Specified Workers** , **Specified Namespaces** , **Specified Flagship apps** , **R2 Buckets** , and specified Access identity providers, applications, policies, service tokens, and SCIM populations. Other options appear depending on the products in your account.
+  6. Choose the scope of the policy. Options include **Entire Account** , **All Domains** , **Specified Domains** , **Specified Workers** , **Specified Namespaces** , **Specified Flagship apps** , **Specified AI Gateways** , **R2 Buckets** , and specified Access identity providers, applications, policies, service tokens, and SCIM populations. Other options appear depending on the products in your account.
 
 The list of permissions changes with the scope. If you change the scope after you select permissions, those permissions stay under **Other selected permissions**. Clear them to remove them from the policy.
 
@@ -64,6 +65,7 @@ Scope | Permission groups | Access levels
 **Specified Workers** | **Individual Workers** | **Metadata Read-only** , **Content Read-only** , **Editor** , or **Admin**  
 **Specified Namespaces** | **Workers Namespace** | **Metadata Read-only** , **Content Read-only** , **Editor** , or **Admin**  
 **Specified Flagship apps** | **Flagship App** | **Read** , **Evaluate** , or **Edit**  
+**Specified AI Gateways** | **Individual AI Gateway** | **Run** , **Read** , or **Write**  
 **R2 Buckets** | **Workers R2 Storage Bucket Item** , **Basin Catalog** | **Read** or **Edit**  
 **Specified Access Identity Providers** | **Individual Access Identity Provider** | **Read** or **Admin**  
 **Specified Access Applications** | **Individual Access App** | **Read** or **Admin**  

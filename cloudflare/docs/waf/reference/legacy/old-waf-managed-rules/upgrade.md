@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/upgrade/
 title: WAF managed rules upgrade \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:47.475950+00:00
+fetched_at: 2026-12-19T07:36:52.860034+00:00
 ---
 
 # WAF managed rules upgrade · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ ReferenceLegacy features
 
 # WAF managed rules upgrade
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/upgrade/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMain benefitsUpgrade impact Configurations that will be upgraded Configurations that will be lost in the upgrade process Configurations that will prevent you from upgrading Cloudflare dashboard changes API changes Terraform changesEligible zones Phase 2 (since 2022-09-19) Phase 1 (since 2022-05-04)Start the upgrade Using the dashboard Using the APIAnalyzing the new WAF behavior in Security Events For Enterprise customers For Business/Professional customersAPI operationsPossible upgrade errorsAdditional resources Configuring the new WAF Managed Rules using the Cloudflare API Configuring the new WAF Managed Rules using TerraformFinal remarks
 
@@ -486,7 +486,7 @@ For more information, refer to the following resources:
 
 ### Configuring the new WAF Managed Rules using Terraform
 
-Instead of using the previous resources for managing WAF packages, rule groups, and rules, you must now use the [`cloudflare_ruleset` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/ruleset) Terraform resource to configure WAF Managed Rules. For configuration examples, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/).
+Instead of using the previous resources for managing WAF packages, rule groups, and rules, you must now use the [`cloudflare_ruleset` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/ruleset) Terraform resource to configure WAF Managed Rules. For configuration examples, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/).
 
 #### Replace your configuration using `cf-terraforming`
 
@@ -582,7 +582,7 @@ You must remove WAF packages, groups, and rules from Terraform state before dele
 
 For details on importing Cloudflare resources to Terraform and using the `cf-terraforming` tool, refer to the following resources:
 
-  * [Import Cloudflare resources](https://developers.cloudflare.com/terraform/advanced-topics/import-cloudflare-resources/)
+  * [Import Cloudflare resources](https://developers.cloudflare.com/terraform/configure-resources/bring-existing-configuration-into-terraform/)
   * [`cf-terraforming` GitHub repository ↗︎](https://github.com/cloudflare/cf-terraforming)
 
 

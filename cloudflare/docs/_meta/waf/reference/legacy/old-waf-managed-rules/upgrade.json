@@ -3,8 +3,5 @@
   "file": "waf/reference/legacy/old-waf-managed-rules/upgrade.md",
   "title": "WAF managed rules upgrade \u00b7 Cloudflare Web Application Firewall (WAF) docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:16:47.476288+00:00",
-  "html_len": 228786,
-  "md_len": 36350,
-  "depth": 0
+  "fetched_at": "2026-12-19T07:36:52.860443+00:00"
 }

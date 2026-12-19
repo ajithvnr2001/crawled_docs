@@ -3,8 +3,5 @@
   "file": "waf/account/custom-rulesets/create-api.md",
   "title": "Create a WAF custom ruleset using the API \u00b7 Cloudflare Web Application Firewall (WAF) docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:16:24.945025+00:00",
-  "html_len": 173651,
-  "md_len": 11371,
-  "depth": 0
+  "fetched_at": "2026-12-19T07:36:53.569991+00:00"
 }

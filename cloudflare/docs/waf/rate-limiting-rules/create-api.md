@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/rate-limiting-rules/create-api/
 title: Create a rate limiting rule via API for a zone \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:45.928891+00:00
+fetched_at: 2026-12-19T07:36:52.547869+00:00
 ---
 
 # Create a rate limiting rule via API for a zone · Cloudflare Web Application Firewall (WAF) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:45.928891+00:00
 
 # Create a rate limiting rule via API
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/rate-limiting-rules/create-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a rate limiting rule Example A - Rate limiting based on request properties Example B - Rate limiting with a custom response Example C - Rate limiting ignoring cached assets Example D - Complexity-based rate limiting ruleNext stepsMore resources
 
@@ -30,7 +30,7 @@ You must deploy rate limiting rules to the `http_ratelimit` [phase entry point r
 
 Rate limiting rules must appear at the end of the rules list.
 
-If you are using Terraform, refer to [Rate limiting rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/rate-limiting-rules/).
+If you are using Terraform, refer to [Rate limiting rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/rate-limiting-rules/).
 
 ## Create a rate limiting rule
 
@@ -202,7 +202,7 @@ These operations are covered in the Ruleset Engine documentation. The Ruleset En
 
 For instructions on deploying rate limiting rules at the account level via API, refer to [Create a rate limiting ruleset via API](https://developers.cloudflare.com/waf/account/rate-limiting-rulesets/create-api/).
 
-[PreviousCreate in the dashboard](https://developers.cloudflare.com/waf/rate-limiting-rules/create-zone-dashboard/)[NextCreate using Terraform ↗︎](https://developers.cloudflare.com/terraform/additional-configurations/rate-limiting-rules/)
+[PreviousCreate in the dashboard](https://developers.cloudflare.com/waf/rate-limiting-rules/create-zone-dashboard/)[NextCreate using Terraform ↗︎](https://developers.cloudflare.com/terraform/examples-by-product/security/rate-limiting-rules/)
 
 Was this helpful?
 

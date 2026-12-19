@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-http-policies/tls-inspection/
 title: Use TLS inspection \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:33.353126+00:00
+fetched_at: 2026-12-19T07:36:48.890778+00:00
 ---
 
 # Use TLS inspection · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Use TLS inspection
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started 1\. Identify your goals 2\. Turn on TLS inspection 3\. Determine the certificate used for inspection 4\. Build a baseline Do Not Inspect policy 5\. Build the necessary pass-through rules
 
@@ -104,7 +104,7 @@ Alternatively, if you already have a root CA that you use for other inspection o
 
 
 
-Once you generate a Cloudflare certificate or upload a custom certificate, you will need to set it as **Available** to deploy it across the Cloudflare network and as **In-Use** to use it for inspection. For more information, refer to [Activate a root certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#activate-a-root-certificate).
+Once you generate a Cloudflare certificate or upload a custom certificate, activate it to make it **Available** , then select it for inspection. Without Regional Services configured, select one account-wide certificate. With Regional Services configured, select a separate certificate for each processing region where TLS inspection is enabled. For more information, refer to [Activate a root certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#activate-a-root-certificate) and [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/).
 
 ### 4\. Build a baseline Do Not Inspect policy
 

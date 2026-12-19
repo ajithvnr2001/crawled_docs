@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/best-practices/websockets/
 title: Use WebSockets \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:07.368329+00:00
+fetched_at: 2026-12-19T07:36:47.629004+00:00
 ---
 
 # Use WebSockets · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:07.368329+00:00
 
 # Use WebSockets
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat are WebSockets? Why use Hibernation?Durable Objects Hibernation WebSocket API How hibernation works Hibernation example Automatic ping/pong handling Batch messages to reduce overhead Extended methods
 
@@ -185,9 +185,9 @@ If an event occurs for a hibernated Durable Object, the runtime re-initializes i
     # Durable Object
     
     class WebSocketHibernationServer(DurableObject):
-    def **init**(self, state, env):
-    super().**init**(state, env)
-    self.ctx = state
+        def __init__(self, state, env):
+            super().__init__(state, env)
+            self.ctx = state
     
         async def fetch(self, request):
             # Creates two ends of a WebSocket connection.
@@ -595,18 +595,20 @@ Both Workers and Durable Objects are billed based on the number of requests. Val
     # Worker
     
     class Default(WorkerEntrypoint):
-    async def fetch(self, request):
-    if request.method == "GET" and request.url.endswith("/websocket"): # Expect to receive a WebSocket Upgrade request. # If there is one, accept the request and return a WebSocket Response.
-    upgrade_header = request.headers.get("Upgrade")
-    if not upgrade_header or upgrade_header != "websocket":
-    return Response(
-    None,
-    status=426,
-    status_text="Durable Object expected Upgrade: websocket",
-    headers={
-    "Content-Type": "text/plain",
-    },
-    )
+        async def fetch(self, request):
+            if request.method == "GET" and request.url.endswith("/websocket"):
+                # Expect to receive a WebSocket Upgrade request.
+                # If there is one, accept the request and return a WebSocket Response.
+                upgrade_header = request.headers.get("Upgrade")
+                if not upgrade_header or upgrade_header != "websocket":
+                    return Response(
+                        None,
+                        status=426,
+                        status_text="Durable Object expected Upgrade: websocket",
+                        headers={
+                            "Content-Type": "text/plain",
+                        },
+                    )
     
                 # This example will refer to a single Durable Object instance, since the name "foo" is
                 # hardcoded
@@ -729,9 +731,9 @@ The following Durable Object creates a WebSocket connection and responds to mess
     # Durable Object
     
     class WebSocketServer(DurableObject):
-    def **init**(self, ctx, env):
-    super().**init**(ctx, env)
-    self.currently_connected_websockets = 0
+        def __init__(self, ctx, env):
+            super().__init__(ctx, env)
+            self.currently_connected_websockets = 0
     
         async def fetch(self, request):
             # Creates two ends of a WebSocket connection.

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/reference/legacy/firewall-rules-upgrade/
 title: Firewall rules upgrade \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:46.782296+00:00
+fetched_at: 2026-12-19T07:36:52.766249+00:00
 ---
 
 # Firewall rules upgrade · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ Reference
 
 # Firewall rules upgrade
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/waf/reference/legacy/firewall-rules-upgrade/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMain differences Improved response for Block action Different error page for blocked requests New Skip action replacing both Allow and Bypass actions Custom rules are evaluated in order Logs and events New API and Terraform resourcesRelevant changes for dashboard usersRelevant changes for API usersRelevant changes for Terraform users Replace your configuration using cf-terraformingFinal remarks
 
@@ -177,7 +177,7 @@ There will be a single list of rules for both firewall rules and WAF custom rule
 
 Some new features of WAF custom rules are not supported in the deprecated Terraform resources. To take advantage of these features, Cloudflare recommends that you use the `cloudflare_ruleset` resource.
 
-Refer to the documentation about Terraform for [examples of configuring WAF custom rules using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-custom-rules/).
+Refer to the documentation about Terraform for [examples of configuring WAF custom rules using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-custom-rules/).
 
 ### Replace your configuration using `cf-terraforming`
 
@@ -273,7 +273,7 @@ You must remove firewall rules and filters from Terraform state before deleting 
 
 For details on importing Cloudflare resources to Terraform and using the `cf-terraforming` tool, refer to the following resources:
 
-  * [Import Cloudflare resources](https://developers.cloudflare.com/terraform/advanced-topics/import-cloudflare-resources/)
+  * [Import Cloudflare resources](https://developers.cloudflare.com/terraform/configure-resources/bring-existing-configuration-into-terraform/)
   * [`cf-terraforming` GitHub repository ↗︎](https://github.com/cloudflare/cf-terraforming)
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tls-decryption/
 title: TLS decryption \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:08.287601+00:00
+fetched_at: 2026-12-19T07:36:49.185868+00:00
 ---
 
 # TLS decryption · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:08.287601+00:00
 
 # TLS decryption
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on TLS decryptionInspection limitations Inspect on all ports Incompatible certificates macOS software updates Google Chrome automatic HTTPS upgrades Mutual TLS (mTLS) ESNI and ECHPost-quantum supportFIPS compliance Enable FIPS compliance LimitationsFedRAMP complianceCipher suites
 
@@ -31,6 +31,12 @@ Cloudflare Gateway can perform [SSL/TLS decryption ↗︎](https://www.cloudflar
 When you turn on TLS decryption, Gateway will decrypt all traffic sent over HTTPS, apply your HTTP policies, and then re-encrypt the request with a [user-side certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/).
 
 Cloudflare prevents traffic interference by decrypting, inspecting, and re-encrypting HTTPS requests in its data centers in memory only. Gateway only stores eligible cache content at rest. All cache disks are encrypted at rest. You can configure where TLS decryption takes place with [Regional Services](https://developers.cloudflare.com/data-localization/regional-services/) in the [Cloudflare Data Localization Suite (DLS)](https://developers.cloudflare.com/data-localization/). To further control what data centers traffic egresses from, you can use [dedicated egress IPs](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/dedicated-egress-ips/).
+
+When Regional Services is configured for Cloudflare One, each processing region where you enable TLS inspection requires its own Cloudflare-managed or customer-managed Gateway certificate. Cloudflare uses Geo Key Manager to restrict private-key use to the assigned region. A certificate assigned to one region cannot be selected for another, and its assigned region cannot be changed after creation. If you will use TLS inspection in the destination region, install and select its certificate before switching. Refer to [Configure regional Gateway TLS inspection](https://developers.cloudflare.com/data-localization/how-to/gateway-regional-services/).
+
+Organizations that use Gateway TLS inspection may switch regions to establish a new TLS inspection configuration when regulatory, contractual, or operational requirements change, or as part of a disaster recovery procedure. Switching may interrupt connections and cause packet loss.
+
+The dashboard does not allow you to newly select an expired regional certificate. If a selected certificate expires, Gateway continues to use it for TLS inspection and the dashboard displays an expiration warning. Client applications may reject TLS handshakes that use the expired certificate. Rotate selected certificates before they expire.
 
 Cloudflare supports connections from users to Gateway over TLS 1.1, 1.2, and 1.3.
 
@@ -41,6 +47,8 @@ The [Forward action](https://developers.cloudflare.com/cloudflare-one/traffic-co
 Prerequisite
 
 Before you turn on TLS decryption, ensure you have installed either a [Cloudflare-generated certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/) or [custom certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/) on your users' devices.
+
+For a regionalized account, if TLS inspection is enabled for the active processing region, end-user devices must trust the certificate selected for that region.
 
 To turn on TLS decryption:
 

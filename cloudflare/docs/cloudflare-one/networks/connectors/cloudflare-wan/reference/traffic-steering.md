@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-wan/reference/traffic-steering/
 title: Traffic steering \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:57.831284+00:00
+fetched_at: 2026-12-19T07:36:55.697350+00:00
 ---
 
 # Traffic steering · Cloudflare One docs
@@ -22,7 +22,7 @@ NetworksConnectors[Cloudflare WAN](https://developers.cloudflare.com/cloudflare-
 
 # Traffic steering
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCloudflare Virtual Network routing table Allowed IP ranges Default routing Route prioritization Set priority and weights for static routes Set priority for BGP routes Change route priorities with BGP attributesAutomatic Return Routing How ARR works Traffic and destinations affectedUnified Routing mode Compare routing modes How to upgrade to Unified RoutingRoute evaluation with Zero Trust connections Terminology Unified Routing mode Legacy Routing mode Check your routing modeScoping routes to specific regions Region codes and associated regionsEqual-cost multi-path routing Examples ECMP and bandwidth utilizationBGP information Release status BGP architecture BGP peering with the Cloudflare Virtual Network routing table BGP route distribution and convergence BGP timers and settings BGP capabilities and limitations Tunnel health checksApplication-aware policies
 
@@ -234,7 +234,7 @@ The following features require Unified Routing.
 
 Feature | Availability with Unified Routing  
 ---|---  
-Automatic Return Routing | Generally available for Internet return traffic. Site-to-site traffic uses Cloudflare Source IPs.  
+Automatic Return Routing | Generally available for Internet return traffic. Available for site-to-site TCP and UDP traffic through your Cloudflare Source IP range.  
 BGP over IPsec and GRE | Generally available.  
 [Cloudflare source IPs](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-wan/configuration/how-to/configure-cloudflare-source-ips/) | Generally available.  
 [Custom Cloudflare One Client device subnets](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/) with Cloudflare WAN | Generally available.  

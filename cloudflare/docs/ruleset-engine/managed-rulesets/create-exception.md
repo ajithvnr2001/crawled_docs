@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ruleset-engine/managed-rulesets/create-exception/
 title: Create an exception \u00b7 Cloudflare Ruleset Engine docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:35.998060+00:00
+fetched_at: 2026-12-19T07:36:54.040812+00:00
 ---
 
 # Create an exception · Cloudflare Ruleset Engine docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:35.998060+00:00
 
 # Create an exception
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTypes of exceptions Skip all remaining rules Skip one or more managed rulesets Skip one or more rules of managed rulesetsAdditional notes
 
@@ -26,7 +26,7 @@ Use [exceptions](https://developers.cloudflare.com/waf/managed-rules/waf-excepti
 
 The exception configuration includes an [expression](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/) that defines the skip conditions, and the rules or managed rulesets to skip under those conditions.
 
-If you are using Terraform, refer to [Configure exceptions](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/#configure-exceptions) in the Terraform documentation.
+If you are using Terraform, refer to [Configure exceptions](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/#configure-exceptions) in the Terraform documentation.
 
 If you are using the Cloudflare dashboard, refer to [Add an exception in the dashboard](https://developers.cloudflare.com/waf/managed-rules/waf-exceptions/define-dashboard/).
 

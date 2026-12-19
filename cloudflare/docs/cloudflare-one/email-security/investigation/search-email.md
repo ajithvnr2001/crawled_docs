@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/
 title: Search email \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:13.309209+00:00
+fetched_at: 2026-12-19T07:36:49.783640+00:00
 ---
 
 # Search email · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:13.309209+00:00
 
 # Search email
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewScreen criteria Popular screen Regular screen Advanced screenMove messagesFind similar emailsExport messagesEmail statusEmail details Details Action log Raw message Mail trace
 
@@ -334,7 +334,7 @@ Warning
 
 You may encounter a `400 Bad Request` error after turning Clientless Web Isolation on.
 
-To resolve this error, [generate a Cloudflare root certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#generate-a-cloudflare-root-certificate), then [activate and turn it on for inspection](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#activate-a-root-certificate). The certificate status should be **Available and In-Use**.
+To resolve this error, [generate a Cloudflare root certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#generate-a-cloudflare-root-certificate), then [activate and select it for inspection](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#activate-a-root-certificate). The certificate must be **Available** and selected for inspection. With Regional Services configured, select the certificate for the active processing region.
 
 ### Action log
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 title: Post-quantum cryptography (PQC) \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:59.475103+00:00
+fetched_at: 2026-12-19T07:36:54.954590+00:00
 ---
 
 # Post-quantum cryptography (PQC) · Cloudflare SSL/TLS docs
@@ -17,9 +17,9 @@ fetched_at: 2026-12-18T07:53:59.475103+00:00
 
 # Post-quantum cryptography (PQC)
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewThree building blocks of TLS Hybrid key agreement Post-quantum signaturesThree connections in the life of a request 1\. Visitor to Cloudflare 2\. Internal connections 3\. Cloudflare to your originProtect corporate network traffic
+OverviewThree building blocks of TLS Hybrid key agreement Post-quantum signaturesThree connections in the life of a request 1\. Visitor to Cloudflare 2\. Internal connections 3\. Cloudflare to your originProtect corporate network trafficAssess JWT issuer dependencies
 
 Post-quantum cryptography (PQC) refers to cryptographic algorithms that have been designed to resist attacks from [quantum computers ↗︎](https://www.cloudflare.com/learning/ssl/quantum/what-is-quantum-computing/). Cloudflare has been researching and [writing about post-quantum ↗︎](https://blog.cloudflare.com/tag/post-quantum/) since 2017, and is targeting 2027 to be fully post-quantum secure across its entire product suite — refer to [Cloudflare will be fully post-quantum in 2027 ↗︎](https://blog.cloudflare.com/project-quantum-leap/) for the full roadmap.
 
@@ -107,6 +107,10 @@ Refer to [Post-quantum cryptography between Cloudflare and origin servers](https
 ## Protect corporate network traffic
 
 With [Zero Trust](https://developers.cloudflare.com/cloudflare-one/), Cloudflare allows organizations to upgrade their sensitive network traffic to PQC without the hassle of individually upgrading each and every corporate application, system, or network connection. This includes post-quantum [Cloudflare IPsec](https://developers.cloudflare.com/cloudflare-wan/reference/gre-ipsec-tunnels/) tunnels with both the [Cloudflare One Appliance](https://developers.cloudflare.com/cloudflare-wan/configuration/appliance/) and validated third-party devices. [Cisco ↗︎](https://www.cisco.com/) and [Fortinet ↗︎](https://www.fortinet.com/) are the first third-party vendors validated to interoperate with Cloudflare IPsec for post-quantum key agreement — refer to [Tested third-party vendor interoperability](https://developers.cloudflare.com/cloudflare-wan/reference/gre-ipsec-tunnels/#tested-third-party-vendor-interoperability) for the current list. For details on the Cloudflare One configurations, refer to [Post-quantum cryptography in Cloudflare's Zero Trust platform](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/).
+
+## Assess JWT issuer dependencies
+
+Application-level JSON Web Token (JWT) signatures are separate from TLS protection. Use [JWT discovery](https://developers.cloudflare.com/ssl/post-quantum-cryptography/jwt-discovery/) to inventory declared issuers and signing algorithms across your account and coordinate migration with third-party issuers.
 
 [PreviousTroubleshooting](https://developers.cloudflare.com/ssl/keyless-ssl/troubleshooting/)[NextPQC support](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/)
 

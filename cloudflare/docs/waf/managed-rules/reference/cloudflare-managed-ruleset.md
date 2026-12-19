@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/managed-rules/reference/cloudflare-managed-ruleset/
 title: Cloudflare Managed Ruleset \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:55.543954+00:00
+fetched_at: 2026-12-19T07:36:53.111363+00:00
 ---
 
 # Cloudflare Managed Ruleset · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:55.543954+00:00
 
 # Cloudflare Managed Ruleset
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy the Cloudflare Managed RulesetConfigure in the dashboard Ruleset-level configuration Tag-level configuration Rule-level configurationConfigure via API Example Next steps More resourcesConfigure using Terraform
 
@@ -388,7 +388,7 @@ Configure the [`cloudflare_ruleset` ↗︎](https://registry.terraform.io/provid
       }
     }
 
-For more information, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/waf-managed-rulesets/).
+For more information, refer to [WAF Managed Rules configuration using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/security/waf-managed-rulesets/).
 
 [PreviousUpgrade to leaked credentials detection](https://developers.cloudflare.com/waf/managed-rules/check-for-exposed-credentials/upgrade-to-leaked-credentials-detection/)[NextOverview](https://developers.cloudflare.com/waf/managed-rules/reference/owasp-core-ruleset/)
 

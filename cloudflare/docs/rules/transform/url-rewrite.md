@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/transform/url-rewrite/
 title: URL Rewrite Rules \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:58.129064+00:00
+fetched_at: 2026-12-19T07:36:54.564362+00:00
 ---
 
 # URL Rewrite Rules · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:58.129064+00:00
 
 # URL Rewrite Rules
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/transform/url-rewrite/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewStatic and dynamic rewritesServe images from custom pathsTroubleshootingImportant remarks
 
@@ -48,7 +48,7 @@ URL Rewrite Rules can perform static or dynamic rewrites:
 
 
 
-Create URL Rewrite Rules [in the dashboard](https://developers.cloudflare.com/rules/transform/url-rewrite/create-dashboard/), [via Cloudflare API](https://developers.cloudflare.com/rules/transform/url-rewrite/create-api/), or [using Terraform](https://developers.cloudflare.com/terraform/additional-configurations/transform-rules/#create-a-url-rewrite-rule).
+Create URL Rewrite Rules [in the dashboard](https://developers.cloudflare.com/rules/transform/url-rewrite/create-dashboard/), [via Cloudflare API](https://developers.cloudflare.com/rules/transform/url-rewrite/create-api/), or [using Terraform](https://developers.cloudflare.com/terraform/examples-by-product/rules/transform-rules/#create-a-url-rewrite-rule).
 
 ## Serve images from custom paths
 
@@ -56,7 +56,7 @@ When using Cloudflare Images, you can use URL Rewrite Rules to serve images from
 
 ## Troubleshooting
 
-When troubleshooting URL Rewrite Rules, use [Cloudflare Trace](https://developers.cloudflare.com/rules/trace-request/) to determine if a rule is triggering for a specific URL.
+When troubleshooting URL Rewrite Rules, use [Rules simulator](https://developers.cloudflare.com/rules/simulator/) to determine if a rule is triggering for a specific URL.
 
 ## Important remarks
 

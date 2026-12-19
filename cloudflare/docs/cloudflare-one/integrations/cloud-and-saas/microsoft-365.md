@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/microsoft-365/
 title: Microsoft 365 \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:57.793768+00:00
+fetched_at: 2026-12-19T07:36:52.353109+00:00
 ---
 
 # Microsoft 365 · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Microsoft 365
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/microsoft-365/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntegration prerequisitesIntegration permissionsSecurity findings User account settings File sharing Data Loss Prevention (optional) Microsoft 365 Copilot / AI Third-party apps Calendar sharing Email administrator settings Email forwardingMicrosoft Information Protection (MIP) sensitivity labels
 
@@ -93,6 +93,8 @@ Additionally, to [remediate findings](https://developers.cloudflare.com/cloudfla
   * `Mail.ReadWrite`
 
 
+
+To [revoke OAuth permission grants](https://developers.cloudflare.com/cloudflare-one/team-and-resources/permission-grants/#microsoft-365), the integration also requires the Microsoft Graph application permission `DelegatedPermissionGrant.ReadWrite.All`.
 
 To learn more about each permission, refer to the [Microsoft Graph permissions documentation ↗︎](https://docs.microsoft.com/en-us/graph/permissions-reference).
 

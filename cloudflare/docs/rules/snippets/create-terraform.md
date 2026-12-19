@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/snippets/create-terraform/
 title: Configure Snippets using Terraform \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:52.356941+00:00
+fetched_at: 2026-12-19T07:36:54.609125+00:00
 ---
 
 # Configure Snippets using Terraform · Cloudflare Rules docs
@@ -18,13 +18,13 @@ fetched_at: 2026-10-08T07:14:52.356941+00:00
 
 # Configure Snippets using Terraform
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/snippets/create-terraform/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExample configurationMore resources
 
 You can create Snippets using the [Terraform Cloudflare provider ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest).
 
-To get started with Terraform for Cloudflare configuration, refer to [Get started](https://developers.cloudflare.com/terraform/installing/).
+To get started with Terraform for Cloudflare configuration, refer to [Get started](https://developers.cloudflare.com/terraform/get-started/install-terraform/).
 
 ## Example configuration
 

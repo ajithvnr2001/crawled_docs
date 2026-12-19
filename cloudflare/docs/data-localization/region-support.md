@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/region-support/
 title: Region support \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:21.704618+00:00
+fetched_at: 2026-12-19T07:36:51.235887+00:00
 ---
 
 # Region support · Cloudflare Data Localization Suite docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-31T08:10:21.704618+00:00
 
 # Region support
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRegion typesAvailable regions
 
@@ -136,7 +136,7 @@ IRAP Protected | Cloudflare will only use data centers that are IRAP protected, 
 ISMAP | Cloudflare will only use data centers that are physically located within Japan to decrypt and service HTTPS traffic.  
 Italy | Cloudflare will only use data centers that are physically located within Italy to decrypt and service HTTPS traffic.  
 Japan | Cloudflare will only use data centers that are physically located within Japan to decrypt and service HTTPS traffic.  
-NATO | Cloudflare will only use data centers that are physically located within North Atlantic Treaty Organization (NATO) countries. For more details, refer to the [list of NATO countries ↗︎](https://www.nato.int/nato-welcome/).  
+NATO | Cloudflare will only use data centers that are physically located within North Atlantic Treaty Organization (NATO) countries. For more details, refer to the [list of NATO countries ↗︎](https://www.nato.int/en/about-us/organization/nato-member-countries).  
 Netherlands | Cloudflare will only use data centers that are physically located within the Netherlands to decrypt and service HTTPS traffic.  
 Russia | Cloudflare will only use data centers that are physically located within Russia to decrypt and service HTTPS traffic.  
 Saudi Arabia | Cloudflare will only use data centers that are physically located within Saudi Arabia to decrypt and service HTTPS traffic.  

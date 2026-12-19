@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/fastapi/
 title: Validate the Access token with FastAPI \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:22.036447+00:00
+fetched_at: 2026-12-19T07:36:47.812984+00:00
 ---
 
 # Validate the Access token with FastAPI · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:10:22.036447+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Fastapi
+  4. /Validate the Access token with FastAPI
 
 
 
 # Validate the Access token with FastAPI
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/tutorials/fastapi/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a validation function2\. Use the validation function in your app
 
@@ -110,7 +110,7 @@ You can now add the validation function as a dependency in your FastAPI app. One
     router = APIRouter(
         prefix="/admin",
         tags=["admin"],
-        dependencies=[Depends(validate_cloudflare)]
+        dependencies=[Depends(validate_cloudflare)],
         responses={404: {"description": "Not found"}},
     )
     

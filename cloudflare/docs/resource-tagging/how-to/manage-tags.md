@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/resource-tagging/how-to/manage-tags/
 title: Manage tags \u00b7 Cloudflare Resource Tagging docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:44.866630+00:00
+fetched_at: 2026-12-19T07:36:52.134137+00:00
 ---
 
 # Manage tags · Cloudflare Resource Tagging docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:44.866630+00:00
 
 # Manage tags
 
-Last updated Apr 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/resource-tagging/how-to/manage-tags/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet tags on a resourceGet tags for a resourceAdd a single tagRemove a single tagDelete all tags
 
@@ -27,6 +27,8 @@ All tag operations use the Tagging API. Authentication requires an [account API 
 ## Set tags on a resource
 
 Use `PUT` to set tags on an account-level resource. This operation replaces all existing tags on the resource.
+
+If you track R2 or Queues usage by tag, new tags do not apply to usage immediately, and tagging an R2 bucket creates a billed operation. For more information, refer to [Usage attribution](https://developers.cloudflare.com/resource-tagging/reference/limits/#usage-attribution).
     
     
     curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/tags" \

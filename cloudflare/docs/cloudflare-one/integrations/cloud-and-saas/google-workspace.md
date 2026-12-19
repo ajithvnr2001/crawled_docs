@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/google-workspace/
 title: Google Workspace - CASB \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:55.923102+00:00
+fetched_at: 2026-12-19T07:36:52.249827+00:00
 ---
 
 # Google Workspace - CASB · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Google Workspace
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/google-workspace/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntegration prerequisitesIntegration permissionsSecurity findings User account settings Inactive or suspended users Gemini licensing File sharing Calendar sharing Data Loss Prevention (optional) Third-party apps Gmail administrator settings Email forwarding
 
@@ -65,6 +65,8 @@ For the Google Workspace integration to function, Cloudflare CASB requires the f
 
 These permissions follow the principle of least privilege to ensure that only the minimum required access is granted. To learn more about each permission, refer to the [Google Workspace Admin SDK Directory API ↗︎](https://developers.google.com/admin-sdk/directory/v1/guides/authorizing).
 
+To [revoke OAuth permission grants](https://developers.cloudflare.com/cloudflare-one/team-and-resources/permission-grants/#google-workspace), the integration requires the `admin.directory.user.security` scope listed above.
+
 ## Security findings
 
 The Google Workspace integration currently scans for the following findings, or security risks. Findings are grouped by category and then ordered by [severity level](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/#severity-levels).
@@ -77,8 +79,8 @@ Finding type | FindingTypeID | Severity | Description
 ---|---|---|---  
 Google Workspace: Admin user with two-factor authentication disabled | `5f7c1f62-0ac6-4422-b3d3-d0566dd4e3f2` | Critical | An administrator in Google Workspace does not have two-factor authentication enabled.  
 Google Workspace: User with two-factor authentication disabled | `739e1965-2ab4-4946-8a56-73fd75154efa` | High | A user in Google Workspace does not have two-factor authentication enabled.  
-Google Workspace: Admin user with Gemini license with two-factor authentication disabled | `27a0a9a0-13c6-4d8f-a67c-b455dd213cb9` | High | An administrator with a Gemini for Google Workspace license does not have two-factor authentication enabled.  
-Google Workspace: User with Gemini license with two-factor authentication disabled | `c82024dc-b836-4b86-8c90-ab07971474e4` | Medium | A user with a Gemini for Google Workspace license does not have two-factor authentication enabled.  
+Google Workspace: Admin user with Gemini license with two-factor authentication disabled | `4d179f48-ab14-4f20-a45c-2bcf8228d95d` | High | An administrator with a Gemini for Google Workspace license does not have two-factor authentication enabled.  
+Google Workspace: User with Gemini license with two-factor authentication disabled | `1b33c200-c0cc-4c55-99fa-92c16a98976e` | Medium | A user with a Gemini for Google Workspace license does not have two-factor authentication enabled.  
 Google Workspace: User without recovery email | `2e2383bb-51e8-47fc-8ba7-2dd255c2545f` | Low | A user in Google Workspace does not have a recovery email set.  
 Google Workspace: User without recovery phone number | `ec326c68-f331-4597-9ec4-43dc197c86f4` | Low | A user in Google Workspace does not have a recovery phone number set.  
   
@@ -90,15 +92,15 @@ Google Workspace: Inactive admin user | `391ee66d-10e0-4b26-91b3-741a2a4c39d0` |
 Google Workspace: Suspended admin user | `31e02a11-aa3b-4278-97d3-9c0f7e8fd2c7` | Medium | An administrator account in Google Workspace is suspended.  
 Google Workspace: Inactive user | `7c098546-2e67-4f01-9fb7-bd48412bd178` | Low | A user account in Google Workspace has not logged in for 30 days.  
 Google Workspace: Suspended user | `84f514e3-f12d-49e5-bdfe-9073e336d89e` | Low | A user account in Google Workspace is suspended.  
-Google Workspace: Admin user suspended with AI Ultra license | `ee7d4ed6-479f-404f-8dbd-f82dce2a0f66` | Low | An administrator account in Google Workspace with an AI Ultra (Gemini for Workspace) license is suspended.  
-Google Workspace: User suspended with AI Ultra license | `cf20e808-29ad-4026-a8f9-6ec3e069376c` | Low | A user account in Google Workspace with an AI Ultra (Gemini for Workspace) license is suspended.  
+Google Workspace: Admin user suspended with AI Ultra license | `0d19a636-e4ca-4ab1-b590-7e0ff19c7fef` | Low | An administrator account in Google Workspace with an AI Ultra (Gemini for Workspace) license is suspended.  
+Google Workspace: User suspended with AI Ultra license | `e642db61-dc20-4742-89c4-b8041ed237cb` | Low | A user account in Google Workspace with an AI Ultra (Gemini for Workspace) license is suspended.  
   
 ### Gemini licensing
 
 Finding type | FindingTypeID | Severity | Description  
 ---|---|---|---  
-Google Workspace: Admin user with AI Ultra license | `62fa682a-c2b5-4d5a-a086-8e60bed804d3` | Low | An administrator in Google Workspace is assigned an AI Ultra (Gemini for Workspace) license.  
-Google Workspace: User with AI Ultra license | `5b847ed3-6c02-4963-a1ab-82a4aa2b6c64` | Low | A user in Google Workspace is assigned an AI Ultra (Gemini for Workspace) license.  
+Google Workspace: Admin user with AI Ultra license | `c7519b56-d42a-4eda-ba59-21a0b30ad94a` | Low | An administrator in Google Workspace is assigned an AI Ultra (Gemini for Workspace) license.  
+Google Workspace: User with AI Ultra license | `8299627e-19cd-4ae1-95ba-35ab6ec78413` | Low | A user in Google Workspace is assigned an AI Ultra (Gemini for Workspace) license.  
   
 ### File sharing
 
