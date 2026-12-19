@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-harness-dotnet/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:56.603956+00:00
+fetched_at: 2026-12-19T09:01:47.974607+00:00
 ---
 
 # Headless Interrupts

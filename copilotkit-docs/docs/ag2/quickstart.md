@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ag2/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:37.808526+00:00
+fetched_at: 2026-12-19T09:01:40.249070+00:00
 ---
 
 # Quickstart

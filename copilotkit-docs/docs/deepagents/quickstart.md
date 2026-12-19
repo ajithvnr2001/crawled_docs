@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:39.785243+00:00
+fetched_at: 2026-12-19T09:01:37.684360+00:00
 ---
 
 # Quickstart
@@ -153,9 +153,9 @@ bun
 Copy Text
     
     
-    npm install @copilotkit/react-core @copilotkit/runtime @ag-ui/client@1.0.2
+    npm install @copilotkit/react-core @copilotkit/runtime @ag-ui/client@1.0.5
 
-The **FastAPI** route below imports `HttpAgent` from `@ag-ui/client`. Version `1.0.2` matches the one `@copilotkit/runtime` uses.
+The **FastAPI** route below imports `HttpAgent` from `@ag-ui/client`. That pinned version matches the one `@copilotkit/runtime` uses.
 
 ### Setup Copilot RuntimeCopy Anchor Link
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:19.793642+00:00
+fetched_at: 2026-12-19T09:01:58.895802+00:00
 ---
 
 # HITL Overview

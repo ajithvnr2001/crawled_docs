@@ -2,118 +2,30 @@
 url: https://docs.copilotkit.ai/headless-threads/
 title: Headless Threads
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:03:57.121869+00:00
+fetched_at: 2026-12-19T09:01:57.567398+00:00
 ---
 
 # Headless Threads
 
 > Source: https://docs.copilotkit.ai/headless-threads/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
 Threads
-
-[Threads Drawer](https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer)[Headless Threads](https://docs.copilotkit.ai/headless-threads)
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Headless Threads
-
-BasicsThreads
 
 # Headless Threads
 
 Build a custom thread UI with useThreads while CopilotKit handles persistence, replay, synchronization, and lifecycle infrastructure.
 
-Intelligence’s AG-UI streams power the history and delivery behind this custom UI. Use `useThreads` to list and manage conversations, and pass their `threadId` to your chat.
+Copy MarkdownOpen
 
-## What is this?#
+Your users want to see their saved conversations in your own layout and switch between them. `useThreads` gives you the list and the actions on it. Pass the selected `threadId` to your chat.
 
-The `useThreads` hook lists, creates, renames, archives, and deletes CopilotKit Intelligence threads with realtime synchronization via WebSocket. Threads work with any agent framework — CopilotKit Intelligence stores conversation history server-side, so users can close their browser and pick up where they left off. It does not list or mutate native LangGraph, ADK, or other framework stores unless your backend explicitly bridges those systems. Thread metadata updates (renames, archives, new threads) appear on connected clients without polling.
+## What is this?Copy Anchor Link
+
+The `useThreads` hook lists, creates, renames, archives, and deletes CopilotKit Intelligence threads with realtime synchronization via WebSocket. Threads work with any agent framework. CopilotKit Intelligence stores conversation history server-side, so users can close their browser and pick up where they left off. It does not list or mutate native LangGraph, ADK, or other framework stores unless your backend explicitly bridges those systems. Thread metadata updates (renames, archives, new threads) appear on connected clients without polling.
 
 ## Conversations that never lose context.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
@@ -123,7 +35,7 @@ Prebuilt thread UI: Threads Drawer
 
 If your app came from a CopilotKit CLI starter, it already includes the prebuilt **[Threads Drawer](https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer)**. Keep it for the shortest path to a production thread switcher. Use the `useThreads` steps below when adding a custom thread UI to an existing app or replacing the Drawer with your own layout and interactions (including thread **rename** , which the prebuilt Drawer doesn't surface).
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
   * Your app needs multiple saved conversations per user (like a chat history sidebar)
   * Users should be able to resume a prior conversation across sessions or devices
@@ -132,7 +44,7 @@ If your app came from a CopilotKit CLI starter, it already includes the prebuilt
 
 
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
   * A CopilotKit application connected to CopilotKit Intelligence
   * `@copilotkit/react-core` v1.56 or later
@@ -142,17 +54,17 @@ If your app came from a CopilotKit CLI starter, it already includes the prebuilt
 
 For multi-user applications, configure the Runtime to [scope AG-UI Streams to the signed-in user](https://docs.copilotkit.ai/threads-lifecycle#scope-rich-threads-to-the-signed-in-user) before exposing thread lists or lifecycle actions.
 
-## Implementation#
+Already have threads in LangGraph, ADK, Mastra, or Strands? See [Add AG-UI Streams to Existing Threads](https://docs.copilotkit.ai/threads-import).
 
-Add AG-UI streams to existing threads
+## ImplementationCopy Anchor Link
 
-Connect your app to CopilotKit Intelligence to add AG-UI streams while keeping your existing thread provider. Start with [Add AG-UI Streams to Existing Threads](https://docs.copilotkit.ai/threads-import). To also include earlier conversations in your app, follow the optional history import steps for [Google ADK](https://docs.copilotkit.ai/google-adk/threads-import) or [LangGraph](https://docs.copilotkit.ai/langgraph-python/threads-import).
+### Configure your Runtime with CopilotKit IntelligenceCopy Anchor Link
 
-### Configure your Runtime with CopilotKit Intelligence#
-
-Your `CopilotRuntime` must be connected to CopilotKit Intelligence before the thread UI can list and resume conversations. That connection is the `intelligence` option below — a `CopilotKitIntelligence` instance. If your app came from a CLI starter, this Runtime configuration is generated for you. Otherwise, follow [Connect your runtime to Intelligence](https://docs.copilotkit.ai/intelligence/quickstart) for the full constructor, then return here to add the headless UI. Thread names are automatically generated by the LLM after the first message — you can disable this with `generateThreadNames: false`.
+The thread UI lists and resumes conversations only when `CopilotRuntime` is connected to Intelligence. Connect it with the `intelligence` option. CLI starters already include it. For the full setup, see [Connect your runtime to Intelligence](https://docs.copilotkit.ai/intelligence/quickstart).
 
 server.ts
+
+Copy Text
     
     
     import {
@@ -169,15 +81,16 @@ server.ts
       intelligence: new CopilotKitIntelligence({
         apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,
       }),
-      // Required alongside `intelligence`: threads are scoped per user, so
-      // without this every visitor shares one history. Resolve the real
+      // Required alongside `intelligence`: threads are scoped per user, and
+      // the runtime throws at startup without it. Resolve the real
       // signed-in user — see Thread & History Lifecycle.
       identifyUser: async (request) => {
         const session = await verifyAppSession(request);
         if (!session?.user) throw new Error("Unauthorized");
         return { id: session.user.id, name: session.user.name };
       },
-      // Thread names are auto-generated by default.
+      // Each new thread is named from its first user message.
+      // For a short title from a model, pass { model: "openai/gpt-5-mini" }.
       // Set to false to disable:
       // generateThreadNames: false,
     
@@ -187,15 +100,7 @@ server.ts
       // lockKeyPrefix: "my-app",          // Custom Redis key prefix for the lock
     });
 
-CLI `init` and its `create` alias write the cloud-hosted platform URLs, `SL_ENABLED`, project-scoped `CPK_INTELLIGENCE_API_KEY`, and optional `CPK_TELEMETRY_ID` to `.env`.
-
-Keep `CPK_INTELLIGENCE_API_KEY` on the server. The project key connects the Runtime to Intelligence; the telemetry ID is a non-secret analytics identity.
-
-Cloud-hosted setup does not issue `COPILOTKIT_LICENSE_TOKEN`. That token is only for offline or self-hosted licensing and does not replace the cloud-hosted project API key.
-
-Existing Intelligence-enabled apps should keep their current server-side Runtime configuration.
-
-Production self-hosting uses the same React APIs and is deployed with CopilotKit Engineering through [Self-host CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/self-hosting).
+Keep `CPK_INTELLIGENCE_API_KEY` on the server.
 
 **Thread lock options:** When an agent run starts, the runtime acquires a lock on the thread to prevent concurrent runs. You can tune this behavior:
 
@@ -203,25 +108,31 @@ Option| Default| Max| Description
 ---|---|---|---  
 `lockTtlSeconds`| `20`| `3600` (1 hour)| How long the lock is held before it expires automatically.  
 `lockHeartbeatIntervalSeconds`| `15`| `3000` (50 min)| How often the runtime renews the lock during a run.  
-`lockKeyPrefix`| —| —| Custom Redis key prefix for the thread lock. Useful when multiple apps share a Redis instance.  
+`lockKeyPrefix`| None| None| Custom Redis key prefix for the thread lock. Useful when multiple apps share a Redis instance.  
   
-### List and manage threads with useThreads#
+### List and manage threads with useThreadsCopy Anchor Link
 
 Use the `useThreads` hook to fetch and manage threads for a specific agent. The hook returns the thread list, loading state, and mutation methods.
 
 ThreadSidebar.tsx
+
+Copy Text
     
     
-    import { useThreads } from "@copilotkit/react-core/v2"; 
+    import { useThreads } from "@copilotkit/react-core/v2";
     
-    function ThreadSidebar() {
-      const { 
+    function ThreadSidebar({
+      onSelectThread,
+    }: {
+      onSelectThread: (threadId: string) => void;
+    }) {
+      const {
         threads,
         isLoading,
         renameThread,
         archiveThread,
         deleteThread,
-      } = useThreads({ agentId: "my-agent" });
+      } = useThreads({ agentId: "default" });
     
       if (isLoading) return <div>Loading...</div>;
     
@@ -229,7 +140,9 @@ ThreadSidebar.tsx
         <div>
           {threads.map((thread) => (
             <div key={thread.id}>
-              <span>{thread.name ?? "New conversation"}</span>
+              <button onClick={() => onSelectThread(thread.id)}>
+                {thread.name ?? "New conversation"}
+              </button>
               <button onClick={() => renameThread(thread.id, "Renamed")}>
                 Rename
               </button>
@@ -242,38 +155,40 @@ ThreadSidebar.tsx
       );
     }
 
-The `threads` array is sorted by most recently updated first and stays synchronized in realtime — new threads from other tabs or devices appear automatically.
+The `threads` array is sorted by most recently updated first and stays synchronized in realtime. New threads from other tabs or devices appear automatically.
 
-**Archive vs. delete:** `archiveThread` is a soft delete — the thread stays in the database but is hidden from the list by default. Pass `includeArchived: true` to show archived threads. `deleteThread` is permanent and irreversible. Neither has a built-in confirmation dialog — add your own if needed.
+**Archive vs. delete:** `archiveThread` is a soft delete: the thread stays in the database but is hidden from the list by default. Pass `includeArchived: true` to show archived threads. `deleteThread` is permanent and irreversible. Neither has a built-in confirmation dialog. If you need one, add your own.
 
-### Switch between threads#
+### Switch between threadsCopy Anchor Link
 
 When a user selects a thread, pass its `threadId` to your chat component. The chat clears the current messages, fetches the selected thread's history, and replays it. If the agent is still running on that thread, the chat picks up the live stream.
 
 App.tsx
+
+Copy Text
     
     
-    import { CopilotChat } from "@copilotkit/react-core/v2"; 
+    import { CopilotChat } from "@copilotkit/react-core/v2";
     import { useState } from "react";
     
     function App() {
-    const [activeThreadId, setActiveThreadId] = useState<string | undefined>();
+      const [activeThreadId, setActiveThreadId] = useState<string | undefined>();
     
       return (
         <div className="flex">
           <ThreadSidebar onSelectThread={setActiveThreadId} />
-          <CopilotChat threadId={activeThreadId} /> {}
+          <CopilotChat threadId={activeThreadId} />
         </div>
       );
     }
 
-When `threadId` changes, the chat component automatically loads the selected thread's history and reconnects to the agent's stream. If the agent is still running on that thread, the chat picks up the live stream.
-
-### Add pagination for large thread lists#
+### Add pagination for large thread listsCopy Anchor Link
 
 For users with many conversations, use the `limit` parameter to enable cursor-based pagination.
 
 ThreadSidebar.tsx
+
+Copy Text
     
     
     const {
@@ -282,8 +197,8 @@ ThreadSidebar.tsx
       isFetchingMoreThreads,
       fetchMoreThreads,
     } = useThreads({
-      agentId: "my-agent",
-      limit: 20, 
+      agentId: "default",
+      limit: 20,
     });
     
     // In your JSX:
@@ -296,9 +211,15 @@ ThreadSidebar.tsx
       </button>
     )}
 
-## Driving one agent per thread#
+### Check the thread listCopy Anchor Link
 
-`useThreads` lists and switches threads. To read or run an agent **scoped to a specific thread** — one open tab per thread, for instance — pass all three of `agentId`, `runtimeAgentId` and `threadId` to `useAgent`:
+Open your app in two browser tabs and send a message in one. The new thread appears in the other tab's sidebar. Click it, and the chat loads that conversation.
+
+## Driving one agent per threadCopy Anchor Link
+
+`useThreads` lists and switches threads. To read or run an agent **scoped to a specific thread** (for example, one open tab per thread), pass all three of `agentId`, `runtimeAgentId` and `threadId` to `useAgent`:
+
+Copy Text
     
     
     const { agent } = useAgent({
@@ -311,16 +232,18 @@ This registers a private proxied agent per hook, so several threads can be mount
 
 The three properties are a matched set and partial combinations do not compile. In particular `useAgent({ agentId, threadId })` is a type error: a runtime agent is a singleton, so pinning a thread directly onto it would let two hooks sharing an `agentId` overwrite each other's thread. See the [`useAgent` reference](https://docs.copilotkit.ai/reference/hooks/useAgent) for the full rules.
 
-## Next steps#
+## Next stepsCopy Anchor Link
 
-  * **Prebuilt UI:** [Threads Drawer](https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer) — the drop-in thread switcher ([React reference](https://docs.copilotkit.ai/reference/components/CopilotThreadsDrawer))
-  * **Thread architecture:** [AG-UI Streams & Framework Threads](https://docs.copilotkit.ai/intelligence/threads-explained) — event replay model and WebSocket sync
-  * **Production self-hosting:** [Self-host CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/self-hosting) — run the Threads platform inside your infrastructure with CopilotKit Engineering
-  * **API reference:** [useThreads](https://docs.copilotkit.ai/reference/hooks/useThreads) — parameters, return values, types
-  * **API reference:** [useAgent](https://docs.copilotkit.ai/reference/hooks/useAgent) — including the thread-scoped shape above
+  * **Prebuilt UI:** [Threads Drawer](https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer): the drop-in thread switcher ([React reference](https://docs.copilotkit.ai/reference/components/CopilotThreadsDrawer))
+  * **Thread architecture:** [AG-UI Streams & Framework Threads](https://docs.copilotkit.ai/intelligence/threads-explained): event replay model and WebSocket sync
+  * **Production self-hosting:** [Self-host CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/self-hosting): run the Threads platform inside your infrastructure with CopilotKit Engineering
+  * **API reference:** [useThreads](https://docs.copilotkit.ai/reference/hooks/useThreads): parameters, return values, types
+  * **API reference:** [useAgent](https://docs.copilotkit.ai/reference/hooks/useAgent): including the thread-scoped shape above
 
 
 
-### On this page
+How is this guide?
 
-What is this?When should I use this?PrerequisitesImplementationDriving one agent per threadNext steps
+GoodBad
+
+[Previous PageThreads Drawer](https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer)[Next PageFrontend-tools](https://docs.copilotkit.ai/frontend-tools)

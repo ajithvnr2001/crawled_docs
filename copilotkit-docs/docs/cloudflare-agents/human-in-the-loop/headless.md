@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:33.190146+00:00
+fetched_at: 2026-12-19T09:01:59.906405+00:00
 ---
 
 # Headless Interrupts

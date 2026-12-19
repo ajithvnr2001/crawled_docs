@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:10.776962+00:00
+fetched_at: 2026-12-19T09:01:55.426016+00:00
 ---
 
 # Headless Interrupts
@@ -147,6 +147,7 @@ Copy Text
       };
     
       const interruptElement = useInterrupt({
+        agentId: "interrupt-headless",
         renderInChat: false,
         render: ({ interrupt, resolve, cancel }) => (
           <div>

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/threads-import/
 title: Add AG-UI Streams to ADK Sessions
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:17.626203+00:00
+fetched_at: 2026-12-19T09:01:39.619023+00:00
 ---
 
 # Add AG-UI Streams to ADK Sessions

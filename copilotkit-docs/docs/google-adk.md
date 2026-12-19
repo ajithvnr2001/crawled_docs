@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/
 title: ADK
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:19.341698+00:00
+fetched_at: 2026-12-19T09:01:39.902896+00:00
 ---
 
 # ADK
@@ -13,7 +13,7 @@ fetched_at: 2026-12-08T14:12:19.341698+00:00
 
 # Bring your ADK agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to ADK agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to ADK agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/google-adk/quickstart)
 

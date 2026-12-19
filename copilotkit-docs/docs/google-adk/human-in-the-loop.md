@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:19.184329+00:00
+fetched_at: 2026-12-19T09:01:59.395821+00:00
 ---
 
 # HITL Overview

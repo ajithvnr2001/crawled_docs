@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/human-in-the-loop/useInterrupt/
 title: Pausing the Agent for Input
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:33.450129+00:00
+fetched_at: 2026-12-19T09:01:59.998943+00:00
 ---
 
 # Pausing the Agent for Input

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/
 title: Claude Agent SDK (Python)
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:40.442989+00:00
+fetched_at: 2026-12-19T09:01:39.412755+00:00
 ---
 
 # Claude Agent SDK (Python)
@@ -13,7 +13,7 @@ CopilotKit + Claude Agent SDK (Python)
 
 # Bring your Claude Agent SDK (Python) agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to Claude Agent SDK (Python) agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to Claude Agent SDK (Python) agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/claude-sdk-python/quickstart)
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/agent-app-context/
 title: Agent App Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:19.277770+00:00
+fetched_at: 2026-12-19T09:01:39.854651+00:00
 ---
 
 # Agent App Context

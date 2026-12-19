@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:33.601672+00:00
+fetched_at: 2026-12-19T09:02:00.348619+00:00
 ---
 
 # HITL Overview

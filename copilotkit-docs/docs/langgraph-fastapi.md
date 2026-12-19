@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-fastapi/
 title: LangChain
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:32.245926+00:00
+fetched_at: 2026-12-19T09:01:37.506156+00:00
 ---
 
 # LangChain
@@ -13,7 +13,7 @@ fetched_at: 2026-12-07T13:02:32.245926+00:00
 
 # Bring your LangChain agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to LangChain agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to LangChain agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/langgraph-fastapi/quickstart)
 

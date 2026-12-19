@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/
 title: Open Agent Spec
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:37.722592+00:00
+fetched_at: 2026-12-19T09:01:40.193328+00:00
 ---
 
 # Open Agent Spec
@@ -13,7 +13,7 @@ fetched_at: 2026-12-08T14:12:37.722592+00:00
 
 # Bring your Open Agent Spec agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to Open Agent Spec agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to Open Agent Spec agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/agent-spec/quickstart)
 

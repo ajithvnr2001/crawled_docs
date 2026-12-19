@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:17.536994+00:00
+fetched_at: 2026-12-19T09:01:57.771343+00:00
 ---
 
 # Headless Interrupts

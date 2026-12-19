@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/
 title: Cloudflare Agents SDK
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:24.551518+00:00
+fetched_at: 2026-12-19T09:01:39.181689+00:00
 ---
 
 # Cloudflare Agents SDK

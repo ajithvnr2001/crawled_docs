@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:56.723306+00:00
+fetched_at: 2026-12-19T09:01:48.278025+00:00
 ---
 
 # HITL Overview

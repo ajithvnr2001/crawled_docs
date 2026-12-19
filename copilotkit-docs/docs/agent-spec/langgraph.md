@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/langgraph/
 title: Agent Spec LangGraph Integration with AG-UI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:37.602677+00:00
+fetched_at: 2026-12-19T09:01:40.054619+00:00
 ---
 
 # Agent Spec LangGraph Integration with AG-UI

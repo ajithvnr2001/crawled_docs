@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:04.083377+00:00
+fetched_at: 2026-12-19T09:01:58.966010+00:00
 ---
 
 # Headless Interrupts
@@ -117,6 +117,7 @@ Copy Text
       };
     
       const interruptElement = useInterrupt({
+        agentId: "interrupt-headless",
         renderInChat: false,
         render: ({ interrupt, resolve, cancel }) => (
           <div>

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-fastapi/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:32.182283+00:00
+fetched_at: 2026-12-19T09:01:37.800570+00:00
 ---
 
 # Quickstart

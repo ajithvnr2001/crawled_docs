@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agno/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:37.666062+00:00
+fetched_at: 2026-12-19T09:01:39.795307+00:00
 ---
 
 # Introduction
@@ -13,7 +13,7 @@ fetched_at: 2026-12-08T14:12:37.666062+00:00
 
 # Bring your Agno agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to Agno agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to Agno agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/agno/quickstart)
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/a2a/
 title: A2A
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:42.559753+00:00
+fetched_at: 2026-12-19T09:01:40.289957+00:00
 ---
 
 # A2A
@@ -13,7 +13,7 @@ CopilotKit + A2A
 
 # Bring your A2A agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to A2A agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to A2A agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/a2a/quickstart)
 

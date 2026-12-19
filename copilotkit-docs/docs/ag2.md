@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ag2/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:38.151848+00:00
+fetched_at: 2026-12-19T09:01:40.154589+00:00
 ---
 
 # Introduction
@@ -13,7 +13,7 @@ fetched_at: 2026-12-08T14:12:38.151848+00:00
 
 # Bring your AG2 agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to AG2 agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to AG2 agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/ag2/quickstart)
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:39.295392+00:00
+fetched_at: 2026-12-19T09:01:37.894609+00:00
 ---
 
 # Introduction
@@ -13,7 +13,7 @@ CopilotKit + Deep Agents
 
 # Bring your Deep Agents agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to Deep Agents agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to Deep Agents agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/deepagents/quickstart)
 

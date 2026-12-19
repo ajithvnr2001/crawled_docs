@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:40.503172+00:00
+fetched_at: 2026-12-19T09:01:38.386438+00:00
 ---
 
 # Introduction
@@ -13,7 +13,7 @@ fetched_at: 2026-12-08T14:11:40.503172+00:00
 
 # Bring your CrewAI Flows agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to CrewAI Flows agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to CrewAI Flows agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/crewai-crews/quickstart)
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:17.733064+00:00
+fetched_at: 2026-12-19T09:01:57.838778+00:00
 ---
 
 # HITL Overview

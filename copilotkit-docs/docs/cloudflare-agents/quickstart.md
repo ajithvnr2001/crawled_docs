@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:33.950873+00:00
+fetched_at: 2026-12-19T09:01:39.362741+00:00
 ---
 
 # Quickstart

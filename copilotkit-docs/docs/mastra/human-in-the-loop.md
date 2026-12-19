@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:11.088319+00:00
+fetched_at: 2026-12-19T09:01:55.244453+00:00
 ---
 
 # HITL Overview

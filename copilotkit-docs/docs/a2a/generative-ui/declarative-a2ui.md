@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/a2a/generative-ui/declarative-a2ui/
 title: Declarative (A2UI)
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:42.670769+00:00
+fetched_at: 2026-12-19T09:01:40.388386+00:00
 ---
 
 # Declarative (A2UI)

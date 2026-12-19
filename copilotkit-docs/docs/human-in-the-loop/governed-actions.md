@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/human-in-the-loop/governed-actions/
 title: Governed Action Approval UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:19.457045+00:00
+fetched_at: 2026-12-19T09:01:57.388346+00:00
 ---
 
 # Governed Action Approval UI
@@ -169,7 +169,7 @@ The sample reads the action from either interrupt shape:
 
 
 
-On resume, the agent executes only when it receives an approved response for the same action id and reference. In a LangGraph Python agent, the tool calls `interrupt()` with the action and checks the resume value:
+On resume, the agent executes only when it receives an approved response for the same action id and reference. In a LangChain Python agent, the tool calls `interrupt()` with the action and checks the resume value:
 
 agent.py
 

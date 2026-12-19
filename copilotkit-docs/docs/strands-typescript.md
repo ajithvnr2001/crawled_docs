@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands-typescript/
 title: AWS Strands
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:33.060992+00:00
+fetched_at: 2026-12-19T09:01:38.812521+00:00
 ---
 
 # AWS Strands
@@ -13,7 +13,7 @@ fetched_at: 2026-12-07T13:02:33.060992+00:00
 
 # Bring your AWS Strands agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to AWS Strands agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to AWS Strands agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/strands-typescript/quickstart)
 

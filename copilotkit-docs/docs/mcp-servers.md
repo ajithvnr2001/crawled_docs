@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mcp-servers/
 title: MCP Servers
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:39.930071+00:00
+fetched_at: 2026-12-19T09:01:39.140345+00:00
 ---
 
 # MCP Servers

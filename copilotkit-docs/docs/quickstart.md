@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:33.000698+00:00
+fetched_at: 2026-12-19T09:01:39.005714+00:00
 ---
 
 # Quickstart
@@ -241,7 +241,7 @@ More detail: [Inspector](https://docs.copilotkit.ai/inspector).
 
 Your sample chat is running. When you need production conversation history, CopilotKit Intelligence can keep each user's messages, generated interfaces, and tool activity available across sessions and devices.
 
-[Your sample chat is runningAdd persistent threads, analytics, inspection, and learning when your app is ready for them.Explore Intelligence](https://docs.copilotkit.ai/intelligence/overview)
+[Your sample chat is runningAdd persistent threads, analytics, and inspection when your app is ready for them.Explore Intelligence](https://docs.copilotkit.ai/intelligence/overview)
 
 ## What's next?Copy Anchor Link
 

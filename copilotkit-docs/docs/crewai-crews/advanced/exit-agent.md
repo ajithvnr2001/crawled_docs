@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/advanced/exit-agent/
 title: Exiting the agent loop
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:39.989424+00:00
+fetched_at: 2026-12-19T09:01:38.513508+00:00
 ---
 
 # Exiting the agent loop

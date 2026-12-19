@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:04.898011+00:00
+fetched_at: 2026-12-19T09:01:37.612052+00:00
 ---
 
 # Quickstart

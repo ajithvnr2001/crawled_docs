@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/advanced/emit-messages/
 title: Showing status while a method runs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:40.059844+00:00
+fetched_at: 2026-12-19T09:01:38.434550+00:00
 ---
 
 # Showing status while a method runs

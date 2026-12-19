@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/
 title: Claude Agent SDK (TypeScript)
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:11:40.295268+00:00
+fetched_at: 2026-12-19T09:01:39.225868+00:00
 ---
 
 # Claude Agent SDK (TypeScript)
@@ -13,7 +13,7 @@ CopilotKit + Claude Agent SDK (TypeScript)
 
 # Bring your Claude Agent SDK (TypeScript) agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to Claude Agent SDK (TypeScript) agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to Claude Agent SDK (TypeScript) agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/claude-sdk-typescript/quickstart)
 
