@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/background-sound-voice-effect/
 title: Agent Background Sound & Voice Effect - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:18.495529+00:00
+fetched_at: 2026-12-20T13:37:05.740447+00:00
 ---
 
 # Agent Background Sound & Voice Effect - Fish Audio
@@ -161,7 +161,7 @@ Response
     
     {
       "url": "https://...",
-      "expires_at": "2026-11-19T11:44:41Z"
+      "expires_at": "2026-11-19T11:44:41.000000Z"
     }
     
 

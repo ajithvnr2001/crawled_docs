@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:22.911888+00:00
+fetched_at: 2026-12-20T13:37:05.382400+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio
@@ -182,10 +182,10 @@ call.ended
         "source": "phone",
         "status": "completed",
         "end_reason": "user_hangup",
-        "conversation_started_at": "2026-07-23T12:01:12Z",
-        "conversation_ended_at": "2026-07-23T12:04:16Z",
-        "started_at": "2026-07-23T12:01:12Z",
-        "ended_at": "2026-07-23T12:04:16Z",
+        "conversation_started_at": "2026-07-23T12:01:12.000000Z",
+        "conversation_ended_at": "2026-07-23T12:04:16.000000Z",
+        "started_at": "2026-07-23T12:01:12.000000Z",
+        "ended_at": "2026-07-23T12:04:16.000000Z",
         "duration_seconds": 184,
         "end_user_id": "customer-42",
         "metadata": { "order_ref": "SO-1042" },
@@ -234,10 +234,10 @@ call.analyzed
         "branch_id": "b7d4…",
         "source": "phone",
         "status": "completed",
-        "conversation_started_at": "2026-07-23T12:01:12Z",
-        "conversation_ended_at": "2026-07-23T12:04:16Z",
-        "started_at": "2026-07-23T12:01:12Z",
-        "ended_at": "2026-07-23T12:04:16Z",
+        "conversation_started_at": "2026-07-23T12:01:12.000000Z",
+        "conversation_ended_at": "2026-07-23T12:04:16.000000Z",
+        "started_at": "2026-07-23T12:01:12.000000Z",
+        "ended_at": "2026-07-23T12:04:16.000000Z",
         "duration_seconds": 184,
         "end_user_id": "customer-42",
         "metadata": { "order_ref": "SO-1042" },
@@ -269,9 +269,9 @@ call.analyzed
           "role": "assistant",
           "content": "Hi, this is Acme support. How can I help?",
           "turn_id": 1,
-          "created_at": "2026-07-23T12:01:15.940000+00:00",
-          "started_at": "2026-07-23T12:01:13.210000+00:00",
-          "ended_at": "2026-07-23T12:01:15.900000+00:00",
+          "created_at": "2026-07-23T12:01:15.940000Z",
+          "started_at": "2026-07-23T12:01:13.210000Z",
+          "ended_at": "2026-07-23T12:01:15.900000Z",
           "interrupted": null,
           "interrupted_by": null
         },
@@ -280,9 +280,9 @@ call.analyzed
           "role": "user",
           "content": "My order SO-1042 hasn't arrived yet.",
           "turn_id": 2,
-          "created_at": "2026-07-23T12:01:19.630000+00:00",
-          "started_at": "2026-07-23T12:01:16.850000+00:00",
-          "ended_at": "2026-07-23T12:01:18.540000+00:00",
+          "created_at": "2026-07-23T12:01:19.630000Z",
+          "started_at": "2026-07-23T12:01:16.850000Z",
+          "ended_at": "2026-07-23T12:01:18.540000Z",
           "interrupted": null,
           "interrupted_by": null
         }
@@ -360,9 +360,9 @@ phone_call.dial_finished
         "call_sid": "",
         "batch_call_id": null,
         "campaign": null,
-        "conversation_started_at": "2026-07-23T12:01:12Z",
+        "conversation_started_at": "2026-07-23T12:01:12.000000Z",
         "conversation_ended_at": null,
-        "started_at": "2026-07-23T12:01:12Z",
+        "started_at": "2026-07-23T12:01:12.000000Z",
         "ended_at": null,
         "duration_seconds": null,
         "end_user_id": "",
@@ -404,9 +404,9 @@ call.llm_fallback
         "source": "phone",
         "status": "active",
         "end_reason": null,
-        "conversation_started_at": "2026-07-23T12:01:12Z",
+        "conversation_started_at": "2026-07-23T12:01:12.000000Z",
         "conversation_ended_at": null,
-        "started_at": "2026-07-23T12:01:12Z",
+        "started_at": "2026-07-23T12:01:12.000000Z",
         "ended_at": null,
         "duration_seconds": null,
         "end_user_id": "customer-42",
@@ -415,7 +415,7 @@ call.llm_fallback
         "config_hash": "sha256:9c41…"
       },
       "fallback": {
-        "occurred_at": "2026-07-23T12:02:05.310000+00:00",
+        "occurred_at": "2026-07-23T12:02:05.310000Z",
         "turn_id": 2,
         "from": {
           "model": null,
@@ -480,7 +480,7 @@ Deprecated field| Use instead| Notes
 `conversation_ended_at`| `ended_at`| Same value as `ended_at`, still sent.  
 `branch_id`| None| Internal identifier, safe to ignore. Deprecated, still sent.  
   
-The times are the same instants as in the sessions API but are written differently. A webhook writes UTC with a `Z` suffix, for example `2026-07-23T12:01:12Z`. The sessions API writes the same instant with a numeric offset, for example `2026-07-23T12:01:12+00:00`. Parse both into timestamps before you compare them, because comparing the strings will not match. Like `conversation_ended_at`, `ended_at` is `null` until the end time is known.
+The times are written the same way as in the sessions API, see [Timestamps](https://docs.fish.audio/api-reference/introduction#timestamps). Like `conversation_ended_at`, `ended_at` is `null` until the end time is known.
 
 ## Verify the signature
 

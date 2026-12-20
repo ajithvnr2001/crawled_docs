@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:32.422401+00:00
+fetched_at: 2026-12-20T13:37:06.449004+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -24,6 +24,7 @@ Back to top
   * Roll back a live agent
   * Connect Google Calendar
   * Calls and recordings
+    * Delete session data
   * Outbound campaigns
     * Prepare a draft
     * Manage the do-not-call list
@@ -231,7 +232,7 @@ Use an IANA time zone and 24-hour `HH:MM` times with the end later than the star
 
 ## Calls and recordings
 
-Use `fa agent phone search --country-code US` to check inventory and `fa agent phone list` to see your numbers. Buying a number starts a recurring rental. Without a terminal, `phone buy`, `phone release` and `call end` require `--yes`. Use `fa agent call start --help` for a single call or `fa agent create-phone-call --help` for JSON overrides. Both place a real, billable call. Check the published agent ID, owned number ID and consenting recipient’s number at the prompt. Press Enter to cancel. Both commands require `--yes` without a terminal. For automation, save a unique `--idempotency-key` with the request before dialing. If the outcome is unknown, check sessions first. To recover within 24 hours, use the same key and identical request. A new key can place another call.
+Use `fa agent phone search --country-code US` to check inventory and `fa agent phone list` to see your numbers. Add `--number-type toll_free` to search for toll-free numbers. Check the price before buying a number. A purchase starts a recurring rental. Without a terminal, `phone buy`, `phone release` and `call end` require `--yes`. Use `fa agent call start --help` for a single call or `fa agent create-phone-call --help` for JSON overrides. Both place a real, billable call. Check the published agent ID, owned number ID and consenting recipient’s number at the prompt. Press Enter to cancel. Both commands require `--yes` without a terminal. For automation, save a unique `--idempotency-key` with the request before dialing. If the outcome is unknown, check sessions first. To recover within 24 hours, use the same key and identical request. A new key can place another call.
     
     
     fa agent call list --agent-id "$agent_id"
@@ -239,6 +240,16 @@ Use `fa agent phone search --country-code US` to check inventory and `fa agent p
     
 
 Replace `SESSION_ID` with the session ID. Download only a ready track and keep recordings private.
+
+### Delete session data
+
+Use `fa agent sessions list --json` to choose session IDs. Preview one to 100 IDs with the same credentials you plan to use for deletion. Repeated IDs count once.
+    
+    
+    fa agent sessions delete SESSION_ID_1 SESSION_ID_2 --dry-run --json
+    
+
+Check `team_id` and `session_ids`. The preview reads the key context only and cannot verify that the sessions exist. The IDs can come from **any workspace in the team**. Deletion permanently removes transcripts, recordings and analysis. Session entries remain marked `deleted` and billing records stay intact. To proceed in a terminal, omit `--dry-run` and review the prompt. Press Enter to cancel. Scripts should pass `--team-id` with the reviewed team ID and must pass `--yes`. The same rules apply to `delete-agent-sessions`. Instead of positional IDs, you can pass `--body FILE` with `{"session_ids":["ID_1","ID_2"]}`. Reading the body from `--body -` requires `--yes` for deletion. For a deletion, exit `0` means every unique ID returned `deleted`, including previously deleted sessions. On exit `1`, inspect `results[]` on stdout with `--json`. Check `not_found` IDs and wait for `in_progress` sessions to finish. A `failed` session remains unchanged. If a result is missing or unfamiliar, check `fa agent sessions get SESSION_ID --json` before retrying individual IDs.
 
 ## Outbound campaigns
 
@@ -264,7 +275,7 @@ Inspect the body schemas before preparing your JSON files. Creating a campaign s
     fa agent campaign add-contacts --help
     
 
-Check the team, caller numbers, published agent, calling hours and recipient consent before confirming any calls.
+Set `calling_hours.excluded_dates` to skip dates (`YYYY-MM-DD`) on the same clock as each contact’s calling hours. By default, `contact_timezone: "infer"` uses the contact’s time zone when available, then the phone number’s possible time zones, then the campaign’s. Set `contact_timezone: "campaign"` to use the campaign’s time zone for everyone. Check the team, caller numbers, published agent, calling hours and recipient consent before confirming any calls.
 
   * `add-contacts` requires `--yes`. An active campaign can call new contacts immediately.
   * `start` and `resume` require `--yes` and can place billable calls. Check `status`. If the platform keeps a campaign paused, `resume` exits with `1` and returns the campaign with its `pause_reason`.

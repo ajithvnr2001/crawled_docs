@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:23.913573+00:00
+fetched_at: 2026-12-20T13:37:05.676785+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -98,8 +98,8 @@ Each row carries the session facts:
           "dialed_number": "+14155550100",
           "sip_call_id": "7f3a9c@sbc.example.com",
           "call_sid": "CA5d3a…",
-          "started_at": "2026-07-22T09:14:02+00:00",
-          "ended_at": "2026-07-22T09:16:05+00:00",
+          "started_at": "2026-07-22T09:14:02.000000Z",
+          "ended_at": "2026-07-22T09:16:05.000000Z",
           "duration_seconds": 123,
           "metadata": { "crm_ticket": "T-4821" }
         }
@@ -205,9 +205,9 @@ API (curl)
           "role": "user",
           "content": "Can you check order A1?",
           "turn_id": 3,
-          "created_at": "2026-07-22T09:14:05.120000+00:00",
-          "started_at": "2026-07-22T09:14:02.480000+00:00",
-          "ended_at": "2026-07-22T09:14:04.050000+00:00",
+          "created_at": "2026-07-22T09:14:05.120000Z",
+          "started_at": "2026-07-22T09:14:02.480000Z",
+          "ended_at": "2026-07-22T09:14:04.050000Z",
           "interrupted": null,
           "interrupted_by": null
         },
@@ -217,7 +217,7 @@ API (curl)
           "tool_name": "lookup_order",
           "tool_source": "webhook",
           "input": "{\"order_id\":\"A1\"}",
-          "created_at": "2026-07-22T09:14:06.030000+00:00"
+          "created_at": "2026-07-22T09:14:06.030000Z"
         },
         {
           "type": "tool_result",
@@ -231,16 +231,16 @@ API (curl)
           "rejected_by": null,
           "error_detail": null,
           "latency_ms": 812,
-          "created_at": "2026-07-22T09:14:06.842000+00:00"
+          "created_at": "2026-07-22T09:14:06.842000Z"
         },
         {
           "type": "message",
           "role": "assistant",
           "content": "Order A1 shipped yesterday.",
           "turn_id": 3,
-          "created_at": "2026-07-22T09:14:10.240000+00:00",
-          "started_at": "2026-07-22T09:14:07.910000+00:00",
-          "ended_at": "2026-07-22T09:14:10.200000+00:00",
+          "created_at": "2026-07-22T09:14:10.240000Z",
+          "started_at": "2026-07-22T09:14:07.910000Z",
+          "ended_at": "2026-07-22T09:14:10.200000Z",
           "interrupted": null,
           "interrupted_by": null
         }
@@ -281,7 +281,7 @@ API (curl)
 Details worth knowing:
 
   * **Role vocabulary** : the history API’s `assistant` is the same speaker the [SDK’s live events](https://docs.fish.audio/agents/deploy/web-sdk) call `agent`.
-  * **Time format** : times are UTC in ISO 8601, for example `2026-07-22T09:14:05.120000+00:00`.
+  * **Time format** : times are UTC in RFC 3339, for example `2026-07-22T09:14:05.120000Z`. See [Timestamps](https://docs.fish.audio/api-reference/introduction#timestamps).
   * **Order** : items are sorted by `created_at` ascending; a `tool_result`’s timestamp is its completion time, so long-running tools appear where they actually finished, with messages in between. Items sharing a timestamp order `message`, then `tool_call`, then `tool_result`.
   * **Message times** : `created_at` is when the message was written to the session record. `started_at` and `ended_at` are when the message started and finished being spoken. Both can be `null`, for example on a message the user typed. See Message times.
   * **`tool_source`** : where the tool ran, one of `client`, `webhook`, `builtin` (platform tools such as call transfer and hang-up), `mcp` (tools from a connected MCP server), `background` (work the agent delegated to a background task), or `unknown` (calls recorded before source attribution). Treat it as an open set. See [Tools](https://docs.fish.audio/agents/build/tools).
@@ -338,7 +338,7 @@ Sessions on a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) also
       "end_reason": "llm_endpoint_failure",
       "llm_endpoint_errors": [
         {
-          "occurred_at": "2026-10-15T15:45:10Z",
+          "occurred_at": "2026-10-15T15:45:10.000000Z",
           "turn_id": 3,
           "type": "http_error",
           "reason": null,
@@ -371,7 +371,7 @@ Sessions on a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) also
     {
       "llm_fallbacks": [
         {
-          "occurred_at": "2026-10-15T15:45:10Z",
+          "occurred_at": "2026-10-15T15:45:10.000000Z",
           "turn_id": 3,
           "from": { "model": "openai/gpt-6.1-terra-fast" },
           "to": { "custom": { "base_url": "https://llm.example.com/v1", "model": "backup-70b" } },
@@ -419,31 +419,31 @@ When the agent [transfers a phone call](https://docs.fish.audio/agents/telephony
       "dial_status": null,
       "decline_reason": null,
       "consult_end_reason": null,
-      "hold_started_at": "2026-07-22T09:15:40.214000+00:00",
-      "hold_ended_at": "2026-07-22T09:16:25.331000+00:00",
-      "dial_started_at": "2026-07-22T09:15:41.002000+00:00",
-      "answered_at": "2026-07-22T09:15:57.146000+00:00",
-      "ended_at": "2026-07-22T09:16:25.331000+00:00",
-      "transferred_call_ended_at": "2026-07-22T09:30:11.507000+00:00",
+      "hold_started_at": "2026-07-22T09:15:40.214000Z",
+      "hold_ended_at": "2026-07-22T09:16:25.331000Z",
+      "dial_started_at": "2026-07-22T09:15:41.002000Z",
+      "answered_at": "2026-07-22T09:15:57.146000Z",
+      "ended_at": "2026-07-22T09:16:25.331000Z",
+      "transferred_call_ended_at": "2026-07-22T09:30:11.507000Z",
       "transferred_call_duration_seconds": 826,
       "transferred_call_end_reason": "caller_hangup",
       "messages": [
         {
           "role": "assistant",
           "content": "Hi, I have a caller who needs help with a delivery. Can you take the call?",
-          "created_at": "2026-07-22T09:16:04.130000+00:00",
-          "started_at": "2026-07-22T09:15:59.350000+00:00",
-          "ended_at": "2026-07-22T09:16:04.090000+00:00"
+          "created_at": "2026-07-22T09:16:04.130000Z",
+          "started_at": "2026-07-22T09:15:59.350000Z",
+          "ended_at": "2026-07-22T09:16:04.090000Z"
         },
         {
           "role": "transfer_target",
           "content": "Sure, put them through.",
-          "created_at": "2026-07-22T09:16:21.870000+00:00",
+          "created_at": "2026-07-22T09:16:21.870000Z",
           "started_at": null,
           "ended_at": null
         }
       ],
-      "created_at": "2026-07-22T09:15:39.655000+00:00"
+      "created_at": "2026-07-22T09:15:39.655000Z"
     }
     
 

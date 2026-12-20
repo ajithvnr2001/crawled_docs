@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.600197+00:00
+fetched_at: 2026-12-20T13:37:04.992654+00:00
 ---
 
 # Introduction - Fish Audio
@@ -16,6 +16,7 @@ Back to top
   * Welcome
   * Quick Start
   * Errors
+  * Timestamps
   * OpenAPI Schema
   * Distributed Tracing
   * Create a Voice Clone
@@ -48,6 +49,10 @@ See our [Quick Start](https://docs.fish.audio/developer-guide/getting-started/qu
 ## Errors
 
 Errors return a JSON body with a `message` and a `status`; some endpoints add fields. Errors from the network edge in front of the API, such as some `413` or `5xx` responses, may not have a JSON body. See [Errors](https://docs.fish.audio/api-reference/errors) for the full status-code table, retry guidance, and SDK exception handling.
+
+## Timestamps
+
+The Voice Agents API (`/v1/agent`) and its webhooks write every time as RFC 3339 in UTC, with a `Z` and six fractional digits, for example `2026-07-22T09:14:05.120000Z`. Every value has the same length, so timestamps sort correctly as plain text. Requests accept any RFC 3339 time that carries `Z` or an offset.
 
 ## OpenAPI Schema
 

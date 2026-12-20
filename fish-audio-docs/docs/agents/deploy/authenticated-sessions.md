@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/authenticated-sessions/
 title: Authenticated Sessions for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:33.362919+00:00
+fetched_at: 2026-12-20T13:37:05.451189+00:00
 ---
 
 # Authenticated Sessions for Voice Agents - Fish Audio
@@ -221,7 +221,7 @@ JSON
     
     {
       "session_id": "abc123",
-      "expires_at": "2026-07-23T12:00:00Z",
+      "expires_at": "2026-07-23T12:00:00.000000Z",
       "max_duration_seconds": 1800,
       "transport": "livekit",
       "livekit_url": "wss://example.livekit.cloud",

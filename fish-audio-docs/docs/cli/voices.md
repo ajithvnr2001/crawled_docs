@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/voices/
 title: Find, design, and clone voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.045309+00:00
+fetched_at: 2026-12-20T13:37:05.776978+00:00
 ---
 
 # Find, design, and clone voices - Fish Audio
@@ -40,7 +40,13 @@ Public lookup works without signing in. Copy an `items[].id` from the results. I
     fa voice list --query narration --language en --page-size 5 --json
     
 
-For your team’s voices, [sign in](https://docs.fish.audio/cli/authentication) and run `fa voice list --mine --json`. Use `--workspace ID` to select another workspace.
+Repeat `--source` to match any selected source. Choose `pvc` (professional clone), `licensed`, `voice_design` (designed from text), or `normal` (other voices). Use `--sort-by created_at` to page beyond the top 200 ranked matches.
+    
+    
+    fa voice list --source pvc --source licensed --sort-by created_at --page-size 5 --json
+    
+
+`--mine` ignores the public source filter. For your team’s voices, [sign in](https://docs.fish.audio/cli/authentication) and run `fa voice list --mine --json`. Use `--workspace ID` to select another workspace.
 
 ## Design a private voice
 

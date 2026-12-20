@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/troubleshooting/
 title: Troubleshoot CLI commands - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:30.981136+00:00
+fetched_at: 2026-12-20T13:37:05.880868+00:00
 ---
 
 # Troubleshoot CLI commands - Fish Audio
@@ -49,7 +49,7 @@ Exit| Common cause| Next step
 `5`| Connection failure, rate limit, or temporary service error| Back off before retrying reads. Verify the outcome of writes first.  
 `130`| Interrupted command| Check for partial output. A single Ctrl-C during microphone capture requests the final transcript.  
   
-For `confirmation_required`, the CLI stopped before submitting the operation. Review the target and authorization before rerunning. For [Voice Agents](https://docs.fish.audio/cli/agents#test-and-publish), non-interactive publishing and dialing require `--yes`. Deletion requires `--confirm-name` with the exact current name.
+For `confirmation_required`, the CLI stopped before submitting the operation. Review the target and authorization before rerunning. For [Voice Agents](https://docs.fish.audio/cli/agents#test-and-publish), non-interactive publishing and dialing require `--yes`. Deleting an agent requires `--confirm-name` with the exact current name. [Deleting session data](https://docs.fish.audio/cli/agents#delete-session-data) requires `--yes` without a terminal. Check `results[]` for partial failures before retrying any ID.
 
 ## Recover an interrupted operation
 

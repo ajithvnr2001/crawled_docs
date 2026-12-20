@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:32.177835+00:00
+fetched_at: 2026-12-20T13:37:05.845889+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -36,7 +36,7 @@ The Fish Audio Account MCP server lets your AI assistant browse the voice librar
 
   * Connect to `https://api.fish.audio/mcp` over Streamable HTTP.
   * Sign in with your Fish Audio account through OAuth in the browser and choose the team the connection can access.
-  * Check the selected team’s credits before generating. Some audio tools can use API credit when plan credits are unavailable.
+  * Check the selected team’s credits before you start. File transcription uses plan credits first. Live transcription always uses API credit.
 
 For agent drafts, call analytics, publishing and phone calls, add the separate [Voice Agents connection](https://docs.fish.audio/overview/mcp/voice-agents). You can use either connection on its own.
 
@@ -154,13 +154,14 @@ The tools the server exposes, with the exact tool names and what each one does.
 
 ## Credits
 
-Workspace checks and estimates are free. Generation and transcription use the selected team’s plan credits. Speech synthesis and transcription can draw on API credit if plan credits are unavailable. Ask for `get_credit_balance` and require approval before each paid step.
+Workspace checks and estimates are free. Ask your assistant to run `get_credit_balance` and get your approval before each paid step. Generation and **file transcription** use the selected team’s plan credits first. If you don’t have a Creative seat or the team doesn’t have enough plan credits, speech synthesis and file transcription can use [API credit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) for the entire request. **[Live microphone transcription](https://docs.fish.audio/overview/mcp/tools#share-live-speech-with-your-assistant)** always uses the team’s API credit, even when you have plan credits. Opening the microphone link is free.
 
 Tool or area| Cost  
 ---|---  
 Speech (`text_to_speech`)| 1 credit per UTF-8 byte of text, audio tags included  
 Audiobooks audio (`studio_generate`, `studio_export`)| 1 credit per UTF-8 byte of text; blocks with up-to-date audio are free  
-Transcription (`speech_to_text`)| By length of audio; `flash` costs less than `pro`  
+File transcription (`speech_to_text`)| By audio duration. `flash` costs less than `pro`.  
+Live transcription (`realtime_transcription`)| API credit per second connected, including silence, up to 5 minutes  
 Images and video| The price in the estimate  
   
 In UTF-8, English letters, digits, and basic punctuation are one byte each, and most Chinese, Japanese, and Korean characters are three. Voice search and cloning, uploads, Audiobooks import and editing, estimates and quotes, and the asset library are free. Speech and Audiobooks audio cost double with a [verified voice](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone) from the Voice Library that your team didn’t create, and failed generations are refunded.

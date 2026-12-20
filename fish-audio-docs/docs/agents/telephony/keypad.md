@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/keypad/
 title: Keypad Menu and Input for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:40.397402+00:00
+fetched_at: 2026-12-20T13:37:05.212135+00:00
 ---
 
 # Keypad Menu and Input for Voice Agents - Fish Audio
@@ -192,7 +192,7 @@ Phone sessions report how the menu ended in `keypad_menu`, on [`GET /v1/agent/se
         "key": "1",
         "input": "dtmf",
         "attempts": 1,
-        "completed_at": "2026-10-01T09:00:05Z"
+        "completed_at": "2026-10-01T09:00:05.000000Z"
       }
     }
     

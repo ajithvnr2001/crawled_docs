@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/protocol/
 title: Voice Agents Wire Protocol - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:26:04.803845+00:00
+fetched_at: 2026-12-20T13:37:05.577678+00:00
 ---
 
 # Voice Agents Wire Protocol - Fish Audio
@@ -29,7 +29,7 @@ Back to top
 
 
 
-Deploy
+Client SDKs
 
 # Voice Agents Wire Protocol
 
@@ -71,7 +71,7 @@ Response (201)
     
     {
       "session_id": "...",
-      "expires_at": "2026-07-23T12:34:56Z",
+      "expires_at": "2026-07-23T12:34:56.000000Z",
       "max_duration_seconds": 1800,
       "transport": "livekit",
       "livekit_url": "wss://...",

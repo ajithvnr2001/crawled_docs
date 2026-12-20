@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/asr/
 title: Transcribe audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.358382+00:00
+fetched_at: 2026-12-20T13:37:06.049120+00:00
 ---
 
 # Transcribe audio - Fish Audio
@@ -42,7 +42,7 @@ Read `text` for the transcript and `segments` for timings in **seconds**. Use `-
 
 ## Follow a live transcript
 
-Choose one input.
+Use `fa api show GET /v1/asr/realtime --schema` to inspect the WebSocket handshake offline. Start a stream with one of these inputs.
 
 Microphone
 
