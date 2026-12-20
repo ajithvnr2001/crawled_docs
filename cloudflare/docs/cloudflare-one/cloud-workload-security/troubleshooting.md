@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T17:50:14.521673+00:00
+fetched_at: 2026-12-20T07:45:44.348655+00:00
 ---
 
 # Troubleshooting · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-11T17:50:14.521673+00:00
 
 # Troubleshooting
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProxy does not start Symptoms Possible causes and solutions Verify the fixProxy cannot load the deployment Symptoms Possible causes and solutions Verify the fixClient connections or certificate verification fail Symptoms Possible causes and solutions Verify the fixRequests expected to be blocked succeed Symptoms Possible causes and solutions Verify the fixRequests receive an unexpected 403 Symptoms Possible causes and solutions Verify the fixSaved changes do not affect requests Symptoms Possible causes and solutions Verify the fixRequests receive an Action Mapper 503 Symptoms Possible causes and solutions Verify the fixRequests receive 421 Misdirected Request Symptoms Possible causes and solutions Verify the fixDashboard resources cannot be loaded or saved Symptoms Possible causes and solutions Verify the fixRead proxy logsHow do I contact support? Collect proxy details
 
@@ -223,7 +223,7 @@ The client receives HTTP `403`, a `CWS.Error` response, or a rejected CONNECT re
 
 A domain access control list (ACL) can reject CONNECT before request-policy evaluation. Look for `domain_acl_denied_connect`. Inspect the ACL attached to your deployment and its default action.
 
-Check the destination pattern: `example.com` is an exact match, while `.example.com` includes the parent domain and its subdomains. Correct the entry for the intended destination using [Manage traffic scope](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/).
+Check the destination pattern: `example.com` is an exact match, while `.example.com` includes the parent domain and its subdomains. Starting in `cws-proxy` 0.4.0, the most specific matching entry applies, and **Block** applies when equally specific entries conflict. Refer to [Overlapping entries](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/#overlapping-entries). Correct the entry for the intended destination using [Manage traffic scope](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/).
 
 An ACL allow decision permits the connection. It does not bypass request policies.
 
@@ -359,6 +359,15 @@ Event or field | What it tells you
 `request.context` | Redacted policy input for diagnosis. It can be truncated and is not a complete copy of policy input.  
   
 Starting in `cws-proxy` 0.3.0, `request.policy_sets` includes configured tags for matching policy sets and workloads. The `tags` field on each evaluated policy is a key/value object instead of an array of strings. Update any log parser that expects an array at `request.policy_sets[].policies[].tags`.
+
+Starting in `cws-proxy` 0.4.0:
+
+  * `request.context.http.request.id` contains the same identifier as `cws.request_id`. Policies can read it as `http.request.id`.
+  * Sensitive headers, such as `authorization` and `cookie`, appear in `request.context` with the value `[redacted]`. Policies receive these headers as the client sent them.
+  * Request fields that an application marks as sensitive appear as `[redacted]` in `request.context` and in the logged request URI. Policies receive these fields as the client sent them.
+  * Policy evaluation errors in `request.outcome_reason` report the error code and the policy line that raised it, such as `eval_builtin_error at <POLICY>:<LINE>`. The message does not include request values.
+
+
 
 JSON-encoded log values can be truncated. A truncated audit is not a complete policy list. CONNECT denials and failures before policy evaluation can have their own events. The absence of a normal request record does not, by itself, prove that the client bypassed the proxy.
 

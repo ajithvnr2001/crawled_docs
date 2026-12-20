@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/
 title: Cloud Workload Security \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:25.693777+00:00
+fetched_at: 2026-12-20T07:45:44.408559+00:00
 ---
 
 # Cloud Workload Security · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-08T12:58:25.693777+00:00
 
 # Cloud Workload Security
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksCWS entities Workloads Policies Policy sets Deployments Proxies Domain ACLs Basic Auth credentials Credential secrets Rego modules Rego metadata Tenant structuresTarget security profiles with workloadsNext steps
 
@@ -95,7 +95,7 @@ A [Rego module](https://developers.cloudflare.com/cloudflare-one/cloud-workload-
 
 ### Tenant structures
 
-A [tenant structure](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/#create-a-tenant-structure) describes the hierarchy of your cloud resources. Amazon Web Services (AWS) structures contain roots, organizational units, and accounts. Cloudflare structures contain organizations, accounts, and zones. Give the structure a package path to let Rego policies read its nodes.
+A [tenant structure](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/#create-a-tenant-structure) describes the hierarchy of your cloud resources. Amazon Web Services (AWS) structures contain roots, organizational units, and accounts. Cloudflare structures contain organizations, accounts, and zones. GCP structures contain an organization, folders, and projects, or a single standalone project. Give the structure a package path to let Rego policies read its nodes.
 
 ## Target security profiles with workloads
 

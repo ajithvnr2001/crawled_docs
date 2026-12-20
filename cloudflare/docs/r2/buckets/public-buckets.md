@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/public-buckets/
 title: Public buckets \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:06.684828+00:00
+fetched_at: 2026-12-20T07:45:44.011600+00:00
 ---
 
 # Public buckets · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-07T11:11:06.684828+00:00
 
 # Public buckets
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCustom domains Caching Access control Minimum TLS Version & Cipher Suites HTTP protocol supportAdd your domain to CloudflareConnect a bucket to a custom domainDisable domain accessRemove domainPublic development URL Enable public development URL Disable public development URL
 
@@ -67,6 +67,10 @@ To restrict access to your custom domain's bucket, use Cloudflare's existing sec
 Caution
 
 Disable public access to your `r2.dev` subdomain when using products like WAF or Cloudflare Access. If you do not disable public access, your bucket will remain publicly available through your `r2.dev` subdomain.
+
+Access policies and WAF rules are checked before the cache, but they are not part of the cache key. Cloudflare caches responses to authorized requests like any other response, including objects with a [default cached file extension](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions) such as `.pdf` or `.png` that have no `Cache-Control` header. If you later remove the Access application, anyone can read those cached responses until they expire. If you loosen the policy, newly allowed users can read them too, including versions you have since overwritten or deleted.
+
+To keep protected objects out of the cache, set `Cache-Control: private` or `no-store` on them, and make sure no [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/) or [Page Rule](https://developers.cloudflare.com/rules/page-rules/) overrides it. The new header does not change responses that are already cached. To remove or loosen a policy safely, set the header, [purge the cache](https://developers.cloudflare.com/cache/how-to/purge-cache/), and only then change the policy.
 
 ### Minimum TLS Version & Cipher Suites
 
@@ -123,7 +127,11 @@ A zone hold would prevent the custom subdomain from activating.
 
 ## Disable domain access
 
-Disabling a domain will turn off public access to your bucket through that domain. Access through other domains or the managed `r2.dev` subdomain are unaffected. The specified domain will also remain connected to R2 until you remove it or delete the bucket.
+Disabling a domain stops requests through that domain from reaching your bucket. Access through other domains or the managed `r2.dev` subdomain is unaffected. The specified domain will also remain connected to R2 until you remove it or delete the bucket.
+
+Caution
+
+Disabling a domain does not purge [Cloudflare Cache](https://developers.cloudflare.com/cache/). Responses already cached for the domain continue to be served until they expire, or longer if the objects set `stale-while-revalidate`. To stop serving them immediately, [purge the cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/) after you disable the domain.
 
 To disable a domain:
 
@@ -137,6 +145,10 @@ To disable a domain:
 ## Remove domain
 
 Removing a custom domain will disconnect it from your bucket and delete its configuration from the dashboard. Your bucket will remain publicly accessible through any other enabled access method, but the domain will no longer appear in the connected domains list.
+
+Note
+
+Removing a domain does not purge [Cloudflare Cache](https://developers.cloudflare.com/cache/). Responses cached for the domain stay in the cache until they expire. Before you connect the domain again, to this bucket or another one, or point the hostname at any other origin, [purge the cache by hostname](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/).
 
 To remove a domain:
 

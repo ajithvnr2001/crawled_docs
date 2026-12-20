@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/
 title: Manage traffic scope \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:30.601287+00:00
+fetched_at: 2026-12-20T07:45:44.203089+00:00
 ---
 
 # Manage traffic scope · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-09T14:29:30.601287+00:00
 
 # Manage traffic scope
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCreate a domain ACLAttach a domain ACLCreate a Basic Auth credentialRotate a secret
+OverviewCreate a domain ACL Overlapping entriesAttach a domain ACLCreate a Basic Auth credentialRotate a secret
 
 Domain access control lists (ACLs) control which destinations a deployment can reach. Use the Basic Auth page to manage credentials and their secrets. To understand how these controls relate to request policies, refer to [Request Validation](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/concepts/request-validation/).
 
@@ -65,6 +65,20 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 
 
 Use `example.com` for an exact domain match. Use `.example.com` to match the parent domain and its subdomains.
+
+### Overlapping entries
+
+Starting in `cws-proxy` 0.4.0, when more than one entry matches a destination, the most specific entry applies, regardless of the order of the entries:
+
+  1. An exact domain, such as `api.example.com`, takes precedence over a parent-domain entry, such as `.example.com`.
+  2. Between entries of the same kind, the longer domain takes precedence. For example, `.prod.example.com` takes precedence over `.example.com`.
+  3. If equally specific entries have different actions, **Block** applies.
+
+
+
+For example, with a default action of **Allow** , an entry that blocks `.example.com` and an entry that allows `api.example.com` let the proxy reach `api.example.com` while blocking `www.example.com`.
+
+Earlier proxy versions apply the first matching entry. Review domain ACLs with overlapping entries before upgrading.
 
 ## Attach a domain ACL
 
