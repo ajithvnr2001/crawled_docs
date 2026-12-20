@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2-5/
 title: OpenAI GPT Image 2.5 Node: Flare and Sunburst Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:35.809548+00:00
+fetched_at: 2026-12-20T13:06:57.969414+00:00
 ---
 
 # OpenAI GPT Image 2.5 Node: Flare and Sunburst Workflows - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:35.809548+00:00
 > Source: https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2-5/
 
 ## On this page
+
+Back to top
 
   * Getting started
   * Node settings
@@ -30,7 +32,7 @@ Generate and edit images in ComfyUI with the OpenAI GPT Image 2.5 Flare and Sunb
 
 Copy pageCopy page
 
-OpenAI GPT Image 2.5 (`gpt-image-2.5`) is OpenAI’s newest image model family, available in ComfyUI through Partner Nodes on the **OpenAI GPT Image 2.5** node. It comes in two variants tuned for different stages of the creative process:
+OpenAI GPT Image 2.5 (`gpt-image-2.5`) is an OpenAI image model family, available in ComfyUI through Partner Nodes on the **OpenAI GPT Image** node. It comes in two variants tuned for different stages of the creative process:
 
   * **GPT Image 2.5 Flare** (`gpt-image-2.5-flare`): fast image generation and editing optimized for rapid prototyping and creative iteration. It delivers quick previews for concept exploration, mood boards, poster drafts, character sketches, and scene mockups, balancing solid visual quality with low latency for high-volume trial-and-error workflows.
   * **GPT Image 2.5 Sunburst** (`gpt-image-2.5-sunburst`): high-fidelity image generation and editing for polished, detail-rich visuals. It preserves subject identity, complex materials, lighting consistency, and scene structure across iterations, making it suitable for concept refinement, product visuals, character scenes, cinematic backgrounds, and finished artwork.
@@ -69,25 +71,17 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Getting started
+## Getting started
 
   1. Update ComfyUI to the latest version. The node and templates require ComfyUI 0.35.0 or later
-  2. In the Node Library, search for **OpenAI GPT Image 2.5** and add the node
+  2. In the Node Library, search for **OpenAI GPT Image** and add the node
   3. Set the `model` field to `gpt-image-2.5-flare` or `gpt-image-2.5-sunburst`
 
 
 
-## 
+## Node settings
 
-​
-
-Node settings
-
-The **OpenAI GPT Image 2.5** node calls OpenAI’s image API synchronously and returns the generated image. The options change with the selected model:
+The **OpenAI GPT Image** node calls OpenAI’s image API synchronously and returns the generated image. The options change with the selected model:
 
   * **model** : `gpt-image-2.5-flare` (fast iteration) or `gpt-image-2.5-sunburst` (high fidelity)
   * **prompt** : Text description of the image to generate, or the edit instruction when reference images are connected
@@ -102,11 +96,7 @@ The **OpenAI GPT Image 2.5** node calls OpenAI’s image API synchronously and r
 
 
 
-## 
-
-​
-
-GPT Image 2.5 Flare: Text to Image
+## GPT Image 2.5 Flare: Text to Image
 
 Generate a poster from a text prompt with Flare’s fast generation. The template prompt produces a 1:1 square racing-car poster with the text “GPT IMAGE 2.5” projected onto the car body: a good example of asking for rendered text, which the GPT Image family handles reliably.
 
@@ -127,11 +117,7 @@ Download JSON or search “GPT Image 2.5 Flare” in Template Library
 
 
 
-## 
-
-​
-
-GPT Image 2.5 Flare: Image Edit
+## GPT Image 2.5 Flare: Image Edit
 
 Edit an input image with Flare. The template demonstrates an outfit and hairstyle swap, but the workflow is general-purpose image editing: character appearance changes (outfit, hairstyle, accessories, expression), object replacement, background swaps, color adjustments, and any local modification where you want a fast preview. Good for iterating on edits before committing to a final high-quality run.
 
@@ -159,11 +145,7 @@ Tips:
 
 
 
-## 
-
-​
-
-GPT Image 2.5 Sunburst: Text to Image
+## GPT Image 2.5 Sunburst: Text to Image
 
 Generate a high-fidelity editorial poster with Sunburst. The template prompt is a long, structured editorial prompt: scene, subject, oversized typography, scattered graphic elements, caption block, and a full palette/render specification. Use it as a scaffold for your own poster prompts.
 
@@ -184,11 +166,7 @@ Download JSON or search “GPT Image 2.5 Sunburst” in Template Library
 
 
 
-## 
-
-​
-
-GPT Image 2.5 Sunburst: Image Edit
+## GPT Image 2.5 Sunburst: Image Edit
 
 Edit an input image with Sunburst’s high fidelity. The template demonstrates a hairstyle and makeup change, but the workflow is general-purpose image editing: character appearance replacement (outfit, hairstyle, accessories), object insertion or removal, style conversion, and precise partial modifications. Use it for any edit where identity preservation and detail fidelity matter.
 
@@ -221,26 +199,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/openai/gpt-image-2-5.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/openai/gpt-image-2-5)
 
-[Meta Muse Image in ComfyUI: Text to Image and Image EditPrevious](https://docs.comfy.org/tutorials/partner-nodes/meta/muse-image)[OpenAI GPT-Image-2 NodeNext](https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[GPT Image 2.6](https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2-6)[Gpt Image 2](https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2)

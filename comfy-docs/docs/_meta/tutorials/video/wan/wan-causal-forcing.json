@@ -1,10 +1,7 @@
 {
   "url": "https://docs.comfy.org/tutorials/video/wan/wan-causal-forcing/",
   "file": "tutorials/video/wan/wan-causal-forcing.md",
-  "title": "Causal Forcing I2V ComfyUI Workflow Example - ComfyUI",
+  "title": "Causal Forcing in ComfyUI: Wan2.1 Image-to-Video in 1 to 4 Steps - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:51:46.563392+00:00",
-  "html_len": 529715,
-  "md_len": 7754,
-  "depth": 0
+  "fetched_at": "2026-12-20T13:06:51.779428+00:00"
 }

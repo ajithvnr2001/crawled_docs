@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-3-5/
 title: Tripo H3.5 in ComfyUI: 3D from Text, Image and Views - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:46.664393+00:00
+fetched_at: 2026-12-20T13:06:56.089244+00:00
 ---
 
 # Tripo H3.5 in ComfyUI: 3D from Text, Image and Views - ComfyUI

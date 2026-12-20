@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/sonilo/music-1-5/
 title: Sonilo Music 1.5 in ComfyUI: Lyrics to Song - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T15:15:41.451195+00:00
+fetched_at: 2026-12-20T13:06:56.911841+00:00
 ---
 
 # Sonilo Music 1.5 in ComfyUI: Lyrics to Song - ComfyUI
@@ -55,11 +55,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Get started
+## Get started
 
 1
 
@@ -79,11 +75,7 @@ Write the direction and the lyrics
 
 Fill in the prompt, then click the **Run** button or use `Ctrl(Cmd) + Enter`.
 
-## 
-
-​
-
-Sonilo: Music 1.5 (Lyrics to Song)
+## Sonilo: Music 1.5 (Lyrics to Song)
 
 Generate a song from a text prompt. The prompt sets the musical direction, and the lyrics block sets the words that are sung. ![Sonilo Music 1.5 lyrics to song workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_sonilo_music1_5-1.webp)
 

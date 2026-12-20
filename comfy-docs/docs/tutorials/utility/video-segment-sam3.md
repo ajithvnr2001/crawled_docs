@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/video-segment-sam3/
 title: SAM 3.1 in ComfyUI: Segment Anything in Images and Videos - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:49.016817+00:00
+fetched_at: 2026-12-20T13:06:53.949871+00:00
 ---
 
 # SAM 3.1 in ComfyUI: Segment Anything in Images and Videos - ComfyUI
@@ -59,11 +59,7 @@ So, if you find any core node missing in this document, it might be because the 
 
 [SAM 3](https://ai.meta.com/sam3) (Segment Anything Model 3) is Meta’s unified foundation model for promptable segmentation in images and videos. It can detect, segment, and track objects using text or visual prompts such as points, boxes, and masks. Compared to its predecessor [SAM 2](https://github.com/facebookresearch/sam2), SAM 3 introduces the ability to exhaustively segment all instances of an open-vocabulary concept specified by a short text phrase. [SAM 3.1 Multiplex](https://github.com/facebookresearch/sam3) is the latest checkpoint release that introduces a shared-memory approach for joint multi-object tracking: significantly faster without sacrificing accuracy. SAM 3.1 is natively supported in ComfyUI (PR [#13408](https://github.com/Comfy-Org/ComfyUI/pull/13408)), and the model weights are available under the [SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE). [SAM 3 GitHub](https://github.com/facebookresearch/sam3) | [Paper (arXiv)](https://arxiv.org/abs/2604.02296) | [🤗 Model Hub](https://huggingface.co/Comfy-Org/sam3.1) SAM 3.1 segments and tracks objects across video frames based on text prompts. The example above shows the segmentation output with masks applied to the target objects throughout the video.
 
-### 
-
-​
-
-Key strengths
+### Key strengths
 
   * **Text-driven segmentation** : describe what to segment in natural language, no need for manual point/box annotations
   * **Image and video support** : works on both single images and video sequences with tracking across frames
@@ -74,25 +70,13 @@ Key strengths
 
 > **Limitations:** The model has a max token limit of 32 for text prompts. For best results, keep prompts short and specific to the target object.
 
-## 
+## SAM 3.1 Segment Workflows
 
-​
-
-SAM 3.1 Segment Workflows
-
-### 
-
-​
-
-1\. Download Workflow
+### 1\. Download Workflow
 
 Update your ComfyUI to the latest version, then go to `Workflow` -> `Browse Templates` and find the SAM 3.1 workflows under the Utility category.
 
-### 
-
-​
-
-SAM3: Video Segmentation
+### SAM3: Video Segmentation
 
 Use the SAM3 model to segment the main subject or content from a video, isolating specific objects or regions. ![SAM3 video segmentation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_video_segment_sam3-1.webp)
 
@@ -112,11 +96,7 @@ Download JSON or search “SAM3: Video Segmentation” in Template Library
 
 **Example output**
 
-### 
-
-​
-
-SAM3: Image Segmentation
+### SAM3: Image Segmentation
 
 Use the SAM3 model to segment the main subject or content from a photo or image, isolating specific objects or regions. ![SAM3 image segmentation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_image_segment_sam3-1.webp)
 
@@ -136,11 +116,7 @@ Download JSON or search “SAM3: Image Segmentation” in Template Library
 
 ![Input image](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/neon_guitarist.png)
 
-### 
-
-​
-
-2\. Download Models
+### 2\. Download Models
 
 The SAM 3.1 model is hosted on the [Comfy-Org SAM 3.1 model repository](https://huggingface.co/Comfy-Org/sam3.1).
 
@@ -155,11 +131,7 @@ Place it in the following directory structure:
             └── sam3.1_multiplex_fp16.safetensors
     
 
-### 
-
-​
-
-3\. Using the Workflows
+### 3\. Using the Workflows
 
 **Image Segmentation:**
 
@@ -185,11 +157,7 @@ To prompt multiple subjects separately, separate with commas and use `:N` to spe
 
 This workflow uses Subgraph nodes for modular processing. Check out the Subgraph documentation to learn how to customize and extend the workflow.
 
-## 
-
-​
-
-Additional Notes
+## Additional Notes
 
   * **Keep prompts short and specific** : the model has a 32-token limit per prompt
   * **Multi-object detection** : use commas to separate different object types, and `:N` to cap detections per type
@@ -204,4 +172,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/utility/video-segment-sam3.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/utility/video-segment-sam3)
 
-[SeedVR2](https://docs.comfy.org/tutorials/utility/seedvr2)[BiRefNet background removal](https://docs.comfy.org/tutorials/utility/remove-background-birefnet)
+[RelayVSR](https://docs.comfy.org/tutorials/utility/relayvsr)[WeVisOne-VL](https://docs.comfy.org/tutorials/utility/wevisone-vl)

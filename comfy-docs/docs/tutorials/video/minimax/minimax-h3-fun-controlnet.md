@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/minimax/minimax-h3-fun-controlnet/
 title: MiniMax H3 Fun ControlNet Union: Pose, Depth, and Canny Control - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:55.454640+00:00
+fetched_at: 2026-12-20T13:06:53.209162+00:00
 ---
 
 # MiniMax H3 Fun ControlNet Union: Pose, Depth, and Canny Control - ComfyUI

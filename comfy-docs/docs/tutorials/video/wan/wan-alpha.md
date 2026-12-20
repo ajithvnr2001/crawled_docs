@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan-alpha/
 title: Wan-Alpha in ComfyUI: Transparent Video Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:47.733519+00:00
+fetched_at: 2026-12-20T13:06:52.064505+00:00
 ---
 
 # Wan-Alpha in ComfyUI: Transparent Video Generation - ComfyUI
@@ -34,17 +34,9 @@ Copy pageCopy page
 
 Wan-Alpha is a specialized text-to-video model that generates high-quality videos with alpha channel transparency. Built on the Wan2.1-14B-T2V base model, it creates videos with transparent backgrounds and semi-transparent objects, perfect for compositing workflows. The model excels at generating transparent backgrounds, semi-transparent objects (bubbles, glass, water), glowing effects, and fine details with proper alpha channels (hair, smoke, particles).
 
-# 
+# Video tutorial
 
-​
-
-Video tutorial
-
-## 
-
-​
-
-Resources
+## Resources
 
   * [Wan-Alpha GitHub](https://github.com/WeChatCV/Wan-Alpha)
   * [Hugging Face Model](https://huggingface.co/htdong/Wan-Alpha)
@@ -76,17 +68,9 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
+## Wan-Alpha Text-to-Video Workflow (14B)
 
-​
-
-Wan-Alpha Text-to-Video Workflow (14B)
-
-### 
-
-​
-
-1\. Download the Workflow
+### 1\. Download the Workflow
 
 Update your ComfyUI to the latest version, then download and drag the workflow file into ComfyUI, or find “Wan 2.1 Alpha T2V 14B” in the Template Library under `Workflow` → `Browse Templates` → `Video`. ![Wan-Alpha T2V workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2.1_alpha_t2v_14B-1.webp)
 
@@ -98,11 +82,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Wan 2.1 Alpha T2V 14B” in Template Library
 
-### 
-
-​
-
-2\. Install Models
+### 2\. Install Models
 
 All models mentioned can be found at [Wan_2.1_ComfyUI_repackaged](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged). **Diffusion Models** : Choose one version:
 
@@ -158,11 +138,7 @@ File storage locations:
     │       └── lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors
     
 
-### 
-
-​
-
-3\. Complete the Workflow Step by Step
+### 3\. Complete the Workflow Step by Step
 
   1. Ensure the correct diffusion model is loaded in the `Load Diffusion Model` node
   2. Ensure the `Load CLIP` node has loaded `umt5_xxl_fp8_e4m3fn_scaled.safetensors`

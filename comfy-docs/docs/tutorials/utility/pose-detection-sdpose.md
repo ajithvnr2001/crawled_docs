@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/pose-detection-sdpose/
 title: SDPose: Pose Detection in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:55.925709+00:00
+fetched_at: 2026-12-20T13:06:54.400149+00:00
 ---
 
 # SDPose: Pose Detection in ComfyUI - ComfyUI

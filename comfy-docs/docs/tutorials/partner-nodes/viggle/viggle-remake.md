@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/viggle/viggle-remake/
 title: Viggle Remake in ComfyUI: Replace People with Characters - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:39.251722+00:00
+fetched_at: 2026-12-20T13:06:54.923635+00:00
 ---
 
 # Viggle Remake in ComfyUI: Replace People with Characters - ComfyUI

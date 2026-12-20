@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/image-upscale/
 title: Image Upscaling in ComfyUI: Local Models and Partner Nodes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:48.928860+00:00
+fetched_at: 2026-12-20T13:06:54.562439+00:00
 ---
 
 # Image Upscaling in ComfyUI: Local Models and Partner Nodes - ComfyUI
@@ -49,11 +49,7 @@ This guide covers image upscaling workflows in ComfyUI, including local models a
 
 For a comprehensive deep-dive with benchmarks and visual comparisons, read the full article on the ComfyUI Blog.
 
-## 
-
-​
-
-Why upscaling matters
+## Why upscaling matters
 
   * **Industry requirements for resolutions** : 4K/8K end results are widely required across VFX & Film, Marketing, E-commerce, Gaming, and Design industries, and requirements keep moving up.
   * **Reframing** : When assets ship across different aspect ratios and placements, extra resolution headroom prevents quality loss after cropping or recomposition.
@@ -62,28 +58,16 @@ Why upscaling matters
 
 
 
-## 
+## Key concepts
 
-​
-
-Key concepts
-
-### 
-
-​
-
-Upscaling vs. enhancement
+### Upscaling vs. enhancement
 
   * **Upscaling** increases resolution while reconstructing detail.
   * **Enhancement** improves perceived quality (denoise, sharpen, restore, color, faces, etc.).
 
 The best practice in AI pipelines usually combines both steps.
 
-### 
-
-​
-
-Creative vs. conservative upscale
+### Creative vs. conservative upscale
 
 Diffusion models and generative AI changed what “upscaling” means. Traditionally, super-resolution aimed to **preserve the original signal**. Today, some models can **re-imagine details that never existed**. And there are models approaching different balances between the two.
 
@@ -94,11 +78,7 @@ Diffusion models and generative AI changed what “upscaling” means. Tradition
 **Limits**|  Can appear flat, limited improvement on poor input| Possible hallucinations or structural drift  
 **Models**|  Magnific Precise, SeedVR2, FlashVSR, Topaz Fast, HitPaw| Wan 2.2, Magnific Creative, Topaz Astra, HitPaw Creative  
   
-## 
-
-​
-
-Use cases
+## Use cases
 
 **TL;DR**
 
@@ -110,11 +90,7 @@ Use cases
 
 
 
-### 
-
-​
-
-Portrait and skin enhancement
+### Portrait and skin enhancement
 
 When it comes to upscaling portraits of realistic subjects, achieving realistic skin details while maintaining character consistency is key. The best upscale models for fixing plastic skin need to add texture, pores and natural skin imperfections. In this domain, Magnific Image Skin Enhancer far outperforms the rest. **Recommended** : Magnific Image Skin Enhancer
 
@@ -122,11 +98,7 @@ When it comes to upscaling portraits of realistic subjects, achieving realistic 
 
 Try on Comfy Cloud or download workflow
 
-### 
-
-​
-
-Product photography
+### Product photography
 
 Maintaining a faithful representation of materials, product label edges, and small text is a must when upscaling product images. Therefore, conservative upscaling models are necessary. **Recommended** : HitPaw, Magnific Precise, WaveSpeed SeedVR2, Nano Banana Pro
 
@@ -142,11 +114,7 @@ Try on Comfy Cloud or download workflow
 
 Try on Comfy Cloud or download workflow
 
-### 
-
-​
-
-Landscape and environments
+### Landscape and environments
 
 For this use case, the upscale model you select really depends on your needs. Have an environmental shot that you want to pop with details and set a mood? Use a creative upscale model. Have an establishing shot where a building needs to stay consistent? Use a conservative upscale model. It’s worth noting that if your input image has artifacts, creative upscale models may be able to reimagine the artifact while conservative upscale models will not.
 
@@ -162,11 +130,7 @@ Try on Comfy Cloud or download workflow
 
 Try on Comfy Cloud or download workflow
 
-### 
-
-​
-
-Stylized art and illustration
+### Stylized art and illustration
 
 This is another use case where the correct upscale model depends on your needs. A rule of thumb is that if your input has a very distinct/unique style, the best model will be conservative. Creative models may add too many details and stray away from the desired illustrated style. However, if your input image has room for detail, a creative model works well and can even improve the style. We recommend playing around with the ‘creativity’ parameters for Magnific Creative and Topaz Image Enhance to find values that meet your needs! Nano Banana Pro can also work well for more common styles and adding details (but may rely on ‘seed luck’). **Recommended** : Magnific Creative, Topaz Image Enhance, Nano Banana Pro
 
@@ -186,25 +150,13 @@ Try on Comfy Cloud or download workflow
 
 Try on Comfy Cloud or download workflow
 
-### 
-
-​
-
-AI-generated images
+### AI-generated images
 
 When it comes to upscaling images that have typical AI issues such as too many fingers, artifacts, incorrect anatomy, and morphing, the assumption is that creative upscales can fix it. Sometimes that’s true, but other times not so much. Best practice is to resolve these issues prior to upscaling with image-edit models or traditional tools (or generate a new image entirely).
 
-## 
+## Available models
 
-​
-
-Available models
-
-### 
-
-​
-
-Local models (ESRGAN)
+### Local models (ESRGAN)
 
 For basic local upscaling using ESRGAN models, see the [basic upscale tutorial](https://docs.comfy.org/tutorials/basic/upscale).
 
@@ -218,11 +170,7 @@ SwinIR| Natural textures, landscapes
 
 Try on Comfy Cloud or download workflow
 
-### 
-
-​
-
-Z-Image-Turbo 2K upscaler (local)
+### Z-Image-Turbo 2K upscaler (local)
 
 For a local diffusion-based upscale, the Z-Image-Turbo 2K upscaler pre-upscales the image with RealESRGAN, then re-samples it with Z-Image-Turbo at a moderate denoise value to rebuild detail at 2K resolution. The `denoise` value on the sampler decides how far the model may drift from your input: `0.15` to `0.25` stays close to the source, `0.25` to `0.35` adds more detail through reinterpretation, and anything above `0.35` can introduce artifacts unless you pass a detailed caption instead of a short tag list as the prompt. The template ships with `denoise` at `0.33`.
 
@@ -240,11 +188,7 @@ Download JSON or search “Image Upscale: Z-Image-Turbo 2K” in Template Librar
 
 `LoadImage` node 77 · `fighter_jet.png`
 
-### 
-
-​
-
-General creative upscaling
+### General creative upscaling
 
 For general creative upscaling across various use cases:
 
@@ -260,11 +204,7 @@ Try on Comfy Cloud or download workflow
 
 Try on Comfy Cloud or download workflow
 
-### 
-
-​
-
-Partner nodes
+### Partner nodes
 
 Partner nodes provide access to advanced upscaling models via API.
 
@@ -279,11 +219,7 @@ WaveSpeed SeedVR2| Conservative| High fidelity
 HitPaw| Both| Conservative and creative modes  
 Recraft| Both| Creative and crisp modes  
   
-## 
-
-​
-
-Benchmark: 1K to 4K upscale time
+## Benchmark: 1K to 4K upscale time
 
 Model| Time  
 ---|---  
@@ -295,11 +231,7 @@ HitPaw| ~60s
 Nano Banana Pro| ~80s  
 Topaz Image Enhance| ~100s  
   
-## 
-
-​
-
-Tips
+## Tips
 
   * For SeedVR2, downscale the image to 0.35 megapixels with the `ImageScaleToTotalPixels` node before upscaling for better results.
   * Chain multiple upscale nodes (e.g., 2x → 4x) for ultra-high magnification.

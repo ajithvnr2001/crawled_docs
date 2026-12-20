@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/sandbase/magi-2/
 title: MAGI-2 in ComfyUI: Text, Image, and Reference to Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:46.614011+00:00
+fetched_at: 2026-12-20T13:06:57.064416+00:00
 ---
 
 # MAGI-2 in ComfyUI: Text, Image, and Reference to Video - ComfyUI

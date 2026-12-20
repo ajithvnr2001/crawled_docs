@@ -1,15 +1,17 @@
 ---
 url: https://docs.comfy.org/tutorials/video/wan/wan-infinitetalk/
-title: ComfyUI Wan2.1 InfiniteTalk Workflow Example - ComfyUI
+title: Wan2.1 InfiniteTalk in ComfyUI: Audio-Driven Lip Sync - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:46.389833+00:00
+fetched_at: 2026-12-20T13:06:51.616222+00:00
 ---
 
-# ComfyUI Wan2.1 InfiniteTalk Workflow Example - ComfyUI
+# Wan2.1 InfiniteTalk in ComfyUI: Audio-Driven Lip Sync - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/wan/wan-infinitetalk/
 
 ## On this page
+
+Back to top
 
   * InfiniteTalk image-to-video workflow
   * Model Installation
@@ -22,7 +24,7 @@ fetched_at: 2026-10-17T10:51:46.389833+00:00
 
 Wan2.1
 
-# ComfyUI Wan2.1 InfiniteTalk Workflow Example
+# Wan2.1 InfiniteTalk in ComfyUI: Audio-Driven Lip Sync
 
 Copy pageCopy page
 
@@ -49,11 +51,7 @@ Copy pageCopy page
 
 This workflow uses Subgraph nodes for modular processing. Check out the Subgraph documentation to learn how to customize and extend the workflow.
 
-## 
-
-​
-
-InfiniteTalk image-to-video workflow
+## InfiniteTalk image-to-video workflow
 
 ## Run in Comfy Cloud
 
@@ -88,11 +86,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Model Installation
+## Model Installation
 
 The following models need to be downloaded and placed in the correct directories: **diffusion_models**
 
@@ -121,11 +115,7 @@ The following models need to be downloaded and placed in the correct directories
 
 
 
-### 
-
-​
-
-Model Storage Location
+### Model Storage Location
     
     
     📂 ComfyUI/
@@ -145,11 +135,7 @@ Model Storage Location
     │       └── lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors
     
 
-### 
-
-​
-
-Sample Input Files
+### Sample Input Files
 
 Download these sample input files and drag them into the corresponding nodes:
 
@@ -165,11 +151,7 @@ Audio track for character 1
 
 Audio track for character 2
 
-## 
-
-​
-
-Workflow Steps
+## Workflow Steps
 
   1. **Load the input image** : Drag the character reference image to the `Load Image` node. For multi-character scenarios, use the Mask Editor to draw masks for each character.
   2. **Load audio tracks** : Connect audio files to the `Load Audio` nodes (one per character).
@@ -180,11 +162,7 @@ Workflow Steps
 
 
 
-### 
-
-​
-
-Extending Video Length
+### Extending Video Length
 
 Each **Video Extend** group extends the video by approximately 3.24 seconds (81 frames at 25 fps). If your audio is longer, you can:
 
@@ -201,26 +179,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan-infinitetalk.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan-infinitetalk)
 
-[Wan2.1 FLF2V in ComfyUI: First and Last Frame Video GenerationPrevious](https://docs.comfy.org/tutorials/video/wan/wan-flf)[Bernini-R in ComfyUI: In-Context Image and Video EditingNext](https://docs.comfy.org/tutorials/video/bytedance/bernini-r)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan2.1](https://docs.comfy.org/tutorials/video/wan/wan-video)[Causal Forcing I2V](https://docs.comfy.org/tutorials/video/wan/wan-causal-forcing)

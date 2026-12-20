@@ -1,15 +1,17 @@
 ---
 url: https://docs.comfy.org/tutorials/video/ltx/ltx-2-5/
-title: LTX-2.5: ComfyUI Workflow Examples - ComfyUI
+title: LTX-2.5 in ComfyUI: Video, Audio, and Multishot Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:43.985716+00:00
+fetched_at: 2026-12-20T13:06:53.142019+00:00
 ---
 
-# LTX-2.5: ComfyUI Workflow Examples - ComfyUI
+# LTX-2.5 in ComfyUI: Video, Audio, and Multishot Workflows - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/ltx/ltx-2-5/
 
 ## On this page
+
+Back to top
 
   * Key features
   * Getting started
@@ -26,6 +28,7 @@ fetched_at: 2026-10-17T10:51:43.985716+00:00
     * Model downloads
     * Model storage
     * Prompting tips
+    * Static camera
   * LTX-2.5 DFR: Image to Video
   * Resources
 
@@ -33,11 +36,11 @@ fetched_at: 2026-10-17T10:51:43.985716+00:00
 
 LTX
 
-# LTX-2.5: ComfyUI Workflow Examples
+# LTX-2.5 in ComfyUI: Video, Audio, and Multishot Workflows
 
 Copy pageCopy page
 
-Use LTX-2.5 in ComfyUI with native text-to-video, image-to-video, and first-last-frame workflows, including synchronized audio and native multishot scenes.
+Lightricks’ open-weights video model in ComfyUI: text-to-video, image-to-video, first-last-frame and DFR workflows, multishot scenes, synced audio, 4K HDR.
 
 Copy pageCopy page
 
@@ -73,11 +76,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Key features
+## Key features
 
   * **Diffusion Fidelity Rendering** : keyframes-first generation that builds every scene on a grid of high-fidelity keyframes
   * **Diffusion Video Decoder** : sharper faces, legible text, and fewer smears in fast motion
@@ -89,11 +88,7 @@ Key features
 
 
 
-## 
-
-​
-
-Getting started
+## Getting started
 
 LTX-2.5 is natively supported in ComfyUI. To get started:
 
@@ -105,17 +100,11 @@ LTX-2.5 is natively supported in ComfyUI. To get started:
 
 The LTX-2.5 model files are hosted in the gated [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) and [Lightricks/LTX-2.5-22b-IC-LoRA-Pixel-Spatial-Upscaler](https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Pixel-Spatial-Upscaler) repositories on Hugging Face. Open the repository pages, accept the model license, and wait for your access request to be approved before downloading the models. Model downloads will fail without access.
 
-## 
+LTX-2.5 ships two video VAEs that share the same latent space. The templates load [ltx-2.5-video-vae-bf16.safetensors](https://huggingface.co/Lightricks/LTX-2.5/blob/main/vae/ltx-2.5-video-vae-bf16.safetensors), the diffusion decoder. It runs a learned decode step and cannot be offloaded, so a full-size decode holds a lot of VRAM. When that decode runs out of memory, switch `VAELoader` to [ltx-2.5-video-vae-conv-bf16.safetensors](https://huggingface.co/Lightricks/LTX-2.5/blob/main/vae/ltx-2.5-video-vae-conv-bf16.safetensors). The conv file decodes through the convolutional autoencoder, which is faster and lighter, with softer faces and on-screen text.
 
-​
+## ComfyUI Native Workflows
 
-ComfyUI Native Workflows
-
-### 
-
-​
-
-LTX-2.5 Text to Video (T2V)
+### LTX-2.5 Text to Video (T2V)
 
 Generate videos from text prompts with optional spatial upscaling for enhanced resolution.
 
@@ -127,11 +116,7 @@ Open in Comfy Cloud
 
 Download JSON or search “LTX-2.5 T2V” in Template Library
 
-#### 
-
-​
-
-Model downloads
+#### Model downloads
 
 ## Diffusion Model: ltx-2.5-22b-distilled-transformer-comfy-int8-convrot
 
@@ -157,11 +142,7 @@ Place in `ComfyUI/models/vae/`
 
 Place in `ComfyUI/models/latent_upscale_models/`
 
-#### 
-
-​
-
-Model storage
+#### Model storage
     
     
     ComfyUI/
@@ -178,11 +159,7 @@ Model storage
     │       └── ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors
     
 
-#### 
-
-​
-
-Prompting tips
+#### Prompting tips
 
   1. **Describe the whole scene** : Include the shot type, scene, action, characters, and camera movement in one flowing paragraph
   2. **Audio** : Describe sounds and dialogue needed for the scene; the model generates synchronized audio together with the video
@@ -192,11 +169,7 @@ Prompting tips
 
 * * *
 
-### 
-
-​
-
-LTX-2.5 Image to Video (I2V)
+### LTX-2.5 Image to Video (I2V)
 
 Generate videos from an input image, with the model animating the scene from the provided first frame.
 
@@ -212,11 +185,7 @@ Download JSON or search “LTX-2.5 I2V” in Template Library
 
 Download the default input image, or use your own image.
 
-#### 
-
-​
-
-Model downloads
+#### Model downloads
 
 The I2V workflow uses the same model set as Text-to-Video.
 
@@ -244,11 +213,7 @@ Place in `ComfyUI/models/vae/`
 
 Place in `ComfyUI/models/latent_upscale_models/`
 
-#### 
-
-​
-
-Model storage
+#### Model storage
     
     
     ComfyUI/
@@ -265,11 +230,7 @@ Model storage
     │       └── ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors
     
 
-#### 
-
-​
-
-Prompting tips
+#### Prompting tips
 
   1. **Describe what happens next** : Write the motion, camera movement, and sounds that follow from the input image; do not re-describe what is already visible
   2. **Anchor the first frame** : Use phrasing like “Use the provided start image as the first frame” when writing a continuation
@@ -279,11 +240,7 @@ Prompting tips
 
 * * *
 
-### 
-
-​
-
-LTX-2.5 FLF2V
+### LTX-2.5 FLF2V
 
 Generate a video between a first and last frame image, blending both frames into a single animated sequence.
 
@@ -303,11 +260,7 @@ First frame of the video.
 
 Last frame of the video.
 
-#### 
-
-​
-
-Model downloads
+#### Model downloads
 
 The FLF2V workflow uses the same model set as Text-to-Video, without the spatial upscaler.
 
@@ -331,11 +284,7 @@ Place in `ComfyUI/models/vae/`
 
 Place in `ComfyUI/models/vae/`
 
-#### 
-
-​
-
-Model storage
+#### Model storage
     
     
     ComfyUI/
@@ -350,11 +299,7 @@ Model storage
     │       └── ltx-2.5-audio-vae-bf16.safetensors
     
 
-#### 
-
-​
-
-Prompting tips
+#### Prompting tips
 
   1. **Describe the transition** : Write what happens between the two frames, including camera movement and audio
   2. **Keep frames aligned** : Use images with the same aspect ratio for a smooth interpolation
@@ -362,21 +307,17 @@ Prompting tips
 
 
 
+#### Static camera
+
+A static camera prompt does not always stop the camera drifting. Load the same image as the first and last frame to anchor both ends of the clip on one viewpoint, then open the `First & Last Frame to Video (LTX-2.5)` subgraph and set `strength` on the `LTXVAddGuide` node with `frame_idx` `-1` to about `0.3`. `strength` sets how hard that guide acts: `1.0` applies it at full strength, and lower values leave the guided frame partly free, so the subject can still move. The guides pin only the two ends, so the camera can still drift between them; this reduces the drift rather than locking the shot. In this template both guides are set to `0.7`.
+
 * * *
 
-## 
-
-​
-
-LTX-2.5 DFR: Image to Video
+## LTX-2.5 DFR: Image to Video
 
 DFR is the production-quality recipe: a distilled transformer paired with a detailing IC-LoRA, with keyframes generated inside the clip and reused as guides by the later passes. It runs from an image, or from text with `Switch to T2V`. It has its own page: [LTX-2.5 DFR: Image to Video](https://docs.comfy.org/tutorials/video/ltx/ltx-2-5-dfr).
 
-## 
-
-​
-
-Resources
+## Resources
 
   * [Hugging Face Model](https://huggingface.co/Lightricks/LTX-2.5)
   * [LTX Model Page](https://ltx.io/model/ltx-2-5)
@@ -391,26 +332,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/ltx/ltx-2-5.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/ltx/ltx-2-5)
 
-[LTX-2.3: ComfyUI Workflow ExamplesPrevious](https://docs.comfy.org/tutorials/video/ltx/ltx-2-3)[LTX-2.5 DFR in ComfyUI: Image to Video with AudioNext](https://docs.comfy.org/tutorials/video/ltx/ltx-2-5-dfr)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[LTX-2.5 DFR](https://docs.comfy.org/tutorials/video/ltx/ltx-2-5-dfr)[LTX-2.3](https://docs.comfy.org/tutorials/video/ltx/ltx-2-3)

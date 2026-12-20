@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/vidu/vidu-q1/
 title: Vidu Q1 - Foundation video generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.891814+00:00
+fetched_at: 2026-12-20T13:06:55.500654+00:00
 ---
 
 # Vidu Q1 - Foundation video generation - ComfyUI

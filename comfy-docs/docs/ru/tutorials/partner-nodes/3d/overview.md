@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/3d/overview/
 title: 3D-\u043c\u043e\u0434\u0435\u043b\u0438 \u0432 ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:29.767558+00:00
+fetched_at: 2026-12-20T13:06:49.969219+00:00
 ---
 
 # 3D-модели в ComfyUI - ComfyUI
@@ -35,6 +35,10 @@ fetched_at: 2026-12-03T08:49:29.767558+00:00
 Партнёрские узлы ComfyUI открывают доступ к размещённым в облаке моделям генерации 3D от таких провайдеров, как Hy3D, Meshy, Rodin и Tripo, поэтому вы можете создавать текстурированные меши по текстовому промпту или референсному изображению без локального GPU. Эта страница поможет выбрать подходящую модель для text-to-3D, image-to-3D или реконструкции персонажа.
 
 ## Просмотреть 3D-модели
+
+## Hi3D 3.0
+
+3D-модели из изображений, текстурирование, рельеф, разделение и многоцвет для печати
 
 ## Hy3D 3.0
 
@@ -101,6 +105,7 @@ Text-to-3D и image-to-3D от Tripo
 
 Партнёр| Модели  
 ---|---  
+Hi3D| [Hi3D 3.0](https://docs.comfy.org/ru/tutorials/partner-nodes/hi3d/hi3d-3-0)  
 Hy3D| [Hy3D 3.0](https://docs.comfy.org/ru/tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0)  
 Meshy| [Meshy 7](https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-7), [Meshy 6](https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-6)  
 Rodin| [Rodin](https://docs.comfy.org/ru/tutorials/partner-nodes/rodin/model-generation)  
@@ -114,4 +119,4 @@ Tripo| [Tripo P2](https://docs.comfy.org/ru/tutorials/partner-nodes/tripo/tripo-
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/tutorials/partner-nodes/3d/overview.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/tutorials/partner-nodes/3d/overview)
 
-[WaveSpeed FlashVSR](https://docs.comfy.org/ru/tutorials/partner-nodes/wavespeed/wavespeed-flashvsr)[Hy3D 3.6](https://docs.comfy.org/ru/tutorials/partner-nodes/hy3d/hy3d-3-6)
+[WaveSpeed FlashVSR](https://docs.comfy.org/ru/tutorials/partner-nodes/wavespeed/wavespeed-flashvsr)[Hi3D 3.0](https://docs.comfy.org/ru/tutorials/partner-nodes/hi3d/hi3d-3-0)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/reve/reve-image/
 title: Reve Image in ComfyUI: Retired Partner Node Reference - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T14:35:07.419125+00:00
+fetched_at: 2026-12-20T13:06:57.147908+00:00
 ---
 
 # Reve Image in ComfyUI: Retired Partner Node Reference - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-19T14:35:07.419125+00:00
 > Source: https://docs.comfy.org/tutorials/partner-nodes/reve/reve-image/
 
 ## On this page
+
+Back to top
 
   * What Reve Image is good at
   * Example outputs
@@ -38,11 +40,7 @@ Reve is no longer available: the provider has discontinued the Reve service. The
 
 Reve is an image generation model available in ComfyUI through Partner Nodes. It supports text-to-image generation at up to **4K resolution** , image editing, and image remixing through three dedicated nodes.
 
-## 
-
-​
-
-What Reve Image is good at
+## What Reve Image is good at
 
   * **Up to 4K resolution** : Generates sharp, detailed images at high resolutions
   * **Built-in aesthetic training** : Produces results suited for fashion editorial, cinematic, and natural lighting styles
@@ -51,11 +49,7 @@ What Reve Image is good at
 
 
 
-## 
-
-​
-
-Example outputs
+## Example outputs
 
 Text-to-image generation with detailed aesthetics: ![Reve: Text to Image example](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_reve_image_create.png) Cinematic text-to-image work, here a fashion editorial portrait with dual-tone lighting: ![Fashion editorial portrait with dual-tone lighting](https://substack-post-media.s3.amazonaws.com/public/images/279c7067-7c65-4bb3-95ef-6d1ec934050b_2720x1536.png) 4K resolution output with fine detail preservation: ![Jaguar F-Type on a coastal trail at twilight](https://substack-post-media.s3.amazonaws.com/public/images/bf51794c-7044-4b1e-a5f1-1857ff78fb22_5440x3072.png) Image editing with text instructions: ![Reve: Image Edit example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_reve_image_edit.png) Image remixing, combining multiple reference images into a single output: ![Reve: Image Remix And Edit example](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_reve_image_remix.png)
 
@@ -86,11 +80,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-### 
-
-​
-
-Reve: Text to Image
+### Reve: Text to Image
 
 Input text prompts to generate high-quality images with detailed aesthetics and accurate text rendering. ![Reve: Text to Image workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/archived/api_reve_image_create-1.webp)
 
@@ -100,11 +90,7 @@ Download JSON or search “Reve: Text to Image” in Template Library
 
 **Example output** ![Reve: Text to Image example](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_reve_image_create.png)
 
-### 
-
-​
-
-Example outputs
+### Example outputs
 
 ![Fashion editorial portrait with dual-tone lighting](https://substack-post-media.s3.amazonaws.com/public/images/279c7067-7c65-4bb3-95ef-6d1ec934050b_2720x1536.png)
     
@@ -142,11 +128,7 @@ The following examples demonstrate 4K resolution output with fine detail preserv
     A minimalist wide shot of a vast white sand dune desert during golden hour. A white owl with its wings spread is in the foreground. Soft warm sunlight grazing the tops of the dunes, casting long shadows. Sparse, golden-brown desert shrubs are scattered across the ripples, with a prominent patch of dry, cracked, hexagonal mud in the bottom right foreground. In the far distance, a hazy, ethereal range of mountains rests against a pale, washed-out sky.
     
 
-### 
-
-​
-
-Reve: Image Edit
+### Reve: Image Edit
 
 Upload an image and provide text instructions to edit it. Generate a modified output image using Reve’s advanced editing model. ![Reve: Image Edit workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/archived/api_reve_image_edit-1.webp)
 
@@ -162,11 +144,7 @@ Download JSON or search “Reve: Image Edit” in Template Library
 
 ![Input image](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/woman_running_in_field.png)![Reve: Image Edit example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_reve_image_edit.png)
 
-### 
-
-​
-
-Example outputs
+### Example outputs
 
 ![Motion blur edit example](https://substack-post-media.s3.amazonaws.com/public/images/1842aadb-ae80-45e7-be65-c6cc8e7aaea5_1024x1024.png)
     
@@ -186,11 +164,7 @@ Example outputs
     Side profile shot of the subject, his hand is grabbing the sunglasses.
     
 
-### 
-
-​
-
-Reve: Image Remix And Edit
+### Reve: Image Remix And Edit
 
 Remix and edit images using Reve’s advanced model. Combine multiple reference images into a single output. ![Reve: Image Remix And Edit workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/archived/api_reve_image_remix-1.webp)
 
@@ -214,11 +188,7 @@ Download JSON or search “Reve: Image Remix And Edit” in Template Library
 
 **Example output** ![Reve: Image Remix And Edit example](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_reve_image_remix.png)
 
-### 
-
-​
-
-Example outputs
+### Example outputs
 
 ![Shadow transfer remix example](https://substack-post-media.s3.amazonaws.com/public/images/bc91f624-5d2f-47d9-8299-31e06e72fc59_1920x1080.png)
     
@@ -232,23 +202,15 @@ Example outputs
     Transfer the color grading and aesthetic from image 2 onto image 1.
     
 
-## 
+## Get started
 
-​
-
-Get started
-
-  1. **Update** ComfyUI to the latest version or visit [Comfy Cloud](https://cloud.comfy.org/?utm_source=docs).
+  1. **Update** ComfyUI to the latest version or visit [Comfy Cloud](https://cloud.comfy.org/?utm_source=comfy_docs&utm_medium=product&utm_campaign=reve-image).
   2. **Find** the Reve Image Create, Reve Image Remix, and Reve Image Edit nodes in the Node Library or Templates in the left sidebar.
   3. **Drop a node** on your canvas to begin.
 
 
 
-## 
-
-​
-
-Available nodes
+## Available nodes
 
 Node| Type| Description  
 ---|---|---  
@@ -262,26 +224,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/reve/reve-image.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/reve/reve-image)
 
-[Recraft Text to Image in ComfyUI: Images with Preset StylesPrevious](https://docs.comfy.org/tutorials/partner-nodes/recraft/recraft-text-to-image)[Runway Image Generation in ComfyUI: Text-to-Image and Reference ImagesNext](https://docs.comfy.org/tutorials/partner-nodes/runway/image-generation)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Recraft Text To Image](https://docs.comfy.org/tutorials/partner-nodes/recraft/recraft-text-to-image)[Image Generation](https://docs.comfy.org/tutorials/partner-nodes/runway/image-generation)

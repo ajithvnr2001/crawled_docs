@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/patina/material-generation/
 title: Patina Texture Nodes in ComfyUI: Tiling PBR Materials and Maps - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T17:17:32.523857+00:00
+fetched_at: 2026-12-20T13:06:57.598652+00:00
 ---
 
 # Patina Texture Nodes in ComfyUI: Tiling PBR Materials and Maps - ComfyUI
@@ -61,17 +61,9 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
+## Available workflows
 
-​
-
-Available workflows
-
-### 
-
-​
-
-Material Extract: photo to tiling material
+### Material Extract: photo to tiling material
 
 Point the node at a photo that already contains the material and the prompt says which surface to pull out and what structure to keep. The texture comes back seamless, so it repeats across a large surface without a visible border. ![Patina Material Extract workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_patina_material_extract-1.webp)
 
@@ -91,11 +83,7 @@ Load into the `LoadImage` node. A photo that already contains the material
 
 The photo does not have to be a flat crop: the node re-synthesises the layout, so a product shot works as long as the material itself repeats. `strength` (advanced, 0.6 in the template) sets how far the extracted texture may drift from the photo.
 
-### 
-
-​
-
-Material: text to material
+### Material: text to material
 
 Describe the surface and get a complete material back, with no source image at all. The prompt carries the whole result, so name the pattern and the finish rather than the object it belongs to. ![Patina text to material workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_patina_material_t2m-1.webp)
 
@@ -109,11 +97,7 @@ Download JSON or search “Patina: Text to Material” in Template Library
 
 Structured materials come out best: wood, stone, metal, fabric, plaster and ceramic tile. Adding “flat even lighting, no perspective” is what makes the result tile instead of reading as a photograph of a wall.
 
-### 
-
-​
-
-Material: image to material
+### Material: image to material
 
 Connect a surface photo and Patina redraws it as a tiling material, keeping the pattern from the image. `strength` decides how far it moves away from the photo: low keeps the original texture, high rewrites more of it. ![Patina image to material workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_patina_material_i2m-1.webp)
 
@@ -133,11 +117,7 @@ Load into the `LoadImage` node. A surface photo with a regular structure
 
 The optional `mask` input limits the redraw to a region, with white for regenerate and black for keep. A mask without an image raises an error.
 
-### 
-
-​
-
-PBR Maps: image to map set
+### PBR Maps: image to map set
 
 Derive the maps from an image that is already the material. Nothing is regenerated here: the maps describe exactly what the picture contains, so seams, perspective and lighting in the source stay in the result. ![Patina PBR Material Maps workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_patina_pbr_maps-1.webp)
 
@@ -157,11 +137,7 @@ Load into the `LoadImage` node. A flat, evenly lit surface or an existing baseco
 
 This node does not tile. Use it when you already have a seamless basecolor and want the rest of the set, and use Material or Material Extract when the result has to repeat. Inputs up to 2048 px are accepted; larger images are scaled down unless you turn off `auto_downscale`.
 
-## 
-
-​
-
-Node controls
+## Node controls
 
 Control| Values| Applies to| Effect  
 ---|---|---|---  
@@ -180,11 +156,7 @@ map toggles| `basecolor`, `normal`, `roughness`, `metalness`, `height`| all thre
   
 Outputs follow a fixed slot order. Material and Material Extract return `texture`, `basecolor`, `normal`, `roughness`, `metalness`, `height` and `expanded_prompt`. PBR Maps returns the five maps without a separate base texture. A map you switch off still outputs a black 1×1 placeholder in its slot.
 
-## 
-
-​
-
-Tips
+## Tips
 
   * **Name the surface, not the scene.** On a photo of a chair, “chair webbing fabric” extracts the woven straps and ignores the frame, the floor and the paddle in shot.
   * **Add structure when the pattern drifts.** On Extract, a clause like “keep the weave and the strap edges” stops the pattern from wandering between runs.
@@ -195,11 +167,7 @@ Tips
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version
   2. Go to Template Library, search for `Patina`

@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/video/wan/vace/
-title: ComfyUI Wan2.1 VACE Video Examples - ComfyUI
+title: Wan2.1 VACE in ComfyUI: Video Generation and Editing Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:34.657454+00:00
+fetched_at: 2026-12-20T13:06:52.314472+00:00
 ---
 
-# ComfyUI Wan2.1 VACE Video Examples - ComfyUI
+# Wan2.1 VACE in ComfyUI: Video Generation and Editing Workflows - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/wan/vace/
 
@@ -39,11 +39,11 @@ Back to top
 
 Wan2.1
 
-# ComfyUI Wan2.1 VACE Video Examples
+# Wan2.1 VACE in ComfyUI: Video Generation and Editing Workflows
 
 Copy pageCopy page
 
-This article introduces how to complete Wan VACE video generation examples in ComfyUI
+Run Wan2.1 VACE 14B in ComfyUI for text-to-video, reference-to-video, control video, inpainting, outpainting and first-last frame generation.
 
 Copy pageCopy page
 
@@ -167,7 +167,7 @@ Since the models used in the workflows covered in this document are consistent, 
 
 ### How to toggle Node Bypass Status
 
-When a node is set to Bypass status, data passing through the node will not be affected by the node and will be output directly. We often set nodes to Bypass status when we don’t need them. Here are three ways to toggle a node’s Bypass status: ![Toggle Bypass](https://mintcdn.com/dripart/qYv6P0RgI3co7-eH/images/interface/nodes/cancel-bypass.jpg?fit=max&auto=format&n=qYv6P0RgI3co7-eH&q=85&s=3a57352f6bc6f1c16ce0792d384d16fd)
+When a node is set to Bypass status, data passing through the node will not be affected by the node and will be output directly. We often set nodes to Bypass status when we don’t need them. Here are three ways to toggle a node’s Bypass status: ![Toggle Bypass](https://mintlify.s3.us-west-1.amazonaws.com/dripart/images/interface/nodes/cancel-bypass.jpg)
 
   1. After selecting the node, click the arrow in the indicator section of the selection toolbox to quickly toggle the node’s Bypass status
   2. After selecting the node, right-click the node and select `Mode` -> `Always` to switch to Always mode

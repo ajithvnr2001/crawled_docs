@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/openrouter/llm/
 title: OpenRouter LLM in ComfyUI: Many Models in One Node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T16:51:58.434030+00:00
+fetched_at: 2026-12-20T13:06:57.824040+00:00
 ---
 
 # OpenRouter LLM in ComfyUI: Many Models in One Node - ComfyUI
@@ -79,7 +79,6 @@ Model| Vision (max images)| Video| Extra options
 `z-ai/glm-5`| None| None| Reasoning effort  
 `moonshotai/kimi-k3`| 10| None| Reasoning effort  
 `moonshotai/kimi-k2.6`| 10| None| Reasoning effort  
-`moonshotai/kimi-k2-thinking`| None| None| Reasoning effort  
 `perplexity/sonar-pro`| None| None| Search context size  
 `perplexity/sonar-reasoning-pro`| None| None| Search context size, reasoning effort  
 `perplexity/sonar-deep-research`| None| None| Search context size, reasoning effort  

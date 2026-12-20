@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/video/minimax/minimax-h3-fastvideo/
-title: FastVideo FastH3: ComfyUI Workflow Examples - ComfyUI
+title: FastVideo FastH3 in ComfyUI: 8-Step MiniMax H3 Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T13:26:45.318683+00:00
+fetched_at: 2026-12-20T13:06:52.963778+00:00
 ---
 
-# FastVideo FastH3: ComfyUI Workflow Examples - ComfyUI
+# FastVideo FastH3 in ComfyUI: 8-Step MiniMax H3 Video - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/minimax/minimax-h3-fastvideo/
 
@@ -19,6 +19,9 @@ Back to top
   * FastH3 Image to Video
     * First/last-frame mode
     * Prompting tips
+  * FastH3 OmniRef Reference to Video
+    * Reference setup
+    * Prompting tips
   * Model downloads
     * Model storage
   * Workflow structure notes
@@ -27,46 +30,38 @@ Back to top
 
 MiniMax H3
 
-# FastVideo FastH3: ComfyUI Workflow Examples
+# FastVideo FastH3 in ComfyUI: 8-Step MiniMax H3 Video
 
 Copy pageCopy page
 
-FastVideo FastH3 generates MiniMax H3 video with synchronized audio in 8 sampling steps in ComfyUI, for text-to-video and first/last-frame workflows.
+FastVideo FastH3 generates MiniMax H3 video with synchronized audio in 8 steps in ComfyUI, for text-to-video, first/last-frame and reference workflows.
 
 Copy pageCopy page
 
 [FastVideo FastH3](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2) is a DMD2-distilled MiniMax H3 checkpoint from the FastVideo team that generates video with synchronized native audio in **8 sampling steps** instead of the base model’s full schedule. It reuses the H3 text encoder, video VAE, and audio VAE, so output matches the base model’s setup while sampling finishes in a fraction of the steps. The FastH3 preview work was developed in collaboration with Nuva Lab and the NVIDIA FastGen team; read the [FastH3 announcement](https://haoailab.com/blogs/fasth3-preview/) for distillation details. ComfyUI ships with the 8-step V2 checkpoint, repacked by Comfy-Org in the [FastVideo-FastH3-Comfy](https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy) repository. FastH3 trades some motion and audio fidelity for speed. Use it for drafts, iteration, and fast turnaround; use the base MiniMax H3 workflows when maximum quality matters.
 
-The distilled checkpoint supports text-to-video and first/last-frame image-to-video only. Ref2VA (multi-reference conditioning) was not distilled; use the base [MiniMax H3 workflows](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native) for reference-based generation.
+The 8-step V2 checkpoint covers text-to-video and first/last-frame image-to-video. Reference-to-video uses a separate checkpoint: FastVideo publishes FastH3 OmniRef, distilled for reference conditioning on the same 8-step schedule (described below).
 
-## 
+## Requirements
 
-​
-
-Requirements
-
-  * ComfyUI 0.36.0 or later
+  * ComfyUI 0.36.0 or later for text-to-video and image-to-video, and 0.43.0 or later for the OmniRef reference-to-video workflow
   * The MiniMax H3 text encoder and VAEs (shared with the base model, listed below)
 
 
 
-## 
-
-​
-
-FastH3 Text to Video
+## FastH3 Text to Video
 
 Generate synchronized video and audio from a text prompt in 8 steps.
+
+## Run on Comfy Cloud
+
+Open in Comfy Cloud
 
 ## Download Workflow
 
 Download JSON or search “FastVideo FastH3: Text to Video” in Template Library
 
-### 
-
-​
-
-Prompting tips
+### Prompting tips
 
   1. **Describe the whole scene** : State the overall scene first (location, character, what is happening), then break it into timed shots
   2. **Shots, camera, and audio** : Describe the shots, camera moves, and the accompanying audio (dialogue, SFX, music) in one prompt block
@@ -76,13 +71,13 @@ Prompting tips
 
 For prompt writing resources, see the [prompt guide](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide).
 
-## 
-
-​
-
-FastH3 Image to Video
+## FastH3 Image to Video
 
 Animate a still image with synchronized audio, with optional first/last-frame control.
+
+## Run on Comfy Cloud
+
+Open in Comfy Cloud
 
 ## Download Workflow
 
@@ -94,19 +89,11 @@ Download JSON or search “FastVideo FastH3: Image to Video” in Template Libra
 
 Example first frame for the Image to Video workflow
 
-### 
-
-​
-
-First/last-frame mode
+### First/last-frame mode
 
 Connect images to `first_frame` and/or `last_frame` on the `MiniMaxH3ImageToVideo` node to generate the motion between two keyframes. Leave both disconnected for text-to-video.
 
-### 
-
-​
-
-Prompting tips
+### Prompting tips
 
   1. **Describe the motion and audio** : With an image providing the look, the prompt should focus on motion, camera, and the accompanying audio
   2. **Duration** : The duration input snaps to the model’s 17-frame-per-block (17k+5) grid at 24fps
@@ -114,15 +101,50 @@ Prompting tips
 
 
 
-## 
+## FastH3 OmniRef Reference to Video
 
-​
+Reuse a character, product, or location from a reference image and still get generated motion and audio in 8 steps.
 
-Model downloads
+## Run on Comfy Cloud
 
-The diffusion model comes from the FastVideo repository; the text encoder and VAEs are shared with the base MiniMax H3 model.
+Open in Comfy Cloud
+
+## Download Workflow
+
+Download JSON or search “FastH3 OmniRef: Reference to Video” in Template Library
+
+**Input material** Upload this file to the matching `LoadImage` node, or use your own image:
+
+## yellow_plane_ref.png
+
+Example reference image for the OmniRef workflow
+
+### Reference setup
+
+  * **Reference images** : up to 9 slots. Address each one by tag in connection order (`<Picture 1>`, `<Picture 2>`, and so on) in the prompt. The example wires one image and uses it for both the subject and the setting
+  * **`ref_image_size`** : `match` downscales references to the output resolution and runs faster; `max` keeps up to a 2048px short edge for stronger identity fidelity, at the cost of speed
+  * **Duration** : the duration input snaps to the model’s 17-frame-per-block (17k+5) grid at 24fps, so 5 seconds becomes 124 frames
+  * **Required settings** : keep **Model Sparse Attention** on `vsa` with `keep_percent` 10, and **MiniMaxH3SigmaShift** at 12 for video and 3 for audio. The text-to-video recipe’s video shift of 10 does not apply to this checkpoint
+
+
+
+### Prompting tips
+
+  1. **Define the subjects first** : say which reference plays which role (`<Subject 1> is the plane in <Picture 1>: ...`), then describe the shot, the motion, and one line of dialogue
+  2. **Describe the audio with the picture** : dialogue, SFX, and music are generated alongside the video, so name the sounds you want in the prompt
+  3. **Scope** : this checkpoint is distilled for reference-to-video. Plain text-to-video runs but is not its strength; use the text-to-video or image-to-video workflows above for those
+
+
+
+## Model downloads
+
+The diffusion models come from the FastVideo repository: the 8-step V2 checkpoint for text-to-video and image-to-video, and the OmniRef checkpoint for reference-to-video. Load one at a time. The text encoder and VAEs are shared with the base MiniMax H3 model.
 
 ## Diffusion Model: fastvideo_fasth3_8step_v2_pruned_int8_convrot
+
+Place in `ComfyUI/models/diffusion_models/`
+
+## Diffusion Model: fasth3_omniref_8step_pruned_int8_convrot
 
 Place in `ComfyUI/models/diffusion_models/`
 
@@ -138,17 +160,14 @@ Place in `ComfyUI/models/vae/`
 
 Place in `ComfyUI/models/vae/`
 
-### 
-
-​
-
-Model storage
+### Model storage
     
     
     ComfyUI/
     ├── 📂 models/
     │   ├── 📂 diffusion_models/
-    │   │   └── fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors
+    │   │   ├── fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors
+    │   │   └── fasth3_omniref_8step_pruned_int8_convrot.safetensors
     │   ├── 📂 text_encoders/
     │   │   └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors
     │   └── 📂 vae/
@@ -156,18 +175,14 @@ Model storage
     │       └── minimax_h3_audio_vae_fp32.safetensors
     
 
-## 
+## Workflow structure notes
 
-​
-
-Workflow structure notes
-
-Both FastH3 workflows share these nodes with the base H3 setup, with distillation-specific settings:
+All three FastH3 workflows share these nodes with the base H3 setup, with distillation-specific settings:
 
   * **BlockSparseAttention** : Runs Video Sparse Attention (VSA) with `keep_percent` 10 starting at 20% of the schedule, reducing attention cost while preserving quality
-  * **MiniMaxH3SigmaShift** : Applies the H3 sigma shift (10 for video, 3 for audio) that matches the distilled schedule
+  * **MiniMaxH3SigmaShift** : Applies the H3 sigma shift that matches the distilled schedule: 10 for video on the 8-step V2 checkpoint, 12 on OmniRef, and 3 for audio in both
   * **ComfyMathExpression** : Converts the duration input into a valid frame `length` on the 17k+5 grid at 24fps
-  * **Sampler** : `res_multistep` sampler with the `simple` scheduler at 8 steps
+  * **Sampler** : `res_multistep` with the `simple` scheduler at 8 steps on the text-to-video and image-to-video workflows; the OmniRef workflow keeps 8 steps but selects `euler`
 
 The FastH3 weights include `to_gate_compress` gate layers, which VSA reads for its coarse branch. Base H3 checkpoints do not have them. To compare methods, set `method` to `sol-attn` on the **Model Sparse Attention** node and keep the same seed. `sol-attn` needs no matching weights and runs on any H3 checkpoint at the `tau` you set.
 

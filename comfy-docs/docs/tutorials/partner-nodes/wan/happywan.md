@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/partner-nodes/wan/happywan/
-title: HappyWan: 45-second multimodal AI video generation with native audio - ComfyUI
+title: HappyWan: 45-Second Video Generation With Native Audio - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:36.954417+00:00
+fetched_at: 2026-12-20T13:06:55.279911+00:00
 ---
 
-# HappyWan: 45-second multimodal AI video generation with native audio - ComfyUI
+# HappyWan: 45-Second Video Generation With Native Audio - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/partner-nodes/wan/happywan/
 
@@ -31,11 +31,11 @@ Back to top
 
 Wan
 
-# HappyWan: 45-second multimodal AI video generation with native audio
+# HappyWan: 45-Second Video Generation With Native Audio
 
 Copy pageCopy page
 
-HappyWan in ComfyUI: text, image and reference to video, video editing and video extension. Up to 45 seconds per render, up to 70 references, audio generated with the picture.
+HappyWan in ComfyUI: text, image and reference to video, editing and extension, up to 45 seconds per render and up to 70 references, with native audio.
 
 Copy pageCopy page
 
@@ -250,4 +250,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/wan/happywan.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/wan/happywan)
 
-[Vidu Q4 Preview](https://docs.comfy.org/tutorials/partner-nodes/vidu/vidu-q4-preview)[Wan3 0](https://docs.comfy.org/tutorials/partner-nodes/wan/wan3-0)
+[Viggle Remake](https://docs.comfy.org/tutorials/partner-nodes/viggle/viggle-remake)[Wan3 0](https://docs.comfy.org/tutorials/partner-nodes/wan/wan3-0)

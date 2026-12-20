@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan-dancer/
 title: Wan Dancer: Music to Dance Video Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:47.114487+00:00
+fetched_at: 2026-12-20T13:06:51.699200+00:00
 ---
 
 # Wan Dancer: Music to Dance Video Generation - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:47.114487+00:00
 > Source: https://docs.comfy.org/tutorials/video/wan/wan-dancer/
 
 ## On this page
+
+Back to top
 
   * Model Highlights
   * Workflow Overview
@@ -35,11 +37,7 @@ Copy pageCopy page
 
 Wan Dancer is an audio-driven dance video generation model built on the Wan 2.2 architecture. It uses a hierarchical framework with global and local expert models to generate coherent, expressive dance videos synchronized to input music. Given a reference image of a character and an audio track, Wan Dancer produces a dance video where the character performs movements that match the rhythm and style of the music. The global model captures overall dance structure and body coordination, while the local model refines fine-grained motion details for natural, high-quality output.
 
-## 
-
-​
-
-Model Highlights
+## Model Highlights
 
   * **Audio-driven dance generation** : Generates dance movements directly from music without manual keyframing or motion capture
   * **Hierarchical framework** : Two-stage architecture (global + local) for coherent body motion and detailed movement refinement
@@ -49,11 +47,7 @@ Model Highlights
 
 
 
-## 
-
-​
-
-Workflow Overview
+## Workflow Overview
 
 The Wan Dancer workflow takes two inputs: a reference image of the character and an audio file. It generates two video outputs: a global output preview showing the overall dance structure, and a final refined output with enhanced motion details.
 
@@ -80,17 +74,9 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
+## Wan Dancer Workflow
 
-​
-
-Wan Dancer Workflow
-
-### 
-
-​
-
-Wan Dancer: Music to Dance
+### Wan Dancer: Music to Dance
 
 Generate minute-scale coherent dance videos from music using a hierarchical Wan Dancer framework. Input a music file and reference image to produce synchronized dance videos. ![Wan Dancer: Music to Dance workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan_dancer-1.webp)
 
@@ -114,11 +100,7 @@ Download JSON or search “Wan Dancer” in Template Library
 
 ![blue_dancer.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/blue_dancer.png)
 
-### 
-
-​
-
-3\. Manually Download Models
+### 3\. Manually Download Models
 
 **Diffusion Models**
 
@@ -159,11 +141,7 @@ Download JSON or search “Wan Dancer” in Template Library
     │       └── Wan2_1_VAE_bf16.safetensors
     
 
-### 
-
-​
-
-4\. Workflow Instructions
+### 4\. Workflow Instructions
 
 Wan Dancer samples 149 frames at once and requires significant VRAM. The default workflow outputs a 5-second video. Make sure you have a GPU with sufficient VRAM before running this workflow.
 
@@ -185,11 +163,7 @@ Wan Dancer samples 149 frames at once and requires significant VRAM. The default
 
 
 
-### 
-
-​
-
-5\. Output
+### 5\. Output
 
 The workflow produces two video outputs:
 
@@ -198,11 +172,7 @@ The workflow produces two video outputs:
 
 Both outputs are saved automatically via the `SaveVideo` nodes.
 
-## 
-
-​
-
-Model Information
+## Model Information
 
 Wan Dancer is an open source model released under the Apache 2.0 license. The model weights are available on Hugging Face:
 
@@ -210,11 +180,7 @@ Wan Dancer is an open source model released under the Apache 2.0 license. The mo
 
 
 
-## 
-
-​
-
-Report Issues
+## Report Issues
 
 If you encounter runtime errors or unexpected behavior:
 
@@ -230,26 +196,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan-dancer.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan-dancer)
 
-[Wan2.2 Animate ComfyUI native workflowPrevious](https://docs.comfy.org/tutorials/video/wan/wan2-2-animate)[Wan2.2-S2V in ComfyUI: Audio-Driven Video GenerationNext](https://docs.comfy.org/tutorials/video/wan/wan2-2-s2v)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan2.2 Animate](https://docs.comfy.org/tutorials/video/wan/wan2-2-animate)[Wan2.2 S2V](https://docs.comfy.org/tutorials/video/wan/wan2-2-s2v)

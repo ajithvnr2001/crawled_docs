@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/video/wan/fun-control/
-title: ComfyUI Wan2.1 Fun Control Video Examples - ComfyUI
+title: Wan2.1 Fun Control in ComfyUI: Video From Canny, Depth and Pose - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:34.945229+00:00
+fetched_at: 2026-12-20T13:06:52.654223+00:00
 ---
 
-# ComfyUI Wan2.1 Fun Control Video Examples - ComfyUI
+# Wan2.1 Fun Control in ComfyUI: Video From Canny, Depth and Pose - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/wan/fun-control/
 
@@ -29,11 +29,11 @@ Back to top
 
 Wan2.1
 
-# ComfyUI Wan2.1 Fun Control Video Examples
+# Wan2.1 Fun Control in ComfyUI: Video From Canny, Depth and Pose
 
 Copy pageCopy page
 
-This guide demonstrates how to use Wan2.1 Fun Control in ComfyUI to generate videos with control videos
+Generate video from Canny edges, depth maps, OpenPose skeletons or trajectories with Wan2.1-Fun-Control, in 1.3B or 14B, native or custom-node workflows.
 
 Copy pageCopy page
 

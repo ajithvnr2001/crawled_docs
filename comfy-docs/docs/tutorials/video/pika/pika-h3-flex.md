@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/pika/pika-h3-flex/
 title: Pika H3 Flex ComfyUI Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T13:55:13.457204+00:00
+fetched_at: 2026-12-20T13:06:52.553500+00:00
 ---
 
 # Pika H3 Flex ComfyUI Workflows - ComfyUI
@@ -41,11 +41,7 @@ Copy pageCopy page
 
 The adapters are distributed under the [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE). Review its terms, including the territorial and commercial-use conditions, before using outputs commercially.
 
-## 
-
-​
-
-Key features
+## Key features
 
   * **Six steps, same territory** : a 5-second 1344x768 clip finishes in about a minute on a single card, instead of the 20 to 50 steps a non-distilled H3 run needs
   * **Native stereo audio** : dialogue, SFX, and music are generated in the same pass as the picture
@@ -55,33 +51,25 @@ Key features
 
 
 
-## 
-
-​
-
-Choosing a template Workflow
+## Choosing a template Workflow
 
 Three `video_pika_h3_flex_*` template Workflows are available in **Template Library** > **Video**. All three load the H3 base plus one adapter, and all three run Pika’s six-step sampling schedule.
 
 ## Text to Video
 
-Prompt only, no image input. ComfyUI **0.43.2+**.
+Prompt only, no image input. ComfyUI **0.44.0+**.
 
 ## Reference to Video
 
-Two or more image references drive identity, props, and scene. ComfyUI **0.30.0+**.
+Two or more image references drive identity, props, and scene. ComfyUI **0.44.0+**.
 
 ## First and Last Frame
 
-Two frames anchor the opening and the ending of the shot. ComfyUI **0.30.0+**.
+Two frames anchor the opening and the ending of the shot. ComfyUI **0.44.0+**.
 
 The three templates ship Pika’s published six-step schedule: `lcm` with `ManualSigmas` and CFG 1.0 through `BasicGuider`. Keep the sigma list and the adapter strength at 1.0, and do not stack a turbo or Lightning LoRA on top, because the adapter is already distilled to six steps and a second acceleration LoRA breaks the output.
 
-## 
-
-​
-
-Text to Video (T2V)
+## Text to Video (T2V)
 
 Generate a video with synchronized audio from a prompt alone.
 
@@ -93,11 +81,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Pika H3 Flex: Text to Video” in Template Library
 
-### 
-
-​
-
-Model downloads
+### Model downloads
 
 ## Diffusion Model: minimax_h3_fl2va_pruned_int8_convrot
 
@@ -119,11 +103,7 @@ Place in `ComfyUI/models/vae/`
 
 Place in `ComfyUI/models/vae/`
 
-## 
-
-​
-
-Reference to Video (Ref2VA)
+## Reference to Video (Ref2VA)
 
 Generate a video with synchronized audio from reference images. The references carry identity, costume, object shape, and environment, while the prompt carries the action and the shot.
 
@@ -143,11 +123,7 @@ Reference 1 in the template. Replace it with your own subject.
 
 Reference 2 in the template. Replace it with a second subject or a scene.
 
-### 
-
-​
-
-Model downloads
+### Model downloads
 
 ## Diffusion Model: minimax_h3_ref2va_pruned_int8_convrot
 
@@ -169,11 +145,7 @@ Place in `ComfyUI/models/vae/`
 
 Place in `ComfyUI/models/vae/`
 
-## 
-
-​
-
-First and Last Frame (FL2VA)
+## First and Last Frame (FL2VA)
 
 Animate between two still frames. The first image opens the shot, the second closes it, and the prompt describes the path between them.
 
@@ -193,11 +165,7 @@ First frame of the shot.
 
 Last frame of the shot.
 
-### 
-
-​
-
-Model downloads
+### Model downloads
 
 ## Diffusion Model: minimax_h3_fl2va_pruned_int8_convrot
 
@@ -219,11 +187,7 @@ Place in `ComfyUI/models/vae/`
 
 Place in `ComfyUI/models/vae/`
 
-## 
-
-​
-
-Model storage
+## Model storage
 
 All three templates expect this layout. The H3 base files are shared with the existing MiniMax H3 templates; the only new files are the two adapters.
     
@@ -243,11 +207,7 @@ All three templates expect this layout. The H3 base files are shared with the ex
     │       └── minimax_h3_audio_vae_fp32.safetensors
     
 
-## 
-
-​
-
-Prompting
+## Prompting
 
 Prompts follow the same structure as the rest of H3. For T2V and FL2VA, describe the style, then each shot with its camera move, then the two sound fields. For Ref2VA, use the full-reference form with `subject_definitions`, `summary`, `retention_analysis`, `detailed_description`, `overall_soundscape`, and `non_diegetic_music`, and label each reference as `<Subject 1>`, `<Picture 1>`, `<Video 1>`, or `<Audio 1>`. Read [Prompt guide](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide) for the full syntax, including camera vocabulary and dialogue tags. Practical notes from testing the released adapters:
 
@@ -258,11 +218,7 @@ Prompts follow the same structure as the rest of H3. For T2V and FL2VA, describe
 
 
 
-## 
-
-​
-
-FAQ
+## FAQ
 
 Can I use these adapters with the existing MiniMax H3 templates?
 

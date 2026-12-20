@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v6/
 title: PixVerse V6 and V6 Max in ComfyUI: Video Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:04:02.456510+00:00
+fetched_at: 2026-12-20T13:06:57.676615+00:00
 ---
 
 # PixVerse V6 and V6 Max in ComfyUI: Video Workflows - ComfyUI
@@ -62,17 +62,9 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
+## Available workflows
 
-​
-
-Available workflows
-
-### 
-
-​
-
-Text to Video
+### Text to Video
 
 Describe the shot and the model renders one clip, with native audio if you leave it enabled. This is the mode with no input files at all. ![PixVerse V6: Text to Video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pixverse6_t2v-1.webp)
 
@@ -92,11 +84,7 @@ Download JSON or search “PixVerse 6.0: Text to Video” in Template Library
 
 
 
-### 
-
-​
-
-Text to Video with V6 Max
+### Text to Video with V6 Max
 
 The same text to video workflow on the higher-fidelity tier. V6 Max has no style presets, so the look comes from the prompt and the negative prompt. ![PixVerse V6 Max: Text to Video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pixverse_v6_max_t2v-1.webp)
 
@@ -108,11 +96,7 @@ Open in Comfy Cloud
 
 Download JSON or search “PixVerse V6 Max: Text to Video” in Template Library
 
-### 
-
-​
-
-Image to Video
+### Image to Video
 
 Animate a still image. The output keeps the aspect ratio of the input, so the frame shape is decided by the image rather than by a ratio setting. ![PixVerse V6: Image to Video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pixverse6_i2v-1.webp)
 
@@ -130,11 +114,7 @@ Download JSON or search “PixVerse 6.0: Image to Video” in Template Library
 
 Load into the `LoadImage` node
 
-### 
-
-​
-
-Image to Video with V6 Max
+### Image to Video with V6 Max
 
 The image to video workflow on the V6 Max tier. Multi-shot cutting is not exposed on this variant, so it produces one continuous take. ![PixVerse V6 Max: Image to Video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pixverse_v6_max_i2v-1.webp)
 
@@ -152,11 +132,7 @@ Download JSON or search “PixVerse V6 Max: Image to Video” in Template Librar
 
 Load into the `LoadImage` node
 
-### 
-
-​
-
-Reference to Video (Fusion)
+### Reference to Video (Fusion)
 
 Place your own subjects into your own scene. Connect images as subjects or backgrounds and refer to each one by its slot name in the prompt, for example `@Subject1 walks through @Background1`. Fusion runs on PixVerse V6 only. Connecting a reference video switches the node to Omni mode: the output length then matches the longest reference video, and the video can also lend motion, framing, or style. ![PixVerse V6: Reference to Video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pixverse6_r2v-1.webp)
 
@@ -178,11 +154,7 @@ Load into a `LoadImage` node as a subject
 
 Load into a `LoadImage` node as a background
 
-## 
-
-​
-
-Node controls
+## Node controls
 
 Control| Values| Applies to| Effect  
 ---|---|---|---  
@@ -202,11 +174,7 @@ Control| Values| Applies to| Effect
   
 Fusion accepts up to 7 reference images when no reference video is connected and up to 10 with one connected. Image to video keeps the aspect ratio of the input image, so `aspect_ratio` is not offered there.
 
-## 
-
-​
-
-Prompting tips
+## Prompting tips
 
   * **Write the shot, not the mood.** One paragraph with subject, action, camera move, and light gives the model something to render: `low-angle tracking shot, a courier runs past neon signs, cool blue grade`. A list of adjectives alone usually drifts.
   * **Describe audio when you keep it on.** Footsteps, impacts, ambience, and a music style all land in the generated track. Turn `generate_audio` off when you plan to add your own sound.
@@ -217,11 +185,7 @@ Prompting tips
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version
   2. Go to Template Library, search for `PixVerse`
@@ -234,4 +198,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/pixverse/pixverse-v6.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/pixverse/pixverse-v6)
 
-[PixVerse Video](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-video)[Pruna P-Video-2](https://docs.comfy.org/tutorials/partner-nodes/pruna/p-video-2)
+[PixVerse V7](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v7)[PixVerse Video](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-video)

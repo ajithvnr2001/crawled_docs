@@ -3,8 +3,5 @@
   "file": "tutorials/video/wan/wan-dancer.md",
   "title": "Wan Dancer: Music to Dance Video Generation - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:51:47.114779+00:00",
-  "html_len": 519241,
-  "md_len": 9902,
-  "depth": 0
+  "fetched_at": "2026-12-20T13:06:51.700000+00:00"
 }

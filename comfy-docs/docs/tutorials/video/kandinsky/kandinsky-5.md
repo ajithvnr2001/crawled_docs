@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/kandinsky/kandinsky-5/
 title: Kandinsky 5.0 in ComfyUI: Text-to-Video and Image-to-Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:42.780851+00:00
+fetched_at: 2026-12-20T13:06:53.289271+00:00
 ---
 
 # Kandinsky 5.0 in ComfyUI: Text-to-Video and Image-to-Video - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:42.780851+00:00
 > Source: https://docs.comfy.org/tutorials/video/kandinsky/kandinsky-5/
 
 ## On this page
+
+Back to top
 
   * Overview
   * Model variants
@@ -58,11 +60,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Overview
+## Overview
 
 Kandinsky 5.0 uses a latent diffusion pipeline with Flow Matching and features:
 
@@ -79,11 +77,7 @@ The model family includes multiple variants optimized for different use cases:
 
 All models are available in 5-second and 10-second video generation versions.
 
-## 
-
-​
-
-Model variants
+## Model variants
 
 Model| Video Duration| NFE| Latency (H100)  
 ---|---|---|---  
@@ -92,17 +86,9 @@ Kandinsky 5.0 T2V Lite no-CFG| 5s / 10s| 50| 77s / 124s
 Kandinsky 5.0 T2V Lite distill| 5s / 10s| 16| 35s / 61s  
 Kandinsky 5.0 I2V Lite| 5s| 100| 673s  
   
-## 
+## Text-to-Video workflow
 
-​
-
-Text-to-Video workflow
-
-### 
-
-​
-
-Kandinsky 5.0 Video Lite Text to Video
+### Kandinsky 5.0 Video Lite Text to Video
 
 A lightweight 2B model that generates videos from English and Russian prompts with high visual quality. ![Kandinsky 5.0 Video Lite Text to Video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_kandinsky5_t2v-1.webp)
 
@@ -114,11 +100,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Kandinsky 5.0 Video Lite Text to Video” in Template Library
 
-### 
-
-​
-
-2\. Manually download models
+### 2\. Manually download models
 
 **Text Encoders**
 
@@ -154,17 +136,9 @@ HunyuanVideo 3D VAE. Place in `ComfyUI/models/vae/`
     │          └── hunyuan_video_vae_bf16.safetensors
     
 
-## 
+## Image-to-Video workflow
 
-​
-
-Image-to-Video workflow
-
-### 
-
-​
-
-Kandinsky 5.0 Video Lite Image to Video
+### Kandinsky 5.0 Video Lite Image to Video
 
 A lightweight 2B model that generates videos from English and Russian prompts with high visual quality. ![Kandinsky 5.0 Video Lite Image to Video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_kandinsky5_i2v-1.webp)
 
@@ -184,11 +158,7 @@ Download JSON or search “Kandinsky 5.0 Video Lite Image to Video” in Templat
 
 ![crystal_flower.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/crystal_flower.png)
 
-### 
-
-​
-
-2\. Manually download models
+### 2\. Manually download models
 
 **Text Encoders**
 
@@ -224,11 +194,7 @@ HunyuanVideo 3D VAE. Place in `ComfyUI/models/vae/`
     │          └── hunyuan_video_vae_bf16.safetensors
     
 
-## 
-
-​
-
-Resources
+## Resources
 
   * [HuggingFace Model Collection](https://huggingface.co/collections/kandinskylab/kandinsky-50-video-lite)
   * [GitHub Repository](https://github.com/ai-forever/Kandinsky-5)
@@ -243,26 +209,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/kandinsky/kandinsky-5.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/kandinsky/kandinsky-5)
 
-[Cosmos Predict2 Video2World in ComfyUI: Image to Video GenerationPrevious](https://docs.comfy.org/tutorials/video/cosmos/cosmos-predict2-video2world)[ComfyUI SCAIL-2 Character Replacement Workflow TutorialNext](https://docs.comfy.org/tutorials/video/zai/scail2)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[FastPAN2](https://docs.comfy.org/tutorials/video/pan2/fastpan2)[SCAIL-2](https://docs.comfy.org/tutorials/video/zai/scail2)

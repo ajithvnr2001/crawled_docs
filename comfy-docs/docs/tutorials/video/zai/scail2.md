@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/zai/scail2/
 title: SCAIL-2 in ComfyUI: Character Animation and Replacement - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:55.677110+00:00
+fetched_at: 2026-12-20T13:06:50.750244+00:00
 ---
 
 # SCAIL-2 in ComfyUI: Character Animation and Replacement - ComfyUI

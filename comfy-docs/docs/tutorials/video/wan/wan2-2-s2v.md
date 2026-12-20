@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan2-2-s2v/
 title: Wan2.2-S2V in ComfyUI: Audio-Driven Video Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:48.450177+00:00
+fetched_at: 2026-12-20T13:06:51.073208+00:00
 ---
 
 # Wan2.2-S2V in ComfyUI: Audio-Driven Video Generation - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:48.450177+00:00
 > Source: https://docs.comfy.org/tutorials/video/wan/wan2-2-s2v/
 
 ## On this page
+
+Back to top
 
   * Wan2.2 S2V ComfyUI Native Workflow
     * Wan2.2-S2V Audio-Driven Video Generation
@@ -41,11 +43,7 @@ We’re excited to announce that Wan2.2-S2V, the advanced audio-driven video gen
 
 Wan2.2 S2V Code: [GitHub](https://github.com/aigc-apps/VideoX-Fun) Wan2.2 S2V Model: [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-S2V-14B)
 
-## 
-
-​
-
-Wan2.2 S2V ComfyUI Native Workflow
+## Wan2.2 S2V ComfyUI Native Workflow
 
   * Local users
 
@@ -70,11 +68,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-### 
-
-​
-
-Wan2.2-S2V Audio-Driven Video Generation
+### Wan2.2-S2V Audio-Driven Video Generation
 
 Transform static images and audio into dynamic videos with perfect synchronization and minute-level generation. ![Wan2.2-S2V Audio-Driven Video Generation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_s2v-1.webp)
 
@@ -98,11 +92,7 @@ Download JSON or search “Wan2.2 S2V” in Template Library
 
 ![video_wan2_2_14B_s2v_reference_image.jpg](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/video_wan2_2_14B_s2v_reference_image.jpg)
 
-### 
-
-​
-
-2\. Model Links
+### 2\. Model Links
 
 You can find the models in [our repo](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged) **diffusion_models**
 
@@ -146,25 +136,13 @@ FP8 scaled text encoder. Place in `ComfyUI/models/text_encoders/`
     │       └── wan_2.1_vae.safetensors
     
 
-### 
-
-​
-
-3\. Workflow Instructions
+### 3\. Workflow Instructions
 
 ![Workflow Instructions](https://mintcdn.com/dripart/ht3vzHrjy1qaRsl9/images/tutorial/video/wan/wan_2.2_14b_s2v.jpg?fit=max&auto=format&n=ht3vzHrjy1qaRsl9&q=85&s=295f87179e12d937cbfbcc3e21d474c0)
 
-#### 
+#### 3.1 About Lightning LoRA
 
-​
-
-3.1 About Lightning LoRA
-
-#### 
-
-​
-
-3.2 About fp8_scaled and bf16 Models
+#### 3.2 About fp8_scaled and bf16 Models
 
 You can find both models [here](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/tree/main/split_files/diffusion_models):
 
@@ -178,11 +156,7 @@ BF16 diffusion model
 
 This template uses `wan2.2_s2v_14B_fp8_scaled.safetensors`, which requires less VRAM. But you can try `wan2.2_s2v_14B_bf16.safetensors` to reduce quality degradation.
 
-#### 
-
-​
-
-3.3 Step-by-Step Operation Instructions
+#### 3.3 Step-by-Step Operation Instructions
 
 **Step 1: Load Models**
 
@@ -218,26 +192,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan2-2-s2v.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan2-2-s2v)
 
-[Wan Dancer: Music to Dance Video GenerationPrevious](https://docs.comfy.org/tutorials/video/wan/wan-dancer)[Wan2.2 Fun InP in ComfyUI: Start and End Frame VideoNext](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-inp)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan Dancer](https://docs.comfy.org/tutorials/video/wan/wan-dancer)[Wan2.2 Fun Inp](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-inp)

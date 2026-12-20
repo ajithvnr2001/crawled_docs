@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan-animate-2/
 title: Wan Animate 2: Motion Transfer - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:45.891642+00:00
+fetched_at: 2026-12-20T13:06:51.996429+00:00
 ---
 
 # Wan Animate 2: Motion Transfer - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:45.891642+00:00
 > Source: https://docs.comfy.org/tutorials/video/wan/wan-animate-2/
 
 ## On this page
+
+Back to top
 
   * Model Highlights
   * Wan Animate 2 workflow
@@ -54,11 +56,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Model Highlights
+## Model Highlights
 
   * **Direct motion transfer** : Animates a still character from a driving video without pose extraction or skeleton preprocessing
   * **Identity preservation** : Keeps the reference character’s identity, appearance, and details intact
@@ -68,11 +66,7 @@ Model Highlights
 
 
 
-## 
-
-​
-
-Wan Animate 2 workflow
+## Wan Animate 2 workflow
 
 Animate a still character using a driving video, transferring motion directly from video frames. The output preserves the reference character’s identity while generating a fresh background and camera movement from your text prompt.
 
@@ -94,11 +88,7 @@ Download JSON or search “Wan Animate 2” in Template Library
 
 `LoadVideo` node: street_dance_drive.mp4 (the motion source)
 
-### 
-
-​
-
-Model downloads
+### Model downloads
 
 This workflow uses the `wan_animate_2_int8_convrot.safetensors` diffusion model. The repository also ships BF16 and distilled variants; if you want to use those instead, change the model selection in the `UNETLoader` node. All files are available in the [Comfy-Org/Wan-Animate-2](https://huggingface.co/Comfy-Org/Wan-Animate-2) repository:
 
@@ -154,11 +144,7 @@ Place the files in the following directories:
     │       └── Wan2_1_VAE_bf16.safetensors
     
 
-### 
-
-​
-
-Workflow instructions
+### Workflow instructions
 
   1. Make sure all the models are loaded correctly
   2. Upload the reference image: the character in this image is the target character to animate
@@ -168,11 +154,7 @@ Workflow instructions
 
 
 
-### 
-
-​
-
-Extending to longer videos
+### Extending to longer videos
 
 Longer videos are handled inside the workflow: the `Motion Transfer (Wan Animate 2)` subgraph loops (`StartLoop` / `EndLoop`) and keeps generating until it has covered the whole driving video, so one subgraph is all you need. Nothing has to be duplicated or rewired. One loop iteration generates 81 frames, about 3.4 seconds at 24 fps. That is the `Int (fragment_length)` value inside the subgraph. You can raise it, but it has to stay a legal Wan length: 81, 85, 89, and so on, which is `4n + 1`. The loop math reads the driving video’s frame count, works out how many continuations are needed, and the tail is trimmed so the output has exactly as many frames as the driving video. Each continuation repeats the previous segment’s last frame and that duplicate is removed, so every extra segment adds `fragment_length - 1` new frames. Looping uses the core loop nodes, so the workflow needs ComfyUI 0.36.0 or newer. The `Video Stitch` subgraph is the comparison preview: it places the generated video next to the driving video. It is not part of the extension path.
 
@@ -182,26 +164,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan-animate-2.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan-animate-2)
 
-[LTX-2.5 DFR in ComfyUI: Image to Video with AudioPrevious](https://docs.comfy.org/tutorials/video/ltx/ltx-2-5-dfr)[Wan2.2 Video Generation ComfyUI Official Native Workflow ExampleNext](https://docs.comfy.org/tutorials/video/wan/wan2_2)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[LTX-0.9.5](https://docs.comfy.org/tutorials/video/ltxv)[Wan2.2](https://docs.comfy.org/tutorials/video/wan/wan2_2)

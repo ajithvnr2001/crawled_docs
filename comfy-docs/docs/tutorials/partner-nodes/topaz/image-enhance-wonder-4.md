@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/topaz/image-enhance-wonder-4/
 title: Topaz Image Enhance Wonder 4 in ComfyUI: Image Upscaling - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:55.862161+00:00
+fetched_at: 2026-12-20T13:06:56.503997+00:00
 ---
 
 # Topaz Image Enhance Wonder 4 in ComfyUI: Image Upscaling - ComfyUI

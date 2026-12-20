@@ -1,15 +1,17 @@
 ---
 url: https://docs.comfy.org/tutorials/video/wan/wan-causal-forcing/
-title: Causal Forcing I2V ComfyUI Workflow Example - ComfyUI
+title: Causal Forcing in ComfyUI: Wan2.1 Image-to-Video in 1 to 4 Steps - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:46.563038+00:00
+fetched_at: 2026-12-20T13:06:51.779030+00:00
 ---
 
-# Causal Forcing I2V ComfyUI Workflow Example - ComfyUI
+# Causal Forcing in ComfyUI: Wan2.1 Image-to-Video in 1 to 4 Steps - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/wan/wan-causal-forcing/
 
 ## On this page
+
+Back to top
 
   * How it works
     * Causal Forcing vs Causal Forcing++
@@ -26,11 +28,11 @@ fetched_at: 2026-10-17T10:51:46.563038+00:00
 
 Wan2.1
 
-# Causal Forcing I2V ComfyUI Workflow Example
+# Causal Forcing in ComfyUI: Wan2.1 Image-to-Video in 1 to 4 Steps
 
 Copy pageCopy page
 
-Generate videos from images using Causal Forcing or Causal Forcing++ with Wan2.1. Achieves smooth, temporally consistent video in as few as 1 inference step.
+Generate temporally consistent video from a single image in ComfyUI with Causal Forcing or Causal Forcing++ on Wan2.1, using as few as 1 to 4 steps.
 
 Copy pageCopy page
 
@@ -73,11 +75,7 @@ Download JSON or search “Causal Forcing” in Template Library
 
 Input image for the first frame. Download and use this image, or replace with your own.
 
-## 
-
-​
-
-How it works
+## How it works
 
 Unlike standard video generation which processes all frames in parallel, Causal Forcing treats video generation as a **sequential process** :
 
@@ -92,28 +90,16 @@ This recurrent approach creates **strong temporal consistency** : each frame nat
 
 This workflow uses a Subgraph node for modular processing. Check out the Subgraph documentation to learn how to customize and extend the workflow.
 
-### 
-
-​
-
-Causal Forcing vs Causal Forcing++
+### Causal Forcing vs Causal Forcing++
 
 Mode| Description  
 ---|---  
 **Causal Forcing**|  Standard recurrent conditioning. Good quality with 2–4 steps.  
 **Causal Forcing++**|  Enhanced mode that applies additional conditioning for better temporal coherence. Works well with just 1–2 steps.  
   
-## 
+## Using the workflow
 
-​
-
-Using the workflow
-
-### 
-
-​
-
-Inputs
+### Inputs
 
 The workflow accepts a single input image (the first frame) and a text prompt describing the desired video content (optional).
 
@@ -123,19 +109,11 @@ Setting| Description
 **positive_prompt** (optional)| A text description of the desired video content. Leave empty for no conditioning.  
 **duration** (optional)| The number of frames to generate. Default: number of frames in the model’s expected output.  
   
-### 
-
-​
-
-WAN I2V subgraph parameters
+### WAN I2V subgraph parameters
 
 These are exposed as controls on the blueprint subgraph node: | Parameter | Default | Description | ||---|---|---| | `unet_name` | - | The Wan2.1 I2V model checkpoint to use | | `clip_name` | - | The CLIP / text encoder model for the prompt | | `vae_name` | - | The VAE model for encoding/decoding | | `width` | - | Output video width | | `height` | - | Output video height | | `noise_seed` | - | Seed for reproducibility |
 
-## 
-
-​
-
-Steps to run
+## Steps to run
 
   1. **Load an image** : use the **LoadImage** node to load your starting frame
   2. **Write a prompt** (optional): describe the desired video content
@@ -146,19 +124,11 @@ Steps to run
 
 
 
-## 
-
-​
-
-Model downloads
+## Model downloads
 
 Download the Wan2.1 I2V model and required files. Place them in the corresponding `models/` subdirectories.
 
-### 
-
-​
-
-Wan2.1 I2V
+### Wan2.1 I2V
 
 ## Wan2.1 I2V 14B
 
@@ -168,11 +138,7 @@ wan2.1_i2v_480p_14B_fp16.safetensors - Wan2.1 I2V 14B checkpoint
 
 wan2.1_t2v_1.3B_fp16.safetensors - Wan2.1 1.3B checkpoint (8GB VRAM minimum)
 
-### 
-
-​
-
-CLIP and VAE
+### CLIP and VAE
 
 ## CLIP (google-bert)
 
@@ -182,11 +148,7 @@ google-bert/bert-base-uncased - CLIP text encoder
 
 Wan2.1_VAE_bf16.safetensors - Wan2.1 VAE
 
-### 
-
-​
-
-Model storage location
+### Model storage location
     
     
     📂 ComfyUI/
@@ -205,26 +167,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan-causal-forcing.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan-causal-forcing)
 
-[ComfyUI Wan2.1 Video ExamplesPrevious](https://docs.comfy.org/tutorials/video/wan/wan-video)[ComfyUI Wan2.1 VACE Video ExamplesNext](https://docs.comfy.org/tutorials/video/wan/vace)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[InfiniteTalk](https://docs.comfy.org/tutorials/video/wan/wan-infinitetalk)[Wan2.1 VACE](https://docs.comfy.org/tutorials/video/wan/vace)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/void-video-inpainting/
 title: VOID: Video Inpainting in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:55.519957+00:00
+fetched_at: 2026-12-20T13:06:53.784111+00:00
 ---
 
 # VOID: Video Inpainting in ComfyUI - ComfyUI
@@ -175,4 +175,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/utility/void-video-inpainting.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/utility/void-video-inpainting)
 
-[Frame interpolation](https://docs.comfy.org/tutorials/utility/frame-interpolation)[Overview](https://docs.comfy.org/cloud-nodes/overview)
+[Frame interpolation](https://docs.comfy.org/tutorials/utility/frame-interpolation)[Overview](https://docs.comfy.org/tutorials/partner-nodes/overview)

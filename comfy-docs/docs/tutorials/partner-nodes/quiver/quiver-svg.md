@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/quiver/quiver-svg/
 title: Quiver SVG in ComfyUI: Text-to-SVG and Image-to-SVG - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.979719+00:00
+fetched_at: 2026-12-20T13:06:57.281868+00:00
 ---
 
 # Quiver SVG in ComfyUI: Text-to-SVG and Image-to-SVG - ComfyUI

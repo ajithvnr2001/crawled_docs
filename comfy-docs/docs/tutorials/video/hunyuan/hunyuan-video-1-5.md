@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video-1-5/
 title: HunyuanVideo 1.5 in ComfyUI: T2V and I2V on Consumer GPUs - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T14:35:07.213749+00:00
+fetched_at: 2026-12-20T13:06:53.471105+00:00
 ---
 
 # HunyuanVideo 1.5 in ComfyUI: T2V and I2V on Consumer GPUs - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-19T14:35:07.213749+00:00
 > Source: https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video-1-5/
 
 ## On this page
+
+Back to top
 
   * Model highlights
   * Common models for all workflows
@@ -61,11 +63,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Model highlights
+## Model highlights
 
   * **Compact powerhouse** : Delivers SOTA performance comparable to larger models while running on consumer hardware.
   * **Versatile generation** : Supports high-quality Text-to-Video and Image-to-Video (5-10s) with exceptional consistency.
@@ -75,11 +73,7 @@ Model highlights
 
 
 
-## 
-
-​
-
-Common models for all workflows
+## Common models for all workflows
 
 The following models are used in both Text-to-Video and Image-to-Video workflows. Download and save them to the specified directories:
 
@@ -95,11 +89,7 @@ byt5_small_glyphxl_fp16.safetensors — save to `ComfyUI/models/text_encoders/`
 
 hunyuanvideo15_vae_fp16.safetensors — save to `ComfyUI/models/vae/`
 
-#### 
-
-​
-
-Storage
+#### Storage
     
     
     ComfyUI/
@@ -111,11 +101,7 @@ Storage
     │       └── hunyuanvideo15_vae_fp16.safetensors
     
 
-## 
-
-​
-
-Hunyuan Video 1.5 Text-to-Video Workflow
+## Hunyuan Video 1.5 Text-to-Video Workflow
 
 HunyuanVideo 1.5 Text-to-Video generates 5-10 second videos from natural language descriptions with enhanced quality and reduced VRAM requirements. ![ComfyUI Workflow - Hunyuan Video 1.5 T2V](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_hunyuan_video_1.5_720p_t2v-1.webp)
 
@@ -127,21 +113,13 @@ Open in Comfy Cloud
 
 Download JSON or search “Hunyuan Video 1.5 T2V” in Template Library
 
-### 
-
-​
-
-Model downloads
+### Model downloads
 
 ## Download T2V Diffusion Model
 
 hunyuanvideo1.5_720p_t2v_fp16.safetensors — save to `ComfyUI/models/diffusion_models/`
 
-#### 
-
-​
-
-Model storage
+#### Model storage
     
     
     ComfyUI/
@@ -155,11 +133,7 @@ Model storage
     │       └── hunyuanvideo1.5_720p_t2v_fp16.safetensors     // T2V model
     
 
-### 
-
-​
-
-Steps to run the workflow
+### Steps to run the workflow
 
   1. Ensure the `DualCLIPLoader` node has loaded these models: 
      * clip_name1: `qwen_2.5_vl_7b_fp8_scaled.safetensors`
@@ -172,11 +146,7 @@ Steps to run the workflow
 
 The workflow includes a super-resolution upscaler node. When enabled, it uses `hunyuanvideo1.5_1080p_sr_distilled_fp16.safetensors` to upscale the output to 1080p.
 
-## 
-
-​
-
-Hunyuan Video 1.5 Image-to-Video Workflow
+## Hunyuan Video 1.5 Image-to-Video Workflow
 
 HunyuanVideo 1.5 Image-to-Video transforms static images into smooth, high-quality videos with improved consistency and motion dynamics. ![ComfyUI Workflow - Hunyuan Video 1.5 I2V](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_hunyuan_video_1.5_720p_i2v-1.webp)
 
@@ -194,11 +164,7 @@ Download JSON or search “Hunyuan Video 1.5 I2V” in Template Library
 
 Download the default input image, or use your own image as the starting frame.
 
-### 
-
-​
-
-Model downloads
+### Model downloads
 
 ## Download CLIP Vision
 
@@ -208,11 +174,7 @@ sigclip_vision_patch14_384.safetensors — save to `ComfyUI/models/clip_vision/`
 
 hunyuanvideo1.5_720p_i2v_fp16.safetensors — save to `ComfyUI/models/diffusion_models/`
 
-#### 
-
-​
-
-Model storage
+#### Model storage
     
     
     ComfyUI/
@@ -228,11 +190,7 @@ Model storage
     │       └── hunyuanvideo1.5_720p_i2v_fp16.safetensors       // I2V model
     
 
-### 
-
-​
-
-Steps to run the workflow
+### Steps to run the workflow
 
   1. Ensure the `DualCLIPLoader` node has loaded these models: 
      * clip_name1: `qwen_2.5_vl_7b_fp8_scaled.safetensors`
@@ -244,11 +202,7 @@ Steps to run the workflow
 
 
 
-## 
-
-​
-
-Super-resolution upscaler
+## Super-resolution upscaler
 
 Both workflows include a super-resolution node that can upscale the output video from 720p to 1080p. This optional upscaler uses a distilled model for efficient high-resolution output.
 
@@ -280,26 +234,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/hunyuan/hunyuan-video-1-5.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/hunyuan/hunyuan-video-1-5)
 
-[ComfyUI Hunyuan Video ExamplesPrevious](https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video)[Cosmos Predict2 Video2World in ComfyUI: Image to Video GenerationNext](https://docs.comfy.org/tutorials/video/cosmos/cosmos-predict2-video2world)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Hunyuan Video](https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video)[Cosmos-Predict2](https://docs.comfy.org/tutorials/video/cosmos/cosmos-predict2-video2world)

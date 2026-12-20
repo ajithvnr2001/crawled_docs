@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-video/
 title: PixVerse Video in ComfyUI: Text-to-Video and Image-to-Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:36.150283+00:00
+fetched_at: 2026-12-20T13:06:57.220335+00:00
 ---
 
 # PixVerse Video in ComfyUI: Text-to-Video and Image-to-Video - ComfyUI
@@ -110,4 +110,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/pixverse/pixverse-video.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/pixverse/pixverse-video)
 
-[PixVerse AI](https://docs.comfy.org/tutorials/partner-nodes/pixverse/overview)[V6 and V6 Max](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v6)
+[V6 and V6 Max](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v6)[Pruna P-Video-2](https://docs.comfy.org/tutorials/partner-nodes/pruna/p-video-2)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v7/
 title: PixVerse V7 in ComfyUI: Text, Image, and Reference to Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:00.530939+00:00
+fetched_at: 2026-12-20T13:06:57.895036+00:00
 ---
 
 # PixVerse V7 in ComfyUI: Text, Image, and Reference to Video - ComfyUI

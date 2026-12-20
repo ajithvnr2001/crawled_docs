@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/pika/pika-h3-flex/
 title: Pika H3 Flex API in ComfyUI: Text, Image, and Reference Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:58.737357+00:00
+fetched_at: 2026-12-20T13:06:57.757064+00:00
 ---
 
 # Pika H3 Flex API in ComfyUI: Text, Image, and Reference Video - ComfyUI

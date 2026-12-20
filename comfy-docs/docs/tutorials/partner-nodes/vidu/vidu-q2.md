@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/vidu/vidu-q2/
 title: Vidu Q2 - Fast generation with camera control - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.808661+00:00
+fetched_at: 2026-12-20T13:06:55.641741+00:00
 ---
 
 # Vidu Q2 - Fast generation with camera control - ComfyUI

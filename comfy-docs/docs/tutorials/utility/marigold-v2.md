@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/marigold-v2/
 title: Marigold V2 in ComfyUI: Depth, Normal, and Albedo Maps - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:46.937952+00:00
+fetched_at: 2026-12-20T13:06:54.478014+00:00
 ---
 
 # Marigold V2 in ComfyUI: Depth, Normal, and Albedo Maps - ComfyUI
@@ -62,11 +62,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Model Installation
+## Model Installation
 
 Each workflow uses four files: the shared base diffusion model, plus a task-specific LoRA, VAE, and conditioning embedding. The three tasks use different LoRA, VAE, and conditioning files, so each workflow section below links the exact files it needs. The base diffusion model is shared across all three workflows:
 
@@ -76,11 +72,7 @@ qwen_image_edit_2509_int8_convrot.safetensors → ComfyUI/models/diffusion_model
 
 If you plan to run all three tasks, download the per-task LoRAs, VAEs, and conditioning embeddings from the workflow sections and store them as shown in each section.
 
-## 
-
-​
-
-Depth Estimation
+## Depth Estimation
 
 Predict a depth map from a single image. The decoded prediction is normalized so that near surfaces appear bright. ![Marigold V2 depth estimation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_marigold_v2_depth_estimation-1.webp)
 
@@ -98,11 +90,7 @@ Download JSON or search “Depth Estimation: Marigold V2” in Template Library
 
 `LoadImage` node · `ev_suv_gold_desert_pavilion.png`
 
-### 
-
-​
-
-1\. Steps to Run
+### 1\. Steps to Run
 
   1. Load your input image in the `LoadImage` node
   2. Queue the workflow: the base model runs with the depth LoRA, and the Marigold V2 Post-Process node normalizes the decoded prediction
@@ -110,11 +98,7 @@ Download JSON or search “Depth Estimation: Marigold V2” in Template Library
 
 
 
-### 
-
-​
-
-2\. Model Downloads
+### 2\. Model Downloads
 
 ## Depth LoRA
 
@@ -139,11 +123,7 @@ marigold_v2_depth_conditioning.safetensors → ComfyUI/models/embeddings/
     │       └── marigold_v2_depth_conditioning.safetensors
     
 
-## 
-
-​
-
-Surface Normal Estimation
+## Surface Normal Estimation
 
 Predict per-pixel surface normals from a single image. The output maps each pixel to the direction the surface faces, useful for relighting and geometry analysis. ![Marigold V2 surface normal estimation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_marigold_v2_surface_normal_estimation-1.webp)
 
@@ -161,11 +141,7 @@ Download JSON or search “Surface Normal Estimation: Marigold V2” in Template
 
 `LoadImage` node · `greek_statue_orange_cloth.png`
 
-### 
-
-​
-
-1\. Steps to Run
+### 1\. Steps to Run
 
   1. Load your input image in the `LoadImage` node
   2. Queue the workflow with the normals LoRA loaded
@@ -173,11 +149,7 @@ Download JSON or search “Surface Normal Estimation: Marigold V2” in Template
 
 
 
-### 
-
-​
-
-2\. Model Downloads
+### 2\. Model Downloads
 
 ## Normals LoRA
 
@@ -202,11 +174,7 @@ marigold_v2_normals_conditioning.safetensors → ComfyUI/models/embeddings/
     │       └── marigold_v2_normals_conditioning.safetensors
     
 
-## 
-
-​
-
-Albedo Estimation
+## Albedo Estimation
 
 Predict the albedo (intrinsic color) of a single image, separating material color from lighting and shading. The output is converted to sRGB by the Marigold V2 Post-Process node. ![Marigold V2 albedo estimation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_marigold_v2_albedo_estimation-1.webp)
 
@@ -224,11 +192,7 @@ Download JSON or search “Albedo Estimation: Marigold V2” in Template Library
 
 `LoadImage` node · `flower_with_texture.png`
 
-### 
-
-​
-
-1\. Steps to Run
+### 1\. Steps to Run
 
   1. Load your input image in the `LoadImage` node
   2. Queue the workflow with the albedo LoRA loaded
@@ -236,11 +200,7 @@ Download JSON or search “Albedo Estimation: Marigold V2” in Template Library
 
 
 
-### 
-
-​
-
-2\. Model Downloads
+### 2\. Model Downloads
 
 ## Albedo LoRA
 
@@ -265,11 +225,7 @@ marigold_v2_albedo_conditioning.safetensors → ComfyUI/models/embeddings/
     │       └── marigold_v2_albedo_conditioning.safetensors
     
 
-## 
-
-​
-
-Marigold V2 Post-Process Node
+## Marigold V2 Post-Process Node
 
 Every workflow ends in the **Marigold V2 Post-Process** node, which turns the raw decoded prediction into a viewable image. The **prediction** option must match the task:
 

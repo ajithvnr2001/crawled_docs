@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/video/wan/wan-move/
-title: ComfyUI Wan-Move Workflow Example - ComfyUI
+title: Wan-Move in ComfyUI: Motion Control From Point Trajectories - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.454663+00:00
+fetched_at: 2026-12-20T13:06:51.845866+00:00
 ---
 
-# ComfyUI Wan-Move Workflow Example - ComfyUI
+# Wan-Move in ComfyUI: Motion Control From Point Trajectories - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/wan/wan-move/
 
@@ -20,11 +20,11 @@ Back to top
 
 Wan2.1
 
-# ComfyUI Wan-Move Workflow Example
+# Wan-Move in ComfyUI: Motion Control From Point Trajectories
 
 Copy pageCopy page
 
-Generate motion-controllable video with Wan-Move in ComfyUI: guide object motion with point trajectories for precise image-to-video generation.
+Control object motion in Wan-Move image-to-video by drawing point trajectories on the input image, producing 5-second 480p clips on the Wan-I2V-14B base.
 
 Copy pageCopy page
 

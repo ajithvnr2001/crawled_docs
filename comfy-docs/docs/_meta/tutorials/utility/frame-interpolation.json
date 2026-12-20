@@ -1,10 +1,7 @@
 {
   "url": "https://docs.comfy.org/tutorials/utility/frame-interpolation/",
   "file": "tutorials/utility/frame-interpolation.md",
-  "title": "ComfyUI frame interpolation workflow - ComfyUI",
+  "title": "Frame Interpolation in ComfyUI: FILM and RIFE Workflows - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:51:40.296048+00:00",
-  "html_len": 461751,
-  "md_len": 5314,
-  "depth": 0
+  "fetched_at": "2026-12-20T13:06:54.712244+00:00"
 }

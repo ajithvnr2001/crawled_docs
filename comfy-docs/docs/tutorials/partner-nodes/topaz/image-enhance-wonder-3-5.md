@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/topaz/image-enhance-wonder-3-5/
 title: Topaz Image Enhance Wonder 3.5 - AI image enhancement - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T17:17:40.897645+00:00
+fetched_at: 2026-12-20T13:06:56.438944+00:00
 ---
 
 # Topaz Image Enhance Wonder 3.5 - AI image enhancement - ComfyUI
@@ -34,11 +34,7 @@ Copy pageCopy page
 
 Topaz Image Enhance Wonder 3.5 is a generative enhancement model available in ComfyUI through the Topaz partner nodes. It adds fine detail, reduces noise, and sharpens text and structured graphics, with low, medium, and high enhancement strengths. It preserves the input aspect ratio and supports upscale factors from 1x to 6x.
 
-## 
-
-​
-
-What Topaz Image Enhance Wonder 3.5 is good at
+## What Topaz Image Enhance Wonder 3.5 is good at
 
   * **Generative detail restoration** : Adds fine detail to the source image
   * **Noise reduction** : Cleans up noise while enhancing
@@ -48,11 +44,7 @@ What Topaz Image Enhance Wonder 3.5 is good at
 
 Wonder 4 has its own workflow and settings; see [Topaz Image Enhance Wonder 4](https://docs.comfy.org/tutorials/partner-nodes/topaz/image-enhance-wonder-4).
 
-## 
-
-​
-
-Example outputs
+## Example outputs
 
 Image enhancement with fine detail added and noise reduced: ![Topaz Image Enhance Wonder 3.5 output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_topaz_image_enhance_wonder3_5.png)
 
@@ -81,11 +73,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Topaz Image Enhance Wonder 3.5
+## Topaz Image Enhance Wonder 3.5
 
 Upscale and enhance a single image with Wonder 3.5’s generative model, which adds fine detail, reduces noise, and sharpens text and structured graphics. The workflow takes 1 input image and produces 1 enhanced output alongside a side-by-side comparison. ![Topaz Image Enhance Wonder 3.5 workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_topaz_image_enhance_wonder3_5-1.webp)
 
@@ -99,11 +87,7 @@ Download JSON or search “Topaz Image Enhance Wonder 3.5” in Template Library
 
 ![Topaz Image Enhance Wonder 3.5 output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_topaz_image_enhance_wonder3_5.png)
 
-### 
-
-​
-
-Workflow overview
+### Workflow overview
 
 This workflow uses four nodes:
 
@@ -114,11 +98,7 @@ This workflow uses four nodes:
 
 
 
-### 
-
-​
-
-Steps to run
+### Steps to run
 
   1. **Load an image** : upload or select your input image in the **LoadImage** node
   2. **Select the model** : keep `Wonder 3.5` on the **TopazImageEnhanceV2** node
@@ -128,11 +108,7 @@ Steps to run
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version
   2. Go to Template Library, search for `Topaz Image Enhance Wonder 3.5`

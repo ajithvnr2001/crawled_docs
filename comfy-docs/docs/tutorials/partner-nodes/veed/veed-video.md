@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/veed/veed-video/
 title: VEED Video Nodes: Talking Photo, Lip Sync & Background Removal - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:38:30.145047+00:00
+fetched_at: 2026-12-20T13:06:55.572589+00:00
 ---
 
 # VEED Video Nodes: Talking Photo, Lip Sync & Background Removal - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-23T16:38:30.145047+00:00
 > Source: https://docs.comfy.org/tutorials/partner-nodes/veed/veed-video/
 
 ## On this page
+
+Back to top
 
   * Available workflows
     * Fabric 1.0: Talking Photo
@@ -58,17 +60,9 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
+## Available workflows
 
-​
-
-Available workflows
-
-### 
-
-​
-
-Fabric 1.0: Talking Photo
+### Fabric 1.0: Talking Photo
 
 Make a still image speak. The face in the photo is lip-synced to the audio you connect, and the clip keeps the image’s aspect ratio, so a portrait stays a portrait. It works on photos, illustrations, and mascots, which makes it a way to put a voice on artwork or on a character that was never filmed. ![VEED Fabric 1.0: Talking Photo workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_veed_fabric_1_0-1.webp)
 
@@ -92,11 +86,7 @@ Load into the `LoadAudio` node. The speech sets the lip movement and the clip le
 
 The audio runs up to 300 seconds and the video is exactly as long as the audio. Resolution is 480p or 720p: about 864x480 at 16:9 for 480p and 1312x736 for 720p.
 
-### 
-
-​
-
-Lipsync 2.0
+### Lipsync 2.0
 
 Keep footage you already shot and replace what the speaker says. The mouth is re-synced to the new audio while the rest of the frame stays as recorded, which is how a line gets rewritten or a clip gets dubbed without another shoot. ![VEED Lipsync 2.0 workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_veed_lipsync_2_0-1.webp)
 
@@ -120,11 +110,7 @@ Load into the `LoadAudio` node. The new speech to sync to
 
 The new speech runs up to 600 seconds and sets the output length. The video keeps its source resolution at 25 fps. When the footage is shorter than the audio, it plays forward and then backward until the audio ends, so send a clip that is long enough when the shot has to keep its direction.
 
-### 
-
-​
-
-Remove Video Background
+### Remove Video Background
 
 Cut the subject out of a clip. Instead of a flattened video, the node returns the frames plus a mask that marks what was background, so the subject composites over a new scene or exports as a transparent sequence. ![VEED Remove Video Background workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_veed_remove_video_background-1.webp)
 
@@ -144,11 +130,7 @@ Load into the `LoadVideo` node. Clips run up to 60 seconds
 
 The template turns the mask into alpha for a PNG sequence. Add `Invert Mask` before `Image Composite Masked` when you want the subject as the compositing mask, or `Join Image with Alpha` followed by `Save WEBM` for a transparent video. Set the WEBM codec to `vp9`: it is the only option that writes the alpha channel, and `av1` drops it.
 
-## 
-
-​
-
-Node controls
+## Node controls
 
 Control| Values| Applies to| Effect  
 ---|---|---|---  
@@ -164,11 +146,7 @@ Control| Values| Applies to| Effect
   
 Output resolution on background removal has no control: standard and green screen return up to 3840x2160, fast returns up to 1920x1080, and larger input is downscaled.
 
-## 
-
-​
-
-Tips
+## Tips
 
   * **Send clean, front-facing footage.** Fabric wants one visible face, and Lipsync wants one speaker looking at the camera. Profiles and crowded frames are where either node gives up detail.
   * **Let the audio define the length.** Both talking nodes produce exactly as long a clip as the speech you connect, so cut the audio before the run rather than trimming video afterwards.
@@ -178,11 +156,7 @@ Tips
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version
   2. Go to Template Library, search for `VEED`
@@ -195,4 +169,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/veed/veed-video.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/veed/veed-video)
 
-[Astra 2](https://docs.comfy.org/tutorials/partner-nodes/topaz/astra-2)[Vidu Q4 Preview](https://docs.comfy.org/tutorials/partner-nodes/vidu/vidu-q4-preview)
+[Dubbing](https://docs.comfy.org/tutorials/partner-nodes/veed/veed-dubbing)[Veo](https://docs.comfy.org/tutorials/partner-nodes/veo/overview)

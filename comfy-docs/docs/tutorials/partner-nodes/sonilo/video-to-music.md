@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/sonilo/video-to-music/
 title: Sonilo in ComfyUI: Video to Music and Text to Audio Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T15:15:48.659584+00:00
+fetched_at: 2026-12-20T13:06:56.994871+00:00
 ---
 
 # Sonilo in ComfyUI: Video to Music and Text to Audio Generation - ComfyUI
@@ -33,11 +33,7 @@ Copy pageCopy page
 
 Sonilo is an AI-powered video-to-music service that generates soundtracks synchronized to your footage. It analyzes visuals, pacing, and emotional cues to produce music locked to your timeline, frame by frame. You can drive music generation directly from your ComfyUI node graphs, alongside your existing workflows. For lyrics to song generation, see [Sonilo Music 1.5](https://docs.comfy.org/tutorials/partner-nodes/sonilo/music-1-5).
 
-## 
-
-​
-
-What Sonilo Video to Music is good at
+## What Sonilo Video to Music is good at
 
   * **Length, pace and emotion alignment** \- Music is generated to match the exact duration, pacing, and emotional arc of your video, delivering soundtracks that feel intentionally composed for the content.
   * **Instant generation** \- Generate full-length, high-quality music in seconds, enabling faster iteration and a seamless creative workflow.
@@ -45,11 +41,7 @@ What Sonilo Video to Music is good at
 
 
 
-## 
-
-​
-
-Use cases
+## Use cases
 
   * **Advertising and creative studios** \- Generate music that matches the pacing of product videos, brand spots, and social ads.
   * **Video production and post houses** \- Automate soundtrack generation across large volumes of footage.
@@ -84,11 +76,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Get started
+## Get started
 
 1
 
@@ -108,11 +96,7 @@ Run the workflow
 
 Connect your video source, update the prompt, and click the **Run** button or use `Ctrl(Cmd) + Enter` to generate.
 
-### 
-
-​
-
-Sonilo: Video Soundtrack Generation
+### Sonilo: Video Soundtrack Generation
 
 Generate synchronized soundtracks from video footage. Input a video to produce music that matches its pacing and emotional cues. ![Sonilo: Video Soundtrack Generation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_sonilo_v2m-1.webp)
 
@@ -137,11 +121,7 @@ Download JSON or search “Sonilo: Video Soundtrack Generation” in Template Li
 
 
 
-### 
-
-​
-
-Sonilo: Text to Music Generation
+### Sonilo: Text to Music Generation
 
 Generate high-quality, production-ready music from text prompts. ![Sonilo: Text to Music Generation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_sonilo_t2m-1.webp)
 

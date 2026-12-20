@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/serverless/overview/
 title: Manage Comfy Cloud Deployments and Build Versions - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.303172+00:00
+fetched_at: 2026-12-20T13:06:50.351020+00:00
 ---
 
 # Manage Comfy Cloud Deployments and Build Versions - ComfyUI
@@ -361,10 +361,19 @@ Make sure you have these:
 
 ### Add the file
 
+  * Cloud editor
+
   * Developer Platform
 
   * comfy-cli
 
+
+
+
+  1. In the cloud menu to the left of **Run** , select the deployment under **Run on**.
+  2. In the **Left sidebar** , click **Model Library** , and then click **+** (tooltip **Add models to this deployment**).
+  3. Drag a `.safetensors` file into the dialog, and set **What type of model is this?** to the type that matches the folder, such as **LoRA** for `loras`.
+  4. Click **Upload** , and wait until the entry reads **Ready**.
 
 
 
@@ -410,7 +419,7 @@ To add a file from your own code, use the deployment API with a workspace API ke
   * **The deployment’s ID** : it’s the first part of the **Deployment URL** , such as `dep-2bf42665-0a61-4702-962f-0774c6391e96` in `https://dep-2bf42665-0a61-4702-962f-0774c6391e96.run.comfy.app`.
   * **A workspace API key** : see [Getting an API key](https://docs.comfy.org/development/api-development/getting-an-api-key). The commands below read it from the `COMFY_API_KEY` environment variable and send it in the `X-API-Key` header.
 
-Before you upload, list the deployment’s models, as the last step shows, and check that `addEnabled` reads `true`. Where it reads `false`, an add answers `404`.
+For every field and answer of these calls, see the API reference for [uploads](https://docs.comfy.org/api-reference/builder/get-a-scoped-upload-url-for-private-content) and [deployment models](https://docs.comfy.org/api-reference/deploy/add-a-model-file-to-a-deployment).
 
 1
 
@@ -524,7 +533,7 @@ A job that names a failed file is refused with the code `model_failed` and the m
 
 Send jobs that use the file only after it reads ready. A loader Node from a Custom Node pack is checked only against what the deployment listed a few seconds earlier, so a job sent right after an add can reach a worker without the file and fail with a `Value not in list` error.
 
-In the Comfy Cloud editor, select the deployment under **Run on** , and then reload the page or press `R` once the file reads ready. The editor doesn’t refresh the deployment’s models on its own. The file then shows in its loader Node’s list, such as the `lora_name` list of a `Load LoRA (Model and CLIP)` Node, and in the **Model Library** in the **Left sidebar**. The deployment keeps its added models when it moves to another version, rolls back, stops, and starts. If a version you move to has its own file with the same folder and name, the deployment uses the version’s file.
+In the Comfy Cloud editor, a file uploaded with **+** shows in the loader lists once it reads **Ready**. For a file added on the Developer Platform or with comfy-cli, select the deployment under **Run on** , and then reload the page or press `R`; the editor doesn’t pick those files up on its own. Either way, the file shows in its loader Node’s list, such as the `lora_name` list of a `Load LoRA (Model and CLIP)` Node. The deployment keeps its added models when it moves to another version, rolls back, stops, and starts. If a version you move to has its own file with the same folder and name, the deployment uses the version’s file.
 
 ### Remove an added model
 
@@ -754,6 +763,18 @@ Can one Build come from multiple Workflows?
 
 Yes. When you create a Build on the Developer Platform, you can upload one or more Workflows to preselect their models and Custom Nodes. Include the dependencies of all the Workflows you plan to run, and then send each API-format Workflow to the deployment.Each deployment uses one GPU class. To run Workflows on different GPU classes, create separate deployments of the same Build.
 
+Does an open canvas keep the GPU running?
+
+No. A run starts or wakes compute, and an open tab on its own does not keep a GPU on. When no jobs are running or queued, the deployment releases its workers once the keep-alive time set in **Keep worker up after a job** ends, even if the tab stays open. With **Always-warm workers** at `0` that releases every worker; always-warm workers keep running and billing, and they take the next job without a cold start. A run that has to wake a released worker starts slower. For how that idle time is billed, see [Deployment billing](https://docs.comfy.org/development/deploy/cloud-usage#deployment-billing).
+
+Do workflows and outputs survive when compute sleeps?
+
+Yes. Saved workflows, uploaded inputs and completed outputs stay available when compute sleeps, when it restarts, and when the deployment moves to a new version. Temporary files and caches that a Custom Node writes outside the usual output folders are not guaranteed to persist.
+
+Does updating the Build interrupt a running job?
+
+No. Jobs that are already running finish on the version they started on, and only the jobs submitted after the update run on the new version.
+
 ## Next steps
 
 Once your deployment is running, use these pages to send Workflows to it from your own code.
@@ -780,4 +801,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/serverless/overview.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/serverless/overview)
 
-[Custom Builds](https://docs.comfy.org/development/deploy/cloud-custom-builds)[Usage and Limits](https://docs.comfy.org/development/deploy/cloud-usage)
+[Custom Builds](https://docs.comfy.org/development/deploy/cloud-custom-builds)[List the model directories a model may be placed in](https://docs.comfy.org/api-reference/builder/list-the-model-directories-a-model-may-be-placed-in)

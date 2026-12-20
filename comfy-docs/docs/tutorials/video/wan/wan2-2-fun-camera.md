@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-camera/
 title: Wan2.2 Fun Camera Control in ComfyUI: Camera Motion Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:47.601685+00:00
+fetched_at: 2026-12-20T13:06:50.825662+00:00
 ---
 
 # Wan2.2 Fun Camera Control in ComfyUI: Camera Motion Video - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:47.601685+00:00
 > Source: https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-camera/
 
 ## On this page
+
+Back to top
 
   * Wan2.2 Fun Camera Control: Video Generation Workflow Example
     * 1\. Workflow and Asset Download
@@ -40,11 +42,7 @@ Here are the relevant model weights and code repository:
 
 
 
-## 
-
-​
-
-Wan2.2 Fun Camera Control: Video Generation Workflow Example
+## Wan2.2 Fun Camera Control: Video Generation Workflow Example
 
   * Local users
 
@@ -83,11 +81,7 @@ fp8_scaled + 4-step LoRA| 640×640| 89%| ≈ 108 seconds| ≈ 71 seconds
   
 While the 4-step LoRA improves initial user experience, it may reduce video dynamism. By default, the accelerated LoRA version is enabled. To switch workflows, select the nodes and press **Ctrl+B**.
 
-### 
-
-​
-
-1\. Workflow and Asset Download
+### 1\. Workflow and Asset Download
 
 Download the video or JSON file below and drag it into ComfyUI to load the corresponding workflow. The workflow will prompt you to download the models. ![Wan2.2 Fun Camera Control workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_fun_camera-1.webp)
 
@@ -105,11 +99,7 @@ Please download the image below, which we will use as input. **Input materials**
 
 Starting frame for the video generation. Download and use this image, or replace with your own.
 
-### 
-
-​
-
-2\. Model Links
+### 2\. Model Links
 
 The following models can be found in [Wan_2.2_ComfyUI_Repackaged](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged): **Diffusion Models**
 
@@ -160,11 +150,7 @@ File save location
     │       └── wan_2.1_vae.safetensors
     
 
-### 
-
-​
-
-3\. Complete the Workflow Step-by-Step
+### 3\. Complete the Workflow Step-by-Step
 
 ![Wan2.2 Fun Camera Control Workflow Steps](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan_2.2_14b_fun_camera.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=8fd9faf8734e1f53f4838d25bb7eb822)
 
@@ -203,26 +189,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan2-2-fun-camera.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan2-2-fun-camera)
 
-[Wan2.2 Fun Control in ComfyUI: Control-Video GenerationPrevious](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-control)[ComfyUI Wan2.1 Video ExamplesNext](https://docs.comfy.org/tutorials/video/wan/wan-video)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan2.2 Fun Control](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-control)[Wan2.1](https://docs.comfy.org/tutorials/video/wan/wan-video)

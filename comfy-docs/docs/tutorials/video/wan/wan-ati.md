@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan-ati/
 title: Wan ATI Native Workflow - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:46.005605+00:00
+fetched_at: 2026-12-20T13:06:52.386035+00:00
 ---
 
 # Wan ATI Native Workflow - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:46.005605+00:00
 > Source: https://docs.comfy.org/tutorials/video/wan/wan-ati/
 
 ## On this page
+
+Back to top
 
   * Key Features
   * WAN ATI Trajectory Control Workflow Example
@@ -39,11 +41,7 @@ ATI source code and documentation on GitHub
 
 Visual tool to draw and edit motion trajectories on images
 
-## 
-
-​
-
-Key Features
+## Key Features
 
   * **Unified Motion Control** : Supports trajectory control for multiple motion types including objects, local regions, and camera movements.
   * **Interactive Trajectory Editor** : Visual tool that allows users to freely draw and edit motion trajectories on images.
@@ -52,11 +50,7 @@ Key Features
 
 
 
-## 
-
-​
-
-WAN ATI Trajectory Control Workflow Example
+## WAN ATI Trajectory Control Workflow Example
 
   * Local users
 
@@ -81,11 +75,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-### 
-
-​
-
-1\. Workflow Download
+### 1\. Workflow Download
 
 Update your ComfyUI to the latest version, then download and drag the workflow file into ComfyUI, or find “Wan2.1 ATI” in the Template Library under `Workflow` → `Browse Templates` → `Video`. ![Wan2.1 ATI Workflow Preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan_ati-1.webp)
 
@@ -103,11 +93,7 @@ We will use the following image as input:
 
 Download the default input image, or use your own image as the starting frame.
 
-### 
-
-​
-
-2\. Manual Model Installation
+### 2\. Manual Model Installation
 
 All models involved in this guide can be found [here](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/tree/main/split_files). **Diffusion Model** : Choose one version:
 
@@ -152,11 +138,7 @@ CLIP Vision model for processing reference images. Place in `ComfyUI/models/clip
     │       └── wan_2.1_vae.safetensors
     
 
-### 
-
-​
-
-3\. Complete the Workflow Execution Step by Step
+### 3\. Complete the Workflow Execution Step by Step
 
 ![Workflow step diagram](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan_ati_guide.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=300a2b5bd7002d944e1224e22ed4cd92) Please follow the numbered steps in the image to ensure smooth execution of the corresponding workflow.
 
@@ -178,26 +160,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan-ati.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan-ati)
 
-[Wan-Alpha TutorialPrevious](https://docs.comfy.org/tutorials/video/wan/wan-alpha)[ComfyUI Wan2.1 Fun Control Video ExamplesNext](https://docs.comfy.org/tutorials/video/wan/fun-control)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan-Alpha](https://docs.comfy.org/tutorials/video/wan/wan-alpha)[Wan2.1 Fun Control](https://docs.comfy.org/tutorials/video/wan/fun-control)

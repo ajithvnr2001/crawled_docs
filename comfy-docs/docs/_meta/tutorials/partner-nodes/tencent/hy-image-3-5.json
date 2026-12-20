@@ -1,10 +1,7 @@
 {
   "url": "https://docs.comfy.org/tutorials/partner-nodes/tencent/hy-image-3-5/",
   "file": "tutorials/partner-nodes/tencent/hy-image-3-5.md",
-  "title": "Tencent Hunyuan Image 3.5 Preview in ComfyUI: Text to Image and Edit Workflows - ComfyUI",
+  "title": "Hunyuan Image 3.5 Preview in ComfyUI: Text to Image and Edit - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:51:38.365627+00:00",
-  "html_len": 515638,
-  "md_len": 9599,
-  "depth": 0
+  "fetched_at": "2026-12-20T13:06:56.775641+00:00"
 }

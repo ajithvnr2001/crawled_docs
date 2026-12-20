@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/moge/
 title: MoGe in ComfyUI: Depth, Point Maps, and 3D Mesh Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:41.076184+00:00
+fetched_at: 2026-12-20T13:06:54.246836+00:00
 ---
 
 # MoGe in ComfyUI: Depth, Point Maps, and 3D Mesh Workflows - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:41.076184+00:00
 > Source: https://docs.comfy.org/tutorials/utility/moge/
 
 ## On this page
+
+Back to top
 
   * ComfyUI MoGe Introduction
   * Model Installation
@@ -36,11 +38,7 @@ Use MoGe in ComfyUI for monocular geometry estimation: metric depth and point ma
 
 Copy pageCopy page
 
-# 
-
-​
-
-ComfyUI MoGe Introduction
+# ComfyUI MoGe Introduction
 
 [MoGe](https://github.com/microsoft/MoGe) (CVPR 2025, from Microsoft Research) is a powerful model for recovering 3D geometry from monocular open-domain images. It estimates metric point maps, metric depth maps, normal maps, and camera FOV: all in a single forward pass. Key capabilities:
 
@@ -86,11 +84,7 @@ So, if you find any core node missing in this document, it might be because the 
 
 ComfyUI now natively supports MoGe nodes. Make sure you have updated to the latest version of [ComfyUI](https://github.com/Comfy-Org/ComfyUI) before starting.Generated `.glb` format models will be output to the `ComfyUI/output/mesh` folder.
 
-## 
-
-​
-
-Model Installation
+## Model Installation
 
 Download the MoGe checkpoint(s) and save them to the corresponding ComfyUI folder:
 
@@ -112,17 +106,9 @@ Download the MoGe checkpoint(s) and save them to the corresponding ComfyUI folde
 
 MoGe-3 checkpoints only: the `Run MoGe Inference` and `Run MoGe Panorama Inference` nodes expose an advanced `refine_steps` control (0 to 8, default 3) that runs sparse volumetric refinement passes over the predicted depth. `0` disables refinement, and more passes sharpen fine detail and edges at a roughly linear cost. MoGe-1 and MoGe-2 checkpoints ignore this setting.
 
-## 
+## Example Workflows
 
-​
-
-Example Workflows
-
-### 
-
-​
-
-MoGe: Depth Estimation
+### MoGe: Depth Estimation
 
 Upload a single RGB image and generate a colored depth preview and raw depth map. ![MoGe depth estimation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_moge_depth_estimation-1.webp)
 
@@ -140,11 +126,7 @@ Download JSON or search “MoGe: Depth Estimation” in Template Library
 
 `LoadImage` node 9 · `alien_world.png`
 
-### 
-
-​
-
-1.1 Steps to Run
+### 1.1 Steps to Run
 
   1. Ensure the `LoadMoGeModel` node has loaded a MoGe checkpoint
   2. Load an image in the `Load Image` node
@@ -153,11 +135,7 @@ Download JSON or search “MoGe: Depth Estimation” in Template Library
 
 
 
-### 
-
-​
-
-MoGe: Perspective Geometry Estimation
+### MoGe: Perspective Geometry Estimation
 
 Upload an image to estimate its perspective geometry. Generate a 3D depth map and surface normals from the input, then convert to a textured GLB mesh. ![MoGe perspective to mesh workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/3d_moge_perspective_to_mesh-1.webp)
 
@@ -179,11 +157,7 @@ Download JSON or search “MoGe: Perspective Geometry Estimation” in Template 
 
 This is **monocular geometry estimation** : occluded areas and object backsides will be missing or fragmented. Useful for quick scene prototyping, reference geometry, or visualizing depth and normals as a mesh, but not a replacement for multi-view 3D reconstruction.
 
-### 
-
-​
-
-2.1 Steps to Run
+### 2.1 Steps to Run
 
   1. Ensure the `LoadMoGeModel` node has loaded a MoGe checkpoint
   2. Load a perspective photo in the `Load Image` node
@@ -192,11 +166,7 @@ This is **monocular geometry estimation** : occluded areas and object backsides 
 
 
 
-### 
-
-​
-
-Moge: Panorama to Mesh
+### Moge: Panorama to Mesh
 
 Upload an equirectangular 360° panorama image and generate a textured GLB mesh with vertex colors. ![MoGe panorama to mesh workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/3d_moge_panorama_to_mesh-1.webp)
 
@@ -218,11 +188,7 @@ Download JSON or search “Moge: Panorama to Mesh” in Template Library
 
 The workflow uses `MoGePanoramaInference` to split the panorama into 12 perspective views, run monocular geometry estimation on each view independently, then merge them into a single mesh.
 
-### 
-
-​
-
-3.1 Steps to Run
+### 3.1 Steps to Run
 
   1. Ensure the `LoadMoGeModel` node has loaded one of the MoGe checkpoints
   2. Load an equirectangular panorama image in the `Load Image` node
@@ -230,11 +196,7 @@ The workflow uses `MoGePanoramaInference` to split the panorama into 12 perspect
 
 
 
-### 
-
-​
-
-MoGe 3: Geometry Estimation
+### MoGe 3: Geometry Estimation
 
 Estimate fine-detail geometry from a single image with MoGe 3. The MoGe-3 checkpoints lift the coarse point map onto a sparse voxel shell and refine depth with lightweight sparse 3D convolutions, which keeps thin structures and depth discontinuities that image-space decoders blur. ![MoGe 3 geometry estimation workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_moge3_geometry_estimation-1.webp)
 
@@ -252,11 +214,7 @@ Download JSON or search “Geometry Estimation: MoGe 3” in Template Library
 
 `LoadImage` node 3 · `cosmic_suitcase.png`
 
-### 
-
-​
-
-4.1 Steps to Run
+### 4.1 Steps to Run
 
   1. Ensure the `Geometry Estimation (MoGe 3)` subgraph has a MoGe 3 checkpoint selected: the template ships with `moge_3_vitg_fp16.safetensors`, and `moge_3_vitl_fp16.safetensors` is available in the same dropdown
   2. Load an image in the `Load Image` node
@@ -267,11 +225,7 @@ Download JSON or search “Geometry Estimation: MoGe 3” in Template Library
 
 * * *
 
-## 
-
-​
-
-Community Resources
+## Community Resources
 
   * [MoGe GitHub (microsoft/MoGe)](https://github.com/microsoft/MoGe): Research paper and code
   * [Comfy-Org/MoGe](https://huggingface.co/Comfy-Org/MoGe): Official ComfyUI model weights
@@ -284,26 +238,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/utility/moge.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/utility/moge)
 
-[ComfyUI Marigold V2 Depth, Normal, and Albedo Estimation GuidePrevious](https://docs.comfy.org/tutorials/utility/marigold-v2)[ComfyUI frame interpolation workflowNext](https://docs.comfy.org/tutorials/utility/frame-interpolation)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Depth Anything 3](https://docs.comfy.org/tutorials/utility/depth-anything-3)[Frame interpolation](https://docs.comfy.org/tutorials/utility/frame-interpolation)

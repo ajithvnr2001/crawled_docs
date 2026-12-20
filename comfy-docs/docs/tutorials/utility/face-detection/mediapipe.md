@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/face-detection/mediapipe/
 title: MediaPipe: Face Detection in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T19:03:26.360256+00:00
+fetched_at: 2026-12-20T13:06:54.784565+00:00
 ---
 
 # MediaPipe: Face Detection in ComfyUI - ComfyUI
@@ -30,7 +30,7 @@ Face Detection
 
 Copy pageCopy page
 
-Learn how to use MediaPipe Face Detection in ComfyUI to detect faces and extract facial landmarks, bounding boxes, and region masks from images
+Detect faces in ComfyUI with MediaPipe BlazeFace, then get FaceMesh v2 landmarks, ARKit-52 blendshapes, bounding boxes, and region masks.
 
 Copy pageCopy page
 

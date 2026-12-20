@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/3d/overview/
 title: 3D Models in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:39.099089+00:00
+fetched_at: 2026-12-20T13:06:49.673807+00:00
 ---
 
 # 3D Models in ComfyUI - ComfyUI
@@ -32,11 +32,15 @@ Choose the right 3D model for your use case: text-to-3D, image-to-3D, character 
 
 Copy pageCopy page
 
-ComfyUI Partner Nodes give you access to hosted 3D generation models from providers such as Hunyuan 3D, Meshy, Rodin, and Tripo, so you can create textured meshes from a text prompt or reference image without a local GPU. This page helps you pick the right model for text-to-3D, image-to-3D, or character reconstruction.
+ComfyUI Partner Nodes give you access to hosted 3D generation models from providers such as Hy3D, Meshy, Rodin, and Tripo, so you can create textured meshes from a text prompt or reference image without a local GPU. This page helps you pick the right model for text-to-3D, image-to-3D, or character reconstruction.
 
 ## Browse 3D models
 
-## Hunyuan 3D 3.0
+## Hi3D 3.0
+
+3D models from images, texturing, relief, splitting, and multicolor for printing
+
+## Hy3D 3.0
 
 Tencent’s 3D generation model
 
@@ -86,7 +90,7 @@ Tripo’s model generation node
 
   * **Tripo P1 / Tripo 3.1** (Tripo) — fast text-to-3D and image-to-3D generation with clean topology
   * **Meshy 7 / Meshy 6** (Meshy) — text-to-3D and image-to-3D with stylized and PBR-textured output
-  * **Hunyuan 3D 3.0** (Hunyuan 3D) — Tencent’s 3D generation model
+  * **Hy3D 3.0** (Hy3D) — Tencent’s 3D generation model
 
 
 
@@ -101,7 +105,8 @@ Tripo’s model generation node
 
 Partner| Models  
 ---|---  
-Hunyuan 3D| [Hunyuan 3D 3.0](https://docs.comfy.org/tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0)  
+Hi3D| [Hi3D 3.0](https://docs.comfy.org/tutorials/partner-nodes/hi3d/hi3d-3-0)  
+Hy3D| [Hy3D 3.0](https://docs.comfy.org/tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0)  
 Meshy| [Meshy 7](https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-7), [Meshy 6](https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-6)  
 Rodin| [Rodin](https://docs.comfy.org/tutorials/partner-nodes/rodin/model-generation)  
 Tripo| [Tripo P2](https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-p2), [Tripo P1](https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-p1), [Tripo 3.1](https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-3-1), [Tripo Model Generation](https://docs.comfy.org/tutorials/partner-nodes/tripo/model-generation)  
@@ -114,4 +119,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/3d/overview.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/3d/overview)
 
-[WaveSpeed FlashVSR](https://docs.comfy.org/tutorials/partner-nodes/wavespeed/wavespeed-flashvsr)[Hunyuan3D 3 0](https://docs.comfy.org/tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0)
+[WaveSpeed FlashVSR](https://docs.comfy.org/tutorials/partner-nodes/wavespeed/wavespeed-flashvsr)[Hi3D 3.0](https://docs.comfy.org/tutorials/partner-nodes/hi3d/hi3d-3-0)

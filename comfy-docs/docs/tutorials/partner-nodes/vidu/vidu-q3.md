@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/vidu/vidu-q3/
 title: Vidu Q3 - Latest generation for narrative and animation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.686808+00:00
+fetched_at: 2026-12-20T13:06:55.348626+00:00
 ---
 
 # Vidu Q3 - Latest generation for narrative and animation - ComfyUI

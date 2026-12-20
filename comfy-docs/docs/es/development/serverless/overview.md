@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/serverless/overview/
 title: Gestionar despliegues de Comfy Cloud y versiones de Build - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:34.472546+00:00
+fetched_at: 2026-12-20T13:06:50.516943+00:00
 ---
 
 # Gestionar despliegues de Comfy Cloud y versiones de Build - ComfyUI
@@ -36,13 +36,13 @@ Volver arriba
 
 
 
-API de Comfy
+Comfy Cloud
 
 # Gestionar despliegues de Comfy Cloud y versiones de Build
 
 Copiar páginaCopiar página
 
-Publica versiones de Build en un despliegue de Comfy Cloud, cambia su GPU y sus workers, llámalo desde tu app y detenlo o elimínalo en el navegador o con comfy-cli.
+Publica versiones de Build en un despliegue de Comfy Cloud, cambia su GPU y workers, llámalo desde tu app y detenlo o elimínalo.
 
 Copiar páginaCopiar página
 
@@ -346,9 +346,9 @@ Desde tu propio código, usa los [Comfy SDKs](https://docs.comfy.org/es/developm
 
 ## Añadir un modelo a un despliegue en ejecución
 
-Puedes añadir un modelo o una LoRA a un solo despliegue sin publicar una versión nueva del Build. El archivo se coloca en el mismo almacenamiento que los modelos del Build, así que cada worker lo lee del disco sin descargarlo. El despliegue conserva su URL. El Build y tus otros despliegues no cambian.
+Puedes añadir un modelo o una LoRA a un solo despliegue sin publicar una versión nueva del Build. El archivo se coloca en el mismo almacenamiento que los modelos del Build, de modo que cada worker lo lee del disco sin descargarlo. El despliegue conserva su URL. El Build y tus otros despliegues no cambian.
 
-Un modelo añadido cuenta para el almacenamiento de modelos del despliegue, que se factura como se describe en [Facturación de despliegues](https://docs.comfy.org/es/development/deploy/cloud-usage#facturaci%C3%B3n-de-despliegues). Además, cada adición reemplaza los workers en ejecución del despliegue por otros nuevos que tienen el archivo, y los nuevos workers consumen tiempo de GPU como siempre.
+Un modelo añadido cuenta para el almacenamiento de modelos del despliegue, que se factura como se describe en [Facturación de despliegues](https://docs.comfy.org/es/development/deploy/cloud-usage#facturaci%C3%B3n-de-despliegues). Además, cada adición reemplaza los workers en ejecución del despliegue por unos nuevos que incluyen el archivo, y esos nuevos workers facturan tiempo de GPU como de costumbre.
 
 ### Antes de empezar
 
@@ -361,10 +361,19 @@ Asegúrate de tener lo siguiente:
 
 ### Añadir el archivo
 
+  * Editor de Comfy Cloud
+
   * Developer Platform
 
   * comfy-cli
 
+
+
+
+  1. En el menú de la nube a la izquierda de **Run** , selecciona el despliegue en **Run on**.
+  2. En la **barra lateral izquierda** , haz clic en **Biblioteca de modelos** y luego en **+** (tooltip **Add models to this deployment**).
+  3. Arrastra un archivo `.safetensors` al diálogo y establece **What type of model is this?** en el tipo que corresponda a la carpeta, como **LoRA** para `loras`.
+  4. Haz clic en **Upload** y espera hasta que la entrada muestre **Ready**.
 
 
 
@@ -374,7 +383,7 @@ Asegúrate de tener lo siguiente:
   4. En **Model folder** , selecciona la carpeta donde va el archivo, como `loras` o `diffusion_models`. El recuadro muestra el nombre y el tamaño del archivo.
   5. Haz clic en **Add**. ![Sección Added models con flux-2-klein-9b-int8-convrot.safetensors \(8.79 GB\) en el recuadro, Model folder definido como diffusion_models y el botón Add activo](https://mintcdn.com/dripart/lkkxRtg5xDRed7K1/images/development/serverless/deployment-added-models-file-selected.png?fit=max&auto=format&n=lkkxRtg5xDRed7K1&q=85&s=ab09dd1db4dc602e4060331812066786)
 
-El archivo aparece debajo de **Added models** con su carpeta, tamaño y estado. Mientras el despliegue coloca el archivo, muestra **Adding** :![Sección Added models con flux-2-klein-9b-int8-convrot.safetensors, diffusion_models · 8.79 GB, un punto amarillo con Adding y un botón Remove](https://mintcdn.com/dripart/lkkxRtg5xDRed7K1/images/development/serverless/deployment-added-models-adding.png?fit=max&auto=format&n=lkkxRtg5xDRed7K1&q=85&s=fa2c926208d8359dd66c9823666be46c)Cuando los trabajos pueden usar el archivo, muestra **Ready** :![Sección Added models con flux-2-klein-9b-int8-convrot.safetensors, diffusion_models · 8.79 GB, un punto verde con Ready y un botón Remove](https://mintcdn.com/dripart/lkkxRtg5xDRed7K1/images/development/serverless/deployment-added-models-ready.png?fit=max&auto=format&n=lkkxRtg5xDRed7K1&q=85&s=2fb684bf5885924b55049fb3f8daa6cf)
+El archivo aparece debajo de **Added models** con su carpeta, tamaño y estado. Mientras el despliegue coloca el archivo, muestra **Adding** :![Sección Added models con flux-2-klein-9b-int8-convrot.safetensors, diffusion_models · 8.79 GB, un punto amarillo con Adding y un botón Remove](https://mintcdn.com/dripart/lkkxRtg5xDRed7K1/images/development/serverless/deployment-added-models-adding.png?fit=max&auto=format&n=lkkxRtg5xDRed7K1&q=85&s=fa2c926208d8359dd66c9823666be46c)Cuando las tareas pueden usar el archivo, muestra **Ready** :![Sección Added models con flux-2-klein-9b-int8-convrot.safetensors, diffusion_models · 8.79 GB, un punto verde con Ready y un botón Remove](https://mintcdn.com/dripart/lkkxRtg5xDRed7K1/images/development/serverless/deployment-added-models-ready.png?fit=max&auto=format&n=lkkxRtg5xDRed7K1&q=85&s=2fb684bf5885924b55049fb3f8daa6cf)
 
   1. Comprueba que comfy-cli es la versión 1.29.0 o posterior:
          
@@ -391,7 +400,7 @@ El archivo aparece debajo de **Added models** con su carpeta, tamaño y estado. 
          comfy deploy models add <deployment> my_style.safetensors --type loras
          
 
-`<deployment>` es el ID del despliegue, o `<build>/<name>`. Un nombre suelto funciona solo en la carpeta del Build. El comando sube el archivo y espera hasta que el despliegue puede usarlo. Para volver en cuanto se envía la adición, añade `--no-wait`.
+`<deployment>` es el ID del despliegue, o `<build>/<name>`. Un nombre suelto funciona solo en la carpeta de la compilación. El comando sube el archivo y espera hasta que el despliegue pueda usarlo. Para volver en cuanto se envía la adición, añade `--no-wait`.
   4. Comprueba que el archivo muestra ready:
          
          comfy deploy models ls <deployment>
@@ -401,7 +410,7 @@ Cada línea muestra la carpeta, el nombre, el tamaño y el estado de un archivo 
 
 
 
-Mientras el archivo muestra adding, el despliegue lo copia a su almacenamiento, inicia workers nuevos que lo tienen y detiene los antiguos. Los trabajos que ya están en ejecución terminan en los workers antiguos. En nuestras pruebas, una LoRA de 130 MB mostró ready entre 40 segundos y unos 3 minutos después de la adición. En un despliegue detenido, el archivo muestra ready en cuanto termina su subida, y el siguiente inicio lo coloca. Un archivo que muestra failed no se ha añadido. Elimínalo y vuelve a añadirlo.
+Mientras el archivo muestra adding, el despliegue lo copia en su almacenamiento, inicia workers nuevos que lo tienen y detiene los antiguos. Las tareas que ya están en ejecución terminan en los workers antiguos. En nuestras pruebas, una LoRA de 130 MB mostró ready entre 40 segundos y unos 3 minutos después de la adición. En un despliegue detenido, el archivo muestra ready en cuanto termina su subida, y el siguiente inicio lo coloca. Un archivo que muestra failed no se añadió. Elimínalo y vuelve a añadirlo.
 
 Añadir el archivo con la API de despliegues
 
@@ -410,7 +419,7 @@ Para añadir un archivo desde tu propio código, usa la API de despliegues con u
   * **El ID del despliegue** : es la primera parte de la **Deployment URL** , como `dep-2bf42665-0a61-4702-962f-0774c6391e96` en `https://dep-2bf42665-0a61-4702-962f-0774c6391e96.run.comfy.app`.
   * **Una clave API del espacio de trabajo** : consulta [Obtener una clave API](https://docs.comfy.org/es/development/api-development/getting-an-api-key). Los comandos siguientes la leen de la variable de entorno `COMFY_API_KEY` y la envían en la cabecera `X-API-Key`.
 
-Antes de subir el archivo, lista los modelos del despliegue, como muestra el último paso, y comprueba que `addEnabled` es `true`. Si es `false`, una adición responde `404`.
+Para cada campo y cada respuesta de estas llamadas, consulta la referencia de la API de [subidas](https://docs.comfy.org/api-reference/builder/get-a-scoped-upload-url-for-private-content) y de [modelos del despliegue](https://docs.comfy.org/api-reference/deploy/add-a-model-file-to-a-deployment).
 
 1
 
@@ -505,11 +514,11 @@ Si no recibiste respuesta a una adición, envía la misma adición otra vez. Mie
   2. Si los enlaces caducan antes de que estén todas las partes, envía `POST https://platformapi.comfy.org/builder/v1/blobs/<blobId>/parts` para obtener enlaces nuevos de las partes aún no almacenadas.
   3. Cuando estén todas las partes, envía `POST https://platformapi.comfy.org/builder/v1/blobs/<blobId>/complete`. Une las partes en un solo archivo.
 
-Con partes, puedes añadir la subida al despliegue antes de que lleguen todas. El despliegue copia cada parte a medida que llega, así que el archivo muestra `ready` antes tras terminar la subida.
+Con partes, puedes añadir la subida al despliegue antes de que lleguen las partes. El despliegue copia cada parte a medida que llega, así que el archivo muestra `ready` más pronto después de que termine la subida.
 
 ### Usar el modelo añadido
 
-Nombra el archivo en tu flujo de trabajo como nombrarías un modelo del Build. Para una LoRA, define la entrada `lora_name` del cargador con el nombre del archivo, como muestra Definir lora_name en el flujo de trabajo, y envía el trabajo al despliegue. Un trabajo que nombra un archivo que aún se está añadiendo se rechaza antes de llegar a un worker. La API responde `422`:
+Nombra el archivo en tu flujo de trabajo como lo harías con un modelo en el Build. Para una LoRA, define la entrada `lora_name` del cargador con el nombre del archivo, como muestra Definir lora_name en el flujo de trabajo, y envía la tarea al despliegue. Una tarea que nombra un archivo que aún se está añadiendo se rechaza antes de llegar a un worker. La API responde `422`:
     
     
     {
@@ -520,15 +529,15 @@ Nombra el archivo en tu flujo de trabajo como nombrarías un modelo del Build. P
     }
     
 
-Un trabajo que nombra un archivo fallido se rechaza con el código `model_failed` y el mensaje `my_style.safetensors was not added to this deployment. Remove it and add it again.` Una ejecución desde el editor de Comfy Cloud se rechaza con la misma frase.
+Una tarea que nombra un archivo fallido se rechaza con el código `model_failed` y el mensaje `my_style.safetensors was not added to this deployment. Remove it and add it again.` Una ejecución desde el editor de Comfy Cloud se rechaza con la misma frase.
 
-Envía los trabajos que usan el archivo solo cuando muestre ready. Un nodo cargador de un paquete de nodos personalizados se comprueba solo contra lo que el despliegue listó unos segundos antes, así que un trabajo enviado justo después de una adición puede llegar a un worker sin el archivo y fallar con el error `Value not in list`.
+Envía las tareas que usan el archivo solo cuando indique que está listo. Un nodo cargador de un paquete de nodos personalizados se comprueba solo contra lo que el despliegue incluía en su lista unos segundos antes, así que una tarea enviada justo después de añadir el archivo puede llegar a un worker sin el archivo y fallar con un error `Value not in list`.
 
-En el editor de Comfy Cloud, selecciona el despliegue en **Run on** y después recarga la página o pulsa `R` cuando el archivo muestre ready. El editor no actualiza por su cuenta los modelos del despliegue. Después, el archivo aparece en la lista del nodo cargador, como la lista `lora_name` de un nodo `Load LoRA (Model and CLIP)`, y en la **Model Library** de la **Left sidebar**. El despliegue conserva los modelos añadidos cuando pasa a otra versión, revierte, se detiene o se inicia. Si la versión a la que pasas tiene su propio archivo con la misma carpeta y el mismo nombre, el despliegue usa el archivo de la versión.
+En el editor de Comfy Cloud, un archivo subido con **+** aparece en las listas del cargador en cuanto su estado es **Ready**. Para un archivo añadido en Developer Platform o con comfy-cli, selecciona el despliegue en **Run on** y, después, recarga la página o pulsa `R`; el editor no detecta esos archivos por su cuenta. En ambos casos, el archivo aparece en la lista de su nodo cargador, como la lista `lora_name` de un nodo `Load LoRA (Model and CLIP)`. El despliegue conserva los modelos añadidos cuando pasa a otra versión, se revierte, se detiene o se inicia. Si la versión a la que pasas tiene su propio archivo con la misma carpeta y el mismo nombre, el despliegue usa el archivo de esa versión.
 
 ### Eliminar un modelo añadido
 
-Eliminar un modelo borra el archivo del almacenamiento del despliegue. Los trabajos que lo nombran fallan. Un trabajo ya en ejecución puede terminar igualmente. Un worker que ya cargó el archivo puede seguir usándolo unos minutos, y un worker en ejecución puede devolver el resultado guardado de un trabajo idéntico a uno que ya ejecutó.
+Eliminar un modelo borra el archivo del almacenamiento del despliegue. Las tareas que lo indican por nombre fallan. Una tarea que ya está en ejecución puede terminar de todos modos. Un worker que ya cargó el archivo puede seguir usándolo durante unos minutos, y un worker en ejecución puede devolver el resultado guardado de una tarea idéntica a otra que ya ejecutó.
 
   * Developer Platform
 
@@ -538,19 +547,19 @@ Eliminar un modelo borra el archivo del almacenamiento del despliegue. Los traba
 
 
   1. Abre la página del despliegue.
-  2. Debajo de **Added models** , en la fila del archivo, haz clic en **Remove**.
+  2. En **Added models** , en la fila del archivo, haz clic en **Remove**.
 
 
 
-Nombra el archivo como `<folder>/<name>`, la carpeta y el nombre que muestra `comfy deploy models ls`:
+Indica el nombre del archivo como `<folder>/<name>`, la carpeta y el nombre que muestra `comfy deploy models ls`:
     
     
     comfy deploy models rm <deployment> loras/my_style.safetensors
     
 
-El comando pregunta antes de eliminar el archivo. Para omitir la pregunta, añade `--yes`.También puedes indicar el ID del archivo en lugar de `<folder>/<name>`. `comfy deploy models ls` no imprime IDs. Para verlos, ejecuta `comfy --json deploy models ls <deployment>`.
+El comando pregunta antes de eliminar el archivo. Para saltar la pregunta, agrega `--yes`.También puedes indicar el ID del archivo en lugar de `<folder>/<name>`. `comfy deploy models ls` no imprime IDs. Para verlos, ejecuta `comfy --json deploy models ls <deployment>`.
 
-El archivo muestra removing y después sale de la lista cuando termina la eliminación, incluso cuando el archivo no se pudo borrar. Si la versión que ejecuta el despliegue tiene su propio archivo con la misma carpeta y el mismo nombre, solo se elimina la entrada y el archivo de la versión permanece.
+El archivo aparece como removing y luego sale de la lista cuando termina la eliminación, incluso cuando el archivo no se pudo eliminar. Si la versión que ejecuta el despliegue tiene su propio archivo con la misma carpeta y el mismo nombre, solo se elimina la entrada y el archivo de la versión permanece.
 
 ### Reglas y errores
 
@@ -558,8 +567,8 @@ Una adición sigue estas reglas:
 
   * **El nombre del archivo** es un nombre con letras, dígitos, `.`, `_` y `-`, y empieza por una letra o un dígito.
   * **La carpeta** (`type`) es una carpeta de modelos, como `loras`, `checkpoints` o `vae`, u otra carpeta dentro de `models`. No puede ser `custom_nodes` ni `configs`, ni otra capitalización de una carpeta conocida, como `LoRAs`.
-  * **Un archivo por carpeta y nombre** : se rechaza un nombre que la versión del Build o el despliegue ya tenga en esa carpeta.
-  * **Se aplica el ajuste de modelos del Build** : un Build definido como **Choose which models** rechaza todos los modelos añadidos, y un Build que bloquea un nombre de archivo rechaza ese nombre.
+  * **Un archivo por carpeta y nombre** : se rechaza un nombre que la versión de la compilación o el despliegue ya tenga en esa carpeta.
+  * **Se aplica el ajuste de modelos de la compilación** : una compilación definida como **Choose which models** rechaza todos los modelos añadidos, y una compilación que bloquea un nombre de archivo rechaza ese nombre.
 
 Cada rechazo no añade nada y responde con un código `error` y un `message` que puedes mostrar:
     
@@ -573,12 +582,12 @@ Cada rechazo no añade nada y responde con un código `error` y un `message` que
 Estado| `error`| Cuándo  
 ---|---|---  
 `400`| `INVALID_REQUEST`| Falta `blobId`, `type` no es una carpeta de modelos, o el nombre del archivo incumple la regla anterior.  
-`404`| `UPLOAD_NOT_FOUND`| La subida no es de este espacio de trabajo, no es un modelo, o su archivo aún no está disponible. Sube el archivo antes de añadirlo, salvo que subas por partes.  
+`404`| `UPLOAD_NOT_FOUND`| La subida no pertenece a este espacio de trabajo, no es un modelo, o su archivo aún no está disponible. Sube el archivo antes de añadirlo, salvo que subas por partes.  
 `404`| `NOT_FOUND`| El despliegue, o la entrada que eliminas, no existe en este espacio de trabajo.  
 `409`| `DEPLOYMENT_BUSY`| El despliegue se está iniciando, deteniendo o actualizando. Añade o elimina el modelo cuando muestre Ready o Stopped.  
-`409`| `MODEL_POLICY`| El ajuste de modelos del Build no permite el archivo.  
-`409`| `MODEL_NAME_TAKEN`| La versión del Build o el despliegue ya tiene un archivo con esa carpeta y ese nombre.  
-`409`| `MODEL_STORAGE_EXCEEDED`| Los modelos del Build y los modelos añadidos necesitarían más almacenamiento del que puede tener el despliegue.  
+`409`| `MODEL_POLICY`| El ajuste de modelos de la compilación no permite el archivo.  
+`409`| `MODEL_NAME_TAKEN`| La versión de la compilación o el despliegue ya tiene un archivo con esa carpeta y ese nombre.  
+`409`| `MODEL_STORAGE_EXCEEDED`| Los modelos de la compilación y los modelos añadidos necesitarían más almacenamiento del que puede tener el despliegue.  
 `409`| `MODEL_LIST_TOO_LARGE`| El despliegue tiene demasiados modelos para añadir otro. El mensaje indica si debes eliminar un modelo añadido o usar una versión con menos modelos.  
 `409`| `VOLUME_SHARED`| El despliegue comparte su almacenamiento con otro despliegue, así que no se le pueden añadir modelos.  
 `503`| `SERVICE_UNAVAILABLE`| El servicio no pudo comprobar la adición a tiempo. Envía la misma adición otra vez.  
@@ -754,6 +763,18 @@ Para saber cómo se facturan los despliegues, consulta [Facturación de desplieg
 
 Sí. Cuando creas un Build en la Developer Platform, puedes subir uno o más flujos de trabajo para preseleccionar sus modelos y nodos personalizados. Incluye las dependencias de todos los flujos de trabajo que planeas ejecutar y después envía cada flujo de trabajo en formato API al despliegue.Cada despliegue usa una clase de GPU. Para ejecutar flujos de trabajo en clases de GPU distintas, crea despliegues separados del mismo Build.
 
+¿Un lienzo abierto mantiene la GPU en marcha?
+
+No. Es una ejecución la que inicia o despierta el cómputo, y una pestaña abierta por sí sola no mantiene la GPU encendida. Cuando no hay trabajos en ejecución ni en cola, el despliegue libera sus workers al terminar el tiempo de mantenimiento configurado en **Keep worker up after a job** , aunque la pestaña siga abierta. Con **Always-warm workers** en `0` se liberan todos; los workers always-warm siguen en marcha y facturando, y toman la siguiente tarea sin arranque en frío. Una ejecución que debe despertar un worker liberado tarda más en arrancar. Para saber cómo se factura ese tiempo, consulta [Facturación de despliegues](https://docs.comfy.org/es/development/deploy/cloud-usage#facturaci%C3%B3n-de-despliegues).
+
+¿Los flujos de trabajo y las salidas se conservan cuando el cómputo se suspende?
+
+Sí. Los flujos de trabajo guardados, las entradas subidas y las salidas completadas siguen disponibles cuando el cómputo se suspende, cuando se reinicia y cuando el despliegue pasa a una versión nueva. Los archivos temporales y las cachés que un nodo personalizado escribe fuera de las carpetas de salida habituales no tienen persistencia garantizada.
+
+¿Actualizar el Build interrumpe un trabajo en curso?
+
+No. Los trabajos que ya están en ejecución terminan en la versión con la que empezaron, y solo los trabajos enviados después de la actualización corren en la versión nueva.
+
 ## Próximos pasos
 
 Cuando tu despliegue esté en ejecución, usa estas páginas para enviarle flujos de trabajo desde tu propio código.
@@ -780,4 +801,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/serverless/overview.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/serverless/overview)
 
-[Fuentes del Build](https://docs.comfy.org/es/development/serverless/build-sources)[Desplegar en Comfy Cloud](https://docs.comfy.org/es/development/deploy/cloud)
+[Builds personalizados](https://docs.comfy.org/es/development/deploy/cloud-custom-builds)[List the model directories a model may be placed in](https://docs.comfy.org/es/api-reference/builder/list-the-model-directories-a-model-may-be-placed-in)

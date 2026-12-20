@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-3-1/
 title: Tripo 3.1 in ComfyUI: High-Detail 3D Asset Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:47.013928+00:00
+fetched_at: 2026-12-20T13:06:56.152825+00:00
 ---
 
 # Tripo 3.1 in ComfyUI: High-Detail 3D Asset Generation - ComfyUI
@@ -34,11 +34,7 @@ Copy pageCopy page
 
 Tripo 3.1 is the latest model version available through Tripo Partner Nodes in ComfyUI. It offers higher geometry density and improved surface quality compared to previous versions, making it suitable for close-up production use.
 
-## 
-
-​
-
-What Tripo 3.1 is good at
+## What Tripo 3.1 is good at
 
 Compared to previous Tripo model versions, 3.1 provides the following improvements:
 
@@ -49,11 +45,7 @@ Compared to previous Tripo model versions, 3.1 provides the following improvemen
 
 
 
-## 
-
-​
-
-Use Cases
+## Use Cases
 
   * **Game hero assets** : For close-up camera shots and promotional key art.
   * **Marketing visuals** : Where geometric fidelity and material quality are critical.
@@ -62,11 +54,7 @@ Use Cases
 
 
 
-## 
-
-​
-
-Version Comparison
+## Version Comparison
 
 Aspect| Tripo 3.1| Previous Versions  
 ---|---|---  
@@ -99,11 +87,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Text-to-Model
+## Text-to-Model
 
 Generate a high-detail 3D model from a text prompt using Tripo 3.1. ![Tripo 3.1 Text-to-Model workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_tripo3_1_text_to_model-1.webp)
 
@@ -115,11 +99,7 @@ Try the Text-to-Model workflow instantly on Comfy Cloud.
 
 Download JSON or search “Tripo 3.1 Text-to-Model” in Template Library.
 
-## 
-
-​
-
-Image-to-Model
+## Image-to-Model
 
 Generate a high-detail 3D model from an image input using Tripo 3.1. ![Tripo 3.1 Image-to-Model workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_tripo3_1_image_to_model-1.webp)
 
@@ -131,11 +111,7 @@ Try the Image-to-Model workflow instantly on Comfy Cloud.
 
 Download JSON or search “Tripo 3.1 Image-to-Model” in Template Library.
 
-## 
-
-​
-
-Multiview-to-Model
+## Multiview-to-Model
 
 Generate a high-detail 3D model from multiple view images using Tripo 3.1. ![Tripo 3.1 Multiview-to-Model workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_tripo3_1_multiview_to_model-1.webp)
 

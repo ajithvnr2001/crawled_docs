@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/video/wan/fun-camera/
-title: ComfyUI Wan2.1 Fun Camera Official Examples - ComfyUI
+title: Wan2.1 Fun Camera in ComfyUI: Camera-Motion Video Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.348718+00:00
+fetched_at: 2026-12-20T13:06:52.470304+00:00
 ---
 
-# ComfyUI Wan2.1 Fun Camera Official Examples - ComfyUI
+# Wan2.1 Fun Camera in ComfyUI: Camera-Motion Video Generation - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/wan/fun-camera/
 
@@ -30,11 +30,11 @@ Back to top
 
 Wan2.1
 
-# ComfyUI Wan2.1 Fun Camera Official Examples
+# Wan2.1 Fun Camera in ComfyUI: Camera-Motion Video Generation
 
 Copy pageCopy page
 
-This guide demonstrates how to use Wan2.1 Fun Camera in ComfyUI for video generation
+Generate video where the camera moves as you direct it with Wan2.1 Fun Camera in ComfyUI, in 1.3B and 14B versions at 512 to 1024 px, up to 81 frames.
 
 Copy pageCopy page
 

@@ -3,8 +3,5 @@
   "file": "tutorials/video/ltxv.md",
   "title": "LTX-Video 0.9.5 in ComfyUI: T2V, I2V, Multi-Frame Control - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:51:44.448828+00:00",
-  "html_len": 509965,
-  "md_len": 5680,
-  "depth": 0
+  "fetched_at": "2026-12-20T13:06:52.891155+00:00"
 }

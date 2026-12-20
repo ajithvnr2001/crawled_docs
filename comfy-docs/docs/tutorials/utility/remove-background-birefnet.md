@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/remove-background-birefnet/
 title: BiRefNet: Remove Image Background in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T16:52:08.901704+00:00
+fetched_at: 2026-12-20T13:06:54.320617+00:00
 ---
 
 # BiRefNet: Remove Image Background in ComfyUI - ComfyUI
@@ -29,7 +29,7 @@ Segmentation & Background
 
 Copy pageCopy page
 
-Learn how to remove image backgrounds using the BiRefNet model, natively supported in ComfyUI
+Remove image backgrounds in ComfyUI with BiRefNet: one-click template, RGBA output, and clean masks for hair, fur and product edges.
 
 Copy pageCopy page
 
@@ -135,4 +135,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/utility/remove-background-birefnet.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/utility/remove-background-birefnet)
 
-[SAM 3.1 segmentation](https://docs.comfy.org/tutorials/utility/video-segment-sam3)[SAM 3D Body](https://docs.comfy.org/tutorials/utility/sam3d-body)
+[BiRefNet v2](https://docs.comfy.org/tutorials/utility/remove-background-birefnet-v2)[RMBG 3.0](https://docs.comfy.org/tutorials/utility/rmbg-3-0)

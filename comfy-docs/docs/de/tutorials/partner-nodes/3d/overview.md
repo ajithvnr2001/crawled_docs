@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/3d/overview/
 title: 3D-Modelle in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:42.810811+00:00
+fetched_at: 2026-12-20T13:06:50.107140+00:00
 ---
 
 # 3D-Modelle in ComfyUI - ComfyUI
@@ -35,6 +35,10 @@ Seite kopierenSeite kopieren
 ComfyUI Partner-Nodes bieten Ihnen Zugriff auf gehostete 3D-Generierungsmodelle von Anbietern wie Hy3D, Meshy, Rodin und Tripo. So können Sie texturierte Meshes aus einem Text-Prompt oder Referenzbild ohne lokale GPU erstellen. Diese Seite hilft Ihnen, das richtige Modell für Text-to-3D, Image-to-3D oder Charakterrekonstruktion auszuwählen.
 
 ## 3D-Modelle durchsuchen
+
+## Hi3D 3.0
+
+3D-Modelle aus Bildern, Texturierung, Relief, Aufteilen und Mehrfarbig für den Druck
 
 ## Hy3D 3.0
 
@@ -101,6 +105,7 @@ Tripos Node zur Modellgenerierung
 
 Partner| Modelle  
 ---|---  
+Hi3D| [Hi3D 3.0](https://docs.comfy.org/de/tutorials/partner-nodes/hi3d/hi3d-3-0)  
 Hy3D| [Hy3D 3.0](https://docs.comfy.org/de/tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0)  
 Meshy| [Meshy 7](https://docs.comfy.org/de/tutorials/partner-nodes/meshy/meshy-7), [Meshy 6](https://docs.comfy.org/de/tutorials/partner-nodes/meshy/meshy-6)  
 Rodin| [Rodin](https://docs.comfy.org/de/tutorials/partner-nodes/rodin/model-generation)  
@@ -114,4 +119,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/3d/overview.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/3d/overview)
 
-[WaveSpeed FlashVSR](https://docs.comfy.org/de/tutorials/partner-nodes/wavespeed/wavespeed-flashvsr)[Hy3D 3.6](https://docs.comfy.org/de/tutorials/partner-nodes/hy3d/hy3d-3-6)
+[WaveSpeed FlashVSR](https://docs.comfy.org/de/tutorials/partner-nodes/wavespeed/wavespeed-flashvsr)[Hi3D 3.0](https://docs.comfy.org/de/tutorials/partner-nodes/hi3d/hi3d-3-0)

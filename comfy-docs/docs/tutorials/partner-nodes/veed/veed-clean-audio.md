@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/veed/veed-clean-audio/
 title: VEED Clean Audio: Speech Cleanup for Audio and Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:38:30.827027+00:00
+fetched_at: 2026-12-20T13:06:55.716402+00:00
 ---
 
 # VEED Clean Audio: Speech Cleanup for Audio and Video - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-23T16:38:30.827027+00:00
 > Source: https://docs.comfy.org/tutorials/partner-nodes/veed/veed-clean-audio/
 
 ## On this page
+
+Back to top
 
   * Available workflows
     * Clean Audio
@@ -57,17 +59,9 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
+## Available workflows
 
-​
-
-Available workflows
-
-### 
-
-​
-
-Clean Audio
+### Clean Audio
 
 Clean a voice recording before it goes anywhere else. The node is the first step of a voice pipeline: send the cleaned speech to a lip sync node, a transcription step, or a mix, and the noise floor of the original never reaches them. ![VEED Clean Audio: Speech Cleanup workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_veed_clean_audio-1.webp)
 
@@ -85,11 +79,7 @@ Download JSON or search “VEED Clean Audio: Speech Cleanup” in Template Libra
 
 Load into the `LoadAudio` node
 
-### 
-
-​
-
-Clean Audio (in Video)
+### Clean Audio (in Video)
 
 Clean the speech inside a clip without touching the picture. Only the soundtrack is replaced, with the cleaned 48 kHz mono speech, so the result is the same edit with a usable voice track. ![VEED Clean Audio: Video Speech Cleanup workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_veed_clean_audio_video-1.webp)
 
@@ -109,11 +99,7 @@ Load into the `LoadVideo` node. The clip needs an audio track
 
 A clip with no audio track stops with an error instead of returning a silent video. Only the first audio track is kept: extra audio tracks and embedded subtitles are dropped, so export those first when the clip carries more than one.
 
-## 
-
-​
-
-Node controls
+## Node controls
 
 Control| Values| Applies to| Effect  
 ---|---|---|---  
@@ -125,11 +111,7 @@ Control| Values| Applies to| Effect
   
 Pauses between words are always cleaned completely, whatever `strength` is set to, and values above the default change little. Peaks are capped at -1.1 dBTP, so a loud target stops early: typical speech settles near -15 LUFS.
 
-## 
-
-​
-
-Tips
+## Tips
 
   * **Leave`strength` at the default first.** It is tuned for speech. Lower it only when the room tone behind the voice is part of the sound you want to keep.
   * **Normalize when the cleaned audio has to match other clips.** A shared `target_lufs` is what makes a series of recordings sit at the same level.
@@ -139,11 +121,7 @@ Tips
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version
   2. Go to Template Library, search for `VEED`

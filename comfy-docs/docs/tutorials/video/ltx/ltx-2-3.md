@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/ltx/ltx-2-3/
 title: LTX-2.3 in ComfyUI: Video and Audio Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:58.579004+00:00
+fetched_at: 2026-12-20T13:06:53.707053+00:00
 ---
 
 # LTX-2.3 in ComfyUI: Video and Audio Workflows - ComfyUI

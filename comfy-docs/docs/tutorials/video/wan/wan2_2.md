@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/video/wan/wan2_2/
-title: Wan2.2 Video Generation ComfyUI Official Native Workflow Example - ComfyUI
+title: Wan2.2 in ComfyUI: Text-to-Video, Image-to-Video, and FLF2V - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:34.890515+00:00
+fetched_at: 2026-12-20T13:06:50.995835+00:00
 ---
 
-# Wan2.2 Video Generation ComfyUI Official Native Workflow Example - ComfyUI
+# Wan2.2 in ComfyUI: Text-to-Video, Image-to-Video, and FLF2V - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/wan/wan2_2/
 
@@ -39,7 +39,7 @@ Back to top
 
 Wan Video
 
-# Wan2.2 Video Generation ComfyUI Official Native Workflow Example
+# Wan2.2 in ComfyUI: Text-to-Video, Image-to-Video, and FLF2V
 
 Copy pageCopy page
 

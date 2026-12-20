@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/wavespeed/wavespeed-flashvsr/
 title: WaveSpeed FlashVSR - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.729028+00:00
+fetched_at: 2026-12-20T13:06:55.143158+00:00
 ---
 
 # WaveSpeed FlashVSR - ComfyUI

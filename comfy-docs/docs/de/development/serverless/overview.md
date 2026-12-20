@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/serverless/overview/
 title: Comfy Cloud Deployments und Build-Versionen verwalten - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.210698+00:00
+fetched_at: 2026-12-20T13:06:51.538120+00:00
 ---
 
 # Comfy Cloud Deployments und Build-Versionen verwalten - ComfyUI
@@ -762,6 +762,18 @@ Wie Deployments abgerechnet werden, erfahren Sie unter [Deployment-Abrechnung](h
 Kann ein Build aus mehreren Workflows stammen?
 
 Ja. Wenn Sie auf der Developer Platform einen Build erstellen, können Sie einen oder mehrere Workflows hochladen, um deren Modelle und Custom Nodes vorauszuwählen. Binden Sie die Abhängigkeiten aller Workflows ein, die Sie ausführen möchten, und senden Sie dann jeden Workflow im API-Format an das Deployment.Jedes Deployment verwendet eine GPU-Klasse. Um Workflows auf verschiedenen GPU-Klassen auszuführen, erstellen Sie separate Deployments desselben Builds.
+
+Hält eine geöffnete Canvas die GPU am Laufen?
+
+Nein. Ein Lauf startet oder weckt die Compute, eine offene Registerkarte allein hält die GPU nicht am Laufen. Wenn keine Jobs laufen oder in der Warteschlange stehen, gibt das Deployment seine Worker frei, sobald die Keep-alive-Zeit aus **Keep worker up after a job** endet, auch wenn die Registerkarte offen bleibt. Bei **Always-warm workers** `0` betrifft das alle Worker; Always-warm-Worker laufen weiter und werden weiter abgerechnet und übernehmen den nächsten Job ohne Kaltstart. Ein Lauf, der einen freigegebenen Worker wecken muss, startet langsamer. Wie diese Zeit abgerechnet wird, steht unter [Deployment-Abrechnung](https://docs.comfy.org/de/development/deploy/cloud-usage#deployment-billing).
+
+Bleiben Workflows und Ausgaben erhalten, wenn die Compute schläft?
+
+Ja. Gespeicherte Workflows, hochgeladene Eingaben und abgeschlossene Ausgaben bleiben verfügbar, wenn die Compute schläft, neu startet und wenn das Deployment auf eine neue Version wechselt. Temporäre Dateien und Caches, die ein Custom Node außerhalb der üblichen Ausgabeordner schreibt, sind nicht dauerhaft garantiert.
+
+Unterbricht ein Build-Update einen laufenden Job?
+
+Nein. Bereits laufende Jobs werden auf der Version beendet, mit der sie gestartet sind, und nur danach eingereichte Jobs laufen auf der neuen Version.
 
 ## Nächste Schritte
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/minimax/minimax-h3-multiframe/
 title: MiniMax H3 Multiframe: Video Continuations and Multi-Shot Scenes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:55.403322+00:00
+fetched_at: 2026-12-20T13:06:52.820341+00:00
 ---
 
 # MiniMax H3 Multiframe: Video Continuations and Multi-Shot Scenes - ComfyUI

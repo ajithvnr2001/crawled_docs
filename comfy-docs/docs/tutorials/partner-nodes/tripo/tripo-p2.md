@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-p2/
 title: Tripo P2: Quad Topology 3D Model Generation in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:39.790779+00:00
+fetched_at: 2026-12-20T13:06:55.878547+00:00
 ---
 
 # Tripo P2: Quad Topology 3D Model Generation in ComfyUI - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:39.790779+00:00
 > Source: https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-p2/
 
 ## On this page
+
+Back to top
 
   * What Tripo P2 is good at
   * Tripo P2: Text to Model
@@ -61,11 +63,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-What Tripo P2 is good at
+## What Tripo P2 is good at
 
   * **Native quad topology** : quad meshes with clean edge flow, ready for rigging and animation without manual retopology
   * **Large mesh budgets** : 48 to 50,000 triangles, or 48 to 25,000 quads in quad mode
@@ -74,11 +72,7 @@ What Tripo P2 is good at
 
 Pricing depends on the selected texture level. See [Pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing) for details.
 
-## 
-
-​
-
-Tripo P2: Text to Model
+## Tripo P2: Text to Model
 
 Generate a 3D model from a text description. Tripo P2 first draws a concept image from the prompt (controlled by `image_seed`), then models the geometry from it. ![Tripo P2 Text to Model Workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_tripo_p2_text_to_model-1.webp)
 
@@ -90,11 +84,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Tripo P2: Text to Model” in Template Library
 
-### 
-
-​
-
-Steps to Run
+### Steps to Run
 
   1. **Enter your prompt** : describe the 3D model in the **Tripo P2: Text to Model** node (up to 1024 characters). A negative prompt is available in advanced options
   2. **Choose the texture level** : `standard` (2K), `detailed` (4K), `extreme` (8K), or `none` for an untextured mesh
@@ -104,19 +94,11 @@ Steps to Run
 
 After generation, the node requests the texture level you selected, so the mesh is textured as part of generation, and the workflow saves that result directly (the GLB output, or FBX when `quad` is on). The template also contains **TripoTextureNodeV2** , **TripoRigNode** , **TripoRetargetNode** , and **TripoConversionNode** nodes, but they are bypassed and disconnected by default: connect and enable them (`Ctrl+B` toggles bypass) when you want that extra post-processing.
 
-### 
-
-​
-
-Quad output note
+### Quad output note
 
 When `quad` is enabled, connect **Save 3D** to the FBX output slot. When `quad` is disabled, use the GLB output slot.
 
-## 
-
-​
-
-Tripo P2: Image to Model
+## Tripo P2: Image to Model
 
 Generate a 3D model from a single reference image. ![Tripo P2 Image to Model Workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_tripo_p2_image_to_model-1.webp)
 
@@ -128,11 +110,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Tripo P2: Image to Model” in Template Library
 
-### 
-
-​
-
-Steps to Run
+### Steps to Run
 
   1. **Upload a reference image** : load a front-view image of your subject with the **LoadImage** node
   2. **Choose the texture level** : `standard`, `detailed`, `extreme`, or `none`
@@ -142,22 +120,14 @@ Steps to Run
 
 
 
-### 
-
-​
-
-Input tips
+### Input tips
 
   * Low-resolution or low-quality images can be enhanced before modeling with the `enable_image_autofix` advanced option
   * `align_image` orientation rotates the model to the viewpoint of the input image (advanced options)
 
 
 
-## 
-
-​
-
-Tripo P2: Multiview to Model
+## Tripo P2: Multiview to Model
 
 Generate a 3D model from reference views. The multiview node takes a required front view plus up to three of the left, back, and right views, and at least one of those extra views must be connected: with the front view alone the node returns an error. It reconstructs the geometry with the same native quad topology as the other P2 nodes. ![Tripo P2 Multiview to Model Workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_tripo_p2_multiview_to_model-1.webp)
 
@@ -179,11 +149,7 @@ Download JSON or search “Tripo P2: Multiview to Model” in Template Library
 
 `LoadImage` node 19 · back view
 
-### 
-
-​
-
-Steps to Run
+### Steps to Run
 
   1. **Load the reference views** : the template ships with a front view (`LoadImage` node 16) and a back view (`LoadImage` node 19). The node also exposes `image_left` and `image_right` inputs for a four-view reconstruction
   2. **Choose the texture level** : `standard` (2K), `detailed` (4K), `extreme` (8K), or `none` for an untextured mesh
@@ -193,11 +159,7 @@ Steps to Run
 
 The workflow saves the generated mesh directly. The texture, rig, retarget, and conversion nodes the template also contains are bypassed and disconnected by default.
 
-## 
-
-​
-
-Node options reference
+## Node options reference
 
 Options shared by all three P2 nodes:
 
@@ -217,26 +179,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/tripo/tripo-p2.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/tripo/tripo-p2)
 
-[Hyper3D Rodin in ComfyUI: Single and Multi-View 3D GenerationPrevious](https://docs.comfy.org/tutorials/partner-nodes/rodin/model-generation)[Tripo P1 in ComfyUI: Text, Image, and Multiview 3D GenerationNext](https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-p1)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Tripo H3.5](https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-3-5)[Tripo P1](https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-p1)

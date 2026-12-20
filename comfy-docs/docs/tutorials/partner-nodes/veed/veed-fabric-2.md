@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/veed/veed-fabric-2/
 title: VEED Fabric 2.0 in ComfyUI: Long-Take Talking Photo - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:39.169967+00:00
+fetched_at: 2026-12-20T13:06:56.013300+00:00
 ---
 
 # VEED Fabric 2.0 in ComfyUI: Long-Take Talking Photo - ComfyUI

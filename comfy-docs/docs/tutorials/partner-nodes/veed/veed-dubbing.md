@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/veed/veed-dubbing/
 title: VEED Dubbing: Translate and Lip Sync Video Speech in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T15:15:42.106330+00:00
+fetched_at: 2026-12-20T13:06:55.946887+00:00
 ---
 
 # VEED Dubbing: Translate and Lip Sync Video Speech in ComfyUI - ComfyUI
@@ -58,17 +58,9 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
+## Available workflow
 
-​
-
-Available workflow
-
-### 
-
-​
-
-VEED Dubbing: video translation
+### VEED Dubbing: video translation
 
 Translate a clip you already have. The performance, the shot and the timing stay as recorded; what changes is the language the speaker is heard in. ![VEED Dubbing workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_veed_dubbing-1.webp)
 
@@ -88,11 +80,7 @@ Load into the `LoadVideo` node. One speaker facing the camera
 
 The clip runs up to 599 seconds and the output is as long as its audio track, at 25 fps.
 
-## 
-
-​
-
-Node controls
+## Node controls
 
 Control| Values| Effect  
 ---|---|---  
@@ -102,11 +90,7 @@ Control| Values| Effect
 `source_language`| `auto` or a language| The language spoken in the video. `auto` is the default  
 `seed`| integer| Rerun control only. Results stay non-deterministic  
   
-## 
-
-​
-
-Tips
+## Tips
 
   * **Send footage with a visible speaker.** Dubbing works on what it can see, so a single person facing the camera is the reliable case. Backs of heads, hands, product shots and crowd scenes do not dub.
   * **Check that the audio actually has speech.** Narration, dialogue and interviews all work. Music, sound effects and silence give the model nothing to translate.
@@ -116,11 +100,7 @@ Tips
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version
   2. Go to Template Library, search for `VEED Dubbing`
@@ -135,4 +115,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/veed/veed-dubbing.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/veed/veed-dubbing)
 
-[Astra 2](https://docs.comfy.org/tutorials/partner-nodes/topaz/astra-2)[Video Nodes](https://docs.comfy.org/tutorials/partner-nodes/veed/veed-video)
+[Fabric H3](https://docs.comfy.org/tutorials/partner-nodes/veed/veed-fabric-h3)[Video Nodes](https://docs.comfy.org/tutorials/partner-nodes/veed/veed-video)

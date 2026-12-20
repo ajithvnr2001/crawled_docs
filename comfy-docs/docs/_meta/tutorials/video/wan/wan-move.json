@@ -1,7 +1,7 @@
 {
   "url": "https://docs.comfy.org/tutorials/video/wan/wan-move/",
   "file": "tutorials/video/wan/wan-move.md",
-  "title": "ComfyUI Wan-Move Workflow Example - ComfyUI",
+  "title": "Wan-Move in ComfyUI: Motion Control From Point Trajectories - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-11-26T17:36:35.455097+00:00"
+  "fetched_at": "2026-12-20T13:06:51.846263+00:00"
 }

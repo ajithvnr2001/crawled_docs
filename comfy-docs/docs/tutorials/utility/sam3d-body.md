@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/utility/sam3d-body/
 title: SAM 3D Body: Extract 3D Human Mesh From Video in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:41.794253+00:00
+fetched_at: 2026-12-20T13:06:54.011876+00:00
 ---
 
 # SAM 3D Body: Extract 3D Human Mesh From Video in ComfyUI - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:41.794253+00:00
 > Source: https://docs.comfy.org/tutorials/utility/sam3d-body/
 
 ## On this page
+
+Back to top
 
   * SAM 3D Body: 3D Human Mesh Extraction From Video
   * How it works
@@ -31,11 +33,7 @@ Copy pageCopy page
 
 **SAM 3D Body** is an open-source model that recovers a full-body 3D human mesh from a single video. It combines video tracking, person detection, and mesh prediction to reconstruct the human body with pose, shape, and face expressions, then renders the recovered rig back onto the video. The workflow is useful for motion capture prototyping, biomechanics analysis, and character animation previsualization.
 
-### 
-
-​
-
-SAM 3D Body: 3D Human Mesh Extraction From Video
+### SAM 3D Body: 3D Human Mesh Extraction From Video
 
 Load a video of a person. Extract a full-body 3D human mesh with pose, shape, and face expressions, rendered as an overlay video. ![SAM 3D Body workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_sam3d_body-1.webp)
 
@@ -76,11 +74,7 @@ Download JSON or search “SAM 3D Body: 3D Human Mesh Extraction From Video” i
 
 `LoadVideo` node 85 · `woman_holding_water_glass.mp4`
 
-## 
-
-​
-
-How it works
+## How it works
 
   1. **Video tracking** : SAM3 tracks the person across the video frames. Tracking is practically required when multiple people appear in the clip, and improves detection accuracy in general
   2. **Person detection** : RT-DETR detects the person bounding boxes, guided by the text prompt (`person`)
@@ -91,11 +85,7 @@ How it works
 
 
 
-## 
-
-​
-
-Steps to run
+## Steps to run
 
   1. **Load a video** : use the `LoadVideo` node to load a video of a person
   2. **Queue the workflow** : press Ctrl (Cmd on macOS) + Enter
@@ -104,11 +94,7 @@ Steps to run
 
 
 
-## 
-
-​
-
-Model downloads
+## Model downloads
 
 Download the SAM 3D Body model and required files. Place them in the corresponding `models/` subdirectories.
 
@@ -128,11 +114,7 @@ moge_2_vitl_normal_fp16.safetensors: optional camera FOV estimation for alignmen
 
 rt_detr_v4-x-hgnet_fp32.safetensors: RT-DETR person detection model
 
-### 
-
-​
-
-Model storage location
+### Model storage location
     
     
     📂 ComfyUI/
@@ -153,26 +135,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/utility/sam3d-body.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/utility/sam3d-body)
 
-[MediaPipe: Face Detection in ComfyUIPrevious](https://docs.comfy.org/tutorials/utility/face-detection/mediapipe)[ComfyUI Depth Anything 3 ExamplesNext](https://docs.comfy.org/tutorials/utility/depth-anything-3)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[RMBG 3.0](https://docs.comfy.org/tutorials/utility/rmbg-3-0)[MediaPipe Face Detection](https://docs.comfy.org/tutorials/utility/face-detection/mediapipe)

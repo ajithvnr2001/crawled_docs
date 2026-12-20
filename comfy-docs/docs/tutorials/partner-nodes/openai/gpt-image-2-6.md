@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2-6/
 title: OpenAI GPT Image 2.6: Flare and Sunburst Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:25.304789+00:00
+fetched_at: 2026-12-20T13:06:58.044524+00:00
 ---
 
 # OpenAI GPT Image 2.6: Flare and Sunburst Workflows - ComfyUI
@@ -30,7 +30,7 @@ OpenAI
 
 Copy pageCopy page
 
-Generate and edit images in ComfyUI with the OpenAI GPT Image 2.6 Flare and Sunburst partner nodes: fast drafts, detail-first renders, and six templates including GIF and SVG.
+Generate and edit images in ComfyUI with the OpenAI GPT Image 2.6 Flare and Sunburst nodes: fast drafts, detail-first renders, GIF and SVG templates.
 
 Copy pageCopy page
 

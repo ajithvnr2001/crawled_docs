@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/wan/wan3-0/
 title: Wan 3.0 in ComfyUI: Video Generation with Synchronized Audio - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T14:35:06.591965+00:00
+fetched_at: 2026-12-20T13:06:54.996684+00:00
 ---
 
 # Wan 3.0 in ComfyUI: Video Generation with Synchronized Audio - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-19T14:35:06.591965+00:00
 > Source: https://docs.comfy.org/tutorials/partner-nodes/wan/wan3-0/
 
 ## On this page
+
+Back to top
 
   * What Wan 3.0 is good at
   * Example outputs
@@ -36,11 +38,7 @@ Copy pageCopy page
 
 Wan 3.0 is Alibaba’s latest video generation model, now available in ComfyUI via Partner Nodes. It generates up to 30 seconds of video in a single pass with a synchronized audio track, and combines text prompts with reference images, videos, and audio for consistent characters and scenes.
 
-## 
-
-​
-
-What Wan 3.0 is good at
+## What Wan 3.0 is good at
 
   * **Up to 30 seconds** : Generates long clips with coherent motion and audio in a single pass
   * **Native audio** : Every output includes a synchronized audio track by default
@@ -52,11 +50,7 @@ What Wan 3.0 is good at
 
 
 
-## 
-
-​
-
-Example outputs
+## Example outputs
 
 Text-to-video generation from a prompt alone, with synchronized audio included by default: ![Wan 3.0 text-to-video example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_wan3_0_t2v-1.webp) Image-to-video generation, animating a single image into a full clip: ![Wan 3.0 image-to-video example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_wan3_0_i2v-1.webp) Reference-to-video generation, keeping a product and character consistent from reference images: ![Wan 3.0 reference-to-video example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_wan3_0_r2v-1.webp)
 
@@ -85,11 +79,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-Wan 3.0 text-to-video workflow
+## Wan 3.0 text-to-video workflow
 
 Generate a video from a text prompt alone, with synchronized audio included by default. ![Wan 3.0 text-to-video example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_wan3_0_t2v-1.webp)
 
@@ -101,11 +91,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Wan 3.0” in Template Library
 
-#### 
-
-​
-
-Prompting tips
+#### Prompting tips
 
   1. **Duration** : Set 2 to 30 seconds, or `auto` to let the model choose a duration that fits the prompt
   2. **Resolution and ratio** : The workflow ships at 720p with `adaptive` ratio; switch to 1080p or a fixed ratio like `16:9` for specific formats
@@ -114,11 +100,7 @@ Prompting tips
 
 
 
-## 
-
-​
-
-Wan 3.0 image-to-video workflow
+## Wan 3.0 image-to-video workflow
 
 Animate a single image into a video, with an optional last frame that the output transitions toward. ![Wan 3.0 image-to-video example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_wan3_0_i2v-1.webp)
 
@@ -130,11 +112,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Wan 3.0” in Template Library
 
-#### 
-
-​
-
-Prompting tips
+#### Prompting tips
 
   1. **First frame** : The `first_frame` input is required. The `last_frame` input is optional, and the model generates the motion between the two
   2. **Adaptive ratio** : With `adaptive`, the output dimensions follow the input image
@@ -142,11 +120,7 @@ Prompting tips
 
 
 
-## 
-
-​
-
-Wan 3.0 reference-to-video workflow
+## Wan 3.0 reference-to-video workflow
 
 Generate a video conditioned on reference images, videos, and audio, with each reference assigned a job through tags in the prompt. ![Wan 3.0 reference-to-video example output](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_wan3_0_r2v-1.webp)
 
@@ -158,11 +132,7 @@ Open in Comfy Cloud
 
 Download JSON or search “Wan 3.0” in Template Library
 
-#### 
-
-​
-
-Prompting tips
+#### Prompting tips
 
   1. **Reference by tag** : Refer to each input in the prompt as `@Image1`, `@Video1`, or `@Audio1`, numbered per type in input order. The sample prompt assigns the shoe design to `@Image1` and the character to `@Image2`
   2. **Limits** : Up to 10 reference images, 5 reference videos, and 5 reference audio clips. Each reference video or audio clip must be 15 seconds or shorter, and the combined duration of all reference videos must stay within 15 seconds (same for audio). Total reference video plus output duration must not exceed 30 seconds
@@ -171,11 +141,7 @@ Prompting tips
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version, or use the latest [Comfy Desktop](https://www.comfy.org/download)
   2. Go to Template Library, search for `Wan 3.0`
@@ -185,11 +151,7 @@ Get started
 
 
 
-## 
-
-​
-
-FAQs
+## FAQs
 
 What is Wan 3.0?
 
@@ -221,26 +183,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/wan/wan3-0.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/wan/wan3-0)
 
-[Vidu Q4 Preview in ComfyUI: Image and Reference to VideoPrevious](https://docs.comfy.org/tutorials/partner-nodes/vidu/vidu-q4-preview)[Wan2.7 in ComfyUI: T2V, I2V, R2V, and Video EditingNext](https://docs.comfy.org/tutorials/partner-nodes/wan/wan2-7)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[HappyWan](https://docs.comfy.org/tutorials/partner-nodes/wan/happywan)[Wan2 7](https://docs.comfy.org/tutorials/partner-nodes/wan/wan2-7)

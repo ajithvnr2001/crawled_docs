@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/tripo/model-generation/
 title: Tripo in ComfyUI: Text, Image, and Multi-view 3D Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:55.738523+00:00
+fetched_at: 2026-12-20T13:06:56.237375+00:00
 ---
 
 # Tripo in ComfyUI: Text, Image, and Multi-view 3D Generation - ComfyUI

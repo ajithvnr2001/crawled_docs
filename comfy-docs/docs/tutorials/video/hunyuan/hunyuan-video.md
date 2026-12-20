@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video/
-title: ComfyUI Hunyuan Video Examples - ComfyUI
+title: Hunyuan Video in ComfyUI: Text-to-Video and Image-to-Video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.404273+00:00
+fetched_at: 2026-12-20T13:06:53.389341+00:00
 ---
 
-# ComfyUI Hunyuan Video Examples - ComfyUI
+# Hunyuan Video in ComfyUI: Text-to-Video and Image-to-Video - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video/
 
@@ -34,11 +34,11 @@ Back to top
 
 Hunyuan
 
-# ComfyUI Hunyuan Video Examples
+# Hunyuan Video in ComfyUI: Text-to-Video and Image-to-Video
 
 Copy pageCopy page
 
-This guide shows how to use Hunyuan Text-to-Video and Image-to-Video workflows in ComfyUI
+Generate video from text or a single image with Tencent’s 13B Hunyuan Video in ComfyUI, with model downloads and both official workflows.
 
 Copy pageCopy page
 

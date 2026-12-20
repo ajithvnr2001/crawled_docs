@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/bytedance/bernini-r/
 title: Bernini-R in ComfyUI: In-Context Image and Video Editing - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:42.249214+00:00
+fetched_at: 2026-12-20T13:06:54.085444+00:00
 ---
 
 # Bernini-R in ComfyUI: In-Context Image and Video Editing - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:42.249214+00:00
 > Source: https://docs.comfy.org/tutorials/video/bytedance/bernini-r/
 
 ## On this page
+
+Back to top
 
   * ComfyUI Bernini-R Introduction
   * Model Installation
@@ -32,11 +34,7 @@ Edit images and videos in ComfyUI with ByteDance Bernini-R, a renderer-only Wan 
 
 Copy pageCopy page
 
-# 
-
-​
-
-ComfyUI Bernini-R Introduction
+# ComfyUI Bernini-R Introduction
 
 [Bernini-R](https://github.com/bytedance/Bernini) is ByteDance’s **renderer-only** Wan 2.2 model for in-context image and video conditioning. It uses a set of conditioning streams (source video, reference images, reference video) to guide generation. No LoRA training or fine-tuning required. Key capabilities:
 
@@ -81,11 +79,7 @@ So, if you find any core node missing in this document, it might be because the 
 
 ComfyUI now natively supports Bernini-R nodes. Make sure you have updated to the latest version of [ComfyUI](https://github.com/Comfy-Org/ComfyUI) before starting.
 
-## 
-
-​
-
-Model Installation
+## Model Installation
 
 Download the required model weights and save them to the corresponding ComfyUI folders: **text_encoders:**
 
@@ -118,19 +112,11 @@ Download the required model weights and save them to the corresponding ComfyUI f
     │   │   └── wan2.2_bernini_r_fp16.safetensors
     
 
-## 
-
-​
-
-Example Workflows
+## Example Workflows
 
 * * *
 
-## 
-
-​
-
-1\. Image Editing
+## 1\. Image Editing
 
 **What it does:** Generate an edited image with matched lighting and view a side-by-side before/after comparison. Ideal for portrait and product relighting, consistent lighting across photo sets, and e-commerce catalog photography. ![Bernini-R Image Editing workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_bernini_r_image_editing-1.webp)
 
@@ -152,11 +138,7 @@ Download the default input image, or use your own.
 
 Download the default reference image, or use your own.
 
-### 
-
-​
-
-Steps to Run
+### Steps to Run
 
   1. **Select Task Type** : choose your task (Image Editing, Subject to Image, etc.)
   2. **Connect Inputs** : load source image and optional reference images
@@ -171,11 +153,7 @@ This workflow uses Subgraph nodes for modular processing. Check out the Subgraph
 
 * * *
 
-## 
-
-​
-
-2\. Video Editing
+## 2\. Video Editing
 
 **What it does:** Generate an edited video with consistent relighting using Bernini-R. Connect a source video, optional reference image(s) or reference video, pick the task type, write a prompt, and run. ![Bernini-R Video Editing workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_bernini_r_video_editing-1.webp)
 
@@ -197,11 +175,7 @@ Download the default input video, or use your own.
 
 Download the default reference image, or use your own.
 
-### 
-
-​
-
-Steps to Run
+### Steps to Run
 
   1. **Load Source Video** : connect your input video
   2. **(Optional) Load References** : reference image(s) or reference video
@@ -217,11 +191,7 @@ This workflow uses Subgraph nodes for modular processing. Check out the Subgraph
 
 * * *
 
-## 
-
-​
-
-Community Resources
+## Community Resources
 
   * [Bernini GitHub (bytedance/Bernini)](https://github.com/bytedance/Bernini): Research paper and task documentation
   * [Comfy-Org/Bernini-R](https://huggingface.co/Comfy-Org/Bernini-R): Official ComfyUI model weights
@@ -235,26 +205,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/bytedance/bernini-r.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/bytedance/bernini-r)
 
-[ComfyUI Wan2.1 InfiniteTalk Workflow ExamplePrevious](https://docs.comfy.org/tutorials/video/wan/wan-infinitetalk)[ComfyUI Hunyuan Video ExamplesNext](https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan2.1 FLF2V](https://docs.comfy.org/tutorials/video/wan/wan-flf)[Hunyuan Video](https://docs.comfy.org/tutorials/video/hunyuan/hunyuan-video)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan2-2-animate/
 title: Wan2.2 Animate ComfyUI native workflow - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:47.239562+00:00
+fetched_at: 2026-12-20T13:06:51.147396+00:00
 ---
 
 # Wan2.2 Animate ComfyUI native workflow - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:47.239562+00:00
 > Source: https://docs.comfy.org/tutorials/video/wan/wan2-2-animate/
 
 ## On this page
+
+Back to top
 
   * Model Highlights
   * ComfyOrg Wan2.2 Animate stream replay
@@ -35,11 +37,7 @@ Copy pageCopy page
 
 Wan-Animate is a unified framework for character animation and replacement developed by the WAN Team. The model can animate any character based on a performer’s video, precisely replicating the performer’s facial expressions and movements to generate highly realistic character videos. It can also replace characters in a video with animated characters, preserving their expressions and movements while replicating the original lighting and color tone for seamless environmental integration.
 
-## 
-
-​
-
-Model Highlights
+## Model Highlights
 
   * Dual Mode Functionality: A single architecture supports both animation and replacement functions, enabling easy operation switching.
   * Advanced Body Motion Control: Uses spatially-aligned skeleton signals for accurate body movement replication
@@ -49,11 +47,7 @@ Model Highlights
 
 
 
-## 
-
-​
-
-ComfyOrg Wan2.2 Animate stream replay
+## ComfyOrg Wan2.2 Animate stream replay
 
   * Local users
 
@@ -78,19 +72,11 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-About Wan2.2 Animate workflow
+## About Wan2.2 Animate workflow
 
 This workflow supports two modes: Mix (replace a character in a video with a character from a reference image) and Move (animate a character using motion from an input video).
 
-### 
-
-​
-
-Wan2.2 Animate, Character Animation and Replacement
+### Wan2.2 Animate, Character Animation and Replacement
 
 Unified character animation and replacement framework with precise motion and expression replication. ![Wan2.2 Animate, Character Animation and Replacement workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_animate-1.webp)
 
@@ -114,11 +100,7 @@ Download JSON or search “Wan2.2 Animate” in Template Library
 
 ![video_wan2_2_14B_animate_reference_image.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/video_wan2_2_14B_animate_reference_image.png)
 
-### 
-
-​
-
-2\. Model links
+### 2\. Model links
 
 All models involved in this guide can be found [here](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/tree/main/split_files). **Diffusion Models**
 
@@ -170,11 +152,7 @@ umt5_xxl_fp8_e4m3fn_scaled.safetensors: Scaled FP8 text encoder
     │       └── wan_2.1_vae.safetensors
     
 
-### 
-
-​
-
-3\. Install custom nodes
+### 3\. Install custom nodes
 
 Download the following workflow file and drag it into ComfyUI to load the workflow, if you have [ComfyUI-Manager](https://github.com/Comfy-Org/ComfyUI-Manager) installed, you can just click the `Install missing nodes` button to install the missing nodes. We need to install the following custom nodes:
 
@@ -183,11 +161,7 @@ Download the following workflow file and drag it into ComfyUI to load the workfl
 
 If you don’t know how to install custom nodes please refer to [How to install custom nodes](https://docs.comfy.org/installation/install_custom_node)
 
-### 
-
-​
-
-4\. Workflow Instructions
+### 4\. Workflow Instructions
 
 The Wan2.2 animate has two modes: Mix and move
 
@@ -196,11 +170,7 @@ The Wan2.2 animate has two modes: Mix and move
 
 
 
-#### 
-
-​
-
-4.1 Mix mode
+#### 4.1 Mix mode
 
 ![Workflow Instructions](https://mintcdn.com/dripart/UGcNWAMSJO6Toi_8/images/tutorial/video/wan/wan2_2/wan_2.2_14b_animate.jpg?fit=max&auto=format&n=UGcNWAMSJO6Toi_8&q=85&s=d451c51be227ab808ff8aa2723a054ad)
 
@@ -219,11 +189,7 @@ The Wan2.2 animate has two modes: Mix and move
 
 
 
-#### 
-
-​
-
-4.2 Move mode
+#### 4.2 Move mode
 
 We used [subgraph](https://docs.comfy.org/interface/features/subgraph) in the Wan2.2 animate workflow, here is how to switching to move mode: ![Subgraph](https://mintcdn.com/dripart/UGcNWAMSJO6Toi_8/images/tutorial/video/wan/wan2_2/wan2.2_animate_subgraph.jpg?fit=max&auto=format&n=UGcNWAMSJO6Toi_8&q=85&s=193caf05c2494550d6b92318523c54a4) If you want to switch to Move mode, you can disconnect `background_video` and `character_mask` inputs from the `Video Sampling and output(Subgraph)` node.
 
@@ -233,26 +199,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan2-2-animate.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan2-2-animate)
 
-[Wan2.2 Video Generation ComfyUI Official Native Workflow ExamplePrevious](https://docs.comfy.org/tutorials/video/wan/wan2_2)[Wan Dancer: Music to Dance Video GenerationNext](https://docs.comfy.org/tutorials/video/wan/wan-dancer)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan2.2](https://docs.comfy.org/tutorials/video/wan/wan2_2)[Wan Dancer](https://docs.comfy.org/tutorials/video/wan/wan-dancer)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-control/
 title: Wan2.2 Fun Control in ComfyUI: Control-Video Generation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:51:47.755708+00:00
+fetched_at: 2026-12-20T13:06:50.593254+00:00
 ---
 
 # Wan2.2 Fun Control in ComfyUI: Control-Video Generation - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:51:47.755708+00:00
 > Source: https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-control/
 
 ## On this page
+
+Back to top
 
   * ComfyOrg Wan2.2 Fun InP & Control Youtube Live Stream Replay
   * Wan2.2 Fun Control Video Generation Workflow Example
@@ -43,17 +45,9 @@ Below are the relevant model weights and code repositories:
 
 
 
-## 
+## ComfyOrg Wan2.2 Fun InP & Control Youtube Live Stream Replay
 
-​
-
-ComfyOrg Wan2.2 Fun InP & Control Youtube Live Stream Replay
-
-## 
-
-​
-
-Wan2.2 Fun Control Video Generation Workflow Example
+## Wan2.2 Fun Control Video Generation Workflow Example
 
   * Local users
 
@@ -92,11 +86,7 @@ fp8_scaled + 4-step LoRA| 89%| ≈ 138s| ≈ 79s
   
 Since using the 4-step LoRA provides a better experience for first-time workflow users, but may cause some loss in video dynamics, we have enabled the accelerated LoRA version by default. If you want to enable the other workflow, select it and use **Ctrl+B** to activate.
 
-### 
-
-​
-
-1\. Download Workflow and Materials
+### 1\. Download Workflow and Materials
 
 Update your ComfyUI to the latest version, then download and drag the workflow file into ComfyUI, or find “Wan2.2 Fun Control” in the Template Library under `Workflow` → `Browse Templates` → `Video`. ![Wan2.2 Fun Control workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_fun_control-1.webp)
 
@@ -120,11 +110,7 @@ Preprocessed pose control video. Download and use this video, or replace with yo
 
 > We use a preprocessed video here.
 
-### 
-
-​
-
-2\. Models
+### 2\. Models
 
 All models involved in this guide can be found [here](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/tree/main/split_files). **Diffusion Models**
 
@@ -173,11 +159,7 @@ umt5_xxl_fp8_e4m3fn_scaled.safetensors: Scaled FP8 text encoder
     │       └── wan_2.1_vae.safetensors
     
 
-### 
-
-​
-
-3\. Workflow Guide
+### 3\. Workflow Guide
 
 ![Wan2.2 Fun Control Workflow Steps](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan2_2/wan_2.2_14b_fun_control.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=1c5d26bea52f7f790ac6059e7a195c8d)
 
@@ -200,11 +182,7 @@ This workflow uses LoRA. Please ensure the corresponding Diffusion model and LoR
 
 
 
-### 
-
-​
-
-Additional Notes
+### Additional Notes
 
 Since ComfyUI’s built-in nodes only include Canny preprocessor, you can use tools like [ComfyUI-comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux) to implement other types of image preprocessing
 
@@ -214,26 +192,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/video/wan/wan2-2-fun-control.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/video/wan/wan2-2-fun-control)
 
-[Wan2.2 Fun InP in ComfyUI: Start and End Frame VideoPrevious](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-inp)[Wan2.2 Fun Camera Control in ComfyUI: Camera Motion VideoNext](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-camera)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Wan2.2 Fun Inp](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-inp)[Wan2.2 Fun Camera](https://docs.comfy.org/tutorials/video/wan/wan2-2-fun-camera)
