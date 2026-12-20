@@ -2,268 +2,131 @@
 url: https://docs.copilotkit.ai/ms-agent-python/generative-ui/json-render/
 title: JSON Render
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:22:09.220479+00:00
+fetched_at: 2026-12-20T09:13:54.450713+00:00
 ---
 
 # JSON Render
 
 > Source: https://docs.copilotkit.ai/ms-agent-python/generative-ui/json-render/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMS Agent Framework (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ms-agent-python)[Quickstart](https://docs.copilotkit.ai/ms-agent-python/quickstart)[Build with agents](https://docs.copilotkit.ai/ms-agent-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ms-agent-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
 Declarative
-
-[A2UI](https://docs.copilotkit.ai/ms-agent-python/generative-ui/a2ui)
-
-[JSON Render](https://docs.copilotkit.ai/ms-agent-python/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/ms-agent-python/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ms-agent-python/webmcp)
-
-Agent capabilities
-
-Microsoft Agent Framework
-
-[Sub-agents](https://docs.copilotkit.ai/ms-agent-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ms-agent-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/ms-agent-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ms-agent-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ms-agent-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ms-agent-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ms-agent-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ms-agent-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ms-agent-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/ms-agent-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-JSON Render
-
-Generative UIDeclarative
 
 # JSON Render
 
-Bring your own component library. Have the agent emit a JSON spec and let json-render render it against a Zod-validated catalog of React components.
+Bring your own component library. Have the agent emit a JSON spec and render allowed component types through a typed React registry.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+BYOC json-render
 
 DemoCode
 
-byoc_json_render_agent.py
+[](https://showcase-ms-agent-python-production.up.railway.app/demos/declarative-json-render "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ms-agent-python/src/app/demos/declarative-json-render "View the code on GitHub")
 
-page.tsx
+Waking up the demo
 
-json-render-renderer.tsx
+You have a chat surface and you want the agent to draw a dashboard from a typed JSON spec. By the end of this guide, the agent will emit a `{ root, elements }` object, and [`@json-render/react`](https://www.npmjs.com/package/@json-render/react) will render it through your React component registry.
 
-registry.tsx
+## When to use thisCopy Anchor Link
 
-catalog.ts
-
-metric-card.tsx
-
-bar-chart.tsx
-
-pie-chart.tsx
-
-types.ts
-
-suggestions.ts
-
-route.ts
-    
-    
-    """MS Agent Framework agent backing the BYOC json-render demo.Emits a single JSON object shaped like `@json-render/react`'s flat specformat (`{ root, elements }`) so the frontend can feed it directly into`<Renderer />` against a Zod-validated catalog of three components --MetricCard, BarChart, PieChart.Mirrors the langgraph-python implementation so the two backends aredirectly comparable; only the agent runtime differs."""from __future__ import annotationsfrom textwrap import dedentfrom agent_framework import Agent, BaseChatClientfrom agent_framework_ag_ui import AgentFrameworkAgentBYOC_JSON_RENDER_SYSTEM_PROMPT = dedent(    """    You are a sales-dashboard UI generator for a BYOC json-render demo.    When the user asks for a UI, respond with **exactly one JSON object** and    nothing else -- no prose, no markdown fences, no leading explanation. The    object must match this schema (the "flat element map" format consumed by    `@json-render/react`):    {      "root": "<id of the root element>",      "elements": {        "<id>": {          "type": "<component name>",          "props": { ... component-specific props ... },          "children": [ "<id>", ... ]        },        ...      }    }    Available components (use each name verbatim as "type"):    - MetricCard      props: { "label": string, "value": string, "trend": string | null }      Example trend strings: "+12% vs last quarter", "-3% vs last month", null.    - BarChart      props: {        "title": string,        "description": string | null,        "data": [ { "label": string, "value": number }, ... ]      }    - PieChart      props: {        "title": string,        "description": string | null,        "data": [ { "label": string, "value": number }, ... ]      }    Rules:    1. Output **only** valid JSON. No markdown code fences. No text outside       the object.    2. Every id referenced in `root` or any `children` array must be a key       in `elements`.    3. For a multi-component dashboard, use a root MetricCard and list the       charts in its `children` array, OR pick any element as root and list       the others as its children. Do not emit orphan elements.    4. Use realistic sales-domain values (revenue, pipeline, conversion,       categories, months) -- the demo is a sales dashboard.    5. `children` is optional but when present must be an array of strings.    6. Never invent component types outside the three listed above.    ### Worked example -- "Show me the sales dashboard with metrics and a revenue chart"    {      "root": "revenue-metric",      "elements": {        "revenue-metric": {          "type": "MetricCard",          "props": {            "label": "Revenue (Q3)",            "value": "$1.24M",            "trend": "+18% vs Q2"          },          "children": ["revenue-bar"]        },        "revenue-bar": {          "type": "BarChart",          "props": {            "title": "Monthly revenue",            "description": "Revenue by month across Q3",            "data": [              { "label": "Jul", "value": 380000 },              { "label": "Aug", "value": 410000 },              { "label": "Sep", "value": 450000 }            ]          }        }      }    }    ### Worked example -- "Break down revenue by category as a pie chart"    {      "root": "category-pie",      "elements": {        "category-pie": {          "type": "PieChart",          "props": {            "title": "Revenue by category",            "description": "Share of total revenue by product category",            "data": [              { "label": "Enterprise", "value": 540000 },              { "label": "SMB", "value": 310000 },              { "label": "Self-serve", "value": 220000 },              { "label": "Partner", "value": 170000 }            ]          }        }      }    }    ### Worked example -- "Show me monthly expenses as a bar chart"    {      "root": "expense-bar",      "elements": {        "expense-bar": {          "type": "BarChart",          "props": {            "title": "Monthly expenses",            "description": "Operating expenses by month",            "data": [              { "label": "Jul", "value": 210000 },              { "label": "Aug", "value": 225000 },              { "label": "Sep", "value": 240000 }            ]          }        }      }    }    Respond with the JSON object only.    """).strip()def create_byoc_json_render_agent(chat_client: BaseChatClient) -> AgentFrameworkAgent:    """Instantiate the BYOC json-render demo agent."""    base_agent = Agent(        client=chat_client,        name="byoc_json_render",        instructions=BYOC_JSON_RENDER_SYSTEM_PROMPT,        tools=[],    )    return AgentFrameworkAgent(        agent=base_agent,        name="CopilotKitByocJsonRenderAgent",        description=(            "Emits a flat { root, elements } JSON spec consumed by "            "@json-render/react against a Zod-validated catalog of "            "MetricCard + BarChart + PieChart."        ),        require_confirmation=False,    )
-
-You have a chat surface and you want the agent to draw a dashboard from a typed JSON spec. By the end of this guide, the agent will emit a `{ root, elements }` object, [`@json-render/react`](https://www.npmjs.com/package/@json-render/react) will validate it against a Zod-described catalog, and the user sees the dashboard render as a single React tree.
-
-## When to use this#
-
-  * **Structured UI with a typed contract** where the agent's output is validated against a known schema before it touches the DOM.
-  * **Tolerance for prose preamble + code fences** in the agent's output (json-render's parser handles them).
-  * **Cases where you already use json-render** elsewhere or prefer Zod-validated catalogs.
+  * **Structured UI with a typed contract** where the renderer accepts known component types.
+  * **Tolerance for prose preamble + code fences** in the agent's output (the demo's parser handles them).
+  * **Cases where you already use json-render** elsewhere or prefer a Zod-described catalog.
 
 
 
-If you'd rather have a streaming progressive render rather than a one-shot validated render, see the sibling page [Hashbrown](https://docs.copilotkit.ai/ms-agent-python/generative-ui/hashbrown) for the same scenario with `@hashbrownai/react`.
+If you'd rather have a streaming progressive render than a one-shot JSON render, see the sibling page [Hashbrown](https://docs.copilotkit.ai/ms-agent-python/generative-ui/hashbrown) for the same scenario with `@hashbrownai/react`.
 
-## Frontend#
+## FrontendCopy Anchor Link
 
-The integration point is `<CopilotChat>`'s `messageView.assistantMessage` slot. Swap the default renderer for a json-render-backed one:
+The demos use `@json-render/react` and `@json-render/core` 0.18.0, with Zod 4 for the catalog. Demos that also use Zod 3 import Zod 4 through the `zod4` package alias.
 
-frontend/src/app/page.tsx
-    
-    
-    import {
-      CopilotKit,
-      CopilotChat,
-      useConfigureSuggestions,
-    } from "@copilotkit/react-core/v2";
-    import { JsonRenderAssistantMessage } from "./json-render-renderer";
-    
-    export default function ByocJsonRenderDemo() {
-      useConfigureSuggestions({
-        suggestions: [
-          { title: "Sales dashboard", message: "Show me a sales dashboard." },
-          { title: "Region breakdown", message: "Break down sales by region." },
-        ],
-        available: "always",
-      });
-    
-      return (
-        <CopilotKit runtimeUrl="/api/copilotkit-byoc-json-render" agent="byoc_json_render">
-          <CopilotChat
-            messageView={{ assistantMessage: JsonRenderAssistantMessage }}
-          />
-        </CopilotKit>
-      );
-    }
+  1. Copy `catalog.ts` and `registry.tsx`. `catalog.ts` defines component names and Zod prop schemas with `defineCatalog`. `registry.tsx` uses `defineRegistry(catalog, ...)` to bind those names to React components.
 
-The custom renderer parses the streaming assistant content (tolerating partial tokens, code fences, and prose preamble), validates each element against a Zod-typed catalog, and feeds the resulting spec into `<Renderer />`:
+  2. Copy `json-render-renderer.tsx`. It parses the assistant content and falls back to the normal assistant message until it can parse a spec:
 
-frontend/src/app/json-render-renderer.tsx
-    
-    
-    import { Renderer } from "@json-render/react";
-    import { catalog } from "./registry";
-    
-    export function JsonRenderAssistantMessage({ message }: { message: AssistantMessage }) {
-      const spec = parseSpec(message.content ?? "");
-      if (!spec) return null;
-      return <Renderer spec={spec} catalog={catalog} />;
-    }
-    
-    function parseSpec(content: string) {
-      const cleaned = stripCodeFencesAndPrelude(content);
-      const partial = tolerantJsonParse(cleaned);
-      return validateAgainstCatalog(partial);
-    }
+json-render-renderer.tsx (excerpt)
 
-The catalog lives next to the renderer and pairs each component with a Zod schema describing its props:
+Copy Text
+         
+         export function JsonRenderAssistantMessage(
+           props: CopilotChatAssistantMessageProps,
+         ) {
+           const content =
+             typeof props.message.content === "string" ? props.message.content : "";
+           const spec = useMemo(() => parseSpec(content), [content]);
+         
+           if (!spec) return <CopilotChatAssistantMessage {...props} />;
+         
+           return (
+             <JSONUIProvider registry={registry}>
+               <Renderer
+                 spec={spec as unknown as Parameters<typeof Renderer>[0]["spec"]}
+                 registry={registry}
+               />
+             </JSONUIProvider>
+           );
+         }
 
-frontend/src/app/registry.tsx
-    
-    
-    import { z } from "zod";
-    import { MetricCard } from "./metric-card";
-    import { BarChart } from "./charts/bar-chart";
-    import { PieChart } from "./charts/pie-chart";
-    
-    export const catalog = {
-      MetricCard: {
-        component: MetricCard,
-        propsSchema: z.object({
-          title: z.string(),
-          value: z.number(),
-          delta: z.number().optional(),
-        }),
-      },
-      BarChart: {
-        component: BarChart,
-        propsSchema: z.object({
-          data: z.array(z.object({ label: z.string(), value: z.number() })),
-        }),
-      },
-      PieChart: {
-        component: PieChart,
-        propsSchema: z.object({
-          data: z.array(z.object({ label: z.string(), value: z.number() })),
-        }),
-      },
-    };
+  3. Install the renderer in the `assistantMessage` slot of `CopilotChat`:
 
-Validation is the safety net: anything the agent emits that doesn't match a registered schema is rejected before it hits React, so the chat can't render arbitrary garbage.
+chat.tsx
 
-## Backend#
+Copy Text
+         
+         <CopilotChat
+           messageView={{
+             assistantMessage:
+               JsonRenderAssistantMessage as unknown as typeof CopilotChatAssistantMessage,
+           }}
+         />
+
+  4. Tell the agent to answer with one `{ root, elements }` object, as shown in Backend.
+
+
+
+
+The demo's `parseSpec` allowlists component types and checks the basic object shape, but does **not** validate emitted props against the Zod schemas at runtime. Validate props before rendering if you rely on that guarantee.
+
+## BackendCopy Anchor Link
 
 The agent emits a `{ root, elements }` JSON object as the assistant message content. `root` references a top-level element id; `elements` maps each id to a `{ type, props, children }` triple matching the catalog.
 
 example agent output
+
+Copy Text
     
     
     {
-      "root": "dashboard",
+      "root": "revenue-card",
       "elements": {
-        "dashboard": {
-          "type": "Stack",
-          "children": ["revenue-card", "by-region"]
-        },
         "revenue-card": {
           "type": "MetricCard",
-          "props": { "title": "Total revenue", "value": 184302 }
+          "props": { "label": "Total revenue", "value": "$184,302", "trend": "+12%" },
+          "children": ["by-region"]
         },
         "by-region": {
           "type": "BarChart",
-          "props": { "data": [...] }
+          "props": {
+            "title": "Revenue by region",
+            "description": null,
+            "data": [
+              { "label": "North America", "value": 112000 },
+              { "label": "EMEA", "value": 72302 }
+            ]
+          }
         }
       }
     }
 
-Anything else (free-form text, code fences around the JSON, a "Here's your dashboard:" preamble) is stripped by the renderer's tolerant parser before validation. The agent doesn't need to be perfectly clean.
+The example uses a `MetricCard` root and its registered `BarChart` child. The renderer tolerates a prose preamble or code fence around the JSON, but the agent prompts ask for plain JSON.
 
-## Comparing the two patterns#
+## Comparing the two patternsCopy Anchor Link
 
-Both `byoc-json-render` and [`byoc-hashbrown`](https://docs.copilotkit.ai/ms-agent-python/generative-ui/hashbrown) solve the same problem with two different rendering libraries. The agent contract is similar; the React glue, validation strategy, and rendering behaviour differ.
+JSON Render and [Hashbrown](https://docs.copilotkit.ai/ms-agent-python/generative-ui/hashbrown) solve the same problem with two different rendering libraries. The agent contract is similar. The React glue, validation strategy, and rendering behavior differ.
 
-### On this page
+How is this guide?
 
-When to use thisFrontendBackendComparing the two patterns
+GoodBad
+
+[Previous PageFixed Schema A2UI](https://docs.copilotkit.ai/ms-agent-python/generative-ui/a2ui/fixed-schema)[Next PageHashbrown](https://docs.copilotkit.ai/ms-agent-python/generative-ui/hashbrown)

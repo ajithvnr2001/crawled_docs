@@ -1,238 +1,155 @@
 ---
 url: https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-based/
-title: Tool Rendering
+title: Components as Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:24:03.022663+00:00
+fetched_at: 2026-12-20T09:13:45.104347+00:00
 ---
 
-# Tool Rendering
+# Components as Tools
 
 > Source: https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-based/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendPydanticAI
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/pydantic-ai)[Quickstart](https://docs.copilotkit.ai/pydantic-ai/quickstart)[Build with agents](https://docs.copilotkit.ai/pydantic-ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/pydantic-ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/pydantic-ai/frontend-tools)
-
-Generative UI
-
 Controlled
 
-[Components as Tools](https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/pydantic-ai/generative-ui/state-rendering)
+# Components as Tools
 
-Declarative
+Let your agent render rich React components directly in the chat by calling them as tools.
 
-Open-ended
+Copy MarkdownOpen
 
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/pydantic-ai/webmcp)
-
-Agent capabilities
-
-Pydantic AI
-
-[Sub-agents](https://docs.copilotkit.ai/pydantic-ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/pydantic-ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/pydantic-ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/pydantic-ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/pydantic-ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/pydantic-ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/pydantic-ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/pydantic-ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/pydantic-ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/pydantic-ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/pydantic-ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Tool Call Rendering
-
-Generative UIControlled
-
-# Tool Rendering
-
-Render your agent's tool calls with custom UI components.
-
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Tool-Based Generative UI
 
 DemoCode
 
-This example demonstrates the implementation section applied in the [CopilotKit feature viewer](https://feature-viewer.copilotkit.ai/langgraph/feature/agentic_chat).
+[](https://showcase-pydantic-ai-production.up.railway.app/demos/gen-ui-tool-based "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/pydantic-ai/src/app/demos/gen-ui-tool-based "View the code on GitHub")
 
-## What is this?#
+Waking up the demo
 
-Tools are a way for the LLM to call predefined, typically, deterministic functions. CopilotKit allows you to render these tools in the UI as a custom component, which we call **Generative UI**.
+## What is this?Copy Anchor Link
 
-## When should I use this?#
+Tool-based Generative UI is the simplest form of Generative UI: you register a React component with `useComponent`, and CopilotKit exposes it to the agent as a tool. When the agent calls the tool, CopilotKit renders your component inline in the chat, passing the tool's arguments straight through as typed props.
 
-Rendering tools in the UI is useful when you want to provide the user with feedback about what your agent is doing, specifically when your agent is calling tools. CopilotKit allows you to fully customize how these tools are rendered in the chat.
+Unlike [tool rendering](https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-rendering), which wraps a real backend tool in a custom UI, tool-based GenUI is the component. There is no handler, no user interaction, no server-side execution. The agent decides when to show it, populates the data, and CopilotKit renders it.
 
-## Implementation#
+## When should I use this?Copy Anchor Link
 
-### Run and connect your agent#
+Use `useComponent` when you want to:
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
+  * Display rich UI (cards, charts, tables, dashboards) inline in the chat
+  * Show structured data the agent has derived from its reasoning
+  * Render previews, status indicators, or visual summaries
+  * Let the agent present information beyond plain text
 
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
 
-### Give your agent a tool to call#
 
-Python
+For components that need user interaction, see [Human-in-the-loop](https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop). For operational transparency around a real backend tool, see [Tool rendering](https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-rendering).
 
-agent.py
+## How it works in codeCopy Anchor Link
+
+### Nothing to wire on the agentCopy Anchor Link
+
+PydanticAI's AG-UI bridge surfaces frontend-registered tools to the model on every run, so the agent declares no tools of its own. A component registered with `useComponent` reaches the model through the AG-UI request payload and the model calls it by name.
+
+src/agents/chart_agent.py
+
+Copy Text
     
     
     from pydantic_ai import Agent
-    from pydantic_ai.ui.ag_ui import AGUIAdapter
-    from starlette.applications import Starlette
-    from starlette.requests import Request
-    from starlette.responses import Response
-    from starlette.routing import Route
+    from pydantic_ai.models.openai import OpenAIResponsesModel
     
-    agent = Agent("openai:gpt-5.4-mini")
-    
-    
-    @agent.tool_plain
-    async def get_weather(location: str = "Everywhere ever") -> str:
-        """Get the weather for a given location. Ensure location is fully spelled out."""
-        return f"The weather in {location} is sunny."
-    
-    
-    async def run_agent(request: Request) -> Response:
-        return await AGUIAdapter.dispatch_request(request, agent=agent)
-    
-    
-    app = Starlette(routes=[Route("/", run_agent, methods=["POST"])])
-    
-    if __name__ == "__main__":
-        import uvicorn
-    
-        uvicorn.run(app, host="0.0.0.0", port=8000)
+    agent = Agent(
+        model=OpenAIResponsesModel("gpt-6-luna"),
+        system_prompt=SYSTEM_PROMPT,
+    )
 
-### Render the tool call in your frontend#
+### Tell the model when to call itCopy Anchor Link
 
-At this point, your agent will be able to call the `get_weather` tool. Now we just need to add a `useRenderTool` hook to render the tool call in the UI.
+This is the part that is easy to miss. The tool arrives on every run, but a model with no instruction about it will answer in prose and never call it. Name the tool in the system prompt and say what it is for.
 
-Important
+src/agents/chart_agent.py
 
-In order to render a tool call in the UI, the name of the action must match the name of the tool.
-
-app/page.tsx
+Copy Text
     
     
-    import { useRenderTool } from "@copilotkit/react-core/v2"; 
-    // ...
+    SYSTEM_PROMPT = """
+    You are a data visualization assistant.
     
-    const YourMainContent = () => {
-      // ...
-      useRenderTool({
-        name: "get_weather",
-        render: ({status, args}) => {
-          return (
-            <p className="text-gray-500 mt-2">
-              {status !== "complete" && "Calling weather API..."}
-              {status === "complete" && `Called the weather API for ${args.location}.`}
-            </p>
-          );
-        },
+    When the user asks for a chart, call `render_bar_chart` with a concise
+    title and a `data` array of `{label, value}` items.
+    
+    Keep chat responses brief — let the chart do the talking.
+    """
+
+The built-in agent needs no backend step. Import the hook and Zod in the component that registers the tool:
+
+Copy Text
+    
+    
+    import { useComponent } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+
+`useComponent` takes a name, a Zod schema for its props, and the component to render. The hook registers it as a frontend tool, so the agent can call it. The schema becomes the tool's parameters, which tell the model which arguments to send.
+
+`parameters` is optional, but leaving it out advertises the tool with an empty parameter schema (`{ "type": "object", "properties": {} }`). The model then has nothing to fill in, so it calls the tool with no arguments and your component renders with no props. Pass a schema for any component that needs data.
+
+Define the props of your component as a Zod schema:
+
+bar-chart.tsx
+
+Copy Text
+    
+    
+    import { z } from "zod";
+    
+    export const barChartPropsSchema = z.object({
+      title: z.string().describe("Chart title"),
+      description: z.string().describe("Brief description or subtitle"),
+      data: z.array(
+        z.object({
+          label: z.string(),
+          value: z.number(),
+        }),
+      ),
+    });
+
+Pass the schema and your component to `useComponent`:
+
+page.tsx
+
+Copy Text
+    
+    
+      useComponent({
+        name: "render_bar_chart",
+        description: "Display a bar chart with labeled numeric values.",
+        parameters: barChartPropsSchema,
+        render: BarChart,
       });
-      // ...
-    }
 
-### Give it a try!#
+`BarChart` is your own React component. It reads only its props and can stream in as the agent fills the payload. The demo builds it with [Recharts](https://recharts.org). It does not know anything about CopilotKit.
 
-Try asking the agent to get the weather for a location. You should see the custom UI component that we added render the tool call and display the arguments that were passed to the tool.
+The `name` you pass to `useComponent` is what the agent sees as the tool name. Make it a verb like `render_bar_chart` or `show_weather` so the LLM reliably picks it when the user asks for that visualization.
 
-## Default Tool Rendering#
+To check it, ask the agent for a bar chart of quarterly sales. The bar chart renders inline in the chat with the data from the agent.
 
-`useDefaultRenderTool` provides a catch-all renderer for **any tool** that doesn't have a specific `useRenderToolCall` defined. This is useful for:
+## Rendering in a headless chatCopy Anchor Link
 
-  * Displaying all tool calls during development
-  * Rendering MCP (Model Context Protocol) tools
-  * Providing a generic fallback UI for unexpected tools
+CopilotKit's built-in chat components render registered components for you. A headless or custom chat renders the message list itself, so no tool call renders unless you render it. The component is registered and the agent calls it, but the chat stays empty.
 
+Render the tool calls on each assistant message with `CopilotChatToolCallsView`:
 
-
-app/page.tsx
+Copy Text
     
     
-    import { useDefaultRenderTool } from "@copilotkit/react-core/v2"; 
-    // ...
+    import { CopilotChatToolCallsView } from "@copilotkit/react-core/v2";
     
-    const YourMainContent = () => {
-      // ...
-      useDefaultRenderTool({
-        render: ({ name, args, status, result }) => {
-          return (
-            <div style={{ color: "black" }}>
-              <span>
-                {status === "complete" ? "✓" : "⏳"}
-                {name}
-              </span>
-              {status === "complete" && result && (
-                <pre>{JSON.stringify(result, null, 2)}</pre>
-              )}
-            </div>
-          );
-        },
-      });
-      // ...
-    };
+    <CopilotChatToolCallsView message={assistantMessage} messages={allMessages} />;
 
-Unlike `useRenderToolCall`, which targets a specific tool by name, `useDefaultRenderTool` catches **all** tools that don't have a dedicated renderer.
+It looks up the sibling `tool`-role message for each tool call and hands both to the registered renderer. For finer placement, call `useRenderToolCall()` and render each tool call yourself. See [Headless UI](https://docs.copilotkit.ai/pydantic-ai/custom-look-and-feel/headless-ui).
 
-In v2, use [`useDefaultRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useDefaultRenderTool) for wildcard fallback rendering, and [`useRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useRenderTool) for named or wildcard renderer registration.
+How is this guide?
 
-### On this page
+GoodBad
 
-What is this?When should I use this?ImplementationRun and connect your agentGive your agent a tool to callRender the tool call in your frontendGive it a try!Default Tool Rendering
+[Previous PageFrontend-tools](https://docs.copilotkit.ai/pydantic-ai/frontend-tools)[Next PageTool Call Rendering](https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-rendering)

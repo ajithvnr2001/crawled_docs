@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/generative-ui/reasoning/
 title: Reasoning
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:42.754568+00:00
+fetched_at: 2026-12-20T09:13:38.316085+00:00
 ---
 
 # Reasoning

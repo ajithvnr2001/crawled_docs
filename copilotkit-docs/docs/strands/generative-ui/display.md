@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/generative-ui/display/
 title: Display components
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:47.988226+00:00
+fetched_at: 2026-12-20T09:13:38.521438+00:00
 ---
 
 # Display components

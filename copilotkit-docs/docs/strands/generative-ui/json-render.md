@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/generative-ui/json-render/
 title: JSON Render
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:43.106523+00:00
+fetched_at: 2026-12-20T09:13:38.098503+00:00
 ---
 
 # JSON Render

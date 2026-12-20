@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/pydantic-ai/generative-ui/tool-rendering/",
   "file": "pydantic-ai/generative-ui/tool-rendering.md",
-  "title": "Tool Rendering",
+  "title": "Tool Call Rendering",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:24:02.974137+00:00",
-  "html_len": 251629,
-  "md_len": 7837,
-  "depth": 0
+  "fetched_at": "2026-12-20T09:13:45.420657+00:00"
 }

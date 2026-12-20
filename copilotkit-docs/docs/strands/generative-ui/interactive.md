@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/generative-ui/interactive/
 title: Interactive components
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:48.195331+00:00
+fetched_at: 2026-12-20T09:13:38.249841+00:00
 ---
 
 # Interactive components

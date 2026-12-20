@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands-typescript/generative-ui/open-generative-ui/
 title: Open Generative UI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:48.947801+00:00
+fetched_at: 2026-12-20T09:13:42.292850+00:00
 ---
 
 # Open Generative UI

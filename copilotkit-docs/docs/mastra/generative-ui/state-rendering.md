@@ -2,285 +2,288 @@
 url: https://docs.copilotkit.ai/mastra/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:16:29.445027+00:00
+fetched_at: 2026-12-20T09:14:20.916433+00:00
 ---
 
 # State Rendering
 
 > Source: https://docs.copilotkit.ai/mastra/generative-ui/state-rendering/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMastra
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/mastra)[Quickstart](https://docs.copilotkit.ai/mastra/quickstart)[Build with agents](https://docs.copilotkit.ai/mastra/build-with-agents)[Intelligence](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/mastra/frontend-tools)
-
-Generative UI
-
 Controlled
-
-[Components as Tools](https://docs.copilotkit.ai/mastra/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/mastra/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/mastra/generative-ui/state-rendering)
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/mastra/webmcp)
-
-Agent capabilities
-
-Mastra
-
-[Sub-agents](https://docs.copilotkit.ai/mastra/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/mastra/learning)
-
-[User Memories](https://docs.copilotkit.ai/mastra/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/mastra/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/mastra/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/mastra/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/mastra/intelligence/analytics)[Channels](https://docs.copilotkit.ai/mastra/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/mastra/telemetry)[Community frameworks](https://docs.copilotkit.ai/mastra/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-State Rendering
-
-Generative UIControlled
 
 # State Rendering
 
-Render the state of your agent with custom UI components.
+Render your agent's state with custom UI components in real-time.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+State Streaming
 
 DemoCode
 
-## What is this?#
+[](https://showcase-mastra-production.up.railway.app/demos/shared-state-streaming "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/mastra/src/app/demos/shared-state-streaming "View the code on GitHub")
 
-All Mastra Agents are stateful through working memory. This means that as your agent progresses, working memory is preserved across the session. CopilotKit allows you to render this state in your application with custom UI components, which we call **Agentic Generative UI**.
+Waking up the demo
 
-## When should I use this?#
+## What is this?Copy Anchor Link
 
-Rendering the state of your agent in the UI is useful when you want to provide the user with feedback about the overall state of a session. A great example of this is a situation where a user and an agent are working together to solve a problem. The agent can store a draft in its working memory which is then rendered in the UI.
+State rendering lets you build UI that reflects your agent's state in real-time. As your agent progresses through nodes and emits state updates, your frontend renders those changes, showing progress, drafts, or intermediate results.
 
-## Implementation#
+## When should I use this?Copy Anchor Link
 
-### Run and connect your agent#
+Use state rendering when you want to:
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
+  * Show real-time progress (e.g. "Researching... 2/5 complete")
+  * Display drafts that update as the agent works
+  * Build dashboards that reflect agent state
+  * Render structured output outside of the chat
 
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
 
-### Set up your agent with working memory#
 
-Create your Mastra agent with working memory. Here's a complete example that tracks searches:
+## How it works in codeCopy Anchor Link
 
-src/mastra/agents/index.ts
+### Make the state your agent's working memoryCopy Anchor Link
+
+On Mastra, the shared state is the agent's [working memory](https://mastra.ai/en/docs/memory/working-memory). Give the agent a `Memory` with working memory enabled and a Zod schema. The schema is the shape of `agent.state` in the UI.
+
+src/mastra/agents/index.ts — state schema
+
+Copy Text
     
     
-    import { openai } from "@ai-sdk/openai";
-    import { Agent } from "@mastra/core/agent";
-    import { LibSQLStore } from "@mastra/libsql";
-    import { z } from "zod";
-    import { Memory } from "@mastra/memory";
-    import { createTool } from "@mastra/core/tools";
-    
-    // Define the agent state schema
-    const AgentStateSchema = z.object({
-      searches: z.array(
-        z.object({
-          query: z.string(),
-          done: z.boolean(),
+    /**
+     * Shared-state schema for the Shared State (Read + Write) demo.
+     *
+     * - `preferences` is WRITTEN by the UI via `agent.setState({ preferences })`.
+     *   The AG-UI Mastra adapter merges `input.state` into the thread's
+     *   `workingMemory` metadata before each run, so the LLM sees the latest UI
+     *   preferences as part of working memory on every turn.
+     * - `notes` is WRITTEN by the agent (via the `set_notes` tool) and READ by
+     *   the UI via `useAgent({ updates: [OnStateChanged] })`. Mastra emits a
+     *   `STATE_SNAPSHOT` after each run with the working-memory contents.
+     */
+    export const SharedStateRWAgentState = z.object({
+      preferences: z
+        .object({
+          name: z.string().default(""),
+          tone: z.enum(["formal", "casual", "playful"]).default("casual"),
+          language: z.string().default("English"),
+          interests: z.array(z.string()).default([]),
         })
-      ).default([]),
+        .default({
+          name: "",
+          tone: "casual",
+          language: "English",
+          interests: [],
+        }),
+      notes: z.array(z.string()).default([]),
     });
+
+The AG-UI Mastra adapter merges the state that the UI writes with `agent.setState` into working memory before each run. After a run that changed working memory, it sends the new contents to the UI as a `STATE_SNAPSHOT`.
+
+src/mastra/agents/index.ts — agent with working memory
+
+Copy Text
     
-    export type AgentState = z.infer<typeof AgentStateSchema>;
     
-    // Create tools that update working memory
-    const addSearch = createTool({
-      id: "addSearch",
-      inputSchema: z.object({
-        query: z.string(),
-      }),
-      description: "Add a search to the agent's list of searches",
-      execute: async ({ query }) => {
-        // Tool implementation - working memory is automatically updated
-        return { success: true, query };
-      },
-    });
+    /**
+     * Mastra agent backing the Shared State (Read + Write) demo.
+     *
+     * Bidirectional shared-state pattern:
+     *   - UI -> agent: the UI writes `preferences` via `agent.setState(...)`.
+     *     The AG-UI Mastra adapter merges that into working memory before each
+     *     run, so the LLM reads it as part of its system context.
+     *   - agent -> UI: the LLM calls `set_notes` to update the `notes` array.
+     *     Mastra includes the `notes` field in its working-memory schema, so
+     *     after each run the AG-UI adapter emits a `STATE_SNAPSHOT` and the UI
+     *     re-renders.
+     *
+     * Note on the system prompt: rather than a static string, this is a
+     * function so we can reaffirm — every turn — that the LLM should respect
+     * whatever `preferences` are sitting in working memory. Mastra exposes
+     * working memory to the LLM automatically; the prompt just nudges it to
+     * actually USE those preferences instead of ignoring them.
+     */
+    export const sharedStateReadWriteAgent = new Agent({
+      id: "shared-state-read-write",
+      name: "Shared State Read+Write Agent",
+      tools: { setNotesTool },
+      model: openai("gpt-6-luna"),
+      instructions: `You are a helpful, concise assistant wired to a UI that owns the user's preferences and an agent-authored notes panel.
     
-    export const searchAgent = new Agent({
-      id: "search-agent",
-      name: "Search Agent",
-      model: openai("gpt-5.4"),
-      instructions: `
-        You are a helpful assistant for storing searches.
+    PREFERENCES (READ from working memory every turn):
+    The UI writes a \`preferences\` object into shared state. It contains:
+      - name: how to address the user
+      - tone: "formal" | "casual" | "playful"
+      - language: the language to reply in
+      - interests: a list of topics the user cares about
+    Always tailor your reply to these preferences. Address the user by name when one is set. Reply in their preferred language and tone. Lean on their interests when suggesting examples or topics.
     
-        IMPORTANT:
-        - Use the addSearch tool to add a search to the agent's state
-        - ONLY USE THE addSearch TOOL ONCE FOR A GIVEN QUERY
-      `,
-      tools: {
-        addSearch,
-      },
+    NOTES (WRITE via the \`set_notes\` tool):
+    The UI also renders an "Agent notes" panel sourced from the \`notes\` array in shared state. Whenever the user asks you to remember something, OR when you make a useful observation about the user worth surfacing, call the \`set_notes\` tool with the FULL updated list of short note strings (existing notes + new ones). Always pass the entire list — never a diff. Keep each note short (< 120 chars).
+    
+    The \`set_notes\` tool persists the notes to working memory itself — you do NOT need to also call \`updateWorkingMemory\`. Just call \`set_notes\` and the UI will update.`,
       memory: new Memory({
-        storage: new LibSQLStore({ id: "mastra-storage", url: ":memory:" }),
+        storage: new LibSQLStore({
+          id: "shared-state-rw-agent-memory",
+          url: WORKING_MEMORY_DB_URL,
+        }),
         options: {
           workingMemory: {
             enabled: true,
-            schema: AgentStateSchema,
+            schema: SharedStateRWAgentState,
           },
         },
       }),
     });
 
-### Render state of the agent in the chat#
+### Tell the agent to use the stateCopy Anchor Link
 
-Now we can utilize `useAgent` with a `render` function to render the state of our agent **in the chat**.
+Mastra shared state is prompt-driven. The model only acts on a value the UI wrote, or writes a value back, when its `instructions` tell it to. Name the state fields in `instructions` and say what to do with them, as the agent above does for `preferences` and `notes`.
+
+The agent can write state with Mastra's built-in `updateWorkingMemory` tool. The demo's `set_notes` tool writes working memory itself, so the UI updates even when the model does not call `updateWorkingMemory`:
+
+src/mastra/tools/shared-state-read-write.ts
+
+Copy Text
+    
+    
+    /**
+     * Backend-side tool the LLM calls to update the `notes` slot in shared state.
+     *
+     * Mirrors the LangGraph-Python `set_notes` reference: the tool always receives
+     * the FULL updated notes list (existing notes + any new ones).
+     *
+     * Determinism: this tool writes the new notes array to the agent's working
+     * memory DIRECTLY (`writeNotesToWorkingMemory`), instead of relying on the
+     * LLM to remember to call Mastra's `updateWorkingMemory` in addition to this
+     * tool. The AG-UI Mastra adapter emits a `STATE_SNAPSHOT` event whenever
+     * working memory changes, which drives the live re-render of the notes card —
+     * so as long as the write here lands, the UI updates regardless of whether
+     * the LLM remembers anything.
+     *
+     * The returned JSON is what the LLM sees: notes echoed back plus an
+     * `updated: true` flag confirming the write attempt completed (best-effort —
+     * see `working-memory.ts` for the failure semantics).
+     */
+    export const setNotesTool = createTool({
+      id: "set_notes",
+      description:
+        "Replace the notes array in shared state with the FULL updated list of short note strings (existing notes + any new ones). Each note should be < 120 chars. Call this whenever the user asks you to remember something, or when you have an observation worth surfacing in the UI's notes panel. The tool persists the notes to working memory directly — you do not need to also call updateWorkingMemory.",
+      inputSchema: z.object({
+        notes: z
+          .array(z.string())
+          .describe(
+            "Full updated notes list (existing notes plus any new ones). NOT a diff.",
+          ),
+      }),
+      execute: async (inputData, executionContext) => {
+        const notes = inputData.notes ?? [];
+        await writeNotesToWorkingMemory(executionContext, notes);
+        return JSON.stringify({ notes, updated: true as const });
+      },
+    });
+
+`writeNotesToWorkingMemory` is the demo's helper in `src/mastra/tools/working-memory.ts`.
+
+### Embed the agent in the runtimeCopy Anchor Link
+
+Shared state works when the Mastra agent runs inside Copilot Runtime through `getLocalAgents` (or `getLocalAgent`):
+
+app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
+    
+    
+    const runtime = new CopilotRuntime({
+      agents: MastraAgent.getLocalAgents({ mastra, resourceId: "user-1" }),
+    });
+
+It does **not** work through a remote Mastra agent from `MastraAgent.getRemoteAgents`. That bridge does not carry working memory, so the UI never receives the state and nothing reports an error.
+
+### Use the agent's registered keyCopy Anchor Link
+
+The `agentId` you pass to `useAgent` must exactly match the key the runtime registers the agent under. With `getLocalAgents`, that is the key in your Mastra `agents` map, for example `searchAgent` in `agents: { searchAgent }`.
+
+Working memory starts empty. To show a default before the agent writes anything, set the missing value with `agent.setState` once `isReady` is true:
 
 app/page.tsx
+
+Copy Text
     
     
-    // ...
+    import { useEffect } from "react";
     import { useAgent } from "@copilotkit/react-core/v2";
-    // ...
+    import type { AgentState } from "@/mastra/agents/language-agent";
     
-    // Define the state of the agent, should match the working memory of your Mastra Agent.
-    type AgentState = {
-      searches: {
-        query: string;
-        done: boolean;
-      }[];
-    };
+    // inside your component
+    const { agent, isReady } = useAgent({ agentId: "languageAgent" });
+    const state = (agent.state ?? {}) as Partial<AgentState>;
     
-    function YourMainContent() {
-      // ...
+    useEffect(() => {
+      if (!isReady || state.language !== undefined) return;
+      agent.setState({ ...(agent.state ?? {}), language: "english" });
+    }, [agent, isReady, state.language]);
+
+  1. On the backend, write the value to a key in the [agent state](https://docs.copilotkit.ai/mastra/shared-state). To stream a tool argument into a state key token by token, see [State Streaming](https://docs.copilotkit.ai/mastra/shared-state/streaming).
+
+  2. On the frontend, import `useAgent` from `@copilotkit/react-core/v2`:
+
+Copy Text
+         
+         import { useAgent, UseAgentUpdate } from "@copilotkit/react-core/v2";
+
+  3. Subscribe to the agent state. Each time the state changes, your component renders again with the latest value:
+
+page.tsx
+
+Copy Text
+         
+         // Subscribe to BOTH state changes and run-status changes. The former
+           // drives the per-token document rerender; the latter toggles the
+           // "LIVE" badge when the agent starts / stops.
+           const { agent } = useAgent({
+             agentId: "shared-state-streaming",
+             updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
+           });
+
+  4. Read the key from `agent.state` and render it:
+
+Copy Text
+         
+         const document = (agent.state as { document?: string }).document ?? "";
+
+
+
+
+To check it, ask the agent to write a short poem. Your component renders the poem each time the agent updates `document` in its state.
+
+To render the state inside the chat instead, pass a `children` function to the chat's `messageView` slot and add your UI next to the messages. For example, to list the searches an agent keeps in a `searches` key:
+
+Copy Text
     
-      // styles omitted for brevity
-      useAgent({
-        agentId: "searchAgent",
-        render: ({ state }) => (
+    
+    <CopilotChat
+      agentId="sample_agent"
+      messageView={{
+        children: ({ messageElements, interruptElement }) => (
           <div>
+            {messageElements}
             {state.searches?.map((search, index) => (
-              <div key={index}>
-                {search.done ? "✅" : "❌"} {search.query}{search.done ? "" : "..."}
-              </div>
+              <div key={index}>{search.done ? "✅" : "❌"} {search.query}</div>
             ))}
+            {interruptElement}
           </div>
         ),
-      });
-    
-      // ...
-    
-      return <div>...</div>;
-    }
+      }}
+    />
 
-Important
+Here `state` is `agent.state` from `useAgent`.
 
-The `name` parameter must exactly match the agent name you defined in your Mastra instance (e.g., `searchAgent` from above).
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
 
-### Render state outside of the chat#
+How is this guide?
 
-You can also render the state of your agent **outside of the chat**. This is useful when you want to render the state of your agent anywhere other than the chat.
+GoodBad
 
-app/page.tsx
-    
-    
-    import { useAgent } from "@copilotkit/react-core/v2"; 
-    // ...
-    
-    // Define the state of the agent, should match the working memory of your Mastra Agent.
-    type AgentState = {
-      searches: {
-        query: string;
-        done: boolean;
-      }[];
-    };
-    
-    function YourMainContent() {
-      // ...
-    
-      const { agent } = useAgent({
-        agentId: "searchAgent",
-      })
-    
-      // ...
-    
-      return (
-        <div>
-          {/* ... */}
-          <div className="flex flex-col gap-2 mt-4">
-            {agent.state?.searches?.map((search, index) => (
-              <div key={index} className="flex flex-row">
-                {search.done ? "✅" : "❌"} {search.query}
-              </div>
-            ))}
-          </div>
-        </div>
-      )
-    }
-
-Important
-
-The `name` parameter must exactly match the agent name you defined in your Mastra instance (e.g., `searchAgent` from above).
-
-### Give it a try!#
-
-You've now created a component that will render the agent's working memory in the chat.
-
-### On this page
-
-What is this?When should I use this?Implementation
+[Previous PageTool Call Rendering](https://docs.copilotkit.ai/mastra/generative-ui/tool-rendering)[Next PageComponents and surfaces](https://docs.copilotkit.ai/mastra/generative-ui/components)

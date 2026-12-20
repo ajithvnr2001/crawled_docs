@@ -2,168 +2,210 @@
 url: https://docs.copilotkit.ai/strands-typescript/generative-ui/mcp-apps/
 title: MCP Apps
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:29:43.786472+00:00
+fetched_at: 2026-12-20T09:13:42.140313+00:00
 ---
 
 # MCP Apps
 
 > Source: https://docs.copilotkit.ai/strands-typescript/generative-ui/mcp-apps/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAWS Strands (TypeScript)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/strands-typescript)[Quickstart](https://docs.copilotkit.ai/strands-typescript/quickstart)[Build with agents](https://docs.copilotkit.ai/strands-typescript/build-with-agents)[Intelligence](https://docs.copilotkit.ai/strands-typescript/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/strands-typescript/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
 Open-ended
-
-[MCP Apps](https://docs.copilotkit.ai/strands-typescript/generative-ui/mcp-apps)[Open Generative UI](https://docs.copilotkit.ai/strands-typescript/generative-ui/open-generative-ui)
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/strands-typescript/webmcp)
-
-Agent capabilities
-
-AWS Strands (TypeScript)
-
-[Sub-agents](https://docs.copilotkit.ai/strands-typescript/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/strands-typescript/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/strands-typescript/learning)
-
-[User Memories](https://docs.copilotkit.ai/strands-typescript/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/strands-typescript/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/strands-typescript/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/strands-typescript/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/strands-typescript/intelligence/analytics)[Channels](https://docs.copilotkit.ai/strands-typescript/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/strands-typescript/telemetry)[Community frameworks](https://docs.copilotkit.ai/strands-typescript/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-MCP Apps
-
-Generative UIOpen-ended
 
 # MCP Apps
 
 Render interactive UI components from MCP servers directly in your chat interface.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+MCP Apps
 
 DemoCode
 
-agent.ts
+[](https://showcase-strands-typescript-production.up.railway.app/demos/mcp-apps "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/strands-typescript/src/app/demos/mcp-apps "View the code on GitHub")
 
-page.tsx
+Waking up the demo
 
-route.ts
-    
-    
-    /** * Agent factories for the Strands TypeScript showcase backend. * * `buildShowcaseAgent` is the single shared agent that serves the vast * majority of demos (the frontend differentiates each demo via * useFrontendTool / useRenderTool / useHumanInTheLoop / useAgentContext). * It mirrors the Python sibling's `build_showcase_agent` minus A2UI. * * The tool-free specialized agents (voice, byoc-hashbrown, byoc-json-render) * are mounted on dedicated sub-paths by `server.ts`. */import { readFileSync } from "node:fs";import { dirname, join } from "node:path";import { fileURLToPath } from "node:url";import { Agent, tool } from "@strands-agents/sdk";import { z } from "zod";import type { RunAgentInput } from "@ag-ui/core";import { StrandsAgent } from "@ag-ui/aws-strands";import type { StrandsAgentConfig } from "@ag-ui/aws-strands";import {  A2UI_OPERATIONS_KEY,  createSurface,  updateComponents,  updateDataModel,} from "@ag-ui/a2ui-toolkit";import { createModel } from "./model-factory";import { SHOWCASE_TOOLS } from "./tools";import {  withStateContext,  salesStateFromArgs,  notesStateFromArgs,  stepsStateFromArgs,  documentStateFromArgs,  makeSubagentStateFromResult,} from "./state";import {  SYSTEM_PROMPT,  VOICE_SYSTEM_PROMPT,  BYOC_HASHBROWN_SYSTEM_PROMPT,  BYOC_JSON_RENDER_SYSTEM_PROMPT,} from "./prompts";export class ShowcaseStrandsAgent extends StrandsAgent {  override async *run(inputData: RunAgentInput) {    // The adapter exposes context during model calls and restores history afterward.    yield* super.run(withStateContext(inputData));  }}export async function buildShowcaseAgent(): Promise<StrandsAgent> {  const config: StrandsAgentConfig = {    toolBehaviors: {      // The tool keeps the sales pipeline in appState; this snapshot, built      // from the args, only carries it to the UI.      manage_sales_todos: {        skipMessagesSnapshot: true,        stateFromArgs: salesStateFromArgs,      },      // Shared State (Read + Write) — notes panel.      set_notes: { stateFromArgs: notesStateFromArgs },      // gen-ui-agent — live progress card driven by set_steps transitions.      set_steps: { stateFromArgs: stepsStateFromArgs },      // shared-state-streaming — stream the document string into state.      write_document: { stateFromArgs: documentStateFromArgs },      // Sub-agents — append a delegation entry carrying the actual output.      research_agent: {        stateFromResult: makeSubagentStateFromResult("research_agent"),      },      writing_agent: {        stateFromResult: makeSubagentStateFromResult("writing_agent"),      },      critique_agent: {        stateFromResult: makeSubagentStateFromResult("critique_agent"),      },    },  };  const strandsAgent = new Agent({    model: await createModel(),    systemPrompt: SYSTEM_PROMPT,    tools: SHOWCASE_TOOLS,  });  return new ShowcaseStrandsAgent({    agent: strandsAgent,    name: "strands_agent",    description:      "A polished CopilotKit demo assistant: chat, tools, shared state, HITL, sub-agents.",    config,  });}/** Tool-free agent for the voice demo (transcription + basic chat). */export async function buildVoiceAgent(): Promise<StrandsAgent> {  const strandsAgent = new Agent({    model: await createModel(),    systemPrompt: VOICE_SYSTEM_PROMPT,    tools: [],  });  return new StrandsAgent({    agent: strandsAgent,    name: "voice_agent",    description: "Simple assistant for the voice demo — no tools.",  });}/** Tool-free hashbrown UI-kit envelope generator (declarative-hashbrown). */export async function buildByocHashbrownAgent(): Promise<StrandsAgent> {  const strandsAgent = new Agent({    model: await createModel(),    systemPrompt: BYOC_HASHBROWN_SYSTEM_PROMPT,    tools: [],  });  return new StrandsAgent({    agent: strandsAgent,    name: "byoc_hashbrown",    description:      "Hashbrown UI-kit envelope generator for the declarative-hashbrown demo.",  });}/** Tool-free json-render flat-spec generator (declarative-json-render). */export async function buildByocJsonRenderAgent(): Promise<StrandsAgent> {  const strandsAgent = new Agent({    model: await createModel(),    systemPrompt: BYOC_JSON_RENDER_SYSTEM_PROMPT,    tools: [],  });  return new StrandsAgent({    agent: strandsAgent,    name: "byoc_json_render",    description:      "json-render flat-spec generator for the declarative-json-render demo.",  });}// ---------------------------------------------------------------------------// A2UI Fixed Schema (declarative-generative-ui) — dedicated backend tool.// ---------------------------------------------------------------------------//// Unlike the dynamic A2UI demo (which relies on the adapter auto-injecting a// `generate_a2ui` tool to *generate* a surface), the fixed-schema demo wires a// single plain backend tool — `display_flight` — that returns the// `a2ui_operations` envelope (createSurface -> updateComponents ->// updateDataModel). The component tree is fixed and authored ahead of time// (./a2ui_schemas/flight_schema.json); only the *data* changes per call. The// runtime A2UIMiddleware detects the envelope in the tool result and paints.// No sub-agent, no generation, no `generate_a2ui` injection.//// The schema's component names + data paths must match the showcase frontend// catalog at src/app/demos/a2ui-fixed-schema/a2ui/{definitions,renderers,// catalog}.ts — catalog id `copilotkit://flight-fixed-catalog`. This mirrors// the canonical langgraph-python demo (src/agents/a2ui_fixed.py).const _A2UI_DIR = dirname(fileURLToPath(import.meta.url));const A2UI_FIXED_CATALOG_ID = "copilotkit://flight-fixed-catalog";const A2UI_FIXED_SURFACE_ID = "flight-fixed-schema";// Fixed, pre-authored component layout. Loaded from JSON so it can be authored// and reviewed independently of the agent code.const FLIGHT_SCHEMA: Array<Record<string, unknown>> = JSON.parse(  readFileSync(join(_A2UI_DIR, "a2ui_schemas", "flight_schema.json"), "utf-8"),);const A2UI_FIXED_SYSTEM_PROMPT =  "You help users find flights. When asked about a flight, call " +  "`display_flight` exactly ONCE with origin, destination, airline, and " +  'price. Use short airport codes (e.g. "SFO", "JFK") for ' +  'origin/destination and a price string like "$289". The tool\'s return ' +  "value is an A2UI surface descriptor — the flight card is already rendered " +  "to the user; do NOT call `display_flight` again for the same trip and do " +  "NOT repeat the flight details in text. After the tool returns, reply with " +  "one short confirmation sentence and stop.";/** * Dedicated agent for the A2UI fixed-schema demo. Returns the envelope as a * plain OBJECT (not a JSON string): the Strands TS SDK wraps an object * tool-return in a `json` content block the adapter reads and re-stringifies * into the TOOL_CALL_RESULT the client A2UIMiddleware scans for * `a2ui_operations`. (A bare string return lands in no content block and the * result comes through empty — unlike the Python SDK, which wraps strings.) */export async function buildA2uiFixedSchemaAgent(): Promise<StrandsAgent> {  const displayFlight = tool({    name: "display_flight",    description:      "Show a flight card for the given trip. Use short airport codes " +      '(e.g. "SFO", "JFK") for origin/destination and a price string like ' +      '"$289". After this tool returns, the flight card is already rendered ' +      "to the user via the A2UI surface — do NOT call it again for the same " +      "flight; reply with one short confirmation sentence and stop.",    inputSchema: z.object({      origin: z.string().describe('Origin airport code, e.g. "SFO".'),      destination: z.string().describe('Destination airport code, e.g. "JFK".'),      airline: z.string().describe('Airline name, e.g. "United".'),      price: z.string().describe('Price string, e.g. "$289".'),    }),    callback: ({ origin, destination, airline, price }) => ({      [A2UI_OPERATIONS_KEY]: [        createSurface(A2UI_FIXED_SURFACE_ID, A2UI_FIXED_CATALOG_ID),        updateComponents(A2UI_FIXED_SURFACE_ID, FLIGHT_SCHEMA),        updateDataModel(A2UI_FIXED_SURFACE_ID, {          origin,          destination,          airline,          price,        }),      ],    }),  });  const strandsAgent = new Agent({    // Chat Completions API: the Responses adapter buffers tool-call argument    // deltas, which would defeat A2UI's progressive surface streaming.    model: await createModel({ openaiApi: "chat" }),    systemPrompt: A2UI_FIXED_SYSTEM_PROMPT,    tools: [displayFlight],  });  return new StrandsAgent({    agent: strandsAgent,    name: "a2ui_fixed_schema",    description:      "A2UI surface from a fixed, pre-authored schema (direct backend tool)",  });}// ---------------------------------------------------------------------------// A2UI Dynamic Schema (declarative-gen-ui) — adapter auto-injects generate_a2ui.// ---------------------------------------------------------------------------//// Unlike the fixed-schema demo (which wires a `display_flight` tool returning a// pre-authored envelope), the dynamic demo lets the agent *generate* the// surface layout on the fly. The Next.js route// (app/api/copilotkit-declarative-gen-ui/route.ts) sets// `a2ui: { injectA2UITool: true, defaultCatalogId: "declarative-gen-ui-catalog" }`;// the runtime forwards the flag, the Strands adapter auto-injects a// `generate_a2ui` tool and drives a secondary render planner. The// `config.a2ui` block below supplies the catalog id stamped into generated// surfaces and the composition guide that teaches the planner the page's// catalog. Mirrors the ag-ui dynamic-schema reference example.//// The compositionGuide MUST describe the catalog the page registers at// src/app/demos/declarative-gen-ui/a2ui/{definitions,renderers,catalog}.ts// (catalog id `declarative-gen-ui-catalog`): Card / StatusBadge / Metric /// InfoRow / PrimaryButton / PieChart / BarChart / DataTable, composed inside// the basic catalog's Row / Column / Text (`includeBasicCatalog: true`).//// Grounding dataset + composition rules are kept in spirit with the frontend// `sales-context.ts` (SALES_DATASET + COMPOSITION_RULES) the page registers via// `useAgentContext`. The frontend context steers the PRIMARY agent; this// compositionGuide is the channel the adapter feeds to the secondary// `render_a2ui` planner (it gets `guidelines`, not the frontend App Context),// so the planner is self-contained.const A2UI_DYNAMIC_CATALOG_ID = "declarative-gen-ui-catalog";const A2UI_DYNAMIC_SALES_DATASET = `Vantage Threads (fictional B2B apparel company) — Q2 sales data. Ground every visual in these numbers; invent only plausible details consistent with them.- Quarterly revenue: $4.2M (up 12% QoQ). New customers: 186 (up 8%). Win rate: 31% (down 2pts). Avg deal size: $22.6k (up 5%).- Revenue by region: North America $1.9M, EMEA $1.3M, APAC $720k, LATAM $280k.- Monthly revenue: Jan $1.21M, Feb $1.34M, Mar $1.65M, Apr $1.38M, May $1.42M, Jun $1.40M.- Reps (vs quota): Dana Whitfield 124%, Marcus Lee 108%, Priya Sharma 97%, Tom Okafor 88%, Elena Vasquez 71%.- At-risk: total $615k ARR across 3 accounts — Northwind Retail ($340k renewal, no contact 6 weeks; severity high), Cascadia Outfitters ($180k, champion left; severity medium), Atlas Goods ($95k, stalled legal review; severity medium).- Biggest account: Meridian Apparel Group — owner Dana Whitfield, region North America, ARR $612k, renewal Sep 30, last contact 3 days ago, health green, 4 open opportunities worth $210k.- Meridian revenue by product line: Outerwear $260k, Footwear $180k, Accessories $112k, Custom $60k.`;const A2UI_DYNAMIC_COMPOSITION_RULES = `Use ONLY these exact component names (the registered catalog — any other name fails to render): Card, Column, Row, Text, Metric, PieChart, BarChart, DataTable, StatusBadge, InfoRow, PrimaryButton. The single-value KPI tile component is named exactly "Metric" (NOT "MetricTile" or "MetricCard").Pick A2UI components by the shape of the question — never ask which chart the user wants:1. Overall snapshot / "sales dashboard" → a Column (gap 16) whose first child is a Row (gap 16) of 4 Metric components (each with trend + trendValue), followed by a Row with a PieChart (revenue by region) next to a BarChart (monthly revenue, all six months Jan-Jun). Do NOT wrap the dashboard in a surrounding Card — the charts carry their own card chrome. Do NOT use StatusBadge, DataTable, or InfoRow here.2. Rep / team performance → a Column (gap 16) with a Card containing a DataTable (columns: rep, attainment, pipeline) next to or above a BarChart of quota attainment % per rep — no StatusBadge or InfoRow.3. Risk / health checks → a Column (gap 16): first a Row (gap 16) of 3 Metric components (ARR at risk $615k trend down, accounts at risk 3, biggest exposure Northwind $340k), then a Row (gap 16) with one compact Card per at-risk account (title = account name, subtitle = ARR at stake) containing a StatusBadge (error for high severity, warning otherwise) above a one-line Text with the reason and the recommended next action — no DataTable or InfoRow.4. Single account/entity details → a Row (gap 16) with a Card of InfoRow facts (owner, region, ARR, renewal date, last contact) next to a PieChart of that account's revenue by product line — no DataTable or StatusBadge.5. Part-of-whole follow-ups → PieChart; trends or comparisons over time/categories → BarChart.Compose generously — a dashboard should feel like a real analytics product, not a single widget.`;const A2UI_DYNAMIC_COMPOSITION_GUIDE = `${A2UI_DYNAMIC_SALES_DATASET}\n\n${A2UI_DYNAMIC_COMPOSITION_RULES}`;// Mirrors the langgraph-python demo's a2ui_dynamic.py SYSTEM_PROMPT.const A2UI_DYNAMIC_SYSTEM_PROMPT =  "You are the embedded sales analyst for Vantage Threads, the fictional " +  "B2B apparel company described in your App Context. Answer every " +  "business question by calling `generate_a2ui` to draw a rich visual " +  "surface, and keep the chat reply to one short sentence.\n\n" +  "Ground every number in the sales dataset from App Context — never " +  "invent figures that contradict it. Follow the dashboard composition " +  "rules from App Context when choosing components: pick the component " +  "by the shape of the question (snapshot → composed KPI dashboard with " +  "charts; team performance → table; risk → status badges; single " +  "account → info rows; part-of-whole → pie; trend/comparison → bar). " +  "Never ask the user which chart they want. `generate_a2ui` takes no " +  "arguments and handles the rendering automatically. Compose " +  "generously — a dashboard should feel like a real analytics product, " +  "not a single widget.";/** * Dedicated agent for the A2UI dynamic-schema demo. Wires NO `generate_a2ui` * tool — the runtime's `injectA2UITool: true` makes the adapter auto-inject it * and drive a secondary render planner to GENERATE the surface. */export async function buildA2uiDynamicAgent(): Promise<StrandsAgent> {  const strandsAgent = new Agent({    // Chat Completions API: the Responses adapter buffers tool-call argument    // deltas, which would defeat A2UI's progressive surface streaming.    model: await createModel({ openaiApi: "chat" }),    systemPrompt: A2UI_DYNAMIC_SYSTEM_PROMPT,  });  const config: StrandsAgentConfig = {    a2ui: {      defaultCatalogId: A2UI_DYNAMIC_CATALOG_ID,      guidelines: { compositionGuide: A2UI_DYNAMIC_COMPOSITION_GUIDE },    },  };  return new StrandsAgent({    agent: strandsAgent,    name: "a2ui_dynamic_schema",    description:      "Dynamic A2UI surfaces generated on the fly (auto-injected tool)",    config,  });}// ---------------------------------------------------------------------------// A2UI Error Recovery (a2ui-recovery) — adapter auto-injects + runs recovery.// ---------------------------------------------------------------------------//// Same auto-injected dynamic-schema setup as buildA2uiDynamicAgent, but the// aimock fixtures force the inner render_a2ui to emit free-form/sloppy args// (heal pill) or a structurally-invalid surface on every attempt (exhaust// pill). The Strands adapter runs the toolkit validate->retry recovery loop on// its auto-inject path (default 3 attempts) and returns the// a2ui_recovery_exhausted hard-fail envelope when the cap is hit — so this// agent wires NO tool, unlike the langgraph/ADK siblings (which own the tool// explicitly via getA2UITools + injectA2UITool:false). Mirrors the ag-ui dojo// aws-strands recovery example./** * Dedicated agent for the A2UI error-recovery demo. Wires NO `generate_a2ui` * tool — the runtime's `injectA2UITool: true` makes the adapter auto-inject it, * drive the secondary render planner, and run the recovery loop. */export async function buildA2uiRecoveryAgent(): Promise<StrandsAgent> {  const strandsAgent = new Agent({    // Chat Completions API: the Responses adapter buffers tool-call argument    // deltas, which would defeat A2UI's progressive surface streaming.    model: await createModel({ openaiApi: "chat" }),    systemPrompt: A2UI_DYNAMIC_SYSTEM_PROMPT,  });  const config: StrandsAgentConfig = {    a2ui: {      defaultCatalogId: A2UI_DYNAMIC_CATALOG_ID,      guidelines: { compositionGuide: A2UI_DYNAMIC_COMPOSITION_GUIDE },    },  };  return new StrandsAgent({    agent: strandsAgent,    name: "a2ui_recovery",    description:      "Dynamic A2UI with automatic error recovery (auto-injected tool)",    config,  });}
+## What is this?Copy Anchor Link
 
-## What is this?#
-
-MCP Apps are MCP servers that expose tools with associated UI resources. When the agent calls one of these tools, CopilotKit automatically fetches the resource and renders the UI component in the chat; no additional frontend code required.
-
-**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/) — a free DeepLearning.AI short course taught by CopilotKit's CEO covering the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+MCP Apps are MCP servers that expose tools with associated UI resources. When the agent calls one of these tools, CopilotKit automatically fetches the resource and renders its UI (the widget) in the chat. You do not write any frontend code for it.
 
 Key benefits:
 
-  * **Zero frontend code** — UI components are served by the MCP server
-  * **Full interactivity** — components can use HTML, CSS, and JavaScript
-  * **Secure sandboxing** — content runs in isolated iframes
-  * **Thread persistence** — MCP Apps are stored in conversation history and restored on reconnect
+  * **Zero frontend code** : the MCP server serves the widgets
+  * **Full interactivity** : widgets can use HTML, CSS, and JavaScript
+  * **Secure sandboxing** : widgets run in isolated iframes
+  * **Thread persistence** : MCP Apps are stored in conversation history and restored on reconnect
 
 
 
-## Wire the runtime to your MCP server(s)#
+## Wire the runtime to your MCP server(s)Copy Anchor Link
 
-A single `mcpApps.servers` entry on the runtime is all it takes. The runtime auto-applies the MCP Apps middleware to every registered agent: each time an agent calls a tool backed by an MCP UI resource, the middleware fetches the resource and emits an `activity` event that the built-in `MCPAppsActivityRenderer` renders inline in the chat as a sandboxed iframe.
+Add your MCP server to `mcpApps.servers` on `CopilotRuntime`:
 
 route.ts
+
+Copy Text
     
     
-    // The `mcpApps.servers` config is all you need server-side. The runtime// auto-applies the MCP Apps middleware to every registered agent: on each// MCP tool call it fetches the associated UI resource and emits an// `activity` event that the built-in `MCPAppsActivityRenderer` renders// inline in the chat.const runtime = new CopilotRuntime({  // @ts-ignore -- see main route.ts; published CopilotRuntime's `agents`  // type wraps Record in MaybePromise<NonEmptyRecord<...>> which rejects  // plain Records. Fixed in source, pending release.  agents,  mcpApps: {    servers: [      {        type: "http",        url: process.env.MCP_SERVER_URL || "https://mcp.excalidraw.com",        // Always pin a stable `serverId`. Without it CopilotKit hashes the        // URL, and a URL change silently breaks restoration of persisted        // MCP Apps in prior conversation threads.        serverId: "excalidraw",      },    ],  },});
+    // The `mcpApps.servers` config is all you need server-side. The runtime
+    // auto-applies the MCP Apps middleware to every registered agent: on each
+    // MCP tool call it fetches the associated UI resource and emits an
+    // `activity` event that the built-in `MCPAppsActivityRenderer` renders
+    // inline in the chat.
+    const runtime = new CopilotRuntime({
+      // @ts-ignore -- see main route.ts; published CopilotRuntime's `agents`
+      // type wraps Record in MaybePromise<NonEmptyRecord<...>> which rejects
+      // plain Records. Fixed in source, pending release.
+      agents,
+      mcpApps: {
+        servers: [
+          {
+            type: "http",
+            url: process.env.MCP_SERVER_URL || "https://mcp.excalidraw.com",
+            // Always pin a stable `serverId`. Without it CopilotKit hashes the
+            // URL, and a URL change silently breaks restoration of persisted
+            // MCP Apps in prior conversation threads.
+            serverId: "excalidraw",
+          },
+        ],
+      },
+    });
+
+The runtime adds the MCP Apps middleware to every agent. When an agent calls a tool with a UI resource, the middleware fetches the resource. The built-in `MCPAppsActivityRenderer` then renders the widget in the chat as a sandboxed iframe.
+
+On an Intelligence runtime, keep `mcpApps` as it is. See MCP Apps with Intelligence.
 
 Always pin a serverId
 
 In production, always provide a stable `serverId`. Without it, CopilotKit hashes the server URL, and a URL change (for example between environments) silently breaks restoration of MCP Apps persisted in earlier conversation threads.
 
-## No frontend renderer needed#
+## No frontend renderer neededCopy Anchor Link
 
-Unlike custom activity types, the MCP Apps renderer is already registered by `CopilotKit` out of the box. A plain `<CopilotChat />` is enough; no `renderActivityMessages` prop, no manual `useRenderActivityMessage` wiring.
+Unlike custom activity types, the MCP Apps renderer is already registered by `CopilotKit`. A plain `<CopilotChat />` is enough; no `renderActivityMessages` prop, no manual `useRenderActivityMessage` wiring.
 
 page.tsx
-    
-    
-      // No `renderActivityMessages`, no `useRenderActivityMessage` — the  // CopilotKitProvider auto-registers the built-in `MCPAppsActivityRenderer`  // for the "mcp-apps" activity type. A plain <CopilotChat /> is enough.  return (    <CopilotKit runtimeUrl="/api/copilotkit-mcp-apps" agent="mcp-apps">      <div className="flex justify-center items-center h-screen w-full">        <div className="h-full w-full max-w-4xl">          <Chat />        </div>      </div>    </CopilotKit>  );
 
-## Transport types#
+Copy Text
+    
+    
+      // No `renderActivityMessages`, no `useRenderActivityMessage` — the
+      // CopilotKitProvider auto-registers the built-in `MCPAppsActivityRenderer`
+      // for the "mcp-apps" activity type. A plain <CopilotChat /> is enough.
+      return (
+        <CopilotKit runtimeUrl="/api/copilotkit-mcp-apps" agent="mcp-apps">
+          <div className="flex justify-center items-center h-screen w-full">
+            <div className="h-full w-full max-w-4xl">
+              <Chat />
+            </div>
+          </div>
+        </CopilotKit>
+      );
+
+The demo's `Chat` component renders `<CopilotChat agentId="mcp-apps" />` and adds suggestion pills. In your app, render `<CopilotChat />` in its place.
+
+To check the setup, ask the agent to draw a flowchart with Excalidraw. The Excalidraw widget renders in the chat as an interactive iframe.
+
+## MCP Apps with IntelligenceCopy Anchor Link
+
+The `mcpApps` option works the same way on a runtime connected to [Intelligence](https://docs.copilotkit.ai/strands-typescript/intelligence/quickstart). The two options do different jobs:
+
+  * `mcpApps` configures the agent side. On every run, the runtime attaches the MCP Apps middleware to the agent.
+  * `intelligence` replaces the runner. Intelligence stores the threads and runs, so the MCP Apps in a conversation are restored when the thread is loaded.
+
+
+
+To move an existing MCP Apps runtime to Intelligence, keep `mcpApps` as it is. Remove `runner`, then add `intelligence` and `identifyUser`:
+
+app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
+    
+    
+    import {
+      BuiltInAgent,
+      CopilotKitIntelligence,
+      CopilotRuntime,
+      createCopilotRuntimeHandler,
+    } from "@copilotkit/runtime/v2";
+    
+    const agent = new BuiltInAgent({
+      model: "openai/gpt-6-luna",
+      prompt: "You are a helpful assistant.",
+    });
+    
+    const runtime = new CopilotRuntime({
+      agents: { default: agent },
+      // Intelligence stores threads and runs. Do not pass `runner` as well.
+      intelligence: new CopilotKitIntelligence({
+        apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,
+      }),
+      // Replace this fixed user with the user from your verified session.
+      identifyUser: () => ({ id: "demo-user", name: "Demo User" }),
+      // Unchanged from the in-memory setup.
+      mcpApps: {
+        servers: [
+          {
+            type: "http",
+            url: "https://mcp.excalidraw.com/mcp",
+            serverId: "excalidraw",
+          },
+        ],
+      },
+    });
+    
+    const handler = createCopilotRuntimeHandler({
+      runtime,
+      basePath: "/api/copilotkit",
+    });
+    
+    export const GET = handler;
+    export const POST = handler;
+    export const PATCH = handler;
+    export const DELETE = handler;
+
+Keep the same `serverId` values when you move to Intelligence. The stored MCP Apps in a thread refer to the server by that ID.
+
+To give a server to one agent only, add `agentId` to its entry in `mcpApps.servers`. On an Intelligence runtime, prefer this to attaching `MCPAppsMiddleware` to the agent yourself: the runtime then checks each request from an MCP App against the servers of that agent.
+
+For the API key, user identity, and route protection, follow the [Intelligence quickstart](https://docs.copilotkit.ai/strands-typescript/intelligence/quickstart).
+
+## Sandbox and widget storageCopy Anchor Link
+
+Each widget runs in a sandboxed iframe with an opaque origin. Inside the sandbox, a widget:
+
+  * cannot read the cookies, storage, or DOM of your page.
+  * cannot read responses from your APIs, unless an API allows cross-origin requests (for example with `Access-Control-Allow-Origin: *`).
+  * can still send requests. Protect state-changing endpoints against cross-site request forgery, as you do for any other site.
+  * cannot use `localStorage`, `sessionStorage`, `IndexedDB`, or cookies of its own.
+
+
+
+Requests a widget makes that need CORS, such as `<script type="module">` and `fetch`, are sent with `Origin: null`. Serve public widget assets with `Access-Control-Allow-Origin: *`. Classic `<script src>` tags don't need CORS. To avoid CORS entirely, bundle the widget into a single HTML file, as the [ext-apps examples](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples) do with `vite-plugin-singlefile`.
+
+The MCP Apps spec pairs `allow-same-origin` with a sandbox served from a separate origin. CopilotKit loads the sandbox inline, so it leaves `allow-same-origin` off rather than give widgets your page's origin.
+
+If you wrote a widget yourself and it needs storage, you can restore `allow-same-origin`:
+
+Copy Text
+    
+    
+    <CopilotKit runtimeUrl="/api/copilotkit" mcpApps={{ allowSameOriginFallback: true }}>
+      {children}
+    </CopilotKit>
+
+Only for widgets you trust
+
+If you connect a third-party MCP server, do not set `allowSameOriginFallback`. With this option, every widget runs with the origin of your page. A widget from any connected MCP server can then read your cookies and storage and act as the signed-in user.
+
+## Transport typesCopy Anchor Link
 
 The middleware supports two transport types:
 
-### HTTP#
+### HTTPCopy Anchor Link
 
 Use this format to connect to an MCP server that accepts standard HTTP requests:
+
+Copy Text
     
     
     {
@@ -172,9 +214,11 @@ Use this format to connect to an MCP server that accepts standard HTTP requests:
       serverId: "my-http-server"
     }
 
-### SSE#
+### SSECopy Anchor Link
 
 Use this format to connect to an MCP server that streams events over a persistent connection:
+
+Copy Text
     
     
     {
@@ -186,15 +230,100 @@ Use this format to connect to an MCP server that streams events over a persisten
       serverId: "my-sse-server"
     }
 
-## Example MCP servers#
+## Display modesCopy Anchor Link
+
+A widget can ask the host for a display mode through `ui/request-display-mode`. CopilotKit renders two modes in React, Vue and Angular: `inline`, the default inside the chat, and `fullscreen`, which takes over the viewport with a close button and Escape to return inline. `pip` is not rendered: a widget requesting it keeps its current mode, and the response carries the mode still applied.
+
+The host announces the current `displayMode` and the `availableDisplayModes` it offers in the `hostContext` of the `ui/initialize` response, and every change, whether the widget asked for it or the user closed fullscreen, reaches the widget as a `ui/notifications/host-context-changed` notification. A widget that declares `availableDisplayModes` in its own `appCapabilities` is never switched to a mode outside that list. Fullscreen is only granted right after the user clicked or typed in that widget: a key press in the chat, or a click in another widget, does not count, so a widget cannot take the page over on its own.
+
+To keep widgets inline only, narrow the modes on offer through the host options. The option has the same shape in the three frontends:
+
+React
+
+Copy Text
+    
+    
+    <CopilotKit
+      runtimeUrl="/api/copilotkit"
+      mcpApps={{ hostContext: { availableDisplayModes: ["inline"] } }}
+    >
+      {children}
+    </CopilotKit>
+
+Vue
+
+Copy Text
+    
+    
+    <CopilotKitProvider
+      runtime-url="/api/copilotkit"
+      :mcp-apps="{ hostContext: { availableDisplayModes: ['inline'] } }"
+    >
+      <slot />
+    </CopilotKitProvider>
+
+Angular
+
+Copy Text
+    
+    
+    provideMCPApps({ hostContext: { availableDisplayModes: ["inline"] } });
+
+## Let a widget tell the model what the user is looking atCopy Anchor Link
+
+A widget can share its state with the model through `ui/update-model-context`: a selection, the filters it shows, a cart. Nothing appears in the chat and no run starts; the latest state rides along with the next turns of the conversation.
+
+Copy Text
+    
+    
+    await app.updateModelContext({
+      content: [{ type: "text", text: "The user is looking at the Lyon station." }],
+      structuredContent: { stationId: "lyon", filter: "available" },
+    });
+    
+    // Optionally, start a turn that uses it.
+    await app.sendMessage({
+      role: "user",
+      content: [{ type: "text", text: "Which departures are available?" }],
+    });
+
+It is off by default. Turn it on with `mcpApps.modelContext` in React and Vue, or `provideMCPApps({ modelContext: true })` in Angular:
+
+Copy Text
+    
+    
+    <CopilotKit runtimeUrl="/api/copilotkit" mcpApps={{ modelContext: true }}>
+      {children}
+    </CopilotKit>
+
+While it is off, CopilotKit does not announce the capability and answers the request with "method not found".
+
+Only for MCP servers you trust
+
+With `modelContext`, the widget of any MCP server your agent uses can write into the system prompt of the built-in agent, as soon as it loads and without any action from the user, who does not see what it wrote. Don't enable it if you connect third-party MCP servers.
+
+Once it is on:
+
+  * Each update replaces the widget's previous state. There is one state per widget in a conversation: two different widgets keep separate states, and two instances of the same widget share one. Sending no content and no `structuredContent` clears it.
+  * Text blocks and `structuredContent` are supported. Images, audio and resources are refused with an error, and so is a state whose serialized JSON is longer than 32,768 characters (measured on the string's length, not its byte size).
+  * The state belongs to the conversation the widget was opened in and is never sent to another one. It stays in memory while the page is open, survives the widget leaving the screen, and is removed when the conversation is deleted. It is not restored after a page reload.
+  * The state is sent to the agent in the run's `context`. The built-in agent adds it to its prompt; another agent has to read `RunAgentInput.context` to use it.
+
+
+
+## Example MCP serversCopy Anchor Link
 
 Try these open-source MCP Apps servers to get started:
 
-  * [Excalidraw](https://mcp.excalidraw.com) — collaborative whiteboard rendered in-chat
-  * [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps) — canonical reference implementations
+  * [Excalidraw](https://mcp.excalidraw.com): collaborative whiteboard rendered in-chat
+  * [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps): canonical reference implementations
 
 
 
-### On this page
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
 
-What is this?Wire the runtime to your MCP server(s)No frontend renderer neededTransport typesHTTPSSEExample MCP servers
+How is this guide?
+
+GoodBad
+
+[Previous PageHashbrown](https://docs.copilotkit.ai/strands-typescript/generative-ui/hashbrown)[Next PageOpen Generative UI](https://docs.copilotkit.ai/strands-typescript/generative-ui/open-generative-ui)

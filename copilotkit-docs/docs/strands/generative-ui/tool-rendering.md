@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/generative-ui/tool-rendering/
 title: Tool Call Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:43.422075+00:00
+fetched_at: 2026-12-20T09:13:36.786309+00:00
 ---
 
 # Tool Call Rendering

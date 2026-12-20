@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands-typescript/generative-ui/tool-based/
 title: Components as Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T14:12:48.065408+00:00
+fetched_at: 2026-12-20T09:13:42.207641+00:00
 ---
 
 # Components as Tools

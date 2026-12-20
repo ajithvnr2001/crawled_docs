@@ -1,305 +1,688 @@
 ---
 url: https://docs.copilotkit.ai/ms-agent-python/generative-ui/tool-rendering/
-title: Tool Rendering
+title: Tool Call Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:22:14.216960+00:00
+fetched_at: 2026-12-20T09:13:51.819361+00:00
 ---
 
-# Tool Rendering
+# Tool Call Rendering
 
 > Source: https://docs.copilotkit.ai/ms-agent-python/generative-ui/tool-rendering/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMS Agent Framework (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ms-agent-python)[Quickstart](https://docs.copilotkit.ai/ms-agent-python/quickstart)[Build with agents](https://docs.copilotkit.ai/ms-agent-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ms-agent-python/frontend-tools)
-
-Generative UI
-
 Controlled
 
-[Components as Tools](https://docs.copilotkit.ai/ms-agent-python/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/ms-agent-python/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/ms-agent-python/generative-ui/state-rendering)
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ms-agent-python/webmcp)
-
-Agent capabilities
-
-Microsoft Agent Framework
-
-[Sub-agents](https://docs.copilotkit.ai/ms-agent-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ms-agent-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/ms-agent-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ms-agent-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ms-agent-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ms-agent-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ms-agent-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ms-agent-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ms-agent-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/ms-agent-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Tool Call Rendering
-
-Generative UIControlled
-
-# Tool Rendering
+# Tool Call Rendering
 
 Render your agent's tool calls with custom UI components.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Tool Rendering
 
 DemoCode
 
-This example demonstrates the implementation section applied in the 
+[](https://showcase-ms-agent-python-production.up.railway.app/demos/tool-rendering "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ms-agent-python/src/app/demos/tool-rendering "View the code on GitHub")
 
-[CopilotKit feature viewer](https://feature-viewer.copilotkit.ai/microsoft-agent-framework-dotnet/feature/agentic_chat)
+Waking up the demo
 
-.
+## What is this?Copy Anchor Link
 
-## What is this?#
+Tools are how an LLM invokes predefined, typically-deterministic functions. Tool rendering lets you decide how each of those tool calls appears in the chat. By default, a tool call does not show in the chat. You register a React component that renders a branded card for the call (arguments, live status, and the eventual result). This is the **Generative UI** variant CopilotKit calls **tool rendering**.
 
-Tools are a way for the LLM to call predefined, typically, deterministic functions. CopilotKit allows you to render these tools in the UI as a custom component, which we call **Generative UI**.
+## When should I use this?Copy Anchor Link
 
-## When should I use this?#
+Render tool calls when you want to:
 
-Rendering tools in the UI is useful when you want to provide the user with feedback about what your agent is doing, specifically when your agent is calling tools. CopilotKit allows you to fully customize how these tools are rendered in the chat.
+  * Show users exactly what tools the agent is invoking and with what arguments
+  * Display live progress indicators while a tool executes
+  * Render rich, polished results once a tool completes
+  * Give tool-heavy agents a transparent, on-brand chat experience
 
-## Implementation#
 
-### Give your agent a tool to call#
 
-Define a tool function that your agent can call. Microsoft Agent Framework will automatically convert this into a tool the LLM can call.
+## Default tool rendering (zero-config)Copy Anchor Link
 
-.NETPython
+The simplest entry point: call `useDefaultRenderTool()` with no arguments. CopilotKit registers its built-in `DefaultToolCallRenderer` as the `*` wildcard: every tool call renders as a tidy status card (tool name, live **Running → Done** pill, collapsible arguments/result) without you writing any UI. Calls the agent makes in a row are grouped into one card; see Grouping tool calls.
 
-Program.cs
-    
-    
-    using System.ComponentModel;
-    using Microsoft.Agents.AI;
-    using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
-    using Microsoft.Extensions.AI;
-    using OpenAI;
-    using OpenAI.Chat;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    builder.Services.AddAGUIServer();
-    var app = builder.Build();
-    
-    string openAiApiKey = builder.Configuration["OPENAI_API_KEY"]
-        ?? throw new InvalidOperationException("Set OPENAI_API_KEY");
-    
-    // Define the weather tool function
-    [Description("Get the weather for a given location.")]
-    static string GetWeather([Description("The location to get weather for")] string location)
-        => $"The weather for {location} is 70 degrees.";
-    
-    AITool getWeather = AIFunctionFactory.Create(GetWeather, name: "get_weather");
-    
-    // Create the agent with tools
-    var agent = new OpenAIClient(openAiApiKey)
-        .GetChatClient("gpt-5.4-mini")
-        .AsAIAgent(
-            name: "AGUIAssistant",
-            tools: [getWeather]);
-    
-    // Map the AG-UI endpoint
-    app.MapAGUIServer("/", agent);
-    
-    await app.RunAsync();
+Without this hook, the chat has no `*` renderer, and tool calls without a named renderer are invisible. The user only sees the assistant's final text summary.
 
-main.py
-    
-    
-    from __future__ import annotations
-    import os
-    import uvicorn
-    from agent_framework import Agent, tool
-    from agent_framework.openai import OpenAIChatClient
-    from agent_framework.ag_ui import add_agent_framework_fastapi_endpoint
-    from azure.identity import DefaultAzureCredential
-    from dotenv import load_dotenv
-    from fastapi import FastAPI
-    from typing import Annotated
-    from pydantic import Field
-    
-    load_dotenv()
-    
-    @tool
-    def get_weather(
-        location: Annotated[str, Field(description="The location to get weather for")],
-    ) -> str:
-        normalized = location.strip() or "the requested location"
-        return f"The weather for {normalized} is 70 degrees."
-    
-    
-    def _build_chat_client():
-        if os.getenv("AZURE_OPENAI_ENDPOINT"):
-            azure_api_key = os.getenv("AZURE_OPENAI_API_KEY")
-            return OpenAIChatClient(
-                model=os.getenv("AZURE_OPENAI_CHAT_DEPLOYMENT_NAME", "gpt-4o-mini"),
-                api_key=azure_api_key,
-                credential=None if azure_api_key else DefaultAzureCredential(),
-                azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
-            )
-        if os.getenv("OPENAI_API_KEY"):
-            return OpenAIChatClient(
-                model=os.getenv("OPENAI_CHAT_MODEL_ID", "gpt-4o-mini"),
-                api_key=os.getenv("OPENAI_API_KEY"),
-            )
-        raise RuntimeError(
-            "Set AZURE_OPENAI_ENDPOINT (uses az login unless AZURE_OPENAI_API_KEY is set) or OPENAI_API_KEY."
-        )
-    
-    chat_client = _build_chat_client()
-    
-    agent = Agent(
-        name="MyAgent",
-        instructions="You are a helpful assistant.",
-        client=chat_client,
-        tools=[get_weather]
-    )
-    
-    app = FastAPI(title="Microsoft Agent Framework - Quickstart")
-    add_agent_framework_fastapi_endpoint(app=app, agent=agent, path="/")
-    
-    if __name__ == "__main__":
-        uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+page.tsx
 
-### Render the tool call in your frontend#
-
-At this point, your agent will be able to call the `get_weather` tool. Now we just need to add a `useRenderTool` hook to render the tool call in the UI.
-
-Important
-
-In order to render a tool call in the UI, the name of the action must match the name of the tool.
-
-app/page.tsx
+Copy Text
     
+    
+      // Opt in to CopilotKit's built-in default tool-call card. Called with
+      // no config so the package-provided `DefaultToolCallRenderer` is used
+      // as the wildcard renderer — this is the "out-of-the-box" UI the cell
+      // is meant to showcase.
+      useDefaultRenderTool();
+
+Here's what the built-in status card looks like for each tool call:
+
+Tool Rendering (Default Catch-all)
+
+DemoCode
+
+[](https://showcase-ms-agent-python-production.up.railway.app/demos/tool-rendering-default-catchall "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ms-agent-python/src/app/demos/tool-rendering-default-catchall "View the code on GitHub")
+
+Waking up the demo
+
+## Custom catch-allCopy Anchor Link
+
+Once you want on-brand chrome, pass a `render` function to `useDefaultRenderTool`. It's a convenience wrapper around `useRenderTool({ name: "*", ... })`: one wildcard renderer handles every tool call, named or not:
+
+page.tsx
+
+Copy Text
+    
+    
+      // `useDefaultRenderTool` is a convenience wrapper around
+      // `useRenderTool({ name: "*", ... })` — a single wildcard renderer
+      // that handles every tool call not claimed by a named renderer.
+      useDefaultRenderTool(
+        {
+          render: ({ name, parameters, status, result }) => (
+            <CustomCatchallRenderer
+              name={name}
+              parameters={parameters}
+              status={status as CatchallToolStatus}
+              result={result}
+            />
+          ),
+        },
+        [],
+      );
+
+The catch-all component reads the tool `name`, `status`, `parameters`, and `result`. It uses the shadcn/ui `Card` and `Badge` components:
+
+custom-catchall-renderer.tsx
+
+Copy Text
+    
+    
+    "use client";
+    
+    import React from "react";
+    import {
+      Card,
+      CardContent,
+      CardDescription,
+      CardHeader,
+      CardTitle,
+    } from "./_components/card";
+    import { Badge } from "./_components/badge";
+    
+    // ShadCN-styled catch-all renderer for the tool-rendering-custom-catchall
+    // cell. A single wildcard renderer handles every tool call — name,
+    // status, arguments, and result rendered inside a shadcn <Card />.
+    
+    export type CatchallToolStatus = "inProgress" | "executing" | "complete";
+    
+    export interface CustomCatchallRendererProps {
+      name: string;
+      status: CatchallToolStatus;
+      parameters: unknown;
+      result: string | undefined;
+    }
+    
+    export function CustomCatchallRenderer({
+      name,
+      status,
+      parameters,
+      result,
+    }: CustomCatchallRendererProps) {
+      const parsedResult = parseResult(result);
+      const done = status === "complete";
+    
+      return (
+        <Card
+          data-testid="custom-wildcard-card"
+          data-tool-name={name}
+          data-status={status}
+          className="my-3 overflow-hidden"
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-neutral-200 dark:border-border bg-neutral-50/60 dark:bg-muted/60 py-3">
+            <div className="flex items-center gap-2">
+              <CardTitle
+                data-testid="custom-wildcard-tool-name"
+                className="font-mono text-sm text-neutral-900 dark:text-foreground"
+              >
+                {name}
+              </CardTitle>
+              <CardDescription className="text-[10px] uppercase tracking-wider text-neutral-500 dark:text-muted-foreground">
+                tool call
+              </CardDescription>
+            </div>
+            <StatusBadge status={status} />
+          </CardHeader>
+    
+          <CardContent className="grid gap-3 p-4 text-sm">
+            <Section label="Arguments">
+              <pre
+                data-testid="custom-wildcard-args"
+                className="overflow-x-auto rounded-md border border-neutral-200 dark:border-border bg-neutral-50 dark:bg-muted p-2.5 font-mono text-xs text-neutral-900 dark:text-foreground"
+              >
+                {safeStringify(parameters)}
+              </pre>
+            </Section>
+    
+            <Section label="Result">
+              {done ? (
+                <pre
+                  data-testid="custom-wildcard-result"
+                  className="overflow-x-auto rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 font-mono text-xs text-neutral-900 dark:text-foreground"
+                >
+                  {parsedResult !== undefined
+                    ? safeStringify(parsedResult)
+                    : "(empty)"}
+                </pre>
+              ) : (
+                <p className="text-xs italic text-neutral-500 dark:text-muted-foreground">
+                  waiting for tool to finish…
+                </p>
+              )}
+            </Section>
+          </CardContent>
+        </Card>
+      );
+    }
+    
+    function Section({
+      label,
+      children,
+    }: {
+      label: string;
+      children: React.ReactNode;
+    }) {
+      return (
+        <div>
+          <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-neutral-500 dark:text-muted-foreground">
+            {label}
+          </div>
+          {children}
+        </div>
+      );
+    }
+    
+    function StatusBadge({ status }: { status: CatchallToolStatus }) {
+      const { label, variant, dot } = describeStatus(status);
+      return (
+        <Badge data-testid="custom-wildcard-status" variant={variant}>
+          <span
+            className={`inline-block h-1.5 w-1.5 rounded-full ${dot}`}
+            aria-hidden
+          />
+          {label}
+        </Badge>
+      );
+    }
+    
+    function describeStatus(status: CatchallToolStatus): {
+      label: string;
+      variant: "warning" | "secondary" | "success";
+      dot: string;
+    } {
+      switch (status) {
+        case "inProgress":
+          return {
+            label: "streaming",
+            variant: "warning",
+            dot: "bg-amber-500 animate-pulse",
+          };
+        case "executing":
+          return {
+            label: "running",
+            variant: "secondary",
+            dot: "bg-neutral-500 animate-pulse",
+          };
+        case "complete":
+          return {
+            label: "done",
+            variant: "success",
+            dot: "bg-emerald-500",
+          };
+      }
+    }
+    
+    function parseResult(result: string | undefined): unknown {
+      if (result === undefined || result === null) return undefined;
+      if (typeof result !== "string") return result;
+      try {
+        return JSON.parse(result);
+      } catch {
+        return result;
+      }
+    }
+    
+    function safeStringify(value: unknown): string {
+      try {
+        return JSON.stringify(value, null, 2);
+      } catch {
+        return String(value);
+      }
+    }
+
+Here's the branded catch-all in action, where every tool call gets the same on-brand card:
+
+Tool Rendering (Custom Catch-all)
+
+DemoCode
+
+[](https://showcase-ms-agent-python-production.up.railway.app/demos/tool-rendering-custom-catchall "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ms-agent-python/src/app/demos/tool-rendering-custom-catchall "View the code on GitHub")
+
+Waking up the demo
+
+## Per-tool renderersCopy Anchor Link
+
+The most expressive path is one renderer per tool name. The demo registers four per-tool renderers: `get_weather`, `search_flights`, `get_stock_price`, and `roll_d20`. Each renderer receives the tool's parsed arguments, a live `status`, and (once the agent returns) the `result`.
+
+The frontend pattern is the same for every backend. This shared, docs-only example includes every component, type, and helper that its renderers use:
+
+components/weather-card.tsx
+
+Copy Text
+    
+    
+    export interface WeatherCardProps {
+      loading: boolean;
+      location: string;
+      temperature?: number;
+      humidity?: number;
+      windSpeed?: number;
+      conditions?: string;
+    }
+    
+    export function WeatherCard({
+      loading,
+      location,
+      temperature,
+      humidity,
+      windSpeed,
+      conditions,
+    }: WeatherCardProps) {
+      return (
+        <article className="rounded-xl border p-4">
+          <h3 className="font-semibold">{location || "Weather"}</h3>
+          {loading ? (
+            <p>Fetching weather...</p>
+          ) : (
+            <dl>
+              <div>
+                <dt>Conditions</dt>
+                <dd>{conditions ?? "--"}</dd>
+              </div>
+              <div>
+                <dt>Temperature</dt>
+                <dd>{temperature ?? "--"}&deg;F</dd>
+              </div>
+              <div>
+                <dt>Humidity</dt>
+                <dd>{humidity ?? "--"}%</dd>
+              </div>
+              <div>
+                <dt>Wind</dt>
+                <dd>{windSpeed ?? "--"} mph</dd>
+              </div>
+            </dl>
+          )}
+        </article>
+      );
+    }
+
+components/flight-list-card.tsx
+
+Copy Text
+    
+    
+    export interface Flight {
+      airline?: string;
+      flight?: string;
+      depart?: string;
+      arrive?: string;
+      price_usd?: number;
+    }
+    
+    export interface FlightListCardProps {
+      loading: boolean;
+      origin: string;
+      destination: string;
+      flights: Flight[];
+    }
+    
+    export function FlightListCard({
+      loading,
+      origin,
+      destination,
+      flights,
+    }: FlightListCardProps) {
+      return (
+        <article className="rounded-xl border p-4">
+          <h3 className="font-semibold">
+            {origin || "?"} → {destination || "?"}
+          </h3>
+          {loading ? (
+            <p>Searching...</p>
+          ) : (
+            <ul>
+              {flights.map((flight, index) => (
+                <li key={`${flight.flight ?? "flight"}-${index}`}>
+                  {flight.airline ?? "--"} {flight.flight ?? ""}:{" "}
+                  {flight.depart ?? "?"} → {flight.arrive ?? "?"}
+                  {flight.price_usd !== undefined ? ` ($${flight.price_usd})` : ""}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      );
+    }
+
+lib/parse-json-result.ts
+
+Copy Text
+    
+    
+    export function parseJsonResult<T>(result: unknown): T {
+      if (!result) return {} as T;
+    
+      try {
+        return (typeof result === "string" ? JSON.parse(result) : result) as T;
+      } catch {
+        return {} as T;
+      }
+    }
+
+app/tool-renderers.tsx
+
+Copy Text
+    
+    
+    "use client";
     
     import { useRenderTool } from "@copilotkit/react-core/v2";
     import { z } from "zod";
-    // ...
+    import { WeatherCard } from "../components/weather-card";
+    import { FlightListCard, type Flight } from "../components/flight-list-card";
+    import { parseJsonResult } from "../lib/parse-json-result";
     
-    const YourMainContent = () => {
-      // ...
-      useRenderTool({
-        name: "get_weather",
-        parameters: z.object({ location: z.string() }),
-        render: ({ status, parameters }) => {
-          return (
-            <p className="text-gray-500 mt-2">
-              {status !== "complete" && "Calling weather API..."}
-              {status === "complete" &&
-                `Called the weather API for ${parameters.location}.`}
-            </p>
-          );
+    interface WeatherResult {
+      city?: string;
+      temperature?: number;
+      humidity?: number;
+      wind_speed?: number;
+      conditions?: string;
+    }
+    
+    interface FlightSearchResult {
+      origin?: string;
+      destination?: string;
+      flights?: Flight[];
+    }
+    
+    export function ToolRenderers() {
+      useRenderTool(
+        {
+          name: "get_weather",
+          parameters: z.object({ location: z.string() }),
+          render: ({ parameters, result, status }) => {
+            const parsed = parseJsonResult<WeatherResult>(result);
+            return (
+              <WeatherCard
+                loading={status !== "complete"}
+                location={parameters?.location ?? parsed.city ?? ""}
+                temperature={parsed.temperature}
+                humidity={parsed.humidity}
+                windSpeed={parsed.wind_speed}
+                conditions={parsed.conditions}
+              />
+            );
+          },
         },
-      });
-      // ...
-    };
+        [],
+      );
+    
+      useRenderTool(
+        {
+          name: "search_flights",
+          parameters: z.object({
+            origin: z.string(),
+            destination: z.string(),
+          }),
+          render: ({ parameters, result, status }) => {
+            const parsed = parseJsonResult<FlightSearchResult>(result);
+            return (
+              <FlightListCard
+                loading={status !== "complete"}
+                origin={parameters?.origin ?? parsed.origin ?? ""}
+                destination={parameters?.destination ?? parsed.destination ?? ""}
+                flights={parsed.flights ?? []}
+              />
+            );
+          },
+        },
+        [],
+      );
+    
+      return null;
+    }
 
-### Give it a try!#
-
-Try asking the agent to get the weather for a location. You should see the custom UI component that we added render the tool call and display the arguments that were passed to the tool.
-
-## Default Tool Rendering#
-
-`useDefaultRenderTool` provides a catch-all renderer for **any tool** that doesn't have a specific `useRenderToolCall` defined. This is useful for:
-
-  * Displaying all tool calls during development
-  * Rendering MCP (Model Context Protocol) tools
-  * Providing a generic fallback UI for unexpected tools
-
-
+Mount the renderers anywhere beneath the same `CopilotKit` provider as your chat. The renderer component returns no layout of its own; it registers the two named renderers for tool calls in the chat:
 
 app/page.tsx
+
+Copy Text
     
     
-    import { useDefaultRenderTool } from "@copilotkit/react-core/v2"; 
-    // ...
+    "use client";
     
-    const YourMainContent = () => {
-      // ...
-      useDefaultRenderTool({
-        render: ({ name, args, status, result }) => {
-          return (
-            <div style={{ color: "black" }}>
-              <span>
-                {status === "complete" ? "✓" : "⏳"}
-                {name}
-              </span>
-              {status === "complete" && result && (
-                <pre>{JSON.stringify(result, null, 2)}</pre>
-              )}
-            </div>
-          );
+    import { CopilotChat, CopilotKit } from "@copilotkit/react-core/v2";
+    import { ToolRenderers } from "./tool-renderers";
+    
+    export default function Page() {
+      return (
+        // Use the agent name you registered on CopilotRuntime
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="default">
+          <ToolRenderers />
+          <CopilotChat agentId="default" />
+        </CopilotKit>
+      );
+    }
+
+The `name` you pass to `useRenderTool` must match the tool name the agent exposes. That is how the chat matches the call to your component.
+
+Per-tool renderers compose with a catch-all: named renderers claim the "interesting" tools and a wildcard handles everything else. In the demo, the catch-all component from Custom catch-all handles every tool without a named renderer:
+
+page.tsx
+
+Copy Text
+    
+    
+      // Wildcard catch-all for anything that doesn't match a per-tool
+      // renderer above.
+      useDefaultRenderTool(
+        {
+          render: ({ name, parameters, status, result }) => (
+            <CustomCatchallRenderer
+              name={name}
+              parameters={parameters}
+              status={status as CatchallToolStatus}
+              result={result}
+            />
+          ),
         },
-      });
-      // ...
-    };
+        [],
+      );
 
-Unlike `useRenderToolCall`, which targets a specific tool by name, `useDefaultRenderTool` catches **all** tools that don't have a dedicated renderer.
+### Tool inputs and results are separateCopy Anchor Link
 
-In v2, use [`useDefaultRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useDefaultRenderTool) for wildcard fallback rendering, and [`useRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useRenderTool) for named or wildcard renderer registration.
+In `useRenderTool`, `parameters` contains the **inputs** the agent sent to the tool. It does not change into the tool's return value when `status` becomes `"complete"`. The completed output arrives separately as `result`, a string. For a tool that returns JSON, parse that string before reading its fields.
 
-### On this page
+For example, `get_weather` might receive `{ "location": "Paris" }` and return `{ "temperature": 22 }`. Read `parameters.location` for the requested city and the parsed `result.temperature` for the temperature. Adding `temperature` to the renderer's `parameters` schema does not copy it from the result.
 
-What is this?When should I use this?ImplementationGive your agent a tool to callRender the tool call in your frontendGive it a try!Default Tool Rendering
+If a card says **complete** but still shows placeholder details, check whether those details come from `parameters` instead of the parsed `result`. Completion reports that the tool returned; it does not fill the card's props for you.
+
+## The backend tool definitionCopy Anchor Link
+
+The frontend renderer only sees what the agent sends down. Here's the matching backend definition for `get_weather`: expose a tool named `get_weather`, return structured data, and let the frontend renderer with the same name render the card.
+
+agent.py
+
+Copy Text
+    
+    
+    from __future__ import annotations
+    
+    import json
+    from textwrap import dedent
+    from typing import Annotated
+    
+    from agent_framework import Agent, BaseChatClient, tool
+    from agent_framework_ag_ui import AgentFrameworkAgent
+    from pydantic import Field
+    
+    # =====================================================================
+    # Shared tool implementations
+    # =====================================================================
+    
+    from tools import (
+        get_weather_impl,
+        query_data_impl,
+        manage_sales_todos_impl,
+        get_sales_todos_impl,
+        schedule_meeting_impl,
+        search_flights_impl,
+    )
+    
+    STATE_SCHEMA: dict[str, object] = {
+        "salesTodos": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "title": {"type": "string"},
+                    "stage": {"type": "string"},
+                    "value": {"type": "number"},
+                    "dueDate": {"type": "string"},
+                    "assignee": {"type": "string"},
+                    "completed": {"type": "boolean"},
+                },
+            },
+            "description": "Ordered list of the user's sales pipeline todos.",
+        }
+    }
+    
+    PREDICT_STATE_CONFIG: dict[str, dict[str, str]] = {
+        "salesTodos": {
+            "tool": "manage_sales_todos",
+            "tool_argument": "todos",
+        }
+    }
+    
+    
+    @tool(
+        name="manage_sales_todos",
+        description=(
+            "Replace the entire list of sales todos with the provided values. "
+            "Always include every todo you want to keep."
+        ),
+    )
+    def manage_sales_todos(
+        todos: Annotated[
+            list[dict],
+            Field(
+                description=(
+                    "The complete source of truth for the user's sales todos. "
+                    "Maintain ordering and include the full list on each call."
+                )
+            ),
+        ],
+    ) -> str:
+        """Persist the provided set of sales todos."""
+        result = manage_sales_todos_impl(todos)
+        return f"Sales todos updated. Tracking {len(result)} item(s)."
+    
+    
+    @tool(
+        name="get_sales_todos",
+        description="Get the current list of sales todos.",
+    )
+    def get_sales_todos() -> str:
+        """Return the current sales todos or defaults."""
+        result = get_sales_todos_impl()
+        return json.dumps(result)
+    
+    
+    @tool(
+        name="get_weather",
+        description="Get the current weather for a location. Use this to render the frontend weather card.",
+    )
+    def get_weather(
+        location: Annotated[
+            str,
+            Field(
+                description="The city or region to describe. Use fully spelled out names."
+            ),
+        ],
+    ) -> str:
+        """Return weather data as JSON for UI rendering."""
+        result = get_weather_impl(location)
+        return json.dumps(result)
+    
+
+To check it, ask the agent for the weather in San Francisco. The `WeatherCard` renders with the temperature from `result`.
+
+## Grouping tool callsCopy Anchor Link
+
+Agents often call several tools in a row. By default, CopilotKit collapses each series of calls rendered by the built-in card from `useDefaultRenderTool()` into one card that reads "Used 3 tools". While a call runs, the card names it ("Running read_file src/app.ts"), and opening it shows a row per call. Calls rendered by your own renderers always show on their own and split the group around them, unless the renderer opts in with `group: true`:
+
+page.tsx
+
+Copy Text
+    
+    
+    useDefaultRenderTool({ render: MyToolRow, group: true });
+
+Pick how calls show with `toolCallDisplay` on the message view:
+
+page.tsx
+
+Copy Text
+    
+    
+    // "grouped" (default) | "line" | "stacked" | "turn" | "separate"
+    <CopilotChat messageView={{ toolCallDisplay: "line" }} />
+
+Display| What the user sees  
+---|---  
+`"grouped"`| One card per series of calls, collapsed to "Used 3 tools". Opens to a row per call.  
+`"line"`| The same grouping as a quiet line of text, like "Thought for 4 seconds".  
+`"stacked"`| The latest call on top of a stack of the earlier ones. Opens into a card per call.  
+`"turn"`| The agent works in the open, then everything before the reply folds into "Worked for 9s".  
+`"separate"`| Every call gets its own card.  
+  
+To compare the displays side by side, run the [Tool call display stories](https://github.com/CopilotKit/CopilotKit/blob/main/examples/v2/react/storybook/stories/ToolCallDisplay.stories.tsx) in the React Storybook. They play a scripted run through the real message view, with a control to switch `toolCallDisplay`.
+
+To restyle or replace the group, use the `group` slot of the tool-calls view (it applies to the grouped, line and stacked displays):
+
+page.tsx
+
+Copy Text
+    
+    
+    // ToolTimeline: your component, given the group's `calls` and a `renderCall` function
+    <CopilotChat
+      messageView={{
+        assistantMessage: { toolCallsView: { group: ToolTimeline } },
+      }}
+    />
+
+See [`CopilotChatToolCallGroup`](https://docs.copilotkit.ai/reference/components/CopilotChatToolCallGroup) for its props and an example replacement.
+
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+
+How is this guide?
+
+GoodBad
+
+[Previous PageComponents as Tools](https://docs.copilotkit.ai/ms-agent-python/generative-ui/tool-based)[Next PageState Rendering](https://docs.copilotkit.ai/ms-agent-python/generative-ui/state-rendering)

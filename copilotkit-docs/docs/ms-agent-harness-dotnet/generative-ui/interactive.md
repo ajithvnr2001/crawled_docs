@@ -2,118 +2,32 @@
 url: https://docs.copilotkit.ai/ms-agent-harness-dotnet/generative-ui/interactive/
 title: Interactive components
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:20:30.951874+00:00
+fetched_at: 2026-12-20T09:14:01.943736+00:00
 ---
 
 # Interactive components
 
 > Source: https://docs.copilotkit.ai/ms-agent-harness-dotnet/generative-ui/interactive/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMS Agent Harness (.NET)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ms-agent-harness-dotnet)[Quickstart](https://docs.copilotkit.ai/ms-agent-harness-dotnet/quickstart)[Build with agents](https://docs.copilotkit.ai/ms-agent-harness-dotnet/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ms-agent-harness-dotnet/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ms-agent-harness-dotnet/webmcp)
-
-Agent capabilities
-
-MS Agent Harness (.NET)
-
-[Sub-agents](https://docs.copilotkit.ai/ms-agent-harness-dotnet/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ms-agent-harness-dotnet/learning)
-
-[User Memories](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ms-agent-harness-dotnet/telemetry)[Community frameworks](https://docs.copilotkit.ai/ms-agent-harness-dotnet/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-[MS Agent Harness (.NET)](https://docs.copilotkit.ai/ms-agent-harness-dotnet)[Build Generative UI](https://docs.copilotkit.ai/ms-agent-harness-dotnet/generative-ui)
-
 # Interactive components
 
 Create approval flows where the agent pauses and waits for human input.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+In-Chat HITL (useInterrupt — low-level primitive)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+DemoCode
 
-Not supported on MS Agent Harness (.NET)
+[](https://showcase-ms-agent-harness-dotnet-production.up.railway.app/demos/gen-ui-interrupt "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ms-agent-harness-dotnet/src/app/demos/gen-ui-interrupt "View the code on GitHub")
 
-MS Agent Harness (.NET) doesn't support Human in the Loop: Interrupts. See [the framework grid](https://docs.copilotkit.ai/) for which integrations support this feature.
+Waking up the demo
 
-## What is this?#
+## What is this?Copy Anchor Link
 
 Interactive generative UI creates flows where the agent pauses execution and waits for user input before continuing. This enables approval workflows, confirmation dialogs, and any scenario where human judgment is needed mid-execution.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use interactive generative UI when you need:
 
@@ -124,14 +38,143 @@ Use interactive generative UI when you need:
 
 
 
-## How it works in code#
+## How it works in codeCopy Anchor Link
 
-This framework implements the same interactive pause shape with a Promise-based frontend tool. The agent calls `schedule_meeting`, the client renders the picker, and the tool result resolves only after the user chooses a slot or cancels.
+### Nothing to wire for `useHumanInTheLoop`Copy Anchor Link
 
-Not supported on MS Agent Harness (.NET)
+A tool registered with `useHumanInTheLoop` is a frontend tool. The AG-UI hosting layer merges the request's tool definitions into the tool list the model sees, so the agent declares nothing for it. The harness takes its tool list through `ChatOptions`, and leaving `Tools` empty is correct when the only tools in play are frontend ones:
 
-MS Agent Harness (.NET) doesn't support Human in the Loop: Interrupts. See [the framework grid](https://docs.copilotkit.ai/) for which integrations support this feature.
+agent/Program.cs
 
-Not supported on MS Agent Harness (.NET)
+Copy Text
+    
+    
+    return chatClient.AsHarnessAgent(
+        HarnessMaxContextWindowTokens,
+        HarnessMaxOutputTokens,
+        new HarnessAgentOptions
+        {
+            Name = "AGUIAssistant",
+            ChatOptions = new ChatOptions
+            {
+                Instructions = SystemPrompt,
+                MaxOutputTokens = HarnessMaxOutputTokens,
+                Tools = [],
+            },
+        });
 
-MS Agent Harness (.NET) doesn't support Human in the Loop: Interrupts. See [the framework grid](https://docs.copilotkit.ai/) for which integrations support this feature.
+This framework registers `schedule_meeting` as a frontend tool with `useHumanInTheLoop`. The agent calls the tool, and the chat renders the picker. The tool call resolves when the picker calls `respond(...)`, after the user chooses a slot or cancels.
+
+page.tsx
+
+Copy Text
+    
+    
+    import {
+      CopilotKit,
+      CopilotChat,
+      useHumanInTheLoop,
+    } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+    import type { TimeSlot } from "./_components/time-picker-card";
+    import { TimePickerCard } from "./_components/time-picker-card";
+    import { generateFallbackSlots } from "../_shared/interrupt-fallback-slots";
+    import { useGenUiInterruptSuggestions } from "./suggestions";
+    
+    export default function GenUiInterruptDemo() {
+      return (
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="gen-ui-interrupt">
+          <div className="flex justify-center items-center h-screen w-full">
+            <div className="h-full w-full max-w-4xl">
+              <Chat />
+            </div>
+          </div>
+        </CopilotKit>
+      );
+    }
+    
+    function Chat() {
+      useGenUiInterruptSuggestions();
+    
+      // MS Agent Framework has no `interrupt()` primitive, so the LangGraph
+      // showcase's `useInterrupt({ renderInChat: true })` hook is silently dead
+      // here — it listens for AG-UI `interrupt` events that the MAF backend
+      // never emits, leaving the chat stuck on the "[Scheduling...]" tool-call
+      // placeholder.
+      //
+      // `interrupt_agent.py` instead exposes `schedule_meeting` as a tool the
+      // model is instructed to call; the frontend registers a matching
+      // `useHumanInTheLoop` here, renders the picker inline, and resolves the
+      // call via `respond(...)`. UX matches LGP's interrupt-rendered card; the
+      // mechanism differs.
+      useHumanInTheLoop({
+        agentId: "gen-ui-interrupt",
+        name: "schedule_meeting",
+        description:
+          "Ask the user to pick a meeting time. The picker renders inline in " +
+          "the chat; the chosen slot is returned to the agent so it can confirm.",
+        parameters: z.object({
+          topic: z
+            .string()
+            .describe("What the meeting is about (e.g. 'Intro with sales')"),
+          attendee: z
+            .string()
+            .optional()
+            .describe("Who the meeting is with (e.g. 'Alice')"),
+        }),
+        render: ({ args, respond }: any) => {
+          // `TimePickerCard` here is the gen-ui-interrupt-specific variant
+          // (under `_components/`) that gates buttons on its own internal
+          // `picked`/`cancelled` state — it doesn't take a `status` prop like
+          // the hitl-in-chat version. That's fine: the buttons stay clickable
+          // until the user makes a choice and `respond(...)` resolves the
+          // tool call.
+          const topic = (args?.topic as string | undefined) ?? "a call";
+          const attendee = args?.attendee as string | undefined;
+          const slots = generateFallbackSlots();
+          return (
+            <TimePickerCard
+              topic={topic}
+              attendee={attendee}
+              slots={slots}
+              onSubmit={(result) => respond?.(result)}
+            />
+          );
+        },
+      });
+
+InterruptAgent.cs
+
+Copy Text
+    
+    
+        public AIAgent CreateInterruptAgent()
+        {
+            var chatClient = _openAiClient.GetChatClient("gpt-6-luna").AsLunaChatClient();
+    
+            // No backend fallback tool is registered. If the frontend tool is
+            // missing, the demo should fail visibly instead of bypassing the
+            // picker with a server-side response.
+            var harnessAgent = chatClient.AsHarnessAgent(
+                HarnessMaxContextWindowTokens,
+                HarnessMaxOutputTokens,
+                new HarnessAgentOptions
+                {
+                    Name = "InterruptAgent",
+                    Description = "Interrupt scheduling assistant (NOT-SUPPORTED) powered by Microsoft Agent Harness over Microsoft Agent Framework.",
+                    ChatOptions = new ChatOptions
+                    {
+                        Instructions = SystemPrompt,
+                        MaxOutputTokens = HarnessMaxOutputTokens,
+                        Tools = [],
+                    },
+                });
+    
+            return new SharedStateAgent(harnessAgent, _jsonSerializerOptions, _loggerFactory.CreateLogger<SharedStateAgent>());
+        }
+
+Ask the agent to book a call, for example `Book an intro call with the sales team to discuss pricing`. The time picker appears in the chat. Pick a slot, and the agent confirms the booked time.
+
+How is this guide?
+
+GoodBad

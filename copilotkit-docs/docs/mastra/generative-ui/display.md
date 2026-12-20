@@ -2,120 +2,38 @@
 url: https://docs.copilotkit.ai/mastra/generative-ui/display/
 title: Display components
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:16:26.895909+00:00
+fetched_at: 2026-12-20T09:14:20.754938+00:00
 ---
 
 # Display components
 
 > Source: https://docs.copilotkit.ai/mastra/generative-ui/display/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMastra
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/mastra)[Quickstart](https://docs.copilotkit.ai/mastra/quickstart)[Build with agents](https://docs.copilotkit.ai/mastra/build-with-agents)[Intelligence](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/mastra/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/mastra/webmcp)
-
-Agent capabilities
-
-Mastra
-
-[Sub-agents](https://docs.copilotkit.ai/mastra/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/mastra/learning)
-
-[User Memories](https://docs.copilotkit.ai/mastra/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/mastra/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/mastra/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/mastra/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/mastra/intelligence/analytics)[Channels](https://docs.copilotkit.ai/mastra/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/mastra/telemetry)[Community frameworks](https://docs.copilotkit.ai/mastra/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-[Mastra](https://docs.copilotkit.ai/mastra)[Build Generative UI](https://docs.copilotkit.ai/mastra/generative-ui)
-
 # Display components
 
 Register React components that your agent can render in the chat.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Tool-Based Generative UI
 
 DemoCode
 
-page.tsx
+[](https://showcase-mastra-production.up.railway.app/demos/gen-ui-tool-based "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/mastra/src/app/demos/gen-ui-tool-based "View the code on GitHub")
 
-route.ts
-    
-    
-    "use client";import React from "react";import {  CopilotChat,  CopilotKit,  useComponent,} from "@copilotkit/react-core/v2";import { BarChart, barChartPropsSchema } from "./bar-chart";import { PieChart, pieChartPropsSchema } from "./pie-chart";import { useSuggestions } from "./suggestions";function Chat() {  useComponent({    name: "render_bar_chart",    description: "Display a bar chart with labeled numeric values.",    parameters: barChartPropsSchema,    render: BarChart,  });  useComponent({    name: "render_pie_chart",    description: "Display a pie chart with labeled numeric values.",    parameters: pieChartPropsSchema,    render: PieChart,  });  useSuggestions();  return (    <div className="flex justify-center items-center h-screen w-full">      <div className="h-full w-full max-w-4xl">        <CopilotChat          agentId="gen-ui-tool-based"          className="h-full rounded-2xl"        />      </div>    </div>  );}export default function ControlledGenUiDemo() {  return (    <CopilotKit runtimeUrl="/api/copilotkit" agent="gen-ui-tool-based">      <Chat />    </CopilotKit>  );}
+Waking up the demo
 
-## What is this?#
+## What is this?Copy Anchor Link
 
-Render-only generative UI lets you register React components as tools your agent can invoke. When the agent calls the tool, CopilotKit renders your component directly in the chat with the tool's arguments as props; no handler logic or user interaction required.
+A display component is a React component that your agent can call as a tool. When the agent calls the tool, CopilotKit renders your component directly in the chat with the tool's arguments as props. You do not write a handler, and the user does not need to do anything.
 
 page.tsxchart.tsx
+
+Copy Text
     
+    
+    import { useComponent } from "@copilotkit/react-core/v2";
+    import { Chart, ChartProps } from "./chart";
     
     useComponent({
     name: "showChart",
@@ -124,30 +42,10 @@ page.tsxchart.tsx
     render: Chart
     });
     
-    
-    
-    export const ChartProps = z.object({
-      title: z.string(),
-      data: z.array(z.object({ label: z.string(), value: z.number() })),
-    });
-    
-    export function Chart({ title, data }: z.infer<typeof ChartProps>) {
-      return (
-        <div>
-          <h3>{title}</h3>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={data}>
-              <XAxis dataKey="label" /><YAxis /><Tooltip />
-              <Bar dataKey="value" fill="#6366f1" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      );
-    }
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
-Use render-only generative UI when you want to:
+Use a display component when you want to:
 
   * Display rich UI (cards, charts, tables) inline in the chat
   * Show structured data from agent responses
@@ -156,13 +54,15 @@ Use render-only generative UI when you want to:
 
 
 
-## How it works in code#
+## How it works in codeCopy Anchor Link
 
-### Nothing to wire on the agent
+### Nothing to wire on the agentCopy Anchor Link
 
 The AG-UI Mastra adapter turns the request's tool definitions into Mastra client tools and passes them to `agent.stream()` on every run, so the agent declares none of its own. Register the component with `useComponent` and leave `tools` to your real backend tools.
 
 src/mastra/agents/chart-agent.ts
+
+Copy Text
     
     
     import { Agent } from "@mastra/core/agent";
@@ -174,15 +74,17 @@ src/mastra/agents/chart-agent.ts
     export const chartAgent = new Agent({
       id: "chart-agent",
       name: "Chart Agent",
-      model: openai("gpt-4o"),
+      model: openai("gpt-6-luna"),
       instructions: SYSTEM_PROMPT,
     });
 
-### Tell the model when to call it
+### Tell the model when to call itCopy Anchor Link
 
 This is the part that is easy to miss. The tool arrives on every run, but a model with no instruction about it will answer in prose and never call it. Name the tool in `instructions` and say what it is for.
 
 src/mastra/agents/chart-agent.ts
+
+Copy Text
     
     
     const SYSTEM_PROMPT = `You are a data visualization assistant.
@@ -192,9 +94,52 @@ src/mastra/agents/chart-agent.ts
     
     Keep chat responses brief and let the chart do the talking.`;
 
-The renderer component receives the tool's arguments as typed props and mounts inline in the chat. Below is the chart renderer wired up in the canonical demo — the agent emits the data, the component draws it.
+The display component receives the tool's arguments as typed props and mounts inline in the chat. Below is the bar chart from the demo. The agent sends the data, and the component draws it.
 
 page.tsx
+
+Copy Text
     
     
-      useComponent({    name: "render_bar_chart",    description: "Display a bar chart with labeled numeric values.",    parameters: barChartPropsSchema,    render: BarChart,  });
+      useComponent({
+        name: "render_bar_chart",
+        description: "Display a bar chart with labeled numeric values.",
+        parameters: barChartPropsSchema,
+        render: BarChart,
+      });
+
+Ask the agent for a chart, for example `Show me a bar chart of quarterly sales for Q1, Q2, Q3, Q4`. The chart renders in the chat with the data that the agent filled in.
+
+## Without parametersCopy Anchor Link
+
+For simple components that don't need typed parameters, leave out `parameters`. The component then accepts any props:
+
+Copy Text
+    
+    
+    useComponent({
+      name: "showGreeting",
+      render: ({ message }: { message: string }) => (
+        <div className="rounded border p-3 bg-blue-50">
+          <p>{message}</p>
+        </div>
+      ),
+    });
+
+## Scoping to an agentCopy Anchor Link
+
+In multi-agent setups, pass `agentId` to scope a component to one agent:
+
+Copy Text
+    
+    
+    useComponent({
+      name: "renderProfile",
+      parameters: z.object({ userId: z.string() }),
+      render: ProfileCard,
+      agentId: "support-agent",
+    });
+
+How is this guide?
+
+GoodBad
