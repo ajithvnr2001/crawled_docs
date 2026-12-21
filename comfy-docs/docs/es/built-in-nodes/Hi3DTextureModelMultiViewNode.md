@@ -1,0 +1,58 @@
+---
+url: https://docs.comfy.org/es/built-in-nodes/Hi3DTextureModelMultiViewNode/
+title: Hi3D: Texturizar modelo (multivista) - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-21T16:43:28.903337+00:00
+---
+
+# Hi3D: Texturizar modelo (multivista) - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/es/built-in-nodes/Hi3DTextureModelMultiViewNode/
+
+3d
+
+# Hi3D: Texturizar modelo (multivista) - ComfyUI Built-in Node Documentation
+
+Copiar páginaCopiar página
+
+Pinta un modelo GLB existente desde una vista frontal y, opcionalmente, vistas trasera, izquierda y derecha con Hi3D.
+
+Copiar páginaCopiar página
+
+Pinta un modelo GLB existente desde una vista frontal y, opcionalmente, vistas trasera, izquierda y derecha con Hi3D. La geometría se conserva; las vistas solo guían la textura.
+
+## Entradas
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`modelo_3d`| Cualquier modelo GLB, con textura o sin ella. La geometría se conserva.| FILE3D| Sí| GLB  
+`frontal`| Vista frontal del modelo que proporciona los nuevos colores. Obligatoria.| IMAGE| Sí| Imagen única  
+`posterior`| Vista trasera opcional del modelo.| IMAGE| No| Imagen única  
+`izquierda`| Vista opcional del lado izquierdo del modelo.| IMAGE| No| Imagen única  
+`derecha`| Vista opcional del lado derecho del modelo.| IMAGE| No| Imagen única  
+`pbr`| Añade un mapa de metalicidad-rugosidad (predeterminado: True).| BOOLEAN| Sí| True / False  
+`semilla`| Semilla que controla si el nodo se vuelve a ejecutar; los resultados no son deterministas independientemente de la semilla (predeterminado: 42).| INT| Sí| 0 a 2147483647  
+  
+**Nota:** La entrada debe ser un archivo GLB. El nodo comprueba el formato antes de la carga y rechaza cualquier otro. Solo `front` es obligatorio; conecta cualquier combinación de `back`, `left` y `right`.
+
+## Salidas
+
+Nombre de salida| Descripción| Tipo de datos  
+---|---|---  
+`GLB`| El modelo repintado en formato GLB.| FILE3DGLB  
+  
+> Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DTextureModelMultiViewNode/es.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `6de4c671c100724b5c7a46483f559133adef1543045c37bff7d83f607ad8fb47`
+
+Última modificación el 21 de diciembre de 2026
+
+¿Esta página le ayudó?
+
+SíNo
+
+[Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/Hi3DTextureModelMultiViewNode.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/Hi3DTextureModelMultiViewNode)
+
+[Hi3D: Dividir modelo](https://docs.comfy.org/es/built-in-nodes/Hi3DSplitModelNode)[Hi3D: Modelo de textura](https://docs.comfy.org/es/built-in-nodes/Hi3DTextureModelNode)

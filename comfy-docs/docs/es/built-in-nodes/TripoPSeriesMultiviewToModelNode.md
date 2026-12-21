@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoPSeriesMultiviewToModelNode/
 title: Tripo P2: Multivista a modelo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:38.392571+00:00
+fetched_at: 2026-12-21T16:43:39.945143+00:00
 ---
 
 # Tripo P2: Multivista a modelo - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,27 +21,15 @@ Copiar páginaCopiar página
 
 Genera un modelo 3D low-poly con topología limpia a partir de varias vistas del mismo sujeto usando el modelo P2 de Tripo. La vista frontal es obligatoria y se pueden añadir de una a tres de las vistas izquierda, trasera y derecha para mejorar el resultado. El modelo se devuelve como una malla de triángulos (GLB) o, cuando `model.quad` está habilitado, como una malla con predominio de cuadriláteros (FBX).
 
-## 
+## Entradas
 
-​
-
-Entradas
-
-### 
-
-​
-
-Entradas comunes
+### Entradas comunes
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
 `model`| Modelo de la serie P de Tripo a usar. Al seleccionar un modelo, se muestran sus propias entradas a continuación.| DYNAMIC_COMBO| Sí| `"P2"`  
   
-### 
-
-​
-
-Entradas de P2
+### Entradas de P2
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -49,7 +37,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `model.image_left`| Vista izquierda (90°), el lado izquierdo del propio sujeto.| IMAGE| No| -  
 `model.image_back`| Vista trasera (180°).| IMAGE| No| -  
 `model.image_right`| Vista derecha (270°), el lado derecho del propio sujeto.| IMAGE| No| -  
-`quad`| Devuelve una malla con predominio de cuadriláteros en la salida FBX en lugar de una malla de triángulos en la salida GLB (predeterminado: False).| BOOLEAN| Sí| True/False  
+`quad`| Malla con predominancia de cuadriláteros, devuelta como FBX. Desactivado, devuelve una malla de triángulos como GLB (predeterminado: False)| BOOLEAN| Sí| True/False  
 `face_limit`| Cantidad objetivo de caras. `-1` permite que Tripo elija. Con `model.quad` habilitado, el límite es de 48 a 25.000; de lo contrario, de 48 a 50.000 (predeterminado: -1).| INT| Sí| -1, o 48 a 50000  
 `textura`| Resolución de la textura de color base: estándar es 2K, detallada 4K y extrema 8K. `"none"` devuelve una malla sin textura (predeterminado: `"standard"`).| COMBO| Sí| `"standard"`  
 `"detailed"`  
@@ -71,29 +59,27 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
   * `model.image` es obligatorio, y al menos uno de `model.image_left`, `model.image_back` o `model.image_right` también debe conectarse; el nodo genera un error si la vista frontal es la única imagen.
   * Solo se usa la primera imagen de cada lote.
   * `model.face_limit` es un objetivo en lugar de un límite estricto, por lo que el resultado puede contener más caras de las solicitadas. `-1` deja la elección a Tripo.
-  * `model.quad` decide qué salida lleva la malla. Con él habilitado, el modelo llega a la salida FBX y la salida GLB queda vacía; con él deshabilitado, el modelo llega a GLB y la salida FBX queda vacía. El nodo genera un error si la salida vacía es la que conectaste.
+  * `model.quad` establece el formato de malla que devuelve Tripo: una malla con predominancia de cuadriláteros en FBX cuando está habilitado, o una malla de triángulos en GLB en caso contrario. Las salidas `GLB` y `FBX` llevan el mismo archivo.
   * `model.texture`, `model.pbr`, `model.texture_seed`, `model.auto_size`, `model.texture_alignment` y `model.orientation` solo se aplican a modelos texturizados: con `"none"` el nodo no envía configuraciones de textura y devuelve geometría sin textura.
   * `model.compress_geometry` no tiene efecto en mallas de cuadriláteros.
 
 
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`model task_id`| El ID de tarea único para la solicitud de generación del modelo.| MODEL_TASK_ID  
-`GLB`| El modelo 3D generado en formato GLB. Vacío cuando `model.quad` está habilitado.| FILE3DGLB  
-`FBX`| El modelo 3D generado en formato FBX. Solo se completa cuando `model.quad` está habilitado.| FILE3DFBX  
+`ID de tarea del modelo`| El ID de tarea único para la solicitud de generación del modelo.| MODEL_TASK_ID  
+`GLB`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DGLB  
+`FBX`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DFBX  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesMultiviewToModelNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `cea0a65ca001bc8298af9fbe2a83f592abf497987e634b0126482f3d2a18571c`
+**Source fingerprint (SHA-256):** `d2697ac587e123e3b510ac6a34dd32b44239b7a5f2f5b0f7071a61975527bab8`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

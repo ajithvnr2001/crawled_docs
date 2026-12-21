@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoTextureNode/
 title: Tripo: Texturizar modelo (heredado) - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:39.130826+00:00
+fetched_at: 2026-12-21T16:43:39.729864+00:00
 ---
 
 # Tripo: Texturizar modelo (heredado) - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,17 +21,11 @@ Copiar páginaCopiar página
 
 Este nodo está marcado como obsoleto (legacy) en el código fuente; el nombre para mostrar es “Tripo: Texture model (Legacy)”. El nodo Tripo: Texture model (Legacy) añade texturas a un modelo 3D de Tripo existente a través de la API de Tripo. Toma el ID de tarea de un modelo creado por otro nodo de Tripo y devuelve un modelo GLB o FBX texturizado una vez que finaliza el trabajo de texturizado. Puedes controlar los mapas de material, la calidad de textura, la alineación y la semilla, y guiar las texturas con un prompt de texto, una imagen de estilo o imágenes de referencia. Este nodo es una versión legacy de la herramienta de texturizado.
 
-## 
+> **Nota:** Tripo conserva los registros de tareas en sus servidores durante 7 días (a partir del 1 de diciembre de 2026). Un ID de tarea más antiguo ya no se puede resolver, por lo que volver a ejecutar un flujo de trabajo guardado después de ese plazo falla en este nodo. Para continuar, ejecute de nuevo el nodo Tripo anterior para crear un ID de tarea nuevo, o vuelva a importar el modelo que ya descargó con **Tripo: Importar modelo**.
 
-​
+## Entradas
 
-Entradas
-
-### 
-
-​
-
-Entradas comunes
+### Entradas comunes
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -47,18 +41,14 @@ false
 `alineación_de_textura`| Método utilizado para alinear las texturas generadas con el modelo. (predeterminado: “original_image”)| COMBO| No| ”original_image"  
 "geometry”  
 `texture_prompt`| Guía de texto opcional para el texturizado. Obligatorio en la práctica para modelos importados (Tripo: Import Model), que no llevan una imagen de origen de la que inferir colores. No se puede combinar con imágenes de referencia. (predeterminado: "")| STRING| No| -  
-`model_version`| Modelo de texturizado: v3.0 para mallas generadas con v3.x, v2.5 para mallas generadas con v2.5. (predeterminado: v3.0_20250812)| COMBO| No| Varias opciones disponibles  
+`model_version`| Modelo de texturizado: v3.0 para mallas generadas con v3.x. (predeterminado: v3.0-20250812)| COMBO| No| `"v3.0-20250812"`  
 `style_image`| Imagen de referencia para el estilo artístico de las texturas. Solo se utiliza junto con `texture_prompt`.| IMAGE| No| -  
 `referencia`| Imágenes de referencia que guían las texturas. No se pueden combinar con `texture_prompt` ni con `style_image`. (predeterminado: “none”)| DYNAMIC_COMBO| No| ”none"  
 "image"  
 "multiview”  
 `part_names`| Nombres de partes separados por comas provenientes de Tripo: Segment Model que se van a texturizar. Si está vacío, texturiza cada parte. (predeterminado: "")| STRING| No| -  
   
-### 
-
-​
-
-Entradas de referencia de `image`
+### Entradas de referencia de `image`
 
 Estas entradas están disponibles cuando `reference` se establece en `"image"`.
 
@@ -66,11 +56,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 ---|---|---|---|---  
 `reference_image`| Imagen de referencia única que las texturas deben seguir.| IMAGE| Sí| -  
   
-### 
-
-​
-
-Entradas de referencia de `multiview`
+### Entradas de referencia de `multiview`
 
 Estas entradas están disponibles cuando `reference` se establece en `"multiview"`.
 
@@ -83,24 +69,22 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
   
 **Nota:** Los modos de referencia `"image"` y `"multiview"` no se pueden combinar con un `texture_prompt` no vacío ni con `style_image`. La entrada `style_image` requiere un `texture_prompt` no vacío. Cuando `texture_prompt` se deja vacío, el modelo de origen ya debe tener su propia imagen de origen (por ejemplo, modelos producidos por text-to-model, image-to-model, multiview-to-model o una tarea de texturizado anterior). Los modelos que no llevan una imagen de origen —como modelos importados, segmentados, completados o retopologizados— deben texturizarse con un `texture_prompt`; las imágenes de referencia solo se aceptan para modelos que la propia API de Tripo generó. La entrada `part_names` puede dejarse vacía para texturizar todas las partes.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`model_file`| El archivo de modelo generado (solo por compatibilidad hacia atrás).| STRING  
-`model task_id`| El ID de la tarea de generación de texturas completada, utilizable como entrada para otros nodos de Tripo.| MODEL_TASK_ID  
-`GLB`| El modelo texturizado generado en formato GLB. Vacío cuando el origen es una malla cuadrangular o una importación FBX.| FILE3DGLB  
-`FBX`| El modelo texturizado generado en formato FBX. Tripo devuelve FBX para mallas cuadrangulares e importaciones FBX; vacío en caso contrario.| FILE3DFBX  
+`archivo_del_modelo`| El archivo de modelo generado (solo por compatibilidad hacia atrás).| STRING  
+`id_de_tarea_del_modelo`| El ID de la tarea de generación de texturas completada, utilizable como entrada para otros nodos de Tripo.| MODEL_TASK_ID  
+`GLB`| El modelo tal como lo devuelve Tripo: FBX para mallas de quads e importaciones FBX, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DGLB  
+`FBX`| El modelo tal como lo devuelve Tripo: FBX para mallas de quads e importaciones FBX, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DFBX  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNode/es.md)
 
 * * *
 
 **Source fingerprint (SHA-256):** `850685123b5f14cded5829d86a7307452a1e812e78d11f52806e64ea41d66350`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

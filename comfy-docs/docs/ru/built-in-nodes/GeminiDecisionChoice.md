@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/GeminiDecisionChoice/
 title: Google Gemini: \u0440\u0435\u0448\u0435\u043d\u0438\u0435 (\u0432\u044b\u0431\u043e\u0440) - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:23.123210+00:00
+fetched_at: 2026-12-21T16:43:38.800993+00:00
 ---
 
 # Google Gemini: решение (выбор) - ComfyUI Built-in Node Documentation - ComfyUI
@@ -25,7 +25,8 @@ Text
 
 Параметр| Описание| Тип данных| Обязательный| Диапазон  
 ---|---|---|---|---  
-`модель`| Используемая модель (по умолчанию: `"gemini-decision-1"`).| COMBO| Да| `"gemini-decision-1"`  
+`модель`| Используемая модель (по умолчанию: `"gemini-decision-2"`).| COMBO| Да| `"gemini-decision-2"`  
+`"gemini-decision-1"`  
 `вопрос`| Вопрос, на который отвечают варианты, до 5000 символов (по умолчанию: “What style is the image?”).| STRING| Да| от 1 до 5000 символов  
 `варианты`| Один вариант на строку, используется точно в том виде, как введён, до 128 символов каждый. Добавьте вариант, например `other`, для входов, которые не подходят ни под один из них (по умолчанию: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`).| STRING| Да| от 2 до 255 опций  
 `изображения`| Изображения для классификации, до 16 в расширяемых слотах (`image_1` … `image_16`). Изображения в пакете учитываются по отдельности.| IMAGE| Нет| До 16 изображений  
@@ -39,15 +40,17 @@ Text
 
 Имя выхода| Описание| Тип данных  
 ---|---|---  
-`choice`| Выбранный вариант, ровно в том виде, как он был записан в `options`.| STRING  
-`option_index`| Позиция выбранного варианта в `options`, начиная с 0.| INT  
-`confidence`| Уверенность в выборе, от 0 до 1.| FLOAT  
+`выбор`| Выбранный вариант, ровно в том виде, как он был записан в `options`.| STRING  
+`индекс_варианта`| Позиция выбранного варианта в `options`, начиная с 0.| INT  
+`уверенность`| Уверенность в выборе, от 0 до 1.| FLOAT  
   
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/ru.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `200c63a9197cd95ba0a21da88c5f3117014b37b0651541094a775219381afe43`
+**Source fingerprint (SHA-256):** `4cc3e94ad826f54783241aa4cd85f20428c51e8ab8def7b4bcbc707d437b91a8`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

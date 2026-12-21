@@ -1,25 +1,25 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/TencentTextToModelNode/
-title: Hunyuan3D: \u0422\u0435\u043a\u0441\u0442 \u0432 \u043c\u043e\u0434\u0435\u043b\u044c (Pro) - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hy3D: \u0422\u0435\u043a\u0441\u0442 \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:11.260216+00:00
+fetched_at: 2026-12-21T16:43:36.309536+00:00
 ---
 
-# Hunyuan3D: Текст в модель (Pro) - ComfyUI Built-in Node Documentation - ComfyUI
+# Hy3D: Текст в модель - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/TencentTextToModelNode/
 
 Tencent
 
-# Hunyuan3D: Текст в модель (Pro) - ComfyUI Built-in Node Documentation
+# Hy3D: Текст в модель - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
-Эта документация создана с помощью ИИ. Если вы нашли ошибки или у вас есть предложения по улучшению, пожалуйста
+Этот узел использует API Hunyuan3D Pro от Tencent для генерации 3D-модели на основе текстового описания.
 
 Копировать страницуКопировать страницу
 
-Эта документация создана с помощью ИИ. Если вы нашли ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/en.md) Этот узел использует API Hunyuan3D Pro от Tencent для генерации 3D-модели на основе текстового описания. Он отправляет запрос на создание задачи генерации, опрашивает результат и загружает итоговые файлы модели в форматах GLB и OBJ.
+Этот узел использует API Hunyuan3D Pro от Tencent для генерации 3D-модели на основе текстового описания. Он отправляет запрос на создание задачи генерации, опрашивает результат и загружает итоговые файлы модели в форматах GLB и OBJ.
 
 ## Входные параметры
 
@@ -45,14 +45,16 @@ Tencent
 ---|---|---  
 `model_file`| Устаревший выход для обратной совместимости.| STRING  
 `GLB`| Сгенерированная 3D-модель в формате GLB.| FILE3DGLB  
-`OBJ`| Сгенерированная 3D-модель в формате OBJ.| FILE3DOBJ  
+`OBJ`| Сгенерированная 3D-модель в формате файла OBJ. Если API не возвращает файл OBJ, выход содержит вместо него файл GLB.| FILE3DOBJ  
 `texture_image`| Текстурное изображение, извлеченное из сгенерированного файла OBJ (если доступно).| IMAGE  
   
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/ru.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `e35f5165941cc7761639dd72e78141326d37d5e169be9a0e326afcbcdc572b7d`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 
@@ -60,4 +62,4 @@ Tencent
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TencentTextToModelNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TencentTextToModelNode)
 
-[Hunyuan3D: Умная топология](https://docs.comfy.org/ru/built-in-nodes/TencentSmartTopologyNode)[Tripo: Конвертировать модель](https://docs.comfy.org/ru/built-in-nodes/TripoConversionNode)
+[Hy3D: Умная топология](https://docs.comfy.org/ru/built-in-nodes/TencentSmartTopologyNode)[Tripo: Конвертировать модель](https://docs.comfy.org/ru/built-in-nodes/TripoConversionNode)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/faq/
 title: Comfy Desktop FAQ - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:36.670379+00:00
+fetched_at: 2026-12-21T16:43:33.246654+00:00
 ---
 
 # Comfy Desktop FAQ - ComfyUI
@@ -47,12 +47,12 @@ Comfy Desktop is one of several installation options. You can still use the **Po
 
 Can I turn off update checks?
 
-No. Comfy Desktop checks for a new version shortly after it launches and then every 10 minutes, and that check has no off switch. The only update setting is **Automatically install Desktop updates** in **Desktop Settings → Updates** , and it is on by default.
+No. Comfy Desktop checks for a new version shortly after it launches and then every 10 minutes, and that check has no off switch. The only update setting is **Automatically install Desktop updates** in **Desktop settings → Updates** , and it is on by default.
 
-  * **On** : a new version downloads in the background and installs without asking. The title bar shows **Downloading update…** while it downloads, then **Desktop Update Ready** when the update is ready to apply.
-  * **Off** : the title bar shows **Desktop Update** and the Updates card shows **Update … available**. The update still downloads in the background, but nothing installs on its own — it does not apply on quit or at the next launch. When it is ready, click the **Desktop Update Ready** pill and choose **Restart & Update**.
+  * **On** : a new version downloads in the background and installs without asking. The **Updates** tab shows **Downloading update …** while it downloads, and **Restart to update** appears at the bottom of the sidebar once the update is ready to apply.
+  * **Off** : **Update Desktop** appears at the bottom of the sidebar, and the **Updates** tab reads **Update available**. The update still downloads in the background, but nothing installs on its own. It does not apply on quit or at the next launch. When the tab reads **Update ready to install** , click **Restart to update** , and then **Update & restart**.
 
-The ComfyUI version inside an instance is updated separately. Use the instance’s **Update** tab and pick the **Stable** or **Latest on GitHub** channel there.On Linux, the in-app updater does not apply to `.deb` installs. Download the new package with the [universal download link](https://dl.todesktop.com/241130tqe9q3y) and install it with `sudo apt install ./*.deb`.
+The ComfyUI version inside a build is updated separately. Use the build’s **Overview** tab and pick the **Stable** or **Latest on GitHub** channel there.On Linux, the in-app updater does not apply to `.deb` installs. Download the new package with the [universal download link](https://dl.todesktop.com/241130tqe9q3y) and install it with `sudo apt install ./*.deb`.
 
 ## Installation & Setup
 
@@ -74,7 +74,7 @@ On **Windows** , the standalone installation does not require admin rights. On *
 
 How do I download Comfy Desktop?
 
-Download the latest Windows or macOS build from the official [ComfyUI Download page](https://comfy.org/download). On Linux, download the `.deb` or AppImage with the [universal download link](https://dl.todesktop.com/241130tqe9q3y) from the [Comfy Desktop repository](https://github.com/Comfy-Org/Comfy-Desktop). To run from source instead, see the [Linux install guide](https://docs.comfy.org/installation/desktop/overview#install-comfy-desktop-for-your-os).
+Download the latest Windows or macOS build from the official [ComfyUI Download page](https://comfy.org/download). On Linux, download the `.deb` or AppImage with the [universal download link](https://dl.todesktop.com/241130tqe9q3y) from the [Comfy Desktop repository](https://github.com/Comfy-Org/Comfy-Desktop). To run from source instead, see the [Linux install guide](https://docs.comfy.org/installation/desktop/install#install-comfy-desktop-for-your-os).
 
 Can I have both Legacy Desktop and Comfy Desktop installed?
 
@@ -84,40 +84,40 @@ Yes, they can coexist. However, we recommend migrating your installations to the
 
 How do I add a new ComfyUI installation?
 
-On the Dashboard, click **New Instance** to create a standalone instance, or open **New Instance** and choose **Add Existing Instance** to track a git clone or Windows portable install. Use the **Comfy Cloud** card to connect to Cloud.
+Open the **Builds** page and click **New build** to install a fresh build on this computer. To add one you already have, click the arrow next to **New build** (**More build options**) and select **Add existing build**. To run ComfyUI on Comfy Cloud instead, open the **Comfy Cloud** build.
 
-  * **Standalone** : Fresh install with bundled Python
-  * **Add Existing Instance** : Track a git clone or portable install
-  * **Cloud** : Connect to Comfy Cloud
+  * **New build** : A fresh install that Comfy Desktop sets up for you.
+  * **Add existing build** : Track a ComfyUI you already installed, such as a git clone or a portable install.
+  * **Comfy Cloud** : Run ComfyUI on GPUs in the cloud, with nothing installed on this computer.
 
-
+See [Builds](https://docs.comfy.org/installation/desktop/usage/instance-management) for every option.
 
 Can I run multiple ComfyUI versions at the same time?
 
-Yes! Comfy Desktop is designed for this. Each installation runs in its own isolated environment with its own Python and dependencies. You can launch them simultaneously in separate windows.
+Yes! Comfy Desktop is designed for this. Each build runs in its own isolated environment with its own Python and dependencies. You can start them at the same time in separate windows.
 
 Where are my models, custom nodes, and settings stored?
 
-Models are shared across instances by default. Configure shared folders in [Desktop Settings → Storage](https://docs.comfy.org/installation/desktop/usage/settings#storage).
+Models are shared across builds by default. Configure shared folders in [Desktop settings → Folders](https://docs.comfy.org/installation/desktop/usage/settings#storage).
 
-  * **Standalone:** The install itself lives in its installation folder. Custom nodes and the Python environment are per-install. Models usually come from the shared model directories.
+  * **Standalone:** The install itself lives in its build folder. Custom nodes and the Python environment are per build. Models usually come from the shared model folders.
   * **Git clone / portable (tracked):** Data stays in that existing folder (`models/`, `custom_nodes/`, `user/`). You can still opt into shared models, input, and output.
 
 
 
 How do snapshots work?
 
-Comfy Desktop creates snapshots automatically on key events: every boot and restart, before and after an update, and after a restore. A snapshot records the instance’s ComfyUI version, custom nodes with their versions, and all pip packages in the environment. Model files, inputs, and outputs are not part of a snapshot.You can browse, restore, export, and share snapshots from the instance’s **Snapshots** tab. See [Save and restore snapshots](https://docs.comfy.org/installation/desktop/usage/instance-management#save-and-restore-snapshots).
+Comfy Desktop creates snapshots automatically on key events: every boot and restart, before and after an update, and after a restore. A snapshot records the build’s ComfyUI version, custom nodes with their versions, and all pip packages in the environment. Model files, inputs, and outputs are not part of a snapshot.You can browse, restore, export, and share snapshots from the build’s **Snapshots** tab. See [Save and restore snapshots](https://docs.comfy.org/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
 
 ### How to Stop/Exit Comfy Desktop
 
-To stop a running ComfyUI instance (stop the Python backend while keeping the app open):
+To stop a running ComfyUI build and keep Comfy Desktop open:
 
-  1. Click the **⋮ (kebab) menu** on the instance card
-  2. Select **Stop**
-  3. Confirm in the dialog
+  1. Open the build’s page from the **sidebar** or the **Builds** page.
+  2. Click **Stop**.
+  3. Confirm in the dialog.
 
-This stops the ComfyUI Python process but leaves the desktop app window open so you can relaunch anytime. To fully quit the desktop app, open the **☰ menu** in the top-left corner and select **Quit Desktop** (or use the equivalent OS quit command). Closing the last window returns to the Dashboard unless you quit the app.
+To quit Comfy Desktop, open the **title bar** **Menu** and select **Quit Comfy Desktop** , or close the last window. On Windows and Linux, closing the last window quits the app. On macOS, the app keeps running after the last window closes while a local build is still running, so quit from the macOS menu bar instead. There is no tray icon on any platform. A window that runs ComfyUI also has **Close window** in its **Menu** , which closes that window and stops the build it runs.
 
 ## Troubleshooting
 
@@ -151,34 +151,34 @@ My GPU is not detected
 An installation fails to update
 
   * Check your internet connection
-  * Create a manual snapshot from the instance’s **Snapshots** tab before retrying
+  * Create a manual snapshot from the build’s **Snapshots** tab before retrying
   * If the issue persists, restore to a previous snapshot and try again
 
 
 
-Install or update shows Operation failed
+Install or update shows Couldn't finish
 
-The progress screen stays open with **Operation failed** , the error, and (when available) an auto-opened **View logs** panel.
+The progress screen stays open with **Couldn’t finish** , a line saying Comfy Desktop stopped before the operation finished, the error itself, and (when available) an auto-opened **View logs** panel.
 
-  * **Reboot** retries the same operation (**Restart ComfyUI** if a launch failed).
-  * **Back** returns to the dashboard with no prompt and leaves a failed install on disk.
-  * Leaving while steps are still running cancels: **Return to Dashboard** asks **Cancel current operation?** Cancelling an install tries to delete the half-built folder (files can remain if delete fails).
+  * **Try again** retries the same operation (**Restart ComfyUI** if a launch failed).
+  * **Back to Home** returns to **Home** with no prompt and leaves a failed install on disk.
+  * Leaving while steps are still running cancels: **Back to Home** asks **Cancel current operation?** Cancelling an install tries to delete the half-built folder (files can remain if delete fails).
 
-If it keeps failing, check the network, then collect `app.log` (and any `app.log_*.log`) from **Desktop Settings → Logs → Diagnostics → Open logs folder**. On a first install the menu may only offer **Skip Onboarding** — choose **Back** first, then open Settings from the dashboard. See also How do I check Comfy Desktop startup logs?.
+If it keeps failing, check the network, then collect `app.log` (and any `app.log_*.log`) from **Desktop settings → Logs → Diagnostics → Open logs folder**. On a first install, open the **title bar** **Menu** and select **Skip onboarding** to reach **Home** first. See also How do I check Comfy Desktop startup logs?.
 
 I see Low Disk Space or Not Enough Space for Template Models
 
-During **New Instance** , Comfy Desktop checks free space on the install drive. **Low Disk Space** is a warning — select **Continue Anyway** to proceed, or choose another path. **Not Enough Space for Template Models** blocks that template; pick a lighter workflow or free space. Very small disks may skip the template step. See [Creating a New Instance](https://docs.comfy.org/installation/desktop/usage/instance-management#install-a-new-build).
+During **New build** , Comfy Desktop checks free space on the install drive. **Low disk space** is a warning: select **Continue anyway** to proceed, or choose another folder. See [Install a new build](https://docs.comfy.org/installation/desktop/usage/instance-management#install-a-new-build).
 
 How do I check Comfy Desktop startup logs?
 
-The Desktop app writes a rotating `app.log` file. The fastest way to find it is **Desktop Settings → Logs → Diagnostics → Open logs folder** (☰ menu in the top-left).Default log folders:
+The Desktop app writes a rotating `app.log` file. The fastest way to find it is **Desktop settings → Logs → Diagnostics → Open logs folder**. **Settings** is at the bottom of the sidebar.Default log folders:
 
   * **Windows:** `%APPDATA%\Comfy Desktop\logs`
   * **macOS:** `~/Library/Logs/Comfy Desktop`
   * **Linux:** `~/.config/Comfy Desktop/logs`
 
-Look for `app.log`. Previous sessions rotate to timestamped `app.log_*.log` files.For ComfyUI process output (not the Desktop app itself), open the instance **Manage** panel and use the **Terminal** tab. See [Manage](https://docs.comfy.org/installation/desktop/usage/instance-management#manage-builds).
+Look for `app.log`. Previous sessions rotate to timestamped `app.log_*.log` files.For ComfyUI process output (not the Desktop app itself), open the build’s page and use the **Terminal** tab. See [Manage builds](https://docs.comfy.org/installation/desktop/usage/instance-management#manage-builds).
 
 Can I use Ollama with ComfyUI?
 
@@ -191,11 +191,13 @@ Comfy Desktop and its installations are separate on disk. To uninstall the app a
   1. **Delete the installations** from within the app (right-click → Remove) or delete the installation folders manually
   2. **Uninstall the app** using your system’s standard method (Add/Remove Programs on Windows, drag to Trash on macOS, package manager on Linux)
 
-That does not delete app settings, logs, shared models, or outputs. For leftover folders and a complete cleanup, see [Windows](https://docs.comfy.org/installation/desktop/overview#uninstall-comfy-desktop), [macOS](https://docs.comfy.org/installation/desktop/overview#uninstall-comfy-desktop), or [Linux](https://docs.comfy.org/installation/desktop/overview#uninstall-comfy-desktop).
+That does not delete app settings, logs, shared models, or outputs. For leftover folders and a complete cleanup, see [Windows](https://docs.comfy.org/installation/desktop/install#uninstall-comfy-desktop), [macOS](https://docs.comfy.org/installation/desktop/install#uninstall-comfy-desktop), or [Linux](https://docs.comfy.org/installation/desktop/install#uninstall-comfy-desktop).
 
 Can I run Comfy Desktop in headless or server mode?
 
 No. Comfy Desktop is designed as a local GUI application and does not support headless, server-only, or remote operation modes. It requires a graphical desktop environment to launch and manage ComfyUI instances.For headless or server deployments, use a **manual ComfyUI installation** or the **Windows Portable** build instead.
+
+Last modified on December 21, 2026
 
 Was this page helpful?
 

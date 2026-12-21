@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/TripoRetargetNode/
 title: Tripo: \u041f\u0435\u0440\u0435\u043f\u0440\u0438\u0432\u044f\u0437\u043a\u0430 \u0440\u0438\u0433\u043d\u0443\u0442\u043e\u0439 \u043c\u043e\u0434\u0435\u043b\u0438 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:15.268718+00:00
+fetched_at: 2026-12-21T16:43:34.914600+00:00
 ---
 
 # Tripo: Перепривязка ригнутой модели - ComfyUI Built-in Node Documentation - ComfyUI
@@ -61,16 +61,18 @@ False
 
 Имя выхода| Описание| Тип данных  
 ---|---|---  
-`model_file`| Сгенерированный файл анимированной 3D-модели (только для обратной совместимости).| STRING  
-`retarget task_id`| ID задачи для отслеживания операции ретаргетинга.| RETARGET_TASK_ID  
-`GLB`| Анимированная 3D-модель в формате GLB. Заполняется, когда `out_format` имеет значение glb.| FILE3DGLB  
-`FBX`| Анимированная 3D-модель в формате FBX. Заполняется, когда `out_format` имеет значение fbx.| FILE3DFBX  
+`файл модели`| Сгенерированный файл анимированной 3D-модели (только для обратной совместимости).| STRING  
+`task_id ретаргетинга`| ID задачи для отслеживания операции ретаргетинга.| RETARGET_TASK_ID  
+`GLB`| Анимированная 3D-модель в формате, заданном `out_format`. Выходы GLB и FBX содержат один и тот же файл.| FILE3DGLB  
+`FBX`| Анимированная 3D-модель в формате, заданном `out_format`. Выходы GLB и FBX содержат один и тот же файл.| FILE3DFBX  
   
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetargetNode/ru.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `4814858b940ece13f85010ff81fcdac0258fe8550aebd914be2613e8f40c0e5a`
+**Source fingerprint (SHA-256):** `a710628f6149b0e6a951381992825b2d85ffd95779d37817ad8b0d09e9504a6b`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

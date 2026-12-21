@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoImageToModelNode/
 title: Tripo: Imagen a modelo (heredado) - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:37.834449+00:00
+fetched_at: 2026-12-21T16:43:40.019331+00:00
 ---
 
 # Tripo: Imagen a modelo (heredado) - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,19 +21,14 @@ Copiar páginaCopiar página
 
 Genera modelos 3D de forma síncrona a partir de una sola imagen usando la API de Tripo. Proporcione una imagen de entrada y el nodo crea un modelo 3D terminado a partir de ella, con controles opcionales para la versión del modelo, la generación de texturas, el nivel de detalle y el formato de salida. Esta es la versión heredada del nodo de imagen a modelo, conservada para flujos de trabajo anteriores.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Requerido| Rango  
 ---|---|---|---|---  
 `imagen`| La imagen de entrada utilizada para generar el modelo 3D. Se debe proporcionar una imagen; de lo contrario, el nodo lanza un error.| IMAGE| Sí| -  
-`versión_modelo`| La versión del modelo que se usará para la generación.| COMBO| No| `"v1.4"`  
-`"v3.0"`  
-`"v3.5"`  
-`"v3.6"`  
+`versión_modelo`| La versión del modelo que se usará para la generación.| COMBO| No| `"v3.5-20261108"`  
+`"v3.1-20260211"`  
+`"v3.0-20250812"`  
 `estilo`| Ya no es compatible con Tripo y se ignora. Se conserva para flujos de trabajo anteriores. (predeterminado: `"None"`)| COMBO| No| `"None"`  
 `"realistic"`  
 `"cartoon"`  
@@ -57,36 +52,36 @@ False
 `"extreme"`  
 `alineación_de_textura`| Método de alineación para el mapeo de texturas. (predeterminado: `"original_image"`)| COMBO| No| `"original_image"`  
 `"geometry"`  
-`límite_de_caras`| Cantidad máxima de caras. -1 permite que Tripo elija de forma adaptativa (aproximadamente 1,4M de caras en v3.x estándar, 2M en detallado). Tripo aplica límites silenciosamente: v2.5 a 500.000, mallas de cuadriláteros a 150.000. (predeterminado: -1)| INT| No| -1 a 2000000  
-`cuadrilátero`| Salida de malla de cuadriláteros. Tripo entrega las mallas de cuadriláteros como FBX, por lo que el resultado llega en la salida FBX y la salida GLB permanece vacía. (predeterminado: False)| BOOLEAN| No| True  
+`límite_de_caras`| Cantidad máxima de caras. -1 permite que Tripo elija de forma adaptativa (aproximadamente 1.4M de caras en v3.1, 1.9M en v3.5; con geometría detallada, 2M y 4.7M). Tripo aplica límites silenciosamente: mallas de cuadriláteros a 150.000. (predeterminado: -1)| INT| No| -1 a 5000000  
+`cuadrilátero`| Salida de malla de quads. Tripo entrega las mallas de quads como FBX. (predeterminado: False)| BOOLEAN| No| True  
 False  
-`geometry_quality`| Nivel de calidad para la generación de geometría. (predeterminado: `"standard"`)| COMBO| No| `"standard"`  
+`calidad_de_geometría`| Nivel de calidad para la generación de geometría. (predeterminado: `"standard"`)| COMBO| No| `"standard"`  
 `"detailed"`  
 `smart_low_poly`| Malla de bajo poligonaje con topología limpia de estilo artesanal (500-20.000 caras, cuadriláteros 500-10.000). Mejor para sujetos simples; los complejos pueden fallar. (predeterminado: False)| BOOLEAN| No| True  
 False  
 `auto_size`| Escala los modelos texturizados a su tamaño real en metros. Tripo almacena el tamaño como la transformación de escena del modelo y lo incorpora cuando el modelo se convierte, se le aplica rigging o retargeting; se ignora si no hay textura. (predeterminado: True)| BOOLEAN| No| True  
 False  
+`upscale`| Escala la imagen de entrada antes de la generación (en Text to Model, la imagen conceptual generada). Gran mejora para imágenes de menos de unos 256 px, escasa por encima. Solo con `model_version` v3.5-20261108.| BOOLEAN| No| True  
+False  
   
 Nota: Se requiere una `image`; si falta, el nodo lanza un RuntimeError. Cuando `texture` es False, el modelo contiene únicamente geometría sin texturas y `pbr` se fuerza a False. Cuando `smart_low_poly` está habilitado, `face_limit` debe estar entre 500 y 20.000 para mallas de triángulos, o entre 500 y 10.000 cuando `quad` también está habilitado; si el límite no es válido, el nodo lanza un ValueError. Establecer `face_limit` en -1 (el valor predeterminado) no envía ningún límite de caras explícito a la API, lo que permite que Tripo elija de forma adaptativa.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`archivo_de_modelo`| El archivo de modelo 3D generado (solo por compatibilidad con versiones anteriores).| STRING  
-`id_de_tarea_de_modelo`| El ID de tarea para rastrear el proceso de generación del modelo.| MODEL_TASK_ID  
-`GLB`| El modelo 3D generado en formato GLB. Vacío cuando `quad` está habilitado.| FILE3DGLB  
-`FBX`| El modelo 3D generado en formato FBX. Solo se completa cuando `quad` está habilitado.| FILE3DFBX  
+`archivo_del_modelo`| El archivo de modelo 3D generado (solo por compatibilidad con versiones anteriores).| STRING  
+`id_de_tarea_del_modelo`| El ID de tarea para rastrear el proceso de generación del modelo.| MODEL_TASK_ID  
+`GLB`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DGLB  
+`FBX`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DFBX  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `3b278abfd13329ee58ebab1bfeb47d32d09f4797f3d8628a35a028c3d15a7314`
+**Source fingerprint (SHA-256):** `410bf90b622fedeefb912fa97d4fbccf37a174eca847c1d5e7ca2f8607937205`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

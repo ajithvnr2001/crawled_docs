@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode/
-title: Hunyuan3D 3.6: \u0422\u0435\u043a\u0441\u0442 \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hy3D 3.6: \u0422\u0435\u043a\u0441\u0442 \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:05.653278+00:00
+fetched_at: 2026-12-21T16:43:36.726753+00:00
 ---
 
-# Hunyuan3D 3.6: Текст в модель - ComfyUI Built-in Node Documentation - ComfyUI
+# Hy3D 3.6: Текст в модель - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode/
 
 3d
 
-# Hunyuan3D 3.6: Текст в модель - ComfyUI Built-in Node Documentation
+# Hy3D 3.6: Текст в модель - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -27,21 +27,21 @@ fetched_at: 2026-12-08T19:24:05.653278+00:00
 
 Параметр| Описание| Тип данных| Обязательный| Диапазон  
 ---|---|---|---|---  
-`prompt`| Текстовое описание модели для генерации. До 1024 символов.| STRING| Да| от 1 до 1024 символов  
-`style`| Стиль сгенерированной модели. `qinghuaci` — сине-белый фарфор. (по умолчанию: `"none"`)| COMBO| Да| `"none"`  
+`запрос`| Текстовое описание модели для генерации. До 1024 символов.| STRING| Да| от 1 до 1024 символов  
+`стиль`| Стиль сгенерированной модели. `qinghuaci` — сине-белый фарфор. (по умолчанию: `"none"`)| COMBO| Да| `"none"`  
 `"cartoon"`  
 `"china_style"`  
 `"cyberpunk"`  
 `"qinghuaci"`  
 `"sculpture"`  
 `face_count`| Приблизительное целевое количество граней; результат может отличаться. (по умолчанию: 500000)| INT| Да| от 1000 до 2000000  
-`generate_type`| Что генерирует узел. `"Geometry"` возвращает нетекстурированную сетку только в формате GLB.| DYNAMIC_COMBO| Да| `"Normal"`  
+`тип_генерации`| Что генерирует узел. `"Geometry"` возвращает не текстурированную сетку только в формате GLB; этот же файл затем передаётся и через выход OBJ.| DYNAMIC_COMBO| Да| `"Normal"`  
 `"Geometry"`  
-`seed`| Параметр `seed` управляет тем, должен ли узел выполняться повторно; результаты недетерминированы независимо от `seed`. (по умолчанию: 42)| INT| Да| от 0 до 2147483647  
+`сид`| Параметр `seed` управляет тем, должен ли узел выполняться повторно; результаты недетерминированы независимо от `seed`. (по умолчанию: 42)| INT| Да| от 0 до 2147483647  
   
 ### Входы “Normal”
 
-Эти входы отображаются, когда для `generate_type` задано значение `"Normal"`.
+Эти входы отображаются, когда для `тип_генерации` задано значение `"Normal"`.
 
 Параметр| Описание| Тип данных| Обязательный| Диапазон  
 ---|---|---|---|---  
@@ -57,7 +57,7 @@ False
 
   * Запрос должен содержать не менее 1 и не более 1024 символов.
   * `face_count` — только приблизительная цель; возвращаемая сетка может иметь другое количество граней.
-  * Если для `generate_type` задано значение `"Geometry"`, заполняется только выход GLB; выходы OBJ и текстур остаются пустыми.
+  * Выход OBJ передаёт тот же файл GLB всякий раз, когда ответ API не содержит файла OBJ; запуски `"Geometry"` его не возвращают, поэтому выход GLB содержит сетку, а выходы текстур остаются пустыми.
 
 
 
@@ -66,17 +66,19 @@ False
 Имя выхода| Описание| Тип данных  
 ---|---|---  
 `GLB`| Сгенерированная модель в формате GLB.| FILE3DGLB  
-`OBJ`| Сгенерированная модель в формате OBJ. Текстуры поступают через отдельные выходы текстур, и для запусков только с геометрией выход пуст.| FILE3DOBJ  
-`texture_image`| Текстура базового цвета.| IMAGE  
-`metallic`| Карта металличности. Пусто при генерации только геометрии; черное изображение 1x1, если у результата OBJ нет карты металличности.| IMAGE  
-`normal`| Карта нормалей. Пусто при генерации только геометрии; черное изображение 1x1, если у результата OBJ нет карты нормалей.| IMAGE  
-`roughness`| Карта шероховатости. Пусто при генерации только геометрии; черное изображение 1x1, если у результата OBJ нет карты шероховатости.| IMAGE  
+`OBJ`| Сгенерированная модель в формате OBJ. Текстуры передаются через отдельные выходы текстур. Когда в ответе нет файла OBJ, этот выход передаёт тот же файл GLB, что и выход GLB.| FILE3DOBJ  
+`изображение_текстуры`| Текстура базового цвета.| IMAGE  
+`металличность`| Карта металличности. Пусто при генерации только геометрии; черное изображение 1x1, если у результата OBJ нет карты металличности.| IMAGE  
+`нормаль`| Карта нормалей. Пусто при генерации только геометрии; черное изображение 1x1, если у результата OBJ нет карты нормалей.| IMAGE  
+`шероховатость`| Карта шероховатости. Пусто при генерации только геометрии; черное изображение 1x1, если у результата OBJ нет карты шероховатости.| IMAGE  
   
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36TextToModelNode/ru.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `491a89d621e01e1e7bbb3d3eeb68b4a92e97576878c67bebd572451c8efca081`
+**Source fingerprint (SHA-256):** `c178bffefd97ef71e3d1ee19179d4b6fce9fbcb6080c79ac07e96f33b832d2d4`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 
@@ -84,4 +86,4 @@ False
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)
 
-[Hunyuan3D 3.6: Изображение(я) в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode)[ByteDance Seed Audio 1.0](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio)
+[Hy3D 3.6: Изображение(я) в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode)[ByteDanceSeed3DImageToMesh](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeed3DImageToMesh)

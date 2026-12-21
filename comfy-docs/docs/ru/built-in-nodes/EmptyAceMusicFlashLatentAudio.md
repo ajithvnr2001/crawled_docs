@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/EmptyAceMusicFlashLatentAudio/
-title: EmptyAceMusicFlashLatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+title: \u041f\u0443\u0441\u0442\u043e\u0435 latent-\u0430\u0443\u0434\u0438\u043e ACE Music Flash - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:57.295013+00:00
+fetched_at: 2026-12-21T16:43:38.571745+00:00
 ---
 
-# EmptyAceMusicFlashLatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+# Пустое latent-аудио ACE Music Flash - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/EmptyAceMusicFlashLatentAudio/
 
 Latent
 
-# EmptyAceMusicFlashLatentAudio - ComfyUI Built-in Node Documentation
+# Пустое latent-аудио ACE Music Flash - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -39,6 +39,8 @@ Latent
 * * *
 
 **Source fingerprint (SHA-256):** `4a22e55b49ddae5fd02170fb7a32fa9affa95b0a47f1dbe6a99b38bdd71bbb8d`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

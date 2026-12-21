@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoRetopologyNode/
 title: Tripo: Retopolog\u00eda - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:38.553524+00:00
+fetched_at: 2026-12-21T16:43:40.388584+00:00
 ---
 
 # Tripo: Retopología - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,9 @@ Copiar páginaCopiar página
 
 Tripo: Retopology toma un modelo 3D de alto poligonaje generado por un nodo Tripo anterior y lo reconstruye como una versión de bajo poligonaje con topología limpia. Envía el modelo al servicio de retopología de Tripo, espera a que finalice la tarea y luego descarga el modelo terminado y expone su ID de tarea para que lo usen otros nodos de Tripo.
 
-## 
+> **Nota:** Tripo conserva los registros de tareas en sus servidores durante 7 días (a partir del 1 de diciembre de 2026). Un ID de tarea más antiguo ya no se puede resolver, por lo que volver a ejecutar un flujo de trabajo guardado después de ese plazo falla en este nodo. Para continuar, ejecute de nuevo el nodo Tripo anterior para crear un ID de tarea nuevo, o vuelva a importar el modelo que ya descargó con **Tripo: Importar modelo**.
 
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -33,32 +31,30 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `face_limit`| Cantidad de caras objetivo: 500-20,000 triángulos o 500-10,000 quads. -1 permite que Tripo elija. (predeterminado: -1)| INT| Sí| -1 (automático)  
 500 a 20,000 (triángulos)  
 500 a 10,000 (quads)  
-`quad`| Salida de malla de quads. Tripo entrega las mallas de quads como FBX, por lo que el resultado llega en la salida FBX y la salida GLB permanece vacía. (predeterminado: False)| BOOLEAN| Sí| True  
+`quad`| Salida de malla de quads. Tripo entrega las mallas de quads como FBX. (predeterminado: False)| BOOLEAN| Sí| True  
 False (predeterminado)  
 `bake`| Aplicar (bake) las texturas de origen sobre la malla de bajo poligonaje. (predeterminado: True)| BOOLEAN| No| True (predeterminado)  
 False  
 `part_names`| Nombres de partes separados por comas de Tripo: Segment Model. Si está vacío, procesa el modelo completo. (predeterminado: "")| STRING| No| Nombres de partes del modelo o vacío  
   
-Nota: Cuando `face_limit` se establece en -1, Tripo decide la cantidad de caras automáticamente. Cuando `quad` está habilitado, el límite máximo de caras es 10,000 quads en lugar de 20,000 triángulos, y el resultado se proporciona como FBX (la salida GLB permanece vacía). Cuando `part_names` está vacío, se procesa el modelo completo. Si `face_limit` es cualquier valor distinto de -1 y está fuera del rango permitido, el nodo genera un error.
+Nota: Cuando `face_limit` se establece en -1, Tripo decide la cantidad de caras automáticamente. Cuando `quad` está habilitado, el límite máximo de caras es 10,000 quads en lugar de 20,000 triángulos, y el resultado se proporciona como FBX. Cuando `part_names` está vacío, se procesa el modelo completo. Si `face_limit` es cualquier valor distinto de -1 y está fuera del rango permitido, el nodo genera un error.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
 `model_file`| Salida compatible con versiones anteriores que identifica el archivo de modelo completado. Los flujos de trabajo más recientes deberían usar las salidas GLB o FBX en su lugar.| STRING  
 `model task_id`| ID de tarea del resultado de retopología terminado. Se puede pasar a otros nodos de Tripo para hacer referencia a este modelo.| STRING  
-`GLB`| El modelo de bajo poligonaje retopologizado en formato GLB. Vacío cuando `quad` está habilitado.| GLB FILE  
-`FBX`| El modelo de bajo poligonaje retopologizado en formato FBX. Solo se completa cuando `quad` está habilitado.| FBX FILE  
+`GLB`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| GLB FILE  
+`FBX`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FBX FILE  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetopologyNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `b0e967eb4987a70242b6cfce93f09e0caffb7f4bdd3e4f1439e68f33f9138bb5`
+**Source fingerprint (SHA-256):** `dbfbbda8ad310d8fa59b0ea5a5f3f3d7f164d0d06ce32af61bb78b6d8a75b159`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

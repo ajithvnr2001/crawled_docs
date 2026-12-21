@@ -1,0 +1,54 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/SeamlessTiling/
+title: Nahtloses Kacheln - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-21T16:43:28.305157+00:00
+---
+
+# Nahtloses Kacheln - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/SeamlessTiling/
+
+Patch
+
+# Nahtloses Kacheln - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Veranlasst das Modell, Bilder zu erzeugen, die sich nahtlos kacheln lassen, indem die Attention um die Bildränder herumgeführt wird.
+
+Seite kopierenSeite kopieren
+
+Veranlasst das Modell, Bilder zu erzeugen, die sich nahtlos kacheln lassen, indem die Attention um die Bildränder herumgeführt wird. Kombinieren Sie dies mit Seamless Tiling (VAE), damit auch beim Dekodieren die Ränder umschlossen werden.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`Modell`| Modell, das gepatcht werden soll.| MODEL| Ja| -  
+`tile_x`| Attention um die linken und rechten Ränder führen (Standard: True).| BOOLEAN| Ja| True / False  
+`tile_y`| Attention um die oberen und unteren Ränder führen (Standard: True).| BOOLEAN| Ja| True / False  
+  
+**Hinweis:** Unterstützte Modelle sind Flux.1, Flux.3, Krea 2, Qwen Image und Qwen Image Edit, Qwen Image 2.1, Z-Image, Ideogram 4 und 4.6, MOSS-Image, MiniMax H3 (jedes Videobild wird umschlossen) sowie MiniMax H3 Image. Sind sowohl `tile_x` als auch `tile_y` deaktiviert, bewirkt der Patch nichts.
+
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`model`| Das gepatchte Modell mit aktiviertem Edge Wrapping.| MODEL  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/SeamlessTiling/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `95def701c14f4575da917f0e869bea1a679e05af08720f44d171d7bc86de336b`
+
+Zuletzt geändert am 21. Dezember 2026
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/SeamlessTiling.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/SeamlessTiling)
+
+[MiniMax H3 Kontextfenster](https://docs.comfy.org/de/built-in-nodes/MiniMaxH3ContextWindows)[Nahtloses Kacheln (VAE)](https://docs.comfy.org/de/built-in-nodes/SeamlessTilingVAE)

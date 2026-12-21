@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoRetargetNode/
 title: Tripo: Redireccionar modelo con rig - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:38.462023+00:00
+fetched_at: 2026-12-21T16:43:40.273530+00:00
 ---
 
 # Tripo: Redireccionar modelo con rig - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,9 @@ Copiar páginaCopiar página
 
 El nodo TripoRetargetNode aplica una animación predefinida a un modelo 3D con rig existente. Toma el ID de tarea de un modelo que fue rigueado previamente, envía una solicitud de retargeting a la API de Tripo y descarga el archivo animado resultante. El modelo animado se puede devolver como GLB o FBX, con geometría de malla opcional y reproducción en el lugar opcional.
 
-## 
+> **Nota:** Tripo conserva los registros de tareas en sus servidores durante 7 días (a partir del 1 de diciembre de 2026). Un ID de tarea más antiguo ya no se puede resolver, por lo que volver a ejecutar un flujo de trabajo guardado después de ese plazo falla en este nodo. Para continuar, ejecute de nuevo el nodo Tripo anterior para crear un ID de tarea nuevo, o vuelva a importar el modelo que ya descargó con **Tripo: Importar modelo**.
 
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -59,24 +57,22 @@ False
   
 Nota: Las animaciones del grupo `preset:*` funcionan con ambos modelos de rig. Las animaciones del grupo `preset:biped:*` están hechas para rigs del modelo v1.0-20240301; un rig v2.5 acepta solo chop, climb, dive, fall, hurt, idle, jump, run, shoot, slash, turn y walk. Si el rig referenciado se creó con la especificación Mixamo y una versión de modelo que comience con `v1.0`, la llamada de retargeting falla con un error. El formato de salida solicitado debe ser GLB o FBX; si el servicio devuelve cualquier otro tipo de archivo, el nodo lanza un error.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`model_file`| El archivo de modelo 3D animado generado (solo para compatibilidad hacia atrás).| STRING  
-`retarget task_id`| El ID de tarea para el seguimiento de la operación de retargeting.| RETARGET_TASK_ID  
-`GLB`| El modelo 3D animado en formato GLB. Se completa cuando `out_format` es glb.| FILE3DGLB  
-`FBX`| El modelo 3D animado en formato FBX. Se completa cuando `out_format` es fbx.| FILE3DFBX  
+`archivo_del_modelo`| El archivo de modelo 3D animado generado (solo para compatibilidad hacia atrás).| STRING  
+`reasignar task_id`| El ID de tarea para el seguimiento de la operación de retargeting.| RETARGET_TASK_ID  
+`GLB`| El modelo 3D animado en el formato indicado por `out_format`. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DGLB  
+`FBX`| El modelo 3D animado en el formato indicado por `out_format`. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DFBX  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetargetNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `4814858b940ece13f85010ff81fcdac0258fe8550aebd914be2613e8f40c0e5a`
+**Source fingerprint (SHA-256):** `a710628f6149b0e6a951381992825b2d85ffd95779d37817ad8b0d09e9504a6b`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

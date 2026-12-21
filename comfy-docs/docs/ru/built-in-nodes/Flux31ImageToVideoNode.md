@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/Flux31ImageToVideoNode/
-title: Flux31ImageToVideoNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: Flux 3.1: \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435 \u0432 \u0432\u0438\u0434\u0435\u043e - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:57.432544+00:00
+fetched_at: 2026-12-21T16:43:38.670630+00:00
 ---
 
-# Flux31ImageToVideoNode - ComfyUI Built-in Node Documentation - ComfyUI
+# Flux 3.1: изображение в видео - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/Flux31ImageToVideoNode/
 
 Video
 
-# Flux31ImageToVideoNode - ComfyUI Built-in Node Documentation
+# Flux 3.1: изображение в видео - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -60,10 +60,12 @@ Video
 
 **Source fingerprint (SHA-256):** `11de63f397eaa6b02e6a4afe443ccb04b29463be1c5bd33180ae6f54019573ab`
 
+Последнее изменение 21 декабря 2026 г.
+
 Была ли эта страница полезной?
 
 ДаНет
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/Flux31ImageToVideoNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/Flux31ImageToVideoNode)
 
-[Говорящий аватар ByteDance](https://docs.comfy.org/ru/built-in-nodes/ByteDanceTalkingAvatarNode)[Flux31ReferenceToVideoNode](https://docs.comfy.org/ru/built-in-nodes/Flux31ReferenceToVideoNode)
+[Говорящий аватар ByteDance](https://docs.comfy.org/ru/built-in-nodes/ByteDanceTalkingAvatarNode)[Flux 3.1: референсы в видео](https://docs.comfy.org/ru/built-in-nodes/Flux31ReferenceToVideoNode)

@@ -1,0 +1,82 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/ByteDanceSeed3DImageToModel/
+title: ByteDanceSeed3DImageToModel - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-21T16:43:26.446627+00:00
+---
+
+# ByteDanceSeed3DImageToModel - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/ByteDanceSeed3DImageToModel/
+
+3d
+
+# ByteDanceSeed3DImageToModel - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Verwandeln Sie Fotos eines Objekts in ein texturiertes 3D-Modell mit ByteDance Seed3D 3.0.
+
+Seite kopierenSeite kopieren
+
+Verwandeln Sie Fotos eines Objekts in ein texturiertes 3D-Modell mit ByteDance Seed3D 3.0. Die Frontansicht ist erforderlich; eine Rückansicht korrigiert die Seite, die die Frontansicht nicht zeigen kann. Der Node gibt außerdem die Grundfarb-, Metall- und Rauheitskarten der erzeugten Textur zurück.
+
+## Eingaben
+
+### Gemeinsame Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`image_front`| Frontansicht des Objekts. Erforderlich.| IMAGE| Ja| —  
+`image_back`| Optionale Rückansicht des Objekts. Eine Rückansicht korrigiert die Seite, die die Frontansicht nicht zeigen kann.| IMAGE| Nein| —  
+`image_left`| Optionale linke Ansicht des Objekts.| IMAGE| Nein| —  
+`image_right`| Optionale rechte Ansicht des Objekts.| IMAGE| Nein| —  
+`image_top`| Optionale Draufsicht des Objekts.| IMAGE| Nein| —  
+`image_bottom`| Optionale Untersicht des Objekts.| IMAGE| Nein| —  
+`geometry_quality`| Detaillierungsgrad des Meshes. Feine Oberflächenreliefs beginnen bei `high`; `low`\- und `medium`-Modelle sind etwa 2 Einheiten breit, `high` und höher etwa 1. Die Auswahl eines Levels blendet `face_count` ein, und `geometry_detail` für `high` und höher. (Standard: `"low"`)| DYNAMIC_COMBO| Ja| `"low"`  
+`"medium"`  
+`"high"`  
+`"xhigh"`  
+`"ultra"`  
+`texture_resolution`| Auflösung der erzeugten Texturkarten. (Standard: `"4k"`)| COMBO| Ja| `"4k"`  
+`"8k"`  
+`file_format`| Format der 3D-Modelldatei. (Standard: `"glb"`)| COMBO| Ja| `"glb"`  
+`"usdz"`  
+`seed`| Der Seed bestimmt, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. (Standard: 42)| INT| Ja| 0 bis 2147483647  
+  
+### Eingaben für die Geometriequalität
+
+Diese Eingaben erscheinen unterhalb von `geometry_quality`; `geometry_detail` wird nur für `high`, `xhigh` und `ultra` angezeigt.
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`face_count`| Anzahl der zu erzeugenden Flächen. Die Grenzen hängen von `geometry_quality` ab: low 10.000 bis 500.000 (Standard 300.000), medium 30.000 bis 1.000.000 (Standard 500.000), high 30.000 bis 2.000.000 (Standard 1.500.000), xhigh 1.500.000 bis 2.500.000 (Standard 2.000.000), ultra 2.000.000 bis 3.500.000 (Standard 2.500.000). Schritt 1000.| INT| Ja| Hängt von `geometry_quality` ab  
+`geometry_detail`| `micro` behält feine Oberflächendetails bei; `smooth` bevorzugt glattere Oberflächen. (Standard: `"micro"`)| COMBO| Ja| `"micro"`  
+`"smooth"`  
+  
+**Hinweis:** Jedes Bild wird vor dem Hochladen mit Weiß auf ein Seitenverhältnis von höchstens 2,5:1 aufgefüllt und hochskaliert, wenn seine kurze Seite unter 300 Pixel liegt. Bei einer Bildgruppe zählt das erste Bild.
+
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`model_3d`| Das erzeugte texturierte 3D-Modell im ausgewählten Dateiformat.| FILE3DANY  
+`base_color`| Die Grundfarbkarte der erzeugten Textur.| IMAGE  
+`metallic`| Die Metallkarte, entnommen aus der Metall-Rauheits-Textur.| IMAGE  
+`roughness`| Die Rauheitskarte, entnommen aus der Metall-Rauheits-Textur.| IMAGE  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeed3DImageToModel/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `6df8810b9a8e84b3a9c9b596bbdebb3ec027add1d2db5b45d7add2b556513077`
+
+Zuletzt geändert am 21. Dezember 2026
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/ByteDanceSeed3DImageToModel.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/ByteDanceSeed3DImageToModel)
+
+[ByteDanceSeed3DImageToMesh](https://docs.comfy.org/de/built-in-nodes/ByteDanceSeed3DImageToMesh)[Hi3D: Bild zu Modell](https://docs.comfy.org/de/built-in-nodes/Hi3DImageToModelNode)

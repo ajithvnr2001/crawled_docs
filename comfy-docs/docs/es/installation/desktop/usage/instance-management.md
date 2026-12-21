@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/installation/desktop/usage/instance-management/
-title: Compilaciones en Comfy Desktop: instalar, ejecutar, actualizar y configurar ComfyUI - ComfyUI
+title: Builds en Comfy Desktop: instalar, ejecutar e iniciar un build de ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:34.069046+00:00
+fetched_at: 2026-12-21T16:43:33.534814+00:00
 ---
 
-# Compilaciones en Comfy Desktop: instalar, ejecutar, actualizar y configurar ComfyUI - ComfyUI
+# Builds en Comfy Desktop: instalar, ejecutar e iniciar un build de ComfyUI - ComfyUI
 
 > Source: https://docs.comfy.org/es/installation/desktop/usage/instance-management/
 
@@ -17,100 +17,100 @@ Volver arriba
   * Encontrar tus compilaciones
     * Acciones rápidas desde la lista de compilaciones
   * Instalar una compilación nueva
-  * Agregar un ComfyUI que ya tengas
-  * Conectarse a un servidor de ComfyUI
-  * Iniciar, detener y reiniciar una compilación
-    * Ejecutar más de una compilación
+  * Agregar un ComfyUI que ya tienes
+  * Conectar con un servidor de ComfyUI
+  * Iniciar, detener y reiniciar una build
+    * Ejecutar más de una build
     * Detener o reiniciar
-  * Iniciar una compilación al abrir Comfy Desktop
-  * Administrar compilaciones
-    * Usar el menú More
-    * Actualizar ComfyUI
-    * Cambiar el canal de actualización
-    * Cambiar PyTorch
-    * Cambiar la URL de una compilación remota
-    * Elegir qué carpetas usa la compilación
-    * Configurar opciones de salida para compilaciones remotas y de Comfy Cloud
-    * Establecer argumentos de inicio
-    * Elegir indicadores de la lista
-    * Controlar qué instala ComfyUI Manager
-    * Configurar la ventana, la caché y el puerto
-    * Agregar variables de entorno
-    * Guardar y restaurar instantáneas
-    * Cuándo guarda una instantánea Comfy Desktop
-    * Leer la línea de tiempo
-    * Crear una instantánea
-    * Restaurar una instantánea
-    * Exportar, importar y eliminar instantáneas
-    * Crear una compilación a partir de un archivo de instantánea
-    * Ejecutar comandos en la terminal
-    * Duplicar una compilación
-    * Eliminar una compilación
-  * Solucionar una compilación que falla
+  * Iniciar una compilación cuando se abre Comfy Desktop
+  * Administrar builds
 
 
 
-Guía de uso
+Builds
 
-# Compilaciones en Comfy Desktop: instalar, ejecutar, actualizar y configurar ComfyUI
+# Builds en Comfy Desktop: instalar, ejecutar e iniciar un build de ComfyUI
 
 Copiar páginaCopiar página
 
-Instala, agrega o conecta una compilación de ComfyUI en Comfy Desktop, luego iníciala, actualízala y configúrala desde su página de compilación, y corrige una compilación que falla.
+Busca, instala o conecta un build de ComfyUI en Comfy Desktop: inícialo, detenlo, reinícialo, activa el inicio automático y abre sus páginas.
 
 Copiar páginaCopiar página
 
-En Comfy Desktop puedes ejecutar ComfyUI en este equipo, en Comfy Cloud o en un servidor de ComfyUI en otra máquina. Cada una de estas opciones es una compilación. Comfy Desktop incluye Comfy Cloud en la lista, y tú instalas, agregas o conectas cualquier otra compilación antes de abrirla. En esta página preparas una compilación, la ejecutas, la actualizas y la configuras desde su página de compilación, y la eliminas cuando ya no la necesitas.
+En Comfy Desktop puedes ejecutar ComfyUI en este equipo, en Comfy Cloud o en un servidor de ComfyUI en otra máquina. Cada uno de ellos es un build. Comfy Desktop te muestra Comfy Cloud, y cualquier otro build lo instalas, agregas o conectas antes de abrirlo. Esta página cubre la página **Builds** : los tipos de build, cómo encontrarlos, el menú de acciones rápidas, cómo instalar, agregar o conectar un build, y cómo iniciarlo, detenerlo, reiniciarlo y activar el inicio automático. Cada parte de la administración de un build tiene su propia página, listada en Administrar builds.
 
 ## Tipos de compilaciones de Comfy
 
 El lugar donde se ejecuta una compilación determina lo que puedes hacer con ella. La página **Builds** agrupa las compilaciones según dónde se ejecutan:
 
-Dónde se ejecuta| Qué es| Cómo obtenerla  
+Dónde se ejecuta| Qué es| Cómo obtener una  
 ---|---|---  
-**This computer**|  ComfyUI instalado en este equipo. Su tipo es **Standalone** , **Git clone** , **Portable** , **Legacy Desktop** o **Build** (una Developer Platform Build del espacio de trabajo de tu equipo).| Instala una compilación nueva o agrega un ComfyUI que ya tengas.  
-**Cloud**|  Comfy Cloud. Se ejecuta en GPUs en la nube y necesita una cuenta de Comfy.| Comfy Desktop la incluye en la lista como **Comfy Cloud**.  
-**Remote**|  Un servidor de ComfyUI que se ejecuta en otra máquina, al que se accede por su URL.| Conéctate a un servidor de ComfyUI.  
+**Esta computadora**|  ComfyUI instalado en esta computadora. Su tipo es **Standalone** , **Git clone** , **Portable** , **Legacy Desktop** o **Build** (una compilación de Developer Platform del espacio de trabajo de tu equipo).| Instala una compilación nueva o agrega un ComfyUI que ya tengas.  
+**Cloud**|  Comfy Cloud. Se ejecuta en GPUs en la nube y necesita una cuenta de Comfy.| Comfy Desktop te la muestra como **Comfy Cloud**.  
+**Remoto**|  Un servidor de ComfyUI que se ejecuta en otra máquina, al que accedes mediante su URL.| Conéctate a un servidor de ComfyUI.  
   
-Comfy Cloud muestra **Log in to use** hasta que [inicies sesión](https://docs.comfy.org/es/installation/desktop/overview#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). Su menú de acciones rápidas no tiene **Stop** , **Auto start** ni **Uninstall** , y conserva el nombre **Comfy Cloud**.
+Comfy Cloud muestra **Log in to use** hasta que [inicies sesión](https://docs.comfy.org/es/installation/desktop/install#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). Su menú de acciones rápidas no tiene **Stop** , **Auto start** ni **Uninstall** , y conserva el nombre **Comfy Cloud**.
 
 ## Encontrar tus compilaciones
 
-La página **Builds** enumera todas las compilaciones de tu espacio de trabajo. Para abrirla, haz clic en **Builds** en la **barra lateral**. ![Página Builds de Comfy Desktop con los filtros All, This computer y Cloud, el menú de ordenación Last used, Search builds y el botón New build con su flecha, sobre los mosaicos de cuatro compilaciones locales y Comfy Cloud](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=b7a9fccac58b3a7c8e5195a5eac74492) En la parte superior de la página:
+La página **Compilaciones** enumera todas las compilaciones de tu espacio de trabajo. Para abrirla, haz clic en **Compilaciones** en la **barra lateral**. ![Página Builds de Comfy Desktop, numerada: 1 el botón New build, 2 los filtros All, This computer y Cloud, 3 el orden Last used, 4 el cuadro Search builds, 5 la tarjeta del build ComfyUI, 6 la tarjeta Comfy Cloud](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=a1e997adde1118e16da9d3d78520ecb3)
 
-  * **New build** : inicia una compilación nueva. Haz clic en la flecha que está junto a él (**More build options**) para **Add existing build** y **Load snapshot**.
-  * **Where it runs** : filtra la lista. **All** y **This computer** siempre están ahí. **Cloud** y **Remote** aparecen cuando tienes una compilación de ese tipo.
-  * **Sort** : ordena las compilaciones por **Last used** o **Name**. Las compilaciones que se están instalando permanecen arriba.
-  * **Search builds** : encuentra una compilación por su nombre. Si no hay coincidencias, haz clic en **Clear filters**.
+  1. **New build** : crea un build. La flecha de al lado abre **More build options**.
+  2. **Where it runs** : **All** , **This computer** , **Cloud** , o **Remote** si tienes ese tipo de build.
+  3. **Sort** : **Last used** o **Name**.
+  4. **Search builds** : encuentra un build por su nombre.
+  5. La tarjeta **ComfyUI** : un build local en este ordenador.
+  6. La tarjeta **Comfy Cloud**.
 
-Cada compilación es un mosaico. El mosaico muestra el estado de la compilación, como **Running** , **Starting…** , **Auto start** o **Error**. Mantén el puntero sobre un mosaico para ver qué hace un clic: **Click to start** , **Click to open** o **Click to view logs**. Cuando no tienes compilaciones, la página muestra **No builds yet** e **Install ComfyUI on this computer, or run it on Comfy Cloud.** La **barra lateral** también enumera cada compilación debajo de **Builds** : ![Parte superior de la barra lateral de Comfy Desktop con Home, Apps y Assets, y la lista Builds con una compilación de ComfyUI marcada con un punto verde, y Comfy Cloud](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=812941a7dc8597b4971afd9166f74dba)
+En la parte superior de la página:
+
+  * **Nueva compilación** : inicia una compilación nueva. Haz clic en la flecha que está a su lado (**Más opciones de compilación**) para **Agregar compilación existente** y **Cargar instantánea**.
+  * **Dónde se ejecuta** : filtra la lista. **Todos** y **Este equipo** siempre están ahí. **Cloud** y **Remoto** aparecen cuando tienes una compilación de ese tipo.
+  * **Ordenar** : ordena las compilaciones por **Última vez usado** o **Nombre**. Las compilaciones que se están instalando permanecen arriba.
+  * **Buscar compilaciones** : busca una compilación por su nombre. Si no hay coincidencias, haz clic en **Borrar filtros**.
+
+Cada compilación es un mosaico. Un mosaico muestra el estado de la compilación, como **En ejecución** , **Iniciando…** , **Inicio automático** o **Error**. Mantén el puntero sobre un mosaico para ver qué hace un clic: **Haz clic para iniciar** , **Haz clic para abrir** o **Haz clic para ver los registros**. Cuando no tienes compilaciones, la página muestra **Aún no hay compilaciones** e **Instala ComfyUI en este equipo o ejecútalo en Comfy Cloud.** La **barra lateral** también enumera cada compilación debajo de **Compilaciones** : ![Página Builds de Comfy Desktop, numerada: 1 Create, 2 Inicio, 3 Plantillas, 4 Aplicaciones, 5 Recents bajo el encabezado MY WORK, 6 Recursos, 7 Compilaciones, 8 la compilación de ComfyUI, 9 Comfy Cloud, con las tarjetas de compilación de ComfyUI y Comfy Cloud a la derecha](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=c4d72a91b5405ad079bab43928b37168)
+
+  1. **Create** : abre ComfyUI en el build indicado en su tooltip.
+  2. **Inicio** : la página que abre Comfy Desktop.
+  3. **Plantillas** : el catálogo de plantillas de Comfy.
+  4. **Aplicaciones** : las herramientas listas para usar.
+  5. **Recents** : los flujos de trabajo que guardaste y las aplicaciones que ejecutaste.
+  6. **Recursos** : lo que generaron tus compilaciones y Comfy Cloud.
+  7. **Compilaciones** : todas tus compilaciones.
+  8. **ComfyUI** : la compilación local instalada en este equipo.
+  9. **Comfy Cloud** : tus compilaciones en Comfy Cloud.
+
 
   * Un indicador giratorio y un porcentaje significan que la compilación se está instalando.
-  * Un punto verde significa que la compilación se está ejecutando.
+  * Un punto verde significa que la compilación está en ejecución.
   * Un punto rojo significa que la compilación falló o no se inició. Mantén el puntero sobre la compilación para leer el motivo.
   * Haz clic en una compilación para abrir su página de compilación.
   * Haz clic derecho en una compilación para abrir su menú de acciones rápidas.
 
-Para **Home** y el resto de la **barra lateral** , consulta [Conocer Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/overview).
+Para ver **Inicio** y el resto de la **barra lateral** , consulta [Cómo moverte por Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/overview).
 
 ### Acciones rápidas desde la lista de compilaciones
 
-Haz clic derecho en una compilación de la **barra lateral** , o en su mosaico de la página **Builds** o en su tarjeta de **Home** , para abrir un menú corto de acciones. En un mosaico o una tarjeta también puedes mantener el puntero sobre él hasta que aparezca el botón **⋯** a su derecha y luego hacer clic en él. ![Menú de acciones rápidas abierto sobre la compilación de ComfyUI en la barra lateral, con Start, Turn off auto start, Manage, Duplicate, Show in Finder, Export snapshot, Restore snapshot y Uninstall](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=3e2b44ac451b045246247b7d145d3c6c) El menú muestra solo las acciones que se aplican a la compilación en ese momento:
+Haz clic derecho en una compilación de la **barra lateral** , o haz clic derecho en su mosaico de la página **Compilaciones** o en su tarjeta de **Inicio** , para abrir un menú corto de acciones. También puedes mantener el puntero sobre un mosaico o una tarjeta hasta que aparezca el botón **⋯** a su derecha y luego hacer clic en él. ![Menú de acciones rápidas abierto sobre la compilación de ComfyUI, numerado del 1 al 11: 1 Iniciar, 2 Inicio automático, 3 Administrar, 4 Actualizar, 5 Renombrar, 6 Duplicar, 7 Mostrar en Finder, 8 Exportar instantánea, 9 Restaurar instantánea, 10 Olvidar, 11 Desinstalar](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=281e08beb9adefd04e157732126ebaba) El menú muestra solo las acciones que se aplican a la compilación en este momento. Los números de la captura de pantalla siguen el menú de esa compilación: 1 Iniciar, 2 Inicio automático, 3 Administrar, 4 Actualizar, 5 Renombrar, 6 Duplicar, 7 Mostrar en Finder, 8 Exportar instantánea, 9 Restaurar instantánea, 10 Olvidar, 11 Desinstalar.
 
-  * **Start** , o **View logs** , **Restart** y **Stop** mientras la compilación se ejecuta. Mientras se instala o se inicia, **View logs** y **Cancel**. Después de un fallo, **View error**.
-  * **Auto start** o **Turn off auto start**. Consulta Iniciar una compilación al abrir Comfy Desktop.
-  * **Manage** , que abre la página de la compilación.
-  * **Update** , cuando hay una actualización disponible, y **Migrate to Standalone** , cuando la compilación puede pasar a una compilación Standalone. Consulta [Migrar más adelante](https://docs.comfy.org/es/installation/desktop/usage/migrate#migrar-m%C3%A1s-tarde).
-  * **Duplicate** , y **Show in Finder** , **Show in Explorer** o **Show in folder**.
-  * **Export snapshot** y **Restore snapshot**. Consulta Instantáneas.
-  * **Upload build** , cuando has iniciado sesión en un espacio de trabajo. Consulta [Compilaciones de equipo](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds).
-  * **Uninstall**. Consulta Eliminar una compilación.
+  1. **Iniciar** , o **Ver registros** , **Reiniciar** y **Detener** mientras la compilación está en ejecución. Mientras se instala o se inicia, **Ver registros** y **Cancelar**. Después de un bloqueo, **Ver error**.
+  2. **Inicio automático** o **Desactivar inicio automático**. Consulta Iniciar una compilación cuando se abre Comfy Desktop.
+  3. **Administrar** , que abre la página de la compilación.
+  4. **Actualizar** , cuando hay una actualización disponible, o **Migrar a Standalone** , cuando la compilación puede pasar a una compilación Standalone. Consulta [Migrar más tarde](https://docs.comfy.org/es/installation/desktop/usage/migrate#migrar-m%C3%A1s-tarde).
+  5. **Renombrar** , que abre la página de la compilación con el nombre listo para editar.
+  6. **Duplicar**.
+  7. **Mostrar en Finder** , **Mostrar en Explorer** o **Mostrar en la carpeta**.
+  8. **Exportar instantánea**. Consulta [Instantáneas](https://docs.comfy.org/es/installation/desktop/usage/build-snapshots#guardar-y-restaurar-instant%C3%A1neas).
+  9. **Restaurar instantánea**. Consulta [Instantáneas](https://docs.comfy.org/es/installation/desktop/usage/build-snapshots#guardar-y-restaurar-instant%C3%A1neas).
+  10. **Olvidar** , que quita la compilación de Comfy Desktop y conserva su carpeta. Consulta [Eliminar una compilación](https://docs.comfy.org/es/installation/desktop/usage/build-duplicate-and-remove#eliminar-una-compilaci%C3%B3n).
+  11. **Desinstalar**. Consulta [Eliminar una compilación](https://docs.comfy.org/es/installation/desktop/usage/build-duplicate-and-remove#eliminar-una-compilaci%C3%B3n).
 
-**Auto start** , **Restart** , **View logs** y **Upload build** solo están en este menú. Todo lo demás también está en la página de la compilación. Cuando un elemento está atenuado, mantén el puntero sobre él para leer el motivo, como **Stop the running build first.**
+Cuando has iniciado sesión en un espacio de trabajo, **Deploy to Cloud** también aparece, después de **Restaurar instantánea**. Consulta [Compilaciones de equipo](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds). **Inicio automático** , **Reiniciar** y **Ver registros** solo aparecen en este menú. Todo lo demás, **Deploy to Cloud** incluido, también está en la página de la compilación. Cuando un elemento está atenuado, mantén el puntero sobre él para leer el motivo, como **Detén primero la compilación en ejecución.**
 
 ## Instalar una compilación nueva
 
-Una compilación nueva es el ComfyUI que Comfy Desktop instala por ti: un lanzamiento oficial como compilación **Standalone** , o una Developer Platform Build del espacio de trabajo de tu equipo. El diálogo **New build** elige la configuración para este equipo. La instalación descarga ComfyUI y prepara su entorno de Python, así que revisa el resumen antes de hacer clic en **Install**.
+Una compilación nueva es una instalación de ComfyUI que Comfy Desktop hace por ti: una versión oficial como compilación **Standalone** , o una Developer Platform Build del espacio de trabajo de tu equipo. El diálogo **New build** selecciona la configuración para esta computadora. La instalación descarga ComfyUI y configura su entorno de Python, así que revisa el resumen antes de hacer clic en **Install**.
 
 1
 
@@ -118,53 +118,55 @@ Abrir el diálogo New build
 
 Abre el diálogo de una de estas formas:
 
-  * En la **barra lateral** , mantén el puntero sobre **Builds** y luego haz clic en el botón más (**+**) (**New build**).
+  * En la **barra lateral** , mantén el puntero sobre **Builds** y luego haz clic en el botón de signo más (**+**) (**New build**).
   * En la página **Builds** , haz clic en **New build**.
-  * En **Home** , haz clic en el mosaico **New build** , cuando **Home** lo muestra.
+  * En **Home** , haz clic en la tarjeta **New build** , cuando **Home** la muestra.
 
-El diálogo **New build** se abre con el texto principal **Set up a fresh ComfyUI install.**
+El diálogo **New build** se abre con el mensaje principal **Set up a fresh ComfyUI install.**
 
 2
 
 Revisar el resumen
 
-Cuando has iniciado sesión y tu espacio de trabajo tiene compilaciones, el diálogo se abre en **Your team’s builds**. Su fila **Release** las enumera, con el marcador de posición **Select a build**. Para instalar un lanzamiento oficial en su lugar, establece **Source** en **Official release** en el siguiente paso.Para un lanzamiento oficial, el diálogo muestra lo que instala:![Diálogo New build con Set up a fresh ComfyUI install., el cuadro Name que muestra ComfyUI \(1\), la tarjeta Detected para un Apple M5 Pro con 24 GB de memoria y su botón Change, las filas Release, Version, Hardware y Location, y el botón Install](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-new-build.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=1ac57615b08ea555d7a7990a547af4e5)
+Cuando hayas iniciado sesión y tu espacio de trabajo tenga compilaciones, el diálogo se abre en **Your team’s builds**. Su fila **Release** las enumera, con el marcador de posición **Select a build**. Para instalar una versión oficial en su lugar, selecciona **Official release** en **Source** en el siguiente paso.Para una versión oficial, el diálogo muestra lo que instala:![Diálogo New build, numerado 1-7: 1 el cuadro Name con ComfyUI \(1\), 2 la tarjeta Detected con un Apple M4, 24 GB de memoria y Change, 3 Hardware, 4 Version, 5 Location, 6 Custom nodes, 7 Install](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-new-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=5931dfd2029dad2a2522f5d4e05f9462)
 
-  * **Name** : el nombre que recibe la compilación en la **barra lateral** y en la página **Builds**. El cuadro muestra un nombre sugerido. Déjalo vacío para usar ese nombre, o escribe el tuyo.
-  * **Detected** : el equipo o la GPU que Comfy Desktop encontró, con su memoria en GB. Haz clic en **Change** junto a ella para cambiar la configuración.
-  * **Release** : **Stable** para lanzamientos probados, o **Latest on GitHub**.
-  * **Hardware** : el tipo de GPU para el que se crea la compilación, como **NVIDIA** , **AMD** , **Intel Arc (XPU)** , **Apple Silicon (MPS)** o **CPU**. Su nota dice: 
-    * **Detected** : el tipo de GPU coincide con la GPU que Comfy Desktop encontró.
-    * **No GPU acceleration** : la compilación es para **CPU**.
-    * **Not supported** : este equipo no admite el tipo de GPU seleccionado.
-  * **Version** : la versión de ComfyUI que se instala, con su lanzamiento, como **Stable**.
-  * **Location** : la carpeta en la que se instala la compilación, con el espacio libre de esa unidad y el espacio que necesita la instalación. Haz clic en **Browse** para elegir otra carpeta.
+  1. **Name** : el nombre que recibe la compilación en la **barra lateral** y en la página **Builds**. El cuadro muestra un nombre sugerido. Déjalo vacío para usar ese nombre, o escribe el tuyo.
+  2. **Detected** : la computadora o GPU que encontró Comfy Desktop, con su memoria en GB. Haz clic en **Change** junto a esa tarjeta para cambiar la configuración.
+  3. **Hardware** : el tipo de GPU para el que se crea la compilación, como **NVIDIA** , **AMD** , **Intel Arc (XPU)** , **Apple Silicon (MPS)** o **CPU**. Su nota dice: 
+     * **Detected** : el tipo de GPU coincide con la GPU que encontró Comfy Desktop.
+     * **No GPU acceleration** : la compilación es para **CPU**.
+     * **Not supported** : esta computadora no admite el tipo de GPU seleccionado.
+  4. **Version** : la versión de ComfyUI que se instala y su tipo de versión. **Stable** instala versiones probadas, y **Latest on GitHub** instala los commits más recientes de la rama master.
+  5. **Location** : la carpeta en la que se instala la compilación, con el espacio libre de esa unidad y el espacio que necesita la instalación. Haz clic en **Browse** para elegir otra carpeta.
+  6. **Custom nodes** : nodos personalizados adicionales que se instalan justo después de ComfyUI. Muestra **None** hasta que elijas alguno. Haz clic en **Add** para elegir de una lista corta de paquetes populares, buscar más o pegar un enlace a un repositorio de GitHub. Un nodo personalizado que no se pueda instalar no detiene la compilación.
+  7. **Install** : instala ComfyUI con la configuración mostrada.
 
-Cuando la nota de **Hardware** dice **Detected** y **Location** muestra espacio libre sin ninguna advertencia debajo, la configuración encaja en este equipo.
+Cuando la nota de **Hardware** indica **Detected** y **Location** muestra espacio libre sin ninguna advertencia debajo, la configuración es adecuada para esta computadora.
 
 3
 
 Cambiar la configuración (opcional)
 
-Haz clic en **Change** para abrir **Change setup**. Dice **Everything here is already set to what fits this computer.**![Hoja Change setup con How to start establecido en Install a new build, Source establecido en Official release, Release establecido en Stable con ComfyUI v0.46.2, Location con espacio libre y Browse, Hardware establecido en Apple Silicon \(MPS\), y los botones Discard y Save changes](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=aa0c463af699488286994e140c6ab469)
+Haz clic en **Change** para abrir **Change setup**. Muestra el mensaje **Everything here is already set to what fits this computer.**![Hoja Change setup, numerada: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=282741fa317a23faa37d3974f4af4c11)
 
-  * **How to start** : mantén **Install a new build**.
-  * **Source** : **Official release** instala ComfyUI. **Your team’s builds** instala una Developer Platform Build de tu espacio de trabajo. Consulta [Compilaciones de equipo](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds).
-  * **Release** : **Stable** instala lanzamientos probados. Elige la versión en la lista junto a **Stable**. **Latest on GitHub** instala los commits más recientes de la rama master.
-  * **Location** : la carpeta de instalación. Elige una carpeta que no esté dentro de la carpeta de Comfy Desktop, OneDrive, una carpeta compartida de modelos, entrada o salida, ni otra compilación. Haz clic en **Browse** para elegir otra carpeta.
-  * **Hardware** : el tipo de GPU para el que se crea la compilación. Cada opción enumera su versión de ComfyUI, su versión de Python y el tamaño de la descarga.
+  1. **How to start** : mantén **Install a new build**.
+  2. **Source** : **Official release** instala ComfyUI. **Your team’s builds** instala una Developer Platform Build de tu espacio de trabajo. Consulta [Compilaciones del equipo](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds).
+  3. **Release** : **Stable** instala versiones probadas. Elige la versión en la lista junto a **Stable**. **Latest on GitHub** instala los commits más recientes de la rama master.
+  4. **Location** : la carpeta de instalación. Elige una carpeta que no esté dentro de la carpeta de Comfy Desktop, de OneDrive, de una carpeta compartida de modelos, entrada o salida, ni de otra compilación. Haz clic en **Browse** para elegir otra carpeta.
+  5. **Hardware** : el tipo de GPU para el que se crea la compilación. Cada opción indica su versión de ComfyUI, versión de Python y tamaño de descarga.
+  6. **Save changes** : aplica la configuración y vuelve al resumen. **Discard** descarta los cambios.
 
-Haz clic en **Save changes** para volver al resumen, o en **Discard** para descartar tus cambios.
+
 
 4
 
 Hacer clic en Install
 
-Haz clic en **Install**. Antes de que comience la instalación, Comfy Desktop puede detenerte:
+Haz clic en **Install**. Antes de que empiece la instalación, Comfy Desktop puede detenerte:
 
-  * **Location** muestra un problema debajo e **Install** permanece atenuado cuando la carpeta no puede contener una compilación. Haz clic en **Browse** y elige otra carpeta.
+  * **Location** muestra un problema debajo e **Install** permanece atenuado cuando la carpeta no puede alojar una compilación. Haz clic en **Browse** y elige otra carpeta.
   * **Low disk space** se abre cuando la unidad tiene menos espacio libre del que necesita la instalación, o menos de 1 GB. Haz clic en **Continue anyway** para instalar, o cierra el diálogo y elige otra carpeta.
-  * **Update NVIDIA driver** se abre para una compilación **NVIDIA** cuando tu controlador es anterior a la versión 580. Muestra la versión de tu controlador y el mínimo recomendado. Haz clic en **Continue anyway** para instalar con tu controlador actual, o actualiza el controlador primero.
+  * **Update NVIDIA driver** aparece para una compilación **NVIDIA** en Windows cuando tu controlador es anterior al mínimo que necesita ComfyUI (actualmente 527.41). El aviso dice **Update your NVIDIA driver to use your RTX 4090** (o **your GPU**), muestra tu versión del controlador y el mínimo, y ofrece **Download driver** , que abre la página de controladores de NVIDIA, y **Check again**. Hasta que el controlador supere la comprobación, **Install** no está disponible salvo que elijas **Install for CPU instead** , que cambia la configuración a la compilación de CPU y funciona mucho más despacio.
 
 
 
@@ -172,7 +174,7 @@ Haz clic en **Install**. Antes de que comience la instalación, Comfy Desktop pu
 
 Seguir la instalación
 
-Comfy Desktop vuelve a **Home** y la instalación se ejecuta en segundo plano. La compilación muestra **Installing ComfyUI** y el porcentaje en **Home** y en la página **Builds** , y un indicador giratorio y el porcentaje en la **barra lateral**.Para ver cada paso, haz clic en el mosaico de la compilación o selecciona **View logs** en el menú de acciones rápidas. El diálogo **Installing ComfyUI** enumera los pasos:
+Comfy Desktop vuelve a **Home** y la instalación se ejecuta en segundo plano. La compilación muestra **Installing ComfyUI** y el porcentaje en **Home** y en la página **Builds** , y un indicador giratorio y el porcentaje en la **barra lateral**.Para ver cada paso, haz clic en la tarjeta de la compilación o selecciona **View logs** en el menú de acciones rápidas. El diálogo **Installing ComfyUI** enumera los pasos:
 
   1. **Download**
   2. **Extract**
@@ -186,461 +188,125 @@ Haz clic en **View logs** en el diálogo para ver la salida de la instalación.P
 
 La instalación se detiene y Comfy Desktop elimina los archivos que descargó.
 
-Cuando la instalación termina, el indicador giratorio de la **barra lateral** desaparece y la compilación muestra su icono de laptop. Para **Auto start** , consulta Iniciar una compilación al abrir Comfy Desktop. Si la instalación falla, consulta Solucionar una compilación que falla.
+Cuando termina la instalación, el indicador giratorio de la **barra lateral** desaparece y la compilación muestra su ícono de laptop. Para **Auto start** , consulta Iniciar una compilación cuando se abre Comfy Desktop. Si la instalación falla, consulta [Solucionar una compilación que falla](https://docs.comfy.org/es/installation/desktop/usage/build-troubleshooting#corregir-un-build-que-falla).
 
-## Agregar un ComfyUI que ya tengas
+## Agregar un ComfyUI que ya tienes
 
-Si configuraste ComfyUI por tu cuenta, desde un clon de Git o una descarga portátil, puedes agregarlo a Comfy Desktop. Comfy Desktop lo ejecuta desde su carpeta y no mueve ni copia sus archivos.
+Si configuraste ComfyUI por tu cuenta, desde un clon de Git o una descarga portátil, puedes agregarlo a Comfy Desktop. Comfy Desktop lo ejecuta desde su carpeta y no mueve ni copia sus archivos. ![Hoja Change setup para una compilación existente, numerada: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=d6d5d3dc837a7bc9249daa81667a48e3)
 
-  1. En la página **Builds** , haz clic en la flecha junto a **New build** (**More build options**) y luego selecciona **Add existing build**. También puedes abrir **New build** , hacer clic en **Change** , establecer **How to start** en **Use an existing build** y establecer **Where it is** en **On this computer**. La hoja muestra **Point Desktop at the ComfyUI you already have.** ![Hoja Change setup para una compilación existente: How to start establecido en Use an existing build, Where it is establecido en On this computer, Install location con Browse, Name, Detected type mostrando Browse to a directory first, y los botones Discard y Add build](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=fea862acb6914ab2fa69d9ee039524f2)
+  1. **How to start** : **Use an existing build**.
+  2. **Where it is** : **On this computer**.
+  3. **Install location** : la carpeta que contiene ComfyUI. Haz clic en **Browse** para elegirla.
+  4. **Name** : el nombre que recibe la compilación en la **barra lateral** y en la página **Builds**.
+  5. **Detected type** : lo que Comfy Desktop encontró en esa carpeta. Muestra **Browse to a directory first** hasta que elijas una carpeta.
+  6. **Add build** : agrega la compilación y cierra la hoja.
+
+Para agregar la compilación:
+
+  1. En la página **Builds** , haz clic en la flecha junto a **New build** (**More build options**) y luego selecciona **Add existing build**. También puedes abrir **New build** , hacer clic en **Change** , establecer **How to start** en **Use an existing build** y establecer **Where it is** en **On this computer**. La hoja muestra **Point Desktop at the ComfyUI you already have.**
   2. Junto a **Install location** , haz clic en **Browse** y luego selecciona la carpeta de ComfyUI.
-  3. Revisa **Detected type**. Muestra **Standalone** , **Portable** , **Git clone** o **Legacy Desktop**. Si muestra **Legacy Desktop** , detente y cierra el diálogo: agregarlo aquí impide que Comfy Desktop lo migre. En su lugar, sigue [Migrar desde Legacy Desktop](https://docs.comfy.org/es/installation/desktop/usage/migrate). Si muestra **No known install detected** , selecciona la carpeta que contiene ComfyUI en sí, no una carpeta superior.
+  3. Verifica **Detected type**. Muestra **Standalone** , **Portable** , **Git clone** o **Legacy Desktop**. Si muestra **Legacy Desktop** , detente y cierra el diálogo: agregarlo aquí evita que Comfy Desktop lo migre. En su lugar, sigue [Migrar desde Legacy Desktop](https://docs.comfy.org/es/installation/desktop/usage/migrate). Si muestra **No known install detected** , selecciona la carpeta que contiene ComfyUI en sí, no una carpeta por encima de ella.
   4. En **Name** , conserva el nombre sugerido o escribe el tuyo.
-  5. Para un **Git clone** , revisa **Version** , **Repository** y **Branch**. **Virtual environment** muestra la carpeta `.venv`, `venv`, `.env` o `env` que encontró Comfy Desktop. Haz clic en **Browse** junto a ella para elegir otra.
+  5. Para un **Git clone** , verifica **Version** , **Repository** y **Branch**. **Virtual environment** muestra la carpeta `.venv`, `venv`, `.env` o `env` que encontró Comfy Desktop. Haz clic en **Browse** junto a ella para elegir otra.
   6. Haz clic en **Add build**.
 
-La compilación aparece en la **barra lateral** y en la página **Builds**. Si otra compilación tiene el nombre que escribiste, **Name** muestra **A build named ”…” already exists. Please choose a different name.** Para crear una compilación a partir de un archivo de instantánea, selecciona **Load snapshot** en **More build options**. Consulta Crear una compilación a partir de un archivo de instantánea.
+La compilación aparece en la **barra lateral** y en la página **Builds**. Si otra compilación tiene el nombre que escribiste, **Name** muestra **A build named ”…” already exists. Please choose a different name.** Para crear una compilación desde un archivo de instantánea, selecciona **Load snapshot** en **More build options**. Consulta [Crear una compilación desde un archivo de instantánea](https://docs.comfy.org/es/installation/desktop/usage/build-snapshots#crear-una-compilaci%C3%B3n-desde-un-archivo-de-instant%C3%A1nea).
 
-## Conectarse a un servidor de ComfyUI
+## Conectar con un servidor de ComfyUI
 
-Una compilación remota abre un servidor de ComfyUI que se ejecuta en otra máquina, como un servidor con GPU en tu red. Necesitas la URL del servidor.
+Una compilación remota abre un servidor de ComfyUI que se ejecuta en otra máquina, como un servidor GPU en tu red. Necesitas la URL del servidor. ![Hoja Change setup para una compilación remota, numerada: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=2b97eb96c76c5858beda31c77c209991)
 
-  1. Abre el diálogo **New build** , como en Instalar una compilación nueva, y luego haz clic en **Change**.
+  1. **How to start** : **Use an existing build**.
+  2. **Name** : el nombre de la compilación.
+  3. **Where it is** : **On a server**.
+  4. **ComfyUI URL** : la dirección del servidor.
+  5. **Connect** : conecta la compilación y cierra la hoja.
+
+Para conectar:
+
+  1. Abre el diálogo **New build** , como en Install a new build, y luego haz clic en **Change**.
   2. Establece **How to start** en **Use an existing build**.
-  3. Establece **Where it is** en **On a server**. ![Hoja Change setup para una compilación remota: How to start establecido en Use an existing build, Name, Where it is establecido en On a server, ComfyUI URL con http://localhost:8188, y los botones Discard y Connect](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=3eaa2ad8a8c8a01ace03ed4969618ea2)
-  4. En **Name** , conserva el nombre sugerido o escribe el tuyo.
-  5. En **ComfyUI URL** , escribe la dirección del servidor. El cuadro muestra `http://localhost:8188` como ejemplo.
+  3. Establece **Where it is** en **On a server**.
+  4. En **Name** , mantén el nombre sugerido o escribe el tuyo.
+  5. En **ComfyUI URL** , escribe la dirección del servidor. El campo muestra `http://localhost:8188` como ejemplo.
   6. Haz clic en **Connect**.
 
-La compilación aparece en la **barra lateral** y en la página **Builds** , y el filtro **Where it runs** incluye **Remote**. Si la dirección no es una URL, el diálogo muestra **Enter a valid URL (e.g.<http://localhost:8188>).** Para cambiar la dirección más adelante, consulta Cambiar la URL de una compilación remota.
+La compilación aparece en la **barra lateral** y en la página **Builds** , y el filtro **Where it runs** incluye **Remote**. Si la dirección no es una URL, el diálogo muestra **Enter a valid URL (e.g.<http://localhost:8188>).** Para cambiar la dirección más tarde, consulta [Change a remote build’s URL](https://docs.comfy.org/es/installation/desktop/usage/build-management#cambiar-la-url-de-una-build-remota).
 
-## Iniciar, detener y reiniciar una compilación
+## Iniciar, detener y reiniciar una build
 
-Para iniciar una compilación y abrir ComfyUI, consulta [Abrir ComfyUI](https://docs.comfy.org/es/installation/desktop/overview#abrir-comfyui). Una compilación de Comfy Cloud se abre con **Open Cloud** en su página, y una compilación remota con **Open remote**.
+Para iniciar una instancia y abrir ComfyUI, consulta [Abrir ComfyUI](https://docs.comfy.org/es/installation/desktop/install#abrir-comfyui). Una instancia de Comfy Cloud se abre con **Open Cloud** en su página, y una instancia remota con **Open remote**.
 
-### Ejecutar más de una compilación
+### Ejecutar más de una build
 
-Cuando inicias una compilación en este equipo mientras otra se está ejecutando o iniciando, Comfy Desktop abre **A build is already running**. En **Will be stopped** se enumeran las compilaciones que detendría.
+Cuando inicias una instancia en esta computadora mientras otra se está ejecutando o iniciando, Comfy Desktop abre **A build is already running**. En **Will be stopped** , enumera las instancias que detendría.
 
-**Close and start** detiene las compilaciones enumeradas y pierde todo el trabajo sin guardar que haya en ellas. Guarda tus flujos de trabajo primero.
+**Close and start** detiene las instancias enumeradas y pierde cualquier trabajo sin guardar que haya en ellas. Guarda tus flujos de trabajo primero.
 
-  * **Close and start** : detiene las compilaciones enumeradas y luego inicia la que elegiste.
-  * **Run all** : inicia la compilación y mantiene las demás en ejecución.
+  * **Close and start** : detiene las instancias enumeradas y luego inicia la que elegiste.
+  * **Run all** : inicia la instancia y mantiene las demás en ejecución.
 
-Cierra el diálogo para cancelar el inicio. Para dejar de ver este diálogo, abre **Desktop settings** desde la **barra lateral** y, en **Preferences** , desactiva **Warn before running multiple builds**.
+Cierra el diálogo para cancelar el inicio. Para dejar de ver este diálogo, abre **Configuraciones** desde la **barra lateral** y, en **Preferences** , desactiva **Warn before running multiple builds**.
 
 ### Detener o reiniciar
 
-Detén una compilación antes de desinstalarla. Reiníciala para aplicar cambios a sus argumentos de inicio.
+Detén una instancia antes de desinstalarla. Reiníciala para aplicar cambios a sus argumentos de inicio.
 
-Detener o reiniciar una compilación pierde todo el trabajo sin guardar en ComfyUI. Guarda tu flujo de trabajo primero.
+Detener o reiniciar una instancia pierde cualquier trabajo sin guardar en ComfyUI. Guarda tu flujo de trabajo primero.
 
-Para detener una compilación en ejecución:
+Para detener una instancia en ejecución:
 
-  1. En la página de la compilación, haz clic en **More** (**⋯**) y luego selecciona **Stop**. También puedes seleccionar **Stop** en las acciones rápidas.
+  1. En la página de la instancia, haz clic en **More** (**⋯**) y luego selecciona **Stop**. También puedes seleccionar **Stop** en las acciones rápidas.
   2. En **Stop ComfyUI** , haz clic en **Stop**.
 
-ComfyUI se detiene y su ventana se cierra. Para reiniciar una compilación en ejecución:
+ComfyUI se detiene y su ventana se cierra. Para reiniciar una instancia en ejecución:
 
   1. En las acciones rápidas, selecciona **Restart**.
   2. En **Restart ComfyUI** , haz clic en **Restart**.
 
-El mosaico muestra **Starting…** y luego **Running**. Reiniciar nunca abre **A build is already running**.
+La tarjeta muestra **Starting…** y luego **Running**. Reiniciar nunca abre **A build is already running**.
 
-## Iniciar una compilación al abrir Comfy Desktop
+## Iniciar una compilación cuando se abre Comfy Desktop
 
-**Auto start** inicia una compilación cada vez que abres Comfy Desktop. Solo una compilación a la vez tiene **Auto start**.
+**Auto start** inicia una compilación cada vez que se abre Comfy Desktop. Solo una compilación a la vez puede tener **Auto start**.
 
-  * En el menú de acciones rápidas de una compilación de este equipo o de una compilación remota, selecciona **Auto start**.
+  * En el menú de acciones rápidas de una compilación en esta computadora o de una compilación remota, selecciona **Auto start**.
 
-El mosaico de la compilación muestra **Auto start**. Si otra compilación tenía **Auto start** , esa compilación lo pierde. Para desactivarlo, selecciona **Turn off auto start** en el mismo menú. Cuando instalas tu primera compilación en este equipo y ninguna otra compilación tiene **Auto start** , la nueva compilación lo obtiene. Si esa compilación no se inicia la primera vez, Comfy Desktop desactiva su **Auto start**.
+La tarjeta de la compilación muestra **Auto start**. Si otra compilación tenía **Auto start** , esa compilación lo pierde. Para desactivarlo, selecciona **Turn off auto start** en el mismo menú. Cuando instalas tu primera compilación en esta computadora y ninguna otra compilación tiene **Auto start** , la nueva compilación lo recibe. Si esa compilación no se inicia la primera vez, Comfy Desktop desactiva su **Auto start**.
 
-## Administrar compilaciones
+## Administrar builds
 
-Cada compilación tiene su propia página. Es donde administras una compilación: la inicias, actualizas ComfyUI, cambias PyTorch, eliges sus carpetas, estableces argumentos de inicio y la renombras, copias o eliminas. Ábrela de una de estas formas:
+La página de un build tiene una pestaña para cada tipo de ajuste. Elige la parte que necesitas:
 
-  * En la **barra lateral** , haz clic en la compilación dentro de **Builds**.
-  * En las acciones rápidas, selecciona **Manage**.
+## Administrar build
 
-![Página de compilación de una compilación Standalone llamada ComfyUI: la línea de metadatos This computer, Standalone, v0.46.2, los botones Start y More arriba a la derecha, las pestañas Overview, Folders, Startup arguments, Snapshots y Terminal, y la tarjeta ComfyUI que dice Up to date con Check for updates junto a los mosaicos PyTorch, On disk, Python y Location](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-manage-build.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=d8faddc485ef2a56118415239aceeb61) El encabezado te dice qué es la compilación y si se ejecuta. De izquierda a derecha:
+Abre la página del build, usa el menú Más y actualiza ComfyUI, PyTorch o la URL de un build remoto.
 
-  * **Name** : haz clic en él, o en el lápiz (**Edit build name**), para renombrar la compilación. Escribe el nombre nuevo y presiona `Enter`, o presiona `Esc` para conservar el anterior. Puedes renombrar compilaciones Standalone, Portable, git y remotas, pero no las de Comfy Cloud ni las de Legacy Desktop. Cada compilación necesita un nombre que no use ninguna otra.
-  * **Chip de estado** : **Running** , **Starting…** o **Stopping…** , o una etiqueta de fallo cuando la compilación se cayó o no se inició. Haz clic en una etiqueta de fallo para ver el error.
-  * **Línea de metadatos** : dónde se ejecuta la compilación (**This computer** , **Cloud** o **Remote**), su tipo y su versión, separados por puntos.
-  * **Botón principal** : **Start** cuando una compilación local está detenida, **Open** mientras se ejecuta, **Open Cloud** para Comfy Cloud y **Open remote** para una compilación remota.
-  * **More** (**⋯**): acciones para toda la compilación. Consulta Usar el menú More.
+## Carpetas
 
-Debajo del encabezado, cada pestaña contiene un tipo de configuración. Una pestaña aparece solo cuando la compilación tiene configuraciones para ella:
+Elige las carpetas de modelos, entrada y salida que usa un build.
 
-Compilación| Pestañas  
----|---  
-Standalone| **Overview** , **Folders** , **Startup arguments** , **Snapshots** , **Terminal**  
-Remote| **Overview** , **Startup arguments**  
-Comfy Cloud| **Overview** , **Storage**  
-  
-Otras compilaciones locales, como las Portable y las de git, muestran las pestañas para las que tienen configuraciones, además de **Terminal**. Cada pestaña tiene su propia sección en esta página:
+## Argumentos de inicio
 
-Pestaña| Qué haces ahí| Sección  
----|---|---  
-**Overview**|  Ver qué ejecuta la compilación, actualizar ComfyUI, cambiar el canal de actualización, cambiar PyTorch, cambiar la URL de una compilación remota| Actualizar ComfyUI  
-**Folders**|  Elegir las carpetas de modelos, entrada y salida| Elegir qué carpetas usa la compilación  
-**Startup arguments**|  Establecer indicadores, la política de ComfyUI Manager, la ventana, el puerto y las variables de entorno| Establecer argumentos de inicio  
-**Snapshots**|  Guardar y restaurar la configuración de la compilación| Guardar y restaurar instantáneas  
-**Terminal**|  Ejecutar comandos en el entorno de Python de la compilación| Ejecutar comandos en la terminal  
-**Storage** (Comfy Cloud)| Caché del navegador y descargas de salida| Establecer opciones de salida  
-  
-### Usar el menú More
+Define flags, la política de ComfyUI Manager, la ventana, el puerto y las variables de entorno.
 
-El botón **More** (**⋯**) junto a **Start** o **Open** contiene acciones para toda la compilación. En una compilación Standalone, muestra:
+## Instantáneas
 
-  * **Stop** , mientras la compilación se ejecuta.
-  * **Rename** , que selecciona el nombre en el encabezado.
-  * **Duplicate**. Consulta Duplicar una compilación.
-  * **Show in Finder** , **Show in Explorer** o **Show in folder** , según tu sistema operativo.
-  * **Export snapshot**. Consulta Instantáneas.
-  * **Forget** y **Uninstall**. Consulta Eliminar una compilación.
+Guarda, restaura, exporta e importa la versión de ComfyUI, los nodos personalizados y los paquetes de un build.
 
-En una compilación remota, muestra **Rename** y **Forget** , además de **Stop** mientras se ejecuta. En una compilación de Comfy Cloud, el botón **More** aparece atenuado.
+## Terminal
 
-### Actualizar ComfyUI
+Ejecuta comandos en el entorno de Python del build.
 
-**Overview** muestra qué ejecuta la compilación y dónde actualizarla. En una compilación Standalone, muestra una tarjeta **ComfyUI** y una fila de mosaicos:
+## Duplicar o eliminar
 
-  * **PyTorch** : la versión de PyTorch instalada, el hardware al que está destinada y un menú **Change**. Consulta Cambiar PyTorch.
-  * **On disk** : el espacio que usa la compilación, con `{size} free` debajo.
-  * **Python** : la versión de Python y el tipo de compilación.
-  * Un mosaico de detalles: la **Location** de la compilación, con botones para abrir la carpeta y para **Copy path** , y el puerto mientras la compilación se ejecuta. Una compilación copiada de otra también muestra de dónde proviene, por ejemplo **Copied from**.
+Copia un build, olvídalo o desinstálalo junto con sus archivos.
 
-En otras compilaciones, **Overview** enumera los datos de la compilación en grupos: **Build details** , **Running details** (mientras la compilación se ejecuta), **Location & storage** (solo compilaciones locales) y **Lineage** (compilaciones copiadas de otra). Actualizar lleva la compilación al ComfyUI más reciente de su canal. Un punto en la pestaña **Overview** indica que hay una actualización disponible. La fila de la parte inferior de la tarjeta **ComfyUI** muestra la situación de la compilación:
+## Corregir un build
 
-Lo que dice la fila| Significado| Botón  
----|---|---  
-**available** , con **Saves a snapshot first · Checked**|  Hay una versión más reciente en este canal.| **Update**  
-**Up to date** , con **Checked**|  La compilación tiene la versión más reciente de este canal.| **Check for updates**  
-**Not checked yet**|  Comfy Desktop no tiene información de versión para este canal.| **Check for updates**  
-  
-Para actualizar la compilación:
+Resuelve una instalación que no terminó, un cierre inesperado, un problema de carpeta o un conflicto de puerto.
 
-  1. En **Overview** , haz clic en **Update**. También puedes seleccionar **Update** en el menú de acciones rápidas.
-  2. En el diálogo **Update ComfyUI** , revisa las versiones entre las que se mueve la compilación y las **Release notes** que haya, y luego haz clic en **Update now**.
-
-Mientras la actualización se ejecuta, una tarjeta de progreso sustituye a las pestañas. Si falla, la tarjeta ofrece **Try again** y **Dismiss**. Comfy Desktop guarda una instantánea antes de actualizar. Si la actualización estropea un Nodo Personalizado, restaura esa instantánea desde la pestaña **Snapshots**. Consulta Instantáneas. Para probar una versión nueva sin tocar esta compilación, actualiza una copia:
-
-  1. Haz clic en la flecha que está junto a **Update** (**More update options**) y selecciona **Copy & update**.
-  2. Escribe un nombre para la copia y haz clic en **Copy & update**.
-
-
-
-#### Cambiar el canal de actualización
-
-El canal decide de dónde vienen las actualizaciones.
-
-Si seleccionas **Stable** en una compilación que va por delante del lanzamiento estable, la compilación retrocede y se eliminan los commits más recientes.
-
-En la tarjeta **ComfyUI** , haz clic en el nombre del canal para abrir el menú desplegable **Update channel** y selecciona uno:
-
-  * **Stable** : lanzamientos probados. Úsalo para la mayoría de las compilaciones. Las compilaciones usan este canal de forma predeterminada.
-  * **Latest on GitHub** : los commits más recientes de la rama master.
-
-Cuando seleccionas un canal en el que no está la compilación, la fila dice **Switch to** :
-
-  * Si ese canal tiene una versión más reciente, haz clic en **Update** para mover la compilación a ese canal.
-  * Si no tiene nada más reciente, haz clic en **Switch channel** para mover la compilación sin actualizarla.
-  * Si Comfy Desktop no tiene información de versión para ese canal, la fila dice **Select this channel and check for updates to see version info.** Haz clic en **Check for updates**.
-
-
-
-#### Cambiar PyTorch
-
-Cambiar PyTorch permite que la compilación use otra versión u otro backend de PyTorch, como una versión de CUDA más reciente. El menú **Change** aparece en el mosaico **PyTorch** en cuanto Comfy Desktop sabe qué versiones puede instalar para la compilación. Antes de cambiar PyTorch, asegúrate de que el disco tenga espacio libre para una copia completa del entorno de la compilación.
-
-Cambiar a una versión sin torchaudio elimina torchaudio, y los Nodos Personalizados que lo necesitan dejan de funcionar. El menú etiqueta estas versiones.
-
-  1. En **Overview** , haz clic en **Change** en el mosaico **PyTorch**.
-  2. Mantén el puntero sobre la versión que quieres.
-  3. Selecciona una de estas opciones: 
-     * **Change PyTorch** : cambia esta compilación. El diálogo **Change PyTorch** muestra el cambio y, en el caso de un paquete, su tamaño de descarga. Comfy Desktop hace una copia de seguridad del entorno actual durante el cambio y la restaura si algo falla.
-     * **Copy & change PyTorch**: hace el cambio en una copia de esta compilación y deja la original tal como está. Escribe un nombre para la copia y haz clic en **Copy & change PyTorch**.
-
-En el menú **Change** , las versiones se agrupan por backend y la versión instalada muestra **In use**. Las versiones nocturnas aparecen bajo un encabezado que termina en **Nightly (unstable)** , y las versiones nocturnas más antiguas desaparecen del menú.
-
-#### Cambiar la URL de una compilación remota
-
-Una compilación remota se conecta a un servidor de ComfyUI en una URL. Para apuntarla a otra dirección:
-
-  1. En **Overview** , dentro de **Build details** , haz clic en la **URL** o en el lápiz (**Edit connection URL**) que está junto a ella.
-  2. Escribe la nueva dirección y presiona `Enter` o haz clic en cualquier otro lugar.
-
-Si omites el esquema, Comfy Desktop usa `http://`. Si Comfy Desktop no puede leer la dirección, mantiene la anterior. Mientras la compilación está conectada, la fila muestra **Restart to apply** , y la sesión en ejecución conserva la dirección antigua hasta que reinicies.
-
-### Elegir qué carpetas usa la compilación
-
-La pestaña **Folders** de la página de la compilación define dónde encuentra sus modelos y dónde lee las entradas y guarda las salidas. Tiene tres secciones: **Models** , **Input** y **Output**. De forma predeterminada, las tres usan las carpetas compartidas de **Desktop settings**. ![Pestaña Folders de una compilación Standalone: Models con Include shared directories activado, una carpeta de modelos compartida etiquetada como Downloads y Shared, la carpeta de modelos propia de la compilación etiquetada como Build, y Add models folder; después Input y Output con Use shared input y Use shared output activados y sus carpetas compartidas](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-folders.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=10dca7b253888dd08db4d83be51c6cf1)
-
-  * **Models** : **Include shared directories** activa o desactiva las carpetas de modelos compartidas para esta compilación. La lista muestra: 
-    * Carpetas compartidas, etiquetadas como **Shared**.
-    * La carpeta de modelos propia de la compilación, etiquetada como **Build**. La compilación siempre la usa.
-    * Carpetas que agregas solo para esta compilación, con **Add models folder**.
-    * Una fila etiquetada como **YAML** cuando la compilación tiene un archivo `extra_model_paths.yaml`.
-  * **Input** : con **Use shared input** activado, la compilación lee las entradas de la carpeta de entrada compartida. Desactívalo para usar la carpeta de entrada propia de la compilación.
-  * **Output** : con **Use shared output** activado, la compilación guarda las salidas en la carpeta de salida compartida. Desactívalo para usar la carpeta de salida propia de la compilación.
-
-En la lista **Models** :
-
-  * La carpeta etiquetada como **Downloads** recibe las descargas de modelos nuevas.
-  * El menú de una carpeta contiene las acciones que permite, como **Use for model downloads** , **Change folder** o **Remove**.
-  * En una carpeta compartida, selecciona **Manage shared directories in Desktop settings** para cambiar las carpetas compartidas.
-
-Si haces clic en la fila **YAML** , se abre **Custom model paths** , una lista de solo lectura de las carpetas que agrega `extra_model_paths.yaml`. Para cambiar esas carpetas:
-
-  1. En **Custom model paths** , haz clic en **Show extra_model_paths.yaml** para encontrar el archivo.
-  2. Edita y guarda el archivo.
-  3. Haz clic en **Refresh status**.
-
-Después de un cambio, la pestaña muestra **Restart the application (or close and reopen) for these changes to take effect.**
-
-#### Configurar opciones de salida para compilaciones remotas y de Comfy Cloud
-
-La pestaña **Startup arguments** de una compilación remota y la pestaña **Storage** de una compilación de Comfy Cloud contienen estas configuraciones: ![Pestaña Storage de la compilación de Comfy Cloud: Browser cache establecida en Shared, Auto-download outputs activado y Use shared output directory activado, con Open Cloud en la esquina superior derecha](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-cloud-storage.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=74e167e3b5fd088d740bbb214ebb3b59)
-
-  * **Browser cache** : **Shared** de forma predeterminada, o **Unique to this build**.
-  * **Auto-download outputs** : activado de forma predeterminada. Descarga en este equipo las salidas de cada ejecución.
-  * **Use shared output directory** : aparece mientras **Auto-download outputs** está activado y guarda las salidas en la carpeta de salida compartida. Para elegir una carpeta para esta compilación, desactívalo.
-
-
-
-### Establecer argumentos de inicio
-
-La pestaña **Startup arguments** de la página de la compilación controla cómo se inicia ComfyUI para esta compilación: sus indicadores de línea de comandos, la política de ComfyUI Manager, la ventana y el entorno. ![Pestaña Startup arguments de una compilación Standalone en Launch settings: el campo Startup arguments con --enable-manager, una etiqueta +1 beta y el engranaje, luego Manager security level, Manager network mode, Launch mode, Browser cache, If port is busy y Environment variables con Add variable](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-startup-arguments.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=d6c33a5fe6a322c45b18d18b6224f2d0) Cada cambio se aplica la próxima vez que se inicie la compilación. Si la compilación está en ejecución cuando cambias un campo, el campo muestra **Restart to apply** y el botón del encabezado dice **Restart to apply changes**. Haz clic en él para reiniciar la compilación con la nueva configuración.
-
-#### Elegir indicadores de la lista
-
-El campo **Startup arguments** contiene los argumentos de línea de comandos que se pasan a ComfyUI, como `--listen`. Puedes escribirlos o elegirlos de una lista ordenada por categoría. Si las funciones beta agregan argumentos, una etiqueta **+N beta** junto al campo los enumera. Para ver todos los indicadores, consulta la [referencia de indicadores de inicio](https://docs.comfy.org/es/development/comfyui-server/startup-flags).
-
-  1. Haz clic en el engranaje (**Configure arguments**) junto a **Startup arguments**.
-  2. Activa o desactiva indicadores en las categorías, o edita **Raw arguments**. Ambas opciones cambian los mismos argumentos para esta compilación.
-  3. Haz clic en **Back** para volver a la pestaña.
-
-
-
-#### Controlar qué instala ComfyUI Manager
-
-Dos configuraciones deciden qué Paquetes de Nodos puede instalar ComfyUI Manager para esta compilación. Configura primero **Manager security level** :
-
-  * **Strict** : bloquea todas las instalaciones, actualizaciones y desinstalaciones de Paquetes de Nodos. ComfyUI Manager es de solo lectura.
-  * **Standard (recommended)** : permite Paquetes de Nodos registrados y bloquea las instalaciones desde fuentes no registradas, como URLs de git arbitrarias. Es el valor predeterminado.
-  * **Relaxed** : igual que Standard, pero también permite instalaciones desde fuentes no registradas mientras ComfyUI sea accesible solo desde este equipo. `--listen` las bloquea de nuevo.
-  * **Permissive** : permite todos los niveles de riesgo.
-
-Luego configura **Manager network mode** , que decide cómo llega ComfyUI Manager al registro de nodos.
-
-**Personal cloud** elimina el bloqueo de instalación de `--listen`. Selecciónalo solo en un equipo que controles.
-
-  * **Public (default)** : usa el registro público. Con `--listen`, las instalaciones de Paquetes de Nodos se bloquean en todos los niveles de seguridad.
-  * **Private** : usa una base de datos de nodos privada que configures tú mismo.
-  * **Offline** : no realiza conexiones de red externas. Las instalaciones y actualizaciones que necesitan descargas no están disponibles.
-  * **Personal cloud** : trata este equipo como tu propia máquina remota de confianza y elimina el bloqueo de instalación de `--listen`. El nivel de seguridad sigue aplicándose.
-
-
-
-#### Configurar la ventana, la caché y el puerto
-
-Estas configuraciones deciden cómo se abre la compilación y qué hace cuando su puerto está ocupado:
-
-  * **Launch mode** : **App window** (predeterminado) o **Console only**.
-  * **Browser cache** : **Unique to this build** o **Shared** con otras compilaciones. Una compilación Standalone nueva comienza con **Unique to this build**.
-  * **If port is busy** : **Ask what to do** o **Use next available port (asks if —port is set)**. Las compilaciones Standalone y Portable usan **Use next available port (asks if —port is set)** de forma predeterminada, y las de git usan **Ask what to do**.
-
-
-
-#### Agregar variables de entorno
-
-Las variables de entorno pasan configuraciones adicionales a ComfyUI cuando se inicia la compilación.
-
-Comfy Desktop almacena los valores de las variables de entorno sin cifrar en el disco. No agregues claves de API, tokens ni contraseñas.
-
-  * En **Environment variables** , haz clic en **Add variable** y luego ingresa el nombre y el valor.
-
-Los valores de nombres que parecen credenciales, como `HF_TOKEN`, permanecen ocultos hasta que los reveles. Un nombre repetido muestra **Duplicate key**.
-
-### Guardar y restaurar instantáneas
-
-Una instantánea registra la versión de ComfyUI de una compilación, sus Nodos Personalizados y sus paquetes de Python, así puedes devolver la compilación a como estaba después de una actualización o de que un nodo personalizado la estropee. Los modelos, las entradas y las salidas no forman parte de una instantánea. La pestaña **Snapshots** aparece para las compilaciones Standalone instaladas. ![Pestaña Snapshots de una compilación Standalone con Import, Export all y Create snapshot en la parte superior, y una línea de tiempo de instantáneas Boot y Updated, cada una con Restore](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-snapshots.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=312f2481ac9d2efcfc3b757187f5933b)
-
-#### Cuándo guarda una instantánea Comfy Desktop
-
-Comfy Desktop guarda instantáneas por ti y etiqueta cada una con el motivo por el que se guardó:
-
-Etiqueta| Se guarda cuando  
----|---  
-**Boot**|  ComfyUI se inicia y la configuración cambió desde la última instantánea, y una vez después de la primera instalación  
-**Manager**|  ComfyUI Manager reinicia ComfyUI  
-**Update** , **Updated**|  Antes y después de actualizar ComfyUI o cambiar PyTorch  
-**Restored**|  Después de restaurar una instantánea  
-**Manual**|  Haces clic en **Create snapshot**  
-  
-Comfy Desktop conserva hasta 200 instantáneas **Boot** y **Manager** y elimina las más antiguas cuando supera esa cantidad. Nunca elimina una instantánea que tenga una etiqueta.
-
-#### Leer la línea de tiempo
-
-La pestaña **Snapshots** lista las instantáneas, más recientes primero, bajo **Latest:** y hace cuánto se guardó la última. La instantánea más reciente se abre automáticamente. Haz clic en cualquier otra instantánea para abrirla y haz clic en **What changed in this snapshot** para ver qué Nodos Personalizados y paquetes agregó, quitó o cambió. Una instantánea muestra su etiqueta cuando tiene una, y el cambio de versión, como **v0.42.1 → v0.46.2** , después de una actualización.
-
-#### Crear una instantánea
-
-Guarda una instantánea antes de probar algo riesgoso, como un nuevo Nodo Personalizado.
-
-  1. Haz clic en **Create snapshot**.
-  2. En **Create snapshot** , escribe una etiqueta si quieres una, como `before-experiment`. Una instantánea con etiqueta nunca se elimina para hacer espacio.
-  3. Haz clic en **Create snapshot**.
-
-
-
-#### Restaurar una instantánea
-
-  1. Haz clic en **Restore** en la instantánea. La instantánea más reciente no tiene **Restore** , porque la compilación ya coincide con ella.
-  2. En **Restore this snapshot?** , revisa qué cambios se aplicarán y luego confirma.
-
-Comfy Desktop hace primero una copia de seguridad de la compilación. Si la compilación está en ejecución, Comfy Desktop la detiene, restaura la instantánea y la vuelve a iniciar. Cuando la instantánea usaba un PyTorch diferente, la restauración también cambia PyTorch. Si ese PyTorch no está disponible, Comfy Desktop conserva el actual o se detiene sin cambiar nada. Cuando termina la restauración, la compilación muestra **Snapshot restored**. Si falla, haz clic en **Try again** o en **Dismiss**. También puedes abrir las instantáneas de una compilación desde el menú de acciones rápidas: selecciona **Restore snapshot**.
-
-#### Exportar, importar y eliminar instantáneas
-
-  * **Exportar una instantánea** : haz clic en **More actions** (**⋯**) en la instantánea y luego selecciona **Export**. Para exportar la instantánea más reciente sin abrir la pestaña, selecciona **Export snapshot** en el menú de acciones rápidas o en el menú **More** de la página de la compilación.
-  * **Export all** : guarda todas las instantáneas de la compilación en un archivo.
-  * **Import** : elige un archivo de instantánea. **Import snapshot?** te pide que confirmes y luego Comfy Desktop restaura la compilación a esa instantánea de inmediato. Si la instantánea usa un PyTorch diferente, el diálogo advierte **Snapshot uses a different PyTorch**.
-  * **Delete** : haz clic en **More actions** (**⋯**) en la instantánea, selecciona **Delete** y confirma. La compilación y sus otras instantáneas no cambian.
-
-Comfy Desktop almacena las instantáneas de una compilación en la carpeta `.launcher/snapshots` dentro de la carpeta de la compilación.
-
-#### Crear una compilación a partir de un archivo de instantánea
-
-Un archivo de instantánea puede configurar una compilación nueva con la misma versión de ComfyUI, los mismos Nodos Personalizados y los mismos paquetes, como una que exportó un compañero de equipo.
-
-  1. En la página **Builds** , haz clic en la flecha junto a **New build** (**More build options**) y luego selecciona **Load snapshot**. La página muestra **Load a snapshot file to install a build.**
-  2. Suelta el archivo `.json` en la página, o haz clic en **Browse** y elígelo.
-  3. Revisa **Name** , **Release** y **Hardware**. La página te advierte cuando la instantánea se creó para un hardware diferente.
-  4. Haz clic en **Create build**.
-
-La nueva compilación Standalone se instala y se inicia cuando termina la instalación.
-
-### Ejecutar comandos en la terminal
-
-La pestaña **Terminal** de la página de la compilación abre un shell en la carpeta `ComfyUI` dentro de la carpeta de la compilación. El entorno de Python de la compilación está activo, así que comandos como `pip` actúan sobre esta compilación. ![Pestaña Terminal de una compilación Standalone con un indicador de shell que muestra el entorno .venv activo en la carpeta ComfyUI](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-terminal.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=75fc6548765af23b2c92a501f191540c)
-
-  * La terminal funciona tanto si ComfyUI está en ejecución como si está detenido.
-  * Haz clic derecho en la terminal para **Copy** , **Paste** o **Select all**.
-
-
-
-### Duplicar una compilación
-
-Un duplicado es una copia de una compilación que puedes modificar sin tocar el original. Puedes duplicar una compilación **Standalone** o una Developer Platform Build del espacio de trabajo de tu equipo.
-
-  1. En el menú de acciones rápidas o en el menú **More** , selecciona **Duplicate**.
-  2. En **Duplicate build** , escribe un nombre para la copia.
-  3. Haz clic en **Duplicate**.
-
-Comfy Desktop crea la copia junto al original. Cuando la copia está lista, Comfy Desktop abre la página de compilación de la copia. Para copiar una compilación y modificarla en un solo paso, usa **Copy & update** en Actualizar ComfyUI o **Copy & change PyTorch** en Cambiar PyTorch.
-
-### Eliminar una compilación
-
-Dos acciones eliminan una compilación. **Forget** mantiene sus archivos en el disco. **Uninstall** los elimina. **Forget** quita la compilación de Comfy Desktop. Su carpeta permanece en tu equipo y puedes volver a agregarla con **Add existing build**.
-
-  1. Abre la página de la compilación y luego haz clic en **More**.
-  2. Selecciona **Forget** y luego confirma en **Forget build**.
-
-En una compilación remota, **Forget** elimina la conexión. El servidor no cambia. Una compilación **Standalone** que Comfy Desktop creó a partir de Legacy Desktop no tiene **Forget**. **Uninstall** elimina una compilación de este equipo. En una compilación remota, la quita de Comfy Desktop y no modifica el servidor.
-
-**Uninstall** elimina de forma permanente la compilación y todos sus archivos, y no puedes deshacerlo. Otras compilaciones no se ven afectadas. Si cancelas una desinstalación, no puedes restaurar los archivos que Comfy Desktop ya haya eliminado.
-
-  1. Detén la compilación si está en ejecución.
-  2. En el menú de acciones rápidas o en el menú **More** , selecciona **Uninstall**.
-  3. Revisa la carpeta que muestra el diálogo y luego haz clic en **Uninstall**.
-
-La compilación muestra **Uninstalling** y el porcentaje. Cuando finaliza, la compilación desaparece de la **barra lateral** y de la página **Builds**. Para detener la desinstalación:
-
-  1. En el menú de acciones rápidas, selecciona **Cancel**.
-  2. Haz clic en **Stop uninstalling**.
-
-La compilación permanece en tu lista de compilaciones. No puedes restaurar los archivos que Comfy Desktop ya haya eliminado, así que vuelve a desinstalarla para finalizar. Si la desinstalación falla, consulta Solucionar una compilación que falla.
-
-## Solucionar una compilación que falla
-
-Cuando una compilación falla, Comfy Desktop la marca en varios lugares:
-
-  * **Barra lateral** : un punto rojo. Su descripción emergente dice, por ejemplo, **Crashed (exit code 1)** o **Didn’t start:** y el motivo.
-  * **Página Builds** : un chip de estado en el mosaico, como **Didn’t start** , **Crashed** o **Error**.
-  * **Menú de acciones rápidas** : **View error** , que abre los detalles.
-  * **Página de la compilación** : un chip rojo junto al nombre. Haz clic en él para abrir los detalles.
-  * **Home** : la tarjeta de la compilación dice **Didn’t start** o nombra un problema con la compilación, como **Install failed** o **Folder not found**. Una caída repentina no aparece en la tarjeta.
-
-Busca abajo el mensaje que ves.
-
-ComfyUI no se instaló
-
-La instalación se detuvo antes de terminar. El diálogo **Installing ComfyUI** dice **ComfyUI didn’t install** y muestra el paso que falló. Haz clic en **View logs** en el diálogo para leer la salida.La compilación muestra entonces **Install failed** : **This build’s installation did not finish. Uninstall it and reinstall.** **Uninstall** la compilación y luego vuelve a instalarla.
-
-ComfyUI no se inició
-
-La compilación no logró iniciarse. La página de la compilación muestra **ComfyUI didn’t start** con el motivo.
-
-  1. Haz clic en **View logs** en la página de la compilación, o selecciona **View error** en el menú de acciones rápidas, para leer qué falló.
-  2. Corrige la causa. En el diálogo que se abre, haz clic en **Try again**.
-
-
-
-ComfyUI se cerró inesperadamente
-
-ComfyUI se detuvo mientras se ejecutaba. La descripción emergente de la **barra lateral** dice **Crashed** con el código de salida o la señal, y la página de la compilación muestra **ComfyUI exited unexpectedly**.
-
-  * Selecciona **View error** en el menú de acciones rápidas para leer el mensaje y las últimas líneas que imprimió ComfyUI.
-  * En la ventana de ComfyUI, haz clic en **Restart ComfyUI** para iniciarlo de nuevo, o en **Back to Home**.
-
-En Windows, una caída puede reportar una violación de acceso a la memoria. Si el mensaje también dice que parecen faltar algunos archivos de Microsoft Visual C++ Redistributable, repara o instala el redistributable más reciente y luego reinicia la compilación.
-
-Folder not found o Folder access denied
-
-Comfy Desktop no puede acceder a la carpeta de la compilación.
-
-  * **Folder not found** : **Build folder not found. Reconnect the drive or restore the folder, then try again.**
-  * **Folder access denied** : **Can’t access the build folder. Check that you have permission to read it (or that the drive is online), then try again.**
-
-Selecciona **View error** en el menú de acciones rápidas para leer el mensaje y la ruta de la carpeta.
-
-Uninstall no terminó
-
-La página de la compilación muestra **Uninstall didn’t finish** con el motivo. Cuando un archivo está en uso, el motivo nombra el programa que lo retiene, o dice que Comfy Desktop no pudo identificarlo. Cierra ese programa y luego haz clic en **Try again**. Haz clic en **Dismiss** para cerrar el mensaje.Si una desinstalación anterior se interrumpió, la compilación muestra **Uninstall interrupted** : **A previous uninstall of this build was interrupted. Open it to resume or retry the uninstall.** Abre la página de la compilación y luego desinstálala otra vez.
-
-Port already in use
-
-ComfyUI escucha en un puerto, `8188` a menos que los argumentos de inicio de la compilación establezcan `--port`. Cuando otro programa usa ese puerto, el ajuste **If port is busy** de Configurar la ventana, la caché y el puerto decide qué ocurre:
-
-  * **Use next available port (asks if —port is set)** : el valor predeterminado para las compilaciones **Standalone** y **Portable**. Comfy Desktop inicia la compilación en el siguiente puerto libre, y el progreso del inicio indica el puerto ocupado y el puerto que usa en su lugar.
-  * **Ask what to do** : el valor predeterminado para los demás tipos de compilación.
-
-Comfy Desktop abre **Port already in use** y nombra el programa que retiene el puerto cuando **If port is busy** es **Ask what to do** , cuando los argumentos de inicio establecen `--port`, o cuando Comfy Desktop no encuentra ningún puerto libre.
-
-**Stop process and retry** detiene el otro ComfyUI y pierde su trabajo sin guardar.
-
-  * **Use next available port** : inicia esta compilación en el siguiente puerto libre.
-  * **Stop process and retry** : detiene el programa que retiene el puerto y luego inicia la compilación otra vez. Solo aparece cuando ese programa parece un ComfyUI.
-
-Cierra el diálogo para cancelar el inicio.Cuando los argumentos de inicio de la compilación incluyen `--enable-assets`, Comfy Desktop también comprueba si el puerto lo retiene otro ComfyUI que ejecuta esta misma compilación. Si es así, Comfy Desktop no ofrece otro puerto, porque ambas copias de ComfyUI usarían la misma base de datos. Detén primero la otra copia, o cierra la aplicación que la inició.
-
-Un ComfyUI anterior sigue en ejecución
-
-Una sesión anterior de Comfy Desktop dejó un ComfyUI en ejecución para esta compilación. Ese ComfyUI mantiene la base de datos de la compilación, así que un ComfyUI nuevo para la compilación no puede iniciarse.
-
-**Stop it and start this build** cancela los prompts que el ComfyUI anterior está procesando.
-
-  * **ComfyUI is still running a prompt** : haz clic en **Stop it and start this build** para detenerlo y cancelar sus prompts, o déjalo en ejecución y cancela este inicio.
-  * **Processes from an earlier ComfyUI are still running** : el mensaje enumera sus identificadores de proceso. Haz clic en **Stop them and start this build**.
-  * Cuando el ComfyUI anterior no se cierra, termina el proceso tú mismo y luego inicia la compilación otra vez.
-
-
-
-Otro ComfyUI está usando la base de datos de esta compilación
-
-Otro ComfyUI usa la base de datos de esta compilación, así que ComfyUI no puede iniciarse para esta compilación. Cierra el otro ComfyUI, o la aplicación que lo inició, y vuelve a iniciar la compilación. Para ejecutar ambos a la vez, dale a uno de ellos su propia ubicación de base de datos con el argumento de inicio `--database-url`.
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 
@@ -648,4 +314,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/desktop/usage/instance-management.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/desktop/usage/instance-management)
 
-[Descripción general](https://docs.comfy.org/es/installation/desktop/usage/overview)[Builds de equipo](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds)
+[Descripción general](https://docs.comfy.org/es/installation/desktop/usage/overview)[Administrar build](https://docs.comfy.org/es/installation/desktop/usage/build-management)

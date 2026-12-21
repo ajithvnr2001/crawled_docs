@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/apps/
 title: Comfy Desktop Apps: fertige Tools ausf\u00fchren - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.516746+00:00
+fetched_at: 2026-12-21T16:43:34.100889+00:00
 ---
 
 # Comfy Desktop Apps: fertige Tools ausführen - ComfyUI
@@ -36,7 +36,7 @@ Fertige Apps in Comfy Desktop finden, auf Comfy Cloud oder lokal starten, ihre W
 
 Seite kopierenSeite kopieren
 
-Eine App in Comfy Desktop ist ein fertiges Werkzeug, das von Comfy erstellt wurde. Jede App erledigt eine Aufgabe über eine einfache Oberfläche: Sie fügen Ihr Bild, Ihr Video oder Ihren Text hinzu und führen die App aus, ohne einen Workflow zu erstellen. Apps öffnen sich in Comfy Desktop und werden auf Comfy Cloud oder auf Ihrer eigenen GPU ausgeführt. ![Apps-Seite in Comfy Desktop, nummeriert: 1 das Feld Search apps oben rechts, 2 eine App-Karte mit ihrem BETA-Tag, Namen und Beschreibung, 3 die Karte Missing an app? mit Ask for an app](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=09a73d4976345c2671c47db5fbca54a2)
+Eine App in Comfy Desktop ist ein fertiges Werkzeug, das von Comfy erstellt wurde. Jede App erledigt eine Aufgabe über eine einfache Oberfläche: Sie fügen Ihr Bild, Ihr Video oder Ihren Text hinzu und führen die App aus, ohne einen Workflow zu erstellen. Apps öffnen sich in Comfy Desktop und werden auf Comfy Cloud oder auf Ihrer eigenen GPU ausgeführt. ![Apps-Seite in Comfy Desktop, nummeriert: 1 das Feld Search apps oben rechts, 2 eine App-Karte mit ihrem BETA-Tag, Namen und Beschreibung, 3 die Karte Missing an app? mit Ask for an app](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=72a93f37b8994de977d01b06a8249e2b)
 
   1. **Search apps** : filtert die Karten nach App-Name und Beschreibung.
   2. **App-Karte** : der Name der App und ihre Funktion. Ein **BETA** -Tag kennzeichnet eine App in der Vorschau. Klicken Sie auf die Karte, um die App zu öffnen.
@@ -46,13 +46,19 @@ Eine App in Comfy Desktop ist ein fertiges Werkzeug, das von Comfy erstellt wurd
 
 App| Funktion  
 ---|---  
+**HappyWan Video Generator**|  Erzeugt Video aus Text, einem ersten und letzten Frame oder Referenzbildern, -videos und -ton.  
+**Image Generation and Editing**|  Erzeugt und bearbeitet Bilder auf einem Board zum Ausprobieren von Prompts.  
+**Image and Video Studio**|  Erzeugt Bilder und Video aus Text, einem Start- und Endframe oder Referenzbildern.  
+**Character Swap**|  Ersetzt eine Figur in einer Szene.  
+**Extend Picture**|  Erweitert das Bild durch Outpainting über den ursprünglichen Rahmen hinaus.  
+**Extend Video**|  Setzt einen Clip ab einer Stelle auf einer Timeline fort.  
 **Remove Background**|  Erstellt saubere Freisteller aus jedem Bild oder Video.  
 **SDR to HDR**|  Bringt Standardbilder in den HDR-Bereich.  
 **Product Ads**|  Verwandelt ein Produktfoto in werbetaugliche Visuals.  
-**Extend Picture**|  Erweitert das Bild durch Outpainting über den ursprünglichen Rahmen hinaus.  
-**Character Swap**|  Ersetzt eine Figur in einer Szene.  
 **Product Swap**|  Ersetzt ein Produkt in einer Szene.  
   
+Comfy fügt laufend Apps hinzu, daher kann die Seite mehr anzeigen, als in der Tabelle stehen.
+
 Bei Desktop-Apps handelt es sich weder um den Tab **Apps** in ComfyUI, in dem Ihre eigenen gespeicherten App-Workflows aufgelistet werden, noch um den [App-Modus](https://docs.comfy.org/de/interface/app-mode). Weitere Informationen finden Sie im [Tab Apps in ComfyUI](https://docs.comfy.org/de/interface/apps).
 
 ## Eine App finden
@@ -62,13 +68,14 @@ Bei Desktop-Apps handelt es sich weder um den Tab **Apps** in ComfyUI, in dem Ih
   * Klicken Sie in der **Seitenleiste** auf **Apps**.
   * Klicken Sie auf **Home** unterhalb der Reihe der Apps auf **See all apps**.
 
-![Apps-Seite in Comfy Desktop mit nummerierter Seitenleiste: 1 Home, 2 Apps, 3 Assets, 4 Builds, 5 Comfy Cloud, wobei Apps als ausgewählt markiert ist](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-sidebar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=f431ca3e91ee8a61ca2e0c7d9030768f)
+![Apps-Seite in Comfy Desktop mit nummerierter Seitenleiste: 1 Home, 2 Templates, 3 Apps, 4 Assets unter der Überschrift MY WORK, 5 Builds, 6 Comfy Cloud, wobei Apps als ausgewählt markiert ist](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-apps-sidebar.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=3f47d121361940f23aea3dbfa8fcabc3)
 
   1. **Home** : die Seite, die Comfy Desktop beim Start öffnet.
-  2. **Apps** : die Seite Apps, die als ausgewählt markiert ist, solange Sie sich darauf befinden.
-  3. **Assets** : was Ihre Builds und Comfy Cloud generiert haben.
-  4. **Builds** : Ihre Builds, mit der Plus-Schaltfläche (**+**) für ein neues Build.
-  5. **Comfy Cloud** : der Cloud-Build, der eine App ausführt, wenn Sie **Comfy Cloud** wählen.
+  2. **Templates** : der Comfy-Vorlagenkatalog.
+  3. **Apps** : die Seite Apps, die als ausgewählt markiert ist, solange Sie sich darauf befinden.
+  4. **Assets** : was Ihre Builds und Comfy Cloud generiert haben.
+  5. **Builds** : Ihre Builds, mit der Plus-Schaltfläche (**+**) für ein neues Build.
+  6. **Comfy Cloud** : der Cloud-Build, der eine App ausführt, wenn Sie **Comfy Cloud** wählen.
 
 Jede App ist eine Karte mit ihrem Namen. Halten Sie den Zeiger über eine Karte, um zu lesen, was die App macht. Um eine App zu finden, geben Sie oben rechts in **Search apps** ein. Die Suche berücksichtigt den Namen und die Beschreibung einer App. Die Seite hat keine Kategorien und keine Filter. Auf **Home** dreht sich die Reihe der Apps, wenn Sie auf eine Karte an einer der beiden Seiten klicken. Klicken Sie auf die Karte in der Mitte, um diese App zu öffnen.
 
@@ -123,8 +130,8 @@ Eine abgeschlossene Zeile zeigt **Done** , **Failed** oder **Stopped**. Klicken 
 
 **Choose where to run** bietet zwei Optionen: ![Das Menü „Choose where to run“ ist über der Schaltfläche „Generate“ geöffnet, nummeriert: 1 Comfy Cloud mit „Runs on Comfy's cloud GPUs“, 2 This computer mit „Runs on your own GPU“](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-where-to-run.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=3e7d93c0e73313de7ebe742ca98f7ec7)
 
-  1. **Comfy Cloud** : Die App wird auf den Cloud-GPUs von Comfy ausgeführt. Dafür ist Ihr Comfy-Konto erforderlich; falls Sie noch nicht angemeldet sind, fordert die App Sie zum Anmelden auf. Weitere Informationen finden Sie unter [Anmelden und Comfy Cloud öffnen](https://docs.comfy.org/de/installation/desktop/overview#anmelden-und-comfy-cloud-%C3%B6ffnen).
-  2. **This computer** : Die App wird auf Ihrer eigenen GPU ausgeführt und verwendet einen Ihrer lokalen Builds. Comfy Desktop wählt den Build, den die App anfordert, andernfalls einen laufenden Build, andernfalls den zuletzt verwendeten Build. Builds, die älter sind als die ComfyUI-Version, die die App benötigt, werden übersprungen. Es startet diesen Build im Hintergrund ohne ein ComfyUI-Fenster. Ein Build, der nur für eine App gestartet wurde, wird nach 10 Minuten beendet, wenn er nichts zu tun hat.
+  1. **Comfy Cloud** : Die App wird auf den Cloud-GPUs von Comfy ausgeführt. Dafür ist Ihr Comfy-Konto erforderlich; falls Sie noch nicht angemeldet sind, fordert die App Sie zum Anmelden auf. Weitere Informationen finden Sie unter [Anmelden und Comfy Cloud öffnen](https://docs.comfy.org/de/installation/desktop/install#anmelden-und-comfy-cloud-%C3%B6ffnen).
+  2. **This computer** : Die App wird auf Ihrer eigenen GPU ausgeführt und verwendet einen Ihrer lokalen Builds. Comfy Desktop wählt den Build, den die App anfordert, andernfalls einen laufenden Build, andernfalls den zuletzt verwendeten Build. Builds, die älter sind als die ComfyUI-Version, die die App benötigt, werden übersprungen. Comfy Desktop startet diesen Build im Hintergrund ohne ein ComfyUI-Fenster. Ein Build, der nur für eine App gestartet wurde, wird nach 10 Minuten beendet, wenn er nichts zu tun hat.
 
 Apps werden nicht auf Remote-Builds oder Legacy Desktop Builds ausgeführt. Wie Sie einen lokalen Build hinzufügen, erfahren Sie unter [Builds](https://docs.comfy.org/de/installation/desktop/usage/instance-management#install-a-new-build).
 
@@ -157,11 +164,13 @@ Wenn eine auf diesem Computer laufende App ein Modell benötigt, erscheint der D
 
 Die letzte Karte auf der Seite **Apps** trägt die Überschrift **Missing an app?**
 
-  1. Klicken Sie auf **Ask for an app**.
-  2. Beschreiben Sie die App in **What app do you want?** mit bis zu 500 Zeichen.
-  3. Klicken Sie auf **Send**.
+  1. Klicken Sie auf **Ask for an app**. Der Dialog heißt **What app do you want?**.
+  2. Wählen Sie in **What do you use ComfyUI for?** eine Antwort. Die Liste beginnt mit **Choose one**.
+  3. Wählen Sie in **What kind of team do you work in?** eine Antwort. Bei **Other** tragen Sie Ihren Teamtyp in **Your kind of team** ein.
+  4. Beschreiben Sie die App im Feld **Say what it should make, from what** mit bis zu 500 Zeichen.
+  5. Klicken Sie auf **Send**. Die Schaltfläche bleibt deaktiviert, bis beide Listen beantwortet und die Beschreibung ausgefüllt ist.
 
-Im Dialog steht **Thanks. We got your request.** Ihre Anfrage hilft bei der Entscheidung, welche Apps Comfy als Nächstes entwickelt.
+Im Dialog steht **Thanks. We got your request.** , und er schließt sich nach ein paar Sekunden von selbst; alternativ klicken Sie auf **Done**. Kann die Anfrage nicht gesendet werden, steht dort **Couldn’t send your request. Try again.** , und Sie können erneut auf **Send** klicken. ![Dialog Ask for an app in Comfy Desktop: wofür Sie ComfyUI nutzen, in welcher Art Team Sie arbeiten, ein Beschreibungsfeld und Send](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/usage/comfy-desktop-ask-for-an-app.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=36547d5203366afd5c45cc1e64548d50)
 
 ## Fehlerbehebung
 
@@ -187,6 +196,8 @@ Die App zeigt eine dieser Meldungen an:
 Die Suche findet nichts
 
 Auf der Seite steht **Keine Treffer**. Versuchen Sie ein anderes Wort, oder klicken Sie auf **Suche leeren**. Um eine App anzufragen, die es noch nicht gibt, klicken Sie auf **App anfragen**.
+
+Zuletzt geändert am 21. Dezember 2026
 
 War diese Seite hilfreich?
 

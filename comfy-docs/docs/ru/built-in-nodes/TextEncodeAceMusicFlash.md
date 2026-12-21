@@ -1,21 +1,21 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/TextEncodeAceMusicFlash/
-title: TextEncodeAceMusicFlash - ComfyUI Built-in Node Documentation - ComfyUI
+title: ACE Music Flash \u2014 \u0433\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u044f \u043c\u0443\u0437\u044b\u043a\u0438 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:58.132293+00:00
+fetched_at: 2026-12-21T16:43:35.944343+00:00
 ---
 
-# TextEncodeAceMusicFlash - ComfyUI Built-in Node Documentation - ComfyUI
+# ACE Music Flash — генерация музыки - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/TextEncodeAceMusicFlash/
 
 Conditioning
 
-# TextEncodeAceMusicFlash - ComfyUI Built-in Node Documentation
+# ACE Music Flash — генерация музыки - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
-Преобразует описание и текст песни в аудио-кондиционирование для модели ACE Music v1 Flash, генерируя музыкальные токены из текста и сообщая, сколько секунд аудио они покрывают.
+Преобразует описание и текст песни в аудио-кондиционирование для модели ACE Music v1 Flash, генерируя музыкальные токены из текста и сообщая
 
 Копировать страницуКопировать страницу
 
@@ -84,10 +84,12 @@ False
 
 **Source fingerprint (SHA-256):** `b72934d8d9dd08caa3164eaf55f7fa5ada32a63153797709b2530b9683d62b47`
 
+Последнее изменение 21 декабря 2026 г.
+
 Была ли эта страница полезной?
 
 ДаНет
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TextEncodeAceMusicFlash.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TextEncodeAceMusicFlash)
 
-[AceMusicFlashGenerateABC](https://docs.comfy.org/ru/built-in-nodes/AceMusicFlashGenerateABC)[Empty Ace Step 1.5 Latent Audio](https://docs.comfy.org/ru/built-in-nodes/EmptyAceStep1.5LatentAudio)
+[Генерация ABC для ACE Music Flash](https://docs.comfy.org/ru/built-in-nodes/AceMusicFlashGenerateABC)[Empty Ace Step 1.5 Latent Audio](https://docs.comfy.org/ru/built-in-nodes/EmptyAceStep1.5LatentAudio)

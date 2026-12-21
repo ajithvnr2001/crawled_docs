@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/OpenAIChatNodeV2/
 title: OpenAI ChatGPT - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:46.758287+00:00
+fetched_at: 2026-12-21T16:43:37.267305+00:00
 ---
 
 # OpenAI ChatGPT - ComfyUI Built-in Node Documentation - ComfyUI
@@ -26,6 +26,7 @@ Text
 Параметр| Описание| Тип данных| Обязательный| Диапазон  
 ---|---|---|---|---  
 `model`| Модель, используемая для генерации ответа. Каждая модель предоставляет поддерживаемые ею уровни `reasoning_effort` (по умолчанию: `"gpt-6.2-sol"`).| DYNAMIC_COMBO| Да| `"gpt-6.2-sol"`  
+`"gpt-6.3-astra"`  
 `"gpt-6.2-astra"`  
 `"gpt-6-astra"`  
 `"gpt-6.1-sol"`  
@@ -47,7 +48,7 @@ Text
   
 ### Уровни reasoning effort для каждой модели
 
-  * `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, по умолчанию `"medium"`.
+  * `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, по умолчанию `"medium"`.
   * `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, по умолчанию `"medium"`.
   * `gpt-5.5-pro`: `"medium"`, `"high"`, `"xhigh"`, по умолчанию `"high"`.
   * `gpt-5.5`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, по умолчанию `"medium"`.
@@ -73,7 +74,9 @@ Text
 
 * * *
 
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/Flux31ReferenceToVideoNode/
-title: Flux31ReferenceToVideoNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: Flux 3.1: \u0440\u0435\u0444\u0435\u0440\u0435\u043d\u0441\u044b \u0432 \u0432\u0438\u0434\u0435\u043e - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:57.370080+00:00
+fetched_at: 2026-12-21T16:43:38.310272+00:00
 ---
 
-# Flux31ReferenceToVideoNode - ComfyUI Built-in Node Documentation - ComfyUI
+# Flux 3.1: референсы в видео - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/Flux31ReferenceToVideoNode/
 
 Video
 
-# Flux31ReferenceToVideoNode - ComfyUI Built-in Node Documentation
+# Flux 3.1: референсы в видео - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -69,10 +69,12 @@ Video
 
 **Source fingerprint (SHA-256):** `721c927a89515b9796d7660f0036376e969daa72cec91941574378014bac0440`
 
+Последнее изменение 21 декабря 2026 г.
+
 Была ли эта страница полезной?
 
 ДаНет
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/Flux31ReferenceToVideoNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/Flux31ReferenceToVideoNode)
 
-[Flux31ImageToVideoNode](https://docs.comfy.org/ru/built-in-nodes/Flux31ImageToVideoNode)[Flux31TextToVideoNode](https://docs.comfy.org/ru/built-in-nodes/Flux31TextToVideoNode)
+[Flux 3.1: изображение в видео](https://docs.comfy.org/ru/built-in-nodes/Flux31ImageToVideoNode)[Flux 3.1: текст в видео](https://docs.comfy.org/ru/built-in-nodes/Flux31TextToVideoNode)

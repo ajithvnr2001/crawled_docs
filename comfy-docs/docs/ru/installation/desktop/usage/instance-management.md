@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/instance-management/
 title: Builds \u0432 Comfy Desktop: \u043a\u0430\u043a \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0438 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0441\u0431\u043e\u0440\u043a\u0443 ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:09.853776+00:00
+fetched_at: 2026-12-21T16:43:32.591662+00:00
 ---
 
 # Builds в Comfy Desktop: как установить и запустить сборку ComfyUI - ComfyUI
@@ -49,11 +49,11 @@ fetched_at: 2026-12-03T08:49:09.853776+00:00
 **Cloud**|  Comfy Cloud. Работает на GPU в облаке и требует учётную запись Comfy.| Comfy Desktop показывает её в списке как **Comfy Cloud**.  
 **Remote**|  Сервер ComfyUI, запущенный на другой машине и доступный по своему URL.| Подключиться к серверу ComfyUI.  
   
-Comfy Cloud показывает **Log in to use** , пока вы не [войдёте](https://docs.comfy.org/ru/installation/desktop/overview#%D0%B2%D0%BE%D0%B9%D1%82%D0%B8-%D0%B8-%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C-comfy-cloud). В меню быстрых действий для неё нет пунктов **Stop** , **Auto start** и **Uninstall** , и она сохраняет название **Comfy Cloud**.
+Comfy Cloud показывает **Log in to use** , пока вы не [войдёте](https://docs.comfy.org/ru/installation/desktop/install#%D0%B2%D0%BE%D0%B9%D1%82%D0%B8-%D0%B8-%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C-comfy-cloud). В меню быстрых действий для неё нет пунктов **Stop** , **Auto start** и **Uninstall** , и она сохраняет название **Comfy Cloud**.
 
 ## Найти свои сборки
 
-Страница **Builds** содержит список всех сборок в вашем рабочем пространстве. Чтобы открыть её, нажмите **Builds** в **боковой панели**. ![Страница Builds в Comfy Desktop с номерами: 1 кнопка New build, 2 фильтры All, This computer и Cloud, 3 сортировка Last used, 4 поле Search builds, 5 карточка сборки ComfyUI, 6 карточка Comfy Cloud](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=744d833ab3f95db36bb5d8c067df434e)
+Страница **Builds** содержит список всех сборок в вашем рабочем пространстве. Чтобы открыть её, нажмите **Builds** в **боковой панели**. ![Страница Builds в Comfy Desktop с номерами: 1 кнопка New build, 2 фильтры All, This computer и Cloud, 3 сортировка Last used, 4 поле Search builds, 5 карточка сборки ComfyUI, 6 карточка Comfy Cloud](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=a1e997adde1118e16da9d3d78520ecb3)
 
   1. **New build** : запускает сборку. Стрелка рядом с ней открывает **More build options**.
   2. **Where it runs** : **All** , **This computer** , **Cloud** или **Remote** , когда у вас есть сборка соответствующего типа.
@@ -69,14 +69,17 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
   * **Sort** : сортирует сборки по **Last used** или **Name**. Сборки, которые устанавливаются, остаются вверху.
   * **Search builds** : находит сборку по её имени. Если ничего не найдено, нажмите **Clear filters**.
 
-Каждая сборка представлена плиткой. Плитка показывает статус сборки, например **Running** , **Starting…** , **Auto start** или **Error**. Наведите указатель на плитку, чтобы увидеть, что произойдёт при нажатии: **Click to start** , **Click to open** или **Click to view logs**. Если у вас нет сборок, на странице отображается **No builds yet** и **Install ComfyUI on this computer, or run it on Comfy Cloud.** **Боковая панель** также перечисляет каждую сборку под **Builds** : ![Страница Builds в Comfy Desktop с номерами: 1 Home, 2 Apps, 3 Assets, 4 Builds, 5 сборка ComfyUI, 6 Comfy Cloud, а справа карточки сборок ComfyUI и Comfy Cloud](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=254b7cd127b2fe5c555738fbf115d633)
+Каждая сборка представлена плиткой. Плитка показывает статус сборки, например **Running** , **Starting…** , **Auto start** или **Error**. Наведите указатель на плитку, чтобы увидеть, что произойдёт при нажатии: **Click to start** , **Click to open** или **Click to view logs**. Если у вас нет сборок, на странице отображается **No builds yet** и **Install ComfyUI on this computer, or run it on Comfy Cloud.** **Боковая панель** также перечисляет каждую сборку под **Builds** : ![Страница Builds в Comfy Desktop с номерами: 1 Create, 2 Home, 3 Templates, 4 Apps, 5 Recents под заголовком MY WORK, 6 Assets, 7 Builds, 8 сборка ComfyUI, 9 Comfy Cloud, а справа карточки сборок ComfyUI и Comfy Cloud](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=c4d72a91b5405ad079bab43928b37168)
 
-  1. **Home** : страница, которая открывается при запуске Comfy Desktop.
-  2. **Apps** : готовые инструменты.
-  3. **Assets** : то, что сгенерировали ваши сборки и Comfy Cloud.
-  4. **Builds** : все ваши сборки.
-  5. **ComfyUI** : локальная сборка, установленная на этом компьютере.
-  6. **Comfy Cloud** : ваши сборки в Comfy Cloud.
+  1. **Create** : открывает ComfyUI в сборке, указанной в подсказке.
+  2. **Home** : страница, которая открывается при запуске Comfy Desktop.
+  3. **Templates** : каталог шаблонов Comfy.
+  4. **Apps** : готовые инструменты.
+  5. **Recents** : сохранённые рабочие процессы и запущенные приложения.
+  6. **Assets** : то, что сгенерировали ваши сборки и Comfy Cloud.
+  7. **Builds** : все ваши сборки.
+  8. **ComfyUI** : локальная сборка, установленная на этом компьютере.
+  9. **Comfy Cloud** : ваши сборки в Comfy Cloud.
 
 
   * Индикатор загрузки и процент означают, что сборка устанавливается.
@@ -89,18 +92,21 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
 
 ### Быстрые действия из списка сборок
 
-Щёлкните по сборке правой кнопкой мыши в **боковой панели** или щёлкните правой кнопкой её плитку на странице **Builds** либо её карточку на **Home** , чтобы открыть краткое меню действий. На плитке или карточке можно также удерживать указатель, пока справа не появится кнопка **⋯** , а затем нажать её. ![Меню быстрых действий, открытое над сборкой ComfyUI, с номерами 1-8: 1 Start, 2 Auto start, 3 Manage, 4 Duplicate, 5 Show in Finder, 6 Export snapshot, 7 Restore snapshot, 8 Uninstall](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=1e5493a9f5b299c6b47245993ce9919b) В меню отображаются только действия, применимые к сборке в данный момент. Номера на скриншоте соответствуют пунктам меню для этой сборки: 1 Start, 2 Auto start, 3 Manage, 4 Duplicate, 5 Show in Finder, 6 Export snapshot, 7 Restore snapshot, 8 Uninstall.
+Щёлкните по сборке правой кнопкой мыши в **боковой панели** или щёлкните правой кнопкой её плитку на странице **Builds** либо её карточку на **Home** , чтобы открыть краткое меню действий. На плитке или карточке можно также удерживать указатель, пока справа не появится кнопка **⋯** , а затем нажать её. ![Меню быстрых действий, открытое над сборкой ComfyUI, с номерами 1-11: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=281e08beb9adefd04e157732126ebaba) В меню отображаются только действия, применимые к сборке в данный момент. Номера на скриншоте соответствуют пунктам меню для этой сборки: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall.
 
   1. **Start** , а пока сборка запущена: **View logs** , **Restart** и **Stop**. Пока она устанавливается или запускается: **View logs** и **Cancel**. После сбоя: **View error**.
   2. **Auto start** или **Turn off auto start**. См. Запуск сборки при открытии Comfy Desktop.
   3. **Manage** : открывает [страницу сборки](https://docs.comfy.org/ru/installation/desktop/usage/build-management).
-  4. **Update** , когда доступно обновление, и **Migrate to Standalone** , когда сборку можно перевести в сборку Standalone. См. [Мигрировать позже](https://docs.comfy.org/ru/installation/desktop/usage/migrate#%D0%BC%D0%B8%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-%D0%BF%D0%BE%D0%B7%D0%B6%D0%B5).
-  5. **Duplicate** и **Show in Finder** , **Show in Explorer** или **Show in folder**.
-  6. **Export snapshot** и **Restore snapshot**. См. [Снимки](https://docs.comfy.org/ru/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
-  7. **Deploy to Cloud** , когда вы вошли в рабочее пространство. См. [Командные сборки](https://docs.comfy.org/ru/installation/desktop/usage/workspaces-and-builds).
-  8. **Uninstall**. См. [Удаление сборки](https://docs.comfy.org/ru/installation/desktop/usage/build-duplicate-and-remove#remove-a-build).
+  4. **Update** , когда доступно обновление, или **Migrate to Standalone** , когда сборку можно перевести в сборку Standalone. См. [Мигрировать позже](https://docs.comfy.org/ru/installation/desktop/usage/migrate#%D0%BC%D0%B8%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-%D0%BF%D0%BE%D0%B7%D0%B6%D0%B5).
+  5. **Rename** : открывает страницу сборки с именем, готовым к редактированию.
+  6. **Duplicate**.
+  7. **Show in Finder** , **Show in Explorer** или **Show in folder**.
+  8. **Export snapshot**. См. [Снимки](https://docs.comfy.org/ru/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
+  9. **Restore snapshot**. См. [Снимки](https://docs.comfy.org/ru/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
+  10. **Forget** : удаляет сборку из Comfy Desktop и оставляет её папку. См. [Удаление сборки](https://docs.comfy.org/ru/installation/desktop/usage/build-duplicate-and-remove#remove-a-build).
+  11. **Uninstall**. См. [Удаление сборки](https://docs.comfy.org/ru/installation/desktop/usage/build-duplicate-and-remove#remove-a-build).
 
-**Auto start** , **Restart** и **View logs** есть только в этом меню. Всё остальное, включая **Deploy to Cloud** , также доступно на странице сборки. Если пункт неактивен, наведите на него указатель, чтобы узнать причину, например **Stop the running build first.**
+Если вы вошли в рабочее пространство, также появляется **Deploy to Cloud** , после **Restore snapshot**. См. [Командные сборки](https://docs.comfy.org/ru/installation/desktop/usage/workspaces-and-builds). **Auto start** , **Restart** и **View logs** есть только в этом меню. Всё остальное, включая **Deploy to Cloud** , также доступно на странице сборки. Если пункт неактивен, наведите на него указатель, чтобы узнать причину, например **Stop the running build first.**
 
 ## Установить новую сборку
 
@@ -122,7 +128,7 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
 
 Проверить сводку
 
-Если вы вошли в систему и в вашем рабочем пространстве есть сборки, диалог открывается на **Your team’s builds**. В строке **Release** они перечислены, а вместо значения стоит заполнитель **Select a build**. Чтобы вместо этого установить официальный релиз, на следующем шаге установите для **Source** значение **Official release**.Для официального релиза диалог показывает, что будет установлено:![Диалог New build с нумерацией: 1 поле Name с ComfyUI \(1\), 2 карточка Detected с Apple M4, 24 ГБ памяти и Change, 3 Hardware, 4 Version, 5 Location, 6 Install](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/installation/comfy-desktop-new-build.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=e14b471e6c5d827621d1c4c7536a8f96)
+Если вы вошли в систему и в вашем рабочем пространстве есть сборки, диалог открывается на **Your team’s builds**. В строке **Release** они перечислены, а вместо значения стоит заполнитель **Select a build**. Чтобы вместо этого установить официальный релиз, на следующем шаге установите для **Source** значение **Official release**.Для официального релиза диалог показывает, что будет установлено:![Диалог New build с нумерацией 1-7: 1 поле Name с ComfyUI \(1\), 2 карточка Detected с Apple M4, 24 ГБ памяти и Change, 3 Hardware, 4 Version, 5 Location, 6 Custom nodes, 7 Install](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-new-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=5931dfd2029dad2a2522f5d4e05f9462)
 
   1. **Name** : имя, которое сборка получает в **боковой панели** и на странице **Builds**. В поле показано предложенное имя. Оставьте его пустым, чтобы использовать это имя, или введите своё.
   2. **Detected** : компьютер или GPU, который обнаружил Comfy Desktop, с объёмом памяти в ГБ. Нажмите **Change** рядом с ним, чтобы изменить настройку.
@@ -132,7 +138,8 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
      * **Not supported** : этот компьютер не поддерживает выбранный тип GPU.
   4. **Version** : версия ComfyUI, которая устанавливается, и её релиз. **Stable** устанавливает протестированные релизы, а **Latest on GitHub** устанавливает новейшие коммиты из ветви master.
   5. **Location** : папка, в которую устанавливается сборка, со свободным местом на этом диске и местом, которое нужно для установки. Нажмите **Browse** , чтобы выбрать другую папку.
-  6. **Install** : устанавливает ComfyUI с показанной настройкой.
+  6. **Custom nodes** : дополнительные кастомные узлы, которые устанавливаются сразу после ComfyUI. Пока они не выбраны, отображается **None**. Нажмите **Add** , чтобы выбрать из короткого списка популярных пакетов, найти другие или вставить ссылку на репозиторий GitHub. Если какой-то узел не установится, сборка не остановится.
+  7. **Install** : устанавливает ComfyUI с показанной настройкой.
 
 Когда примечание **Hardware** гласит **Detected** , а в **Location** показано свободное место без предупреждения под ним, настройка подходит для этого компьютера.
 
@@ -140,7 +147,7 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
 
 Изменить настройку (необязательно)
 
-Нажмите **Change** , чтобы открыть **Change setup**. В нём написано: **Everything here is already set to what fits this computer.**![Лист Change setup с нумерацией: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=537d98c18a54757ec751e50ec6b68f85)
+Нажмите **Change** , чтобы открыть **Change setup**. В нём написано: **Everything here is already set to what fits this computer.**![Лист Change setup с нумерацией: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=282741fa317a23faa37d3974f4af4c11)
 
   1. **How to start** : оставьте **Install a new build**.
   2. **Source** : **Official release** устанавливает ComfyUI. **Your team’s builds** устанавливает Developer Platform Build из вашего рабочего пространства. См. [Сборки команды](https://docs.comfy.org/ru/installation/desktop/usage/workspaces-and-builds).
@@ -159,7 +166,7 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
 
   * Под **Location** показана проблема, а **Install** остаётся неактивной, когда папка не может вместить сборку. Нажмите **Browse** и выберите другую папку.
   * **Low disk space** открывается, когда на диске меньше свободного места, чем нужно для установки, или меньше 1 ГБ. Нажмите **Continue anyway** , чтобы установить, или закройте диалог и выберите другую папку.
-  * **Update NVIDIA driver** открывается для сборки **NVIDIA** , когда ваш драйвер старше версии 580. В нём показаны версия вашего драйвера и рекомендуемый минимум. Нажмите **Continue anyway** , чтобы установить с текущим драйвером, или сначала обновите драйвер.
+  * **Update NVIDIA driver** появляется для сборки **NVIDIA** в Windows, когда ваш драйвер старше минимума, необходимого ComfyUI (сейчас 527.41). В уведомлении написано **Update your NVIDIA driver to use your RTX 4090** (или **your GPU**), показаны версия вашего драйвера и минимум, а также кнопки **Download driver** (открывает страницу драйверов NVIDIA) и **Check again**. Пока драйвер не пройдёт проверку, кнопка **Install** недоступна, если только вы не выберете **Install for CPU instead** : тогда настройка переключится на CPU-сборку, которая работает намного медленнее.
 
 
 
@@ -185,7 +192,7 @@ Comfy Desktop возвращается на **Home** , а установка и�
 
 ## Добавить существующий ComfyUI
 
-Если вы установили ComfyUI самостоятельно, из Git-клона или портативной сборки, его можно добавить в Comfy Desktop. Comfy Desktop запускает его из этой папки и не перемещает и не копирует файлы. ![Окно изменения настроек для существующей сборки, пронумерованное: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=fe5a5c99ede3cb980f58e63195b631c2)
+Если вы установили ComfyUI самостоятельно, из Git-клона или портативной сборки, его можно добавить в Comfy Desktop. Comfy Desktop запускает его из этой папки и не перемещает и не копирует файлы. ![Окно изменения настроек для существующей сборки, пронумерованное: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=d6d5d3dc837a7bc9249daa81667a48e3)
 
   1. **How to start** : **Use an existing build**.
   2. **Where it is** : **On this computer**.
@@ -207,7 +214,7 @@ Comfy Desktop возвращается на **Home** , а установка и�
 
 ## Подключиться к серверу ComfyUI
 
-Удалённая сборка открывает сервер ComfyUI, который работает на другой машине, например на GPU-сервере в вашей сети. Вам понадобится URL сервера. ![Лист изменения настроек для удалённой сборки с нумерацией: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=ed0a876c78a6048644bffa92717cbec1)
+Удалённая сборка открывает сервер ComfyUI, который работает на другой машине, например на GPU-сервере в вашей сети. Вам понадобится URL сервера. ![Лист изменения настроек для удалённой сборки с нумерацией: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=2b97eb96c76c5858beda31c77c209991)
 
   1. **How to start** : **Use an existing build**.
   2. **Name** : имя сборки.
@@ -228,7 +235,7 @@ Comfy Desktop возвращается на **Home** , а установка и�
 
 ## Запустить, остановить и перезапустить сборку
 
-Сведения о том, как запустить сборку и открыть ComfyUI, см. в разделе [Открыть ComfyUI](https://docs.comfy.org/ru/installation/desktop/overview#%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C-comfyui). Сборка Comfy Cloud открывается кнопкой **Open Cloud** на её странице, а удалённая сборка открывается кнопкой **Open remote**.
+Сведения о том, как запустить сборку и открыть ComfyUI, см. в разделе [Открыть ComfyUI](https://docs.comfy.org/ru/installation/desktop/install#%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C-comfyui). Сборка Comfy Cloud открывается кнопкой **Open Cloud** на её странице, а удалённая сборка открывается кнопкой **Open remote**.
 
 ### Запустить несколько сборок
 
@@ -239,7 +246,7 @@ Comfy Desktop возвращается на **Home** , а установка и�
   * **Close and start** : останавливает перечисленные сборки, затем запускает выбранную.
   * **Run all** : запускает сборку и оставляет остальные работающими.
 
-Закройте диалог, чтобы отменить запуск. Чтобы больше не видеть этот диалог, откройте **Настройки рабочего стола** в **боковой панели** и в разделе **Preferences** отключите **Warn before running multiple builds**.
+Закройте диалог, чтобы отменить запуск. Чтобы больше не видеть этот диалог, откройте **Настройки** в **боковой панели** и в разделе **Preferences** отключите **Warn before running multiple builds**.
 
 ### Остановить или перезапустить сборку
 
@@ -298,6 +305,8 @@ ComfyUI останавливается, и его окно закрываетс�
 ## Исправить сборку
 
 Разберитесь с установкой, которая не завершилась, сбоем, проблемой с папкой или конфликтом портов.
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

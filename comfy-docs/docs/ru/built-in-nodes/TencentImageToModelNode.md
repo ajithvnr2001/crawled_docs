@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/TencentImageToModelNode/
-title: Hunyuan3D: \u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435(\u044f) \u0432 \u043c\u043e\u0434\u0435\u043b\u044c (Pro) - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hy3D: \u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435(\u044f) \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:11.141873+00:00
+fetched_at: 2026-12-21T16:43:36.180122+00:00
 ---
 
-# Hunyuan3D: Изображение(я) в модель (Pro) - ComfyUI Built-in Node Documentation - ComfyUI
+# Hy3D: Изображение(я) в модель - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/TencentImageToModelNode/
 
 Tencent
 
-# Hunyuan3D: Изображение(я) в модель (Pro) - ComfyUI Built-in Node Documentation
+# Hy3D: Изображение(я) в модель - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -35,7 +35,7 @@ Tencent
 `тип генерации`| Тип генерируемой 3D-модели. Выбор опции открывает дополнительные связанные параметры.| DYNAMICCOMBO| Да| `"Normal"`  
 `"LowPoly"`  
 `"Geometry"`  
-`generate_type.pbr`| Включает генерацию материалов на основе физически корректного рендеринга (PBR). Этот параметр виден только когда `тип генерации` установлен в “Normal” или “LowPoly” (по умолчанию: False).| BOOLEAN| Нет| -  
+`pbr`| Включает генерацию материалов на основе физически корректного рендеринга (PBR). Этот параметр виден только когда `тип генерации` установлен в “Normal” или “LowPoly” (по умолчанию: False).| BOOLEAN| Нет| -  
 `generate_type.polygon_type`| Тип полигонов для построения сетки. Этот параметр виден только когда `тип генерации` установлен в “LowPoly”.| COMBO| Нет| `"triangle"`  
 `"quadrilateral"`  
 `seed`| Значение зерна для процесса генерации. Зерно определяет, должен ли узел перезапускаться; результаты недетерминированы независимо от зерна (по умолчанию: 0).| INT| Да| 0 - 2147483647  
@@ -46,9 +46,9 @@ Tencent
 
 Имя выхода| Описание| Тип данных  
 ---|---|---  
-`model_file`| Устаревший выход для обратной совместимости.| STRING  
+`файл модели`| Устаревший выход для обратной совместимости.| STRING  
 `GLB`| Сгенерированная 3D-модель в формате файла GLB (Binary GL Transmission Format).| FILE3DGLB  
-`OBJ`| Сгенерированная 3D-модель в формате файла OBJ (Wavefront).| FILE3DOBJ  
+`OBJ`| Сгенерированная 3D-модель в файловом формате OBJ (Wavefront). Если API не возвращает файл OBJ, выход содержит вместо него файл GLB.| FILE3DOBJ  
 `texture_image`| Текстурное изображение для сгенерированной 3D-модели.| IMAGE  
 `optional_metallic`| Карта металличности для PBR-материалов. Возвращает черное изображение, если недоступна.| IMAGE  
 `optional_normal`| Карта нормалей для PBR-материалов. Возвращает черное изображение, если недоступна.| IMAGE  
@@ -58,7 +58,9 @@ Tencent
 
 * * *
 
-**Source fingerprint (SHA-256):** `56ac9e55bd9bb3a5c7c46c2de1ea06921cf41c0971471f6d0b64166722705e4d`
+**Source fingerprint (SHA-256):** `dcf627a30c7680f652e158b54d73bdcaff56321134940cc36630342f3d34d52a`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 
@@ -66,4 +68,4 @@ Tencent
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TencentImageToModelNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TencentImageToModelNode)
 
-[Hunyuan3D: Редактирование 3D-текстуры](https://docs.comfy.org/ru/built-in-nodes/Tencent3DTextureEditNode)[Hunyuan3D: Модель в UV](https://docs.comfy.org/ru/built-in-nodes/TencentModelTo3DUVNode)
+[Hy3D: редактирование 3D-текстуры](https://docs.comfy.org/ru/built-in-nodes/Tencent3DTextureEditNode)[Hy3D: Модель в UV](https://docs.comfy.org/ru/built-in-nodes/TencentModelTo3DUVNode)

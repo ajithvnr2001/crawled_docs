@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/faq/
 title: FAQ \u043f\u043e Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:26.050315+00:00
+fetched_at: 2026-12-21T16:43:32.662637+00:00
 ---
 
 # FAQ по Comfy Desktop - ComfyUI
@@ -49,8 +49,8 @@ Comfy Desktop входит в число нескольких вариантов
 
 Нет. Comfy Desktop проверяет наличие новой версии вскоре после запуска, а затем каждые 10 минут, и эту проверку нельзя отключить. Единственная настройка обновлений: **Automatically install Desktop updates** в разделе **Desktop settings → Updates** , и по умолчанию она включена.
 
-  * **On** : новая версия скачивается в фоне и устанавливается без запроса. Пока идёт загрузка, в строке заголовка отображается **Downloading update…** , а когда обновление готово к применению, там появляется **Desktop Update Ready**.
-  * **Off** : в строке заголовка отображается **Desktop Update** , а карточка обновлений показывает **Update … available**. Обновление всё равно скачивается в фоне, но само по себе ничего не устанавливается. Оно не применяется ни при выходе из приложения, ни при следующем запуске. Когда обновление готово, нажмите плашку **Desktop Update Ready** и выберите **Restart & Update**.
+  * **On** : новая версия скачивается в фоне и устанавливается без запроса. Пока идёт загрузка, вкладка **Updates** показывает **Downloading update …** , а когда обновление готово к применению, внизу боковой панели появляется **Restart to update**.
+  * **Off** : внизу боковой панели появляется **Update Desktop** , а вкладка **Updates** показывает **Update available**. Обновление всё равно скачивается в фоне, но само по себе ничего не устанавливается. Оно не применяется ни при выходе из приложения, ни при следующем запуске. Когда вкладка покажет **Update ready to install** , нажмите **Restart to update** , а затем **Update & restart**.
 
 Версия ComfyUI внутри сборки обновляется отдельно. Откройте вкладку **Overview** этой сборки и выберите там канал **Stable** или **Latest on GitHub**.В Linux встроенное средство обновления не применяется к установкам из `.deb`. Скачайте новый пакет по [универсальной ссылке для загрузки](https://dl.todesktop.com/241130tqe9q3y) и установите его командой `sudo apt install ./*.deb`.
 
@@ -74,7 +74,7 @@ Comfy Desktop входит в число нескольких вариантов
 
 Как скачать Comfy Desktop?
 
-Скачайте последнюю сборку для Windows или macOS с официальной [страницы загрузки ComfyUI](https://comfy.org/download). В Linux скачайте `.deb` или AppImage по [универсальной ссылке](https://dl.todesktop.com/241130tqe9q3y) из [репозитория Comfy Desktop](https://github.com/Comfy-Org/Comfy-Desktop). Чтобы запустить из исходников, см. [руководство по установке в Linux](https://docs.comfy.org/ru/installation/desktop/overview#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfy-desktop-%D0%B4%D0%BB%D1%8F-%D0%B2%D0%B0%D1%88%D0%B5%D0%B9-%D0%BE%D1%81).
+Скачайте последнюю сборку для Windows или macOS с официальной [страницы загрузки ComfyUI](https://comfy.org/download). В Linux скачайте `.deb` или AppImage по [универсальной ссылке](https://dl.todesktop.com/241130tqe9q3y) из [репозитория Comfy Desktop](https://github.com/Comfy-Org/Comfy-Desktop). Чтобы запустить из исходников, см. [руководство по установке в Linux](https://docs.comfy.org/ru/installation/desktop/install#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfy-desktop-%D0%B4%D0%BB%D1%8F-%D0%B2%D0%B0%D1%88%D0%B5%D0%B9-%D0%BE%D1%81).
 
 Можно ли установить одновременно Классический Desktop и Comfy Desktop?
 
@@ -172,7 +172,7 @@ GPU не обнаружен
 
 Как проверить журналы запуска Comfy Desktop?
 
-Приложение Comfy Desktop ведёт файл `app.log` с ротацией. Быстрее всего найти его через **Настройки рабочего стола → Логи → Диагностика → Открыть папку журналов**. **Настройки рабочего стола** находятся в нижней части боковой панели.Папки журналов по умолчанию:
+Приложение Comfy Desktop ведёт файл `app.log` с ротацией. Быстрее всего найти его через **Настройки рабочего стола → Логи → Диагностика → Открыть папку журналов**. **Настройки** находятся в нижней части боковой панели.Папки журналов по умолчанию:
 
   * **Windows:** `%APPDATA%\Comfy Desktop\logs`
   * **macOS:** `~/Library/Logs/Comfy Desktop`
@@ -191,11 +191,13 @@ Comfy Desktop и его установки хранятся на диске от
   1. **Удалите установки** из приложения (правый клик → Remove) или удалите папки установок вручную
   2. **Удалите приложение** стандартным способом вашей системы (Add/Remove Programs в Windows, перетаскивание в Корзину в macOS, менеджер пакетов в Linux)
 
-При этом не удаляются настройки приложения, журналы, общие модели и выходы. Об оставшихся папках и полной очистке см. разделы [Windows](https://docs.comfy.org/ru/installation/desktop/overview#uninstall-comfy-desktop), [macOS](https://docs.comfy.org/ru/installation/desktop/overview#uninstall-comfy-desktop) и [Linux](https://docs.comfy.org/ru/installation/desktop/overview#uninstall-comfy-desktop).
+При этом не удаляются настройки приложения, журналы, общие модели и выходы. Об оставшихся папках и полной очистке см. разделы [Windows](https://docs.comfy.org/ru/installation/desktop/install#%D1%83%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C-comfy-desktop), [macOS](https://docs.comfy.org/ru/installation/desktop/install#%D1%83%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C-comfy-desktop) и [Linux](https://docs.comfy.org/ru/installation/desktop/install#%D1%83%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C-comfy-desktop).
 
 Можно ли запускать Comfy Desktop в headless-режиме или режиме сервера?
 
-Нет. Comfy Desktop представляет собой локальное приложение с графическим интерфейсом и не поддерживает headless-режим, режим «только сервер» или удалённую работу. Для запуска и управления экземплярами ComfyUI требуется графическая среда рабочего стола.Для headless-развёртываний или развёртываний на сервере используйте **ручную установку ComfyUI** или сборку **Windows Portable**.
+Нет. Comfy Desktop представляет собой локальное приложение с графическим интерфейсом и не поддерживает headless-режим, режим «только сервер» или удалённую работу. Для запуска и управления экземплярами ComfyUI требуется графическая среда рабочего стола.Для развёртывания в headless-режиме или на сервере используйте **ручную установку ComfyUI** или сборку **Windows Portable**.
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

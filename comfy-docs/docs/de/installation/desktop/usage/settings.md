@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/settings/
 title: Comfy Desktop-Einstellungen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:14.826003+00:00
+fetched_at: 2026-12-21T16:43:33.715126+00:00
 ---
 
 # Comfy Desktop-Einstellungen - ComfyUI
@@ -41,17 +41,17 @@ Comfy Desktop führt Ihre ComfyUI-Builds aus, und die **Desktop-Einstellungen** 
 
 ## Desktop-Einstellungen öffnen
 
-  * Klicken Sie unten in der **Seitenleiste** auf **Desktop-Einstellungen**. In einem Fenster, in dem ComfyUI läuft, können Sie außerdem das **Menü** der **Titelleiste** öffnen und **Desktop-Einstellungen** auswählen. Informationen zur **Seitenleiste** und zur **Titelleiste** finden Sie unter [In Comfy Desktop zurechtfinden](https://docs.comfy.org/de/installation/desktop/usage/overview#in-der-seitenleiste-zurechtfinden).
+  * Klicken Sie unten in der **Seitenleiste** auf **Einstellungen**. In einem Fenster, in dem ComfyUI läuft, können Sie außerdem das **Menü** der **Titelleiste** öffnen und **Desktop-Einstellungen** auswählen. Informationen zur **Seitenleiste** und zur **Titelleiste** finden Sie unter [In Comfy Desktop zurechtfinden](https://docs.comfy.org/de/installation/desktop/usage/overview#in-der-seitenleiste-zurechtfinden).
 
-![Die Seite „Builds“ mit Nummerierung: 1 die Zeile „Desktop-Einstellungen“ unten in der Seitenleiste](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_00_menu.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=c97240c1f20f3c0debf36bdb40fcde7f)
+![Die Seite „Builds“ mit Nummerierung: 1 die Zeile „Einstellungen“ unten in der Seitenleiste](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/usage/comfy_desktop_settings_00_menu.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=1ca90eb3afd8fabee78ce798ee9463de)
 
-  1. **Desktop-Einstellungen** : öffnet das Einstellungsfenster für die gesamte App.
+  1. **Einstellungen** : öffnet das Einstellungsfenster für die gesamte App.
 
 Das Fenster **Desktop-Einstellungen** enthält links fünf Tabs: **Preferences** , **Updates** , **Folders** , **Advanced** und **Logs**. Klicken Sie auf einen Tab, um ihn zu öffnen.
 
 ## Einstellungen festlegen
 
-Der Tab **Preferences** legt die Sprache der App, die Seite, auf der ein neues Fenster geöffnet wird, und das Verhalten von Comfy Desktop beim Schließen von Fenstern oder beim Starten von Builds fest. ![Desktop-Einstellungsfenster mit nummerierten Tabs: 1 Preferences, 2 Updates, 3 Folders, 4 Advanced, 5 Logs, und der geöffnete Tab Preferences mit Language, den Schaltern unter App behavior, Privacy und Community](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_01_preferences.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=09b8afb7b1bcaed10987864e58ed0e48)
+Der Tab **Preferences** legt die Sprache der App, die Seite, auf der ein neues Fenster geöffnet wird, und das Verhalten von Comfy Desktop beim Schließen von Fenstern oder beim Starten von Builds fest. ![Desktop-Einstellungsfenster mit nummerierten Tabs: 1 Preferences, 2 Updates, 3 Folders, 4 Advanced, 5 Logs, und der geöffnete Tab Preferences mit Language, der Auswahl Start page, den Schaltern unter App behavior \(inklusive Comfy Agent\), Privacy und Community](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy_desktop_settings_01_preferences.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=b69373697abe0953c7ec317d3b75d5fe)
 
   1. **Preferences**
   2. **Updates**
@@ -71,9 +71,9 @@ Einstellung| Standard| Was sie bewirkt
 **Confirm before closing a window**|  Aus| Fragt nach, bevor ein Fenster geschlossen wird, wenn dadurch ComfyUI beendet oder Comfy Desktop geschlossen wird.  
 **Warn before running multiple builds**|  Ein| Zeigt eine Warnung an, bevor Sie einen weiteren lokalen ComfyUI-Build starten, während bereits einer läuft oder gerade startet.  
 **Hide Cloud from the build picker**|  Aus| Blendet die Zeile Comfy Cloud aus **Home** aus. Comfy Cloud funktioniert weiterhin, und Sie können den Schalter jederzeit wieder ausschalten.  
-**Comfy Agent**|  On| Starts ComfyUI with Comfy Agent when it is available to you. Takes effect the next time you start ComfyUI. See [Get started with Comfy Agent](https://docs.comfy.org/de/agent-tools/in-app-agent-installation).  
+**Comfy Agent**|  An| Startet ComfyUI mit Comfy Agent, wenn es für Sie verfügbar ist. Wirkt sich beim nächsten Start von ComfyUI aus. Siehe [Erste Schritte mit Comfy Agent](https://docs.comfy.org/de/agent-tools/in-app-agent-installation).  
   
-Unter **Privacy** :
+**Comfy Agent** ist standardmäßig an. Wenn Sie den Schalter ausschalten, fügt Comfy Desktop beim Start eines lokalen Builds `--disable-agent` hinzu, sodass ComfyUI ohne Comfy Agent läuft, auch wenn das Feature für Ihr Konto verfügbar ist. Unter **Privacy** :
 
   * **Share anonymous usage telemetry** : sendet anonyme Nutzungsdaten. Der Schalter ist an, bis Sie ihn ausschalten.
   * **Opt-in to beta features** : erlaubt Comfy Desktop, frühe ComfyUI-Funktionen in Ihren Builds zu aktivieren. Siehe Beta-Funktionen aktivieren.
@@ -93,7 +93,7 @@ Wenn ein Build mit einer Beta-Funktion startet, zeigt ein Hinweis in seiner **Ti
 
 Comfy Desktop sucht 2 Sekunden nach dem Start und danach alle 10 Minuten nach Updates für sich selbst. Comfy Desktop bietet keinen Update-Kanal zur Auswahl. Der Update-Kanal auf der Seite eines Builds gilt für das ComfyUI in diesem Build: siehe [ComfyUI aktualisieren](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren).
 
-Unter Linux hängt die Art der Aktualisierung von Comfy Desktop davon ab, ob Sie das `.deb`-Paket, das AppImage oder einen Source-Checkout installiert haben. Siehe [Aktualisieren unter Linux](https://docs.comfy.org/de/installation/desktop/overview#comfy-desktop-f%C3%BCr-ihr-betriebssystem-installieren).
+Unter Linux hängt die Art der Aktualisierung von Comfy Desktop davon ab, ob Sie das `.deb`-Paket, das AppImage oder einen Source-Checkout installiert haben. Siehe [Aktualisieren unter Linux](https://docs.comfy.org/de/installation/desktop/install#comfy-desktop-f%C3%BCr-ihr-betriebssystem-installieren).
 
 ### Updates automatisch installieren lassen
 
@@ -102,7 +102,7 @@ Unter Linux hängt die Art der Aktualisierung von Comfy Desktop davon ab, ob Sie
   * Unter macOS und Linux, wenn Sie Comfy Desktop beenden.
   * Unter Windows beim nächsten Start von Comfy Desktop.
 
-Ist der Schalter deaktiviert, wird ein Update erst installiert, wenn Sie auf **Restart & update** klicken.
+Ist der Schalter deaktiviert, wird ein Update erst installiert, wenn Sie auf **Update & restart** klicken.
 
 ### Über die Seitenleiste aktualisieren
 
@@ -110,8 +110,8 @@ Wenn ein Update einen Schritt von Ihnen verlangt, zeigt eine Schaltfläche am un
 
 Schaltfläche| Angezeigt, wenn| Klicken Sie darauf, um  
 ---|---|---  
-**Update Desktop**|  Ein Update verfügbar ist und **Automatically install Desktop updates** deaktiviert ist.| Den Dialog **Desktop update available** zu öffnen. Klicken Sie auf **Download**.  
-**Restart to update**|  Das Update heruntergeladen wurde und auf einen Neustart wartet.| Den Dialog **Desktop update ready** zu öffnen. Klicken Sie auf **Restart & update**, um mit dem Update neu zu starten.  
+**Update Desktop**|  ein Update verfügbar ist und **Automatically install Desktop updates** deaktiviert ist.| den Dialog **Desktop update available** zu öffnen. Klicken Sie auf **Download**.  
+**Restart to update**|  das Update heruntergeladen wurde und auf einen Neustart wartet.| den Dialog **Comfy Desktop is ready** zu öffnen. Klicken Sie auf **Update & restart**, um mit dem Update neu zu starten.  
   
 Die Schaltfläche ist ausgeblendet, solange es nichts zu tun gibt. Ist **Automatically install Desktop updates** aktiviert, wird ein Update ohne Schaltfläche in der Seitenleiste heruntergeladen, und der Fortschritt wird auf dem Tab **Updates** angezeigt.
 
@@ -120,12 +120,12 @@ Die Schaltfläche ist ausgeblendet, solange es nichts zu tun gibt. Ist **Automat
   1. Öffnen Sie die **Desktop-Einstellungen** und klicken Sie auf den Tab **Updates**.
   2. Klicken Sie auf **Check for updates**.
   3. Wenn auf dem Tab **Update available** steht, klicken Sie auf **Download**.
-  4. Wenn auf dem Tab **Update ready to install** steht, klicken Sie auf **Restart & update**.
+  4. Wenn auf dem Tab **Update ready to install** steht, klicken Sie auf **Update & restart**.
 
-Comfy Desktop startet mit dem Update neu. Das Update war erfolgreich, wenn auf dem Tab **Updates** **Comfy Desktop is up to date** steht und **Installed** die heruntergeladene Version anzeigt. ![Tab „Updates“ mit der Anzeige Comfy Desktop is up to date und Installed v1.2.1, nummeriert: 1 die Statuszeile und die installierte Version, 2 Check for updates, 3 Automatically install Desktop updates](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_02_updates.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=683ac1cf9950d014f737fd459160ab0f)
+Comfy Desktop startet mit dem Update neu. Das Update war erfolgreich, wenn auf dem Tab **Updates** **Comfy Desktop is up to date** steht und **Installed** die heruntergeladene Version anzeigt. ![Tab „Updates“ mit der Anzeige Comfy Desktop is up to date, Installed v1.2.5 und Last checked Just now, nummeriert: 1 die Statuszeile mit installierter Version und letzter Prüfung, 2 Check for updates, 3 Automatically install Desktop updates](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy_desktop_settings_02_updates.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=68d2ccae5a258a7e397617a227930804)
 
-  1. **Comfy Desktop is up to date** und **Installed** : die Statuszeile und die App-Version, die Sie jetzt verwenden. Findet eine Prüfung ein Update, steht dort stattdessen **Update available**.
-  2. **Check for updates** : führt sofort eine Prüfung aus. Comfy Desktop sucht auch selbst nach Updates, 2 Sekunden nach dem Start und danach alle 10 Minuten.
+  1. **Comfy Desktop is up to date** und **Installed** : die Statuszeile und die App-Version, die Sie jetzt verwenden. **Last checked** zeigt, wann zuletzt geprüft wurde. Findet eine Prüfung ein Update, steht dort stattdessen **Update available**.
+  2. **Check for updates** : führt sofort eine Prüfung aus. Comfy Desktop sucht auch von sich aus nach Updates, 2 Sekunden nach dem Start und danach alle 10 Minuten.
   3. **Automatically install Desktop updates** : standardmäßig aktiviert. Siehe Updates automatisch installieren lassen.
 
 
@@ -137,9 +137,9 @@ Gemeinsame Ordner ermöglichen es jedem Build, dieselben Modelle, Eingänge und 
   1. **Default install location** : der übergeordnete Ordner, den Comfy Desktop vorschlägt, wenn Sie einen Build erstellen. Eine Änderung verschiebt keine vorhandenen Builds.
   2. **Shared folders** : eine einzige Liste mit den Ordnern **Models** , **Input** und **Output**. Jeder Build verwendet sie standardmäßig. Informationen zum Ändern dieser Einstellung für einen einzelnen Build finden Sie unter [Auswählen, welche Ordner der Build verwendet](https://docs.comfy.org/de/installation/desktop/usage/build-folders#festlegen-welche-ordner-der-build-verwendet).
   3. **Ordnerzeile** : Klicken Sie auf den Pfad, um den Ordner zu öffnen, oder klicken Sie auf das Ordnersymbol, um einen anderen Ordner auszuwählen.
-  4. **Use for downloads** und das Tag **Downloads** : die Zeile Models, in der Downloads gespeichert werden. Siehe [Wo Downloads gespeichert werden](https://docs.comfy.org/de/installation/desktop/usage/downloads#wo-downloads-gespeichert-werden).
+  4. **Use for downloads** und das Tag **Downloads** : die Zeile **Models** , in die Downloads gespeichert werden. Siehe [Wo Downloads gespeichert werden](https://docs.comfy.org/de/installation/desktop/usage/downloads#wo-downloads-gespeichert-werden).
   5. **Add models folder** : fügt einen weiteren Modellordner hinzu, den jeder Build standardmäßig verwendet.
-  6. **Remove Comfy Desktop data** : entfernt unter macOS und Linux die Protokolle, Caches und temporären Dateien der App, bevor Sie sie deinstallieren. Siehe [Comfy Desktop unter macOS deinstallieren](https://docs.comfy.org/de/installation/desktop/overview#comfy-desktop-deinstallieren) oder [Restdaten unter Linux entfernen](https://docs.comfy.org/de/installation/desktop/overview#comfy-desktop-deinstallieren).
+  6. **Remove Comfy Desktop data** : entfernt unter macOS und Linux die Protokolle, Caches und temporären Dateien der App, bevor Sie sie deinstallieren. Siehe [Comfy Desktop unter macOS deinstallieren](https://docs.comfy.org/de/installation/desktop/install#comfy-desktop-deinstallieren) oder [Restdaten unter Linux entfernen](https://docs.comfy.org/de/installation/desktop/install#comfy-desktop-deinstallieren).
 
 So verwalten Sie die gemeinsamen Modellordner:
 
@@ -154,7 +154,7 @@ Ordner| macOS und Linux| Windows
 **Default install location**| `~/ComfyUI-Installs`| `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Installs`  
 Gemeinsame **Models** , **Input** , **Output**| `~/ComfyUI-Shared/models`, `input`, `output`| `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared\models`, `input`, `output`  
   
-Unter Windows: Wenn Ihr Benutzerordner bereits `ComfyUI-Installs` oder `ComfyUI-Shared` enthielt, verwendet Comfy Desktop diese weiter. Wenn Sie Comfy Desktop auf einem anderen Laufwerk als dem Systemlaufwerk installiert haben, befinden sich die Ordner stattdessen unter `<drive>:\Comfy-Desktop`.
+Wenn Ihr Benutzerordner unter Windows bereits `ComfyUI-Installs` oder `ComfyUI-Shared` enthielt, verwendet Comfy Desktop diese weiter. Wenn Sie Comfy Desktop auf einem anderen Laufwerk als dem Systemlaufwerk installiert haben, befinden sich die Ordner stattdessen unter `<drive>:\Comfy-Desktop`.
 
 ## Spiegel und Hardwarebeschleunigung einstellen
 
@@ -179,6 +179,8 @@ Das App-Log zeichnet auf, was Comfy Desktop tut, einschließlich der Ausgabe, we
   2. **Log-Ordner öffnen** : öffnet den Ordner, der das App-Log enthält.
 
 Der Ordner enthält `app.log` für die aktuelle Sitzung. Bei jedem Start und wenn `app.log` 5 MB überschreitet, benennt Comfy Desktop die alte Datei in `app.log_<timestamp>.log` um und behält bis zu 50 davon. Wählen Sie die Datei aus der Sitzung aus, in der das Problem aufgetreten ist.
+
+Zuletzt geändert am 21. Dezember 2026
 
 War diese Seite hilfreich?
 

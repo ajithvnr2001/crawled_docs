@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/OpenAIChatNode/
 title: OpenAI ChatGPT - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:47.890573+00:00
+fetched_at: 2026-12-21T16:43:37.193249+00:00
 ---
 
 # OpenAI ChatGPT - ComfyUI Built-in Node Documentation - ComfyUI
@@ -27,7 +27,8 @@ Openai
 ---|---|---|---|---  
 `запрос`| Текстовые входные данные для модели, используемые для генерации ответа (по умолчанию: пустая строка).| STRING| Да| -  
 `сохранять_контекст`| Этот параметр устарел и не оказывает эффекта (по умолчанию: False).| BOOLEAN| Да| -  
-`модель`| Модель, используемая для генерации ответа (по умолчанию: `gpt-6.2-sol`)| COMBO| Да| `gpt-6.2-astra`  
+`модель`| Модель, используемая для генерации ответа (по умолчанию: `gpt-6.2-sol`)| COMBO| Да| `gpt-6.3-astra`  
+`gpt-6.2-astra`  
 `gpt-6.2-sol`  
 `gpt-6-astra`  
 `gpt-6.1-sol`  
@@ -61,7 +62,9 @@ Openai
 
 * * *
 
-**Source fingerprint (SHA-256):** `02d2de048ffd84bc56db2effa155ad5fef3e00cbd71f7b5850f6947247565cbe`
+**Source fingerprint (SHA-256):** `a98b69fd0b6dbb333f25a3a0d3e3bec5a3c7d7f3ce1d675db0320cee52d61b1f`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

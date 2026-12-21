@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/settings/
 title: Comfy Desktop settings - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:12.208915+00:00
+fetched_at: 2026-12-21T16:43:33.016827+00:00
 ---
 
 # Comfy Desktop settings - ComfyUI
@@ -41,17 +41,17 @@ Comfy Desktop runs your ComfyUI builds, and **Desktop settings** holds the optio
 
 ## Open Desktop settings
 
-  * At the bottom of the **sidebar** , click **Desktop settings**. In a window that runs ComfyUI, you can also open the **title bar** **Menu** and select **Desktop settings**. See [Get around Comfy Desktop](https://docs.comfy.org/installation/desktop/usage/overview#find-your-way-around-the-sidebar) for the **sidebar** and **title bar**.
+  * At the bottom of the **sidebar** , click **Settings**. In a window that runs ComfyUI, you can also open the **title bar** **Menu** and select **Desktop settings**. See [Get around Comfy Desktop](https://docs.comfy.org/installation/desktop/usage/overview#find-your-way-around-the-sidebar) for the **sidebar** and **title bar**.
 
-![The Builds page, numbered: 1 the Desktop settings row at the bottom of the sidebar](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_00_menu.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=c97240c1f20f3c0debf36bdb40fcde7f)
+![The Builds page, numbered: 1 the Settings row at the bottom of the sidebar](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/usage/comfy_desktop_settings_00_menu.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=1ca90eb3afd8fabee78ce798ee9463de)
 
-  1. **Desktop settings** : opens the settings window for the whole app.
+  1. **Settings** : opens the settings window for the whole app.
 
 The **Desktop settings** window has five tabs on its left: **Preferences** , **Updates** , **Folders** , **Advanced** , and **Logs**. Click a tab to switch to it.
 
 ## Set your preferences
 
-The **Preferences** tab sets the app language, the page a new window opens on, and how Comfy Desktop behaves when you close windows or start builds. ![Desktop settings window with its tabs numbered: 1 Preferences, 2 Updates, 3 Folders, 4 Advanced, 5 Logs, and the Preferences tab open on Language, the App behavior switches, Privacy, and Community](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_01_preferences.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=09b8afb7b1bcaed10987864e58ed0e48)
+The **Preferences** tab sets the app language, the page a new window opens on, and how Comfy Desktop behaves when you close windows or start builds. ![Desktop settings window with its tabs numbered: 1 Preferences, 2 Updates, 3 Folders, 4 Advanced, 5 Logs, and the Preferences tab open on Language, the Start page select, the App behavior switches including Comfy Agent, Privacy, and Community](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy_desktop_settings_01_preferences.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=b69373697abe0953c7ec317d3b75d5fe)
 
   1. **Preferences**
   2. **Updates**
@@ -73,7 +73,7 @@ Setting| Default| What it does
 **Hide Cloud from the build picker**|  Off| Hides the Comfy Cloud row from **Home**. Comfy Cloud keeps working, and you can turn the switch off again any time.  
 **Comfy Agent**|  On| Starts ComfyUI with Comfy Agent when it is available to you. Takes effect the next time you start ComfyUI. See [Get started with Comfy Agent](https://docs.comfy.org/agent-tools/in-app-agent-installation).  
   
-Under **Privacy** :
+**Comfy Agent** is on by default. While the switch is off, Comfy Desktop adds `--disable-agent` when it starts a local build, so ComfyUI runs without Comfy Agent even when the feature is available to your account. Under **Privacy** :
 
   * **Share anonymous usage telemetry** : sends anonymous usage data. The switch shows on until you turn it off.
   * **Opt-in to beta features** : lets Comfy Desktop turn on early ComfyUI features in your builds. See Turn on beta features.
@@ -93,7 +93,7 @@ When a build starts with a beta feature, a notice in its **title bar** reads **A
 
 Comfy Desktop checks for updates to itself 2 seconds after it starts and then every 10 minutes. Comfy Desktop has no update channel to choose. The update channel on a build’s page is for ComfyUI in that build: see [Update ComfyUI](https://docs.comfy.org/installation/desktop/usage/build-management#update-comfyui).
 
-On Linux, how Comfy Desktop updates depends on whether you installed the `.deb` package, the AppImage, or a source checkout. See [Updating on Linux](https://docs.comfy.org/installation/desktop/overview#install-comfy-desktop-for-your-os).
+On Linux, how Comfy Desktop updates depends on whether you installed the `.deb` package, the AppImage, or a source checkout. See [Updating on Linux](https://docs.comfy.org/installation/desktop/install#install-comfy-desktop-for-your-os).
 
 ### Let updates install on their own
 
@@ -102,7 +102,7 @@ On Linux, how Comfy Desktop updates depends on whether you installed the `.deb` 
   * On macOS and Linux, when you quit Comfy Desktop.
   * On Windows, the next time you start Comfy Desktop.
 
-When the switch is off, an update installs only when you click **Restart & update**.
+When the switch is off, an update installs only when you click **Update & restart**.
 
 ### Update from the sidebar
 
@@ -111,7 +111,7 @@ When an update needs something from you, a button at the bottom of the **sidebar
 Button| When it shows| Click it to  
 ---|---|---  
 **Update Desktop**|  An update is available and **Automatically install Desktop updates** is off.| Open the **Desktop update available** dialog. Click **Download**.  
-**Restart to update**|  The update has downloaded and is waiting for a restart.| Open the **Desktop update ready** dialog. Click **Restart & update** to restart into the update.  
+**Restart to update**|  The update has downloaded and is waiting for a restart.| Open the **Comfy Desktop is ready** dialog. Click **Update & restart** to restart into the update.  
   
 The button is hidden while there is nothing to do. With **Automatically install Desktop updates** on, an update downloads without a button in the sidebar, and its progress shows on the **Updates** tab.
 
@@ -120,11 +120,11 @@ The button is hidden while there is nothing to do. With **Automatically install 
   1. Open **Desktop settings** and click the **Updates** tab.
   2. Click **Check for updates**.
   3. If the tab reads **Update available** , click **Download**.
-  4. When the tab reads **Update ready to install** , click **Restart & update**.
+  4. When the tab reads **Update ready to install** , click **Update & restart**.
 
-Comfy Desktop restarts into the update. The update worked when the **Updates** tab reads **Comfy Desktop is up to date** and **Installed** shows the version you downloaded. ![Updates tab reading Comfy Desktop is up to date with Installed v1.2.1, numbered: 1 the status line and the installed version, 2 Check for updates, 3 Automatically install Desktop updates](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_02_updates.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=683ac1cf9950d014f737fd459160ab0f)
+Comfy Desktop restarts into the update. The update worked when the **Updates** tab reads **Comfy Desktop is up to date** and **Installed** shows the version you downloaded. ![Updates tab reading Comfy Desktop is up to date with Installed v1.2.5 and Last checked Just now, numbered: 1 the status line with the installed version and the last check, 2 Check for updates, 3 Automatically install Desktop updates](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy_desktop_settings_02_updates.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=68d2ccae5a258a7e397617a227930804)
 
-  1. **Comfy Desktop is up to date** and **Installed** : the status line and the app version you now run. When a check finds an update, the line reads **Update available** instead.
+  1. **Comfy Desktop is up to date** and **Installed** : the status line and the app version you now run. **Last checked** shows when the last check ran. When a check finds an update, the line reads **Update available** instead.
   2. **Check for updates** : runs a check right away. Comfy Desktop also checks on its own, 2 seconds after it starts and then every 10 minutes.
   3. **Automatically install Desktop updates** : on by default. See Let updates install on their own.
 
@@ -139,7 +139,7 @@ Shared folders let every build use the same models, inputs, and outputs, so you 
   3. **Folder row** : click the path to open the folder, or click the folder icon to pick another folder.
   4. **Use for downloads** and the **Downloads** tag: the models row that downloads go to. See [Where downloads are saved](https://docs.comfy.org/installation/desktop/usage/downloads#where-downloads-are-saved).
   5. **Add models folder** : adds another models folder that every build uses by default.
-  6. **Remove Comfy Desktop data** : on macOS and Linux, removes the app’s logs, caches, and temporary files before you uninstall it. See [uninstall Comfy Desktop on macOS](https://docs.comfy.org/installation/desktop/overview#uninstall-comfy-desktop) or [remove leftover data on Linux](https://docs.comfy.org/installation/desktop/overview#uninstall-comfy-desktop).
+  6. **Remove Comfy Desktop data** : on macOS and Linux, removes the app’s logs, caches, and temporary files before you uninstall it. See [uninstall Comfy Desktop on macOS](https://docs.comfy.org/installation/desktop/install#uninstall-comfy-desktop) or [remove leftover data on Linux](https://docs.comfy.org/installation/desktop/install#uninstall-comfy-desktop).
 
 To manage the shared model folders:
 
@@ -179,6 +179,8 @@ The app log records what Comfy Desktop does, including the output when a build i
   2. **Open logs folder** : opens the folder that holds the app log.
 
 The folder holds `app.log` for the current session. At each start, and when `app.log` passes 5 MB, Comfy Desktop renames the old file to `app.log_<timestamp>.log` and keeps up to 50 of them. Pick the file from the session where the problem happened.
+
+Last modified on December 21, 2026
 
 Was this page helpful?
 

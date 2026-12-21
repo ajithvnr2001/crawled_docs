@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/usage/build-troubleshooting/
 title: Corregir un build que falla en Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:36.541911+00:00
+fetched_at: 2026-12-21T16:43:33.947357+00:00
 ---
 
 # Corregir un build que falla en Comfy Desktop - ComfyUI
@@ -23,7 +23,7 @@ Builds
 
 Copiar páginaCopiar página
 
-Revisa el mensaje que muestra Comfy Desktop cuando un build no se instala, no inicia o se cierra, y corrige una carpeta faltante, un puerto ocupado o un ComfyUI que sigue en ejecución.
+Revisa el mensaje de Comfy Desktop cuando un build no se instala, no inicia o se cierra, y corrige una carpeta faltante, un puerto ocupado o un ComfyUI abierto.
 
 Copiar páginaCopiar página
 
@@ -39,20 +39,41 @@ Cuando un build falla, Comfy Desktop lo indica en varios lugares:
   * **página del build** : un chip rojo junto al nombre. Haz clic en él para abrir los detalles.
   * **Inicio** : la tarjeta del build muestra **Didn’t start** o indica un problema con el build, como **Install failed** o **Folder not found**. Un cierre inesperado no aparece en la tarjeta.
 
-Busca abajo el mensaje que veas.
+![Página Builds con un build que no se inició: un punto rojo en la fila del build en la barra lateral, el chip Didn't start en su mosaico y View error al principio del menú de acciones del build](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-failed-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=54172fe6e336927bbd59be26c4306fc2) Busca abajo el mensaje que veas.
 
 ComfyUI didn't install
 
-La instalación se detuvo antes de finalizar. El diálogo **Installing ComfyUI** muestra **ComfyUI didn’t install** e indica el paso que falló. Haz clic en **View logs** en el diálogo para leer la salida.Después, el build muestra **Install failed** : **This build’s installation did not finish. Uninstall it and reinstall.** Haz clic en [**Uninstall**](https://docs.comfy.org/es/installation/desktop/usage/build-duplicate-and-remove#eliminar-una-compilaci%C3%B3n) para desinstalar el build y luego [vuelve a instalarlo](https://docs.comfy.org/es/installation/desktop/usage/instance-management#instalar-una-compilaci%C3%B3n-nueva).
+La instalación se detuvo antes de finalizar. El diálogo **Installing ComfyUI** muestra **ComfyUI didn’t install** , indica el paso que falló y el motivo, como que el equipo se quedó sin espacio en disco o que se cortó la conexión, y conserva los registros.
+
+  * **View logs** : lee la salida en el diálogo.
+  * **Try again** : instala el build de nuevo. El botón aparece cuando Comfy Desktop guardó el fallo.
+  * **Use Cloud instead** : abre Comfy Cloud. Aparece cuando tienes un build de Comfy Cloud.
+
+**Try again** se detiene con **Desktop can’t verify that it created the folder at {path}. Choose Forget to keep the files, then install the build in a new folder.** cuando el build se adoptó desde Legacy Desktop o cuando su carpeta también contiene otro build. Una compilación adoptada desde Legacy Desktop no tiene **Forget** ; [desinstálala](https://docs.comfy.org/es/installation/desktop/usage/build-duplicate-and-remove) en su lugar.Cierra el diálogo con **Back**. El build queda en la página **Builds** con **Install failed** ; haz clic en su tarjeta en **Home** para ver sus registros de nuevo. Para quitarlo, elige una opción:
+
+  * **Forget** , en la página del build, quita el build fallido y sus registros guardados de Comfy Desktop. La carpeta permanece en tu equipo.
+  * **Delete failed installation** , en el menú de acciones rápidas, elimina permanentemente la carpeta y todo lo que contiene. Confirma con **Delete**.
+
+
 
 ComfyUI didn't start
 
-El build no pudo iniciarse. La página del build muestra **ComfyUI didn’t start** con el motivo.
+El build no pudo iniciarse. La página del build muestra **ComfyUI didn’t start** con el motivo. Cuando ComfyUI se detiene porque falta un paquete de Python, el motivo dice **Some Python packages are missing. Open the logs to see which one.**
 
   1. Haz clic en **View logs** en la página del build o selecciona **View error** en el menú de acciones rápidas para leer qué salió mal.
   2. Corrige la causa. En el diálogo que se abre, haz clic en **Try again**.
 
 
+
+Your NVIDIA driver is too old for this PyTorch
+
+ComfyUI se detuvo al iniciar porque el controlador NVIDIA es demasiado antiguo para la versión de PyTorch de este build. El diálogo **ComfyUI didn’t start** muestra este aviso y abre sus registros.
+
+  * **Download driver** abre la página de controladores de NVIDIA. Instala el controlador más reciente para tu GPU.
+  * **Open Update** aparece cuando el diálogo puede nombrar una versión de PyTorch que tu controlador ejecuta. Abre la pestaña **Overview** del build para cambiar el build a ese PyTorch.
+  * **Change PyTorch** abre la misma pestaña **Overview** cuando el diálogo no nombra una versión de PyTorch. Elige otro PyTorch allí.
+
+Después de actualizar el controlador o cambiar PyTorch, vuelve a iniciar el build.
 
 ComfyUI exited unexpectedly
 
@@ -108,10 +129,12 @@ Another ComfyUI is using this build's database
 
 Otro ComfyUI usa la base de datos de este build, así que ComfyUI no puede iniciarse para este build. Cierra el otro ComfyUI, o la aplicación que lo inició, y vuelve a iniciar el build. Para ejecutar ambos a la vez, dale a uno de ellos su propia ubicación de base de datos con el argumento de inicio `--database-url`.
 
+Última modificación el 21 de diciembre de 2026
+
 ¿Esta página le ayudó?
 
 SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/desktop/usage/build-troubleshooting.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/desktop/usage/build-troubleshooting)
 
-[Duplicar o eliminar](https://docs.comfy.org/es/installation/desktop/usage/build-duplicate-and-remove)[Espacios de trabajo y builds](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds)
+[Duplicar o eliminar](https://docs.comfy.org/es/installation/desktop/usage/build-duplicate-and-remove)[Aplicaciones](https://docs.comfy.org/es/installation/desktop/usage/apps)

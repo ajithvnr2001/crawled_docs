@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/installation/desktop/usage/workspaces-and-builds/
-title: Team builds in Comfy Desktop: install, update, and upload - ComfyUI
+title: Team builds in Comfy Desktop: install, update, and deploy - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:35.684130+00:00
+fetched_at: 2026-12-21T16:43:32.321947+00:00
 ---
 
-# Team builds in Comfy Desktop: install, update, and upload - ComfyUI
+# Team builds in Comfy Desktop: install, update, and deploy - ComfyUI
 
 > Source: https://docs.comfy.org/installation/desktop/usage/workspaces-and-builds/
 
@@ -16,26 +16,26 @@ Back to top
   * Choose the workspace whose builds you see
   * Install a build from your team
   * Update a team build
-  * Upload a build to the Developer Platform
+  * Deploy a build to Comfy Cloud
   * Troubleshoot
 
 
 
 Usage Guide
 
-# Team builds in Comfy Desktop: install, update, and upload
+# Team builds in Comfy Desktop: install, update, and deploy
 
 Copy pageCopy page
 
-Install and update your team’s Developer Platform Builds in Comfy Desktop, and upload a local build to the Developer Platform as a draft.
+Install and update your team’s Developer Platform Builds in Comfy Desktop, and deploy a build on your computer to Comfy Cloud as a draft.
 
 Copy pageCopy page
 
-Comfy Desktop can install a ComfyUI setup that your team shares on the Comfy Developer Platform, such as one approved build with chosen models and Custom Nodes. On the Developer Platform, this setup is a Developer Platform Build that your workspace publishes in numbered versions, and Comfy Desktop installs one version on your computer as a team build. You choose the workspace, install its build, update it when your team publishes a newer version, and upload your own builds to the Developer Platform. To create a Build on the Developer Platform and publish its versions, see [Adding Custom Builds to Comfy Cloud](https://docs.comfy.org/development/deploy/cloud-custom-builds).
+Comfy Desktop can install a ComfyUI setup that your team shares on the Comfy Developer Platform, such as one approved build with chosen models and Custom Nodes. On the Developer Platform, this setup is a Developer Platform Build that your workspace publishes in numbered versions, and Comfy Desktop installs one version on your computer as a team build. You choose the workspace, install its build, update it when your team publishes a newer version, and deploy your own builds to Comfy Cloud. To create a Build on the Developer Platform and publish its versions, see [Adding Custom Builds to Comfy Cloud](https://docs.comfy.org/development/deploy/cloud-custom-builds).
 
 ## Choose the workspace whose builds you see
 
-Each workspace has its own Developer Platform Builds, and Comfy Desktop shows one workspace at a time. To see your team’s builds, log in first. Follow [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/overview#log-in-and-open-comfy-cloud). The workspace selected at the bottom of the **sidebar** decides what you see:
+Each workspace has its own Developer Platform Builds, and Comfy Desktop shows one workspace at a time. To see your team’s builds, log in first. Follow [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/install#log-in-and-open-comfy-cloud). The workspace selected at the bottom of the **sidebar** decides what you see:
 
   * **Home** , the **sidebar** , the **Builds** page, and build pages list only the builds in that workspace.
   * **New build** offers that workspace’s Developer Platform Builds under **Your team’s builds**. Your **Personal** workspace has its own.
@@ -83,7 +83,7 @@ Install the build
 
 Click **Install**. To follow the install, see [Install a new build](https://docs.comfy.org/installation/desktop/usage/instance-management#install-a-new-build).
 
-When the install finishes, the build’s tile on the **Builds** page shows **Build v** , the version you installed. If the build isn’t in the list, see Troubleshoot.
+When the install finishes, the build’s tile on the **Builds** page shows **Version** , the version you installed. On **Home** , a team build you haven’t used yet shows when it was last updated, such as **Updated 2h ago** , instead of when you last used it. If the build isn’t in the list, see Troubleshoot.
 
 ## Update a team build
 
@@ -96,20 +96,16 @@ A team build moves only between versions of its Developer Platform Build. When y
 
 The update replaces the build’s environment with the new version and keeps your Workflows and the models already staged. While it runs, its progress reads **Updating to v**. When it finishes, **Installed** shows the new version.
 
-## Upload a build to the Developer Platform
+## Deploy a build to Comfy Cloud
 
-**Upload build** starts a Developer Platform Build from a build on this computer, so your workspace can publish it and your team can install it. You need to be logged in, and the build must be installed on this computer. Comfy Cloud and remote builds can’t be uploaded.
+**Deploy to Cloud** turns a build on this computer into a Developer Platform Build that your workspace can publish and your team can install. You need to be logged in to a workspace, and the build must be installed on this computer. Comfy Cloud and remote builds can’t be deployed.
 
-  1. Right-click the build in the **sidebar** , or right-click its tile on the **Builds** page or its card on **Home**.
-  2. Select **Upload build**. Its hint reads **Upload this build to Comfy Developer Platform.**
+  1. Right-click the build in the **sidebar** , right-click its tile on the **Builds** page or its card on **Home** , or open the build’s page and click **Deploy to Cloud** at the bottom. The menu item’s hint reads **Run this build on Comfy Cloud.**
+  2. In the **Run this build on Comfy Cloud** dialog, pick how to set it up: 
+     * **Set up manually** : Comfy Desktop saves a manual snapshot of the build, which appears on its **Snapshots** tab, creates a draft in the Developer Platform workspace the build belongs to, and opens that draft in your browser. See [Save and restore snapshots](https://docs.comfy.org/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
+     * **Use your agent** , then **Open in Claude** , **Open in Codex** , or **Copy prompt** : Comfy Desktop takes the snapshot first, while the button reads **Taking a snapshot…** , then hands your agent a prompt with the build’s name, install folder, snapshot, and workspace. The copy option reads **Copied** for a moment, and **Open in Claude** and **Open in Codex** start the agent on that prompt.
 
-While it runs, the item reads **Creating…**. Comfy Desktop then:
-
-  1. Saves a manual snapshot of the build. It appears on the build’s **Snapshots** tab. See [Save and restore snapshots](https://docs.comfy.org/installation/desktop/usage/instance-management#save-and-restore-snapshots).
-  2. Sends the snapshot to the Developer Platform as a draft, in the workspace the build belongs to. A build in your **Personal** workspace goes to your **Personal** workspace.
-  3. Opens the draft in your browser, where the build page shows **Draft** and **Desktop snapshot received**.
-
-The draft doesn’t appear under **Your team’s builds** until a version of it is published and finishes building on the Developer Platform. To publish it, see [Publish the Build](https://docs.comfy.org/development/deploy/cloud-custom-builds#publish-the-build). If another task runs on the build, **Upload build** is grayed out. Hold the pointer over it to read **Wait for the current task on this build to finish.**
+**Read the docs** opens the developer documentation, and the dialog notes that the build’s custom node and model names go to Comfy Cloud to set it up. The draft doesn’t appear under **Your team’s builds** until a version of it is published and finishes building on the Developer Platform. To publish it, see [Publish the Build](https://docs.comfy.org/development/deploy/cloud-custom-builds#publish-the-build). If another task runs on the build, **Deploy to Cloud** is grayed out. Hold the pointer over it to read **Wait for the current task on this build to finish.**
 
 ## Troubleshoot
 
@@ -121,9 +117,11 @@ The dialog shows Couldn't load builds. Retry
 
 Comfy Desktop couldn’t load your workspace’s builds. Click **Couldn’t load builds. Retry** to load them again.
 
-Could not upload build
+Could not deploy to Cloud
 
-The **Could not upload build** alert gives the reason, such as **Could not create a draft in Comfy Developer Platform.** Select **Upload build** again.
+The **Could not deploy to Cloud** alert gives the reason, such as **Could not create a draft in Comfy Developer Platform.** Select **Deploy to Cloud** again. When the agent path fails instead, the alert reads **Could not open your agent** , **Could not copy the prompt** , or **Could not get the build ready**.
+
+Last modified on December 21, 2026
 
 Was this page helpful?
 

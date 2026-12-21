@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
-title: Hunyuan3D 3.6: \u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435(\u044f) \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hy3D 3.6: \u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435(\u044f) \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:06.080863+00:00
+fetched_at: 2026-12-21T16:43:36.248868+00:00
 ---
 
-# Hunyuan3D 3.6: Изображение(я) в модель - ComfyUI Built-in Node Documentation - ComfyUI
+# Hy3D 3.6: Изображение(я) в модель - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
 
 3d
 
-# Hunyuan3D 3.6: Изображение(я) в модель - ComfyUI Built-in Node Documentation
+# Hy3D 3.6: Изображение(я) в модель - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -27,14 +27,14 @@ fetched_at: 2026-12-08T19:24:06.080863+00:00
 
 Параметр| Описание| Тип данных| Обязательный| Диапазон  
 ---|---|---|---|---  
-`image`| Вид объекта спереди.| IMAGE| Да| -  
+`изображение`| Вид объекта спереди.| IMAGE| Да| -  
 `image_left`| Вид объекта слева. Необязательно.| IMAGE| Нет| -  
 `image_right`| Вид объекта справа. Необязательно.| IMAGE| Нет| -  
 `image_back`| Вид объекта сзади. Необязательно.| IMAGE| Нет| -  
 `face_count`| Приблизительное целевое количество граней; результат может отличаться. (по умолчанию: 500000)| INT| Да| от 1000 до 2000000  
-`generate_type`| Что генерирует узел. `"Geometry"` возвращает только сетку без текстуры в формате GLB.| DYNAMIC_COMBO| Да| `"Normal"`  
+`generate_type`| Что генерирует узел. `"Geometry"` возвращает только нетекстурированную сетку в формате GLB, которую затем также содержит выход OBJ.| DYNAMIC_COMBO| Да| `"Normal"`  
 `"Geometry"`  
-`seed`| Сид определяет, должен ли узел выполняться повторно; результаты недетерминированы независимо от сида. (по умолчанию: 42)| INT| Да| от 0 до 2147483647  
+`сид`| Сид определяет, должен ли узел выполняться повторно; результаты недетерминированы независимо от сида. (по умолчанию: 42)| INT| Да| от 0 до 2147483647  
   
 ### Входы “Normal”
 
@@ -55,7 +55,7 @@ False
   * Каждое изображение перед загрузкой уменьшается максимум до 4900 пикселей по длинной стороне; при этом после этого каждая сторона должна оставаться не менее 128 пикселей.
   * Подключение любого из `image_left`, `image_right` или `image_back` переключает запрос в режим нескольких видов.
   * `face_count` — это только приблизительная цель; возвращённая сетка может иметь другое количество граней.
-  * Если для `generate_type` задано значение `"Geometry"`, заполняется только выход GLB; выходы OBJ и текстур остаются пустыми.
+  * Выход OBJ передаёт тот же файл GLB всякий раз, когда ответ API не содержит файла OBJ; запуски `"Geometry"` его не возвращают, поэтому выход GLB содержит сетку, а выходы текстур остаются пустыми.
 
 
 
@@ -64,17 +64,19 @@ False
 Имя выхода| Описание| Тип данных  
 ---|---|---  
 `GLB`| Сгенерированная модель в формате GLB.| FILE3DGLB  
-`OBJ`| Сгенерированная модель в формате OBJ вместе с её текстурами. Пусто при генерации только геометрии.| FILE3DOBJ  
+`OBJ`| Сгенерированная модель в формате OBJ с её текстурами. Когда в ответе нет файла OBJ, этот выход передаёт тот же файл GLB, что и выход GLB.| FILE3DOBJ  
 `texture_image`| Текстура базового цвета.| IMAGE  
-`metallic`| Карта металличности. Пусто при генерации только геометрии; чёрное изображение 1x1, если у результата OBJ нет карты металличности.| IMAGE  
-`normal`| Карта нормалей. Пусто при генерации только геометрии; чёрное изображение 1x1, если у результата OBJ нет карты нормалей.| IMAGE  
-`roughness`| Карта шероховатости. Пусто при генерации только геометрии; чёрное изображение 1x1, если у результата OBJ нет карты шероховатости.| IMAGE  
+`металличность`| Карта металличности. Пусто при генерации только геометрии; чёрное изображение 1x1, если у результата OBJ нет карты металличности.| IMAGE  
+`нормаль`| Карта нормалей. Пусто при генерации только геометрии; чёрное изображение 1x1, если у результата OBJ нет карты нормалей.| IMAGE  
+`шероховатость`| Карта шероховатости. Пусто при генерации только геометрии; чёрное изображение 1x1, если у результата OBJ нет карты шероховатости.| IMAGE  
   
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36ImageToModelNode/ru.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `0e256e70748dd22eeae7c89c2d9b3cfaf391631301d31d011913b27a5f5f2407`
+**Source fingerprint (SHA-256):** `de674017776b7371d1cef882a787c361a7a71cd1d2b0592388c163738afa4710`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 
@@ -82,4 +84,4 @@ False
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode)
 
-[Meshy: Текстурирование модели (N1)](https://docs.comfy.org/ru/built-in-nodes/MeshyTextureN1Node)[Hunyuan3D 3.6: Текст в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)
+[Meshy: Текстурирование модели (N1)](https://docs.comfy.org/ru/built-in-nodes/MeshyTextureN1Node)[Hy3D 3.6: Текст в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting/
 title: Fehlgeschlagenen Build in Comfy Desktop beheben - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.816773+00:00
+fetched_at: 2026-12-21T16:43:34.250797+00:00
 ---
 
 # Fehlgeschlagenen Build in Comfy Desktop beheben - ComfyUI
@@ -39,20 +39,41 @@ Wenn ein Build fehlschlägt, kennzeichnet Comfy Desktop ihn an mehreren Stellen:
   * **Build-Seite** : ein roter Chip neben dem Namen. Klicken Sie darauf, um die Details zu öffnen.
   * **Home** : Auf der Build-Karte steht **Didn’t start** , oder es wird ein Problem mit dem Build genannt, etwa **Install failed** oder **Folder not found**. Ein Absturz wird auf der Karte nicht angezeigt.
 
-Suchen Sie unten die Meldung, die bei Ihnen angezeigt wird.
+![Builds-Seite mit einem fehlgeschlagenen Build: ein roter Punkt in der Build-Zeile der Seitenleiste, der Chip Didn't start auf der Kachel und View error oben im Aktionsmenü des Builds](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-failed-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=54172fe6e336927bbd59be26c4306fc2) Suchen Sie unten die Meldung, die bei Ihnen angezeigt wird.
 
 ComfyUI didn't install
 
-Die Installation wurde beendet, bevor sie abgeschlossen war. Im Dialog **Installing ComfyUI** steht **ComfyUI didn’t install** , und der fehlgeschlagene Schritt wird angezeigt. Klicken Sie im Dialog auf **View logs** , um die Ausgabe zu lesen.Danach zeigt der Build **Install failed** an: **This build’s installation did not finish. Uninstall it and reinstall.** Wählen Sie [**Uninstall**](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#build-entfernen) für den Build aus, und [installieren Sie ihn anschließend erneut](https://docs.comfy.org/de/installation/desktop/usage/instance-management#install-a-new-build).
+Die Installation wurde beendet, bevor sie abgeschlossen war. Im Dialog **Installing ComfyUI** steht **ComfyUI didn’t install** , der fehlgeschlagene Schritt und der Grund, etwa ein voller Datenträger oder eine unterbrochene Verbindung; die Logs bleiben erhalten.
+
+  * **View logs** : zeigt die Ausgabe im Dialog.
+  * **Try again** : installiert den Build erneut. Die Schaltfläche erscheint, wenn Comfy Desktop den Fehler gespeichert hat.
+  * **Use Cloud instead** : öffnet Comfy Cloud. Sie erscheint, wenn Sie einen Comfy-Cloud-Build haben.
+
+**Try again** bricht mit **Desktop can’t verify that it created the folder at {path}. Choose Forget to keep the files, then install the build in a new folder.** ab, wenn der Build aus dem Legacy-Desktop übernommen wurde oder sein Ordner einen weiteren Build enthält. Ein aus Legacy Desktop übernommener Build hat kein **Forget** ; [deinstallieren Sie ihn](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove) stattdessen.Schließen Sie den Dialog mit **Back**. Der Build bleibt auf der Seite **Builds** mit **Install failed** ; klicken Sie auf **Home** auf seine Karte, um die Logs erneut zu sehen. Zum Entfernen wählen Sie eine Option:
+
+  * **Forget** auf der Build-Seite entfernt den fehlgeschlagenen Build und seine gespeicherten Logs aus Comfy Desktop. Der Installationsordner bleibt auf dem Computer.
+  * **Delete failed installation** im Menü für Schnellaktionen löscht den Ordner mit allem Inhalt endgültig. Bestätigen Sie mit **Delete**.
+
+
 
 ComfyUI didn't start
 
-Der Build konnte nicht gestartet werden. Auf der Build-Seite wird **ComfyUI didn’t start** mit dem Grund angezeigt.
+Der Build konnte nicht gestartet werden. Auf der Build-Seite wird **ComfyUI didn’t start** mit dem Grund angezeigt. Wenn ComfyUI stoppt, weil ein Python-Paket fehlt, lautet der Grund **Some Python packages are missing. Open the logs to see which one.**
 
   1. Klicken Sie auf der Build-Seite auf **View logs** , oder wählen Sie im Menü für Schnellaktionen **View error** , um die Fehlerursache zu lesen.
   2. Beheben Sie die Ursache. Klicken Sie im geöffneten Dialog auf **Try again**.
 
 
+
+Your NVIDIA driver is too old for this PyTorch
+
+ComfyUI wurde beim Start beendet, weil der NVIDIA-Treiber für die PyTorch-Version in diesem Build zu alt ist. Der Dialog **ComfyUI didn’t start** zeigt diesen Hinweis und öffnet seine Protokolle.
+
+  * **Download driver** öffnet die NVIDIA-Treiberseite. Installieren Sie den neuesten Treiber für Ihre GPU.
+  * **Open Update** erscheint, wenn der Dialog eine PyTorch-Version nennen kann, die Ihr Treiber ausführt. Es öffnet den Tab **Overview** des Builds, um den Build auf dieses PyTorch umzustellen.
+  * **Change PyTorch** öffnet denselben Tab **Overview** , wenn der Dialog keine PyTorch-Version nennt. Wählen Sie dort ein anderes PyTorch.
+
+Starten Sie den Build nach der Treiberaktualisierung oder der PyTorch-Änderung erneut.
 
 ComfyUI exited unexpectedly
 
@@ -107,6 +128,8 @@ Eine frühere Comfy Desktop-Sitzung hat ein ComfyUI für diesen Build weiterlauf
 Another ComfyUI is using this build's database
 
 Ein anderes ComfyUI verwendet die Datenbank dieses Builds, sodass ComfyUI für diesen Build nicht starten kann. Schließen Sie das andere ComfyUI oder die App, die es gestartet hat, und starten Sie den Build erneut. Um beide gleichzeitig auszuführen, weisen Sie einem von ihnen mit dem Startargument `--database-url` einen eigenen Datenbankspeicherort zu.
+
+Zuletzt geändert am 21. Dezember 2026
 
 War diese Seite hilfreich?
 

@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/installation/desktop/usage/overview/
-title: Despl\u00e1zate por Comfy Desktop: Home, la barra lateral y la barra de t\u00edtulo - ComfyUI
+title: C\u00f3mo usar Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:33.367232+00:00
+fetched_at: 2026-12-21T16:43:33.410454+00:00
 ---
 
-# Desplázate por Comfy Desktop: Home, la barra lateral y la barra de título - ComfyUI
+# Cómo usar Comfy Desktop - ComfyUI
 
 > Source: https://docs.comfy.org/es/installation/desktop/usage/overview/
 
@@ -13,106 +13,131 @@ fetched_at: 2026-11-26T17:36:33.367232+00:00
 
 Volver arriba
 
-  * Empezar desde Home
+  * Comenzar desde Home
   * Hacer el recorrido guiado
-    * Volver a ver el recorrido
-  * Ubica la barra lateral
+    * Repetir el recorrido
+  * Conoce la barra lateral
+  * Ver tu trabajo reciente
   * Usar la barra de título
-  * Usa el menú de tu espacio de trabajo
+  * Usar el menú de tu espacio de trabajo
   * Revisa tus créditos
-  * Ir más allá
+  * Ve más allá
   * Solucionar problemas
 
 
 
 Guía de uso
 
-# Desplázate por Comfy Desktop: Home, la barra lateral y la barra de título
+# Cómo usar Comfy Desktop
 
 Copiar páginaCopiar página
 
-Orientación en Comfy Desktop tras el primer inicio: Home, la barra lateral, el recorrido guiado, la barra de título, tu espacio de trabajo y los créditos.
+Descripción general de Comfy Desktop: crear instalaciones nuevas, administrar instancias y más
 
 Copiar páginaCopiar página
 
 Esta página muestra las pantallas que usas en Comfy Desktop después del primer inicio: **Home** , el recorrido guiado, la **barra lateral** , la **barra de título** , tu espacio de trabajo y **Créditos**. Para instalar Comfy Desktop y tu primera compilación, consulta [Comfy Desktop](https://docs.comfy.org/es/installation/desktop/overview).
 
-## Empezar desde Home
+## Comenzar desde Home
 
-**Home** es la página en la que se abre Comfy Desktop. Desde **Home** , abres ComfyUI con un solo clic. **Home** muestra, de arriba abajo:
+**Home** es la página en la que se abre Comfy Desktop. Para abrir ComfyUI desde **Home** , haz clic en **Create** en la parte superior de la **barra lateral**. Abre ComfyUI en la compilación indicada en su tooltip, y la flecha que está al lado (**Choose the build to open**) elige otra compilación cuando tienes más de una. **Home** muestra, de arriba a abajo:
 
-  * **Open ComfyUI** : el botón de la esquina superior derecha. Abre ComfyUI en la build indicada en su tooltip. Cuando tienes más de una build, haz clic en la flecha que está junto al botón para elegir la build que quieres abrir.
-  * **[Apps](https://docs.comfy.org/es/installation/desktop/usage/apps)** : una fila de herramientas listas para usar, cuando **Apps** está activado. Haz clic en **See all apps** para abrir la página **Apps**.
-  * **Example workflows** : cuando **Apps** no está activado, la fila muestra flujos de trabajo de ejemplo en su lugar. Haz clic en la tarjeta del centro para abrir su página en comfy.org en tu navegador.
-  * **[Builds](https://docs.comfy.org/es/installation/desktop/usage/instance-management)** : hasta tres de tus builds, cada una como una tarjeta. Haz clic en una tarjeta para iniciar la build, o para abrirla cuando ya está en ejecución. Haz clic en **All builds** para ver todas tus builds. Si todavía no tienes una build local, la fila termina con un mosaico **New build**. Haz clic en él para iniciar una.
+  * **Recently used** : los flujos de trabajo que usaste en último lugar, cada uno con la compilación en la que se abre. La fila aparece cuando hayas usado un flujo de trabajo en el espacio de trabajo seleccionado.
+  * **Templates** : flujos de trabajo de ejemplo del catálogo de plantillas de Comfy. Haz clic en una tarjeta para abrir la plantilla, o en **See all** para abrir la página de plantillas. La insignia **Uses credits** indica que la plantilla se ejecuta en servidores de un socio en lugar de esta computadora.
+  * **[Aplicaciones](https://docs.comfy.org/es/installation/desktop/usage/apps)** : una fila de herramientas listas para usar. Haz clic en **See all apps** para abrir la página **Aplicaciones**.
+  * **[Compilaciones](https://docs.comfy.org/es/installation/desktop/usage/instance-management)** : hasta tres de tus compilaciones, cada una en una tarjeta. Haz clic en una tarjeta para iniciar la compilación o para abrirla cuando ya está en ejecución. Haz clic en **All builds** para ver todas tus compilaciones. Si todavía no tienes una compilación local, la fila termina con un mosaico **New build**. Haz clic en él para crear una.
 
-Una tarjeta de Comfy Cloud muestra **Log in to use** hasta que [inicies sesión](https://docs.comfy.org/es/installation/desktop/overview#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). ![Comfy Desktop Home con el título de bienvenida, el botón Open ComfyUI en la esquina superior derecha, una fila de Apps con See all apps debajo y la fila Builds con la tarjeta de Comfy Cloud y el mosaico New build](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-landing-page.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=330ba0827d4982aa26b46d23be200b14) Estás en **Home** cuando el título de la página dice **Welcome. Let’s create!**
+Una tarjeta de Comfy Cloud muestra **Log in to use** hasta que [inicies sesión](https://docs.comfy.org/es/installation/desktop/install#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). ![Comfy Desktop Home, numerado: 1 el botón Create en la parte superior de la barra lateral, 2 la fila TEMPLATES, 3 la fila APPS, 4 la fila BUILDS, 5 la tarjeta de la compilación ComfyUI, 6 Configuraciones al pie de la barra lateral](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-landing-page.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=b4726997041fd861456e2739d5e6e863)
+
+  1. **Create** : abre ComfyUI en la compilación indicada en su tooltip. La flecha de al lado elige otra compilación.
+  2. **Templates** : flujos de trabajo de ejemplo del catálogo de plantillas de Comfy. **See all** abre la página de plantillas.
+  3. **APPS** : una fila de aplicaciones que dan un resultado sin un flujo de trabajo.
+  4. **BUILDS** : tus compilaciones como tarjetas. Haz clic en una tarjeta para iniciar o abrir esa compilación.
+  5. **ComfyUI** : la compilación local instalada en esta computadora.
+  6. **Configuraciones** : configuraciones que se aplican a toda la aplicación.
+
+Estás en **Home** cuando el título de la página dice **Welcome. Let’s create!**
 
 ## Hacer el recorrido guiado
 
-La primera vez que se abre **Home** , un recorrido breve señala las partes de la página y la **barra lateral**. Explica qué es una compilación, las tarjetas de compilación de Comfy Cloud y locales, dónde ver todas tus compilaciones y empezar una nueva, y **Recursos**. Si usaste Comfy Desktop antes, el recorrido se abre con **Instances are now builds**.
+La primera vez que se abre **Home** , una guía breve señala las partes de la página y de la **barra lateral** : qué es un build, las tarjetas local y de Comfy Cloud, dónde ver todos tus builds y crear uno nuevo, **Apps** y **Assets**. Si ya usabas Comfy Desktop, empieza por **Instances are now builds**. **Next** y **Back** para moverte, **Skip** o `Esc` para cerrarla y **Done** en el último paso. El contador indica dónde estás, por ejemplo **1 of 8**. ![Guía en Comfy Desktop Home, numerada: 1 el título del paso, 2 el texto del paso, 3 la posición, 4 los botones Skip y Next](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-guided-tour.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=f6c10de747d097dad395ebd52a71ad06) Los números marcan el título y el texto del paso (1, 2), la posición (3) y **Skip** y **Next** (4).
 
-  * Haz clic en **Next** para avanzar al siguiente paso, en **Back** para volver al anterior, o en **Skip** para cerrar el recorrido. Presiona `Esc` para saltarlo también.
+### Repetir el recorrido
 
-El recorrido muestra su posición, por ejemplo **1 de 6** , y omite cualquier parte que no esté en pantalla. El último paso solo tiene **Back** y **Done**. Haz clic en **Done** para cerrar el recorrido. ![Recorrido guiado en Home de Comfy Desktop con su primer paso señalando la fila Builds, mostrando el título del paso, su texto, el contador 1 de N y los botones Skip y Next](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-guided-tour.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=49c972492d3705de471d1c634c6bdea1)
+Para verla otra vez, haz clic en la campana (**What’s new**) de la **barra de título** y elige **Take the tour**.
 
-### Volver a ver el recorrido
+## Conoce la barra lateral
 
-Para ver el recorrido de nuevo:
+La **barra lateral** a la izquierda de la ventana es la forma de moverte entre páginas. **Create** , en la parte superior, abre ComfyUI en tu compilación; las entradas de debajo abren páginas. ![Página Builds de Comfy Desktop, numerada: 1 Create, 2 Inicio, 3 Plantillas, 4 Aplicaciones, 5 Recents bajo el encabezado MY WORK, 6 Recursos, 7 Compilaciones, 8 la compilación de ComfyUI, 9 Comfy Cloud, con las tarjetas de compilación de ComfyUI y Comfy Cloud a la derecha](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=c4d72a91b5405ad079bab43928b37168)
 
-  1. En la **barra de título** , haz clic en la campana (**What’s new**).
-  2. Selecciona **Take the tour**.
+  1. **Create** : abre ComfyUI en la compilación indicada en su tooltip. La flecha de al lado elige otra compilación.
+  2. **Inicio** : la página con la que se abre Comfy Desktop.
+  3. **Plantillas** : el catálogo de plantillas de Comfy, con búsqueda, filtros y orden.
+  4. **Aplicaciones** : las herramientas listas para usar.
+  5. **Recents** : los flujos de trabajo que guardaste y las aplicaciones que ejecutaste, bajo el encabezado **MY WORK**.
+  6. **Recursos** : lo que generaron tus compilaciones y Comfy Cloud, bajo el encabezado **MY WORK**.
+  7. **Compilaciones** : todas tus compilaciones.
+  8. **ComfyUI** : la compilación local instalada en este equipo. Un punto verde la marca mientras se ejecuta.
+  9. **Comfy Cloud** : tus compilaciones en Comfy Cloud.
 
-Se abre **Home** y el recorrido empieza de nuevo.
-
-## Ubica la barra lateral
-
-La **barra lateral** a la izquierda de la ventana **Home** es la forma en que te mueves entre las páginas. ![Parte superior de la barra lateral de Comfy Desktop con Home, Apps y Assets, la lista de builds con un build de ComfyUI marcado con un punto verde, y Comfy Cloud](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=812941a7dc8597b4971afd9166f74dba) Cada entrada abre una página:
+Cada entrada abre una página:
 
 Entrada| Abre  
 ---|---  
-**Home**| **Home**. Cuando la **barra lateral** está expandida, también puedes abrirla haciendo clic en el logo de Comfy en la parte superior.  
-**Apps**|  La página [**Apps**](https://docs.comfy.org/es/installation/desktop/usage/apps), donde buscas una aplicación con **Search apps** y la abres. Esta entrada aparece solo cuando las **Aplicaciones** están activadas.  
-**Assets**| [**Assets**](https://docs.comfy.org/es/installation/desktop/usage/assets), donde exploras lo que generaron tus builds y Comfy Cloud.  
-**Builds**|  Todos tus builds.  
+**Home**| **Home**. Cuando la **barra lateral** está expandida, hacer clic en el logo de Comfy de la parte superior también la abre.  
+**Templates**|  La página **Templates** : flujos de trabajo de ejemplo del catálogo de Comfy. Búscalos, fíltralos por categoría, modelo o dónde se ejecutan, y abre uno en una compilación.  
+**Apps**|  La página [**Apps**](https://docs.comfy.org/es/installation/desktop/usage/apps), donde buscas una aplicación con **Search apps** y la abres.  
+**Recents**|  La página **Recents**: los flujos de trabajo que guardaste y las aplicaciones que ejecutaste, de más reciente a más antiguo.  
+**Assets**| [**Assets**](https://docs.comfy.org/es/installation/desktop/usage/assets), donde exploras lo que generaron tus compilaciones y Comfy Cloud.  
+**Builds**|  Todas tus compilaciones.  
   
-Debajo de **Builds** , la **barra lateral** enumera cada build:
+Debajo de **Builds** , la **barra lateral** enumera cada compilación:
 
-  * Haz clic en un build para abrir su página.
-  * Haz clic derecho en un build para ver un menú de acciones.
-  * Para iniciar un build nuevo, mantén el puntero sobre **Builds** y haz clic en el botón más (**+**) (**New build**).
+  * Haz clic en una compilación para abrir su página de compilación.
+  * Haz clic derecho en una compilación para ver un menú de acciones.
+  * Para iniciar una compilación nueva, mantén el puntero sobre **Builds** y haz clic en el botón más (**+**) (**New build**).
 
-Un punto verde en un build significa que está en ejecución. Un punto rojo significa que se bloqueó o que no se inició. Pasa el puntero sobre el build para ver el motivo. En la parte inferior de la **barra lateral** : ![Parte inferior de la barra lateral de Comfy Desktop con la sesión iniciada: Configuraciones de Escritorio, el saldo de créditos y el Espacio de trabajo personal con su botón de menú](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/installation/comfy-desktop-signed-in-sidebar.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=a947cfd9be8f5c2dbba67ed96165a737)
+Un punto verde en una compilación significa que está en ejecución. Un punto intermitente significa que se está iniciando. Un punto rojo significa que falló o no se inició. Pasa el puntero sobre la compilación para ver el motivo. En la parte inferior de la **barra lateral** : ![Parte inferior de la barra lateral de Comfy Desktop cuando has iniciado sesión: Configuraciones de Escritorio, el saldo de créditos y el Espacio de trabajo personal con su botón de menú](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/installation/comfy-desktop-signed-in-sidebar.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=a947cfd9be8f5c2dbba67ed96165a737)
 
-  * **Desktop update** : aparece cuando hay una actualización de Comfy Desktop disponible. Haz clic en ella y luego en **Download**. Cuando diga **Desktop update ready** , haz clic en ella y luego en **Restart & update**.
-  * **Desktop settings** : abre las configuraciones de Comfy Desktop. Consulta [Configuraciones de Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/settings).
+  * **Update Desktop** o **Restart to update** : aparece en la parte inferior de la barra lateral cuando una actualización requiere tu intervención. **Update Desktop** aparece mientras hay una actualización disponible y **Automatically install Desktop updates** está desactivado; haz clic y luego haz clic en **Download**. **Restart to update** aparece cuando la actualización ya se descargó; haz clic y luego haz clic en **Update & restart**. Consulta [Actualizar desde la barra lateral](https://docs.comfy.org/es/installation/desktop/usage/settings#actualizar-desde-la-barra-lateral).
+  * **Configuraciones** : abre las configuraciones de Comfy Desktop. Consulta [Configuraciones de Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/settings).
   * **Credits** : tu saldo, una vez que inicias sesión. Consulta Revisa tus créditos.
-  * **Log in to Comfy** : la tarjeta que usas para iniciar sesión. Una vez que inicias sesión, tu espacio de trabajo ocupa su lugar. Consulta [Inicia sesión y abre Comfy Cloud](https://docs.comfy.org/es/installation/desktop/overview#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud).
+  * **Log in to Comfy** : la tarjeta que usas para iniciar sesión. Una vez que inicias sesión, tu espacio de trabajo ocupa su lugar. Consulta [Inicia sesión y abre Comfy Cloud](https://docs.comfy.org/es/installation/desktop/install#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud).
 
-Para hacer espacio, haz clic en **Collapse sidebar** en la parte superior de la barra lateral. Las entradas conservan solo sus iconos, y la tarjeta **Log in to Comfy** se convierte en un icono **Log in**. Para abrir una página en su propia ventana, haz clic derecho en su entrada y selecciona **Open in new window**.
+Para hacer espacio, haz clic en **Collapse sidebar** en la parte superior de la barra lateral. Las entradas conservan solo sus iconos y la tarjeta **Log in to Comfy** se convierte en un icono **Log in**. Para abrir una página en su propia ventana, haz clic derecho en su entrada y selecciona **Open in new window**.
+
+## Ver tu trabajo reciente
+
+**Recents** , en la **barra lateral** bajo **MY WORK** , reúne el trabajo que puedes retomar en el espacio de trabajo que estás viendo: flujos de trabajo guardados en un build local o en Comfy Cloud, y apps que ejecutaste. Las entradas van de más reciente a más antigua. Cada tarjeta indica el build en el que se abre el flujo de trabajo, o **App** para una app, y hace cuánto lo usaste. La barra de herramientas de arriba filtra y ordena la lista:
+
+  * **Show** : **All** , **Workflows** o **Apps**.
+  * **Search recent** : busca un flujo de trabajo o una app por nombre.
+  * **Sort by** : **Last used** (por defecto) o **Name**.
+
+Haz clic en una tarjeta de flujo de trabajo para abrirlo en su build, o en una de app para abrirla. Si el filtro o la búsqueda no encuentran nada, la página ofrece **Show all**. Si aún no has guardado un flujo de trabajo ni ejecutado una app, muestra **Nothing here yet** y **Browse templates**. Si las apps no cargan, la página indica el problema y ofrece **Try again** ; cuando solo se cargaron algunos flujos de trabajo, solo se muestran flujos de trabajo.
 
 ## Usar la barra de título
 
-La **barra de título** se extiende por la parte superior de cada ventana de Comfy Desktop. ![Extremo derecho de la barra de título de Comfy Desktop: la campana de Novedades, Descargas y Menú](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=b0454ba202322e56c0d2bc650d5a8e2a) Sus botones de la derecha son:
+La **barra de título** recorre la parte superior de cada ventana de Comfy Desktop. ![Extremo derecho de la barra de título de Comfy Desktop, numerado: 1 la campana de Novedades, 2 Descargas, 3 Menú](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=0d315266c49028c557f399d83e95fe68) Sus botones a la derecha son:
 
-  * **Novedades** (la campana): abre un menú con **Hacer el recorrido**. Consulta Repetir el recorrido.
-  * **Descargas** : abre la bandeja de descargas. Una insignia cuenta las descargas en progreso, las descargas fallidas y las descargas finalizadas que no has visto.
-  * **Menú** : abre el menú de la barra de título.
+  1. **Novedades** (la campana): abre un menú con **Hacer el recorrido**. Consulta Repetir el recorrido.
+  2. **Descargas** : abre la bandeja de descargas. Una insignia cuenta las descargas en progreso, las descargas fallidas y las descargas finalizadas que no has visto.
+  3. **Menú** : abre el menú de la barra de título.
 
-En **Inicio** , **Menú** contiene **Pruebas de rendimiento** y **Benchmarks**. En una ventana que ejecuta ComfyUI, **Menú** también contiene:
+En **Home** , **Menú** contiene **Pruebas de rendimiento** y **Benchmarks**. En una ventana que ejecuta ComfyUI, **Menú** también contiene:
 
   * **Configuraciones de Escritorio** : abre las configuraciones de Comfy Desktop.
   * **Reiniciar zoom (N%)** : aparece cuando acercas o alejas el zoom de ComfyUI. Selecciónalo para volver al 100%.
   * **Cerrar ventana** : cierra esta ventana.
-  * **Salir de Desktop** : sale de Comfy Desktop.
+  * **Salir de Escritorio** : sale de Comfy Desktop.
 
-Una ventana que ejecuta ComfyUI también tiene un botón **Inicio** a la izquierda de la **barra de título**. Haz clic en él para volver a **Inicio**. Durante la configuración del primer inicio, **Menú** contiene solo **Saltar la incorporación**.
+Una ventana que ejecuta ComfyUI también tiene un botón **Home** a la izquierda de la **barra de título**. Haz clic en él para volver a **Home**. Durante la configuración del primer inicio, **Menú** solo contiene **Saltar el onboarding**.
 
-## Usa el menú de tu espacio de trabajo
+## Usar el menú de tu espacio de trabajo
 
-Iniciar sesión te permite usar Comfy Cloud y ver tus créditos. Para iniciar sesión, sigue [Inicia sesión y abre Comfy Cloud](https://docs.comfy.org/es/installation/desktop/overview#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). Una vez que hayas iniciado sesión, tu espacio de trabajo reemplaza la tarjeta **Log in to Comfy** en la parte inferior de la **barra lateral**. Haz clic en él para abrir un menú:
+Iniciar sesión te permite usar Comfy Cloud y muestra tus créditos. Para iniciar sesión, sigue [Iniciar sesión y abrir Comfy Cloud](https://docs.comfy.org/es/installation/desktop/install#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). Una vez que hayas iniciado sesión, tu espacio de trabajo reemplaza la tarjeta **Log in to Comfy** en la parte inferior de la **barra lateral**. Haz clic en ella para abrir un menú:
 
-  * Haz clic en el nombre del espacio de trabajo en la parte superior para cambiar a otro espacio de trabajo. **Home** y la **barra lateral** mostrarán entonces las compilaciones de ese espacio de trabajo.
+  * Haz clic en el nombre del espacio de trabajo, en la parte superior, para cambiar a otro espacio de trabajo. **Home** y la **barra lateral** mostrarán entonces las builds de ese espacio de trabajo.
   * **Configuración del espacio de trabajo** y **Administrar plan y créditos** se abren en tu navegador.
   * El menú también muestra tu correo electrónico y **Cerrar sesión**.
 
@@ -120,49 +145,47 @@ Iniciar sesión te permite usar Comfy Cloud y ver tus créditos. Para iniciar se
 
 ## Revisa tus créditos
 
-**Créditos** , en la parte inferior de la **barra lateral** , encima de tu espacio de trabajo, muestra tu saldo. Coloca el puntero sobre **Créditos** para actualizar el saldo.
+**Créditos** , en la parte inferior de la **barra lateral** , encima de tu espacio de trabajo, muestra tu saldo. Mantén el puntero sobre **Créditos** para actualizar el saldo.
 
-  * Para agregar créditos o cambiar tu plan, haz clic en **Créditos**. La página **Plan y créditos** de tu espacio de trabajo se abre en tu navegador.
+  * Para agregar créditos o cambiar tu plan, haz clic en **Créditos**. La página **Administrar plan y créditos** de tu espacio de trabajo se abre en tu navegador.
 
 
 
-## Ir más allá
+## Ve más allá
 
-Estas páginas abarcan compilaciones, aplicaciones, recursos y configuraciones.
+Estas páginas cubren builds, aplicaciones, recursos y configuraciones.
 
-## Compilaciones
+## Builds
 
-Instala, inicia, actualiza y configura las compilaciones, y guarda instantáneas.
+Instala, inicia, actualiza y configura builds, y guarda instantáneas.
 
 ## Aplicaciones
 
-Ejecuta herramientas listas para usar en Comfy Cloud o en tu propia GPU.
+Ejecuta herramientas listas en Comfy Cloud o en tu propia GPU.
 
 ## Recursos
 
-Explora lo que generaron tus compilaciones y Comfy Cloud.
+Explora lo que generaron tus builds y Comfy Cloud.
 
 ## Configuraciones
 
-Cambia las opciones de actualizaciones, almacenamiento y otras configuraciones de Comfy Desktop.
+Cambia las actualizaciones, el almacenamiento y otras configuraciones de Comfy Desktop.
 
 ## Solucionar problemas
 
-Usa estas entradas cuando una parte de **Home** o de la **barra lateral** no se cargue.
-
-Los flujos de trabajo de ejemplo no se cargan
-
-**Home** muestra **No se pudieron cargar los flujos de trabajo de ejemplo. Revisa tu conexión e inténtalo de nuevo.** Comprueba tu conexión a internet y luego haz clic en **Intentar de nuevo**.
+Usa estas entradas cuando una parte de **Inicio** o de la **barra lateral** no se carga.
 
 Las aplicaciones no se cargan
 
-**Home** muestra **No se pudieron cargar las aplicaciones. Revisa tu conexión e inténtalo de nuevo.** Comprueba tu conexión a internet y luego haz clic en **Intentar de nuevo**.
+**Inicio** muestra **No se pudieron cargar las aplicaciones. Revisa tu conexión e intenta de nuevo.** Revisa tu conexión a internet y luego haz clic en **Intentar de nuevo**.
 
 Créditos muestra No se puede cargar el saldo
 
-Comfy Desktop no puede leer tu saldo. Mantén el puntero sobre **Créditos** para volver a cargarlo.
+Comfy Desktop no puede leer tu saldo. Mantén el puntero sobre **Créditos** para cargarlo de nuevo.
 
 Reporta un problema con Comfy Desktop en [GitHub](https://github.com/Comfy-Org/Comfy-Desktop/issues). Reporta un problema con esta documentación en el [repositorio de documentación](https://github.com/Comfy-Org/docs/issues).
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 
@@ -170,4 +193,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/desktop/usage/overview.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/desktop/usage/overview)
 
-[Linux](https://docs.comfy.org/es/installation/desktop/linux)[Compilaciones](https://docs.comfy.org/es/installation/desktop/usage/instance-management)
+[Instalar y desinstalar](https://docs.comfy.org/es/installation/desktop/install)[Builds](https://docs.comfy.org/es/installation/desktop/usage/instance-management)

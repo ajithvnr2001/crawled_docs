@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/overview/
 title: Get around Comfy Desktop: Home, sidebar, and title bar - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:35.845429+00:00
+fetched_at: 2026-12-21T16:43:33.089344+00:00
 ---
 
 # Get around Comfy Desktop: Home, sidebar, and title bar - ComfyUI
@@ -17,6 +17,7 @@ Back to top
   * Take the guided tour
     * Replay the tour
   * Find your way around the sidebar
+  * See your recent work
   * Use the title bar
   * Use your workspace menu
   * Check your Credits
@@ -39,40 +40,54 @@ This page shows the screens you use in Comfy Desktop after first launch: **Home*
 
 ## Start from Home
 
-**Home** is the page Comfy Desktop opens on. From **Home** , you open ComfyUI in one click. **Home** shows, from top to bottom:
+**Home** is the page Comfy Desktop opens on. To open ComfyUI from **Home** , click **Create** at the top of the **sidebar**. It opens the build named in its tooltip, and the arrow next to it (**Choose the build to open**) picks another build when you have more than one. **Home** shows, from top to bottom:
 
-  * **Open ComfyUI** : the button in the top-right corner. It opens ComfyUI in the build named in its tooltip. When you have more than one build, click the arrow next to it to choose the build to open.
-  * **[Apps](https://docs.comfy.org/installation/desktop/usage/apps)** : a row of ready-made tools, when **Apps** are turned on. Click **See all apps** to open the **Apps** page.
-  * **Example workflows** : when **Apps** aren’t turned on, the row shows example Workflows instead. Click the card in the middle to open its page on comfy.org in your browser.
+  * **Recently used** : the workflows you used last, each with the build it opens in. The row appears once you have used a workflow in the selected workspace.
+  * **Templates** : example workflows from the Comfy template catalog. Click a card to open the template, or click **See all** to open the **Templates** page. A **Uses credits** badge means the template runs on a partner’s servers instead of this computer.
+  * **[Apps](https://docs.comfy.org/installation/desktop/usage/apps)** : a row of ready-made tools. Click **See all apps** to open the **Apps** page.
   * **[Builds](https://docs.comfy.org/installation/desktop/usage/instance-management)** : up to three of your builds, each as a card. Click a card to start the build, or to open the build when it’s running. Click **All builds** to see all your builds. If you don’t have a local build yet, the row ends with a **New build** tile. Click it to start one.
 
-A Comfy Cloud card shows **Log in to use** until you [log in](https://docs.comfy.org/installation/desktop/overview#log-in-and-open-comfy-cloud). ![Comfy Desktop Home with the welcome title, the Open ComfyUI button in the top-right corner, a row of Apps with See all apps below it, and the Builds row with the Comfy Cloud card and the New build tile](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-landing-page.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=330ba0827d4982aa26b46d23be200b14) You’re on **Home** when the page title reads **Welcome. Let’s create!**
+A Comfy Cloud card shows **Log in to use** until you [log in](https://docs.comfy.org/installation/desktop/install#log-in-and-open-comfy-cloud). ![Comfy Desktop Home, numbered: 1 the Create button at the top of the sidebar, 2 the TEMPLATES row, 3 the APPS row, 4 the BUILDS row, 5 the ComfyUI build card, 6 Settings at the bottom of the sidebar](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-landing-page.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=b4726997041fd861456e2739d5e6e863)
+
+  1. **Create** : opens ComfyUI in the build named in its tooltip. The arrow next to it picks another build.
+  2. **Templates** : example workflows from the Comfy catalog. **See all** opens the Templates page.
+  3. **APPS** : a row of apps that give a result without a Workflow.
+  4. **BUILDS** : your builds as cards. Click a card to start or open that build.
+  5. **ComfyUI** : the local build installed on this computer.
+  6. **Settings** : settings that apply to the whole app.
+
+You’re on **Home** when the page title reads **Welcome. Let’s create!**
 
 ## Take the guided tour
 
-The first time **Home** opens, a short tour points at the parts of the page and the **sidebar**. It explains what a build is, the Comfy Cloud and local build cards, where to see all your builds and start a new one, and **Assets**. If you used Comfy Desktop before, the tour opens with **Instances are now builds**.
-
-  * Click **Next** to go to the next step, **Back** to go to the previous one, or **Skip** to close the tour. Press `Esc` to skip it too.
-
-The tour shows its position, such as **1 of 6** , and skips any part that isn’t on screen. The last step has only **Back** and **Done**. Click **Done** to close the tour. ![Guided tour on Comfy Desktop Home with its first step pointing at the Builds row, showing the step title, its text, the 1 of N count, and the Skip and Next buttons](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-guided-tour.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=49c972492d3705de471d1c634c6bdea1)
+The first time **Home** opens, a short tour points at the parts of the page and the **sidebar** : what a build is, the local and Comfy Cloud cards, where to see all your builds and start a new one, **Apps** , and **Assets**. If you used Comfy Desktop before, it opens with **Instances are now builds**. Click **Next** and **Back** to move, **Skip** or `Esc` to close it, and **Done** on the last step. The counter shows where you are, such as **1 of 8**. ![Guided tour on Comfy Desktop Home, numbered: 1 the step title, 2 the step text, 3 the position, 4 the Skip and Next buttons](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-guided-tour.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=f6c10de747d097dad395ebd52a71ad06) The numbers mark the step title and its text (1, 2), the position (3), and **Skip** and **Next** (4).
 
 ### Replay the tour
 
-To see the tour again:
-
-  1. In the **title bar** , click the bell (**What’s new**).
-  2. Select **Take the tour**.
-
-**Home** opens, and the tour starts again.
+To see the tour again, click the bell (**What’s new**) in the **title bar** , then select **Take the tour**.
 
 ## Find your way around the sidebar
 
-The **sidebar** on the left of the **Home** window is how you move between pages. ![Top of the Comfy Desktop sidebar with Home, Apps, and Assets, and the Builds list with a ComfyUI build marked by a green dot, and Comfy Cloud](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=812941a7dc8597b4971afd9166f74dba) Each entry opens a page:
+The **sidebar** on the left of the window is how you move between pages. **Create** at the top opens ComfyUI in your build; the entries below it open pages. ![Builds page in Comfy Desktop, numbered: 1 Create, 2 Home, 3 Templates, 4 Apps, 5 Recents, 6 Assets under the MY WORK heading, 7 Builds, 8 ComfyUI, 9 Comfy Cloud, with the build cards for ComfyUI and Comfy Cloud on the right](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/installation/comfy-desktop-builds-sidebar.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=c4d72a91b5405ad079bab43928b37168)
+
+  1. **Create** : opens ComfyUI in the build named in its tooltip. The arrow next to it picks another build.
+  2. **Home** : the page Comfy Desktop opens on.
+  3. **Templates** : the Comfy template catalog, with search, filters, and sort.
+  4. **Apps** : the ready-made tools.
+  5. **Recents** : the workflows you saved and the apps you ran, under the **MY WORK** heading.
+  6. **Assets** : what your builds and Comfy Cloud generated, under the **MY WORK** heading.
+  7. **Builds** : all your builds.
+  8. **ComfyUI** : the local build installed on this computer. A green dot marks it while it runs.
+  9. **Comfy Cloud** : your builds on Comfy Cloud.
+
+Each entry opens a page:
 
 Entry| Opens  
 ---|---  
 **Home**| **Home**. When the **sidebar** is expanded, clicking the Comfy logo at the top opens it too.  
-**Apps**|  The [**Apps**](https://docs.comfy.org/installation/desktop/usage/apps) page, where you search for an app with **Search apps** and open it. This entry appears only when **Apps** are turned on.  
+**Templates**|  The **Templates** page: example workflows from the Comfy catalog. Search them, filter them by category, model, or where they run, and open one in a build.  
+**Apps**|  The [**Apps**](https://docs.comfy.org/installation/desktop/usage/apps) page, where you search for an app with **Search apps** and open it.  
+**Recents**|  The **Recents** page: the workflows you saved and the apps you ran, newest first.  
 **Assets**| [**Assets**](https://docs.comfy.org/installation/desktop/usage/assets), where you browse what your builds and Comfy Cloud generated.  
 **Builds**|  All your builds.  
   
@@ -82,35 +97,45 @@ Below **Builds** , the **sidebar** lists each build:
   * Right-click a build for a menu of actions.
   * To start a new build, hold the pointer over **Builds** and click the plus (**+**) button (**New build**).
 
-A green dot on a build means it’s running. A red dot means it crashed or didn’t start. Hover over the build to see why. At the bottom of the **sidebar** : ![Bottom of the Comfy Desktop sidebar when logged in: Desktop settings, the Credits balance, and the Personal workspace with its menu button](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/installation/comfy-desktop-signed-in-sidebar.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=a947cfd9be8f5c2dbba67ed96165a737)
+A green dot on a build means it’s running. A pulsing dot means it’s starting. A red dot means it crashed or didn’t start. Hover over the build to see why. At the bottom of the **sidebar** : ![Bottom of the Comfy Desktop sidebar when logged in: Desktop settings, the Credits balance, and the Personal workspace with its menu button](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/installation/comfy-desktop-signed-in-sidebar.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=a947cfd9be8f5c2dbba67ed96165a737)
 
-  * **Desktop update** : appears when an update to Comfy Desktop is available. Click it, and then click **Download**. When it reads **Desktop update ready** , click it, and then click **Restart & update**.
-  * **Desktop settings** : opens the settings for Comfy Desktop. See [Comfy Desktop settings](https://docs.comfy.org/installation/desktop/usage/settings).
+  * **Update Desktop** or **Restart to update** : appears at the bottom of the sidebar when an update needs you. **Update Desktop** shows while an update is available and **Automatically install Desktop updates** is off; click it, and then click **Download**. **Restart to update** shows once the update has downloaded; click it, and then click **Update & restart**. See [Update from the sidebar](https://docs.comfy.org/installation/desktop/usage/settings#update-from-the-sidebar).
+  * **Settings** : opens the settings for Comfy Desktop. See [Comfy Desktop settings](https://docs.comfy.org/installation/desktop/usage/settings).
   * **Credits** : your balance, once you log in. See Check your Credits.
-  * **Log in to Comfy** : the card you use to log in. Once you log in, your workspace takes its place. See [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/overview#log-in-and-open-comfy-cloud).
+  * **Log in to Comfy** : the card you use to log in. Once you log in, your workspace takes its place. See [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/install#log-in-and-open-comfy-cloud).
 
 To make room, click **Collapse sidebar** at the top of the sidebar. The entries keep only their icons, and the **Log in to Comfy** card becomes a **Log in** icon. To open a page in a window of its own, right-click its entry and select **Open in new window**.
 
+## See your recent work
+
+**Recents** , in the **sidebar** under **MY WORK** , lists the work you can pick up again in the workspace you’re viewing: workflows you saved in a local build or Comfy Cloud, and apps you ran. Entries are newest first. Each card shows the build the workflow opens in, or **App** for an app, and how long ago you used it. The toolbar at the top of the page filters and orders the list:
+
+  * **Show** : **All** , **Workflows** , or **Apps**.
+  * **Search recent** : finds a workflow or app by name.
+  * **Sort by** : **Last used** (the default) or **Name**.
+
+Click a workflow card to open the workflow in its build, or an app card to open the app. When the filter or search matches nothing, the page offers **Show all**. When you haven’t saved a workflow or run an app yet, it reads **Nothing here yet** and offers **Browse templates**. If your apps can’t load, the page names the problem and offers **Try again** ; when some workflows loaded, only workflows show.
+
 ## Use the title bar
 
-The **title bar** runs along the top of every Comfy Desktop window. ![Right end of the Comfy Desktop title bar: the What's new bell, Downloads, and Menu](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=b0454ba202322e56c0d2bc650d5a8e2a) Its buttons on the right are:
+The **title bar** runs along the top of every Comfy Desktop window. ![Right end of the Comfy Desktop title bar, numbered: 1 the What's new bell, 2 Downloads, 3 Menu](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=0d315266c49028c557f399d83e95fe68) Its buttons on the right are:
 
-  * **What’s new** (the bell): opens a menu with **Take the tour**. See Replay the tour.
-  * **Downloads** : opens the downloads tray. A badge counts downloads in progress, failed downloads, and finished downloads you haven’t seen.
-  * **Menu** : opens the title bar menu.
+  1. **What’s new** (the bell): opens a menu with **Take the tour**. See Replay the tour.
+  2. **Downloads** : opens the downloads tray. A badge counts downloads in progress, failed downloads, and finished downloads you haven’t seen.
+  3. **Menu** : opens the title bar menu.
 
 On **Home** , **Menu** holds **Performance tests** and **Benchmarks**. In a window that runs ComfyUI, **Menu** also holds:
 
   * **Desktop settings** : opens the settings for Comfy Desktop.
   * **Reset zoom (N%)** : appears when you zoom in or out of ComfyUI. Select it to return to 100%.
   * **Close window** : closes this window.
-  * **Quit Desktop** : quits Comfy Desktop.
+  * **Quit Comfy Desktop** : quits Comfy Desktop.
 
 A window that runs ComfyUI also has a **Home** button on the left of the **title bar**. Click it to go back to **Home**. During the setup on first launch, **Menu** holds only **Skip onboarding**.
 
 ## Use your workspace menu
 
-Logging in lets you use Comfy Cloud and shows your Credits. To log in, follow [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/overview#log-in-and-open-comfy-cloud). Once you’re logged in, your workspace replaces the **Log in to Comfy** card at the bottom of the **sidebar**. Click it for a menu:
+Logging in lets you use Comfy Cloud and shows your Credits. To log in, follow [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/install#log-in-and-open-comfy-cloud). Once you’re logged in, your workspace replaces the **Log in to Comfy** card at the bottom of the **sidebar**. Click it for a menu:
 
   * Click the workspace name at the top to switch to another workspace. **Home** and the **sidebar** then list that workspace’s builds.
   * **Workspace settings** and **Manage plan & credits** open in your browser.
@@ -150,10 +175,6 @@ Change updates, storage, and other settings for Comfy Desktop.
 
 Use these entries when a part of **Home** or the **sidebar** doesn’t load.
 
-Example Workflows don't load
-
-**Home** shows **Example workflows couldn’t be loaded. Check your connection and try again.** Check your internet connection, and then click **Try again**.
-
 Apps don't load
 
 **Home** shows **Apps couldn’t be loaded. Check your connection and try again.** Check your internet connection, and then click **Try again**.
@@ -164,10 +185,12 @@ Comfy Desktop can’t read your balance. Hold the pointer over **Credits** to lo
 
 Report a problem with Comfy Desktop on [GitHub](https://github.com/Comfy-Org/Comfy-Desktop/issues). Report a problem with this documentation in the [docs repository](https://github.com/Comfy-Org/docs/issues).
 
+Last modified on December 21, 2026
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/installation/desktop/usage/overview.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/installation/desktop/usage/overview)
 
-[Overview](https://docs.comfy.org/installation/desktop/overview)[Builds](https://docs.comfy.org/installation/desktop/usage/instance-management)
+[Install and uninstall](https://docs.comfy.org/installation/desktop/install)[Builds](https://docs.comfy.org/installation/desktop/usage/instance-management)

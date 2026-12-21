@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/TripoTextureNodeV2/
 title: Tripo: \u0422\u0435\u043a\u0441\u0442\u0443\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043c\u043e\u0434\u0435\u043b\u0438 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:17.416339+00:00
+fetched_at: 2026-12-21T16:43:34.436129+00:00
 ---
 
 # Tripo: Текстурирование модели - ComfyUI Built-in Node Documentation - ComfyUI
@@ -78,14 +78,16 @@ false
 Имя выхода| Описание| Тип данных  
 ---|---|---  
 `model task_id`| ID задачи операции текстурирования, который можно передать другим узлам Tripo.| MODEL_TASK_ID  
-`GLB`| Текстурированная модель в формате GLB. Пусто, если источник — quad-сетка или импорт FBX.| FILE_3D_GLB  
-`FBX`| Текстурированная модель в формате FBX. Tripo возвращает FBX для quad-сеток и импортов FBX; в остальных случаях пусто.| FILE_3D_FBX  
+`GLB`| Модель в том виде, в каком её вернула Tripo: FBX для quad-сеток и импорта FBX, иначе GLB. Выходы GLB и FBX содержат один и тот же файл.| FILE_3D_GLB  
+`FBX`| Модель в том виде, в каком её вернула Tripo: FBX для quad-сеток и импорта FBX, иначе GLB. Выходы GLB и FBX содержат один и тот же файл.| FILE_3D_FBX  
   
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNodeV2/ru.md)
 
 * * *
 
 **Source fingerprint (SHA-256):** `dd9b05e37fcdd29896a50451b92a267862ad94b59abfb8680c8b648390cca091`
+
+Последнее изменение 21 декабря 2026 г.
 
 Была ли эта страница полезной?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/workspaces-and-builds/
 title: Workspaces und ComfyUI Builds in Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:30.406916+00:00
+fetched_at: 2026-12-21T16:43:33.795821+00:00
 ---
 
 # Workspaces und ComfyUI Builds in Comfy Desktop - ComfyUI
@@ -35,12 +35,12 @@ Comfy Desktop kann eine ComfyUI-Einrichtung installieren, die Ihr Team auf der C
 
 ## Workspace für die angezeigten Builds wählen
 
-Jeder Workspace hat eigene Developer Platform Builds, und Comfy Desktop zeigt immer nur einen Workspace gleichzeitig an. Um die Builds Ihres Teams zu sehen, melden Sie sich zuerst an. Folgen Sie [Anmelden und Comfy Cloud öffnen](https://docs.comfy.org/de/installation/desktop/overview#anmelden-und-comfy-cloud-%C3%B6ffnen). Der unten in der **Seitenleiste** ausgewählte Workspace entscheidet darüber, was Sie sehen:
+Jeder Workspace hat eigene Developer Platform Builds, und Comfy Desktop zeigt jeweils nur einen Workspace an. Um die Builds Ihres Teams zu sehen, melden Sie sich zuerst an. Folgen Sie [Anmelden und Comfy Cloud öffnen](https://docs.comfy.org/de/installation/desktop/install#anmelden-und-comfy-cloud-%C3%B6ffnen). Der unten in der **Seitenleiste** ausgewählte Workspace entscheidet darüber, was Sie sehen:
 
-  * **Home** , die **Seitenleiste** , die Seite **Builds** und Build-Seiten listen nur die Builds in diesem Workspace auf.
-  * **New build** bietet die Developer Platform Builds dieses Workspace unter **Your team’s builds** an. Ihr **Personal** -Workspace hat eigene.
+  * **Home** , die **Seitenleiste** , die Seite **Builds** und die Build-Seiten zeigen nur die Builds dieses Workspace an.
+  * **New build** bietet die Developer Platform Builds dieses Workspace unter **Your team’s builds** an. Ihr **Persönlich** -Workspace hat eigene.
 
-Wie Sie Workspaces wechseln, lesen Sie unter [Workspace-Menü verwenden](https://docs.comfy.org/de/installation/desktop/usage/overview#workspace-men%C3%BC-verwenden). Comfy Desktop merkt sich den von Ihnen ausgewählten Workspace und öffnet beim nächsten Mal diesen.
+Wie Sie Workspaces wechseln, lesen Sie unter [Workspace-Menü verwenden](https://docs.comfy.org/de/installation/desktop/usage/overview#workspace-men%C3%BC-verwenden). Comfy Desktop merkt sich den ausgewählten Workspace und öffnet ihn beim nächsten Mal.
 
 Wenn Ihr Team einen Build veröffentlicht, während Comfy Desktop geöffnet ist, klicken Sie auf der Seite **Builds** auf **Refresh workspaces**. Dadurch werden Ihre Workspaces und deren Developer Platform Builds neu geladen.
 
@@ -83,7 +83,7 @@ Build installieren
 
 Klicken Sie auf **Install**. Um die Installation zu verfolgen, lesen Sie [Neuen Build installieren](https://docs.comfy.org/de/installation/desktop/usage/instance-management#install-a-new-build).
 
-Wenn die Installation abgeschlossen ist, zeigt die Kachel des Builds auf der Seite **Builds** **Build v** an, die von Ihnen installierte Version. Wenn der Build nicht in der Liste steht, lesen Sie Fehlerbehebung.
+Wenn die Installation abgeschlossen ist, zeigt die Kachel des Builds auf der Seite **Builds** **Version** an, die von Ihnen installierte Version. Auf **Home** zeigt ein Team-Build, den Sie noch nicht verwendet haben, wann er zuletzt aktualisiert wurde, etwa **Updated 2h ago** , statt wann Sie ihn zuletzt verwendet haben. Wenn der Build nicht in der Liste steht, lesen Sie Fehlerbehebung.
 
 ## Team-Build aktualisieren
 
@@ -120,6 +120,8 @@ Comfy Desktop konnte die Builds Ihres Workspace nicht laden. Klicken Sie auf **C
 Der Hinweis „Could not deploy to Cloud“
 
 Der Hinweis **Could not deploy to Cloud** nennt den Grund, zum Beispiel **Could not create a draft in Comfy Developer Platform.** Wählen Sie erneut **Deploy to Cloud**. Wenn stattdessen der Agent-Pfad fehlschlägt, lautet der Hinweis **Could not open your agent** , **Could not copy the prompt** oder **Could not get the build ready**.
+
+Zuletzt geändert am 21. Dezember 2026
 
 War diese Seite hilfreich?
 

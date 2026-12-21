@@ -1,0 +1,95 @@
+---
+url: https://docs.comfy.org/built-in-nodes/Hi3DImageToModelNode/
+title: Hi3D: Image to Model - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-21T16:43:25.079228+00:00
+---
+
+# Hi3D: Image to Model - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/built-in-nodes/Hi3DImageToModelNode/
+
+3d
+
+# Hi3D: Image to Model - ComfyUI Built-in Node Documentation
+
+Copy pageCopy page
+
+Generate a 3D model from a single image with Hi3D v3.0.
+
+Copy pageCopy page
+
+Generate a 3D model from a single image with Hi3D v3.0. Pick a tier: Flash is fastest and picks its own face count, Quality and Master let you set a face budget for the final mesh. The node returns one file, a textured GLB or a plain STL for printing.
+
+## Inputs
+
+### Common Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`image`| Image of the object to turn into a 3D model.| IMAGE| Yes| Single image  
+`model`| Quality tier. `"Flash"` is fastest and picks its own face count; `"Quality"` and `"Master"` let you set `face_count` up to 2,000,000 and 5,000,000 faces. Selecting a tier reveals its `texture`, `remove_background`, `format` and `seed` inputs.| DYNAMIC_COMBO| Yes| `"Flash"`  
+`"Quality"`  
+`"Master"`  
+  
+### Flash Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`texture`| `"geometry only"` skips texturing, `"texture"` adds the colour map, `"texture + PBR"` adds a metallic-roughness map (default: `"texture + PBR"`).| COMBO| Yes| `"geometry only"`  
+`"texture"`  
+`"texture + PBR"`  
+`remove_background`| Cut the subject out of the background (default: True). Turn off to build the whole scene, background included.| BOOLEAN| Yes| True / False  
+`format`| Output file format (default: `"GLB"`). STL has no texture.| COMBO| Yes| `"GLB"`  
+`"STL"`  
+`seed`| Seed that controls whether the node re-runs; results are non-deterministic regardless of the seed (default: 42).| INT| Yes| 0 to 2147483647  
+  
+### Quality Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`texture`| `"geometry only"` skips texturing, `"texture"` adds the colour map, `"texture + PBR"` adds a metallic-roughness map (default: `"texture + PBR"`).| COMBO| Yes| `"geometry only"`  
+`"texture"`  
+`"texture + PBR"`  
+`face_count`| Number of faces in the generated mesh (default: 2000000).| INT| Yes| 100000 to 2000000 (step 10000)  
+`remove_background`| Cut the subject out of the background (default: True). Turn off to build the whole scene, background included.| BOOLEAN| Yes| True / False  
+`format`| Output file format (default: `"GLB"`). STL has no texture.| COMBO| Yes| `"GLB"`  
+`"STL"`  
+`seed`| Seed that controls whether the node re-runs; results are non-deterministic regardless of the seed (default: 42).| INT| Yes| 0 to 2147483647  
+  
+### Master Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`texture`| `"geometry only"` skips texturing, `"texture"` adds the colour map, `"texture + PBR"` adds a metallic-roughness map (default: `"texture + PBR"`).| COMBO| Yes| `"geometry only"`  
+`"texture"`  
+`"texture + PBR"`  
+`face_count`| Number of faces in the generated mesh (default: 5000000).| INT| Yes| 100000 to 5000000 (step 10000)  
+`remove_background`| Cut the subject out of the background (default: True). Turn off to build the whole scene, background included.| BOOLEAN| Yes| True / False  
+`format`| Output file format (default: `"GLB"`). STL has no texture.| COMBO| Yes| `"GLB"`  
+`"STL"`  
+`seed`| Seed that controls whether the node re-runs; results are non-deterministic regardless of the seed (default: 42).| INT| Yes| 0 to 2147483647  
+  
+**Note:** `"Flash"` has no `face_count` input; it chooses the face count itself.
+
+## Outputs
+
+Output Name| Description| Data Type  
+---|---|---  
+`model_3d`| The generated 3D model in the selected format.| FILE3D  
+  
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DImageToModelNode/en.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `df3a70b35d8d4d98ab0a7460e9aa7da697eca0a369b3fea9fc0762b92369e043`
+
+Last modified on December 21, 2026
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/Hi3DImageToModelNode.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/Hi3DImageToModelNode)
+
+[ByteDanceSeed3DImageToModel](https://docs.comfy.org/built-in-nodes/ByteDanceSeed3DImageToModel)[Hi3D: Image to Relief](https://docs.comfy.org/built-in-nodes/Hi3DImageToReliefNode)

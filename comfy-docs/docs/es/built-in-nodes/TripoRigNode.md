@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoRigNode/
 title: Tripo: Modelo con rig - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:38.921424+00:00
+fetched_at: 2026-12-21T16:43:39.863429+00:00
 ---
 
 # Tripo: Modelo con rig - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,9 @@ Copiar páginaCopiar página
 
 Este nodo toma un modelo 3D existente de Tripo y crea una versión con rigging de él, lo que significa que el modelo obtiene un esqueleto para poder animarlo. Proporcionas el ID de tarea del modelo al que se le aplicará rigging, eliges la versión del rig, el tipo de esqueleto, el estilo de nombres de huesos y el formato del archivo de salida; luego el nodo envía el trabajo a Tripo, espera hasta que termina y devuelve el resultado descargado.
 
-## 
+> **Nota:** Tripo conserva los registros de tareas en sus servidores durante 7 días (a partir del 1 de diciembre de 2026). Un ID de tarea más antiguo ya no se puede resolver, por lo que volver a ejecutar un flujo de trabajo guardado después de ese plazo falla en este nodo. Para continuar, ejecute de nuevo el nodo Tripo anterior para crear un ID de tarea nuevo, o vuelva a importar el modelo que ya descargó con **Tripo: Importar modelo**.
 
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -45,26 +43,24 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `out_format`| Formato del archivo de salida; el resultado llega a la salida correspondiente. Predeterminado: “glb”.| COMBO| No| ”glb"  
 "fbx”  
   
-**Nota:** La versión de modelo v1.0 (`v1.0-20240301`) solo admite esqueletos bípedos. Si se usa un `rig_type` no bípedo con esta versión, el nodo lanza un error e indica que se use `v2.5-20260210` en su lugar. **Nota:** Cuando `rig_type` es “auto”, Tripo primero comprueba si se le puede aplicar rigging al modelo y elige el tipo de esqueleto recomendado. Si Tripo informa que no se le puede aplicar rigging al modelo, el nodo falla con un error. **Nota:** El nodo espera que Tripo devuelva un archivo GLB o FBX. Si Tripo devuelve cualquier otro tipo de archivo, el nodo lanza un error. **Nota:** Solo se rellena la salida que coincide con `out_format`: `GLB` cuando `out_format` es “glb”, y `FBX` cuando `out_format` es “fbx”. La otra salida 3D está vacía.
+**Nota:** La versión de modelo v1.0 (`v1.0-20240301`) solo admite esqueletos bípedos. Si se usa un `rig_type` no bípedo con esta versión, el nodo lanza un error e indica que se use `v2.5-20260210` en su lugar. **Nota:** Cuando `rig_type` es “auto”, Tripo primero comprueba si se le puede aplicar rigging al modelo y elige el tipo de esqueleto recomendado. Si Tripo informa que no se le puede aplicar rigging al modelo, el nodo falla con un error. **Nota:** El nodo espera que Tripo devuelva un archivo GLB o FBX. Si Tripo devuelve cualquier otro tipo de archivo, el nodo lanza un error. **Nota:** Las salidas `GLB` y `FBX` llevan el mismo archivo, en el formato indicado por `out_format`.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`model_file`| El nombre del archivo de modelo con rigging generado (ID de tarea más extensión de formato). Se conserva solo por compatibilidad hacia atrás.| STRING  
-`rig task_id`| El ID de tarea para hacer seguimiento del proceso de generación de rigging.| RIG_TASK_ID  
-`GLB`| El modelo con rigging como archivo 3D GLB. Se rellena cuando `out_format` es “glb”.| FILE3DGLB  
-`FBX`| El modelo con rigging como archivo 3D FBX. Se rellena cuando `out_format` es “fbx”.| FILE3DFBX  
+`archivo_del_modelo`| El nombre del archivo de modelo con rigging generado (ID de tarea más extensión de formato). Se conserva solo por compatibilidad hacia atrás.| STRING  
+`id_de_tarea_de_rig`| El ID de tarea para hacer seguimiento del proceso de generación de rigging.| RIG_TASK_ID  
+`GLB`| El modelo con rigging en el formato indicado por `out_format`. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DGLB  
+`FBX`| El modelo con rigging en el formato indicado por `out_format`. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DFBX  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRigNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `b9c1b6d27b6278bcee4fc22e11c11e65cd22ea92cab3fc6c74f84d3deb2024d6`
+**Source fingerprint (SHA-256):** `ad7293b092c2a722e15d509ac359c4591d078e022445b54398e7f3de3f61f969`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

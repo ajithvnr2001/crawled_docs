@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/apps/
 title: Comfy Desktop Apps: Run Ready-Made Tools - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:30.413334+00:00
+fetched_at: 2026-12-21T16:43:33.163069+00:00
 ---
 
 # Comfy Desktop Apps: Run Ready-Made Tools - ComfyUI
@@ -16,6 +16,7 @@ Back to top
   * Find an app
   * Run an app
   * Switch or leave an app
+  * Follow runs from the title bar
   * Where apps run
   * Credits
   * Open an app’s Workflow in ComfyUI
@@ -35,17 +36,29 @@ Find and open ready-made apps in Comfy Desktop, run them on Comfy Cloud or a loc
 
 Copy pageCopy page
 
-An app in Comfy Desktop is a ready-made tool built by Comfy. Each app does one job through a simple interface: you add your image, video, or text and run it, without building a Workflow. Apps open inside Comfy Desktop and run on Comfy Cloud or on your own GPU. ![Apps page in Comfy Desktop with the Search apps box and cards for Remove Background, SDR to HDR, Product Ads, Extend Picture, Character Swap, and Product Swap, followed by the Missing an app? card](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=07134c747a4fe9fdf2afd31982226f1c)
+An app in Comfy Desktop is a ready-made tool built by Comfy. Each app does one job through a simple interface: you add your image, video, or text and run it, without building a Workflow. Apps open inside Comfy Desktop and run on Comfy Cloud or on your own GPU. ![Apps page in Comfy Desktop, numbered: 1 the Search apps box at the top right, 2 an app card with its BETA tag, name, and description, 3 the Missing an app? card with Ask for an app](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=72a93f37b8994de977d01b06a8249e2b)
+
+  1. **Search apps** : filters the cards by app name and description.
+  2. **App card** : the app’s name and what it does. A **BETA** tag marks an app in preview. Click the card to open the app.
+  3. **Missing an app?** : opens **Ask for an app** , where you request an app that Comfy hasn’t built. See Ask for an app.
+
+
 
 App| What it does  
 ---|---  
+**HappyWan Video Generator**|  Generates video from text, a first and last frame, or reference images, videos, and sound.  
+**Image Generation and Editing**|  Generates and edits images on a board for trying prompts.  
+**Image and Video Studio**|  Generates images and video from text, a start and end frame, or reference images.  
+**Character Swap**|  Replaces a character in a scene.  
+**Extend Picture**|  Outpaints beyond the original frame.  
+**Extend Video**|  Continues a clip from a point you pick on a timeline.  
 **Remove Background**|  Makes clean cut-outs from any image or video.  
 **SDR to HDR**|  Brings standard images into high dynamic range.  
 **Product Ads**|  Turns a product shot into ad-ready visuals.  
-**Extend Picture**|  Outpaints beyond the original frame.  
-**Character Swap**|  Replaces a character in a scene.  
 **Product Swap**|  Replaces a product in a scene.  
   
+Comfy adds apps over time, so the page may list more than the table shows.
+
 Desktop Apps aren’t the **Apps** tab inside ComfyUI, which lists your own saved app Workflows, or [App Mode](https://docs.comfy.org/interface/app-mode). See [the ComfyUI Apps tab](https://docs.comfy.org/interface/apps).
 
 ## Find an app
@@ -55,7 +68,16 @@ Open the **Apps** page in one of these ways:
   * In the **sidebar** , click **Apps**.
   * On **Home** , click **See all apps** below the row of apps.
 
-![Top of the Comfy Desktop sidebar with Home, Apps, and Assets, and Apps selected](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-apps-sidebar.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=f03eb79d13c2ba8c3ac5254e02cd6144) Each app is a card with its name. Hold the pointer over a card to read what the app does. To find an app, type in **Search apps** at the top right. Search matches an app’s name and description. The page has no categories or filters. On **Home** , the row of apps turns when you click a card on either side. Click the card in the middle to open that app.
+![Apps page in Comfy Desktop with the sidebar numbered: 1 Home, 2 Templates, 3 Apps, 4 Assets under the MY WORK heading, 5 Builds, 6 Comfy Cloud, and Apps marked as selected](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-apps-sidebar.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=3f47d121361940f23aea3dbfa8fcabc3)
+
+  1. **Home** : the page Comfy Desktop opens on.
+  2. **Templates** : the Comfy template catalog.
+  3. **Apps** : the Apps page, marked as selected while you’re on it.
+  4. **Assets** : what your builds and Comfy Cloud generated.
+  5. **Builds** : your builds, with the plus (**+**) button for a new one.
+  6. **Comfy Cloud** : the Cloud build, which runs an app when you choose **Comfy Cloud**.
+
+Each app is a card with its name. Hold the pointer over a card to read what the app does. To find an app, type in **Search apps** at the top right. Search matches an app’s name and description. The page has no categories or filters. On **Home** , the row of apps turns when you click a card on either side. Click the card in the middle to open that app.
 
 ## Run an app
 
@@ -64,7 +86,27 @@ Open the **Apps** page in one of these ways:
   3. Click **Choose where to run** , and then select **Comfy Cloud** or **This computer**. See Where apps run.
   4. Click the button at the bottom of the panel. Its name follows the app, such as **Generate** or **Remove background**.
 
-The **Examples** tab on the right shows sample results for the app. Click **Create** to see your own results. ![Remove Background app in Comfy Desktop: All apps and the app name at the top left, the Your picture or video panel with Examples and Import image or video, Choose where to run and the Remove background button at the bottom, and the Examples tab on the right with cut-out results](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-remove-background-app.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=b440ff2c9217e260a860119af056437b) An app with more inputs, such as **Character Swap** , takes a character image, a video, a prompt, a model, and a quality setting: ![Character Swap app in Comfy Desktop with Your character, Your video, Prompt, Model, and Quality in the left panel, Choose where to run and Generate at the bottom, and before and after examples on the right](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-character-swap.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=0f3e79442ac00de0acfbc7f6304be638)
+The **Examples** tab on the right shows sample results for the app. Click **Create** to see your own results. ![Remove Background app in Comfy Desktop, numbered: 1 All apps and the app name, 2 the Your image or video input, 3 Import image or video, 4 Choose where to run, 5 the Remove background button, 6 the Examples tab with sample cut-outs](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-remove-background-app.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=4976ff0ee446a1d485fff7c69004c44f)
+
+  1. **All apps** : goes back to the Apps list, and the app’s name sits next to it.
+  2. **Your image or video** : the input field. **Examples** next to it loads a sample.
+  3. **Import image or video** : picks an image or video from your computer.
+  4. **Choose where to run** : sends the run to Comfy Cloud or to this computer.
+  5. **Remove background** : runs the app.
+  6. **Examples** : sample cut-outs on the right, each with a **Use** button. **Create** shows your own results.
+
+An app with more inputs, such as **Character Swap** , takes a character image, a video, a prompt, a model, and a quality setting: ![Character Swap app in Comfy Desktop, numbered: 1 Your character, 2 Your video, 3 Prompt, 4 Model, 5 Quality, 6 Choose where to run, 7 Generate, 8 the Examples tab with before and after samples](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-character-swap.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=68c0a69ce345efebaf9f4e04798c1e61)
+
+  1. **Your character** : up to three pictures of the person to put in the clip.
+  2. **Your video** : the clip to swap the person into.
+  3. **Prompt** : what the result should show.
+  4. **Model** : the model the app runs.
+  5. **Quality** : the resolution of the result.
+  6. **Choose where to run** : Comfy Cloud or this computer.
+  7. **Generate** : runs the app.
+  8. **Examples** : before and after samples on the right, each with a **Use** button. **Create** shows your own results.
+
+
 
 ## Switch or leave an app
 
@@ -73,12 +115,23 @@ The **Examples** tab on the right shows sample results for the app. Click **Crea
 
 A window holds one app at a time. Opening another app replaces the one that’s open. Links that lead outside the app open in your browser.
 
+## Follow runs from the title bar
+
+While an app is open, the **title bar** shows it: the app’s name, **3 running** while several apps work, or **2 apps are ready** once a run finishes and you haven’t looked at the result yet. A spinning icon means a run is still going, and a dot marks a result you haven’t seen. Click that label to open the runs list. Runs are grouped under **Comfy Cloud** and **This computer** , and each row shows:
+
+  * The app, and the step it is on, such as **Step 2 of 4** , above a thin progress bar.
+  * **Waiting** , **Next** , or **3 runs ahead** while the run waits its turn.
+  * How long the run has been going.
+  * A stop button that appears when you hold the pointer over the row, or focus it with the keyboard.
+
+A finished row reads **Done** , **Failed** , or **Stopped**. Click any row to open its app. **Finished · 2** folds away the runs that ended, and **Other apps** lists the apps that are open but idle. The stop button stops that run only and asks nothing first. Stopping a run leaves the app open, so you can start it again.
+
 ## Where apps run
 
-**Choose where to run** offers two places: ![Choose where to run menu open above the Generate button, with Comfy Cloud, Runs on Comfy's cloud GPUs, and This computer, Runs on your own GPU](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-apps-where-to-run.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=fa279c74711230f37689b27f0b5f468f)
+**Choose where to run** offers two places: ![Choose where to run menu open above the Generate button, numbered: 1 Comfy Cloud with Runs on Comfy's cloud GPUs, 2 This computer with Runs on your own GPU](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-where-to-run.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=3e7d93c0e73313de7ebe742ca98f7ec7)
 
-  * **Comfy Cloud** : the app runs on Comfy’s cloud GPUs. It needs your Comfy account, and the app asks you to log in if you haven’t. See [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/overview#log-in-and-open-comfy-cloud).
-  * **This computer** : the app runs on your own GPU, using one of your local builds. Comfy Desktop picks the build the app asks for, else a running build, else the build you used last, and it skips builds older than the ComfyUI version the app needs. It starts that build in the background without a ComfyUI window. A build that started only for an app stops after 10 minutes with nothing to do.
+  1. **Comfy Cloud** : the app runs on Comfy’s cloud GPUs. It needs your Comfy account, and the app asks you to log in if you haven’t. See [Log in and open Comfy Cloud](https://docs.comfy.org/installation/desktop/install#log-in-and-open-comfy-cloud).
+  2. **This computer** : the app runs on your own GPU, using one of your local builds. Comfy Desktop picks the build the app asks for, else a running build, else the build you used last, and it skips builds older than the ComfyUI version the app needs. It starts that build in the background without a ComfyUI window. A build that started only for an app stops after 10 minutes with nothing to do.
 
 Apps don’t run on remote builds or Legacy Desktop builds. To add a local build, see [Builds](https://docs.comfy.org/installation/desktop/usage/instance-management#install-a-new-build).
 
@@ -111,17 +164,15 @@ When an app running on this computer needs a model, the download appears in the 
 
 The last card on the **Apps** page reads **Missing an app?**
 
-  1. Click **Ask for an app**.
-  2. In **What app do you want?** , describe the app in up to 500 characters.
-  3. Click **Send**.
+  1. Click **Ask for an app**. The dialog is titled **What app do you want?**.
+  2. In **What do you use ComfyUI for?** , pick an answer. The list starts with **Choose one**.
+  3. In **What kind of team do you work in?** , pick an answer. When you pick **Other** , type your kind of team in **Your kind of team**.
+  4. Describe the app in up to 500 characters, in the box that reads **Say what it should make, from what**.
+  5. Click **Send**. The button stays unavailable until both lists have an answer and the description is filled in.
 
-The dialog reads **Thanks. We got your request.** Your request helps decide which apps Comfy builds next.
+The dialog reads **Thanks. We got your request.** and closes after a couple of seconds, or click **Done**. If the request can’t be sent, it reads **Couldn’t send your request. Try again.** , and you can click **Send** again. ![Ask for an app dialog in Comfy Desktop: what you use ComfyUI for, what kind of team you work in, a description box, and Send](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/usage/comfy-desktop-ask-for-an-app.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=36547d5203366afd5c45cc1e64548d50)
 
 ## Troubleshoot
-
-Apps don't appear in the sidebar
-
-Apps aren’t available for your Comfy Desktop yet. Comfy turns them on, and there’s no setting for them. **Home** shows example Workflows instead.
 
 Apps didn't load
 
@@ -136,9 +187,9 @@ An app can't run on this computer
 The app shows one of these messages:
 
   * **Add a local build in Comfy Desktop to run apps on this computer.** [Install a build](https://docs.comfy.org/installation/desktop/usage/instance-management#install-a-new-build), or run the app on Comfy Cloud.
-  * **This app needs ComfyUI or newer. Update a local build in Comfy Desktop.** [Update ComfyUI](https://docs.comfy.org/installation/desktop/usage/instance-management#update-comfyui) in a build.
+  * **This app needs ComfyUI or newer. Update a local build in Comfy Desktop.** [Update ComfyUI](https://docs.comfy.org/installation/desktop/usage/build-management#update-comfyui) in a build.
   * **is still installing. Try again once it finishes.** Wait for the install on **Home** , and then run the app again.
-  * **Comfy Desktop could not start .** See [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/instance-management#fix-a-build-that-fails).
+  * **Comfy Desktop could not start .** See [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
 
 
 
@@ -146,10 +197,12 @@ Search finds nothing
 
 The page reads **Nothing matches**. Try another word, or click **Clear search**. To ask for an app that doesn’t exist yet, click **Ask for an app**.
 
+Last modified on December 21, 2026
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/installation/desktop/usage/apps.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/installation/desktop/usage/apps)
 
-[Builds](https://docs.comfy.org/installation/desktop/usage/instance-management)[Assets](https://docs.comfy.org/installation/desktop/usage/assets)
+[Fix a build](https://docs.comfy.org/installation/desktop/usage/build-troubleshooting)[Assets](https://docs.comfy.org/installation/desktop/usage/assets)

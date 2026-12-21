@@ -1,0 +1,77 @@
+---
+url: https://docs.comfy.org/es/built-in-nodes/Hi3DImageToReliefNode/
+title: Hi3D: Imagen a relieve - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-21T16:43:28.674689+00:00
+---
+
+# Hi3D: Imagen a relieve - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/es/built-in-nodes/Hi3DImageToReliefNode/
+
+3d
+
+# Hi3D: Imagen a relieve - ComfyUI Built-in Node Documentation
+
+Copiar páginaCopiar página
+
+Convierte una imagen en una malla de relieve imprimible con Hi3D.
+
+Copiar páginaCopiar página
+
+Convierte una imagen en una malla de relieve imprimible con Hi3D. Los tamaños están en milímetros, por lo que el resultado se puede llevar directamente a un laminador.
+
+## Entradas
+
+### Entradas comunes
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`imagen`| Imagen que se convertirá en un relieve.| IMAGE| Sí| Imagen única  
+`modelo`| Versión del modelo de relieve Hi3D (predeterminado: `"pro"`).| COMBO| Sí| `"base"`  
+`"pro"`  
+`ancho_mm`| Ancho de toda la imagen, incluidos los márgenes transparentes, en milímetros (predeterminado: 40).| INT| Sí| 20 a 600  
+`alto_mm`| Altura del relieve en milímetros (predeterminado: 1.3).| FLOAT| Sí| 0.1 a 50.0 (paso 0.1)  
+`estilo`| `"emboss"` eleva el sujeto, `"engrave"` lo graba hacia dentro (predeterminado: `"emboss"`).| COMBO| Sí| `"emboss"`  
+`"engrave"`  
+`fondo`| `"remove"` recorta el relieve al contorno del sujeto, `"keep"` lo construye sobre una placa base. Al seleccionar una opción, se muestran sus propias entradas.| DYNAMIC_COMBO| Sí| `"remove"`  
+`"keep"`  
+`formato`| Formato del archivo de salida (predeterminado: `"GLB"`). STL no tiene color.| COMBO| Sí| `"GLB"`  
+`"STL"`  
+`semilla`| Semilla que controla si el nodo se vuelve a ejecutar; los resultados no son deterministas independientemente de la semilla (predeterminado: 42).| INT| Sí| 0 a 2147483647  
+  
+### Entradas de Remove
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`strength`| Cuánto de la imagen alrededor del sujeto se recorta. Los valores más altos eliminan más (predeterminado: 0.02).| FLOAT| Sí| 0.0 a 1.0 (paso 0.01)  
+  
+### Entradas de Keep
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`base_shape`| Forma de la placa base (predeterminado: `"square"`).| COMBO| Sí| `"square"`  
+`"circle"`  
+`base_thickness_mm`| Grosor de la placa base en milímetros (predeterminado: 1.0).| FLOAT| Sí| 0.1 a 20.0 (paso 0.1)  
+  
+## Salidas
+
+Nombre de salida| Descripción| Tipo de datos  
+---|---|---  
+`model_3d`| La malla de relieve en el formato seleccionado.| FILE3D  
+  
+> Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DImageToReliefNode/es.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `3ea79075f2625299aa590829c1694948dc1040c3b634c74399d2ad91f264535e`
+
+Última modificación el 21 de diciembre de 2026
+
+¿Esta página le ayudó?
+
+SíNo
+
+[Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/Hi3DImageToReliefNode.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/Hi3DImageToReliefNode)
+
+[Hi3D: Imagen a modelo](https://docs.comfy.org/es/built-in-nodes/Hi3DImageToModelNode)[Hi3D: De multivista a modelo](https://docs.comfy.org/es/built-in-nodes/Hi3DMultiViewToModelNode)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/build-troubleshooting/
 title: Fix a build that fails in Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:36.800847+00:00
+fetched_at: 2026-12-21T16:43:32.932411+00:00
 ---
 
 # Fix a build that fails in Comfy Desktop - ComfyUI
@@ -39,20 +39,41 @@ When a build fails, Comfy Desktop marks it in several places:
   * **Build page** : a red chip next to the name. Click it to open the details.
   * **Home** : the build card reads **Didn’t start** , or names a problem with the build, such as **Install failed** or **Folder not found**. A crash doesn’t show on the card.
 
-Find the message you see below.
+![Builds page with a build that didn't start: a red dot on the build's row in the sidebar, the Didn't start chip, and View error at the top of the build's actions menu](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-failed-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=54172fe6e336927bbd59be26c4306fc2) Find the message you see below.
 
 ComfyUI didn't install
 
-The install stopped before it finished. The **Installing ComfyUI** dialog reads **ComfyUI didn’t install** and shows the step that failed. Click **View logs** in the dialog to read the output.The build then shows **Install failed** : **This build’s installation did not finish. Uninstall it and reinstall.** [**Uninstall**](https://docs.comfy.org/installation/desktop/usage/build-duplicate-and-remove#remove-a-build) the build, and then [install it again](https://docs.comfy.org/installation/desktop/usage/instance-management#install-a-new-build).
+The install stopped before it finished. The **Installing ComfyUI** dialog reads **ComfyUI didn’t install** , names the step that failed and the reason, such as the computer running out of disk space or the connection dropping, and keeps the logs.
+
+  * **View logs** : reads the output in the dialog.
+  * **Try again** : installs the build again. The button appears when Comfy Desktop saved the failure.
+  * **Use Cloud instead** : opens Comfy Cloud. It appears when you have a Comfy Cloud build.
+
+**Try again** stops with **Desktop can’t verify that it created the folder at {path}. Choose Forget to keep the files, then install the build in a new folder.** when the build was adopted from Legacy Desktop, or when its folder also holds another build. A build adopted from Legacy Desktop has no **Forget** ; [uninstall it](https://docs.comfy.org/installation/desktop/usage/build-duplicate-and-remove) instead.Close the dialog with **Back**. The build stays on the **Builds** page with **Install failed** ; click its card on **Home** to view its logs again. To remove it, choose one:
+
+  * **Forget** , on the build page, removes the failed build and its saved logs from Comfy Desktop. The folder stays on your computer.
+  * **Delete failed installation** , in the quick actions menu, permanently deletes the folder and everything in it. Confirm with **Delete**.
+
+
 
 ComfyUI didn't start
 
-The build failed to start. The build page shows **ComfyUI didn’t start** with the reason.
+The build failed to start. The build page shows **ComfyUI didn’t start** with the reason. When ComfyUI stopped because a Python package is missing, the reason reads **Some Python packages are missing. Open the logs to see which one.**
 
   1. Click **View logs** on the build page, or select **View error** in the quick actions menu, to read what went wrong.
   2. Fix the cause. In the dialog that opens, click **Try again**.
 
 
+
+Your NVIDIA driver is too old for this PyTorch
+
+ComfyUI stopped while starting because the NVIDIA driver is too old for the PyTorch version in this build. The **ComfyUI didn’t start** dialog shows this notice and opens its logs.
+
+  * **Download driver** opens NVIDIA’s driver page. Install the latest driver for your GPU.
+  * **Open Update** appears when the dialog can name a PyTorch version your driver runs. It opens the build’s **Overview** tab to switch the build to that PyTorch.
+  * **Change PyTorch** opens the same **Overview** tab when the dialog names no PyTorch version. Pick a different PyTorch there.
+
+After the driver update or the PyTorch change, start the build again.
 
 ComfyUI exited unexpectedly
 
@@ -107,6 +128,8 @@ An earlier Comfy Desktop session left a ComfyUI running for this build. That Com
 Another ComfyUI is using this build's database
 
 Another ComfyUI uses this build’s database, so ComfyUI can’t start for this build. Close the other ComfyUI, or the app that started it, and start the build again. To run both at the same time, give one of them its own database location with the `--database-url` startup argument.
+
+Last modified on December 21, 2026
 
 Was this page helpful?
 

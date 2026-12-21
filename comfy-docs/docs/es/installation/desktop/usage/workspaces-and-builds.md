@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds/
-title: Builds de equipo en Comfy Desktop: instalar, actualizar y subir - ComfyUI
+title: Compilaciones de equipo: instalar, actualizar, desplegar - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:33.239991+00:00
+fetched_at: 2026-12-21T16:43:34.009462+00:00
 ---
 
-# Builds de equipo en Comfy Desktop: instalar, actualizar y subir - ComfyUI
+# Compilaciones de equipo: instalar, actualizar, desplegar - ComfyUI
 
 > Source: https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds/
 
@@ -13,55 +13,55 @@ fetched_at: 2026-11-26T17:36:33.239991+00:00
 
 Volver arriba
 
-  * Elige el espacio de trabajo cuyas compilaciones ves
+  * Elegir el espacio de trabajo cuyas compilaciones ves
   * Instalar una compilación de tu equipo
   * Actualizar una compilación de equipo
-  * Subir un build a la Developer Platform
+  * Implementar una compilación en Comfy Cloud
   * Solucionar problemas
 
 
 
 Guía de uso
 
-# Builds de equipo en Comfy Desktop: instalar, actualizar y subir
+# Compilaciones de equipo: instalar, actualizar, desplegar
 
 Copiar páginaCopiar página
 
-Instala y actualiza los Developer Platform Builds de tu equipo en Comfy Desktop y sube un build local a Developer Platform como borrador.
+Instala y actualiza las compilaciones de Developer Platform de tu equipo en Comfy Desktop, y despliega un build local en Comfy Cloud como borrador.
 
 Copiar páginaCopiar página
 
-Comfy Desktop puede instalar una configuración de ComfyUI que tu equipo comparte en la Comfy Developer Platform, como un build aprobado con modelos y Nodos Personalizados elegidos. En la Developer Platform, esta configuración es un Developer Platform Build que tu espacio de trabajo publica en versiones numeradas, y Comfy Desktop instala una versión en tu computadora como un build de equipo. Tú eliges el espacio de trabajo, instalas su build, lo actualizas cuando tu equipo publica una versión más reciente y subes tus propios builds a la Developer Platform. Para crear un Build en la Developer Platform y publicar sus versiones, consulta [Agregar builds personalizados a Comfy Cloud](https://docs.comfy.org/es/development/deploy/cloud-custom-builds).
+Comfy Desktop puede instalar una configuración de ComfyUI que tu equipo comparte en la Comfy Developer Platform, como un build aprobado con modelos y Nodos Personalizados elegidos. En la Developer Platform, esta configuración es un Developer Platform Build que tu espacio de trabajo publica en versiones numeradas, y Comfy Desktop instala una versión en tu computadora como un build de equipo. Tú eliges el espacio de trabajo, instalas su build, lo actualizas cuando tu equipo publica una versión más reciente y despliegas tus propios builds en Comfy Cloud. Para crear un Build en la Developer Platform y publicar sus versiones, consulta [Agregar builds personalizados a Comfy Cloud](https://docs.comfy.org/es/development/deploy/cloud-custom-builds).
 
-## Elige el espacio de trabajo cuyas compilaciones ves
+## Elegir el espacio de trabajo cuyas compilaciones ves
 
-Cada espacio de trabajo tiene sus propios Developer Platform Builds, y Comfy Desktop muestra un espacio de trabajo a la vez. Para ver las compilaciones de tu equipo, inicia sesión primero. Consulta [Inicia sesión y abre Comfy Cloud](https://docs.comfy.org/es/installation/desktop/overview#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). El espacio de trabajo seleccionado en la parte inferior de la **barra lateral** decide lo que ves:
+Cada espacio de trabajo tiene sus propios Developer Platform Builds, y Comfy Desktop muestra un espacio de trabajo a la vez. Para ver las compilaciones de tu equipo, primero inicia sesión. Sigue [Inicia sesión y abre Comfy Cloud](https://docs.comfy.org/es/installation/desktop/install#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud). El espacio de trabajo seleccionado en la parte inferior de la **barra lateral** determina lo que ves:
 
-  * **Home** , la **barra lateral** , la página **Builds** y las páginas de compilaciones solo muestran las compilaciones de ese espacio de trabajo.
-  * **New build** ofrece los Developer Platform Builds de ese espacio de trabajo en **Your team’s builds**. Tu espacio de trabajo **Personal** tiene los suyos.
+  * **Home** , la **barra lateral** , la página **Builds** y las páginas de compilación muestran solo las compilaciones de ese espacio de trabajo.
+  * **New build** ofrece las Developer Platform Builds de ese espacio de trabajo en **Your team’s builds**. Tu espacio de trabajo **Personal** tiene las suyas.
 
-Para cambiar de espacio de trabajo, consulta [Usa tu menú de espacio de trabajo](https://docs.comfy.org/es/installation/desktop/usage/overview#usa-el-men%C3%BA-de-tu-espacio-de-trabajo). Comfy Desktop recuerda el espacio de trabajo que seleccionas y la próxima vez se inicia en él.
+Para cambiar de espacio de trabajo, consulta [Usa el menú de tu espacio de trabajo](https://docs.comfy.org/es/installation/desktop/usage/overview#usar-el-men%C3%BA-de-tu-espacio-de-trabajo). Comfy Desktop recuerda el espacio de trabajo que seleccionas y la próxima vez se abre en él.
 
-Cuando tu equipo publica una compilación mientras Comfy Desktop está abierto, haz clic en **Refresh workspaces** en la página **Builds**. Recarga tus espacios de trabajo y sus Developer Platform Builds.
+Cuando tu equipo publique una compilación mientras Comfy Desktop está abierto, haz clic en **Refresh workspaces** en la página **Builds**. Recarga tus espacios de trabajo y sus Developer Platform Builds.
 
 ## Instalar una compilación de tu equipo
 
-Una compilación de Developer Platform aparece en Comfy Desktop en cuanto tiene una versión publicada con una compilación para el sistema operativo y la GPU de tu computadora. Instalarla agrega una compilación de tu equipo a esta computadora. Para las partes del diálogo **New build** que comparten todas las compilaciones, como **Name** y **Location** , consulta [Instalar una nueva compilación](https://docs.comfy.org/es/installation/desktop/usage/instance-management#install-a-new-build).
+Una compilación de Developer Platform aparece en Comfy Desktop cuando tiene una versión publicada con una compilación para el sistema operativo y la GPU de tu computadora. Al instalarla, agregas una compilación de equipo a esta computadora. Para las partes del diálogo **New build** que comparten todas las compilaciones, como **Name** y **Location** , consulta [Instalar una compilación nueva](https://docs.comfy.org/es/installation/desktop/usage/instance-management#instalar-una-compilaci%C3%B3n-nueva).
 
 1
 
 Abre el diálogo New build
 
-En la página **Builds** , haz clic en **New build**.Cuando has iniciado sesión, el diálogo se abre en las compilaciones de tu espacio de trabajo, con la primera compilación seleccionada. Si el espacio de trabajo no tiene ninguna compilación para instalar, se abre en **Official release**.
+En la página **Builds** , haz clic en **New build**.Cuando inicias sesión, el diálogo se abre en las compilaciones de tu espacio de trabajo, con la primera compilación seleccionada. Si el espacio de trabajo no tiene ninguna compilación para instalar, se abre en **Official release**.
 
 2
 
-Revisa la compilación y el hardware
+Verifica la compilación y el hardware
 
 El resumen muestra lo que se instala:
 
   * **Release** : el nombre de la compilación, con su descripción, **Release v** y **By**.
-  * **Hardware** : el objetivo de la compilación para el sistema operativo y la GPU de esta computadora, como NVIDIA con CUDA 12.8, junto con su versión de lanzamiento.
+  * **Hardware** : el objetivo de la compilación para el sistema operativo y la GPU de esta computadora, como NVIDIA con CUDA 12.8, con su versión de lanzamiento.
 
 La caja **Name** sugiere el nombre de la compilación.
 
@@ -72,7 +72,7 @@ Elige otra compilación (opcional)
 Haz clic en **Change** para abrir **Change setup**.
 
   * **Source** : selecciona **Your team’s builds**. Si no has iniciado sesión, se abre tu navegador para que inicies sesión y el diálogo muestra **Continue in your browser**.
-  * **Release** : selecciona una compilación. La lista muestra solo las compilaciones que se pueden instalar en esta computadora. Haz clic en **View builds online** para abrir las compilaciones de tu espacio de trabajo en Developer Platform en tu navegador, o haz clic en **Refresh builds** para volver a cargar la lista.
+  * **Release** : selecciona una compilación. La lista muestra solo las compilaciones que se pueden instalar en esta computadora. Haz clic en **View builds online** para abrir las compilaciones de tu espacio de trabajo en Developer Platform en tu navegador, o haz clic en **Refresh builds** para recargar la lista.
   * **Hardware** : selecciona un objetivo de compilación. El objetivo recomendado para esta computadora ya viene seleccionado.
 
 Mientras Comfy Desktop cambia al espacio de trabajo, el diálogo muestra **Waiting for workspace authorization… Complete authorization in your browser if prompted.** Haz clic en **Save changes** para volver al resumen.
@@ -81,49 +81,47 @@ Mientras Comfy Desktop cambia al espacio de trabajo, el diálogo muestra **Waiti
 
 Instala la compilación
 
-Haz clic en **Install**. Para seguir la instalación, consulta [Instalar una nueva compilación](https://docs.comfy.org/es/installation/desktop/usage/instance-management#install-a-new-build).
+Haz clic en **Install**. Para seguir la instalación, consulta [Instalar una compilación nueva](https://docs.comfy.org/es/installation/desktop/usage/instance-management#instalar-una-compilaci%C3%B3n-nueva).
 
-Cuando termina la instalación, el mosaico de la compilación en la página **Builds** muestra **Build v** , la versión que instalaste. Si la compilación no aparece en la lista, consulta Solucionar problemas.
+Cuando termina la instalación, la tarjeta de la compilación en la página **Builds** muestra **Version** , la versión que instalaste. En **Home** , una compilación de equipo que aún no has usado muestra cuándo se actualizó por última vez, como **Updated 2h ago** , en lugar de cuándo la usaste por última vez. Si la compilación no está en la lista, consulta Solucionar problemas.
 
 ## Actualizar una compilación de equipo
 
-Una compilación de equipo solo pasa de una versión a otra de su Developer Platform Build. Cuando tu equipo publica una versión más reciente, actualiza la compilación para obtenerla. Su página de compilación muestra una sección **Versión de la compilación** en la pestaña **Overview**.
+Una compilación de equipo solo pasa de una versión a otra dentro de su Developer Platform Build. Cuando tu equipo publica una versión más reciente, actualiza la compilación para obtenerla. Su página de compilación muestra una sección **Versión de compilación** en la pestaña **Resumen**.
 
-  1. En la **barra lateral** , haz clic en la compilación de equipo para abrir su página de compilación. Cuando hay una actualización disponible, la pestaña **Overview** muestra un punto y el mosaico de la compilación muestra **Actualización disponible**.
-  2. En **Overview** , revisa la sección **Versión de la compilación** : **Instalado** , **Última publicada** y **Última comprobación** , con **Actualización disponible** o **Al día**. Para volver a comprobar, haz clic en **Buscar actualizaciones**.
-  3. Haz clic en **Actualizar a la v**. También puedes seleccionar **Actualizar** en el [menú de acciones rápidas](https://docs.comfy.org/es/installation/desktop/usage/instance-management#quick-actions-from-the-build-list).
-  4. En el cuadro de diálogo **Actualizar compilación** , revisa las versiones entre las que se mueve y luego haz clic en **Actualizar ahora**.
+  1. En la **barra lateral** , haz clic en la compilación de equipo para abrir su página de compilación. Cuando hay una actualización disponible, la pestaña **Resumen** muestra un punto y la tarjeta de la compilación muestra **Actualización disponible**.
+  2. En **Resumen** , revisa la sección **Versión de compilación** : **Instalado** , **Última publicada** y **Última comprobación** , con **Actualización disponible** o **Al día**. Para comprobar de nuevo, haz clic en **Buscar actualizaciones**.
+  3. Haz clic en **Actualizar a la v**. También puedes seleccionar **Actualizar** en el [menú de acciones rápidas](https://docs.comfy.org/es/installation/desktop/usage/instance-management#acciones-r%C3%A1pidas-desde-la-lista-de-compilaciones).
+  4. En el diálogo **Actualizar compilación** , revisa las versiones entre las que se mueve y, después, haz clic en **Actualizar ahora**.
 
-La actualización reemplaza el entorno de la compilación con la nueva versión y conserva tus flujos de trabajo y los modelos ya preparados. Mientras se ejecuta, el progreso indica **Actualizando a la v**. Cuando termina, **Instalado** muestra la nueva versión.
+La actualización reemplaza el entorno de la compilación con la nueva versión y conserva tus flujos de trabajo y los modelos ya preparados. Mientras se ejecuta, su progreso muestra **Actualizando a la v**. Cuando termina, **Instalado** muestra la nueva versión.
 
-## Subir un build a la Developer Platform
+## Implementar una compilación en Comfy Cloud
 
-**Upload build** inicia un Build de Developer Platform a partir de un build de este equipo, para que tu espacio de trabajo pueda publicarlo y tu equipo pueda instalarlo. Debes haber iniciado sesión y el build debe estar instalado en este equipo. Comfy Cloud y los builds remotos no se pueden subir.
+**Deploy to Cloud** convierte una compilación de este equipo en una compilación de Developer Platform que tu espacio de trabajo puede publicar y tu equipo instalar. Debes haber iniciado sesión en un espacio de trabajo, y la compilación debe estar instalada en este equipo. Comfy Cloud y las compilaciones remotas no se pueden implementar.
 
-  1. Haz clic derecho en el build en la **barra lateral** , o haz clic derecho en su mosaico en la página **Builds** o en su tarjeta en **Home**.
-  2. Selecciona **Upload build**. Su sugerencia dice **Upload this build to Comfy Developer Platform.**
+  1. Haz clic derecho en la compilación en la **barra lateral** , en su tarjeta de la página **Builds** o en su tarjeta de **Home** , o abre la página de la compilación y haz clic en **Deploy to Cloud** en la parte inferior. La sugerencia del elemento del menú dice **Run this build on Comfy Cloud.**
+  2. En el cuadro de diálogo **Run this build on Comfy Cloud** , elige cómo configurarla: 
+     * **Set up manually** : Comfy Desktop guarda una instantánea manual de la compilación (aparece en la pestaña **Snapshots**), crea un borrador en el espacio de trabajo de Developer Platform al que pertenece la compilación y abre ese borrador en tu navegador. Consulta [Guardar y restaurar instantáneas](https://docs.comfy.org/es/installation/desktop/usage/build-snapshots#guardar-y-restaurar-instant%C3%A1neas).
+     * **Use your agent** y luego **Open in Claude** , **Open in Codex** o **Copy prompt** : Comfy Desktop toma primero la instantánea, mientras el botón muestra **Taking a snapshot…** , y después entrega a tu agente un prompt con el nombre de la compilación, la carpeta de instalación, la instantánea y el espacio de trabajo. Copiar muestra **Copied** un momento, y **Open in Claude** y **Open in Codex** inician el agente con ese prompt.
 
-Mientras se ejecuta, el elemento muestra **Creating…**. Después, Comfy Desktop:
-
-  1. Guarda una instantánea manual del build. Aparece en la pestaña **Snapshots** del build. Consulta [Guardar y restaurar instantáneas](https://docs.comfy.org/es/installation/desktop/usage/instance-management#save-and-restore-snapshots).
-  2. Envía la instantánea a la Developer Platform como borrador, en el espacio de trabajo al que pertenece el build. Un build de tu espacio de trabajo **Personal** va a tu espacio de trabajo **Personal**.
-  3. Abre el borrador en tu navegador, donde la página del build muestra **Draft** y **Desktop snapshot received**.
-
-El borrador no aparece en **Your team’s builds** hasta que se publique una versión y termine de compilarse en la Developer Platform. Para publicarlo, consulta [Publicar el build](https://docs.comfy.org/es/development/deploy/cloud-custom-builds#publicar-la-build). Si otra tarea se está ejecutando en el build, **Upload build** aparece atenuado. Mantén el puntero sobre él para leer **Wait for the current task on this build to finish.**
+**Read the docs** abre la documentación para desarrolladores, y el cuadro de diálogo avisa de que los nombres de los nodos personalizados y los modelos de la compilación se comparten con Comfy Cloud para configurarla. El borrador no aparece en **Your team’s builds** hasta que se publique una versión y termine de compilarse en Developer Platform. Para publicarlo, consulta [Publicar la compilación](https://docs.comfy.org/es/development/deploy/cloud-custom-builds#publicar-la-build). Si otra tarea se ejecuta en la compilación, **Deploy to Cloud** aparece atenuado. Mantén el puntero sobre él para leer **Wait for the current task on this build to finish.**
 
 ## Solucionar problemas
 
-La versión indica No compatible Builds are available to install.
+El lanzamiento indica «No compatible Builds are available to install».
 
-Comfy Desktop lista un Developer Platform Build solo cuando su última versión publicada terminó de compilarse y tiene una compilación para el sistema operativo y la GPU de esta computadora. Verifica que el espacio de trabajo seleccionado en la **barra lateral** sea el que usa tu equipo para publicar. Haz clic en **View builds online** para revisar la compilación en Developer Platform y, luego, haz clic en **Refresh builds**.
+Comfy Desktop muestra un Build de Developer Platform solo cuando su última versión publicada terminó de compilarse y tiene una compilación para el sistema operativo y la GPU de esta computadora. Verifica que el espacio de trabajo seleccionado en la **barra lateral** sea aquel al que publica tu equipo. Haz clic en **View builds online** para revisar el Build en Developer Platform y, luego, haz clic en **Refresh builds**.
 
-El diálogo muestra Couldn't load builds. Retry
+El cuadro de diálogo muestra «Couldn't load builds. Retry»
 
-Comfy Desktop no pudo cargar las compilaciones de tu espacio de trabajo. Haz clic en **Couldn’t load builds. Retry** para cargarlas de nuevo.
+Comfy Desktop no pudo cargar los Builds de tu espacio de trabajo. Haz clic en **Couldn’t load builds. Retry** para cargarlos de nuevo.
 
-Could not upload build
+Could not deploy to Cloud
 
-La alerta **Could not upload build** indica el motivo, por ejemplo, **Could not create a draft in Comfy Developer Platform.** Selecciona **Upload build** de nuevo.
+La alerta **Could not deploy to Cloud** indica el motivo, por ejemplo **Could not create a draft in Comfy Developer Platform.** Selecciona **Deploy to Cloud** de nuevo. Si falla la vía del agente, la alerta dice **Could not open your agent** , **Could not copy the prompt** o **Could not get the build ready**.
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 
@@ -131,4 +129,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/desktop/usage/workspaces-and-builds.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/desktop/usage/workspaces-and-builds)
 
-[Compilaciones](https://docs.comfy.org/es/installation/desktop/usage/instance-management)[Instantáneas](https://docs.comfy.org/es/installation/desktop/usage/snapshots)
+[Recursos](https://docs.comfy.org/es/installation/desktop/usage/assets)[Descargas](https://docs.comfy.org/es/installation/desktop/usage/downloads)

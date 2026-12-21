@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoImageToModelNodeV2/
 title: Tripo: Imagen a modelo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:37.935685+00:00
+fetched_at: 2026-12-21T16:43:40.163170+00:00
 ---
 
 # Tripo: Imagen a modelo - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,7 @@ Copiar páginaCopiar página
 
 El nodo Tripo: Image to Model convierte una única imagen de referencia en un modelo 3D usando el servicio de imagen a modelo de Tripo. Sube la imagen, envía una tarea de generación, espera a que la tarea finalice y devuelve el archivo 3D resultante junto con el ID de tarea. Este es un nodo de API, por lo que requiere una clave de API de Comfy válida.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -43,14 +39,16 @@ false
 "extreme”  
 `texture_alignment`| Cómo se alinean las texturas sobre la geometría generada (predeterminado: “original_image”).| COMBO| No| ”original_image"  
 "geometry”  
-`face_limit`| Número máximo de caras. -1 permite que Tripo elija de forma adaptativa (aproximadamente 1.4M de caras en v3.x estándar, 2M en detailed). Tripo aplica límites silenciosamente: v2.5 a 500,000, mallas quad a 150,000 (predeterminado: -1).| INT| No| -1 a 2000000  
-`quad`| Salida de malla quad. Tripo entrega las mallas quad como FBX, por lo que el resultado llega por la salida FBX y la salida GLB permanece vacía (predeterminado: false).| BOOLEAN| No| true  
+`face_limit`| Número máximo de caras. -1 permite que Tripo elija de forma adaptativa (aproximadamente 1.4M de caras en v3.1, 1.9M en v3.5; con geometría detallada, 2M y 4.7M). Tripo aplica límites silenciosamente: mallas quad a 150,000 (predeterminado: -1).| INT| No| -1 a 5000000  
+`quad`| Salida de malla de quads. Tripo entrega las mallas de quads como FBX. (predeterminado: false)| BOOLEAN| No| true  
 false  
 `geometry_quality`| El nivel de calidad de la geometría generada (predeterminado: “standard”).| COMBO| No| ”standard"  
 "detailed”  
 `smart_low_poly`| Malla low-poly con topología limpia y de estilo artesanal (500-20,000 caras, quad 500-10,000). Mejor para sujetos simples; los complejos pueden fallar (predeterminado: false).| BOOLEAN| No| true  
 false  
 `auto_size`| Escala los modelos texturizados a su tamaño real en metros. Tripo almacena el tamaño como la transformación de escena del modelo y lo integra cuando el modelo se convierte, se le aplica rigging o retargeting; se ignora sin textura (predeterminado: true).| BOOLEAN| No| true  
+false  
+`upscale`| Escala la imagen de entrada antes de la generación (en Text to Model, la imagen conceptual generada). Gran mejora para imágenes de menos de unos 256 px, escasa por encima. Solo con `model_version` v3.5-20261108.| BOOLEAN| No| true  
 false  
   
 **Notas:**
@@ -63,23 +61,21 @@ false
 
 
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`model task_id`| El ID de tarea de Tripo del trabajo de generación.| MODEL_TASK_ID  
-`GLB`| El modelo generado como archivo GLB. Vacío cuando `quad` está habilitado.| FILE3DGLB  
-`FBX`| El modelo generado como archivo FBX. Solo se completa cuando `quad` está habilitado.| FILE3DFBX  
+`task_id del modelo`| El ID de tarea de Tripo del trabajo de generación.| MODEL_TASK_ID  
+`GLB`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DGLB  
+`FBX`| El modelo tal como lo devuelve Tripo: FBX cuando `quad` está habilitado, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE3DFBX  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `c8c069432f67a019995b9f4dedbf5ca3f7594ae4004104277068106821189c11`
+**Source fingerprint (SHA-256):** `b15e76c943fb56beab096980b610be0d6e55e7b9a886d6631ebdaa7838ac1b56`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

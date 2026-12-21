@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/usage/settings/
 title: Configuraciones de Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:13.345675+00:00
+fetched_at: 2026-12-21T16:43:33.324718+00:00
 ---
 
 # Configuraciones de Comfy Desktop - ComfyUI
@@ -41,17 +41,17 @@ Comfy Desktop ejecuta tus builds de ComfyUI, y las **Configuraciones de Escritor
 
 ## Abrir Configuraciones de Escritorio
 
-  * En la parte inferior de la **barra lateral** , haz clic en **Configuraciones de Escritorio**. En una ventana que ejecuta ComfyUI, también puedes abrir el **Menú** de la **barra de título** y seleccionar **Configuraciones de Escritorio**. Consulta [Desplázate por Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/overview#conoce-la-barra-lateral) para la **barra lateral** y la **barra de título**.
+  * En la parte inferior de la **barra lateral** , haz clic en **Configuraciones**. En una ventana que ejecuta ComfyUI, también puedes abrir el **Menú** de la **barra de título** y seleccionar **Configuraciones de Escritorio**. Consulta [Desplázate por Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/overview#conoce-la-barra-lateral) para la **barra lateral** y la **barra de título**.
 
-![La página Builds, numerada: 1 la fila Configuraciones de Escritorio en la parte inferior de la barra lateral](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_00_menu.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=c97240c1f20f3c0debf36bdb40fcde7f)
+![La página Builds, numerada: 1 la fila Configuraciones en la parte inferior de la barra lateral](https://mintcdn.com/dripart/VgVj9PWTjJAhxTSz/images/desktop/usage/comfy_desktop_settings_00_menu.png?fit=max&auto=format&n=VgVj9PWTjJAhxTSz&q=85&s=1ca90eb3afd8fabee78ce798ee9463de)
 
-  1. **Configuraciones de Escritorio** : abre la ventana de configuraciones de toda la aplicación.
+  1. **Configuraciones** : abre la ventana de configuraciones de toda la aplicación.
 
 La ventana **Configuraciones de Escritorio** tiene cinco pestañas a su izquierda: **Preferences** , **Updates** , **Folders** , **Advanced** y **Logs**. Haz clic en una pestaña para cambiar a ella.
 
 ## Configura tus preferencias
 
-La pestaña **Preferences** establece el idioma de la aplicación, la página en la que se abre una ventana nueva y cómo se comporta Comfy Desktop al cerrar ventanas o al iniciar builds. ![Ventana Desktop settings con las pestañas numeradas: 1 Preferences, 2 Updates, 3 Folders, 4 Advanced, 5 Logs, con la pestaña Preferences abierta en Language, los interruptores de comportamiento, Privacy y Community](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_01_preferences.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=09b8afb7b1bcaed10987864e58ed0e48)
+La pestaña **Preferences** establece el idioma de la aplicación, la página en la que se abre una ventana nueva y cómo se comporta Comfy Desktop al cerrar ventanas o al iniciar builds. ![Ventana Desktop settings con las pestañas numeradas: 1 Preferences, 2 Updates, 3 Folders, 4 Advanced, 5 Logs, con la pestaña Preferences abierta en Language, el selector Start page, los interruptores de comportamiento \(incluido Comfy Agent\), Privacy y Community](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy_desktop_settings_01_preferences.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=b69373697abe0953c7ec317d3b75d5fe)
 
   1. **Preferences** (preferencias)
   2. **Updates** (actualizaciones)
@@ -71,9 +71,9 @@ Configuración| Predeterminado| Qué hace
 **Confirm before closing a window**|  Desactivado| Pregunta antes de cerrar una ventana cuando eso detiene ComfyUI o cierra Comfy Desktop.  
 **Warn before running multiple builds**|  Activado| Muestra una advertencia antes de que inicies otro build local de ComfyUI mientras uno está en ejecución o iniciándose.  
 **Hide Cloud from the build picker**|  Desactivado| Oculta la fila de Comfy Cloud de **Home**. Comfy Cloud sigue funcionando y puedes desactivar el interruptor de nuevo en cualquier momento.  
-**Comfy Agent**|  On| Starts ComfyUI with Comfy Agent when it is available to you. Takes effect the next time you start ComfyUI. See [Get started with Comfy Agent](https://docs.comfy.org/es/agent-tools/in-app-agent-installation).  
+**Comfy Agent**|  Activado| Inicia ComfyUI con Comfy Agent cuando está disponible para ti. Se aplica la próxima vez que inicies ComfyUI. Consulta [Empezar con Comfy Agent](https://docs.comfy.org/es/agent-tools/in-app-agent-installation).  
   
-En **Privacy** :
+**Comfy Agent** está activado de forma predeterminada. Si lo desactivas, Comfy Desktop añade `--disable-agent` al iniciar un build local, de modo que ComfyUI se ejecuta sin Comfy Agent aunque la función esté disponible en tu cuenta. En **Privacy** :
 
   * **Share anonymous usage telemetry** : envía datos de uso anónimos. El interruptor aparece activado hasta que lo desactives.
   * **Opt-in to beta features** : permite que Comfy Desktop active funciones beta de ComfyUI en tus builds. Consulta Activar las funciones beta.
@@ -93,7 +93,7 @@ Cuando un build se inicia con una función beta, un aviso en su **barra de títu
 
 Comfy Desktop busca actualizaciones de sí mismo 2 segundos después de iniciarse y luego cada 10 minutos. Comfy Desktop no tiene un canal de actualización que elegir. El canal de actualización en la página de una compilación corresponde a ComfyUI en esa compilación: consulta [Actualizar ComfyUI](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui).
 
-En Linux, cómo se actualiza Comfy Desktop depende de si instalaste el paquete `.deb`, el AppImage o una copia del código fuente. Consulta [Actualizar en Linux](https://docs.comfy.org/es/installation/desktop/overview#instalar-comfy-desktop-para-tu-sistema-operativo).
+En Linux, cómo se actualiza Comfy Desktop depende de si instalaste el paquete `.deb`, el AppImage o una copia del código fuente. Consulta [Actualizar en Linux](https://docs.comfy.org/es/installation/desktop/install#instalar-comfy-desktop-para-tu-sistema-operativo).
 
 ### Dejar que las actualizaciones se instalen solas
 
@@ -102,7 +102,7 @@ En Linux, cómo se actualiza Comfy Desktop depende de si instalaste el paquete `
   * En macOS y Linux, cuando sales de Comfy Desktop.
   * En Windows, la próxima vez que inicies Comfy Desktop.
 
-Cuando el interruptor está desactivado, una actualización solo se instala cuando haces clic en **Restart & update**.
+Cuando el interruptor está desactivado, una actualización solo se instala cuando haces clic en **Update & restart**.
 
 ### Actualizar desde la barra lateral
 
@@ -111,20 +111,20 @@ Cuando una actualización necesita que hagas algo, un botón en la parte inferio
 Botón| Cuándo aparece| Haz clic para  
 ---|---|---  
 **Update Desktop**|  Hay una actualización disponible y **Automatically install Desktop updates** está desactivado.| Abrir el diálogo **Desktop update available**. Haz clic en **Download**.  
-**Restart to update**|  La actualización ya se descargó y espera un reinicio.| Abrir el diálogo **Desktop update ready**. Haz clic en **Restart & update** para reiniciar y aplicar la actualización.  
+**Restart to update**|  La actualización ya se descargó y espera un reinicio.| Abrir el diálogo **Comfy Desktop is ready**. Haz clic en **Update & restart** para reiniciar y aplicar la actualización.  
   
-El botón se oculta cuando no hay nada que hacer. Con **Automatically install Desktop updates** activado, la actualización se descarga sin un botón en la barra lateral y su progreso aparece en la pestaña **Updates**.
+El botón permanece oculto mientras no hay nada que hacer. Con **Automatically install Desktop updates** activado, la actualización se descarga sin un botón en la barra lateral y su progreso aparece en la pestaña **Updates**.
 
 ### Buscar actualizaciones por tu cuenta
 
   1. Abre **Desktop settings** y haz clic en la pestaña **Updates**.
   2. Haz clic en **Check for updates**.
   3. Si la pestaña dice **Update available** , haz clic en **Download**.
-  4. Cuando la pestaña diga **Update ready to install** , haz clic en **Restart & update**.
+  4. Cuando la pestaña diga **Update ready to install** , haz clic en **Update & restart**.
 
-Comfy Desktop se reinicia con la actualización. La actualización se completó cuando la pestaña **Updates** dice **Comfy Desktop is up to date** y **Installed** muestra la versión que descargaste. ![Pestaña Updates que indica Comfy Desktop is up to date e Installed v1.2.1, numerada: 1 la línea de estado y la versión instalada, 2 Check for updates, 3 Automatically install Desktop updates](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_02_updates.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=683ac1cf9950d014f737fd459160ab0f)
+Comfy Desktop se reinicia con la actualización. La actualización se completó cuando la pestaña **Updates** dice **Comfy Desktop is up to date** y **Installed** muestra la versión que descargaste. ![Pestaña Updates que indica Comfy Desktop is up to date, Installed v1.2.5 y Last checked Just now, numerada: 1 la línea de estado con la versión instalada y la última comprobación, 2 Check for updates, 3 Automatically install Desktop updates](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy_desktop_settings_02_updates.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=68d2ccae5a258a7e397617a227930804)
 
-  1. **Comfy Desktop is up to date** e **Installed** : la línea de estado y la versión de la aplicación que ejecutas ahora. Cuando una comprobación encuentra una actualización, la línea dice **Update available** en su lugar.
+  1. **Comfy Desktop is up to date** e **Installed** : la línea de estado y la versión de la aplicación que ejecutas ahora. **Last checked** indica cuándo se hizo la última comprobación. Cuando una comprobación encuentra una actualización, la línea dice **Update available** en su lugar.
   2. **Check for updates** : ejecuta una comprobación de inmediato. Comfy Desktop también comprueba por su cuenta, 2 segundos después de iniciarse y luego cada 10 minutos.
   3. **Automatically install Desktop updates** : activado de forma predeterminada. Consulta Dejar que las actualizaciones se instalen solas.
 
@@ -132,19 +132,19 @@ Comfy Desktop se reinicia con la actualización. La actualización se completó 
 
 ## Elegir carpetas compartidas y la ubicación de instalación
 
-Las carpetas compartidas permiten que cada instalación use los mismos modelos, entradas y salidas, así descargas un modelo una sola vez en lugar de una vez por cada instalación. La pestaña **Folders** establece estas carpetas y la carpeta donde Comfy Desktop sugiere colocar las instalaciones que creas. ![Pestaña Folders, numerada: 1 Default install location, 2 Shared folders, 3 una fila de carpeta con su ruta, 4 Use for downloads y la etiqueta Downloads, 5 Add models folder, 6 Remove Comfy Desktop data](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_03_storage.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=b433115ca7a82577d3431ce5dccdff46)
+Las carpetas compartidas permiten que cada compilación use los mismos modelos, entradas y salidas, así descargas un modelo una sola vez en lugar de una vez por cada compilación. La pestaña **Folders** establece estas carpetas y la carpeta donde Comfy Desktop sugiere colocar las compilaciones que creas. ![Pestaña Folders, numerada: 1 Default install location, 2 Shared folders, 3 una fila de carpeta con su ruta, 4 Use for downloads y la etiqueta Downloads, 5 Add models folder, 6 Remove Comfy Desktop data](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy_desktop_settings_03_storage.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=b433115ca7a82577d3431ce5dccdff46)
 
-  1. **Default install location** : la carpeta principal que Comfy Desktop sugiere cuando creas una instalación. Cambiarla no mueve las instalaciones existentes.
-  2. **Shared folders** : una sola lista de carpetas **Models** , **Input** y **Output**. Cada instalación las usa de forma predeterminada. Para cambiar eso en una instalación concreta, consulta [Elegir qué carpetas usa la instalación](https://docs.comfy.org/es/installation/desktop/usage/build-folders#elegir-qu%C3%A9-carpetas-usa-la-compilaci%C3%B3n).
+  1. **Default install location** : la carpeta principal que Comfy Desktop sugiere cuando creas una compilación. Cambiarla no mueve las compilaciones existentes.
+  2. **Shared folders** : una sola lista de carpetas **Models** , **Input** y **Output**. Cada compilación las usa de forma predeterminada. Para cambiar eso en una compilación concreta, consulta [Elegir qué carpetas usa la compilación](https://docs.comfy.org/es/installation/desktop/usage/build-folders#elegir-qu%C3%A9-carpetas-usa-la-compilaci%C3%B3n).
   3. **Fila de carpeta** : haz clic en la ruta para abrir la carpeta, o en el icono de carpeta para elegir otra.
   4. **Use for downloads** y la etiqueta **Downloads** : la fila de modelos donde se guardan las descargas. Consulta [Dónde se guardan las descargas](https://docs.comfy.org/es/installation/desktop/usage/downloads#d%C3%B3nde-se-guardan-las-descargas).
-  5. **Add models folder** : añade otra carpeta de modelos que todas las instalaciones usan de forma predeterminada.
-  6. **Remove Comfy Desktop data** : en macOS y Linux, elimina los registros, las cachés y los archivos temporales de la aplicación antes de que la desinstales. Consulta [Desinstalar Comfy Desktop en macOS](https://docs.comfy.org/es/installation/desktop/overview#desinstalar-comfy-desktop) o [eliminar los datos restantes en Linux](https://docs.comfy.org/es/installation/desktop/overview#desinstalar-comfy-desktop).
+  5. **Add models folder** : añade otra carpeta de modelos que todas las compilaciones usan de forma predeterminada.
+  6. **Remove Comfy Desktop data** : en macOS y Linux, elimina los registros, las cachés y los archivos temporales de la aplicación antes de desinstalarla. Consulta [Desinstalar Comfy Desktop en macOS](https://docs.comfy.org/es/installation/desktop/install#desinstalar-comfy-desktop) o [eliminar los datos restantes en Linux](https://docs.comfy.org/es/installation/desktop/install#desinstalar-comfy-desktop).
 
 Para administrar las carpetas de modelos compartidas:
 
   * **Agregar una carpeta de modelos** : haz clic en **Add models folder** y elige la carpeta.
-  * **Elegir dónde se descargan los modelos** : en una fila de **Models** , haz clic en **Use for downloads**. Esa fila pasa a llevar la etiqueta **Downloads**. Una instalación puede elegir su propia carpeta de descargas. Consulta [Dónde se guardan las descargas](https://docs.comfy.org/es/installation/desktop/usage/downloads#d%C3%B3nde-se-guardan-las-descargas).
+  * **Elegir dónde se descargan los modelos** : en una fila de **Models** , haz clic en **Use for downloads**. Esa fila pasa a llevar la etiqueta **Downloads**. Una compilación puede elegir su propia carpeta de descargas. Consulta [Dónde se guardan las descargas](https://docs.comfy.org/es/installation/desktop/usage/downloads#d%C3%B3nde-se-guardan-las-descargas).
   * **Eliminar una carpeta de modelos** : haz clic en el menú **⋯** de la fila, selecciona **Remove** y confirma. Los archivos permanecen en el disco. La carpeta con la etiqueta **Downloads** no tiene menú **⋯** , así que primero elige otra carpeta de descargas. No puedes eliminar las filas **Input** y **Output**.
 
 De forma predeterminada, las carpetas son:
@@ -179,6 +179,8 @@ El registro de la aplicación recoge lo que hace Comfy Desktop, incluido el resu
   2. **Open logs folder** : abre la carpeta que contiene el registro de la aplicación.
 
 La carpeta contiene `app.log` de la sesión actual. En cada inicio, y cuando `app.log` supera los 5 MB, Comfy Desktop renombra el archivo antiguo a `app.log_<timestamp>.log` y conserva hasta 50 de ellos. Elige el archivo de la sesión en la que ocurrió el problema.
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

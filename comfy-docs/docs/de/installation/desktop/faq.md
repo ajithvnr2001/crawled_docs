@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/faq/
 title: Comfy Desktop: H\u00e4ufige Fragen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.341764+00:00
+fetched_at: 2026-12-21T16:43:34.595823+00:00
 ---
 
 # Comfy Desktop: Häufige Fragen - ComfyUI
@@ -49,8 +49,8 @@ Kann ich die Update-Prüfung deaktivieren?
 
 Nein. Comfy Desktop prüft kurz nach dem Start und dann alle 10 Minuten auf eine neue Version, und diese Prüfung lässt sich nicht abschalten. Die einzige Update-Einstellung ist **Desktop-Updates automatisch installieren** unter **Desktop-Einstellungen → Updates** , und sie ist standardmäßig aktiv.
 
-  * **Ein** : Eine neue Version wird im Hintergrund heruntergeladen und ohne Nachfrage installiert. Während des Downloads zeigt die Titelleiste **Update wird heruntergeladen…** , danach, sobald das Update bereitsteht, **Desktop-Update bereit**.
-  * **Aus** : Die Titelleiste zeigt **Desktop-Update** und die Updates-Karte zeigt **Update … verfügbar**. Das Update wird weiterhin im Hintergrund heruntergeladen, aber es wird nichts von selbst installiert. Es wird weder beim Beenden noch beim nächsten Start angewendet. Sobald es bereit ist, klicken Sie auf die Schaltfläche **Desktop-Update bereit** und wählen Sie **Neustarten & Aktualisieren**.
+  * **Ein** : Eine neue Version wird im Hintergrund heruntergeladen und ohne Nachfrage installiert. Während des Downloads zeigt der Tab **Updates** **Downloading update …** , und sobald das Update bereitsteht, erscheint unten in der Seitenleiste **Restart to update**.
+  * **Aus** : Unten in der Seitenleiste erscheint **Update Desktop** , und der Tab **Updates** zeigt **Update available**. Das Update wird weiterhin im Hintergrund heruntergeladen, aber es wird nichts von selbst installiert. Es wird weder beim Beenden noch beim nächsten Start angewendet. Wenn der Tab **Update ready to install** zeigt, klicken Sie auf **Restart to update** und dann auf **Update & restart**.
 
 Die ComfyUI-Version innerhalb einer Installation wird separat aktualisiert. Verwenden Sie die Registerkarte **Übersicht** der Installation und wählen Sie dort den Kanal **Stable** oder **Latest on GitHub**.Unter Linux gilt der In-App-Updater nicht für `.deb`-Installationen. Laden Sie das neue Paket über den [universellen Download-Link](https://dl.todesktop.com/241130tqe9q3y) herunter und installieren Sie es mit `sudo apt install ./*.deb`.
 
@@ -74,7 +74,7 @@ Unter **Windows** erfordert die Standalone-Installation keine Administratorrecht
 
 Wie lässt sich Comfy Desktop herunterladen?
 
-Laden Sie die neueste Windows- oder macOS-Version von der offiziellen [ComfyUI-Downloadseite](https://comfy.org/download) herunter. Unter Linux laden Sie das `.deb`-Paket oder das AppImage über den [universellen Download-Link](https://dl.todesktop.com/241130tqe9q3y) aus dem [Comfy Desktop Repository](https://github.com/Comfy-Org/Comfy-Desktop) herunter. Wenn Sie stattdessen aus dem Quellcode starten möchten, lesen Sie die [Linux-Installationsanleitung](https://docs.comfy.org/de/installation/desktop/overview#comfy-desktop-f%C3%BCr-ihr-betriebssystem-installieren).
+Laden Sie die neueste Windows- oder macOS-Version von der offiziellen [ComfyUI-Downloadseite](https://comfy.org/download) herunter. Unter Linux laden Sie das `.deb`-Paket oder das AppImage über den [universellen Download-Link](https://dl.todesktop.com/241130tqe9q3y) aus dem [Comfy Desktop Repository](https://github.com/Comfy-Org/Comfy-Desktop) herunter. Wenn Sie stattdessen aus dem Quellcode starten möchten, lesen Sie die [Linux-Installationsanleitung](https://docs.comfy.org/de/installation/desktop/install#comfy-desktop-f%C3%BCr-ihr-betriebssystem-installieren).
 
 Können Legacy Desktop und Comfy Desktop parallel installiert werden?
 
@@ -126,7 +126,7 @@ Die App startet nach der Installation nicht
   1. **Windows:** Führen Sie die App einmal als Administrator aus.
   2. **macOS:** Wenn eine Sicherheitswarnung angezeigt wird, gehen Sie zu **Systemeinstellungen → Datenschutz & Sicherheit** und klicken Sie auf **Trotzdem öffnen**.
   3. **Linux:** Installieren Sie FUSE 2: `libfuse2t64` unter Ubuntu 24.04 und neuer, `libfuse2` unter 22.04.
-  4. Rufen Sie die neueste Version auf der [Downloadseite](https://comfy.org/download) ab.
+  4. Prüfen Sie die [Downloadseite](https://comfy.org/download) auf die neueste Version.
 
 
 
@@ -168,17 +168,17 @@ Schlägt es weiterhin fehl, prüfen Sie das Netzwerk und sammeln Sie dann `app.l
 
 Low Disk Space oder Not Enough Space for Template Models wird angezeigt
 
-Während **New build** prüft Comfy Desktop den freien Speicherplatz auf dem Installationslaufwerk. **Low disk space** ist eine Warnung: Wählen Sie **Continue anyway** , um fortzufahren, oder wählen Sie einen anderen Ordner. Siehe [Eine neue Instanz erstellen](https://docs.comfy.org/de/installation/desktop/usage/instance-management#install-a-new-build).
+Während **New build** prüft Comfy Desktop den freien Speicherplatz auf dem Installationslaufwerk. **Low disk space** ist eine Warnung: Wählen Sie **Continue anyway** , um fortzufahren, oder wählen Sie einen anderen Ordner. Siehe [Einen neuen Build installieren](https://docs.comfy.org/de/installation/desktop/usage/instance-management#install-a-new-build).
 
 Wie prüfe ich die Startprotokolle von Comfy Desktop?
 
-Die Desktop-App schreibt eine rotierende Datei `app.log`. Am schnellsten finden Sie sie über **Desktop-Einstellungen → Logs → Diagnose → Log-Ordner öffnen**. Die **Desktop-Einstellungen** finden Sie unten in der Seitenleiste.Standardordner für Logs:
+Die Desktop-App schreibt eine Datei `app.log`, die rotiert wird. Am schnellsten finden Sie sie über **Desktop-Einstellungen → Logs → Diagnose → Log-Ordner öffnen**. Die **Einstellungen** finden Sie unten in der Seitenleiste.Standardordner für Logs:
 
   * **Windows:** `%APPDATA%\Comfy Desktop\logs`
   * **macOS:** `~/Library/Logs/Comfy Desktop`
   * **Linux:** `~/.config/Comfy Desktop/logs`
 
-Suchen Sie nach `app.log`. Vorherige Sitzungen werden in Dateien `app.log_*.log` mit Zeitstempel rotiert.Für die Prozessausgabe von ComfyUI (nicht die Desktop-App selbst) öffnen Sie die Seite des Builds und verwenden Sie den Tab **Terminal**. Siehe [Builds verwalten](https://docs.comfy.org/de/installation/desktop/usage/instance-management#manage-builds).
+Suchen Sie nach `app.log`. Vorherige Sitzungen werden in rotierte Dateien `app.log_*.log` mit Zeitstempel umbenannt.Für die Prozessausgabe von ComfyUI (nicht die Desktop-App selbst) öffnen Sie die Seite des Builds und verwenden Sie den Tab **Terminal**. Siehe [Builds verwalten](https://docs.comfy.org/de/installation/desktop/usage/instance-management#manage-builds).
 
 Kann ich Ollama mit ComfyUI verwenden?
 
@@ -191,11 +191,13 @@ Comfy Desktop und seine Installationen sind auf dem Datenträger getrennt. So de
   1. **Löschen Sie die Installationen** in der App (Rechtsklick → Entfernen) oder löschen Sie die Installationsordner manuell.
   2. **Deinstallieren Sie die App** mit der Standardmethode Ihres Systems (Programme hinzufügen/entfernen unter Windows, in den Papierkorb ziehen unter macOS, Paketmanager unter Linux).
 
-Dadurch werden keine App-Einstellungen, Logs, gemeinsam genutzten Modelle oder Ausgänge gelöscht. Informationen zu zurückbleibenden Ordnern und zur vollständigen Bereinigung finden Sie unter [Windows](https://docs.comfy.org/de/installation/desktop/overview#uninstall-comfy-desktop), [macOS](https://docs.comfy.org/de/installation/desktop/overview#uninstall-comfy-desktop) oder [Linux](https://docs.comfy.org/de/installation/desktop/overview#uninstall-comfy-desktop).
+Dadurch werden keine App-Einstellungen, Logs, gemeinsam genutzten Modelle oder Ausgänge gelöscht. Informationen zu zurückbleibenden Ordnern und zur vollständigen Bereinigung finden Sie unter [Windows](https://docs.comfy.org/de/installation/desktop/install#comfy-desktop-deinstallieren), [macOS](https://docs.comfy.org/de/installation/desktop/install#comfy-desktop-deinstallieren) oder [Linux](https://docs.comfy.org/de/installation/desktop/install#comfy-desktop-deinstallieren).
 
 Kann ich Comfy Desktop im Headless- oder Servermodus ausführen?
 
 Nein. Comfy Desktop ist als lokale GUI-Anwendung konzipiert und unterstützt keine Headless-, reinen Server- oder Remotebetriebsmodi. Es benötigt eine grafische Desktopumgebung, um ComfyUI-Instanzen zu starten und zu verwalten.Für Headless- oder Server-Bereitstellungen verwenden Sie stattdessen eine **manuelle ComfyUI-Installation** oder den **Windows Portable** -Build.
+
+Zuletzt geändert am 21. Dezember 2026
 
 War diese Seite hilfreich?
 

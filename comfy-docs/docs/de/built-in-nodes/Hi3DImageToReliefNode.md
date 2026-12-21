@@ -1,0 +1,77 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/Hi3DImageToReliefNode/
+title: Hi3D: Bild zu Relief - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-21T16:43:26.898040+00:00
+---
+
+# Hi3D: Bild zu Relief - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/Hi3DImageToReliefNode/
+
+3d
+
+# Hi3D: Bild zu Relief - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Verwandeln Sie ein Bild mit Hi3D in ein druckbares Relief-Mesh.
+
+Seite kopierenSeite kopieren
+
+Verwandeln Sie ein Bild mit Hi3D in ein druckbares Relief-Mesh. Alle Größenangaben sind in Millimetern, sodass das Ergebnis direkt an einen Slicer übergeben werden kann.
+
+## Eingaben
+
+### Gemeinsame Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`Bild`| Bild, das in ein Relief umgewandelt werden soll.| IMAGE| Ja| Einzelbild  
+`Modell`| Hi3D-Reliefmodellversion (Standard: `"pro"`).| COMBO| Ja| `"base"`  
+`"pro"`  
+`width_mm`| Breite des gesamten Bildes in Millimetern, einschließlich transparenter Ränder (Standard: 40).| INT| Ja| 20 bis 600  
+`height_mm`| Reliefhöhe in Millimetern (Standard: 1.3).| FLOAT| Ja| 0.1 bis 50.0 (Schritt: 0.1)  
+`Stil`| `"emboss"` hebt das Motiv an, `"engrave"` schneidet es ein (Standard: `"emboss"`).| COMBO| Ja| `"emboss"`  
+`"engrave"`  
+`Hintergrund`| `"remove"` schneidet das Relief an der Kontur des Motivs zu, `"keep"` baut es auf einer Grundplatte auf. Bei Auswahl einer Option werden die zugehörigen Eingaben eingeblendet.| DYNAMIC_COMBO| Ja| `"remove"`  
+`"keep"`  
+`Format`| Ausgabedateiformat (Standard: `"GLB"`). STL hat keine Farbe.| COMBO| Ja| `"GLB"`  
+`"STL"`  
+`Seed`| Seed, der steuert, ob der Node erneut ausgeführt wird; die Ergebnisse sind unabhängig vom Seed nicht deterministisch (Standard: 42).| INT| Ja| 0 bis 2147483647  
+  
+### Eingaben für „remove“
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`strength`| Wie viel vom Bild rund um das Motiv abgeschnitten wird. Höhere Werte schneiden mehr ab (Standard: 0.02).| FLOAT| Ja| 0.0 bis 1.0 (Schritt: 0.01)  
+  
+### Eingaben für „keep“
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`base_shape`| Form der Grundplatte (Standard: `"square"`).| COMBO| Ja| `"square"`  
+`"circle"`  
+`base_thickness_mm`| Dicke der Grundplatte in Millimetern (Standard: 1.0).| FLOAT| Ja| 0.1 bis 20.0 (Schritt: 0.1)  
+  
+## Ausgaben
+
+Ausgabenname| Beschreibung| Datentyp  
+---|---|---  
+`model_3d`| Das Relief-Mesh im ausgewählten Format.| FILE3D  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DImageToReliefNode/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `3ea79075f2625299aa590829c1694948dc1040c3b634c74399d2ad91f264535e`
+
+Zuletzt geändert am 21. Dezember 2026
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/Hi3DImageToReliefNode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/Hi3DImageToReliefNode)
+
+[Hi3D: Bild zu Modell](https://docs.comfy.org/de/built-in-nodes/Hi3DImageToModelNode)[Hi3D: Mehransichten zu Modell](https://docs.comfy.org/de/built-in-nodes/Hi3DMultiViewToModelNode)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TripoTextureNodeV2/
 title: Tripo: Texturizar modelo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:39.377674+00:00
+fetched_at: 2026-12-21T16:43:39.091539+00:00
 ---
 
 # Tripo: Texturizar modelo - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,17 +21,11 @@ Copiar páginaCopiar página
 
 Este nodo agrega texturas a un modelo 3D existente de un flujo de trabajo de Tripo, identificado por un ID de tarea de un paso de generación anterior. Puede producir mapas de material PBR o una textura de color plano, y el resultado puede guiarse mediante un prompt de texto, una imagen de estilo o imágenes de referencia.
 
-## 
+> **Nota:** Tripo conserva los registros de tareas en sus servidores durante 7 días (a partir del 1 de diciembre de 2026). Un ID de tarea más antiguo ya no se puede resolver, por lo que volver a ejecutar un flujo de trabajo guardado después de ese plazo falla en este nodo. Para continuar, ejecute de nuevo el nodo Tripo anterior para crear un ID de tarea nuevo, o vuelva a importar el modelo que ya descargó con **Tripo: Importar modelo**.
 
-​
+## Entradas
 
-Entradas
-
-### 
-
-​
-
-Entradas comunes
+### Entradas comunes
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -45,18 +39,14 @@ false
 `texture_alignment`| Cómo se alinean las texturas con el modelo. (predeterminado: “original_image”) Entrada avanzada.| COMBO| No| ”original_image"  
 "geometry”  
 `texture_prompt`| Guía de texto opcional para el texturizado. En la práctica, es obligatoria para modelos importados (Tripo: Import Model), que no llevan una imagen de origen de la cual inferir colores. No se puede combinar con imágenes de referencia. (predeterminado: vacío)| STRING| No| -  
-`model_version`| Modelo de texturizado: v3.0 para mallas generadas con v3.x, v2.5 para mallas generadas con v2.5. (predeterminado: v3_0_20250812)| COMBO| No| Versiones del modelo de texturizado de Tripo, predeterminado “v3_0_20250812”  
+`model_version`| Modelo de texturizado: v3.0 para mallas generadas con v3.x. (predeterminado: v3.0-20250812)| COMBO| No| `"v3.0-20250812"`  
 `style_image`| Imagen de referencia para el estilo artístico de las texturas. Solo se usa junto con `texture_prompt`.| IMAGE| No| -  
 `reference`| Imágenes de referencia que guían las texturas. No se puede combinar con `texture_prompt` ni `style_image`. (predeterminado: “none”)| DYNAMIC_COMBO| No| ”none"  
 "image"  
 "multiview”  
 `part_names`| Nombres de partes separados por comas de Tripo: Segment Model para texturizar. Si está vacío, texturiza todas las partes. (predeterminado: vacío) Entrada avanzada.| STRING| No| -  
   
-### 
-
-​
-
-Entradas de referencia de imagen
+### Entradas de referencia de imagen
 
 Se muestran cuando `reference` se establece en “image”.
 
@@ -64,11 +54,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 ---|---|---|---|---  
 `reference_image`| Imagen de referencia única que las texturas deben seguir.| IMAGE| Sí| -  
   
-### 
-
-​
-
-Entradas de referencia multivista
+### Entradas de referencia multivista
 
 Se muestran cuando `reference` se establece en “multiview”.
 
@@ -87,23 +73,21 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 
 
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`model task_id`| ID de tarea de la operación de texturizado, que se puede pasar a otros nodos de Tripo.| MODEL_TASK_ID  
-`GLB`| Modelo texturizado en formato GLB. Vacío cuando el origen es una malla de cuadriláteros o una importación FBX.| FILE_3D_GLB  
-`FBX`| Modelo texturizado en formato FBX. Tripo devuelve FBX para mallas de cuadriláteros e importaciones FBX; vacío en caso contrario.| FILE_3D_FBX  
+`task_id del modelo`| ID de tarea de la operación de texturizado, que se puede pasar a otros nodos de Tripo.| MODEL_TASK_ID  
+`GLB`| El modelo tal como lo devuelve Tripo: FBX para mallas de quads e importaciones FBX, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE_3D_GLB  
+`FBX`| El modelo tal como lo devuelve Tripo: FBX para mallas de quads e importaciones FBX, GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo.| FILE_3D_FBX  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNodeV2/es.md)
 
 * * *
 
 **Source fingerprint (SHA-256):** `dd9b05e37fcdd29896a50451b92a267862ad94b59abfb8680c8b648390cca091`
+
+Última modificación el 21 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

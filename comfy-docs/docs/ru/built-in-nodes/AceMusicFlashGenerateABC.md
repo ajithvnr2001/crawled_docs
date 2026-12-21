@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/AceMusicFlashGenerateABC/
-title: AceMusicFlashGenerateABC - ComfyUI Built-in Node Documentation - ComfyUI
+title: \u0413\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u044f ABC \u0434\u043b\u044f ACE Music Flash - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:57.220068+00:00
+fetched_at: 2026-12-21T16:43:39.269902+00:00
 ---
 
-# AceMusicFlashGenerateABC - ComfyUI Built-in Node Documentation - ComfyUI
+# Генерация ABC для ACE Music Flash - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/AceMusicFlashGenerateABC/
 
 Conditioning
 
-# AceMusicFlashGenerateABC - ComfyUI Built-in Node Documentation
+# Генерация ABC для ACE Music Flash - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -77,10 +77,12 @@ Conditioning
 
 **Source fingerprint (SHA-256):** `e52c05757240d38b2947657c345bb151a6a2b29c421aca04d5150792c7ad64ea`
 
+Последнее изменение 21 декабря 2026 г.
+
 Была ли эта страница полезной?
 
 ДаНет
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/AceMusicFlashGenerateABC.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/AceMusicFlashGenerateABC)
 
-[RelayVSRConditioning](https://docs.comfy.org/ru/built-in-nodes/RelayVSRConditioning)[TextEncodeAceMusicFlash](https://docs.comfy.org/ru/built-in-nodes/TextEncodeAceMusicFlash)
+[RelayVSRConditioning](https://docs.comfy.org/ru/built-in-nodes/RelayVSRConditioning)[ACE Music Flash — генерация музыки](https://docs.comfy.org/ru/built-in-nodes/TextEncodeAceMusicFlash)
