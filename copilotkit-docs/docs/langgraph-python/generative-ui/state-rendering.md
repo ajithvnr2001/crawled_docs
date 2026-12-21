@@ -2,133 +2,34 @@
 url: https://docs.copilotkit.ai/langgraph-python/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:08:14.385952+00:00
+fetched_at: 2026-12-21T10:22:09.597953+00:00
 ---
 
 # State Rendering
 
 > Source: https://docs.copilotkit.ai/langgraph-python/generative-ui/state-rendering/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-python)[Quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-python/frontend-tools)
-
-Generative UI
-
 Controlled
-
-[Components as Tools](https://docs.copilotkit.ai/langgraph-python/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/langgraph-python/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/langgraph-python/generative-ui/state-rendering)
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-python/webmcp)
-
-Agent capabilities
-
-LangGraph (Python)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-State Rendering
-
-Generative UIControlled
 
 # State Rendering
 
 Render your agent's state with custom UI components in real-time.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Shared State: Streaming
 
 DemoCode
 
-shared_state_streaming.py
+[](https://showcase-langgraph-python-production.up.railway.app/demos/shared-state-streaming "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/langgraph-python/src/app/demos/shared-state-streaming "View the code on GitHub")
 
-page.tsx
+Waking up the demo
 
-document-view.tsx
-
-route.ts
-    
-    
-    """LangGraph agent backing the State Streaming demo.Demonstrates per-token state-delta streaming. The agent writes a long`document` string into shared agent state via a `write_document` tool;`StateStreamingMiddleware(StateItem(...))` tells CopilotKit to forward*every token* of the tool's `content` argument directly into the`document` state key as it is generated. The UI (useAgent) sees`state.document` grow token-by-token, without waiting for the tool callto finish.This is the canonical per-token state-streaming pattern:docs.copilotkit.ai/integrations/langgraph/shared-state/predictive-state-updates"""import uuidfrom langchain.agents import AgentState as BaseAgentState, create_agentfrom langchain.tools import ToolRuntime, toolfrom langchain_core.messages import ToolMessagefrom langchain_openai import ChatOpenAIfrom langgraph.types import Commandfrom copilotkit import (    CopilotKitMiddleware,    StateItem,    StateStreamingMiddleware,)class AgentState(BaseAgentState):    """Shared state. `document` is streamed token-by-token."""    document: str@tooldef write_document(document: str, runtime: ToolRuntime) -> Command:    """Write a document for the user.    Always call this tool when the user asks you to write or draft    something of any length (an essay, poem, email, summary, etc.).    The `document` argument is streamed *per token* into shared agent    state under the `document` key, so the UI can render it as it is    generated.    """    return Command(        update={            "document": document,            "messages": [                ToolMessage(                    content="Document written to shared state.",                    name="write_document",                    id=str(uuid.uuid4()),                    tool_call_id=runtime.tool_call_id,                )            ],        }    )graph = create_agent(    model=ChatOpenAI(model="gpt-5.4"),    tools=[write_document],    middleware=[        CopilotKitMiddleware(),        # Forward every token of write_document's `document` argument        # straight into state["document"] while the tool call is still        # streaming. Without this, `document` would only update once        # the tool call completes.        #        # NOTE: the frontend `usePredictStateSubscription` hook indexes        # the (partial-JSON-parsed) tool args by `state_key`, so the        # tool's argument name MUST match `state_key` ("document") for        # per-token deltas to land in `state.document`.        StateStreamingMiddleware(            StateItem(                state_key="document",                tool="write_document",                tool_argument="document",            )        ),    ],    state_schema=AgentState,    system_prompt=(        "You are a collaborative writing assistant. Whenever the user asks "        "you to write, draft, or revise any piece of text, ALWAYS call the "        "`write_document` tool with the full content as a single string in "        "the `document` argument. Never paste the document into a chat "        "message directly — the document belongs in shared state and the "        "UI renders it live as you type."    ),)
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 State rendering lets you build UI that reflects your agent's state in real-time. As your agent progresses through nodes and emits state updates, your frontend renders those changes, showing progress, drafts, or intermediate results.
 
-**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/) — a free DeepLearning.AI short course taught by CopilotKit's CEO covering the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
-
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use state rendering when you want to:
 
@@ -139,124 +40,130 @@ Use state rendering when you want to:
 
 
 
-## How it works in code#
+## How it works in codeCopy Anchor Link
 
-On the frontend, subscribe to the agent's state. Each time the backend forwards a fresh value, your component re-renders with the latest partial output.
-
-page.tsx
-    
-    
-      // Subscribe to BOTH state changes and run-status changes. The former  // drives the per-token document rerender; the latter toggles the  // "LIVE" badge when the agent starts / stops.  const { agent } = useAgent({    agentId: "shared-state-streaming",    updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],  });
-
-On the backend, a state-streaming mapping forwards a specific tool argument straight into a state key _as it's being generated_. Some frameworks provide that as middleware; direct SDK adapters can emit `STATE_SNAPSHOT` events from their streaming loop. Either way, the UI can watch the answer assemble token-by-token rather than appearing in one burst between checkpoints.
-
-### Install the LangGraph Python SDK
+### Install the LangGraph Python SDKCopy Anchor Link
 
 uvpoetrypipconda
+
+Copy Text
     
     
     uv add copilotkit
-    
-    
-    poetry add copilotkit
-    
-    
-    pip install copilotkit --extra-index-url https://copilotkit.gateway.scarf.sh/simple/
-    
-    
-    conda install copilotkit -c copilotkit-channel
 
-### Add state streaming middleware
+### Wire CopilotKit middleware into your graphCopy Anchor Link
 
-`StateStreamingMiddleware` maps a tool argument to an agent state key and forwards partial tool-call arguments as state updates while the model is still generating.
+Shared state flows between your UI and your agent through `agent.setState` on the frontend and `state.get(...)` in your graph nodes. Attach `CopilotKitMiddleware` to your `create_agent` call so CopilotKit-specific state is picked up alongside your own.
 
-shared_state_streaming.py
-    
-    
-    import uuid
-    
-    from langchain.agents import AgentState as BaseAgentState, create_agent
-    from langchain.tools import ToolRuntime, tool
-    from langchain_core.messages import ToolMessage
-    from langchain_openai import ChatOpenAI
-    from langgraph.types import Command
-    
-    from copilotkit import (
-        CopilotKitMiddleware,
-        StateItem,
-        StateStreamingMiddleware,
-    )
-    
-    
-    class AgentState(BaseAgentState):
-        """Shared state. `document` is streamed token-by-token."""
-    
-        document: str
-    
-    
-    @tool
-    def write_document(document: str, runtime: ToolRuntime) -> Command:
-        """Write a document for the user.
-    
-        Always call this tool when the user asks you to write or draft
-        something of any length (an essay, poem, email, summary, etc.).
-        The `document` argument is streamed *per token* into shared agent
-        state under the `document` key, so the UI can render it as it is
-        generated.
-        """
-        return Command(
-            update={
-                "document": document,
-                "messages": [
-                    ToolMessage(
-                        content="Document written to shared state.",
-                        name="write_document",
-                        id=str(uuid.uuid4()),
-                        tool_call_id=runtime.tool_call_id,
-                    )
-                ],
-            }
-        )
+shared_state_read_write.py
+
+Copy Text
     
     
     graph = create_agent(
-        model=ChatOpenAI(model="gpt-5.4"),
-        tools=[write_document],
-        middleware=[
-            CopilotKitMiddleware(),
-            # Forward every token of write_document's `document` argument
-            # straight into state["document"] while the tool call is still
-            # streaming. Without this, `document` would only update once
-            # the tool call completes.
-            #
-            # NOTE: the frontend `usePredictStateSubscription` hook indexes
-            # the (partial-JSON-parsed) tool args by `state_key`, so the
-            # tool's argument name MUST match `state_key` ("document") for
-            # per-token deltas to land in `state.document`.
-            StateStreamingMiddleware(
-                StateItem(
-                    state_key="document",
-                    tool="write_document",
-                    tool_argument="document",
-                )
-            ),
-        ],
+        model=ChatOpenAI(reasoning_effort="none", model="gpt-6-luna"),
+        tools=[set_notes],
+        middleware=[CopilotKitMiddleware(), PreferencesInjectorMiddleware()],
         state_schema=AgentState,
         system_prompt=(
-            "You are a collaborative writing assistant. Whenever the user asks "
-            "you to write, draft, or revise any piece of text, ALWAYS call the "
-            "`write_document` tool with the full content as a single string in "
-            "the `document` argument. Never paste the document into a chat "
-            "message directly — the document belongs in shared state and the "
-            "UI renders it live as you type."
+            "You are a helpful, concise assistant. "
+            "The user's preferences are supplied via shared state and will be "
+            "added as a system message at the start of every turn. Always "
+            "respect them. "
+            "When the user asks you to remember something, or when you observe "
+            "something worth surfacing in the UI, call `set_notes` with the "
+            "FULL updated list of short note strings (existing notes + new)."
         ),
     )
 
-shared_state_streaming.py
+### Using a custom graph instead of `create_agent`Copy Anchor Link
+
+In a graph where you define the nodes and edges yourself, inherit your state from `CopilotKitState` and add your own keys. A default value in the state class is not applied at runtime, so read each key with a fallback. Return the key from the node, so the next nodes and the frontend can read it:
+
+agent.py
+
+Copy Text
     
     
-    import uuidfrom langchain.agents import AgentState as BaseAgentState, create_agentfrom langchain.tools import ToolRuntime, toolfrom langchain_core.messages import ToolMessagefrom langchain_openai import ChatOpenAIfrom langgraph.types import Commandfrom copilotkit import (    CopilotKitMiddleware,    StateItem,    StateStreamingMiddleware,)class AgentState(BaseAgentState):    """Shared state. `document` is streamed token-by-token."""    document: str@tooldef write_document(document: str, runtime: ToolRuntime) -> Command:    """Write a document for the user.    Always call this tool when the user asks you to write or draft    something of any length (an essay, poem, email, summary, etc.).    The `document` argument is streamed *per token* into shared agent    state under the `document` key, so the UI can render it as it is    generated.    """    return Command(        update={            "document": document,            "messages": [                ToolMessage(                    content="Document written to shared state.",                    name="write_document",                    id=str(uuid.uuid4()),                    tool_call_id=runtime.tool_call_id,                )            ],        }    )graph = create_agent(    model=ChatOpenAI(model="gpt-5.4"),    tools=[write_document],    middleware=[        CopilotKitMiddleware(),        # Forward every token of write_document's `document` argument        # straight into state["document"] while the tool call is still        # streaming. Without this, `document` would only update once        # the tool call completes.        #        # NOTE: the frontend `usePredictStateSubscription` hook indexes        # the (partial-JSON-parsed) tool args by `state_key`, so the        # tool's argument name MUST match `state_key` ("document") for        # per-token deltas to land in `state.document`.        StateStreamingMiddleware(            StateItem(                state_key="document",                tool="write_document",                tool_argument="document",            )        ),    ],    state_schema=AgentState,    system_prompt=(        "You are a collaborative writing assistant. Whenever the user asks "        "you to write, draft, or revise any piece of text, ALWAYS call the "        "`write_document` tool with the full content as a single string in "        "the `document` argument. Never paste the document into a chat "        "message directly — the document belongs in shared state and the "        "UI renders it live as you type."    ),)
+    from langchain_core.runnables import RunnableConfig
+    from copilotkit import CopilotKitState
+    from typing import Literal
+    
+    class AgentState(CopilotKitState):
+        language: Literal["english", "spanish"] = "english"
+    
+    def chat_node(state: AgentState, config: RunnableConfig):
+        # If language is not defined, set a value.
+        # this is because a default value in a state class is not read on runtime
+        language = state.get("language", "english")
+    
+        # ... add the rest of the node implementation and use the language variable
+    
+        return {
+            # ... add the rest of state to return
+            # return the language to make it available for the next nodes & frontend to read
+            "language": language
+        }
 
-### On this page
+  1. On the backend, write the value to a key in the [agent state](https://docs.copilotkit.ai/langgraph-python/shared-state). To stream a tool argument into a state key token by token, see [State Streaming](https://docs.copilotkit.ai/langgraph-python/shared-state/streaming).
 
-What is this?When should I use this?How it works in code
+  2. On the frontend, import `useAgent` from `@copilotkit/react-core/v2`:
+
+Copy Text
+         
+         import { useAgent, UseAgentUpdate } from "@copilotkit/react-core/v2";
+
+  3. Subscribe to the agent state. Each time the state changes, your component renders again with the latest value:
+
+page.tsx
+
+Copy Text
+         
+         // Subscribe to BOTH state changes and run-status changes. The former
+           // drives the per-token document rerender; the latter toggles the
+           // "LIVE" badge when the agent starts / stops.
+           const { agent } = useAgent({
+             agentId: "shared-state-streaming",
+             updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
+           });
+
+  4. Read the key from `agent.state` and render it:
+
+Copy Text
+         
+         const document = (agent.state as { document?: string }).document ?? "";
+
+
+
+
+To check it, ask the agent to write a short poem. Your component renders the poem each time the agent updates `document` in its state.
+
+To render the state inside the chat instead, pass a `children` function to the chat's `messageView` slot and add your UI next to the messages. For example, to list the searches an agent keeps in a `searches` key:
+
+Copy Text
+    
+    
+    <CopilotChat
+      agentId="sample_agent"
+      messageView={{
+        children: ({ messageElements, interruptElement }) => (
+          <div>
+            {messageElements}
+            {state.searches?.map((search, index) => (
+              <div key={index}>{search.done ? "✅" : "❌"} {search.query}</div>
+            ))}
+            {interruptElement}
+          </div>
+        ),
+      }}
+    />
+
+Here `state` is `agent.state` from `useAgent`.
+
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+
+How is this guide?
+
+GoodBad
+
+[Previous PageTool Call Rendering](https://docs.copilotkit.ai/langgraph-python/generative-ui/tool-rendering)[Next PageComponents and surfaces](https://docs.copilotkit.ai/langgraph-python/generative-ui/components)

@@ -2,279 +2,197 @@
 url: https://docs.copilotkit.ai/crewai-crews/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:57:05.252281+00:00
+fetched_at: 2026-12-21T10:22:22.210268+00:00
 ---
 
 # State Rendering
 
 > Source: https://docs.copilotkit.ai/crewai-crews/generative-ui/state-rendering/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCrewAI Flows
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/crewai-crews)[Quickstart](https://docs.copilotkit.ai/crewai-crews/quickstart)[Build with agents](https://docs.copilotkit.ai/crewai-crews/build-with-agents)[Intelligence](https://docs.copilotkit.ai/crewai-crews/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/crewai-crews/frontend-tools)
-
-Generative UI
-
 Controlled
-
-[Components as Tools](https://docs.copilotkit.ai/crewai-crews/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/crewai-crews/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/crewai-crews/generative-ui/state-rendering)
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/crewai-crews/webmcp)
-
-Agent capabilities
-
-CrewAI Flows
-
-[Sub-agents](https://docs.copilotkit.ai/crewai-crews/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/crewai-crews/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/crewai-crews/learning)
-
-[User Memories](https://docs.copilotkit.ai/crewai-crews/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/crewai-crews/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/crewai-crews/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/crewai-crews/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/crewai-crews/intelligence/analytics)[Channels](https://docs.copilotkit.ai/crewai-crews/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/crewai-crews/telemetry)[Community frameworks](https://docs.copilotkit.ai/crewai-crews/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-State Rendering
-
-Generative UIControlled
 
 # State Rendering
 
-Render the state of your agent with custom UI components.
+Render your agent's state with custom UI components in real-time.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+State Streaming
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+DemoCode
 
-This video demonstrates the implementation section applied to our [coagents starter project](https://github.com/CopilotKit/CopilotKit/tree/main/examples/coagents-starter-crewai-flows).
+[](https://showcase-crewai-crews-production.up.railway.app/demos/shared-state-streaming "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/crewai-crews/src/app/demos/shared-state-streaming "View the code on GitHub")
 
-## What is this?#
+Waking up the demo
 
-All CrewAI Flow agents are stateful. This means that as your agent progresses through nodes, a state object is passed between them perserving the overall state of a session. CopilotKit allows you to render this state in your application with custom UI components, which we call **Agentic Generative UI**.
+## What is this?Copy Anchor Link
 
-## When should I use this?#
+State rendering lets you build UI that reflects your agent's state in real-time. As your agent progresses through nodes and emits state updates, your frontend renders those changes, showing progress, drafts, or intermediate results.
 
-Rendering the state of your agent in the UI is useful when you want to provide the user with feedback about the overall state of a session. A great example of this is a situation where a user and an agent are working together to solve a problem. The agent can store a draft in its state which is then rendered in the UI.
+## When should I use this?Copy Anchor Link
 
-## Implementation#
+Use state rendering when you want to:
 
-### Run and Connect your CrewAI Flow to CopilotKit#
+  * Show real-time progress (e.g. "Researching... 2/5 complete")
+  * Display drafts that update as the agent works
+  * Build dashboards that reflect agent state
+  * Render structured output outside of the chat
 
-First, you'll need to make sure you have a running CrewAI Flow. If you haven't already done this, you can follow the [getting started guide](https://docs.copilotkit.ai/crewai-flows/quickstart)
 
-This guide uses the [CoAgents starter repo](https://github.com/CopilotKit/CopilotKit/tree/main/examples/coagents-starter-crewai-flows) as its starting point.
 
-### Define your agent state#
+## How it works in codeCopy Anchor Link
 
-If you're not familiar with CrewAI, your flows are stateful. As you progress through function, a state object is updated between them. CopilotKit allows you to easily render this state in your application.
+### Declare the shared keys on your Flow stateCopy Anchor Link
 
-For the sake of this guide, let's say our state looks like this in our agent.
+A Flow keeps its state in `self.state`. Type the Flow on a subclass of `CopilotKitState` and declare every key the UI reads or writes, with a default. `CopilotKitState` brings the CopilotKit messages and actions.
 
-Python
+src/agents/shared_state_read_write.py
 
-agent.py
+Copy Text
     
     
-    # ...
-    from copilotkit.crewai import CopilotKitState # extends MessagesState
-    # ...
+    from typing import List, Optional
     
-    # This is the state of the agent.
-    # It inherits from the CopilotKitState properties from CopilotKit.
+    from ag_ui_crewai import CopilotKitState
+    from pydantic import BaseModel, Field
+    
+    
+    class Preferences(BaseModel):
+        name: str = ""
+        tone: str = "casual"
+        language: str = "English"
+        interests: List[str] = Field(default_factory=list)
+    
+    
     class AgentState(CopilotKitState):
-        searches: list[dict]
+        # Written by the UI with agent.setState
+        preferences: Optional[Preferences] = None
+        # Written by the agent, read by the UI with useAgent
+        notes: List[str] = Field(default_factory=list)
 
-### Simulate state updates#
+Import `CopilotKitState` from `ag_ui_crewai`. If you promoted the Flow to a Conversational Flow, keep inheriting from `ag_ui_crewai.CopilotKitState`: it also carries the conversation fields CrewAI needs.
 
-Next, let's write some logic into our agent that will simulate state updates occurring.
+### Read what the UI wroteCopy Anchor Link
 
-Python
+Values the UI writes with `agent.setState` are on `self.state` when the next run starts. A nested model can arrive as a plain dict, so convert it before you use it:
+
+src/agents/shared_state_read_write.py
+
+Copy Text
+    
+    
+    from crewai.flow.flow import Flow, start
+    
+    
+    class SharedStateReadWriteFlow(Flow[AgentState]):
+        @start()
+        async def chat(self) -> None:
+            prefs = self.state.preferences
+            if isinstance(prefs, dict):
+                prefs = Preferences(**prefs)
+                self.state.preferences = prefs
+
+### Write state and emit itCopy Anchor Link
+
+By default the UI receives the Flow's state only when a method finishes. To update the UI mid-run, assign the value and call `copilotkit_emit_state`:
 
 agent.py
+
+Copy Text
     
     
-    from crewai.flow.flow import start
-    from litellm import completion
-    from copilotkit.crewai import copilotkit_stream, CopilotKitState, copilotkit_emit_state
+    import asyncio
     from typing import TypedDict
+    
+    from crewai.flow.flow import Flow, start
+    from ag_ui_crewai import CopilotKitState, copilotkit_emit_state
+    
     
     class Searches(TypedDict):
         query: str
         done: bool
     
+    
     class AgentState(CopilotKitState):
-        searches: list[Searches] = [] 
+        searches: list[Searches] = []
     
-    @start
-    async def chat(self):
-        self.state.searches = [
-            {"query": "Initial research", "done": False},
-            {"query": "Retrieving sources", "done": False},
-            {"query": "Forming an answer", "done": False},
-        ]
-        await copilotkit_emit_state(self.state)
     
-        # Simulate state updates 
-        for search in self.state.searches:
-            await asyncio.sleep(1)
-            search["done"] = True
+    class SearchFlow(Flow[AgentState]):
+        @start()
+        async def chat(self):
+            self.state.searches = [
+                {"query": "Initial research", "done": False},
+                {"query": "Retrieving sources", "done": False},
+                {"query": "Forming an answer", "done": False},
+            ]
             await copilotkit_emit_state(self.state)
     
-        # Run the model to generate a response
-        response = await copilotkit_stream(
-            completion(
-                model="openai/gpt-5.4",
-                messages=[
-                    {"role": "system", "content": "You are a helpful assistant."},
-                    *self.state.get("messages", [])
-                ],
-                stream=True
-            )
-        )
+            for search in self.state.searches:
+                await asyncio.sleep(1)
+                search["done"] = True
+                await copilotkit_emit_state(self.state)
 
-### Render state of the agent in the chat#
+The showcase's `src/agents/shared_state_read_write.py` does the same after the model calls its `set_notes` tool: it assigns `self.state.notes` and emits the state, so the notes card updates before the turn ends.
 
-Now we can utilize `useAgent` with a `render` function to render the state of our agent **in the chat**.
+  1. On the backend, write the value to a key in the [agent state](https://docs.copilotkit.ai/crewai-crews/shared-state). To stream a tool argument into a state key token by token, see [State Streaming](https://docs.copilotkit.ai/crewai-crews/shared-state/streaming).
 
-app/page.tsx
+  2. On the frontend, import `useAgent` from `@copilotkit/react-core/v2`:
+
+Copy Text
+         
+         import { useAgent, UseAgentUpdate } from "@copilotkit/react-core/v2";
+
+  3. Subscribe to the agent state. Each time the state changes, your component renders again with the latest value:
+
+page.tsx
+
+Copy Text
+         
+         // Subscribe to BOTH state changes and run-status changes. The former
+           // drives the per-token document rerender; the latter toggles the
+           // "LIVE" badge when the agent starts / stops.
+           const { agent } = useAgent({
+             agentId: "shared-state-streaming",
+             updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
+           });
+
+  4. Read the key from `agent.state` and render it:
+
+Copy Text
+         
+         const document = (agent.state as { document?: string }).document ?? "";
+
+
+
+
+To check it, ask the agent to write a short poem. Your component renders the poem each time the agent updates `document` in its state.
+
+To render the state inside the chat instead, pass a `children` function to the chat's `messageView` slot and add your UI next to the messages. For example, to list the searches an agent keeps in a `searches` key:
+
+Copy Text
     
     
-    // ...
-    // ...
-    
-    // Define the state of the agent, should match the state of the agent in your Flow.
-    type AgentState = {
-      searches: {
-        query: string;
-        done: boolean;
-      }[];
-    };
-    
-    function YourMainContent() {
-      // ...
-    
-      // styles omitted for brevity
-      useAgent({
-        agentId: "sample_agent",
-        render: ({ state }) => (
+    <CopilotChat
+      agentId="sample_agent"
+      messageView={{
+        children: ({ messageElements, interruptElement }) => (
           <div>
+            {messageElements}
             {state.searches?.map((search, index) => (
-              <div key={index}>
-                {search.done ? "✅" : "❌"} {search.query}{search.done ? "" : "..."}
-              </div>
+              <div key={index}>{search.done ? "✅" : "❌"} {search.query}</div>
             ))}
+            {interruptElement}
           </div>
         ),
-      });
-    
-      // ...
-    
-      return <div>...</div>;
-    }
+      }}
+    />
 
-### Render state outside of the chat#
+Here `state` is `agent.state` from `useAgent`.
 
-You can also render the state of your agent **outside of the chat**. This is useful when you want to render the state of your agent anywhere other than the chat.
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
 
-app/page.tsx
-    
-    
-    // ...
-    
-    // Define the state of the agent, should match the state of the agent in your Flow.
-    type AgentState = {
-      searches: {
-        query: string;
-        done: boolean;
-      }[];
-    };
-    
-    function YourMainContent() {
-      // ...
-    
-      const { agent } = useAgent({
-        agentId: "sample_agent",
-      })
-    
-      // ...
-    
-      return (
-        <div>
-          {/* ... */}
-          <div className="flex flex-col gap-2 mt-4">
-            {agent.state?.searches?.map((search, index) => (
-              <div key={index} className="flex flex-row">
-                {search.done ? "✅" : "❌"} {search.query}
-              </div>
-            ))}
-          </div>
-        </div>
-      )
-    }
+How is this guide?
 
-### Give it a try!#
+GoodBad
 
-You've now created a component that will render the agent's state in the chat.
-
-### On this page
-
-What is this?When should I use this?Implementation
+[Previous PageTool Call Rendering](https://docs.copilotkit.ai/crewai-crews/generative-ui/tool-rendering)[Next PageComponents and surfaces](https://docs.copilotkit.ai/crewai-crews/generative-ui/components)

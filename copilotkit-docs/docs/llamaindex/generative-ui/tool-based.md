@@ -1,249 +1,157 @@
 ---
 url: https://docs.copilotkit.ai/llamaindex/generative-ui/tool-based/
-title: Tool Rendering
+title: Components as Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:14:52.561099+00:00
+fetched_at: 2026-12-21T10:22:03.884583+00:00
 ---
 
-# Tool Rendering
+# Components as Tools
 
 > Source: https://docs.copilotkit.ai/llamaindex/generative-ui/tool-based/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLlamaIndex
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/llamaindex)[Quickstart](https://docs.copilotkit.ai/llamaindex/quickstart)[Build with agents](https://docs.copilotkit.ai/llamaindex/build-with-agents)[Intelligence](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/llamaindex/frontend-tools)
-
-Generative UI
-
 Controlled
 
-[Components as Tools](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/llamaindex/generative-ui/state-rendering)
+# Components as Tools
 
-Declarative
+Let your agent render rich React components directly in the chat by calling them as tools.
 
-Open-ended
+Copy MarkdownOpen
 
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/llamaindex/webmcp)
-
-Agent capabilities
-
-LlamaIndex
-
-[Sub-agents](https://docs.copilotkit.ai/llamaindex/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/llamaindex/learning)
-
-[User Memories](https://docs.copilotkit.ai/llamaindex/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/llamaindex/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/llamaindex/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/llamaindex/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/llamaindex/intelligence/analytics)[Channels](https://docs.copilotkit.ai/llamaindex/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/llamaindex/telemetry)[Community frameworks](https://docs.copilotkit.ai/llamaindex/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Tool Call Rendering
-
-Generative UIControlled
-
-# Tool Rendering
-
-Render your agent's tool calls with custom UI components.
-
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Tool-Based Generative UI
 
 DemoCode
 
-This example demonstrates the implementation section applied in the [CopilotKit feature viewer](https://feature-viewer.copilotkit.ai/llama-index/feature/agentic_chat).
+[](https://showcase-llamaindex-production.up.railway.app/demos/gen-ui-tool-based "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/llamaindex/src/app/demos/gen-ui-tool-based "View the code on GitHub")
 
-## What is this?#
+Waking up the demo
 
-Tools are a way for the LLM to call predefined, typically, deterministic functions. CopilotKit allows you to render these tools in the UI as a custom component, which we call **Generative UI**.
+## What is this?Copy Anchor Link
 
-## When should I use this?#
+Tool-based Generative UI is the simplest form of Generative UI: you register a React component with `useComponent`, and CopilotKit exposes it to the agent as a tool. When the agent calls the tool, CopilotKit renders your component inline in the chat, passing the tool's arguments straight through as typed props.
 
-Rendering tools in the UI is useful when you want to provide the user with feedback about what your agent is doing, specifically when your agent is calling tools. CopilotKit allows you to fully customize how these tools are rendered in the chat.
+Unlike [tool rendering](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering), which wraps a real backend tool in a custom UI, tool-based GenUI is the component. There is no handler, no user interaction, no server-side execution. The agent decides when to show it, populates the data, and CopilotKit renders it.
 
-## Implementation#
+## When should I use this?Copy Anchor Link
 
-### Run and connect your agent#
+Use `useComponent` when you want to:
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
+  * Display rich UI (cards, charts, tables, dashboards) inline in the chat
+  * Show structured data the agent has derived from its reasoning
+  * Render previews, status indicators, or visual summaries
+  * Let the agent present information beyond plain text
 
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
 
-### Give your agent a tool to call#
 
-Add a new tool definition and pass the tool to the agent:
+For components that need user interaction, see [Human-in-the-loop](https://docs.copilotkit.ai/llamaindex/human-in-the-loop). For operational transparency around a real backend tool, see [Tool rendering](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering).
+
+## How it works in codeCopy Anchor Link
+
+### Add a stub for each frontend toolCopy Anchor Link
+
+The LlamaIndex AG-UI router (`llama_index.protocols.ag_ui`) gives the model only the tools you pass to `get_ag_ui_workflow_router`. It does not read the tool list CopilotKit sends with each run. So a tool registered with `useFrontendTool`, `useComponent`, or `useHumanInTheLoop` reaches the model only when `frontend_tools` holds a stub with the same name and arguments.
 
 agent.py
+
+Copy Text
     
     
-    from fastapi import FastAPI
+    from typing import Annotated
+    
     from llama_index.llms.openai import OpenAI
     from llama_index.protocols.ag_ui.router import get_ag_ui_workflow_router
     
-    def getWeather(location: str) -> str:
-        """Get the weather for a given location."""
-        return f"The weather in {location} is sunny and 70 degrees."
     
-    # Initialize the LLM
-    llm = OpenAI(model="gpt-5.4")
+    def change_background(
+        background: Annotated[str, "CSS background value. Prefer gradients."],
+    ) -> str:
+        """Change the background color/gradient of the chat area."""
+        return f"Background changed to {background}"
     
-    # Create the AG-UI workflow router
+    
     agentic_chat_router = get_ag_ui_workflow_router(
-        llm=llm,
-        # These are the tools that only have a render function in the frontend
-        backend_tools=[getWeather],
-        system_prompt="You are a helpful AI assistant with access to various tools and capabilities.",
+        llm=OpenAI(model="gpt-6-luna"),
+        frontend_tools=[change_background],
+        system_prompt=(
+            "You are a helpful assistant. "
+            "Change the UI background when asked (via frontend tool)."
+        ),
     )
-    
-    # Create FastAPI app
-    app = FastAPI(
-        title="LlamaIndex Agent",
-        description="A LlamaIndex agent integrated with CopilotKit",
-        version="1.0.0"
-    )
-    
-    # Include the router
-    app.include_router(agentic_chat_router)
-    
-    # Health check endpoint
-    @app.get("/health")
-    async def health_check():
-        return {"status": "healthy", "agent": "llamaindex"}
-    
-    if __name__ == "__main__":
-        import uvicorn
-        uvicorn.run(app, host="localhost", port=8000)
 
-### Render the tool call in your frontend#
+The browser runs the tool, so the stub body is never called. A missing stub fails quietly: the model never sees the tool and answers in prose.
 
-At this point, your agent will be able to call the `get_weather` tool. Now we just need to add a `useRenderTool` hook to render the tool call in the UI.
+### Tell the model when to call itCopy Anchor Link
 
-Important
+Even with the stub in place, a model with no instruction about the tool tends to answer in prose. Name the tool in `system_prompt` and say what it is for.
 
-In order to render a tool call in the UI, the name of the action must match the name of the tool.
+The built-in agent needs no backend step. Import the hook and Zod in the component that registers the tool:
 
-app/page.tsx
+Copy Text
     
     
-    import { useRenderTool } from "@copilotkit/react-core/v2"; 
-    // ...
+    import { useComponent } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+
+`useComponent` takes a name, a Zod schema for its props, and the component to render. The hook registers it as a frontend tool, so the agent can call it. The schema becomes the tool's parameters, which tell the model which arguments to send.
+
+`parameters` is optional, but leaving it out advertises the tool with an empty parameter schema (`{ "type": "object", "properties": {} }`). The model then has nothing to fill in, so it calls the tool with no arguments and your component renders with no props. Pass a schema for any component that needs data.
+
+Define the props of your component as a Zod schema:
+
+bar-chart.tsx
+
+Copy Text
     
-    const YourMainContent = () => {
-      // ...
-      useRenderTool({
-        name: "getWeather",
-        render: ({status, args}) => {
-          return (
-            <p className="text-gray-500 mt-2">
-              {status !== "complete" && "Calling weather API..."}
-              {status === "complete" && `Called the weather API for ${args.location}.`}
-            </p>
-          );
-        },
+    
+    import { z } from "zod";
+    
+    export const barChartPropsSchema = z.object({
+      title: z.string().describe("Chart title"),
+      description: z.string().describe("Brief description or subtitle"),
+      data: z.array(
+        z.object({
+          label: z.string(),
+          value: z.number(),
+        }),
+      ),
+    });
+
+Pass the schema and your component to `useComponent`:
+
+page.tsx
+
+Copy Text
+    
+    
+      useComponent({
+        name: "render_bar_chart",
+        description: "Display a bar chart with labeled numeric values.",
+        parameters: barChartPropsSchema,
+        render: BarChart,
       });
-      // ...
-    };
 
-### Give it a try!#
+`BarChart` is your own React component. It reads only its props and can stream in as the agent fills the payload. The demo builds it with [Recharts](https://recharts.org). It does not know anything about CopilotKit.
 
-Try asking the agent to get the weather for a location. You should see the custom UI component that we added render the tool call and display the arguments that were passed to the tool.
+The `name` you pass to `useComponent` is what the agent sees as the tool name. Make it a verb like `render_bar_chart` or `show_weather` so the LLM reliably picks it when the user asks for that visualization.
 
-## Default Tool Rendering#
+To check it, ask the agent for a bar chart of quarterly sales. The bar chart renders inline in the chat with the data from the agent.
 
-`useDefaultRenderTool` provides a catch-all renderer for **any tool** that doesn't have a specific `useRenderToolCall` defined. This is useful for:
+## Rendering in a headless chatCopy Anchor Link
 
-  * Displaying all tool calls during development
-  * Rendering MCP (Model Context Protocol) tools
-  * Providing a generic fallback UI for unexpected tools
+CopilotKit's built-in chat components render registered components for you. A headless or custom chat renders the message list itself, so no tool call renders unless you render it. The component is registered and the agent calls it, but the chat stays empty.
 
+Render the tool calls on each assistant message with `CopilotChatToolCallsView`:
 
-
-app/page.tsx
+Copy Text
     
     
-    import { useDefaultRenderTool } from "@copilotkit/react-core/v2"; 
-    // ...
+    import { CopilotChatToolCallsView } from "@copilotkit/react-core/v2";
     
-    const YourMainContent = () => {
-      // ...
-      useDefaultRenderTool({
-        render: ({ name, args, status, result }) => {
-          return (
-            <div style={{ color: "black" }}>
-              <span>
-                {status === "complete" ? "✓" : "⏳"}
-                {name}
-              </span>
-              {status === "complete" && result && (
-                <pre>{JSON.stringify(result, null, 2)}</pre>
-              )}
-            </div>
-          );
-        },
-      });
-      // ...
-    };
+    <CopilotChatToolCallsView message={assistantMessage} messages={allMessages} />;
 
-Unlike `useRenderToolCall`, which targets a specific tool by name, `useDefaultRenderTool` catches **all** tools that don't have a dedicated renderer.
+It looks up the sibling `tool`-role message for each tool call and hands both to the registered renderer. For finer placement, call `useRenderToolCall()` and render each tool call yourself. See [Headless UI](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/headless-ui).
 
-In v2, use [`useDefaultRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useDefaultRenderTool) for wildcard fallback rendering, and [`useRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useRenderTool) for named or wildcard renderer registration.
+How is this guide?
 
-### On this page
+GoodBad
 
-What is this?When should I use this?ImplementationRun and connect your agentGive your agent a tool to callRender the tool call in your frontendGive it a try!Default Tool Rendering
+[Previous PageFrontend-tools](https://docs.copilotkit.ai/llamaindex/frontend-tools)[Next PageTool Call Rendering](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering)

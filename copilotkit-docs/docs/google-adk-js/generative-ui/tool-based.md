@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/generative-ui/tool-based/
 title: Components as Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:03.671998+00:00
+fetched_at: 2026-12-21T10:22:16.596455+00:00
 ---
 
 # Components as Tools

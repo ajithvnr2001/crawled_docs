@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/generative-ui/a2ui/styling/
 title: Styling
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.903991+00:00
+fetched_at: 2026-12-21T10:22:19.102176+00:00
 ---
 
 # Styling

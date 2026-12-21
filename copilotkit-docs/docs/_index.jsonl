@@ -871,7 +871,7 @@
 {"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/reasoning/", "file": "crewai-crews/generative-ui/reasoning.md", "title": "Reasoning", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/your-components/interactive/", "file": "crewai-crews/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/tool-based/", "file": "crewai-crews/generative-ui/tool-based.md", "title": "Components as Tools", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/tool-rendering/", "file": "crewai-crews/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/tool-rendering/", "file": "crewai-crews/generative-ui/tool-rendering.md", "title": "Tool Call Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/state-rendering/", "file": "crewai-crews/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/your-components/display-only/", "file": "crewai-crews/generative-ui/your-components/display-only.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless/", "file": "crewai-crews/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
@@ -1039,8 +1039,8 @@
 {"url": "https://docs.copilotkit.ai/deepagents/generative-ui/mcp-apps/", "file": "deepagents/generative-ui/mcp-apps.md", "title": "MCP Apps", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/generative-ui/open-generative-ui/", "file": "deepagents/generative-ui/open-generative-ui.md", "title": "Open Generative UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/generative-ui/reasoning/", "file": "deepagents/generative-ui/reasoning.md", "title": "Reasoning", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-rendering/", "file": "deepagents/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-based/", "file": "deepagents/generative-ui/tool-based.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-rendering/", "file": "deepagents/generative-ui/tool-rendering.md", "title": "Tool Call Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/deepagents/generative-ui/tool-based/", "file": "deepagents/generative-ui/tool-based.md", "title": "Components as Tools", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering/", "file": "deepagents/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/headless-threads/", "file": "deepagents/headless-threads.md", "title": "Headless Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/human-in-the-loop/", "file": "deepagents/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
@@ -1150,7 +1150,7 @@
 {"url": "https://docs.copilotkit.ai/generative-ui/state-rendering/", "file": "generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/generative-ui/open-generative-ui/", "file": "generative-ui/open-generative-ui.md", "title": "Open Generative UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/generative-ui/tool-based/", "file": "generative-ui/tool-based.md", "title": "Components as Tools", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/generative-ui/tool-rendering/", "file": "generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/generative-ui/tool-rendering/", "file": "generative-ui/tool-rendering.md", "title": "Tool Call Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/generative-ui/your-components/display-only/", "file": "generative-ui/your-components/display-only.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/google-adk/", "file": "google-adk.md", "title": "ADK", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/generative-ui/your-components/interactive/", "file": "generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
@@ -2018,8 +2018,8 @@
 {"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/your-components/interactive/", "file": "llamaindex/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/reasoning/", "file": "llamaindex/generative-ui/reasoning.md", "title": "Reasoning", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/your-components/display-only/", "file": "llamaindex/generative-ui/your-components/display-only.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/tool-based/", "file": "llamaindex/generative-ui/tool-based.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering/", "file": "llamaindex/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/tool-based/", "file": "llamaindex/generative-ui/tool-based.md", "title": "Components as Tools", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering/", "file": "llamaindex/generative-ui/tool-rendering.md", "title": "Tool Call Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/state-rendering/", "file": "llamaindex/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/human-in-the-loop/headless/", "file": "llamaindex/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/human-in-the-loop/", "file": "llamaindex/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}

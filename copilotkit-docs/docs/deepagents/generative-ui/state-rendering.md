@@ -2,110 +2,30 @@
 url: https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:00:10.787548+00:00
+fetched_at: 2026-12-21T10:22:20.499959+00:00
 ---
 
 # State Rendering
 
 > Source: https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendDeep Agents
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/deepagents)[Quickstart](https://docs.copilotkit.ai/deepagents/quickstart)[Build with agents](https://docs.copilotkit.ai/deepagents/build-with-agents)[Intelligence](https://docs.copilotkit.ai/deepagents/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/deepagents/frontend-tools)
-
-Generative UI
-
 Controlled
-
-[Components as Tools](https://docs.copilotkit.ai/deepagents/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/deepagents/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/deepagents/generative-ui/state-rendering)
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/deepagents/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/deepagents/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/deepagents/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/deepagents/learning)
-
-[User Memories](https://docs.copilotkit.ai/deepagents/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/deepagents/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/deepagents/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/deepagents/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/deepagents/intelligence/analytics)[Channels](https://docs.copilotkit.ai/deepagents/intelligence/channels)
-
-Hosting
-
-Backend
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-[Open-source telemetry](https://docs.copilotkit.ai/deepagents/telemetry)[Community frameworks](https://docs.copilotkit.ai/deepagents/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-State Rendering
-
-Generative UIControlled
 
 # State Rendering
 
 Render your agent's state with custom UI components in real-time.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Not available for Langchain DeepAgents yet
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+The code on this page comes from the showcase's `shared-state-streaming` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/state-rendering), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/state-rendering), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/state-rendering).
 
-DemoCode
+## What is this?Copy Anchor Link
 
-## What is this?#
+State rendering lets you build UI that reflects your agent's state in real-time. As your agent progresses through nodes and emits state updates, your frontend renders those changes, showing progress, drafts, or intermediate results.
 
-State rendering lets you build UI that reflects your agent's state in real-time. As your agent progresses through nodes and emits state updates, your frontend renders those changes — showing progress, drafts, or intermediate results.
-
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use state rendering when you want to:
 
@@ -116,205 +36,129 @@ Use state rendering when you want to:
 
 
 
-## Implementation#
+## How it works in codeCopy Anchor Link
 
-### Run and connect your agent#
+### Declare the shared state on your Deep AgentCopy Anchor Link
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
-
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
-
-### Build an agent that produces state#
-
-Define the `searches` state, then add a tool that returns each completed update.
+A Deep Agent declares its state through middleware. Add your field to a state schema, and pass that middleware to the agent together with the CopilotKit middleware. This example shares a `language` value.
 
 PythonTypeScript
 
 agent.py
+
+Copy Text
     
     
-    from typing import Any, TypedDict
+    from typing import Any, Literal, NotRequired
     
-    from copilotkit import (
-        CopilotKitMiddleware,
-        CopilotKitState,
-        StateItem,
-        StateStreamingMiddleware,
-    )
+    from copilotkit import CopilotKitMiddleware, CopilotKitState
     from deepagents import create_deep_agent
+    from langchain_openai import ChatOpenAI
     from langchain.agents.middleware import AgentMiddleware
-    from langchain.messages import ToolMessage
-    from langchain.tools import ToolRuntime, tool
-    from langgraph.types import Command
-    
-    class Search(TypedDict):
-        query: str
-        done: bool
     
     class AgentState(CopilotKitState):
-        searches: list[Search]
+        language: NotRequired[Literal["english", "spanish"]]
     
-    class SearchesStateMiddleware(AgentMiddleware[AgentState, Any, Any]):
+    class LanguageStateMiddleware(AgentMiddleware[AgentState, Any]):
         state_schema = AgentState
     
-    @tool
-    def report_research_progress(
-        searches: list[Search],
-        runtime: ToolRuntime[None, AgentState],
-    ) -> Command:
-        """Report the current research tasks and completion status."""
-        return Command(
-            update={
-                "searches": searches,
-                "messages": [
-                    ToolMessage(
-                        content="Research progress saved.",
-                        tool_call_id=runtime.tool_call_id,
-                    )
-                ],
-            }
-        )
-    
     agent = create_deep_agent(
-        model="openai:gpt-5.4",
-        tools=[report_research_progress],
+        model=ChatOpenAI(model="gpt-6-luna", reasoning_effort="none"),
         middleware=[
-            SearchesStateMiddleware(),
-            CopilotKitMiddleware(),
-            StateStreamingMiddleware(
-                StateItem(
-                    state_key="searches",
-                    tool="report_research_progress",
-                    tool_argument="searches",
-                )
-            ),
+            LanguageStateMiddleware(),
+            CopilotKitMiddleware(expose_state=["language"]),
         ],
         system_prompt=(
-            "You are a research assistant. Use report_research_progress "
-            "to show each task and mark it done when complete."
+            "You are a helpful assistant. Current agent state contains "
+            "language. Always answer in that language."
         ),
     )
 
-agent.ts
-    
-    
-    import { ToolMessage } from "@langchain/core/messages";
-    import { tool, type ToolRuntime } from "@langchain/core/tools";
-    import { Command } from "@langchain/langgraph";
-    import {
-      copilotkitMiddleware,
-      zodState,
-    } from "@copilotkit/sdk-js/langgraph";
-    import {
-      stateItem,
-      stateStreamingMiddleware,
-    } from "@copilotkit/sdk-js/langgraph-middlewares";
-    import { createDeepAgent } from "deepagents";
-    import { createMiddleware } from "langchain";
-    import { z } from "zod";
-    
-    const SearchSchema = z.object({
-      query: z.string(),
-      done: z.boolean(),
-    });
-    type Search = z.infer<typeof SearchSchema>;
-    
-    const SearchesStateSchema = z.object({
-      searches: z.array(SearchSchema),
-    });
-    
-    const searchesStateMiddleware = createMiddleware({
-      name: "SearchesState",
-      stateSchema: z.object({
-        searches: zodState(z.array(SearchSchema).default(() => [])),
-      }),
-    });
-    
-    const reportResearchProgress = tool(
-      (
-        input: { searches: Search[] },
-        runtime: ToolRuntime<typeof SearchesStateSchema>,
-      ) =>
-        new Command({
-          update: {
-            searches: input.searches,
-            messages: [
-              new ToolMessage({
-                content: "Research progress saved.",
-                tool_call_id: runtime.toolCallId,
-              }),
-            ],
-          },
-        }),
-      {
-        name: "report_research_progress",
-        description:
-          "Report the current research tasks and completion status.",
-        schema: z.object({ searches: z.array(SearchSchema) }),
-      },
-    );
-    
-    export const agent = createDeepAgent({
-      model: "openai:gpt-5.4",
-      tools: [reportResearchProgress],
-      middleware: [
-        searchesStateMiddleware,
-        copilotkitMiddleware,
-        stateStreamingMiddleware(
-          stateItem({
-            stateKey: "searches",
-            tool: "report_research_progress",
-            toolArgument: "searches",
-          }),
-        ),
-      ],
-      systemPrompt:
-        "You are a research assistant. Use report_research_progress " +
-        "to show each task and mark it done when complete.",
-    });
+In TypeScript, `zodState` keeps the field in the AG-UI state snapshots that reach the frontend.
 
-### Understand the two update phases#
+### Expose the field to the modelCopy Anchor Link
 
-The state-streaming middleware sends partial `searches` arguments while the model creates them. The frontend can show each partial value immediately.
+A value the UI writes with `agent.setState` reaches the agent's state, but the CopilotKit middleware does not show state to the model by default. List the fields the model should see in `expose_state` (`exposeState`), and say in the system prompt what they mean. Without the allowlist, the run succeeds and the model answers as if the UI had written nothing. Keep the allowlist narrow.
 
-The tool then returns a `Command` that saves the completed list. Its `ToolMessage` closes the active tool call.
+### Read and write the state in your UICopy Anchor Link
 
-Keep the state key, tool name, and tool argument identical. A mismatch sends updates to the wrong state field.
+Deep Agents has no live demo on this page yet, so the demo code below does not show for it. `useAgent` returns the agent, its reactive `state`, and `setState`:
 
-### Render state in the UI#
+ui/app/page.tsx
 
-Use the `useAgent` hook to access agent state anywhere in your app. You can render it in the chat, in dashboards, sidebars, or custom layouts.
-
-app/page.tsx
+Copy Text
     
     
-    import { useAgent } from "@copilotkit/react-core/v2"; 
+    import { useAgent } from "@copilotkit/react-core/v2";
     
     function YourMainContent() {
       const { agent } = useAgent({
         agentId: "sample_agent",
       });
     
-      const state = (agent.state ?? {}) as {
-        searches?: { query: string; done: boolean }[];
+      const language = (agent.state.language as string) ?? "english";
+    
+      const toggleLanguage = () => {
+        agent.setState({ language: language === "english" ? "spanish" : "english" });
       };
-      const searches = state.searches ?? [];
     
       return (
+        // style excluded for brevity
         <div>
-          {searches.map((search, index) => (
-            <div key={index}>
-              {search.done ? "✅" : "⏳"} {search.query}
-            </div>
-          ))}
+          <h1>Your main content</h1>
+          <p>Language: {language}</p>
+          <button onClick={toggleLanguage}>Toggle Language</button>
         </div>
       );
     }
 
-### Give it a try!#
+  1. On the backend, write the value to a key in the [agent state](https://docs.copilotkit.ai/deepagents/shared-state). To stream a tool argument into a state key token by token, see [State Streaming](https://docs.copilotkit.ai/deepagents/shared-state/streaming).
 
-Ask the agent to research a topic. The search items appear and update while the agent works.
+  2. On the frontend, import `useAgent` from `@copilotkit/react-core/v2`:
 
-### On this page
+Copy Text
+         
+         import { useAgent, UseAgentUpdate } from "@copilotkit/react-core/v2";
 
-What is this?When should I use this?Implementation
+  3. Subscribe to the agent state. Each time the state changes, your component renders again with the latest value:
+
+  4. Read the key from `agent.state` and render it:
+
+Copy Text
+         
+         const document = (agent.state as { document?: string }).document ?? "";
+
+
+
+
+To check it, ask the agent to write a short poem. Your component renders the poem each time the agent updates `document` in its state.
+
+To render the state inside the chat instead, pass a `children` function to the chat's `messageView` slot and add your UI next to the messages. For example, to list the searches an agent keeps in a `searches` key:
+
+Copy Text
+    
+    
+    <CopilotChat
+      agentId="sample_agent"
+      messageView={{
+        children: ({ messageElements, interruptElement }) => (
+          <div>
+            {messageElements}
+            {state.searches?.map((search, index) => (
+              <div key={index}>{search.done ? "✅" : "❌"} {search.query}</div>
+            ))}
+            {interruptElement}
+          </div>
+        ),
+      }}
+    />
+
+Here `state` is `agent.state` from `useAgent`.
+
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+
+How is this guide?
+
+GoodBad
+
+[Previous PageTool Call Rendering](https://docs.copilotkit.ai/deepagents/generative-ui/tool-rendering)[Next PageComponents and surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components)

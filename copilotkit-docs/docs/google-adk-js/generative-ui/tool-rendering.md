@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/generative-ui/tool-rendering/
 title: Tool Call Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:04.002439+00:00
+fetched_at: 2026-12-21T10:22:16.195137+00:00
 ---
 
 # Tool Call Rendering

@@ -2,124 +2,22 @@
 url: https://docs.copilotkit.ai/generative-ui/components/state-and-actions/
 title: State and actions
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:47.658789+00:00
+fetched_at: 2026-12-21T10:22:19.207921+00:00
 ---
 
 # State and actions
 
 > Source: https://docs.copilotkit.ai/generative-ui/components/state-and-actions/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
-
-[Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)[Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)[Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)[State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)[Theming](https://docs.copilotkit.ai/generative-ui/components/theming)[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)[Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode)[Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)
-
-[A2UI](https://docs.copilotkit.ai/generative-ui/a2ui)
-
-[JSON Render](https://docs.copilotkit.ai/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-State and actions
-
-Generative UIDeclarativeComponents and surfaces
+Declarative/[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
 
 # State and actions
 
 Show live app data in generated UI, run your code when users click, and keep what they type.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 You want a product card that the agent rendered to act like the rest of your app. It must show how many of the product are in the cart, add to the cart when the user clicks, and keep what the user types into a form.
 
@@ -131,11 +29,15 @@ Three tools connect generated UI to your app:
 
 
 
-## Show live app state#
+## Show live app stateCopy Anchor Link
 
 The agent does not know how many items are in the cart, and it must not guess. Declare the state in the catalog, and the library fills the prop:
 
+ReactAngularReact NativeVue
+
 app/catalog.tsx
+
+Copy Text
     
     
     const cartSchema = z.object({
@@ -158,6 +60,10 @@ app/catalog.tsx
     });
 
 Then give the state its value from your app:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     import { useGenerativeUIState } from "@copilotkit/react-core/v2/generative-ui";
@@ -175,13 +81,17 @@ How props get their values:
 
 
 
-The agent does not see the state either. To let it answer "what is in my cart?", also give it the data with [`useAgentContext`](https://docs.copilotkit.ai/reference/hooks/useAgentContext).
+The agent does not see the state either. To let it answer "what is in my cart?", also give it the data with [`useAgentContext`](https://docs.copilotkit.ai/reference/hooks/useAgentContext), or `connectAgentContext` in Angular. On React Native, `useAgentContext` comes from `@copilotkit/react-native/headless`.
 
-## Run your code on a click#
+## Run your code on a clickCopy Anchor Link
 
 "Add to cart" must add to the cart, with no message to the agent. Declare a function, give the component an event with a matching name, and mount a handler:
 
+ReactAngularReact NativeVue
+
 app/catalog.tsx
+
+Copy Text
     
     
     export const shopUI = createGenerativeUI({
@@ -200,6 +110,8 @@ app/catalog.tsx
         },
       },
     });
+
+Copy Text
     
     
     import { useGenerativeUIFunction } from "@copilotkit/react-core/v2/generative-ui";
@@ -212,7 +124,11 @@ app/catalog.tsx
       return null;
     }
 
-In the component, the event is a typed prop. It gives back a result, so you can show progress and errors:
+In the component, the event is a typed prop, or a typed function input in Angular. It gives back a result, so you can show progress and the errors of the function it calls:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     import { useState } from "react";
@@ -226,7 +142,7 @@ In the component, the event is a typed prop. It gives back a result, so you can 
           <button
             onClick={async () => {
               const result = await onAddToCart?.({ productId });
-              if (result && !result.ok) setError(result.error.message);
+              if (result) setError(result.ok ? undefined : result.error.message);
             }}
           >
             Add to cart
@@ -238,24 +154,15 @@ In the component, the event is a typed prop. It gives back a result, so you can 
 
 An event matches the function with its name, or the name without `on`: `onAddToCart` calls `addToCart`.
 
-### Who may call a function#
+### Who may call a functionCopy Anchor Link
 
-A declaration can carry the A2UI 1.0 interface fields. `allowedCallers` is `"rendererOnly"` (event bindings and prop values), `"agentOnly"` (`callRendererFunction`) or `"rendererOrAgent"`. `requiresUserActivation: true` limits a function to a user gesture, like `openUrl`, which makes it `rendererOnly`. `returnType` names what the handler gives back, with the A2UI names (`"string"`, `"number"`, `"boolean"`, `"array"`, `"object"`, `"validationResult"`, `"any"`, `"void"`).
-    
-    
-    functions: {
-      addToCart: { parameters: z.object({ productId: z.string() }), allowedCallers: "rendererOrAgent", returnType: "object" },
-      track: { parameters: z.object({ event: z.string() }), returnType: "void" },
-      reload: { parameters: z.object({}), allowedCallers: "agentOnly" },
-    },
+Only your UI can call a function. In this version, the agent cannot call it. To declare `allowedCallers` and `returnType` for the catalog export, see [Who may call a function](https://docs.copilotkit.ai/generative-ui/components/catalogs#who-may-call-a-function).
 
-Left out, only the UI may call the function, as in A2UI 1.0. The manifest and the exported catalog always write the value out, so a 1.0 reader sees the same thing. An event cannot match an `"agentOnly"` function, and the built-in functions are value functions of the UI.
-
-In this version the agent cannot call renderer functions at all, whatever `allowedCallers` says: a `callRendererFunction` operation is rejected and never mentioned to the model, because its result would travel back as a developer message, and not every backend keeps that message where the model reads it in order. The declaration fields are kept for the catalog export and for when the path is on.
-
-## Send a click to the agent#
+## Send a click to the agentCopy Anchor Link
 
 Some clicks need the agent. For example, "Show me the Team plan" needs a new answer. An event that matches no function does that. Give it `parameters`:
+
+Copy Text
     
     
     events: {
@@ -267,17 +174,46 @@ Some clicks need the agent. For example, "Show me the Team plan" needs a new ans
 
 When the user clicks, the click becomes a visible user message, and the agent answers it. The agent can also choose the text of that message (its `userMessage`), for example "Show me the Team plan".
 
-The run that the click starts also carries the structured A2UI 1.0 action message, in `forwardedProps.copilotkit.ui.metadata.extensions.copilotkit_action`: `{ "version": "v1.0", "action": { "name": "choose", "surfaceId": "plans", "sourceComponentId": "team-button", "timestamp": "2026-10-20T10:00:00.000Z", "userMessage": "Show me the Team plan", "context": { "plan": "team" } } }`. An agent that wants the structured event reads it from there instead of parsing the message; `envelopeToManifest` from `@copilotkit/shared` gives it back as `action`.
+The result of such an event says whether the click was sent, not whether the agent's run worked. It is `ok: false` when it was not sent, for example with the code `agent_busy` while the agent is already running. Otherwise it is `ok: true` once the run that the click started has ended, also when that run failed: a failed run does not throw, and its error goes to the `onError` subscribers of the CopilotKit core, such as the `onError` of `CopilotKitProvider`. Its user message stays in the chat. To show that error next to your chat, subscribe to the core with `copilotkit.subscribe({ onError })` and match `context.agentId`, as the `runTurn` helper of the [React Native guide](https://docs.copilotkit.ai/react-native#render-surfaces-in-your-message-list) does.
 
-## Compute values in the browser#
+The run that the click starts also carries the structured A2UI 1.0 action message, in `forwardedProps.copilotkit.ui.metadata.extensions.copilotkit_action`: `{ "version": "1.0", "action": { "name": "choose", "surfaceId": "plans", "sourceComponentId": "team-button", "timestamp": "2026-10-20T10:00:00.000Z", "userMessage": "Show me the Team plan", "context": { "plan": "team" } } }`. An agent that wants the structured event reads it from there instead of parsing the message; `envelopeToManifest` from `@copilotkit/shared` gives it back as `action`.
 
-A prop can be a function value as well as a literal or a binding, at any depth: `{ "@call": "formatCurrency", "args": { "value": { "@path": "/total" }, "currency": "EUR" } }`. It recomputes when the data it reads changes, with no round trip to the agent. The functions of the A2UI 1.0 basic catalog are built in: `formatString` (with `${/path}` and `${fn(arg: value)}` interpolation), `formatNumber`, `formatCurrency`, `formatDate`, `pluralize`, `and`, `or`, `not`, the validators `required`, `regex`, `length`, `numeric` and `email`, `@index` in a template, and `openUrl`, which runs only as the `functionCall` of an event.
+## Compute values in the browserCopy Anchor Link
 
-A2UI 1.0 has no arithmetic, so CopilotKit adds two catalog functions. `calc` evaluates an expression over named args: `{ "@call": "calc", "args": { "expression": "seats * 29 * (annual ? 0.8 : 1)", "seats": { "@path": "/seats" }, "annual": { "@path": "/annual" } } }`, with `+ - * / %`, comparisons, `&& || !`, `?:`, `min`, `max`, `round`, `floor`, `ceil`, `abs` and text concatenation. `series` builds a list of `count` items from an item template with `${...}` expressions over a loop variable, for chart data. Both appear to the model as regular catalog functions; a renderer without them rejects the call. The built-ins run only in the browser: the agent cannot call them with `callRendererFunction`.
+A prop can be a function value as well as a literal or a binding, at any depth: `{ "@call": "formatCurrency", "args": { "value": { "@path": "/total" }, "currency": "EUR" } }`. It recomputes when the data it reads changes, with no round trip to the agent. The functions of the A2UI 1.0 basic catalog are built in:
 
-## Keep what the user types#
+Group| Functions  
+---|---  
+Format| `formatString` (with `${/path}` and `${fn(arg: value)}` interpolation), `formatNumber`, `formatCurrency`, `formatDate`, `pluralize`  
+Logic| `and`, `or`, `not`  
+Validate| `required`, `regex`, `length`, `numeric`, `email`  
+Other| `@index` in a template, and `openUrl`, which runs only as the `functionCall` of an event and opens only `http` and `https` URLs, in a new tab  
+  
+On React Native, these run in the app, the same way, with two differences. `openUrl` fails with "openUrl is not available on this platform", reported like any failed function, because there is no `window.open`; to open a link there, declare a catalog function of your own whose handler calls `Linking.openURL`. And Hermes has no `Intl.PluralRules`, so `pluralize` picks its form with the English rule: `one` for 1 and -1, `other` for any other number (`zero` still applies to 0).
 
-A checkout form that the agent filled in must keep the user's edits. List the props that the component can change in `writable`. Each one gets a setter:
+A2UI 1.0 has no arithmetic, so CopilotKit adds two catalog functions. `calc` evaluates an expression over named args:
+
+Copy Text
+    
+    
+    {
+      "@call": "calc",
+      "args": {
+        "expression": "seats * 29 * (annual ? 0.8 : 1)",
+        "seats": { "@path": "/seats" },
+        "annual": { "@path": "/annual" }
+      }
+    }
+
+`calc` supports `+ - * / %`, `x ^ y` (power), comparisons, `&& || !`, `?:`, `min`, `max`, `round`, `floor`, `ceil`, `abs`, `pow`, `sqrt`, `exp`, `ln`, `log10`, the constants `pi` and `e`, and text concatenation.
+
+`series` builds a list of `count` items from an item template with `${...}` expressions over a loop variable, for chart data. Both appear to the model as regular catalog functions. Another A2UI client that does not have them rejects the call. The built-ins run only in the browser (on React Native, in the app): the agent cannot call them with `callRendererFunction`.
+
+## Keep what the user typesCopy Anchor Link
+
+A checkout form that the agent filled in must keep the user's edits. List the props that the component can change in `writable`. Each one gets a setter, a two-way `model()` input in Angular, or a `v-model` in Vue:
+
+Copy Text
     
     
     CheckoutForm: {
@@ -285,6 +221,10 @@ A checkout form that the agent filled in must keep the user's edits. List the pr
       props: z.object({ email: z.string().optional() }),
       writable: ["email"],
     },
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     function CheckoutForm({ email, setEmail }: GenerativeUIComponentProps<typeof shopUI, "CheckoutForm">) {
@@ -293,8 +233,12 @@ A checkout form that the agent filled in must keep the user's edits. List the pr
 
 When the agent binds `email` to a value of the surface, what the user types is written there. From then on, that value belongs to the user: a later agent update cannot write over it. The agent still sees the value on its next run.
 
+The data model keeps a copy of the value, made as `structuredClone` makes one, so a `Date`, a `Map`, a `Set`, `NaN` and `Infinity` stay as they are, and a class instance becomes a plain object. The agent reads the value from the JSON of the next request, so it sees what `JSON.stringify` makes of it: `NaN` and `Infinity` become `null`, a valid `Date` its ISO string (an invalid one `null`), and a `Map` or a `Set` `{}`. A value that JSON cannot hold (a bigint, or a value with a cycle) is still written, but the agent is not told it, and a warning is logged with `console.warn`. A value that `structuredClone` refuses (a function, a symbol, a `WeakMap`, a `Promise`) writes nothing, and the error goes to the generative UI `onError` (`errorBoundary.onError` in React and React Native) as a props failure. Setting `null` or `undefined` removes the value: the path still belongs to the user, so later agent writes to it are still ignored, and the agent sees it as `null`.
+
 Now the card shows live cart data, its button runs your code, and the form keeps the user's input.
 
-### On this page
+How is this guide?
 
-What is this?Show live app stateRun your code on a clickWho may call a functionSend a click to the agentCompute values in the browserKeep what the user types
+GoodBad
+
+[Previous PageImageGrid](https://docs.copilotkit.ai/generative-ui/components/standard-catalog/image-grid)[Next PageTheming](https://docs.copilotkit.ai/generative-ui/components/theming)

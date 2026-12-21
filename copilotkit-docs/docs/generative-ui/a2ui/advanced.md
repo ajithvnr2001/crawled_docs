@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/generative-ui/a2ui/advanced/
 title: Advanced
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.816161+00:00
+fetched_at: 2026-12-21T10:22:20.385033+00:00
 ---
 
 # Advanced

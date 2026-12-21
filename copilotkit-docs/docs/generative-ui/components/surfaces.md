@@ -2,139 +2,41 @@
 url: https://docs.copilotkit.ai/generative-ui/components/surfaces/
 title: Surfaces
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:47.864252+00:00
+fetched_at: 2026-12-21T10:22:18.723085+00:00
 ---
 
 # Surfaces
 
 > Source: https://docs.copilotkit.ai/generative-ui/components/surfaces/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
-
-[Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)[Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)[Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)[State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)[Theming](https://docs.copilotkit.ai/generative-ui/components/theming)[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)[Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode)[Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)
-
-[A2UI](https://docs.copilotkit.ai/generative-ui/a2ui)
-
-[JSON Render](https://docs.copilotkit.ai/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Surfaces
-
-Generative UIDeclarativeComponents and surfaces
+Declarative/[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
 
 # Surfaces
 
 Render generated UI in the chat, or in named areas of your page that the chat can change.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 The chat is a good place for an answer. It is a bad place for the product grid of your shop. When a user asks "show me cheap running shoes", the shoes belong in the product row of the page, not in a chat bubble.
 
 A **surface** is one piece of generated UI. Each surface renders in a **target** , a place where generated UI can go:
 
-  * **The chat.** Always there. The agent can use every component of the catalog.
-  * **A page target.** An area of your page that you mark with `GenerativeUISurface`. The agent sees it only while it is on screen.
+  * **The chat.** Always there. The agent can use every component of the catalog. On React Native, you draw chat surfaces yourself, with `GenerativeUIActivity`; see Chat surfaces on React Native. The agent is offered the chat target even when the app shows no chat, so a React Native app that renders only `GenerativeUISurface` targets, or only the prebuilt `CopilotChat` (which does not draw surfaces yet), never shows a surface aimed at the chat.
+  * **A page target.** An area of your page that you mark with `GenerativeUISurface`, or `<copilot-generative-ui-surface>` in Angular. The agent sees it only while it is mounted.
 
 
 
-## Add a page target#
+## Add a page targetCopy Anchor Link
 
-Wrap an area of your page in `GenerativeUISurface`. Give it an id, and tell the agent what the area is for:
+Wrap an area of your page in a target. Give it an id, and tell the agent what the area is for:
+
+ReactAngularReact NativeVue
 
 app/page.tsx
+
+Copy Text
     
     
     import { GenerativeUISurface } from "@copilotkit/react-core/v2/generative-ui";
@@ -155,17 +57,57 @@ app/page.tsx
 What each prop does:
 
   * `id`: the target id. The agent names it when it renders here.
-  * `description`: what the area is and what belongs in it. The agent reads it on every run, so write it like an instruction.
-  * `fallback`: shows until the agent renders here, and again after the agent deletes its surface.
+  * `description`: what the area is and what belongs in it. The agent reads it in each run that starts while the target is mounted, so write it like an instruction.
+  * `fallback`: shows until the agent renders here, and again after the agent deletes its surface, unless an older surface of the same target and thread is still live: then that one shows. In Angular, the projected content is the fallback. In Vue, the default slot is the fallback.
   * `ui` and `components`: the only components the agent can use here. See Limit the components.
 
 
 
 Now "show me cheap running shoes" swaps the row, and "show the featured products again" brings your own row back.
 
-## Limit the components#
+## Chat surfaces on React NativeCopy Anchor Link
+
+The prebuilt React Native `CopilotChat` does not draw surfaces yet. Every surface reaches the app as an **activity message** in `agent.messages`, though, and `GenerativeUIActivity` from `@copilotkit/react-native/generative-ui` draws one wherever you put it:
+
+  * **In your own message list** , one per activity message. Like the web chat, `GenerativeUIActivity` shows only surfaces whose target is `"chat"`, so a surface aimed at a page target renders in its `GenerativeUISurface` and does not show twice. To show a surface of another target, pass that target id in its `target` prop.
+  * **On a screen with no chat.** A home screen can start a run of its own agent and show the chat surfaces that run renders. This part renders them; the [React Native guide](https://docs.copilotkit.ai/react-native#compose-a-screen-with-no-chat) has the whole screen, which starts the run once, shows a spinner while it runs and a retry when it fails, and defines `isChatSurface`:
+
+
+
+src/HomeSurfaces.tsx
+
+Copy Text
+    
+    
+    import { View } from "react-native";
+    import { useAgent } from "@copilotkit/react-native/headless";
+    import { GenerativeUIActivity } from "@copilotkit/react-native/generative-ui";
+    import { isChatSurface } from "./agentTurns";
+    
+    export function HomeSurfaces() {
+      const { agent } = useAgent({ agentId: "home" });
+      // Every surface that renders here: aimed at the chat, and not deleted. Not only
+      // the latest activity message, which can be a deleted surface or one aimed at a
+      // page target, and render nothing.
+      const surfaces = agent.messages.filter(isChatSurface);
+      return (
+        <View>
+          {surfaces.map((message) => (
+            <GenerativeUIActivity key={message.id} message={message} agent={agent} />
+          ))}
+        </View>
+      );
+    }
+
+`GenerativeUIActivity` reads the surface from the thread of the agent you pass, so it shows that agent's output even when another agent ran last. It must be under `GenerativeUIProvider`: without one, or under a provider without `ui`, it renders nothing, and warns in development.
+
+## Limit the componentsCopy Anchor Link
 
 A product row must hold product cards, not a slider or a chart. `components` names the only components that the agent can use in this target, the root included:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     <GenerativeUISurface id="featured" ui={shopUI} components={["ProductGrid", "ProductCard"]} />
@@ -176,25 +118,35 @@ A product row must hold product cards, not a slider or a chart. `components` nam
 
 
 
-Leave out `components` (and `ui`) to allow every component of the catalog.
+Leave out `components` (and `ui`) to allow every component of the catalog. Names that are not in the catalog are dropped, with a warning in development. An empty list, or one with only unknown names, allows no component: the target is still offered to the agent, but every operation that places a component in it is rejected.
 
-## Scroll to the surface#
+## Scroll to the surfaceCopy Anchor Link
 
 When the agent starts to render into a target, the page scrolls to it, unless it is already on screen. Turn this off for one target:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     <GenerativeUISurface id="sidebar-notes" autoScroll={false} />
 
-With a sticky header, give surfaces some room at the top in your CSS:
+On the web, with a sticky header, give surfaces some room at the top in your CSS:
+
+Copy Text
     
     
     [data-generative-ui-surface] {
       scroll-margin-top: 6rem;
     }
 
-## One target for each item#
+## One target for each itemCopy Anchor Link
 
 A target can be specific. A product page can give each product its own target, so its recommendations stay with it when the user moves between products:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     <GenerativeUISurface
@@ -203,9 +155,13 @@ A target can be specific. A product page can give each product its own target, s
       description={`The "You might also like" row under ${product.name}. Show related products here. Never include ${product.name} itself.`}
     />
 
-## When a component fails#
+## When a component failsCopy Anchor Link
 
 Each component renders inside its own error boundary. One broken component shows a small fallback, and the rest of the surface keeps working. To report errors, or to draw your own fallback:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     <CopilotKitProvider
@@ -219,14 +175,14 @@ Each component renders inside its own error boundary. One broken component shows
       }}
     >
 
-## What the agent knows about surfaces#
+## What the agent knows about surfacesCopy Anchor Link
 
 On every run, the agent gets:
 
-  * The targets that are on screen, with their descriptions and component limits.
+  * The targets that are mounted, with their descriptions and component limits, and the chat target.
   * The surfaces that already exist, so it can update one in place instead of building a new one.
   * The values the user typed into a surface. The agent cannot write over those values.
-  * The operations that the browser rejected, with the reason, so the agent can fix them.
+  * The operations that the runtime or the app (the browser, or the React Native app) rejected, with the reason, so the agent can fix them.
 
 
 
@@ -234,6 +190,8 @@ To see the same data, open the **Surfaces** tab of the Generative UI pane in Ins
 
 Next: decide what the agent can render in a surface, with a [catalog](https://docs.copilotkit.ai/generative-ui/components/catalogs).
 
-### On this page
+How is this guide?
 
-What is this?Add a page targetLimit the componentsScroll to the surfaceOne target for each itemWhen a component failsWhat the agent knows about surfaces
+GoodBad
+
+[Previous PageComponents and surfaces](https://docs.copilotkit.ai/generative-ui/components)[Next PageCatalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)

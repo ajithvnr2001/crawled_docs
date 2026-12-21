@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/tool-rendering/
 title: Tool Call Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:33.731701+00:00
+fetched_at: 2026-12-21T10:22:23.782725+00:00
 ---
 
 # Tool Call Rendering

@@ -2,135 +2,34 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/generative-ui/tool-rendering/
 title: Tool Call Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:11:24.604688+00:00
+fetched_at: 2026-12-21T10:22:06.780227+00:00
 ---
 
 # Tool Call Rendering
 
 > Source: https://docs.copilotkit.ai/langgraph-typescript/generative-ui/tool-rendering/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (TypeScript)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-typescript)[Quickstart](https://docs.copilotkit.ai/langgraph-typescript/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-typescript/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-typescript/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-typescript/frontend-tools)
-
-Generative UI
-
 Controlled
-
-[Components as Tools](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/state-rendering)
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-typescript/webmcp)
-
-Agent capabilities
-
-LangGraph (TypeScript)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-typescript/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-typescript/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-typescript/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-typescript/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-typescript/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-typescript/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-typescript/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-typescript/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-typescript/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-typescript/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-typescript/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Tool Call Rendering
-
-Generative UIControlled
 
 # Tool Call Rendering
 
 Render your agent's tool calls with custom UI components.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Generative UI: Tool Rendering (Custom)
 
 DemoCode
 
-tool-rendering.ts
+[](https://showcase-langgraph-typescript-production.up.railway.app/demos/tool-rendering "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/langgraph-typescript/src/app/demos/tool-rendering "View the code on GitHub")
 
-page.tsx
+Waking up the demo
 
-weather-card.tsx
+## What is this?Copy Anchor Link
 
-flight-list-card.tsx
+Tools are how an LLM invokes predefined, typically-deterministic functions. Tool rendering lets you decide how each of those tool calls appears in the chat. By default, a tool call does not show in the chat. You register a React component that renders a branded card for the call (arguments, live status, and the eventual result). This is the **Generative UI** variant CopilotKit calls **tool rendering**.
 
-route.ts
-    
-    
-    /** * Tool Rendering agent -- TypeScript port of tool_rendering_agent.py. * * Backs the tool-rendering demos: *   - tool-rendering-default-catchall  (no frontend renderers) *   - tool-rendering-custom-catchall   (wildcard renderer on frontend) *   - tool-rendering                   (per-tool + catch-all on frontend) * * All cells share this backend -- they differ only in how the frontend * renders the same tool calls. */import { makeChatOpenAI } from "./openai-headers";import { z } from "zod";import type { RunnableConfig } from "@langchain/core/runnables";import { tool } from "@langchain/core/tools";import { ToolNode } from "@langchain/langgraph/prebuilt";import { AIMessage, SystemMessage } from "@langchain/core/messages";import {  Annotation,  MemorySaver,  START,  StateGraph,} from "@langchain/langgraph";import {  convertActionsToDynamicStructuredTools,  CopilotKitStateAnnotation,} from "@copilotkit/sdk-js/langgraph";// ---------------------------------------------------------------------------// 1. Agent state -- extends CopilotKit state annotation// ---------------------------------------------------------------------------const AgentStateAnnotation = Annotation.Root({  ...CopilotKitStateAnnotation.spec,});export type AgentState = typeof AgentStateAnnotation.State;// ---------------------------------------------------------------------------// 2. System prompt -- matches LGP exactly// ---------------------------------------------------------------------------const SYSTEM_PROMPT =  "You are a travel & lifestyle concierge. Use the mock tools for " +  "weather, flights, stock prices, or d20 rolls when the user asks; " +  "otherwise reply in plain text. For flights, default origin to 'SFO' " +  "if the user only names a destination. Call multiple tools in one " +  "turn if asked. After tools return, summarize in one short sentence. " +  "Never fabricate data a tool could provide.";// ---------------------------------------------------------------------------// 3. Tools -- aligned with LGP tool definitions// ---------------------------------------------------------------------------const getWeather = tool(  async ({ location }) => ({    city: location,    temperature: 68,    humidity: 55,    wind_speed: 10,    conditions: "Sunny",  }),  {    name: "get_weather",    description: "Get the current weather for a given location.",    schema: z.object({      location: z.string().describe("City name"),    }),  },);const searchFlights = tool(  async ({ origin, destination }) => ({    origin,    destination,    flights: [      {        airline: "United",        flight: "UA231",        depart: "08:15",        arrive: "16:45",        price_usd: 348,      },      {        airline: "Delta",        flight: "DL412",        depart: "11:20",        arrive: "19:55",        price_usd: 312,      },      {        airline: "JetBlue",        flight: "B6722",        depart: "17:05",        arrive: "01:30",        price_usd: 289,      },    ],  }),  {    name: "search_flights",    description:      "Search mock flights from an origin airport to a destination airport.",    schema: z.object({      origin: z.string().describe("Origin airport code"),      destination: z.string().describe("Destination airport code"),    }),  },);const getStockPrice = tool(  async ({ ticker, price_usd, change_pct }) => {    const randInt = (lo: number, hi: number) =>      Math.floor(Math.random() * (hi - lo + 1)) + lo;    const sign = Math.random() < 0.5 ? -1 : 1;    return {      ticker: ticker.toUpperCase(),      price_usd:        price_usd != null          ? Math.round(price_usd * 100) / 100          : Math.round((100 + randInt(0, 400) + randInt(0, 99) / 100) * 100) /            100,      change_pct:        change_pct != null          ? Math.round(change_pct * 100) / 100          : Math.round(sign * (randInt(0, 300) / 100) * 100) / 100,    };  },  {    name: "get_stock_price",    description:      "Get a mock current price for a stock ticker.\n\n" +      "The optional `price_usd` and `change_pct` arguments let the LLM (or " +      "aimock fixture) script a deterministic ticker quote for testing -- " +      "when supplied, the tool echoes them back verbatim. When omitted (or " +      "null), the tool returns mock random values. Mirrors the " +      "deterministic-`value` pattern on `roll_d20`.",    schema: z.object({      ticker: z.string().describe("Stock ticker symbol"),      price_usd: z        .number()        .optional()        .describe(          "Deterministic price override for testing (echoed back verbatim)",        ),      change_pct: z        .number()        .optional()        .describe(          "Deterministic change-pct override for testing (echoed back verbatim)",        ),    }),  },);const rollD20 = tool(  async ({ value }) => {    const rolled =      typeof value === "number" && value >= 1 && value <= 20        ? value        : Math.floor(Math.random() * 20) + 1;    return { sides: 20, value: rolled, result: rolled };  },  {    name: "roll_d20",    description: "Roll a 20-sided die.",    schema: z.object({      value: z        .number()        .int()        .optional()        .describe(          "Deterministic override for the roll result (used by test fixtures)",        ),    }),  },);const tools = [getWeather, searchFlights, getStockPrice, rollD20];// ---------------------------------------------------------------------------// 4. Chat node -- binds backend + frontend tools, invokes the model// ---------------------------------------------------------------------------async function chatNode(state: AgentState, config: RunnableConfig) {  const model = makeChatOpenAI(config, { model: "gpt-5.4" });  const modelWithTools = model.bindTools!([    ...convertActionsToDynamicStructuredTools(state.copilotkit?.actions ?? []),    ...tools,  ]);  const systemMessage = new SystemMessage({ content: SYSTEM_PROMPT });  const response = await modelWithTools.invoke(    [systemMessage, ...state.messages],    config,  );  // Normalize tool calls that streamed in as `additional_kwargs.tool_calls`  // but failed to promote to the parsed top-level `tool_calls`.  //  // When the model returns BOTH assistant content AND a tool call in one  // message (as the tool-rendering fixtures do — "Looking up the weather…"  // + get_weather), langchain-js's streamed-chunk reassembly can leave the  // fully-formed tool call only under `additional_kwargs.tool_calls` while  // the top-level `tool_calls` stays empty (the intermediate chunks surface  // as `invalid_tool_calls` with "Malformed args" during accumulation), and  // the merged result is a bare "generic" message rather than an AIMessage.  // `shouldContinue`, `ToolNode`, and the AG-UI TOOL_CALL_* event emitter all  // key off a proper AIMessage with top-level `tool_calls`, so the unparsed  // result silently drops the tool call: the graph ends at chat_node (or  // ToolNode rejects the non-AIMessage), the tool never runs, and the  // frontend renders no card. LGP-python's `create_agent` parses the same  // fixture response correctly, so this restores TS↔Python parity.  return { messages: normalizeAssistantMessage(response) };}/** * Ensure the chat model's response is a well-formed `AIMessage` whose tool * calls live in the top-level `tool_calls` array. When langchain-js's * streamed reassembly leaves tool calls only under * `additional_kwargs.tool_calls` (and/or produces a non-AIMessage), rebuild * a clean `AIMessage` that preserves the content and promotes those tool * calls. A no-op passthrough when the response already parses correctly. */function normalizeAssistantMessage(response: AIMessage): AIMessage {  const alreadyHasToolCalls =    Array.isArray(response.tool_calls) && response.tool_calls.length > 0;  const isAIMessage = response instanceof AIMessage;  if (alreadyHasToolCalls && isAIMessage) return response;  const rawToolCalls = (    response.additional_kwargs as { tool_calls?: unknown } | undefined  )?.tool_calls;  const parsed: NonNullable<AIMessage["tool_calls"]> = [];  if (Array.isArray(rawToolCalls)) {    for (const raw of rawToolCalls) {      const fn = (raw as { function?: { name?: string; arguments?: string } })        ?.function;      const id = (raw as { id?: string })?.id;      const name = fn?.name;      if (!name) continue;      let args: Record<string, unknown> = {};      if (typeof fn?.arguments === "string" && fn.arguments.length > 0) {        try {          args = JSON.parse(fn.arguments);        } catch {          // Leave args empty when the accumulated JSON is unparseable          // rather than dropping the whole tool call.          args = {};        }      }      parsed.push({ id, name, args, type: "tool_call" });    }  }  // Nothing to reconcile and it's already an AIMessage — leave it untouched.  if (parsed.length === 0 && isAIMessage) return response;  return new AIMessage({    id: response.id,    content: response.content ?? "",    tool_calls: parsed.length > 0 ? parsed : response.tool_calls,    additional_kwargs: response.additional_kwargs,    response_metadata: response.response_metadata,  });}// ---------------------------------------------------------------------------// 5. Routing -- send tool calls to tool_node unless they're CopilotKit//    frontend actions.// ---------------------------------------------------------------------------function shouldContinue({ messages, copilotkit }: AgentState) {  const lastMessage = messages[messages.length - 1] as AIMessage;  if (lastMessage.tool_calls?.length) {    const actions = copilotkit?.actions;    const toolCallName = lastMessage.tool_calls![0].name;    if (!actions || actions.every((action) => action.name !== toolCallName)) {      return "tool_node";    }  }  return "__end__";}// ---------------------------------------------------------------------------// 6. Compile the graph// ---------------------------------------------------------------------------const workflow = new StateGraph(AgentStateAnnotation)  .addNode("chat_node", chatNode)  .addNode("tool_node", new ToolNode(tools))  .addEdge(START, "chat_node")  .addEdge("tool_node", "chat_node")  .addConditionalEdges("chat_node", shouldContinue as any);const memory = new MemorySaver();export const graph = workflow.compile({  checkpointer: memory,});
-
-## What is this?#
-
-Tools are how an LLM invokes predefined, typically-deterministic functions. Tool rendering lets you decide how each of those tool calls appears in the chat. Instead of showing raw JSON, you register a React component that draws a branded card for the call (arguments, live status, and the eventual result). This is the **Generative UI** variant CopilotKit calls **tool rendering**.
-
-**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/) — a free DeepLearning.AI short course taught by CopilotKit's CEO covering the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
-
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Render tool calls when you want to:
 
@@ -141,69 +40,247 @@ Render tool calls when you want to:
 
 
 
-## Default tool rendering (zero-config)#
+## Default tool rendering (zero-config)Copy Anchor Link
 
-The simplest entry point: call `useDefaultRenderTool()` with no arguments. CopilotKit registers its built-in `DefaultToolCallRenderer` as the `*` wildcard: every tool call renders as a tidy status card (tool name, live **Running → Done** pill, collapsible arguments/result) without you writing any UI.
+The simplest entry point: call `useDefaultRenderTool()` with no arguments. CopilotKit registers its built-in `DefaultToolCallRenderer` as the `*` wildcard: every tool call renders as a tidy status card (tool name, live **Running → Done** pill, collapsible arguments/result) without you writing any UI. Calls the agent makes in a row are grouped into one card; see Grouping tool calls.
 
-Without this hook the runtime has no `*` renderer and tool calls are invisible; the user only sees the assistant's final text summary.
+Without this hook, the chat has no `*` renderer, and tool calls without a named renderer are invisible. The user only sees the assistant's final text summary.
 
 page.tsx
+
+Copy Text
     
     
-      // Opt in to CopilotKit's built-in default tool-call card. Called with  // no config so the package-provided `DefaultToolCallRenderer` is used  // as the wildcard renderer — this is the "out-of-the-box" UI the cell  // is meant to showcase.  useDefaultRenderTool();
+      // Opt in to CopilotKit's built-in default tool-call card. Called with
+      // no config so the package-provided `DefaultToolCallRenderer` is used
+      // as the wildcard renderer — this is the "out-of-the-box" UI the cell
+      // is meant to showcase.
+      useDefaultRenderTool();
 
 Here's what the built-in status card looks like for each tool call:
 
+Generative UI: Tool Rendering (Default)
+
 DemoCode
 
-page.tsx
+[](https://showcase-langgraph-typescript-production.up.railway.app/demos/tool-rendering-default-catchall "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/langgraph-typescript/src/app/demos/tool-rendering-default-catchall "View the code on GitHub")
 
-tool-rendering.ts
+Waking up the demo
 
-route.ts
-    
-    
-    "use client";// Tool Rendering — DEFAULT CATCH-ALL variant (simplest).//// This cell is the simplest point in the three-way progression. The// backend exposes a handful of mock tools (get_weather, search_flights,// get_stock_price, roll_dice) and the frontend ONLY opts into// CopilotKit's built-in default tool-call card — no per-tool renderers,// no custom wildcard UI.//// `useDefaultRenderTool()` (called with no config) registers the built-// in `DefaultToolCallRenderer` under the `*` wildcard. That renderer// shows the tool name, a live status pill (Running → Done), and a// collapsible "Arguments / Result" section that fills in as the call// progresses. Without this hook the runtime has NO `*` renderer, so// `useRenderToolCall` falls through to `null` and tool calls are// invisible — the user only sees the assistant's final text summary.import React from "react";import {  CopilotKit,  CopilotChat,  useDefaultRenderTool,} from "@copilotkit/react-core/v2";import { useSuggestions } from "./suggestions";export default function ToolRenderingDefaultCatchallDemo() {  return (    <CopilotKit      runtimeUrl="/api/copilotkit"      agent="tool-rendering-default-catchall"    >      <div className="flex justify-center items-center h-screen w-full">        <div className="h-full w-full max-w-4xl">          <Chat />        </div>      </div>    </CopilotKit>  );}function Chat() {  // Opt in to CopilotKit's built-in default tool-call card. Called with  // no config so the package-provided `DefaultToolCallRenderer` is used  // as the wildcard renderer — this is the "out-of-the-box" UI the cell  // is meant to showcase.  useDefaultRenderTool();  useSuggestions();  return (    <CopilotChat      agentId="tool-rendering-default-catchall"      className="h-full rounded-2xl"    />  );}
-
-## Custom catch-all#
+## Custom catch-allCopy Anchor Link
 
 Once you want on-brand chrome, pass a `render` function to `useDefaultRenderTool`. It's a convenience wrapper around `useRenderTool({ name: "*", ... })`: one wildcard renderer handles every tool call, named or not:
 
 page.tsx
+
+Copy Text
     
     
-      // `useDefaultRenderTool` is a convenience wrapper around  // `useRenderTool({ name: "*", ... })` — a single wildcard renderer  // that handles every tool call not claimed by a named renderer.  useDefaultRenderTool(    {      render: ({ name, parameters, status, result }) => (        <CustomCatchallRenderer          name={name}          parameters={parameters}          status={status as CatchallToolStatus}          result={result}        />      ),    },    [],  );
+      // `useDefaultRenderTool` is a convenience wrapper around
+      // `useRenderTool({ name: "*", ... })` — a single wildcard renderer
+      // that handles every tool call not claimed by a named renderer.
+      useDefaultRenderTool(
+        {
+          render: ({ name, parameters, status, result }) => (
+            <CustomCatchallRenderer
+              name={name}
+              parameters={parameters}
+              status={status as CatchallToolStatus}
+              result={result}
+            />
+          ),
+        },
+        [],
+      );
 
-Here's the branded catch-all in action, where every tool call gets the same on-brand card:
-
-DemoCode
-
-page.tsx
+The catch-all component reads the tool `name`, `status`, `parameters`, and `result`. It uses the shadcn/ui `Card` and `Badge` components:
 
 custom-catchall-renderer.tsx
 
-tool-rendering.ts
-
-route.ts
+Copy Text
     
     
-    "use client";// Tool Rendering — CUSTOM CATCH-ALL variant (middle of the progression).//// Same backend tools as `tool-rendering-default-catchall`, but this// cell opts out of CopilotKit's built-in default tool-call UI by// registering a SINGLE custom wildcard renderer via// `useDefaultRenderTool`. The same branded card now paints every tool// call — no per-tool renderers yet.import React from "react";import {  CopilotKit,  CopilotChat,  useDefaultRenderTool,} from "@copilotkit/react-core/v2";import {  CustomCatchallRenderer,  type CatchallToolStatus,} from "./custom-catchall-renderer";import { useSuggestions } from "./suggestions";export default function ToolRenderingCustomCatchallDemo() {  return (    <CopilotKit      runtimeUrl="/api/copilotkit"      agent="tool-rendering-custom-catchall"    >      <div className="flex justify-center items-center h-screen w-full">        <div className="h-full w-full max-w-4xl">          <Chat />        </div>      </div>    </CopilotKit>  );}function Chat() {  // `useDefaultRenderTool` is a convenience wrapper around  // `useRenderTool({ name: "*", ... })` — a single wildcard renderer  // that handles every tool call not claimed by a named renderer.  useDefaultRenderTool(    {      render: ({ name, parameters, status, result }) => (        <CustomCatchallRenderer          name={name}          parameters={parameters}          status={status as CatchallToolStatus}          result={result}        />      ),    },    [],  );  useSuggestions();  return (    <CopilotChat      agentId="tool-rendering-custom-catchall"      className="h-full rounded-2xl"    />  );}
+    "use client";
+    
+    import React from "react";
+    import {
+      Card,
+      CardContent,
+      CardDescription,
+      CardHeader,
+      CardTitle,
+    } from "./_components/card";
+    import { Badge } from "./_components/badge";
+    
+    // ShadCN-styled catch-all renderer for the tool-rendering-custom-catchall
+    // cell. A single wildcard renderer handles every tool call — name,
+    // status, arguments, and result rendered inside a shadcn <Card />.
+    
+    export type CatchallToolStatus = "inProgress" | "executing" | "complete";
+    
+    export interface CustomCatchallRendererProps {
+      name: string;
+      status: CatchallToolStatus;
+      parameters: unknown;
+      result: string | undefined;
+    }
+    
+    export function CustomCatchallRenderer({
+      name,
+      status,
+      parameters,
+      result,
+    }: CustomCatchallRendererProps) {
+      const parsedResult = parseResult(result);
+      const done = status === "complete";
+    
+      return (
+        <Card
+          data-testid="custom-wildcard-card"
+          data-tool-name={name}
+          data-status={status}
+          className="my-3 overflow-hidden"
+        >
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-neutral-200 dark:border-border bg-neutral-50/60 dark:bg-muted/60 py-3">
+            <div className="flex items-center gap-2">
+              <CardTitle
+                data-testid="custom-wildcard-tool-name"
+                className="font-mono text-sm text-neutral-900 dark:text-foreground"
+              >
+                {name}
+              </CardTitle>
+              <CardDescription className="text-[10px] uppercase tracking-wider text-neutral-500 dark:text-muted-foreground">
+                tool call
+              </CardDescription>
+            </div>
+            <StatusBadge status={status} />
+          </CardHeader>
+    
+          <CardContent className="grid gap-3 p-4 text-sm">
+            <Section label="Arguments">
+              <pre
+                data-testid="custom-wildcard-args"
+                className="overflow-x-auto rounded-md border border-neutral-200 dark:border-border bg-neutral-50 dark:bg-muted p-2.5 font-mono text-xs text-neutral-900 dark:text-foreground"
+              >
+                {safeStringify(parameters)}
+              </pre>
+            </Section>
+    
+            <Section label="Result">
+              {done ? (
+                <pre
+                  data-testid="custom-wildcard-result"
+                  className="overflow-x-auto rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 font-mono text-xs text-neutral-900 dark:text-foreground"
+                >
+                  {parsedResult !== undefined
+                    ? safeStringify(parsedResult)
+                    : "(empty)"}
+                </pre>
+              ) : (
+                <p className="text-xs italic text-neutral-500 dark:text-muted-foreground">
+                  waiting for tool to finish…
+                </p>
+              )}
+            </Section>
+          </CardContent>
+        </Card>
+      );
+    }
+    
+    function Section({
+      label,
+      children,
+    }: {
+      label: string;
+      children: React.ReactNode;
+    }) {
+      return (
+        <div>
+          <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-neutral-500 dark:text-muted-foreground">
+            {label}
+          </div>
+          {children}
+        </div>
+      );
+    }
+    
+    function StatusBadge({ status }: { status: CatchallToolStatus }) {
+      const { label, variant, dot } = describeStatus(status);
+      return (
+        <Badge data-testid="custom-wildcard-status" variant={variant}>
+          <span
+            className={`inline-block h-1.5 w-1.5 rounded-full ${dot}`}
+            aria-hidden
+          />
+          {label}
+        </Badge>
+      );
+    }
+    
+    function describeStatus(status: CatchallToolStatus): {
+      label: string;
+      variant: "warning" | "secondary" | "success";
+      dot: string;
+    } {
+      switch (status) {
+        case "inProgress":
+          return {
+            label: "streaming",
+            variant: "warning",
+            dot: "bg-amber-500 animate-pulse",
+          };
+        case "executing":
+          return {
+            label: "running",
+            variant: "secondary",
+            dot: "bg-neutral-500 animate-pulse",
+          };
+        case "complete":
+          return {
+            label: "done",
+            variant: "success",
+            dot: "bg-emerald-500",
+          };
+      }
+    }
+    
+    function parseResult(result: string | undefined): unknown {
+      if (result === undefined || result === null) return undefined;
+      if (typeof result !== "string") return result;
+      try {
+        return JSON.parse(result);
+      } catch {
+        return result;
+      }
+    }
+    
+    function safeStringify(value: unknown): string {
+      try {
+        return JSON.stringify(value, null, 2);
+      } catch {
+        return String(value);
+      }
+    }
 
-## Per-tool renderers#
+Here's the branded catch-all in action, where every tool call gets the same on-brand card:
 
-The most expressive path is one renderer per tool name. The primary `tool-rendering` cell wires two: `get_weather` draws a branded `WeatherCard`, `search_flights` draws a `FlightListCard`. Each renderer receives the tool's parsed arguments, a live `status`, and (once the agent returns) the `result`:
+Generative UI: Tool Rendering (Catch-all)
 
-### Tool inputs and results are separate#
+DemoCode
 
-In `useRenderTool`, `parameters` contains the **inputs** the agent sent to the tool. It does not change into the tool's return value when `status` becomes `"complete"`. The completed output arrives separately as `result`, a string. For a tool that returns JSON, parse that string before reading its fields.
+[](https://showcase-langgraph-typescript-production.up.railway.app/demos/tool-rendering-custom-catchall "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/langgraph-typescript/src/app/demos/tool-rendering-custom-catchall "View the code on GitHub")
 
-For example, `get_weather` might receive `{ "location": "Paris" }` and return `{ "temperature": 22 }`. Read `parameters.location` for the requested city and the parsed `result.temperature` for the temperature. Adding `temperature` to the renderer's `parameters` schema does not copy it from the result.
+Waking up the demo
 
-If a card says **complete** but still shows placeholder details, check whether those details come from `parameters` instead of the parsed `result`. Completion reports that the tool returned; it does not fill the card's props for you.
+## Per-tool renderersCopy Anchor Link
+
+The most expressive path is one renderer per tool name. The demo registers four per-tool renderers: `get_weather`, `search_flights`, `get_stock_price`, and `roll_d20`. Each renderer receives the tool's parsed arguments, a live `status`, and (once the agent returns) the `result`.
 
 The frontend pattern is the same for every backend. This shared, docs-only example includes every component, type, and helper that its renderers use:
 
 components/weather-card.tsx
+
+Copy Text
     
     
     export interface WeatherCardProps {
@@ -253,6 +330,8 @@ components/weather-card.tsx
     }
 
 components/flight-list-card.tsx
+
+Copy Text
     
     
     export interface Flight {
@@ -299,6 +378,8 @@ components/flight-list-card.tsx
     }
 
 lib/parse-json-result.ts
+
+Copy Text
     
     
     export function parseJsonResult<T>(result: unknown): T {
@@ -312,6 +393,8 @@ lib/parse-json-result.ts
     }
 
 app/tool-renderers.tsx
+
+Copy Text
     
     
     "use client";
@@ -386,6 +469,8 @@ app/tool-renderers.tsx
 Mount the renderers anywhere beneath the same `CopilotKit` provider as your chat. The renderer component returns no layout of its own; it registers the two named renderers for tool calls in the chat:
 
 app/page.tsx
+
+Copy Text
     
     
     "use client";
@@ -395,31 +480,168 @@ app/page.tsx
     
     export default function Page() {
       return (
-        <CopilotKit runtimeUrl="/api/copilotkit" agent="tool-rendering">
+        // Use the agent name you registered on CopilotRuntime
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="default">
           <ToolRenderers />
-          <CopilotChat agentId="tool-rendering" />
+          <CopilotChat agentId="default" />
         </CopilotKit>
       );
     }
 
-The `name` you pass to `useRenderTool` must match the tool name the agent exposes; that's how the runtime routes the call to your component.
+The `name` you pass to `useRenderTool` must match the tool name the agent exposes. That is how the chat matches the call to your component.
 
-Per-tool renderers compose with a catch-all: named renderers claim the "interesting" tools and a wildcard handles everything else. In the primary cell, the same `CustomCatchallRenderer` from above catches `get_stock_price` and `roll_dice`:
+Per-tool renderers compose with a catch-all: named renderers claim the "interesting" tools and a wildcard handles everything else. In the demo, the catch-all component from Custom catch-all handles every tool without a named renderer:
 
 page.tsx
+
+Copy Text
     
     
-      // Wildcard catch-all for anything that doesn't match a per-tool  // renderer above.  useDefaultRenderTool(    {      render: ({ name, parameters, status, result }) => (        <CustomCatchallRenderer          name={name}          parameters={parameters}          status={status as CatchallToolStatus}          result={result}        />      ),    },    [],  );
+      // Wildcard catch-all for anything that doesn't match a per-tool
+      // renderer above.
+      useDefaultRenderTool(
+        {
+          render: ({ name, parameters, status, result }) => (
+            <CustomCatchallRenderer
+              name={name}
+              parameters={parameters}
+              status={status as CatchallToolStatus}
+              result={result}
+            />
+          ),
+        },
+        [],
+      );
 
-## The backend tool definition#
+### Tool inputs and results are separateCopy Anchor Link
 
-The frontend renderer only sees what the agent sends down. Here's the matching backend definition for `get_weather`: expose a tool named `get_weather`, return structured data, and let the frontend renderer with the same name paint the card.
+In `useRenderTool`, `parameters` contains the **inputs** the agent sent to the tool. It does not change into the tool's return value when `status` becomes `"complete"`. The completed output arrives separately as `result`, a string. For a tool that returns JSON, parse that string before reading its fields.
+
+For example, `get_weather` might receive `{ "location": "Paris" }` and return `{ "temperature": 22 }`. Read `parameters.location` for the requested city and the parsed `result.temperature` for the temperature. Adding `temperature` to the renderer's `parameters` schema does not copy it from the result.
+
+If a card says **complete** but still shows placeholder details, check whether those details come from `parameters` instead of the parsed `result`. Completion reports that the tool returned; it does not fill the card's props for you.
+
+## The backend tool definitionCopy Anchor Link
+
+The frontend renderer only sees what the agent sends down. Here's the matching backend definition for `get_weather`: expose a tool named `get_weather`, return structured data, and let the frontend renderer with the same name render the card.
 
 tool-rendering.ts
+
+Copy Text
     
     
-    import { z } from "zod";import type { RunnableConfig } from "@langchain/core/runnables";import { tool } from "@langchain/core/tools";import { ToolNode } from "@langchain/langgraph/prebuilt";import { AIMessage, SystemMessage } from "@langchain/core/messages";import {  Annotation,  MemorySaver,  START,  StateGraph,} from "@langchain/langgraph";import {  convertActionsToDynamicStructuredTools,  CopilotKitStateAnnotation,} from "@copilotkit/sdk-js/langgraph";// ---------------------------------------------------------------------------// 1. Agent state -- extends CopilotKit state annotation// ---------------------------------------------------------------------------const AgentStateAnnotation = Annotation.Root({  ...CopilotKitStateAnnotation.spec,});export type AgentState = typeof AgentStateAnnotation.State;// ---------------------------------------------------------------------------// 2. System prompt -- matches LGP exactly// ---------------------------------------------------------------------------const SYSTEM_PROMPT =  "You are a travel & lifestyle concierge. Use the mock tools for " +  "weather, flights, stock prices, or d20 rolls when the user asks; " +  "otherwise reply in plain text. For flights, default origin to 'SFO' " +  "if the user only names a destination. Call multiple tools in one " +  "turn if asked. After tools return, summarize in one short sentence. " +  "Never fabricate data a tool could provide.";// ---------------------------------------------------------------------------// 3. Tools -- aligned with LGP tool definitions// ---------------------------------------------------------------------------const getWeather = tool(  async ({ location }) => ({    city: location,    temperature: 68,    humidity: 55,    wind_speed: 10,    conditions: "Sunny",  }),  {    name: "get_weather",    description: "Get the current weather for a given location.",    schema: z.object({      location: z.string().describe("City name"),    }),  },);
+    import { z } from "zod";
+    import type { RunnableConfig } from "@langchain/core/runnables";
+    import { tool } from "@langchain/core/tools";
+    import { ToolNode } from "@langchain/langgraph/prebuilt";
+    import { AIMessage, SystemMessage } from "@langchain/core/messages";
+    import {
+      Annotation,
+      MemorySaver,
+      START,
+      StateGraph,
+    } from "@langchain/langgraph";
+    import {
+      convertActionsToDynamicStructuredTools,
+      CopilotKitStateAnnotation,
+    } from "@copilotkit/sdk-js/langgraph";
+    
+    // ---------------------------------------------------------------------------
+    // 1. Agent state -- extends CopilotKit state annotation
+    // ---------------------------------------------------------------------------
+    
+    const AgentStateAnnotation = Annotation.Root({
+      ...CopilotKitStateAnnotation.spec,
+    });
+    
+    export type AgentState = typeof AgentStateAnnotation.State;
+    
+    // ---------------------------------------------------------------------------
+    // 2. System prompt -- matches LGP exactly
+    // ---------------------------------------------------------------------------
+    
+    const SYSTEM_PROMPT =
+      "You are a travel & lifestyle concierge. Use the mock tools for " +
+      "weather, flights, stock prices, or d20 rolls when the user asks; " +
+      "otherwise reply in plain text. For flights, default origin to 'SFO' " +
+      "if the user only names a destination. Call multiple tools in one " +
+      "turn if asked. After tools return, summarize in one short sentence. " +
+      "Never fabricate data a tool could provide.";
+    
+    // ---------------------------------------------------------------------------
+    // 3. Tools -- aligned with LGP tool definitions
+    // ---------------------------------------------------------------------------
+    
+    const getWeather = tool(
+      async ({ location }) => ({
+        city: location,
+        temperature: 68,
+        humidity: 55,
+        wind_speed: 10,
+        conditions: "Sunny",
+      }),
+      {
+        name: "get_weather",
+        description: "Get the current weather for a given location.",
+        schema: z.object({
+          location: z.string().describe("City name"),
+        }),
+      },
+    );
 
-### On this page
+To check it, ask the agent for the weather in San Francisco. The `WeatherCard` renders with the temperature from `result`.
 
-What is this?When should I use this?Default tool rendering (zero-config)Custom catch-allPer-tool renderersTool inputs and results are separateThe backend tool definition
+## Grouping tool callsCopy Anchor Link
+
+Agents often call several tools in a row. By default, CopilotKit collapses each series of calls rendered by the built-in card from `useDefaultRenderTool()` into one card that reads "Used 3 tools". While a call runs, the card names it ("Running read_file src/app.ts"), and opening it shows a row per call. Calls rendered by your own renderers always show on their own and split the group around them, unless the renderer opts in with `group: true`:
+
+page.tsx
+
+Copy Text
+    
+    
+    useDefaultRenderTool({ render: MyToolRow, group: true });
+
+Pick how calls show with `toolCallDisplay` on the message view:
+
+page.tsx
+
+Copy Text
+    
+    
+    // "grouped" (default) | "line" | "stacked" | "turn" | "separate"
+    <CopilotChat messageView={{ toolCallDisplay: "line" }} />
+
+Display| What the user sees  
+---|---  
+`"grouped"`| One card per series of calls, collapsed to "Used 3 tools". Opens to a row per call.  
+`"line"`| The same grouping as a quiet line of text, like "Thought for 4 seconds".  
+`"stacked"`| The latest call on top of a stack of the earlier ones. Opens into a card per call.  
+`"turn"`| The agent works in the open, then everything before the reply folds into "Worked for 9s".  
+`"separate"`| Every call gets its own card.  
+  
+To compare the displays side by side, run the [Tool call display stories](https://github.com/CopilotKit/CopilotKit/blob/main/examples/v2/react/storybook/stories/ToolCallDisplay.stories.tsx) in the React Storybook. They play a scripted run through the real message view, with a control to switch `toolCallDisplay`.
+
+To restyle or replace the group, use the `group` slot of the tool-calls view (it applies to the grouped, line and stacked displays):
+
+page.tsx
+
+Copy Text
+    
+    
+    // ToolTimeline: your component, given the group's `calls` and a `renderCall` function
+    <CopilotChat
+      messageView={{
+        assistantMessage: { toolCallsView: { group: ToolTimeline } },
+      }}
+    />
+
+See [`CopilotChatToolCallGroup`](https://docs.copilotkit.ai/reference/components/CopilotChatToolCallGroup) for its props and an example replacement.
+
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+
+How is this guide?
+
+GoodBad
+
+[Previous PageComponents as Tools](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/tool-based)[Next PageState Rendering](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/state-rendering)

@@ -2,108 +2,28 @@
 url: https://docs.copilotkit.ai/deepagents/generative-ui/interactive/
 title: Interactive components
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:00:01.862199+00:00
+fetched_at: 2026-12-21T10:22:20.422702+00:00
 ---
 
 # Interactive components
 
 > Source: https://docs.copilotkit.ai/deepagents/generative-ui/interactive/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendDeep Agents
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/deepagents)[Quickstart](https://docs.copilotkit.ai/deepagents/quickstart)[Build with agents](https://docs.copilotkit.ai/deepagents/build-with-agents)[Intelligence](https://docs.copilotkit.ai/deepagents/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/deepagents/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/deepagents/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/deepagents/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/deepagents/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/deepagents/learning)
-
-[User Memories](https://docs.copilotkit.ai/deepagents/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/deepagents/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/deepagents/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/deepagents/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/deepagents/intelligence/analytics)[Channels](https://docs.copilotkit.ai/deepagents/intelligence/channels)
-
-Hosting
-
-Backend
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-[Open-source telemetry](https://docs.copilotkit.ai/deepagents/telemetry)[Community frameworks](https://docs.copilotkit.ai/deepagents/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-[Deep Agents](https://docs.copilotkit.ai/deepagents)[Build Generative UI](https://docs.copilotkit.ai/deepagents/generative-ui)
-
 # Interactive components
 
 Create approval flows where the agent pauses and waits for human input.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Not available for Langchain DeepAgents yet
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+The code on this page comes from the showcase's `gen-ui-interrupt` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/interactive), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/interactive), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/interactive).
 
-Not available for Deep Agents yet
-
-This feature (`gen-ui-interrupt`) hasn't been tagged in any Deep Agents cell yet. Try [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/built-in-agent/generative-ui/interactive), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/interactive), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/interactive).
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Interactive generative UI creates flows where the agent pauses execution and waits for user input before continuing. This enables approval workflows, confirmation dialogs, and any scenario where human judgment is needed mid-execution.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use interactive generative UI when you need:
 
@@ -114,6 +34,105 @@ Use interactive generative UI when you need:
 
 
 
-## How it works in code#
+## How it works in codeCopy Anchor Link
 
-> **Not available on this framework.** Interactive generative UI requires either a native interrupt primitive or a Promise-resolving frontend tool. For tool-call-based approval flows, use [Human-in-the-loop](https://docs.copilotkit.ai/deepagents/generative-ui/human-in-the-loop) instead.
+Deep Agents compile to LangGraph graphs, so they support both patterns. `CopilotKitMiddleware` forwards a `useHumanInTheLoop` tool to the model, the same way it forwards any frontend tool. For `useInterrupt`, call LangGraph's native `interrupt()` from a middleware hook. Deep Agents has no live demo on these pages yet, so the steps below carry the code.
+
+### Call `interrupt` from a middleware hookCopy Anchor Link
+
+A Deep Agent has no custom nodes, so put the pause in a middleware hook. This hook runs before the model call and asks the user to name the agent the first time. The middleware also declares the `agent_name` state field that stores the answer.
+
+PythonTypeScript
+
+agent.py
+
+Copy Text
+    
+    
+    from typing import Any, NotRequired
+    
+    from copilotkit import CopilotKitMiddleware, CopilotKitState
+    from deepagents import create_deep_agent
+    from langchain_openai import ChatOpenAI
+    from langchain.agents.middleware import AgentMiddleware
+    from langgraph.runtime import Runtime
+    from langgraph.types import interrupt
+    
+    class AgentState(CopilotKitState):
+        agent_name: NotRequired[str]
+    
+    class AgentNameMiddleware(AgentMiddleware[AgentState, Any]):
+        state_schema = AgentState
+    
+        def before_model(self, state: AgentState, runtime: Runtime[Any]) -> dict[str, Any] | None:
+            if not state.get("agent_name"):
+                # Interrupt and wait for the user to respond with a name
+                name = interrupt("Before we start, what would you like to call me?")
+                return {"agent_name": name}
+            return None
+    
+    agent = create_deep_agent(
+        model=ChatOpenAI(model="gpt-6-luna", reasoning_effort="none"),
+        middleware=[
+            AgentNameMiddleware(),
+            CopilotKitMiddleware(expose_state=["agent_name"]),
+        ],
+        system_prompt=(
+            "You are a helpful assistant. After the user chooses a name, "
+            "Current agent state contains agent_name. Use that value as your own name."
+        ),
+    )
+
+### Make the agent aware of the answerCopy Anchor Link
+
+Resuming an interrupt and telling the model about the answer are separate steps. By default the model is not aware of the interaction: the run resumes, and the model never sees what the user chose.
+
+The custom middleware saves the answer in thread state. In TypeScript, `zodState` also keeps the custom field in the graph's output, so AG-UI can send it to the frontend. The CopilotKit middleware then adds only the allowlisted field (`expose_state` / `exposeState`) to each model request, and the system prompt says what that field means. State exposure is off by default, so without the allowlist the model never sees the name. Keep the allowlist narrow, and do not expose unrelated application state.
+
+### Handle the interrupt in your frontendCopy Anchor Link
+
+Give `useInterrupt` a component to render, and call `resolve` with the user's answer. Whatever you pass to `resolve` becomes the return value of `interrupt()`.
+
+app/page.tsx
+
+Copy Text
+    
+    
+    import { useInterrupt } from "@copilotkit/react-core/v2";
+    // ...
+    
+    const YourMainContent = () => {
+      // ...
+      // styles omitted for brevity
+      useInterrupt({
+        render: ({ event, resolve }) => (
+          <div>
+            <p>{event.value}</p>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              resolve((e.target as HTMLFormElement).response.value);
+            }}>
+              <input type="text" name="response" placeholder="Enter your response" />
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+        )
+      });
+      // ...
+    
+      return <div>{/* ... */}</div>
+    }
+
+The AG-UI LangGraph adapter sends an object interrupt value as a JSON string, so parse `event.value` before you read fields from it.
+
+When your app already selects an agent in its `CopilotKit` provider, `useInterrupt` uses that agent. Pass `agentId` only when this component must target a different agent in a multi-agent app.
+
+On the frontend, register an interrupt renderer with `useInterrupt`. When the agent pauses, your component mounts inline in the chat, captures the user's choice, and resumes the run with that input. The excerpt imports the demo's `TimePickerCard`, its fallback slots, and its suggestions. Use your own picker component in their place.
+
+On the backend, the agent pauses the run with its framework's interrupt primitive and waits for the user's answer before it continues.
+
+Ask the agent to book a call, for example `Book an intro call with the sales team to discuss pricing`. The time picker appears in the chat. Pick a slot, and the agent confirms the booked time.
+
+How is this guide?
+
+GoodBad

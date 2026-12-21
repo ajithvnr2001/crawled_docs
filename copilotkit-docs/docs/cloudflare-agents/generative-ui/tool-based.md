@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/tool-based/
 title: Components as Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:33.104984+00:00
+fetched_at: 2026-12-21T10:22:23.606235+00:00
 ---
 
 # Components as Tools

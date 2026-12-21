@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/generative-ui/interactive/
 title: Interactive components
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:03.741519+00:00
+fetched_at: 2026-12-21T10:22:16.113738+00:00
 ---
 
 # Interactive components

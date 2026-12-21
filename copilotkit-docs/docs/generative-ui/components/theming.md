@@ -2,128 +2,30 @@
 url: https://docs.copilotkit.ai/generative-ui/components/theming/
 title: Theming
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:47.809185+00:00
+fetched_at: 2026-12-21T10:22:18.584536+00:00
 ---
 
 # Theming
 
 > Source: https://docs.copilotkit.ai/generative-ui/components/theming/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
-
-[Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)[Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)[Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)[State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)[Theming](https://docs.copilotkit.ai/generative-ui/components/theming)[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)[Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode)[Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)
-
-[A2UI](https://docs.copilotkit.ai/generative-ui/a2ui)
-
-[JSON Render](https://docs.copilotkit.ai/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Theming
-
-Generative UIDeclarativeComponents and surfaces
+Declarative/[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
 
 # Theming
 
 Give the standard components your colors and fonts, and turn on dark mode.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 The standard components look neutral by default. You want them to use your accent color, your font, and your dark mode.
 
 Every color, radius, shadow, and font of the standard components is a CSS variable. Set the variables with the `theme` option:
+
+ReactAngularVue
+
+Copy Text
     
     
     <CopilotKitProvider
@@ -140,7 +42,11 @@ Every color, radius, shadow, and font of the standard components is a CSS variab
 
 The keys are typed. A name that the components do not read, such as `"--a2ui-color-acent"`, is a type error.
 
-## The variables#
+React Native
+
+React Native has no standard catalog and no CSS variables, so its `GenerativeUIProvider` has no `theme` prop: passing one is a type error, and a `theme` passed from JavaScript, or through a cast, is dropped, with a warning in development. Style the components of your own catalog with `StyleSheet`, as you style the rest of your app. See [Generative UI with your own components](https://docs.copilotkit.ai/react-native#generative-ui-with-your-own-components).
+
+## The variablesCopy Anchor Link
 
 Group| Variables  
 ---|---  
@@ -152,20 +58,30 @@ Shape and type| `--a2ui-radius-*`, `--a2ui-shadow-xs` to `--a2ui-shadow-md`, `--
 Charts| `--a2ui-chart-1` to `--a2ui-chart-6`  
   
 Your editor lists all of them when you type a key in `theme`. To type a theme in its own file, use `GenerativeUITheme`:
+
+ReactAngularVue
+
+Copy Text
     
     
     import type { GenerativeUITheme } from "@copilotkit/react-core/v2/generative-ui";
     
     export const theme: GenerativeUITheme = { "--a2ui-color-accent": "#d97706" };
 
-## Dark mode#
+## Dark modeCopy Anchor Link
 
 Dark mode is built in. The standard components switch to dark colors when an ancestor has the `dark` class, the same rule as the CopilotKit chat:
+
+Copy Text
     
     
     <html class="dark">
 
 If your app already switches dark mode with a `dark` class, there is nothing to do. To follow the system setting, set the class with a small script in the `<head>`, so the page does not flash:
+
+ReactAngularVue
+
+Copy Text
     
     
     const colorSchemeScript = `(() => {
@@ -179,9 +95,11 @@ If your app already switches dark mode with a `dark` class, there is nothing to 
       <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />
     </head>;
 
-## Colors for each mode#
+## Colors for each modeCopy Anchor Link
 
 Values at the top level of `theme` apply in light and in dark mode. Values in `dark` replace them in dark mode only:
+
+Copy Text
     
     
     theme: {
@@ -194,9 +112,11 @@ Values at the top level of `theme` apply in light and in dark mode. Values in `d
 
 So a brand accent goes at the top level once, and only the colors that differ in dark mode go in `dark`.
 
-## The map#
+## The mapCopy Anchor Link
 
 The `Map` component draws a light basemap, and a dark one in dark mode. Set your own [MapLibre style](https://maplibre.org/maplibre-style-spec/) for each mode:
+
+Copy Text
     
     
     theme: {
@@ -204,9 +124,11 @@ The `Map` component draws a light basemap, and a dark one in dark mode. Set your
       dark: { mapStyle: "https://tiles.example.com/dark.json" },
     },
 
-## Set variables in CSS#
+## Set variables in CSSCopy Anchor Link
 
 You can also set the variables in your stylesheet, on the `.a2ui-surface` element that wraps every surface:
+
+Copy Text
     
     
     .a2ui-surface {
@@ -217,6 +139,8 @@ A value in `theme` wins over the same variable in your CSS.
 
 Your accent, font, and dark colors now apply to every standard component, in the chat and on the page.
 
-### On this page
+How is this guide?
 
-What is this?The variablesDark modeColors for each modeThe mapSet variables in CSS
+GoodBad
+
+[Previous PageState and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)[Next PageTransports](https://docs.copilotkit.ai/generative-ui/components/transports)

@@ -2,134 +2,36 @@
 url: https://docs.copilotkit.ai/generative-ui/components/catalogs/
 title: Catalogs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:47.743295+00:00
+fetched_at: 2026-12-21T10:22:19.156843+00:00
 ---
 
 # Catalogs
 
 > Source: https://docs.copilotkit.ai/generative-ui/components/catalogs/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
-
-[Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)[Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)[Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)[State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)[Theming](https://docs.copilotkit.ai/generative-ui/components/theming)[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)[Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode)[Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)
-
-[A2UI](https://docs.copilotkit.ai/generative-ui/a2ui)
-
-[JSON Render](https://docs.copilotkit.ai/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Catalogs
-
-Generative UIDeclarativeComponents and surfaces
+Declarative/[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
 
 # Catalogs
 
 Declare the components the agent can render, with typed props, in one catalog.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 The agent cannot render a component it does not know about. It also needs to know the props of each one, or it guesses, and a guessed price or a wrong prop breaks the page.
 
-A **catalog** lists the components that the agent can use. For each component it holds the React component, a description, and a schema of its props. The agent gets the descriptions and the schemas. Your app gets typed props.
+A **catalog** lists the components that the agent can use. For each component it holds the component, a description, and a schema of its props. The agent gets the descriptions and the schemas. Your app gets typed props.
 
-## Create a catalog#
+## Create a catalogCopy Anchor Link
 
 Declare the catalog once, at module level, with `createGenerativeUI`:
 
+ReactAngularReact NativeVue
+
 app/catalog.tsx
+
+Copy Text
     
     
     import { z } from "zod";
@@ -175,28 +77,48 @@ app/catalog.tsx
     });
 
 Then give it to the provider:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: shopUI }}>
 
 The `id` names the catalog. Use a versioned id, for example `acme/shop@1`.
 
-## What a component can declare#
+## What a component can declareCopy Anchor Link
 
-  * `component`: the React component that renders.
+  * `component`: the component that renders.
   * `description`: what the component is and when to use it. The agent reads it, so be specific.
   * `props`: the schema of the props that the agent sets.
   * `slots`: props that hold child components. `"single"` takes one child, and `"multiple"` takes a list.
-  * A child reference inside the props schema: mark a prop with `child()` or `childList()` from `@copilotkit/react-core/v2/generative-ui`, anywhere in the schema, for example `tabs: z.array(z.object({ title: z.string(), child: child() }))`. The engine renders the referenced components and your component receives them as React nodes in place of the ids. This is how A2UI 1.0 marks references (`ComponentId`, `ChildList`); `slots` stays for the plain top-level case.
+  * A child reference inside the props schema: mark a prop with `child()` or `childList()` from `@copilotkit/react-core/v2/generative-ui` (in Angular, from `@copilotkit/angular/generative-ui`; on React Native, from `@copilotkit/react-native/generative-ui`; in Vue, from `@copilotkit/vue/v2/generative-ui`), anywhere in the schema, for example `tabs: z.array(z.object({ title: z.string(), child: child() }))`. The engine renders the referenced components and your component receives them in place of the ids, as React nodes, as Angular `GenerativeUIChildren` handles, or as Vue `VNode`s that you render with `<component :is>`. This is how A2UI 1.0 marks references (`ComponentId`, `ChildList`); `slots` stays for the plain top-level case. `child()` and `childList()` return zod 3 schemas, so write a schema that uses them with zod 3: a zod 4 `z.object` that holds one throws when the catalog module loads ("expected a Zod schema"). With zod `^3.25` installed, `import { z } from "zod"` is zod 3; with zod 4, import it from `"zod/v3"`. The React Native setup installs zod 3.
   * `events`, `bind`, and `writable`: actions, app state, and inputs. See [Connect app state and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions).
 
 
 
-Next to `id` and `component`, every component the agent writes may carry the A2UI 1.0 envelope: `catalogId` (must be the id of your UI), `metadata` (`{ "extensions": { ... } }`, kept for your own tooling) and `accessibility` (`label`, `description`, `live`, `hidden`; `label`, `description` and `hidden` may be bindings or function values). The engine resolves `accessibility` and keeps all three out of your props. `hidden` and `live` apply to every component: the engine wraps the component in an element with `aria-hidden` and `aria-live`. A `label` or a `description` needs an element with a role, so the standard components set them on their root or on their control. In your own component, call `useGenerativeUIAccessibility()` and spread the result on the root element. A component that must not be wrapped (a table row or cell) declares `accessibility: "self"` and applies the attributes itself.
+Next to `id` and `component`, each component that the agent writes can carry the A2UI 1.0 envelope:
 
-## Type your components#
+  * `catalogId`: the id of your UI. It must match.
+  * `metadata`: `{ "extensions": { ... } }`, kept for your own tools.
+  * `accessibility`: `label`, `description`, `live`, and `hidden`. `label`, `description`, and `hidden` can be bindings or function values.
+
+
+
+The engine resolves `accessibility` and keeps all three fields out of your props. `hidden` and `live` apply to every component: when the agent sends an `accessibility` envelope for a component, the engine wraps it in an element with `aria-hidden` and `aria-live`. A component sent without an envelope gets no wrapper. A `label` or a `description` needs an element with a role, so the standard components set them on their root or on their control.
+
+In your own component, call `useGenerativeUIAccessibility()` and spread the result on the root element, or bind the result of `injectGenerativeUIAccessibility()` to the host in Angular. In Vue, put `v-bind` with the result on the root element. A component that must not be wrapped (a table row or cell) declares `accessibility: "self"` and applies the attributes itself.
+
+On React Native, the wrapper is a real `View` that applies `hidden` and `live` (a live region is announced on Android only; on iOS, announce a change with `AccessibilityInfo.announceForAccessibility`). It never applies `label` or `description`: on iOS a label on a view that is not an accessibility element names nothing, and making the wrapper one would merge every control inside it. It cannot be made layout-transparent, and it becomes the flex item of the parent: a component sized or aligned against its parent (`flex` or `flexGrow` along the parent's main axis, `alignSelf` across it, or a percentage size) resolves against the wrapper instead, so it no longer fills the parent or lines up in it. That is why the `ProductCard` above has a fixed width. A component that needs that sizing declares `accessibility: "self"`, which removes the wrapper, and must then apply `hidden` and `live` itself: set `aria-hidden` and `aria-live` from `useGenerativeUIAccessibility()` on its root view (React Native 0.71+ reads them), or map them to `accessibilityElementsHidden`, `importantForAccessibility` and `accessibilityLiveRegion`. Spreading the whole result works on 0.71+, but it also passes `aria-description`, which React Native has no prop for and ignores. With or without the wrapper, a component that needs a name or a hint reads `aria-label` and `aria-description` from `useGenerativeUIAccessibility()` and sets them on a view of its own that is an accessibility element (`accessible`), for example as `accessibilityLabel` and `accessibilityHint`.
+
+## Type your componentsCopy Anchor Link
 
 `GenerativeUIComponentProps<typeof ui, "Name">` gives a component the exact props that the renderer passes. It reads them from the schema, so the component and the catalog cannot drift apart:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     function ProductCard(props: GenerativeUIComponentProps<typeof shopUI, "ProductCard">) {
@@ -204,28 +126,28 @@ Next to `id` and `component`, every component the agent writes may carry the A2U
       props.color; // type error: not a prop of ProductCard
     }
 
-## Pick a schema library#
+## Pick a schema libraryCopy Anchor Link
 
 `props` takes any [Standard Schema](https://standardschema.dev) of an object. The agent gets the props as JSON Schema, so the schema must be able to give one:
 
 zodValibot
+
+Copy Text
     
     
     import { z } from "zod";
     
     props: z.object({ name: z.string(), price: z.number() }),
-    
-    
-    import * as v from "valibot";
-    import { toStandardJsonSchema } from "@valibot/to-json-schema";
-    
-    props: toStandardJsonSchema(v.object({ name: v.string(), price: v.number() })),
 
-These work: zod 3, zod 4.2 or later, ArkType, and Valibot with `@valibot/to-json-schema`. The schema must validate synchronously, because props are checked while a surface renders.
+These work: zod 3.25 or later, zod 4.2 or later, ArkType, and Valibot with `@valibot/to-json-schema`. A schema that holds `child()` or `childList()` must be zod 3, as above. The schema must validate synchronously, because props are checked while a surface renders.
 
-## Combine catalogs#
+## Combine catalogsCopy Anchor Link
 
 `extends` merges other catalogs into yours. The result has the types of every component:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     import { createGenerativeUI, standardUI } from "@copilotkit/react-core/v2/generative-ui";
@@ -238,9 +160,15 @@ These work: zod 3, zod 4.2 or later, ArkType, and Valibot with `@valibot/to-json
 
 A name can come from one catalog only. Two components named `Card` throw an error when the app loads. To replace a standard component, use [overrides](https://docs.copilotkit.ai/generative-ui/components/standard-catalog#replace-a-component).
 
-## Export the catalog for other A2UI tools#
+## Export the catalog for other A2UI toolsCopy Anchor Link
+
+This section and the next are for catalog authors who use the catalog with other A2UI tools or with A2UI Express. To add components to your app, skip to What the agent sees.
 
 `exportA2UICatalog(ui)` writes your UI as an A2UI 1.0 catalog definition (the `catalog_definition.json` shape), for a validator, another renderer or a prompt builder:
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     import { exportA2UICatalog } from "@copilotkit/react-core/v2/generative-ui";
@@ -248,13 +176,41 @@ A name can come from one catalog only. Two components named `Card` throw an erro
     const catalog = exportA2UICatalog(appUI, { title: "Acme app" });
     fs.writeFileSync("acme-catalog.json", JSON.stringify(catalog, null, 2));
 
-Every component is an entry with `component` as a `const`, its model-set props, its events as `Action` references and its slots as `ComponentId` or `ChildList` references. A prop takes its literal schema, a `DataBinding` or a `FunctionCall`, because the renderer resolves dynamic values in any prop. Every function, built-in or declared, states `returnType` and `allowedCallers`; `calc` and `series` are listed like the others, so a reader without them knows what it cannot run.
+Each component in the export is an entry with:
 
-## Positional parameter order#
+  * `component` as a `const`.
+  * The props that the model sets. A prop takes its literal schema, a `DataBinding`, or a `FunctionCall`, because the renderer resolves dynamic values in any prop.
+  * Its events as `Action` references.
+  * Its slots as `ComponentId` or `ChildList` references.
+
+
+
+Every function states `returnType` and `allowedCallers`, built-in or declared. The export also lists `calc` and `series`. A tool that does not have these two functions can see that it cannot run them.
+
+### Who may call a functionCopy Anchor Link
+
+A function declaration can carry the A2UI 1.0 interface fields. `allowedCallers` is `"rendererOnly"` (event bindings and prop values), `"agentOnly"` (`callRendererFunction`) or `"rendererOrAgent"`. `requiresUserActivation: true` limits a function to a user gesture, like `openUrl`, which makes it `rendererOnly`. `returnType` names what the handler gives back, with the A2UI names (`"string"`, `"number"`, `"boolean"`, `"array"`, `"object"`, `"validationResult"`, `"any"`, `"void"`).
+
+Copy Text
+    
+    
+    functions: {
+      addToCart: { parameters: z.object({ productId: z.string() }), allowedCallers: "rendererOrAgent", returnType: "object" },
+      track: { parameters: z.object({ event: z.string() }), returnType: "void" },
+      reload: { parameters: z.object({}), allowedCallers: "agentOnly" },
+    },
+
+If you leave out `allowedCallers`, only the UI can call the function, as in A2UI 1.0. The manifest and the exported catalog always write the value out, so a 1.0 reader sees the same thing. An event cannot match an `"agentOnly"` function, and the built-in functions are value functions of the UI.
+
+In this version, the agent cannot call renderer functions, whatever `allowedCallers` says. The engine rejects a `callRendererFunction` operation, and the prompt does not mention it. A result goes back to the model as a developer message, and not every backend keeps that message where the model reads it in order. The declaration fields go into the catalog export.
+
+## Positional parameter orderCopy Anchor Link
 
 A2UI Express maps positional arguments using the order of properties in the catalog's JSON Schema. Its [schema-driven key mapping specification](https://a2ui.org/specification/proposals/express/a2ui_express/#schema-driven-key-mapping) defines that behavior. The choice of which parameters come first belongs to the catalog author.
 
 Declare `parameterOrder` to put a component's main content, children or actions first, across `props`, `slots` and `events`:
+
+Copy Text
     
     
     const ui = createGenerativeUI({
@@ -269,13 +225,25 @@ Declare `parameterOrder` to put a component's main content, children or actions 
       },
     });
 
-`exportA2UICatalog(ui)` emits `Panel.properties` in the order `component`, `title`, `children`, `color`. Express ignores the structural `component` discriminator, so the first positional argument is the title. `parameterOrder` is CopilotKit authoring/manifest metadata, **not an A2UI JSON Schema keyword** : the portable export applies it to the actual JSON property order.
+`exportA2UICatalog(ui)` emits `Panel.properties` in the order `component`, `title`, `children`, `color`. Express ignores the structural `component` discriminator, so the first positional argument is the title. The export does not contain a `parameterOrder` key. It writes the properties in that order.
 
-Names must be unique declared props, slots or events. An ordered component cannot declare canonical integer-index names (`"0"` through `"4294967294"`): JavaScript sorts those keys numerically before other keys regardless of the requested order. Unlisted names follow in their existing declaration order: props, then slots, then events. Bound props and matched events are omitted from the model-facing signature. Catalogs without `parameterOrder` retain their existing export order. `extends`, `omit` and React-component `overrides` preserve the declared convention.
+The rules for `parameterOrder`:
+
+  * Names must be unique declared props, slots, or events.
+  * An ordered component cannot declare integer names (`"0"` through `"4294967294"`). JavaScript sorts those keys numerically before other keys, whatever the requested order.
+  * Unlisted names follow in declaration order: props, then slots, then events.
+  * Bound props and matched events are left out of the signature that the model sees.
+  * `extends`, `omit`, and `overrides` keep the declared order.
+
+
+
+A catalog without `parameterOrder` keeps its export order.
 
 Treat positional order as an API contract. Changing it can change the meaning of existing Express programs; named arguments keep their meaning. Keep short prefixes stable and use named arguments for optional styling. Preserve property order when serializing or transforming a catalog for Express.
 
-## What the agent sees#
+The standard catalog puts content, children, labels, values, and common actions before presentation parameters. For example, its short prefixes are `Text(text?, children?)`, `Column(children?)`, `Button(label?, onClick?)`, `TextField(label?, value?)`, and `Chart(data?, xKey?, series?, chartType?)`. Other component-specific fields follow, then shared layout and typography fields. CopilotKit chose this order. A2UI does not prescribe these signatures.
+
+## What the agent seesCopy Anchor Link
 
 The agent gets each component with its description and the props that it can set. It does not see:
 
@@ -288,6 +256,8 @@ To see this list, open the **Catalog** tab of the Generative UI pane in Inspecto
 
 Next: start from the [standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog), then add your own components on top.
 
-### On this page
+How is this guide?
 
-What is this?Create a catalogWhat a component can declareType your componentsPick a schema libraryCombine catalogsExport the catalog for other A2UI toolsPositional parameter orderWhat the agent sees
+GoodBad
+
+[Previous PageSurfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)[Next PageStandard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)

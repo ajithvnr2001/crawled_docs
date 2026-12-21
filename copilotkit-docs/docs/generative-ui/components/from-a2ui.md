@@ -2,142 +2,90 @@
 url: https://docs.copilotkit.ai/generative-ui/components/from-a2ui/
 title: Adopt from A2UI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:47.584894+00:00
+fetched_at: 2026-12-21T10:22:19.294920+00:00
 ---
 
 # Adopt from A2UI
 
 > Source: https://docs.copilotkit.ai/generative-ui/components/from-a2ui/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
-
-[Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)[Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)[Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)[State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)[Theming](https://docs.copilotkit.ai/generative-ui/components/theming)[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)[Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode)[Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)
-
-[A2UI](https://docs.copilotkit.ai/generative-ui/a2ui)
-
-[JSON Render](https://docs.copilotkit.ai/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Adopt from A2UI
-
-Generative UIDeclarativeComponents and surfaces
+Declarative/[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
 
 # Adopt from A2UI
 
-Move an app from the a2ui renderer (A2UI v0.9) to components and surfaces (A2UI 1.0): the provider, the catalog, the operations, and what the agent receives.
+Move an app from the a2ui renderer to components and surfaces: the provider, the catalog, the operations, and what the agent receives.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## What is this?Copy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+The `a2ui` provider option and `@copilotkit/a2ui-renderer` render A2UI v0.9 by default, with explicit A2UI 1.0 support in React: you build a catalog with `createCatalog`, and the agent streams a fixed or a generated schema into it. Components and surfaces is a separate A2UI 1.0 engine. The idea is the same: the agent writes operations, and the browser renders your components. The engine adds typed catalogs, the [standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog), areas of the page as targets, two transports, dynamic values that compute in the browser, and functions the agent can call. This page maps one to the other.
 
-## What is this?#
+## Use 1.0 with the React a2ui rendererCopy Anchor Link
 
-The `a2ui` provider option and `@copilotkit/a2ui-renderer` render A2UI v0.9: you build a catalog with `createCatalog`, and the agent streams a fixed or a generated schema into it. Components and surfaces is the A2UI 1.0 engine. The idea is the same: the agent writes operations, and the browser renders your React components. The engine adds typed catalogs, the [standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog), areas of the page as targets, two transports, dynamic values that compute in the browser, and functions the agent can call. This page maps one to the other.
+You can keep the `a2ui` provider option and opt into the native 1.0 basic catalog:
 
-## Before and after#
+Copy Text
+    
+    
+    import { basicCatalogV1 } from "@copilotkit/a2ui-renderer";
+    
+    <CopilotKit runtimeUrl="/api/copilotkit" a2ui={{ catalog: basicCatalogV1 }}>
+      {/* Your app */}
+    </CopilotKit>
+
+For a custom catalog, choose its protocol explicitly and use the matching binding schemas:
+
+Copy Text
+    
+    
+    import { z } from "zod";
+    import {
+      createCatalog,
+      DynamicStringSchemaV1,
+    } from "@copilotkit/a2ui-renderer";
+    
+    const myCatalog = createCatalog(
+      { Greeting: { props: z.object({ name: DynamicStringSchemaV1 }) } },
+      { Greeting: ({ props }) => <p>Hello {props.name}</p> },
+      {
+        catalogId: "acme/greetings@1",
+        protocolVersion: "1.0",
+        includeBasicCatalog: true,
+      },
+    );
+
+The package also exports `DynamicNumberSchemaV1`, `DynamicBooleanSchemaV1`, `DynamicStringListSchemaV1`, `DataBindingSchemaV1`, `ChildListSchemaV1`, `ActionSchemaV1`, and `CheckRuleSchemaV1`. Bound values use `{ "@path": "/name" }` and function values use `{ "@call": "formatNumber", "args": { ... } }`. Repeating children keep the structural form `{ componentId: "row", path: "/items" }`. Omitting `protocolVersion` from `createCatalog` keeps the existing v0.9 behavior.
+
+Default basic-catalog cards using v0.9 and 1.0 can remain in the same chat history. Each surface keeps its original protocol; create a new surface to change versions. Retaining several historical custom catalogs is not automatic. After an app upgrades its generation catalog, updating an older card may need app-side handling: the renderer forwards its actions but does not switch the agent's catalog for that run.
+
+Your agent integration must also emit native 1.0 `a2ui_operations` through the `a2ui-surface` activity. Selecting this catalog does not upgrade backend packages or establish support in every adapter and streaming mode. This path continues to use the `a2ui` contract; migrating to the `render_ui` contract below is a separate choice.
+
+## Before and afterCopy Anchor Link
 
 The provider takes a UI instead of a catalog, and the runtime needs no A2UI option:
 
+The examples below start from a v0.9 catalog. If your React a2ui renderer already uses 1.0, its values already use the 1.0 binding syntax; the provider and catalog migration still applies.
+
+ReactAngularVue
+
 Before
+
+Copy Text
     
     
     <CopilotKit runtimeUrl="/api/copilotkit" a2ui={{ catalog: myCatalog }}>
 
 After
+
+Copy Text
     
     
     <CopilotKitProvider runtimeUrl="/api/copilotkit" generativeUI={{ ui: appUI }}>
 
 Runtime, before
+
+Copy Text
     
     
     const runtime = new CopilotRuntime({
@@ -146,19 +94,25 @@ Runtime, before
     });
 
 Runtime, after
+
+Copy Text
     
     
     // Nothing: a run that carries a catalog gets the render_ui tool and the guide.
     // To force or limit it: generativeUI: true, or generativeUI: { agents: ["shop"] }.
     const runtime = new CopilotRuntime({ agents });
 
-The chat renders surfaces on its own. For an area of the page, mount [`<GenerativeUISurface id="...">`](https://docs.copilotkit.ai/generative-ui/components/surfaces). For an agent that cannot call tools, use the [markdown transport](https://docs.copilotkit.ai/generative-ui/components/markdown-mode). The agent keeps writing A2UI operations; see Bindings and actions for what changed in them.
+The chat renders surfaces on its own. For an area of the page, mount [`<GenerativeUISurface id="...">`](https://docs.copilotkit.ai/generative-ui/components/surfaces), or `<copilot-generative-ui-surface>` in Angular. For an agent that cannot call tools, use the [markdown transport](https://docs.copilotkit.ai/generative-ui/components/markdown-mode). The agent keeps writing A2UI operations; see Bindings and actions for what changed in them.
 
-## Convert a custom catalog#
+## Convert a custom catalogCopy Anchor Link
 
 Before, a catalog was definitions plus renderers, and a bound prop had to be declared as a union with the binding object:
 
+ReactAngularVue
+
 Before
+
+Copy Text
     
     
     import { createCatalog, DynamicStringSchema } from "@copilotkit/a2ui-renderer";
@@ -175,9 +129,13 @@ Before
       includeBasicCatalog: true,
     });
 
-After, each component is one entry, with the React component, a description and plain prop types:
+After, each component is one entry, with the component, a description and plain prop types:
+
+ReactAngularVue
 
 After
+
+Copy Text
     
     
     import {
@@ -198,20 +156,25 @@ After
       },
     });
 
-What to change:
+What every app changes:
 
   * **Prop types are plain.** Drop `DynamicStringSchema` and the unions. Any prop takes a literal, a binding `{ "@path": "/x" }` or a function value `{ "@call": ... }`, and the engine resolves it before your component renders. A component never sees a binding object.
   * **Every component gets a`description`.** The agent reads it to pick components.
+  * **The catalog id** is `id`. A surface with no `catalogId` pins to it. The run also lists the ids of the catalogs in `extends`, so an operation or a component can name `copilotkit/standard@1` or the id of any other base. Any other `catalogId` is rejected.
+
+
+
+What to change if you use them:
+
   * **Children** are `slots` (`{ children: "multiple" }`, `{ child: "single" }`) or `child()` / `childList()` inside the props schema, for example `tabs: z.array(z.object({ title: z.string(), child: child() }))`. See [Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs).
   * **The basic catalog** is `extends: [standardUI]`. Drop components with `standardUI.omit([...])` and replace one with `overrides`; see [the standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog#replace-a-component).
-  * **The catalog id** is `id`. A surface with no `catalogId` pins to it. The run also lists the ids of the catalogs in `extends`, so an operation or a component can name `copilotkit/standard@1` or the id of any other base. Any other `catalogId` is rejected.
-  * **Actions and app state** become `functions` with `useGenerativeUIFunction`, and `state` with `useGenerativeUIState`; see [Connect app state and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions).
+  * **Actions and app state** become `functions` with `useGenerativeUIFunction`, and `state` with `useGenerativeUIState`; in Angular, `registerGenerativeUIFunction` and `connectGenerativeUIState`. See [Connect app state and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions).
 
 
 
-Your renderers stay as they are, apart from the props they read: a bound prop arrives resolved, and a slot or a child reference arrives as a React node.
+Your renderers stay as they are, apart from the props they read: a bound prop arrives resolved, and a slot or a child reference arrives as a React node, or as a `GenerativeUIChildren` handle in Angular. In Vue, a slot arrives as a named slot, and a child reference as a `VNode`.
 
-## Bindings and actions#
+## Bindings and actionsCopy Anchor Link
 
 The engine takes A2UI 1.0 operations only. A v0.9 shape is rejected with a reason that names the 1.0 form, and the agent sees the reason in the next run.
 
@@ -223,17 +186,17 @@ A literal only| A literal, `{ "@path" }` or `{ "@call": "formatCurrency", "args"
 `"action": { "name": "buy", "context": { ... } }`| `"onClick": { "event": { "name": "buy", "userMessage": "Buy it", "context": { ... } } }` or `{ "functionCall": { "@call": "addToCart", "args": { ... } } }`  
 `"children": ["a", "b"]`| The same, or a template `{ "componentId": "row", "path": "/items" }` with `{ "@call": "@index" }` inside  
 Validation in the agent| `"checks": [{ "condition": { "@call": "email", "args": { ... } }, "message": "..." }]`  
-An agent tool call per function| Not in this version: the agent cannot call renderer functions; see [Who may call a function](https://docs.copilotkit.ai/generative-ui/components/state-and-actions#who-may-call-a-function)  
+An agent tool call per function| Not in this version: the agent cannot call renderer functions; see [Who may call a function](https://docs.copilotkit.ai/generative-ui/components/catalogs#who-may-call-a-function)  
   
-A2UI 1.0 has no arithmetic. CopilotKit adds `calc` and `series` as catalog functions, listed like the others, so a renderer without them rejects the call rather than misrendering. See [Compute values in the browser](https://docs.copilotkit.ai/generative-ui/components/state-and-actions#compute-values-in-the-browser).
+A2UI 1.0 has no arithmetic. CopilotKit adds `calc` and `series` as catalog functions, listed like the others. Another A2UI client that does not have them rejects the call. It does not render a wrong value. See [Compute values in the browser](https://docs.copilotkit.ai/generative-ui/components/state-and-actions#compute-values-in-the-browser).
 
-## What the agent receives#
+## What the agent receivesCopy Anchor Link
 
-A click on an `{ "event" }` action becomes a visible user message: the `userMessage`, then the context as lines. The run also carries the structured A2UI action message (`name`, `surfaceId`, `sourceComponentId`, `timestamp`, `userMessage`, `context`) in `forwardedProps.copilotkit.ui.metadata.extensions.copilotkit_action`; `envelopeToManifest` from `@copilotkit/shared` gives it back as `action`. A second click while the agent runs is dropped, so a double click does not start two runs.
+A click on an `{ "event" }` action becomes a visible user message: the `userMessage`, then the context as lines. The run also carries the A2UI action message. It has `name`, `surfaceId`, `sourceComponentId`, `timestamp`, `userMessage`, and `context`. It is in `forwardedProps.copilotkit.ui.metadata.extensions.copilotkit_action`. To read it, call `envelopeToManifest` from `@copilotkit/shared` and use `action`. A second click while the agent runs is dropped, so a double click does not start two runs.
 
-The agent cannot call renderer functions in this version: a `callRendererFunction` operation is rejected with a reason, and the prompts do not mention it. See [Who may call a function](https://docs.copilotkit.ai/generative-ui/components/state-and-actions#who-may-call-a-function).
+The agent cannot call renderer functions in this version: a `callRendererFunction` operation is rejected with a reason, and the prompts do not mention it. See [Who may call a function](https://docs.copilotkit.ai/generative-ui/components/catalogs#who-may-call-a-function).
 
-## What changes in markdown mode#
+## What changes in markdown modeCopy Anchor Link
 
 In the tool transport, the browser renders what the agent wrote. In the markdown transport, the chat is a transcript, so the engine reshapes the surface of a fence before it renders:
 
@@ -245,11 +208,7 @@ In the tool transport, the browser renders what the agent wrote. In the markdown
 
 See [Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode).
 
-## Map and route#
-
-`Map` takes `markers` (a list, or a binding to one), `selected` (writable: bind it to read the user's choice), `zoom`, `center` and `route: true`, which draws a line through the markers in order. It needs `npm install maplibre-gl`; without the package it shows the places as a list.
-
-## Support matrix#
+## Support matrixCopy Anchor Link
 
 The integration is experimental and implements A2UI 1.0 as of spec revision [`cbaa5ee`](https://github.com/a2ui-project/a2ui/tree/cbaa5ee62c737b50d0695c1e5794d0f648b61dca/specification/v1_0) (October 2026); upstream still calls 1.0 a candidate on [a2ui.org](https://a2ui.org/), so this table can change. This table is the supported scope. A 1.0 catalog and a complete 1.0 runtime are different claims: the catalog export is conforming, the runtime covers the rows marked Yes and nothing more.
 
@@ -271,6 +230,8 @@ Several catalogs in one surface| Partly: one UI per provider, and `supportedCata
 v0.9 operations and `{ "path" }` bindings| No; rejected with a reason that names the 1.0 form  
 Agent tools built with `@ag-ui/a2ui-toolkit` 0.0.5| No: the toolkit writes v0.9 operations. Use the `render_ui` tool that the runtime adds  
   
-### On this page
+How is this guide?
 
-What is this?Before and afterConvert a custom catalogBindings and actionsWhat the agent receivesWhat changes in markdown modeMap and routeSupport matrix
+GoodBad
+
+[Previous PageMarkdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode)[Next PageA2UI](https://docs.copilotkit.ai/generative-ui/a2ui)

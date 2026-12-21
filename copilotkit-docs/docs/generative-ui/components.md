@@ -2,132 +2,30 @@
 url: https://docs.copilotkit.ai/generative-ui/components/
 title: Components and surfaces
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:47.464057+00:00
+fetched_at: 2026-12-21T10:22:19.339205+00:00
 ---
 
 # Components and surfaces
 
 > Source: https://docs.copilotkit.ai/generative-ui/components/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
 Declarative
-
-[Components and surfaces](https://docs.copilotkit.ai/generative-ui/components)
-
-[Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)[Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)[Standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog)[State and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions)[Theming](https://docs.copilotkit.ai/generative-ui/components/theming)[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)[Markdown mode](https://docs.copilotkit.ai/generative-ui/components/markdown-mode)[Adopt from A2UI](https://docs.copilotkit.ai/generative-ui/components/from-a2ui)
-
-[A2UI](https://docs.copilotkit.ai/generative-ui/a2ui)
-
-[JSON Render](https://docs.copilotkit.ai/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Components and surfaces
-
-Generative UIDeclarativeComponents and surfaces
 
 # Components and surfaces
 
-Let your agent render your React components, in the chat and in areas of your page.
+Let your agent render your own components, in the chat and in areas of your page.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 Experimental
 
-Components and surfaces implements [A2UI 1.0](https://a2ui.org) as of spec revision [`cbaa5ee`](https://github.com/a2ui-project/a2ui/tree/cbaa5ee62c737b50d0695c1e5794d0f648b61dca/specification/v1_0) (October 2026). Upstream still calls 1.0 a candidate, and the API of this feature can change. What the [support matrix](https://docs.copilotkit.ai/generative-ui/components/from-a2ui#support-matrix) lists is the supported scope; anything it does not list is not supported, rather than partly supported.
+Components and surfaces implements [A2UI 1.0](https://a2ui.org) as of spec revision [`cbaa5ee`](https://github.com/a2ui-project/a2ui/tree/cbaa5ee62c737b50d0695c1e5794d0f648b61dca/specification/v1_0) (October 2026). Upstream still calls 1.0 a candidate, and the API of this feature can change. The [support matrix](https://docs.copilotkit.ai/generative-ui/components/from-a2ui#support-matrix) lists what is supported. Anything that it does not list is not supported.
 
-## What is this?#
+## What is this?Copy Anchor Link
 
 A text answer is often the wrong answer. "Compare these three plans" wants a table. "Show me cheap running shoes" wants product cards, and maybe in the product row of your page, not in the chat.
 
-With components and surfaces, the agent renders real React components while it answers:
+With components and surfaces, the agent renders real React, Angular, React Native or Vue components while it answers:
 
   * **In the chat** , inside its reply.
   * **In areas of your page** , outside the chat. Asking the chat changes the page.
@@ -136,13 +34,17 @@ With components and surfaces, the agent renders real React components while it a
 
 You decide what the agent can render. The agent decides what to show and fills in the values. Users can type into the UI, press its buttons, and ask follow-up questions about it.
 
-## Try it#
+## Try itCopy Anchor Link
 
-These steps add generative UI to a Next.js app, with an OpenAI model through TanStack AI.
+These steps add generative UI to a Next.js, Angular, React Native or Vue app, with an OpenAI model through TanStack AI.
 
-Already have CopilotKit running? Do step 3 only. Your runtime needs no change: when the provider sends a catalog, the runtime gives that run a `render_ui` tool and a short guide. Your agent must pass the run's tools and context to its model, as in step 2. For a LangGraph Python agent, add `CopilotKitMiddleware`.
+Already have CopilotKit running? Do step 3 only. Your runtime needs no change: when the provider sends a catalog with at least one component, the runtime gives that run a `render_ui` tool and a short guide. Your agent must pass the run's tools and context to its model, as in step 2. For a LangChain Python agent, add `CopilotKitMiddleware`.
 
-### Install the packages#
+### Install the packagesCopy Anchor Link
+
+ReactAngularReact NativeVue
+
+Copy Text
     
     
     npm install @copilotkit/react-core @copilotkit/runtime @tanstack/ai @tanstack/ai-openai
@@ -150,15 +52,21 @@ Already have CopilotKit running? Do step 3 only. Your runtime needs no change: w
 Put your OpenAI key in `.env.local`:
 
 .env.local
+
+Copy Text
     
     
     OPENAI_API_KEY=sk-...
 
-### Add the runtime and an agent#
+### Add the runtime and an agentCopy Anchor Link
 
 The agent is a built-in agent in factory mode: you call the model yourself with [TanStack AI](https://tanstack.com/ai).
 
+ReactAngularReact NativeVue
+
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import { chat } from "@tanstack/ai";
@@ -176,7 +84,7 @@ app/api/copilotkit/[[...slug]]/route.ts
       factory: ({ input, abortController }) => {
         const { messages, systemPrompts, tools } = convertInputToTanStackAI(input);
         return chat({
-          adapter: openaiText("gpt-5.5"),
+          adapter: openaiText("gpt-6-luna"),
           messages,
           systemPrompts: [
             "You are a helpful assistant. When a visual answer helps, render it with generative UI.",
@@ -207,11 +115,15 @@ Pass on both values from `convertInputToTanStackAI`:
 
 Add your own tools and prompts next to them. Do not replace them.
 
-### Turn on generative UI#
+### Turn on generative UICopy Anchor Link
 
-Give the provider the standard catalog. It has 69 ready-made components: layout, text, inputs, tables, charts, maps, and more.
+Give the provider the standard catalog. It has 69 ready-made components: layout, text, inputs, tables, charts, maps, and more. On React Native, you give it a catalog of your own native components.
+
+ReactAngularReact NativeVue
 
 app/providers.tsx
+
+Copy Text
     
     
     "use client";
@@ -227,9 +139,11 @@ app/providers.tsx
       );
     }
 
-The catalog holds React components, so the provider must be created in a client component. Wrap your layout in it, so every page shares one provider, and put a chat on a page:
+The catalog holds React components, so the provider must be created in a client component. Wrap your layout in it, so every page shares one provider. Then put a chat on a page:
 
 app/layout.tsx
+
+Copy Text
     
     
     import { Providers } from "./providers";
@@ -245,6 +159,8 @@ app/layout.tsx
     }
 
 app/page.tsx
+
+Copy Text
     
     
     "use client";
@@ -254,16 +170,18 @@ app/page.tsx
       return <CopilotChat />;
     }
 
-### Ask for something visual#
+### Ask for something visualCopy Anchor Link
 
-Run `npm run dev`, open the page, and send:
+Run `npm run dev` (for Angular, `ng serve` and `npx tsx server.ts`; for Vue, also `npx tsx server.ts`; for React Native, `npx tsx server.ts` and `npx react-native run-ios` or `run-android`), open the page (on React Native, the app), and send:
+
+Copy Text
     
     
     Compare the Starter, Team, and Enterprise plans in a table
 
-The table fills in while the agent writes it. It is a real component, so a follow-up such as "add a column for support" changes it in place.
+The table fills in while the agent writes it. It is a real component, so a follow-up such as "add a column for support" changes it in place. On React Native, the plans arrive as a `PlanList` of `PlanCard`s, the components of your catalog.
 
-That is a working setup. The agent now renders standard components in the chat.
+That is a working setup. The agent now renders standard components in the chat, or, on React Native, your own components in your message list.
 
 See this in Inspector
 
@@ -271,29 +189,31 @@ Open Inspector on localhost. Go to **Inspect** , then **Generative UI**. You see
 
 More detail: [Inspector](https://docs.copilotkit.ai/inspector).
 
-## When something does not render#
+## When something does not renderCopy Anchor Link
 
 The agent answered, but the UI did not show, or it shows the wrong thing. Open Inspector, go to **Generative UI** , and open the tab for what you see:
 
 What you see| Open| What to look for  
 ---|---|---  
-The pane says "No generative UI"| Nothing to open| The provider has no `generativeUI` config. Pass `generativeUI={{ ui }}` to `CopilotKitProvider`.  
+The pane says "No generative UI"| Nothing to open| The provider has no `generativeUI` config. Pass `generativeUI={{ ui }}` to `CopilotKitProvider`, or add `provideGenerativeUI({ ui })` to the root providers in Angular. In Vue, bind `:generativeUI="{ ui }"` in camelCase.  
 The surface stays empty, or shows its fallback| **Surfaces**|  Find the surface and open its card. **Rejected operations** gives the reason for each dropped operation, for example an unknown component.  
 A component shows wrong or missing values| **Surfaces**|  The component tree shows each rendered component with the props that the agent sent.  
 The agent never uses a component or a function| **Catalog**|  Search for its name. A component that is not in the list is not sent to the model. A function with no mounted handler gets a warning.  
 You want to see what the model got| **Prompt**|  The envelope and the `render_ui` guide of the last run, and of the next run.  
   
-## Learn the ideas#
+Inspector runs in the browser, so it has no React Native version. On React Native, pass `errorBoundary={{ onError }}` to `GenerativeUIProvider`: it reports render failures, invalid props, failed events, failed functions that a component called and operations that the app rejected, with the surface. Operations that the runtime rejected never reach `onError`. They reach the `rejected` and `error` props of the `Wrapper` (with the ones that the app rejected): the `Wrapper` of `GenerativeUIActivity` for a chat surface, and the `Wrapper` of `GenerativeUISurface` for a surface in a named area. Both default wrappers show a short error line. The exception is a rejected `createSurface`. A named area then keeps its fallback and renders no `Wrapper`; when the app rejected it, `onError` gets it and `<GenerativeUIActivity target="<id>">` shows it. When the runtime rejected it, no activity message is sent for it, so only the model learns of it, in the result of its `render_ui` call, and nothing on the device shows it. The one exception is a `createSurface` with the id of a live surface: the runtime adds that rejection to the live surface, whose `Wrapper` shows it. See [Errors on the device](https://docs.copilotkit.ai/react-native#errors-on-the-device).
+
+## Learn the ideasCopy Anchor Link
 
 Three ideas carry the whole feature:
 
   * **[Surfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)** : a place where generated UI renders. The chat is one. Any area of your page can be one.
   * **[Catalogs](https://docs.copilotkit.ai/generative-ui/components/catalogs)** : the components that the agent can use, with their props. Use the standard one, or add your own.
-  * **[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)** : how the UI reaches the browser. The agent calls a tool, or it writes the UI in its markdown reply.
+  * **[Transports](https://docs.copilotkit.ai/generative-ui/components/transports)** : how the UI reaches the app. The agent calls a tool, or it writes the UI in its markdown reply.
 
 
 
-## Build with it#
+## Build with itCopy Anchor Link
 
   * [Use the standard catalog](https://docs.copilotkit.ai/generative-ui/components/standard-catalog): what is in it, and how to drop or replace components.
   * [Connect app state and actions](https://docs.copilotkit.ai/generative-ui/components/state-and-actions): show live app data, run your code on a click, and keep what users type.
@@ -303,10 +223,12 @@ Three ideas carry the whole feature:
 
 
 
-## See it in an app#
+## See it in an appCopy Anchor Link
 
 [`examples/v2/generative-ui-shop`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/v2/generative-ui-shop) is a shop where the chat changes the page. Ask for "top rated" products, and the featured row on the home page swaps to what the agent picked.
 
-### On this page
+How is this guide?
 
-What is this?Try itWhen something does not renderLearn the ideasBuild with itSee it in an app
+GoodBad
+
+[Previous PageTool Call Rendering](https://docs.copilotkit.ai/generative-ui/tool-rendering)[Next PageSurfaces](https://docs.copilotkit.ai/generative-ui/components/surfaces)

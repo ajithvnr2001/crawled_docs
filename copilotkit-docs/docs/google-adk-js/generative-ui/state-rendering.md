@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:03.812530+00:00
+fetched_at: 2026-12-21T10:22:16.069302+00:00
 ---
 
 # State Rendering
