@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:17.185827+00:00
+fetched_at: 2026-12-21T17:00:50.357900+00:00
 ---
 
 # Core - Fish Audio
@@ -66,6 +66,7 @@ Back to top
   * BaseClientWrapper Objects
     * url
     * get_headers
+    * Only
   * ClientWrapper Objects
     * request
     * send
@@ -207,7 +208,7 @@ Request-level options for API calls.
 Options that can be provided on a per-request basis to override client defaults. Every call that takes `request_options` also takes them as a plain dict with the same names, such as `request_options={"timeout": 30}`. The ElevenLabs Python SDK names three of the options differently. They are accepted here too, as arguments and as dict keys, with the same effect: `timeout_in_seconds` for `timeout`, `additional_query_parameters` for `additional_query_params` and `additional_body_parameters` for `additional_body_params`. Both names of one option together raise ValueError, also when one is None; a dict key that is neither name of an option (such as ElevenLabs’ `chunk_size`) raises TypeError. **Attributes** :
 
   * `timeout` \- Override the client’s default timeout (in seconds). It limits each wait of an attempt (to connect, to send, for the next bytes of the response), not the whole call
-  * `max_retries` \- How many times to send the request again after a failed connection, a 408, a 429 or a 5xx. Only calls that are safe to repeat use it: the reads of `client.agents`, its outbound call and campaign create (each with an idempotency key), `account.get_package`, `account.get_credits`, `voices.list`, `voices.get` and `client.request` with GET. The outbound call and campaign create are also sent again on a 409 whose reason is `idempotency_key_conflict`. For all of these it defaults to 2. Every other call is sent once, whatever this says; to retry one, catch the error and call again, or pass the client an `httpx_client` whose transport retries, for example `FishAudio(httpx_client=httpx.Client(timeout=240.0, transport=httpx.HTTPTransport(retries=3)))`; with `AsyncFishAudio` use `httpx.AsyncClient` and `httpx.AsyncHTTPTransport`. A client you pass in keeps its own timeout, which is 5 seconds if you set none. httpx retries only failed connection attempts, not error responses.
+  * `max_retries` \- How many times to send the request again after a failed connection, a 408, a 429 or a 5xx. Only calls that are safe to repeat use it: the reads of `client.agents`, its outbound call and campaign create (each with an idempotency key), `account.get_package`, `account.get_credits`, `account.get_billing_usage`, `voices.list`, `voices.get` and `client.request` with GET. The outbound call and campaign create are also sent again on a 409 whose reason is `idempotency_key_conflict`. For all of these it defaults to 2. Every other call is sent once, whatever this says; to retry one, catch the error and call again, or pass the client an `httpx_client` whose transport retries, for example `FishAudio(httpx_client=httpx.Client(timeout=240.0, transport=httpx.HTTPTransport(retries=3)))`; with `AsyncFishAudio` use `httpx.AsyncClient` and `httpx.AsyncHTTPTransport`. A client you pass in keeps its own timeout, which is 5 seconds if you set none. httpx retries only failed connection attempts, not error responses.
   * `additional_headers` \- Additional headers to include in the request
   * `additional_query_params` \- Additional query parameters to include. They replace a parameter of the call with the same name
   * `additional_body_params` \- Additional top-level fields of the JSON, form or MessagePack body, such as one this version of the SDK does not have yet. They replace a field of the call with the same name. On the MessagePack calls (`tts.convert`, `tts.stream`, `tts.convert_with_timestamps`, `tts.stream_with_timestamps` and `asr.transcribe`), TTS `references` are encoded as the `references` argument is, so audio stays binary; an ASR field is bytes or a binary file (sent as binary), or a str, int, float or bool. A value that cannot be sent raises TypeError before the request, naming the field. A GET takes none: it raises TypeError
@@ -569,6 +570,10 @@ Base wrapper with shared logic for sync/async clients.
 
 Build headers including authentication and user agent. A name in `additional_headers` replaces the SDK’s header of that name whatever its case, so the two are never sent side by side. The exception is `User-Agent`: one in `additional_headers` (any casing), or else one set on a user-supplied httpx client, is appended to the SDK’s own. `Authorization` and `User-Agent` are each sent once: given in two spellings, the last one given is used.
 
+#### Only
+
+The fields one method of a shared endpoint may send, for `send(only=...)`: `require`, the fields it must send, not blank, and `refuse`, those of the endpoint’s other method, which its signature already leaves out. A method with `only` sends no file.
+
 ## ClientWrapper Objects
     
     
@@ -623,7 +628,8 @@ Make an HTTP request with error handling. **Arguments** :
              timeout: Optional[float] = None,
              request_options: Optional[RequestOptionsLike] = None,
              stream: bool = False,
-             lost: Optional[Lost] = None) -> httpx.Response
+             lost: Optional[Lost] = None,
+             only: Optional[Only] = None) -> httpx.Response
     
 
 Send one operation of the API, again if `retry` allows it. **Arguments** :
@@ -645,6 +651,7 @@ Send one operation of the API, again if `retry` allows it. **Arguments** :
   * `request_options` \- Request-level overrides
   * `stream` \- Return once the response headers arrive and leave the body for `iter_body` to read, which closes the response. An error status still reads its body and raises here, so `retry` resends it as without `stream`. Once a 2xx has arrived, `send` has returned: a break while the body is read raises from `iter_body` and is never sent again
   * `lost` \- Internal SDK override for connection error advice when a write may have reached the API. `None` selects the tag by HTTP method and path template. For `agents.calls.create()`, the message says to reuse your own idempotency key within 24 hours. If the SDK generated the key for that call, or the write is unknown, it says to check before retrying. Other writes keep their tag’s advice regardless of the key.
+  * `only` \- For one method of a shared endpoint (`Only`): its own fields are checked before any attempt; additional body fields are not
 
 **Raises** :
 
@@ -738,7 +745,8 @@ Make an async HTTP request with error handling. **Arguments** :
                    timeout: Optional[float] = None,
                    request_options: Optional[RequestOptionsLike] = None,
                    stream: bool = False,
-                   lost: Optional[Lost] = None) -> httpx.Response
+                   lost: Optional[Lost] = None,
+                   only: Optional[Only] = None) -> httpx.Response
     
 
 Send one operation of the API, again if `retry` allows it. **Arguments** :
@@ -760,6 +768,7 @@ Send one operation of the API, again if `retry` allows it. **Arguments** :
   * `request_options` \- Request-level overrides
   * `stream` \- Return once the response headers arrive and leave the body for `aiter_body` to read, which closes the response. An error status still reads its body and raises here, so `retry` resends it as without `stream`. Once a 2xx has arrived, `send` has returned: a break while the body is read raises from `aiter_body` and is never sent again
   * `lost` \- Internal SDK override for connection error advice when a write may have reached the API. `None` selects the tag by HTTP method and path template. For `agents.calls.create()`, the message says to reuse your own idempotency key within 24 hours. If the SDK generated the key for that call, or the write is unknown, it says to check before retrying. Other writes keep their tag’s advice regardless of the key.
+  * `only` \- For one method of a shared endpoint (`Only`): its own fields are checked before any attempt; additional body fields are not
 
 **Raises** :
 

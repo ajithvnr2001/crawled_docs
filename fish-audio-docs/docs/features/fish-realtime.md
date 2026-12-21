@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:27.038643+00:00
+fetched_at: 2026-12-21T17:00:58.512270+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -13,11 +13,12 @@ fetched_at: 2026-12-18T14:10:27.038643+00:00
 
 Back to top
 
-  * Choosing the right voice product
+  * First call
   * Capabilities
   * Architecture
   * Pricing
-  * Next steps
+  * Other ways to build a voice agent
+  * More
 
 
 
@@ -27,13 +28,128 @@ Core Features
 
 Copy pageCopy page
 
-Run a full-duplex speech-to-speech voice agent with Realtime1-Mini over one WebSocket using the OpenAI Realtime API protocol.
+Realtime1-Mini is an AI model that listens and speaks at once, voice to voice (full-duplex speech-to-speech). Use it two ways with the OpenAI SDKs.
 
 Copy pageCopy page
 
-**Fish Realtime** runs **Realtime1-Mini** (`realtime-1-mini`), a full-duplex speech-to-speech voice agent, over a single WebSocket. You stream the caller’s audio in; the model hears the caller directly without a separate speech-to-text step, decides when to speak or yield on interruption, responds in a Fish Audio voice, and invokes the function tools you define. To see benchmark results and try live demo calls, visit the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/), or read the [launch announcement](https://fish.audio/blog/fish-audio-realtime1-mini/).
+Compare| Realtime API Like a phone call: the line stays open, and the caller can talk over the agent| Chat Completions Like trading voice messages: your app sends what the caller said, one reply comes back  
+---|---|---  
+Use it when| Your app streams the live call to the model| Your voice agent tool already decides turns: LiveKit Agents, Pipecat, Vapi, Retell  
+Who decides the caller has finished turn detection| The model (by default); the caller can interrupt| You or your voice agent tool  
+Who remembers the conversation| Fish Audio, during the call| You: resend the conversation each request  
+Audio| Both directions at once| A recording of the caller in; speech or text back  
+Connection for developers| One WebSocket, open for the whole call `wss://api.fish.audio/v1/realtime?model=realtime-1-mini`| One HTTP request per reply `POST /v1/chat/completions`  
+Price| $1.20 per hour connected| By usage (tokens of text and audio), about $1.20 per hour of a typical multi-turn call  
+Start| [Quickstart →](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#quickstart)| [Quickstart →](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions#quickstart)  
+  
+Fish Audio does it You do it
 
-## Choosing the right voice product
+## First call
+
+`pip install "openai[realtime]>=3.25"`, set `FISH_API_KEY`, and run one:
+
+  * Realtime API
+
+  * Chat Completions
+
+
+
+    
+    
+    import asyncio
+    import base64
+    import os
+    
+    from openai import AsyncOpenAI
+    
+    
+    async def main():
+        client = AsyncOpenAI(
+            api_key=os.environ["FISH_API_KEY"],
+            base_url="https://api.fish.audio/v1",
+        )
+        async with client.realtime.connect(model="realtime-1-mini") as conn:
+            await conn.session.update(
+                session={
+                    "type": "realtime",
+                    "instructions": "Greet the caller in one short sentence.",
+                }
+            )
+            await conn.response.create()  # the agent speaks first
+            with open("reply.pcm", "wb") as reply:  # 16-bit PCM, mono, 24 kHz
+                async for event in conn:
+                    if event.type == "response.output_audio.delta":
+                        reply.write(base64.b64decode(event.delta))
+                    elif event.type == "response.output_audio_transcript.delta":
+                        print(event.delta, end="", flush=True)
+                    elif event.type == "error":
+                        raise SystemExit(event.error.message)
+                    elif event.type == "response.done":
+                        if event.response.status != "completed":
+                            raise SystemExit(event.response.status)
+                        break
+                else:
+                    raise SystemExit("closed before the response completed")
+    
+    
+    asyncio.run(main())
+    
+    
+    
+    import base64
+    import os
+    
+    from openai import OpenAI
+    
+    client = OpenAI(
+        api_key=os.environ["FISH_API_KEY"],
+        base_url="https://api.fish.audio/v1",
+    )
+    completion = client.chat.completions.create(
+        model="realtime-1-mini",
+        modalities=["text", "audio"],
+        # A Fish Audio voice ID, or an OpenAI voice name for the default voice
+        audio={"voice": "alloy", "format": "wav"},
+        messages=[{"role": "user", "content": "Greet me in one short sentence."}],
+    )
+    audio = completion.choices[0].message.audio
+    print(audio.transcript)
+    with open("reply.wav", "wb") as f:
+        f.write(base64.b64decode(audio.data))
+    
+
+## Capabilities
+
+Capability| Realtime API| Chat Completions  
+---|---|---  
+Direct audio understanding| Caller audio goes straight to the model; no transcription step.  
+Turn detection and barge-in| Hears when the caller is done, lets them talk over the agent (barge-in), ignores “mm-hm” (backchannels). Manual: `turn_detection: null`.| —  
+Custom Fish Audio voices (32-hex ID, cloned and designed included)| In `session.update`| In `audio.voice`, required; an OpenAI voice name plays the default voice  
+Function calling (JSON-schema tools)| In `session.update`; reply with `function_call_output`. Forced `tool_choice` acts as `"auto"`.| Standard `tools`; reply with a `tool` message next request. Forced `tool_choice`: `400`.  
+Protocol| OpenAI Realtime GA event names; existing clients need minimal changes| OpenAI Chat Completions; some parameters [refused or ignored](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions#request-parameters)  
+Audio in| Raw PCM16, 8–48 kHz; phone-line G.711 μ-law / A-law, 8 kHz| WAV files, 8–192 kHz; 0.1 s minimum per clip, 300 s per request  
+Output| Speech and transcript, or text only (`output_modalities: ["text"]`); optional caller transcript (`audio.input.transcription`)| Text (default), or text and 24 kHz speech (`modalities: ["text", "audio"]`): `pcm16` streamed, `wav` whole  
+Limits| 240 KiB per server event; tool results within 120 s| 32 MiB body; ~65,000-token context; 8,192 completion tokens; 300 s timeout  
+Concurrency| One [concurrency slot](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits) per open connection or in-flight request  
+Authentication| Server: `Authorization: Bearer YOUR_FISH_API_KEY`; [scoped keys](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes) need `realtime:write`, Classic keys include it. Browser or mobile: a short-lived `ek-fish-` [ephemeral token](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens) (a temporary key), never your API key.  
+  
+## Architecture
+
+  * Realtime API
+
+  * Chat Completions
+
+
+
+
+## Pricing
+
+  * **Realtime API** : $0.00033333 per second from `session.created` to close, rounded up to a whole second once per session; connections that fail before `session.created` are free.
+  * **Chat Completions** , [per 1M tokens](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions#pricing): $1.00 uncached text input, $0.15 cached input (earlier turns sent again), $8.00 uncached audio input, $3.00 text output including reasoning, $20.00 audio output.
+
+
+
+## Other ways to build a voice agent
 
 Option| Listen| Think| Speak| Phone and hosting  
 ---|---|---|---|---  
@@ -46,50 +162,15 @@ No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overv
 
 If you only need OpenAI-compatible text to speech and speech to text without a conversational agent or turn detection, see the [OpenAI-compatible Realtime endpoint](https://docs.fish.audio/developer-guide/compat/realtime-protocol) (`/compat/v1/realtime`).
 
-## Capabilities
-
-Capability| How it works  
----|---  
-Direct audio understanding| The model processes caller audio directly—no intermediate transcription step is required between the caller and the model.  
-Turn detection and barge-in| The model decides when the caller has finished, when they interrupt, and which short acknowledgements (such as “mm-hm”) are not interruptions. You can also switch to manual turn commits (`turn_detection: null`).  
-Custom Fish Audio voices| Select any 32-hex Fish Audio voice reference ID in `session.update`, including cloned and designed voices.  
-Function calling| Declare JSON-schema function tools in `session.update`. Fish Realtime emits tool call events; your backend executes the tools and returns `function_call_output`.  
-OpenAI Realtime GA protocol| Uses OpenAI Realtime GA event names (`session.update`, `input_audio_buffer.append`, `response.output_audio.delta`, and so on) so existing Realtime clients require minimal changes.  
-Flexible audio and text modes| Supports PCM16 (8–48 kHz), G.711 μ-law / A-law (8 kHz), optional asynchronous caller transcription (`audio.input.transcription`), and text-only output (`output_modalities: ["text"]`).  
-  
-## Architecture
-
-Open one WebSocket connection per conversation to `wss://api.fish.audio/v1/realtime?model=realtime-1-mini`.
-
-  * **Server-to-server** : authenticate the WebSocket upgrade with `Authorization: Bearer YOUR_FISH_API_KEY`. Scoped API keys require the `realtime:write` scope; Classic API keys include it automatically (see [API Key Types, Scopes, and Spend Limits](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes)).
-  * **Browser or mobile clients** : never embed your long-lived API key in client code. Mint a short-lived `ek-fish-` credential from your backend using [Ephemeral Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens).
-
-
-
-## Pricing
-
-  * **WebSocket (`wss://api.fish.audio/v1/realtime`)**: `realtime-1-mini` costs $1.20 per session hour ($0.00033333 per second), billed from `session.created` until the WebSocket closes (rounded up to the next whole second once per session). Connections that fail before `session.created` are not billed.
-  * **Chat Completions (`POST /v1/chat/completions`)**: use `realtime-1-mini` with any OpenAI SDK and pay per token ($1.00 / 1M uncached text input, $0.15 / 1M cached prefix input, $8.00 / 1M uncached audio input, $3.00 / 1M text output including reasoning, $20.00 / 1M audio output—about $1.20 per call-hour on typical multi-turn voice calls). See [Chat Completions (Realtime1-Mini)](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions).
-
-
-
-## Next steps
-
-## WebSocket API Reference & Quickstart
-
-Run the Python and Node.js quickstarts and inspect the full session schema, client/server events, and differences from OpenAI Realtime.
-
-## Chat Completions API Reference
-
-Call `realtime-1-mini` via `POST /v1/chat/completions` with any OpenAI SDK, automatic prefix caching, and 5-bucket per-token pricing.
+## More
 
 ## Realtime Mode in Agents
 
-Use `realtime-1-mini` inside Fish Audio Agents with built-in telephony, knowledge bases, and monitoring.
+Hosted agents with telephony and monitoring.
 
-## Ephemeral Tokens
+## Benchmarks and demo calls
 
-Mint time-limited session tokens for browser and mobile Realtime clients.
+Model page and [launch post](https://fish.audio/blog/fish-audio-realtime1-mini/).
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/billing/get-billing-usage/
 title: Get Billing Usage - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:57.603372+00:00
+fetched_at: 2026-12-21T17:00:57.371516+00:00
 ---
 
 # Get Billing Usage - Fish Audio
@@ -418,7 +418,7 @@ Invoices remain authoritative (`pricing_basis.invoice_authoritative: true`). Ent
 
   * `from` / `to`: inclusive UTC dates (`YYYY-MM-DD`). Defaults to the last 30 days ending today (UTC).
   * `group_by`: `sku` (default, breaks down by product, canonical model, optional category, SKU, unit, and pricing mode) or `product` (rolls up per product and pricing mode).
-  * `product`: optional comma-separated filter (for example `tts,asr`).
+  * `product`: optional comma-separated filter, such as `tts,asr`. In our test, `realtime-asr:transcribe-stream-2` appeared under `realtime-asr`.
   * `model`: optional comma-separated canonical model filter (for example `s3-pro,s2-pro`).
 
 

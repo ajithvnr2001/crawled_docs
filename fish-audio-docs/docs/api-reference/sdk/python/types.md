@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:21.253297+00:00
+fetched_at: 2026-12-21T17:00:52.103990+00:00
 ---
 
 # Types - Fish Audio
@@ -122,6 +122,7 @@ Back to top
     * previous_secret_expires_at
   * AgentKnowledgeSourceSnapshot Objects
     * revision_number
+    * follows_latest
   * AgentKnowledgeBaseConfig Objects
     * knowledge_sources
   * AgentContextConfig Objects
@@ -142,6 +143,22 @@ Back to top
     * error
     * type
     * reason
+  * AgentDataRetentionPolicy Objects
+    * zero_data_retention
+    * default_hours
+    * min_hours
+    * max_hours
+  * AgentDataRetention Objects
+    * agent_id
+    * hours
+    * effective_hours
+    * policy
+  * AgentDataRetentionUpdateResult Objects
+    * agent_id
+    * hours
+    * effective_hours
+    * policy
+    * rescheduled_sessions
   * AgentDeployment Objects
     * action
     * version_number
@@ -560,6 +577,8 @@ Back to top
   * CampaignNextCall Objects
     * at
     * callback
+    * reason
+    * timezone
   * Campaign Objects
     * pause_reason
     * stop_reason
@@ -567,8 +586,10 @@ Back to top
   * CampaignCall Objects
     * voicemail_message_left
   * CampaignContact Objects
+    * resolved_timezone
     * next_attempt_at
   * CampaignContactSummary Objects
+    * resolved_timezone
     * next_attempt_at
   * CampaignContactRejection Objects
     * index
@@ -593,10 +614,20 @@ Back to top
   * KnowledgeSource Objects
     * folder_id
     * revision_number
+    * source_url
+    * last_fetched_at
+    * refresh_frequency
+    * next_refresh_at
+    * refresh_error
     * content
   * KnowledgeSourceSummary Objects
     * folder_id
     * revision_number
+    * source_url
+    * last_fetched_at
+    * refresh_frequency
+    * next_refresh_at
+    * refresh_error
   * LLMTokenRates Objects
     * input
     * cache_read
@@ -919,6 +950,9 @@ Back to top
   * ASRConfigureEvent Objects
   * ASRKeepaliveEvent Objects
   * ASRWord Objects
+  * ASRDraftSpeakerTurn Objects
+  * ASREagerSpeakerTurn Objects
+  * ASRCommittedSpeakerTurn Objects
   * ASRSessionStartedEvent Objects
   * ASRSpeechStartEvent Objects
   * ASRUserTurnTakenEvent Objects
@@ -959,6 +993,11 @@ Back to top
   * fishaudio.types.account
   * Credits Objects
   * Package Objects
+  * BillingUsagePricingBasis Objects
+  * BillingUsageSummary Objects
+  * BillingUsageItem Objects
+  * BillingUsageDay Objects
+  * BillingUsage Objects
 
 
 
@@ -1052,7 +1091,7 @@ With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip
 
 #### voice_id
 
-`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
+`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice. An id your workspace cannot use is rejected with 422, as `voice.voice_id` is, when the notice starts to use it.
 
 #### speed
 
@@ -1096,7 +1135,7 @@ The voice section as the public API reads it: without the console-only sentence 
 
 #### voice_id
 
-The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice.
+The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice. An id your workspace cannot use is rejected with 422 when it is set: one that is not in the Voice Library, is private to another workspace, was taken down, or is not a trained text-to-speech voice.
 
 #### engine
 
@@ -1492,7 +1531,11 @@ Set while a rotated-out secret still signs as a second `v1`; absent otherwise.
 
 #### revision_number
 
-The revision this config pins. On the draft it is the source’s current revision as of the last save; on a published version it is the revision frozen at publish time, which is the one live calls retrieve from.
+The revision this config pins. On the draft it is the source’s current revision as of the last save; on a published version it is the revision frozen at publish time.
+
+#### follows_latest
+
+True for a source imported from a web page whose `refresh_frequency` was `daily` or `weekly` when this config was saved. Sessions of this config then use the source’s newest revision, not `revision_number`: a page that was refreshed needs no publish. A session keeps the revision it started with. Turning the automatic refresh on or off is a change to the draft like any other, and reaches live sessions with the next publish.
 
 ## AgentKnowledgeBaseConfig Objects
     
@@ -1552,7 +1595,7 @@ Opaque content hash of this configuration as stored. On a draft it is the config
 
 #### mode
 
-What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
 
 ## AgentCustomLLMTestResult Objects
     
@@ -1597,6 +1640,80 @@ Kind of failure, with the same values as `type` in a session’s `llm_endpoint_e
 #### reason
 
 Detail for `connection_error` and `invalid_response`, with the same values as `reason` in `llm_endpoint_errors`. For `connection_error`: `dns_failed`, `connection_refused`, `connection_reset`, `tls_failed`, `address_not_allowed` (an address Fish does not call) or `unknown`. For `invalid_response`: `not_event_stream` (the reply was not a stream), `empty_reply` (no text and no tool call) or `unknown` (the stream carried an error). Null otherwise.
+
+## AgentDataRetentionPolicy Objects
+    
+    
+    class AgentDataRetentionPolicy(APIModel)
+    
+
+The team policy bounding how long an agent may keep session content.
+
+#### zero_data_retention
+
+Whether the team has Zero Data Retention enabled.
+
+#### default_hours
+
+The team’s default retention in hours when an agent leaves `hours` as null. Null means content is kept indefinitely.
+
+#### min_hours
+
+Shortest retention in hours an agent may choose. 0 deletes session content right after each call.
+
+#### max_hours
+
+Longest retention in hours an agent may choose under the team’s current policy.
+
+## AgentDataRetention Objects
+    
+    
+    class AgentDataRetention(APIModel)
+    
+
+An agent’s data retention setting together with the team policy that bounds it.
+
+#### agent_id
+
+The agent ID.
+
+#### hours
+
+The agent’s configured retention in hours. Null follows the team default. 0 deletes session content right after each call.
+
+#### effective_hours
+
+The retention in hours applied to new sessions after enforcing the team policy. Null means content is kept indefinitely.
+
+#### policy
+
+The team policy that determines defaults and allowed bounds.
+
+## AgentDataRetentionUpdateResult Objects
+    
+    
+    class AgentDataRetentionUpdateResult(APIModel)
+    
+
+#### agent_id
+
+The agent ID.
+
+#### hours
+
+The agent’s configured retention in hours. Null follows the team default. 0 deletes session content right after each call.
+
+#### effective_hours
+
+The retention in hours applied to new sessions after enforcing the team policy. Null means content is kept indefinitely.
+
+#### policy
+
+The team policy that determines defaults and allowed bounds.
+
+#### rescheduled_sessions
+
+Number of existing unpurged sessions whose retention this change shortened. Their content is deleted once the new period has passed since each call ended.
 
 ## AgentDeployment Objects
     
@@ -2172,7 +2289,7 @@ With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip
 
 #### voice_id
 
-`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
+`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice. An id your workspace cannot use is rejected with 422, as `voice.voice_id` is, when the notice starts to use it.
 
 #### speed
 
@@ -2224,7 +2341,7 @@ Write shape: replaces voice.background_sound as a whole (AgentVoicePatch null re
 
 #### voice_id
 
-The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice.
+The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice. An id your workspace cannot use is rejected with 422 when it is set: one that is not in the Voice Library, is private to another workspace, was taken down, or is not a trained text-to-speech voice.
 
 #### engine
 
@@ -2694,7 +2811,7 @@ A template’s config in the shape of the body of `PATCH /v1/agent/agents/{agent
 
 #### mode
 
-What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
 
 #### variables
 
@@ -3612,6 +3729,14 @@ The earliest instant of the call, moved into the calling hours.
 
 The contact asked to be called back.
 
+#### reason
+
+Why the next call waits: `calling_hours`, `redial`, `callback` or `scheduled`.
+
+#### timezone
+
+The IANA time zone(s) that govern the next call’s calling hours.
+
 ## Campaign Objects
     
     
@@ -3628,7 +3753,7 @@ Stopped only: `manual` or `end_at_reached`.
 
 #### next_call
 
-Running with no call under way: the call the campaign waits for, the earliest one of the contacts still to call. Null when a contact is due now. Only the list and the read of one campaign work it out.
+Running with no call under way (or draft with contacts on read and update): the earliest call the campaign waits for. Null when a contact is due now.
 
 ## CampaignCall Objects
     
@@ -3648,6 +3773,10 @@ True when a voicemail answered and the agent said its voicemail message to it. F
     class CampaignContact(APIModel)
     
 
+#### resolved_timezone
+
+The IANA time zone(s) this contact’s calling hours are read on.
+
 #### next_attempt_at
 
 Pending only: the earliest instant of the next call, moved into the calling hours.
@@ -3657,6 +3786,10 @@ Pending only: the earliest instant of the next call, moved into the calling hour
     
     class CampaignContactSummary(APIModel)
     
+
+#### resolved_timezone
+
+The IANA time zone(s) this contact’s calling hours are read on.
 
 #### next_attempt_at
 
@@ -3772,6 +3905,26 @@ The knowledge folder this source is in; null at the root. Folders are managed wi
 
 Increments every time the content is replaced. Drafts always use the newest revision; published versions pin the revision current at publish time.
 
+#### source_url
+
+The web page this source was imported from; null for a source made from an uploaded file. Its text is what the page held when it was last read, and agents.knowledge.sources.refresh reads it again.
+
+#### last_fetched_at
+
+When the web page at `source_url` was last read, whether or not its text had changed. Null for a source made from a file.
+
+#### refresh_frequency
+
+How often the web page at `source_url` is read again by itself. `off` (the default) reads it only when agents.knowledge.sources.refresh is called. While it is `daily` or `weekly`, sessions use the source’s newest text without the agent being published again: see `knowledge_base.knowledge_sources[].follows_latest` on the agent config. Always `off` for a source made from a file.
+
+#### next_refresh_at
+
+When the page is read next by the automatic refresh. Null while `refresh_frequency` is `off`, and while the refresh is paused after five failed reads in a row (`refresh_error` then says why). Refreshing by hand, or setting `refresh_frequency` again, resumes it.
+
+#### refresh_error
+
+Why the last automatic read of the page did not replace the source’s text, which stays what it was. Null after a read that worked.
+
 #### content
 
 The full current text content.
@@ -3789,6 +3942,26 @@ The knowledge folder this source is in; null at the root. Folders are managed wi
 #### revision_number
 
 Increments every time the content is replaced. Drafts always use the newest revision; published versions pin the revision current at publish time.
+
+#### source_url
+
+The web page this source was imported from; null for a source made from an uploaded file. Its text is what the page held when it was last read, and agents.knowledge.sources.refresh reads it again.
+
+#### last_fetched_at
+
+When the web page at `source_url` was last read, whether or not its text had changed. Null for a source made from a file.
+
+#### refresh_frequency
+
+How often the web page at `source_url` is read again by itself. `off` (the default) reads it only when agents.knowledge.sources.refresh is called. While it is `daily` or `weekly`, sessions use the source’s newest text without the agent being published again: see `knowledge_base.knowledge_sources[].follows_latest` on the agent config. Always `off` for a source made from a file.
+
+#### next_refresh_at
+
+When the page is read next by the automatic refresh. Null while `refresh_frequency` is `off`, and while the refresh is paused after five failed reads in a row (`refresh_error` then says why). Refreshing by hand, or setting `refresh_frequency` again, resumes it.
+
+#### refresh_error
+
+Why the last automatic read of the page did not replace the source’s text, which stays what it was. Null after a read that worked.
 
 ## LLMTokenRates Objects
     
@@ -4162,7 +4335,7 @@ With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip
 
 #### voice_id
 
-`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
+`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice. An id your workspace cannot use is rejected with 422, as `voice.voice_id` is, when the notice starts to use it.
 
 #### speed
 
@@ -4214,7 +4387,7 @@ Write shape: replaces voice.background_sound as a whole (AgentVoicePatch null re
 
 #### voice_id
 
-The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice.
+The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice. An id your workspace cannot use is rejected with 422 when it is set: one that is not in the Voice Library, is private to another workspace, was taken down, or is not a trained text-to-speech voice.
 
 #### engine
 
@@ -4672,7 +4845,7 @@ What the agent tries after its model fails. `platform` (default): the platform�
 
 #### mode
 
-What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
 
 #### variables
 
@@ -4856,7 +5029,7 @@ Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-
 
 #### voice_id
 
-The voice this session speaks instead of the agent’s: a Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, …). A name on a session that runs on Fish TTS speaks the Voice Library counterpart of that voice.
+The voice this session speaks instead of the agent’s: a Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, …). A name on a session that runs on Fish TTS speaks the Voice Library counterpart of that voice. An id the agent’s workspace cannot use (not in the Voice Library, private to another workspace, taken down, or not a trained text-to-speech voice) is rejected with 422 `voice_unavailable`.
 
 ## AgentTestJudgeParam Objects
     
@@ -5545,8 +5718,11 @@ Which results the server sends, and what the transcript text contains. Fields le
   * `ignore_timestamps` \- False adds word timings to committed events. Server default: True
   * `diarize` \- Speaker tags such as `<|speaker:0|>` in the text. Server default: True
   * `tag_audio_events` \- Sound tags such as `[laughter]` in the text. Server default: True
+  * `speaker_turns` \- True adds a speaker_turns list to draft, eager_end_of_turn and committed events: one entry per speaker tag in the text, in order. The server includes the list only when diarize is not False. Server default: False
   * `text_format` \- `transcribe-stream-2` only. The style for numbers, amounts and times: “written” (digits and symbols, “$25 at 3:30 pm”) or “spoken” (words, “twenty five dollars at three thirty pm”). Server default: “written”. `transcribe-stream-1` refuses the field: in the session’s config, with an invalid_config error that ends the session (ASRRealtimeError); in a mid-session `configure`, with a configured event whose ok is False, and the session goes on without any of that update applied
   * `primary_speaker` \- `transcribe-stream-2` only. True transcribes the person speaking to your agent and leaves out other voices in the background. Server default: False. Can also be changed in a mid-session `configure`. `transcribe-stream-1` refuses the field: in the session’s config with an invalid_config error that ends the session (ASRRealtimeError); in a `configure` with a configured event whose ok is False
+  * `verbatim` \- `transcribe-stream-2` only. False removes fillers (“um”, “uh”), stutters, accidental repetitions and short false starts from the text. Server default: True. Set it when the session starts; changing it in a mid-session `configure` has no effect on the output and may be rejected. `transcribe-stream-1` refuses the field: in the session’s config with an invalid_config error that ends the session (ASRRealtimeError); in a `configure` with a configured event whose ok is False
+  * `diarization_mode` \- `transcribe-stream-2` only. “standard” or “pro” (enhanced separation of several speakers, only while diarize is on). Pro is an add-on of +$0.06 per session hour, billed while it is active; switching back to “standard” or turning diarize off mid-session keeps the add-on for the rest of the session. Speaker numbers in drafts are provisional. Server default: “standard”. Can also be changed in a mid-session `configure`. `transcribe-stream-1` refuses the field: in the session’s config with an invalid_config error that ends the session (ASRRealtimeError); in a `configure` with a configured event whose ok is False
   * `vad_events` \- Send vad events (voice activity, up to 10 per second). Server default: False
   * `eot_events` \- Send eot_prob events (end-of-turn likelihood). Server default: False
 
@@ -5644,7 +5820,7 @@ Change settings during the session. Answered by a configured event. **Attributes
 
   * `type` \- Message type identifier, always “configure”
   * `turn_detection` \- Turn detection changes; omitted fields keep their values
-  * `results` \- Result changes; omitted fields keep their values
+  * `results` \- Result changes; omitted fields keep their values. `verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected
   * `context` \- Only `terms` is accepted here; it replaces the list of terms
 
 
@@ -5672,6 +5848,52 @@ A word of a committed transcript with its position in the audio. **Attributes** 
   * `text` \- The word
   * `start_ms` \- Where the word starts, in milliseconds of session audio
   * `end_ms` \- Where the word ends, in milliseconds of session audio
+
+
+
+## ASRDraftSpeakerTurn Objects
+    
+    
+    class ASRDraftSpeakerTurn(BaseModel)
+    
+
+One speaker’s part of a draft (with `speaker_turns=True`). The k-th entry belongs to the k-th speaker tag in the draft’s text. **Attributes** :
+
+  * `speaker` \- Speaker label such as “speaker:0”
+  * `confidence` \- Confidence in the speaker label, 0 to 1. None when unscored
+  * `new` \- True the first time this speaker number appears in any text of the session
+
+
+
+## ASREagerSpeakerTurn Objects
+    
+    
+    class ASREagerSpeakerTurn(BaseModel)
+    
+
+One speaker’s part of an eager_end_of_turn (with `speaker_turns=True`). **Attributes** :
+
+  * `speaker` \- Speaker label such as “speaker:0”
+  * `text` \- This speaker’s part of the text, without tags
+  * `confidence` \- Confidence in the speaker label, 0 to 1. None when unscored
+  * `new` \- True the first time this speaker number appears in any text of the session
+
+
+
+## ASRCommittedSpeakerTurn Objects
+    
+    
+    class ASRCommittedSpeakerTurn(BaseModel)
+    
+
+One speaker’s part of a committed turn (with `speaker_turns=True`). **Attributes** :
+
+  * `speaker` \- Speaker label such as “speaker:0”
+  * `text` \- This speaker’s part of the text, without tags
+  * `start` \- Start in seconds. Only with `ignore_timestamps=False` when words fall in this part; None otherwise
+  * `end` \- End in seconds, present with start
+  * `confidence` \- Confidence in the speaker label, 0 to 1. None when unscored
+  * `new` \- True the first time this speaker number appears in any text of the session
 
 
 
@@ -5735,6 +5957,7 @@ Live draft of the open turn (with `drafts=True`). Not final. **Attributes** :
   * `turn_index` \- The open turn
   * `text` \- The whole turn so far. Replaces the previous draft
   * `settled_text` \- The beginning of text that the server is confident will not change. Often empty
+  * `speaker_turns` \- One entry per speaker tag in text, with `speaker_turns=True` and diarize not False; None otherwise
   * `language` \- English name of the detected language. None if not identified
   * `language_code` \- ISO 639-1 code of the detected language. None if not identified
   * `audio_ms` \- The audio position the draft covers up to
@@ -5756,6 +5979,7 @@ The turn has probably ended (auto mode with `eager=True`). Start preparing your 
   * `seq` \- Sequence number
   * `turn_index` \- The turn that probably ended
   * `text` \- Exactly what committed will say unless turn_resumed follows. Can be empty
+  * `speaker_turns` \- As committed will give them, without start and end, unless turn_resumed follows. Only with `speaker_turns=True` and diarize not False; None otherwise
   * `language` \- English name of the detected language. None if not identified
   * `language_code` \- ISO 639-1 code of the detected language. None if not identified
   * `audio_ms` \- The audio position of the signal
@@ -5804,6 +6028,7 @@ The final transcript of a turn. Every turn has exactly one. **Attributes** :
   * `turn_index` \- The turn that ended
   * `text` \- The final transcript. Can contain speaker tags such as `<|speaker:0|>` and sound tags such as `[laughter]`. Can be empty
   * `words` \- Word timings. Only with `ignore_timestamps=False`; None otherwise
+  * `speaker_turns` \- One entry per speaker tag in text, in order. Only with `speaker_turns=True`, diarize not False and a commit that is not degraded; None otherwise
   * `language` \- English name of the detected language. None if not identified
   * `language_code` \- ISO 639-1 code of the detected language. None if not identified
   * `audio_start_ms` \- Where the turn starts in the session audio
@@ -6224,7 +6449,7 @@ Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model th
 
 # fishaudio.types.account
 
-Account-related types (credits, packages, etc.).
+Account-related types (credits, packages, billing usage).
 
 ## Credits Objects
     
@@ -6260,6 +6485,105 @@ User’s prepaid package information. **Attributes** :
   * `created_at` \- Timestamp when the package was purchased
   * `updated_at` \- Timestamp when the package was last updated
   * `finished_at` \- Timestamp when the package was fully consumed. None if still active
+
+
+
+## BillingUsagePricingBasis Objects
+    
+    
+    class BillingUsagePricingBasis(BaseModel)
+    
+
+How the amounts of a billing usage report are valued. **Attributes** :
+
+  * `discounts` \- `after_discounts`: amounts are after refunds and rate discounts
+  * `credits` \- `broken_out`: credit packages are shown in their own fields
+  * `invoice_authoritative` \- Always `True`: the invoice is authoritative
+  * `description` \- The rules above in words. None when the API leaves it out (the schema’s default text is not copied)
+
+
+
+## BillingUsageSummary Objects
+    
+    
+    class BillingUsageSummary(BaseModel)
+    
+
+Totals of a billing usage report, in USD dollars. A field is `None` when no requested day has data; the four funding fields are also `None` when an available day in the range has no funding breakdown (`source="legacy_stats"`). **Attributes** :
+
+  * `cost_usd` \- Metered usage cost after discounts, before credits or balance
+  * `covered_by_credits_usd` \- Part of `cost_usd` covered by credit packages
+  * `paid_from_balance_usd` \- Part of `cost_usd` debited from prepaid balance
+  * `overage_usd` \- Usage beyond credit packages and prepaid balance
+  * `net_of_credits_usd` \- `paid_from_balance_usd + overage_usd`
+
+
+
+## BillingUsageItem Objects
+    
+    
+    class BillingUsageItem(BaseModel)
+    
+
+One product, model or SKU of one day of billing usage. **Attributes** :
+
+  * `product` \- Product, such as `tts` or `asr`
+  * `model` \- Canonical model, such as `s3-pro`. None with `group_by="product"`
+  * `category` \- Optional category. None when the SKU has none
+  * `sku` \- SKU, such as `tts:s3-pro`. None with `group_by="product"`
+  * `unit` \- Unit of `quantity`, such as `bytes` or `seconds`. Optional
+  * `pricing` \- `metered`, `included_free` or `deferred_to_invoice`
+  * `quantity` \- Refund-adjusted quantity in `unit`, exact. None when unavailable or mixed across units
+  * `cost_usd` \- Metered usage cost in USD dollars
+  * `covered_by_credits_usd` \- Part covered by credit packages. Optional
+  * `paid_from_balance_usd` \- Part debited from prepaid balance. Optional
+  * `overage_usd` \- Usage beyond credits and balance. Optional
+  * `net_of_credits_usd` \- `paid_from_balance_usd + overage_usd`. Optional
+
+
+
+## BillingUsageDay Objects
+    
+    
+    class BillingUsageDay(BaseModel)
+    
+
+Billing usage of one UTC day. **Attributes** :
+
+  * `date` \- UTC date, `YYYY-MM-DD`
+  * `available` \- Whether data exists for the day. When `False` the amounts are None
+  * `source` \- `ledger` or `legacy_stats` (no funding breakdown). Optional
+  * `is_partial` \- `True` only for the current UTC day
+  * `last_changed_at` \- When the day last changed; compare it to detect restatements. Optional
+  * `cost_usd` \- Metered usage cost in USD dollars. Optional
+  * `covered_by_credits_usd` \- Part covered by credit packages. Optional
+  * `paid_from_balance_usd` \- Part debited from prepaid balance. Optional
+  * `overage_usd` \- Usage beyond credits and balance. Optional
+  * `net_of_credits_usd` \- `paid_from_balance_usd + overage_usd`. Optional
+  * `items` \- Breakdown by SKU or product. Empty on a day with no usage
+
+
+
+## BillingUsage Objects
+    
+    
+    class BillingUsage(BaseModel)
+    
+
+Daily billing usage of the whole team, across all API keys. Amounts are exact decimals in USD dollars. Invoices are authoritative. A field the API leaves out gets the schema’s default; to keep only the fields the API sent, use `model_dump(mode="json", by_alias=True, exclude_unset=True)`. **Attributes** :
+
+  * `schema_version` \- Response schema version, `"1"`
+  * `team_id` \- Team whose usage is returned
+  * `from_` \- First UTC date of the report, `YYYY-MM-DD` (`from` on the wire)
+  * `to` \- Last UTC date of the report, `YYYY-MM-DD`
+  * `timezone` \- Day boundary timezone, `UTC`
+  * `invoice_timezone` \- Timezone of the team’s contract invoices
+  * `currency` \- `USD`
+  * `amount_unit` \- `dollars`
+  * `pricing_basis` \- How the amounts are valued. Optional
+  * `as_of` \- When the report was made, ISO 8601
+  * `summary` \- Totals over the requested days
+  * `days` \- One entry per UTC day of the range; with `include_empty_days=False`, days with no usage are left out
 
 
 

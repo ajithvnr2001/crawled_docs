@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agent-types/
 title: Agent types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:26.309122+00:00
+fetched_at: 2026-12-21T17:00:56.617507+00:00
 ---
 
 # Agent types - Fish Audio
@@ -34,6 +34,10 @@ Back to top
     * type AgentConversationPatchHangupFarewellMode
     * type AgentConversationPatchInterruptionSensitivity
     * type AgentCreatePayload
+    * type AgentDataRetention
+    * type AgentDataRetentionPolicy
+    * type AgentDataRetentionUpdatePayload
+    * type AgentDataRetentionUpdateResult
     * type AgentDeployment
     * type AgentDeploymentAction
     * type AgentDeploymentSource
@@ -368,7 +372,10 @@ Back to top
     * type KnowledgeFolderPayload
     * type KnowledgeFoldersListParams
     * type KnowledgeSource
+    * type KnowledgeSourceRefreshFrequency
     * type KnowledgeSourceSummary
+    * type KnowledgeSourceSummaryRefreshFrequency
+    * type KnowledgeSourcesCreateFromURLParams
     * type KnowledgeSourcesCreateParams
     * type KnowledgeSourcesListParams
     * type KnowledgeSourcesUpdateParams
@@ -555,6 +562,7 @@ Back to top
     * type CampaignCreatePayload
     * type CampaignCreatePayloadVoicemailMessageOn
     * type CampaignNextCall
+    * type CampaignNextCallReason
     * type CampaignRetry
     * type CampaignStatus
     * type CampaignUpdatePayload
@@ -795,7 +803,7 @@ AgentConfig is an object of the Agent API.
         ConfigHash string `json:"config_hash"`
         // What runs the agent's voice calls. pipeline, the default, chains the agent's
         // speech recognition (asr), language model (llm) and speech model
-        // (voice.engine). realtime (preview) puts Fish Audio's realtime voice model,
+        // (voice.engine). realtime puts Fish Audio's realtime voice model,
         // realtime-1-mini, on the call. One model listens, takes turns, writes the
         // replies and speaks them in the agent's voice (voice.voice_id), with the
         // agent's prompt and tools. Under realtime the agent keeps its llm, asr,
@@ -877,7 +885,7 @@ AgentConfigPatch is an object of the Agent API.
     type AgentConfigPatch struct {
         // What runs the agent's voice calls. pipeline, the default, chains the agent's
         // speech recognition (asr), language model (llm) and speech model
-        // (voice.engine). realtime (preview) puts Fish Audio's realtime voice model,
+        // (voice.engine). realtime puts Fish Audio's realtime voice model,
         // realtime-1-mini, on the call. One model listens, takes turns, writes the
         // replies and speaks them in the agent's voice (voice.voice_id), with the
         // agent's prompt and tools. Under realtime the agent keeps its llm, asr,
@@ -1396,6 +1404,189 @@ RawJSON returns the object as the API sent it, with every field. **func (*AgentC
 
 UnmarshalJSON keeps the object in RawJSON.
 
+### type AgentDataRetention
+
+An agent’s data retention setting together with the team policy that bounds it.
+    
+    
+    type AgentDataRetention struct {
+        // The agent ID.
+        AgentID string `json:"agent_id"`
+        // The agent's configured retention in hours. Null follows the team default. 0
+        // deletes session content right after each call.
+        Hours Opt[int] `json:"hours"`
+        // The retention in hours applied to new sessions after enforcing the team
+        // policy. Null means content is kept indefinitely.
+        EffectiveHours Opt[int] `json:"effective_hours"`
+        // The team policy that determines defaults and allowed bounds.
+        Policy AgentDataRetentionPolicy `json:"policy"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (AgentDataRetention) Format**
+    
+    
+    func (t AgentDataRetention) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentDataRetention) MarshalJSON**
+    
+    
+    func (t AgentDataRetention) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (AgentDataRetention) RawJSON**
+    
+    
+    func (t AgentDataRetention) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*AgentDataRetention) UnmarshalJSON**
+    
+    
+    func (t *AgentDataRetention) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
+### type AgentDataRetentionPolicy
+
+The team policy bounding how long an agent may keep session content.
+    
+    
+    type AgentDataRetentionPolicy struct {
+        // Whether the team has Zero Data Retention enabled.
+        ZeroDataRetention bool `json:"zero_data_retention"`
+        // The team's default retention in hours when an agent leaves hours as null.
+        // Null means content is kept indefinitely.
+        DefaultHours Opt[int] `json:"default_hours"`
+        // Shortest retention in hours an agent may choose. 0 deletes session content
+        // right after each call.
+        MinHours int `json:"min_hours"`
+        // Longest retention in hours an agent may choose under the team's current
+        // policy.
+        MaxHours int `json:"max_hours"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (AgentDataRetentionPolicy) Format**
+    
+    
+    func (t AgentDataRetentionPolicy) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentDataRetentionPolicy) MarshalJSON**
+    
+    
+    func (t AgentDataRetentionPolicy) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (AgentDataRetentionPolicy) RawJSON**
+    
+    
+    func (t AgentDataRetentionPolicy) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*AgentDataRetentionPolicy) UnmarshalJSON**
+    
+    
+    func (t *AgentDataRetentionPolicy) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
+### type AgentDataRetentionUpdatePayload
+
+AgentDataRetentionUpdatePayload is an object of the Agent API.
+    
+    
+    type AgentDataRetentionUpdatePayload struct {
+        // Data retention duration in integer hours, bounded by policy.min_hours and
+        // policy.max_hours. Pass 0 to delete session content right after each call, or
+        // null to reset the agent to the team default.
+        Hours Opt[int] `json:"hours"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (AgentDataRetentionUpdatePayload) Format**
+    
+    
+    func (t AgentDataRetentionUpdatePayload) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentDataRetentionUpdatePayload) MarshalJSON**
+    
+    
+    func (t AgentDataRetentionUpdatePayload) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (AgentDataRetentionUpdatePayload) RawJSON**
+    
+    
+    func (t AgentDataRetentionUpdatePayload) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*AgentDataRetentionUpdatePayload) UnmarshalJSON**
+    
+    
+    func (t *AgentDataRetentionUpdatePayload) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
+### type AgentDataRetentionUpdateResult
+
+AgentDataRetentionUpdateResult is an object of the Agent API.
+    
+    
+    type AgentDataRetentionUpdateResult struct {
+        // The agent ID.
+        AgentID string `json:"agent_id"`
+        // The agent's configured retention in hours. Null follows the team default. 0
+        // deletes session content right after each call.
+        Hours Opt[int] `json:"hours"`
+        // The retention in hours applied to new sessions after enforcing the team
+        // policy. Null means content is kept indefinitely.
+        EffectiveHours Opt[int] `json:"effective_hours"`
+        // The team policy that determines defaults and allowed bounds.
+        Policy AgentDataRetentionPolicy `json:"policy"`
+        // Number of existing unpurged sessions whose retention this change shortened.
+        // Their content is deleted once the new period has passed since each call
+        // ended.
+        RescheduledSessions Opt[int] `json:"rescheduled_sessions"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (AgentDataRetentionUpdateResult) Format**
+    
+    
+    func (t AgentDataRetentionUpdateResult) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentDataRetentionUpdateResult) MarshalJSON**
+    
+    
+    func (t AgentDataRetentionUpdateResult) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (AgentDataRetentionUpdateResult) RawJSON**
+    
+    
+    func (t AgentDataRetentionUpdateResult) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*AgentDataRetentionUpdateResult) UnmarshalJSON**
+    
+    
+    func (t *AgentDataRetentionUpdateResult) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
 ### type AgentDeployment
 
 One change of the live version.
@@ -1536,7 +1727,8 @@ AgentDisclosureConfig is an object of the Agent API.
         // lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia,
         // maddie, ethan, tyler, brianna), whatever voice.engine is: the notice is then
         // said in that voice's Voice Library counterpart. null (default): the agent's
-        // voice.
+        // voice. An id your workspace cannot use is rejected with 422, as
+        // voice.voice_id is, when the notice starts to use it.
         VoiceID Opt[string] `json:"voice_id"`
         // text mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of
         // voice.speed for the notice, it does not multiply it. null (default):
@@ -1610,7 +1802,8 @@ AgentDisclosurePatch is an object of the Agent API.
         // lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia,
         // maddie, ethan, tyler, brianna), whatever voice.engine is: the notice is then
         // said in that voice's Voice Library counterpart. null (default): the agent's
-        // voice.
+        // voice. An id your workspace cannot use is rejected with 422, as
+        // voice.voice_id is, when the notice starts to use it.
         VoiceID Opt[string] `json:"voice_id"`
         // text mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of
         // voice.speed for the notice, it does not multiply it. null (default):
@@ -3793,7 +3986,7 @@ A template’s config in the shape of the body of PATCH /v1/agent/agents/{agent_
     type TemplateConfig struct {
         // What runs the agent's voice calls. pipeline, the default, chains the agent's
         // speech recognition (asr), language model (llm) and speech model
-        // (voice.engine). realtime (preview) puts Fish Audio's realtime voice model,
+        // (voice.engine). realtime puts Fish Audio's realtime voice model,
         // realtime-1-mini, on the call. One model listens, takes turns, writes the
         // replies and speaks them in the agent's voice (voice.voice_id), with the
         // agent's prompt and tools. Under realtime the agent keeps its llm, asr,
@@ -5106,7 +5299,10 @@ Agent settings to change for this session only. The agent’s overrides_allowed 
         // The voice this session speaks instead of the agent's: a Voice Library voice
         // or one of your clones by id, or one of the live3 speech model's own voices
         // by its lowercase name (clara, nora, ...). A name on a session that runs on
-        // Fish TTS speaks the Voice Library counterpart of that voice.
+        // Fish TTS speaks the Voice Library counterpart of that voice. An id the
+        // agent's workspace cannot use (not in the Voice Library, private to another
+        // workspace, taken down, or not a trained text-to-speech voice) is rejected
+        // with 422 voice_unavailable.
         VoiceID  Opt[string]                               `json:"voice_id"`
         Language Opt[AgentSessionOverridesPayloadLanguage] `json:"language"`
         ASR      Opt[AgentSessionASROverridesPayload]      `json:"asr"`
@@ -12371,10 +12567,17 @@ AgentKnowledgeSourceSnapshot is an object of the Agent API.
         FileName          Opt[string] `json:"file_name"`
         // The revision this config pins. On the draft it is the source's current
         // revision as of the last save; on a published version it is the revision
-        // frozen at publish time, which is the one live calls retrieve from.
+        // frozen at publish time.
         RevisionNumber Opt[int] `json:"revision_number"`
         ChunkCount     Opt[int] `json:"chunk_count"`
         SizeBytes      Opt[int] `json:"size_bytes"`
+        // True for a source imported from a web page whose refresh_frequency was daily
+        // or weekly when this config was saved. Sessions of this config then use the
+        // source's newest revision, not revision_number: a page that was refreshed
+        // needs no publish. A session keeps the revision it started with. Turning the
+        // automatic refresh on or off is a change to the draft like any other, and
+        // reaches live sessions with the next publish.
+        FollowsLatest Opt[bool] `json:"follows_latest"`
         // contains filtered or unexported fields
     }
     
@@ -12525,9 +12728,31 @@ KnowledgeSource is an object of the Agent API.
         ChunkCount int         `json:"chunk_count"`
         // Increments every time the content is replaced. Drafts always use the newest
         // revision; published versions pin the revision current at publish time.
-        RevisionNumber int    `json:"revision_number"`
-        CreatedAt      string `json:"created_at"`
-        UpdatedAt      string `json:"updated_at"`
+        RevisionNumber int `json:"revision_number"`
+        // The web page this source was imported from; null for a source made from an
+        // uploaded file. Its text is what the page held when it was last read, and
+        // Agents.Knowledge.Sources.Refresh reads it again.
+        SourceURL Opt[string] `json:"source_url"`
+        // When the web page at source_url was last read, whether or not its text had
+        // changed. Null for a source made from a file.
+        LastFetchedAt Opt[string] `json:"last_fetched_at"`
+        // How often the web page at source_url is read again by itself. off (the
+        // default) reads it only when Agents.Knowledge.Sources.Refresh is called.
+        // While it is daily or weekly, sessions use the source's newest text without
+        // the agent being published again: see
+        // knowledge_base.knowledge_sources[].follows_latest on the agent config.
+        // Always off for a source made from a file.
+        RefreshFrequency Opt[KnowledgeSourceRefreshFrequency] `json:"refresh_frequency"`
+        // When the page is read next by the automatic refresh. Null while
+        // refresh_frequency is off, and while the refresh is paused after five failed
+        // reads in a row (refresh_error then says why). Refreshing by hand, or setting
+        // refresh_frequency again, resumes it.
+        NextRefreshAt Opt[string] `json:"next_refresh_at"`
+        // Why the last automatic read of the page did not replace the source's text,
+        // which stays what it was. Null after a read that worked.
+        RefreshError Opt[string] `json:"refresh_error"`
+        CreatedAt    string      `json:"created_at"`
+        UpdatedAt    string      `json:"updated_at"`
         // The full current text content.
         Content string `json:"content"`
         // contains filtered or unexported fields
@@ -12560,6 +12785,22 @@ RawJSON returns the object as the API sent it, with every field. **func (*Knowle
 
 UnmarshalJSON keeps the object in RawJSON.
 
+### type KnowledgeSourceRefreshFrequency
+
+KnowledgeSourceRefreshFrequency is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type KnowledgeSourceRefreshFrequency string
+    
+    
+    
+    const (
+        KnowledgeSourceRefreshFrequencyOff    KnowledgeSourceRefreshFrequency = "off"
+        KnowledgeSourceRefreshFrequencyDaily  KnowledgeSourceRefreshFrequency = "daily"
+        KnowledgeSourceRefreshFrequencyWeekly KnowledgeSourceRefreshFrequency = "weekly"
+    )
+    
+
 ### type KnowledgeSourceSummary
 
 KnowledgeSourceSummary is an object of the Agent API.
@@ -12578,9 +12819,31 @@ KnowledgeSourceSummary is an object of the Agent API.
         ChunkCount int         `json:"chunk_count"`
         // Increments every time the content is replaced. Drafts always use the newest
         // revision; published versions pin the revision current at publish time.
-        RevisionNumber int    `json:"revision_number"`
-        CreatedAt      string `json:"created_at"`
-        UpdatedAt      string `json:"updated_at"`
+        RevisionNumber int `json:"revision_number"`
+        // The web page this source was imported from; null for a source made from an
+        // uploaded file. Its text is what the page held when it was last read, and
+        // Agents.Knowledge.Sources.Refresh reads it again.
+        SourceURL Opt[string] `json:"source_url"`
+        // When the web page at source_url was last read, whether or not its text had
+        // changed. Null for a source made from a file.
+        LastFetchedAt Opt[string] `json:"last_fetched_at"`
+        // How often the web page at source_url is read again by itself. off (the
+        // default) reads it only when Agents.Knowledge.Sources.Refresh is called.
+        // While it is daily or weekly, sessions use the source's newest text without
+        // the agent being published again: see
+        // knowledge_base.knowledge_sources[].follows_latest on the agent config.
+        // Always off for a source made from a file.
+        RefreshFrequency Opt[KnowledgeSourceSummaryRefreshFrequency] `json:"refresh_frequency"`
+        // When the page is read next by the automatic refresh. Null while
+        // refresh_frequency is off, and while the refresh is paused after five failed
+        // reads in a row (refresh_error then says why). Refreshing by hand, or setting
+        // refresh_frequency again, resumes it.
+        NextRefreshAt Opt[string] `json:"next_refresh_at"`
+        // Why the last automatic read of the page did not replace the source's text,
+        // which stays what it was. Null after a read that worked.
+        RefreshError Opt[string] `json:"refresh_error"`
+        CreatedAt    string      `json:"created_at"`
+        UpdatedAt    string      `json:"updated_at"`
         // contains filtered or unexported fields
     }
     
@@ -12611,12 +12874,74 @@ RawJSON returns the object as the API sent it, with every field. **func (*Knowle
 
 UnmarshalJSON keeps the object in RawJSON.
 
+### type KnowledgeSourceSummaryRefreshFrequency
+
+KnowledgeSourceSummaryRefreshFrequency is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type KnowledgeSourceSummaryRefreshFrequency string
+    
+    
+    
+    const (
+        KnowledgeSourceSummaryRefreshFrequencyOff    KnowledgeSourceSummaryRefreshFrequency = "off"
+        KnowledgeSourceSummaryRefreshFrequencyDaily  KnowledgeSourceSummaryRefreshFrequency = "daily"
+        KnowledgeSourceSummaryRefreshFrequencyWeekly KnowledgeSourceSummaryRefreshFrequency = "weekly"
+    )
+    
+
+### type KnowledgeSourcesCreateFromURLParams
+
+KnowledgeSourcesCreateFromURLParams holds the parameters of agents.knowledge.sources.create_from_url.
+    
+    
+    type KnowledgeSourcesCreateFromURLParams struct {
+        // The address of a public web page to import. The page is fetched once, now,
+        // and its text is stored as the source's content: headings, lists and tables
+        // are kept, scripts are not run. An address without a scheme is read as https.
+        // 400 with the reason when the page cannot be imported: it cannot be reached,
+        // needs a sign-in, is not a web page, its robots.txt does not allow
+        // FishAudioBot, it has almost no text without JavaScript, or its text is over
+        // 1 MB.
+        URL string `form:"url"`
+        // How often the web page is read again by itself: off (the default), daily or
+        // weekly. Only for a source imported with url; any value but off with a file
+        // returns 400. While it is daily or weekly, sessions use the source's newest
+        // text without the agent being published again.
+        RefreshFrequency Opt[string] `form:"refresh_frequency"`
+        Name             Opt[string] `form:"name"`
+        Description      Opt[string] `form:"description"`
+        // If you pass agent_id, passing a folder ID returns 400. Omit folder_id, pass
+        // root, or pass an empty string to leave the source outside any folder. For a
+        // shared source, you can pass a folder ID from your default workspace. If the
+        // folder does not exist there, the request returns 404.
+        FolderID Opt[string] `form:"folder_id"`
+        // Create the source as a private knowledge source of this agent, in the
+        // agent's own workspace: it is appended to the agent's draft
+        // knowledge_base.knowledge_source_ids and the draft's knowledge_base.enabled
+        // is turned on. It reaches the live agent only after the next publish. 404 if
+        // the agent does not exist in your team; 400 if the draft already holds the
+        // maximum of 100 knowledge sources (nothing is created). Omit it to create a
+        // shared knowledge source in your default workspace.
+        AgentID Opt[string] `form:"agent_id"`
+    }
+    
+
+**func (KnowledgeSourcesCreateFromURLParams) Format**
+    
+    
+    func (t KnowledgeSourcesCreateFromURLParams) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
+
 ### type KnowledgeSourcesCreateParams
 
 KnowledgeSourcesCreateParams holds the parameters of agents.knowledge.sources.create.
     
     
     type KnowledgeSourcesCreateParams struct {
+        // The file to import: plain text or Markdown, UTF-8, up to 1 MB.
         Source      File        `form:"source"`
         Name        Opt[string] `form:"name"`
         Description Opt[string] `form:"description"`
@@ -12682,6 +13007,11 @@ KnowledgeSourcesUpdateParams holds the parameters of agents.knowledge.sources.up
         Source      Opt[File]   `form:"source"`
         Name        Opt[string] `form:"name"`
         Description Opt[string] `form:"description"`
+        // Change how often the web page is read again by itself: off, daily or weekly.
+        // The next read is counted from now, and a refresh that was paused after
+        // failed reads starts again. Omit to leave it as it is. Any value but off for
+        // a source made from a file returns 400.
+        RefreshFrequency Opt[string] `form:"refresh_frequency"`
         // Move the source into this knowledge folder, which must be in the source's
         // own workspace. root (or an empty value) takes it out of its folder; omit to
         // leave it where it is. Moving never creates a new revision. 404 if the folder
@@ -14636,7 +14966,10 @@ The voice section as the public API reads it: without the console-only sentence 
         // situation maddie, ethan, tyler, brianna). A name is rejected while the
         // engine is fish_tts. When a session of an agent on one of the names runs on
         // Fish TTS (a language other than English, or the speech model unavailable),
-        // it speaks a Voice Library counterpart of that voice.
+        // it speaks a Voice Library counterpart of that voice. An id your workspace
+        // cannot use is rejected with 422 when it is set: one that is not in the Voice
+        // Library, is private to another workspace, was taken down, or is not a
+        // trained text-to-speech voice.
         VoiceID          string                                `json:"voice_id"`
         SpeakingLanguage Opt[AgentVoiceConfigSpeakingLanguage] `json:"speaking_language"`
         Expressive       Opt[bool]                             `json:"expressive"`
@@ -14827,7 +15160,10 @@ AgentVoicePatch is an object of the Agent API.
         // situation maddie, ethan, tyler, brianna). A name is rejected while the
         // engine is fish_tts. When a session of an agent on one of the names runs on
         // Fish TTS (a language other than English, or the speech model unavailable),
-        // it speaks a Voice Library counterpart of that voice.
+        // it speaks a Voice Library counterpart of that voice. An id your workspace
+        // cannot use is rejected with 422 when it is set: one that is not in the Voice
+        // Library, is private to another workspace, was taken down, or is not a
+        // trained text-to-speech voice.
         VoiceID          Opt[string]                          `json:"voice_id"`
         SpeakingLanguage Opt[AgentVoicePatchSpeakingLanguage] `json:"speaking_language"`
         Expressive       Opt[bool]                            `json:"expressive"`
@@ -18613,9 +18949,8 @@ Campaign is an object of the Agent API.
         // Stopped only: manual or end_at_reached.
         StopReason Opt[string]    `json:"stop_reason"`
         Counts     CampaignCounts `json:"counts"`
-        // Running with no call under way: the call the campaign waits for, the
-        // earliest one of the contacts still to call. Null when a contact is due now.
-        // Only the list and the read of one campaign work it out.
+        // Running with no call under way (or draft with contacts on read and update):
+        // the earliest call the campaign waits for. Null when a contact is due now.
         NextCall   Opt[CampaignNextCall] `json:"next_call"`
         StartedAt  Opt[string]           `json:"started_at"`
         FinishedAt Opt[string]           `json:"finished_at"`
@@ -18706,12 +19041,14 @@ CampaignContact is an object of the Agent API.
     
     
     type CampaignContact struct {
-        ID               string                `json:"id"`
-        CampaignID       string                `json:"campaign_id"`
-        ToNumber         string                `json:"to_number"`
-        DynamicVariables map[string]any        `json:"dynamic_variables"`
-        Metadata         map[string]any        `json:"metadata"`
-        Timezone         Opt[string]           `json:"timezone"`
+        ID               string         `json:"id"`
+        CampaignID       string         `json:"campaign_id"`
+        ToNumber         string         `json:"to_number"`
+        DynamicVariables map[string]any `json:"dynamic_variables"`
+        Metadata         map[string]any `json:"metadata"`
+        Timezone         Opt[string]    `json:"timezone"`
+        // The IANA time zone(s) this contact's calling hours are read on.
+        ResolvedTimezone Opt[string]           `json:"resolved_timezone"`
         StartAt          Opt[string]           `json:"start_at"`
         Status           CampaignContactStatus `json:"status"`
         AttemptCount     int                   `json:"attempt_count"`
@@ -18871,12 +19208,14 @@ CampaignContactSummary is an object of the Agent API.
     
     
     type CampaignContactSummary struct {
-        ID               string                       `json:"id"`
-        CampaignID       string                       `json:"campaign_id"`
-        ToNumber         string                       `json:"to_number"`
-        DynamicVariables map[string]any               `json:"dynamic_variables"`
-        Metadata         map[string]any               `json:"metadata"`
-        Timezone         Opt[string]                  `json:"timezone"`
+        ID               string         `json:"id"`
+        CampaignID       string         `json:"campaign_id"`
+        ToNumber         string         `json:"to_number"`
+        DynamicVariables map[string]any `json:"dynamic_variables"`
+        Metadata         map[string]any `json:"metadata"`
+        Timezone         Opt[string]    `json:"timezone"`
+        // The IANA time zone(s) this contact's calling hours are read on.
+        ResolvedTimezone Opt[string]                  `json:"resolved_timezone"`
         StartAt          Opt[string]                  `json:"start_at"`
         Status           CampaignContactSummaryStatus `json:"status"`
         AttemptCount     int                          `json:"attempt_count"`
@@ -19137,6 +19476,10 @@ CampaignNextCall is an object of the Agent API.
         At  string `json:"at"`
         // The contact asked to be called back.
         Callback bool `json:"callback"`
+        // Why the next call waits: calling_hours, redial, callback or scheduled.
+        Reason Opt[CampaignNextCallReason] `json:"reason"`
+        // The IANA time zone(s) that govern the next call's calling hours.
+        Timezone Opt[string] `json:"timezone"`
         // contains filtered or unexported fields
     }
     
@@ -19166,6 +19509,23 @@ RawJSON returns the object as the API sent it, with every field. **func (*Campai
     
 
 UnmarshalJSON keeps the object in RawJSON.
+
+### type CampaignNextCallReason
+
+CampaignNextCallReason is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type CampaignNextCallReason string
+    
+    
+    
+    const (
+        CampaignNextCallReasonCallingHours CampaignNextCallReason = "calling_hours"
+        CampaignNextCallReasonRedial       CampaignNextCallReason = "redial"
+        CampaignNextCallReasonCallback     CampaignNextCallReason = "callback"
+        CampaignNextCallReasonScheduled    CampaignNextCallReason = "scheduled"
+    )
+    
 
 ### type CampaignRetry
 

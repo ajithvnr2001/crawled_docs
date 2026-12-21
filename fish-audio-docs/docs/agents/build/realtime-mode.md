@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/realtime-mode/
 title: Realtime Mode for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.368594+00:00
+fetched_at: 2026-12-21T17:00:58.650969+00:00
 ---
 
 # Realtime Mode for Voice Agents - Fish Audio
@@ -20,7 +20,7 @@ Back to top
 
 
 
-Build
+Models & LLM
 
 # Realtime Mode for Voice Agents
 
@@ -30,7 +30,7 @@ Run an agent’s voice calls on one speech-to-speech model that listens, takes t
 
 Copy pageCopy page
 
-In realtime mode (preview), one model runs the agent’s voice calls: Fish Audio’s speech-to-speech model `realtime-1-mini`. It hears the caller directly, with no speech-to-text step in between. It decides when the caller has finished, then writes and speaks the reply itself, in the agent’s voice and with the agent’s prompt and tools. Calls in every language run in realtime mode: no language sends a call to the pipeline. The model has been evaluated on English calls only, as the [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#language) page says. Keep the default pipeline mode if your calls need knowledge base documents, your own language model, or your turn-taking settings. Realtime calls do not use them. The agent’s `mode` field picks how voice calls run:
+In realtime mode, one model runs the agent’s voice calls: Fish Audio’s speech-to-speech model `realtime-1-mini`. It hears the caller directly, with no speech-to-text step in between. It decides when the caller has finished, then writes and speaks the reply itself, in the agent’s voice and with the agent’s prompt and tools. Calls in every language run in realtime mode: no language sends a call to the pipeline. The model has been evaluated on English calls only, as the [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#language) page says. Keep the default pipeline mode if your calls need knowledge base documents, your own language model, or your turn-taking settings. Realtime calls do not use them. The agent’s `mode` field picks how voice calls run:
 
 Mode| What runs a voice call  
 ---|---  
@@ -156,4 +156,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/realtime-mode.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/realtime-mode)
 
-[Voice & Language](https://docs.fish.audio/agents/build/voice-language)[Background Sound & Voice Effect](https://docs.fish.audio/agents/build/background-sound-voice-effect)
+[Background Sound & Voice Effect](https://docs.fish.audio/agents/build/background-sound-voice-effect)[Custom LLM](https://docs.fish.audio/agents/build/custom-llm)

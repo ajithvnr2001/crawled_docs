@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:06.449004+00:00
+fetched_at: 2026-12-21T17:00:58.313421+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -61,7 +61,7 @@ New draft
       agent_id=$(jq -er '.agent_id' created.json)
     
 
-For [realtime calls](https://docs.fish.audio/agents/build/realtime-mode), use `{"name":"Receptionist","config":{"mode":"realtime"}}` as the create body or send `{"mode":"realtime"}` to `update-draft-config`. The preview runs in every language but has only been evaluated in English. Agent tests still use the pipeline.
+For [realtime calls](https://docs.fish.audio/agents/build/realtime-mode), use `{"name":"Receptionist","config":{"mode":"realtime"}}` as the create body or send `{"mode":"realtime"}` to `update-draft-config`. Realtime mode runs in every language but has only been evaluated in English. Agent tests still use the pipeline.
 
 ## Compare draft and live settings
     

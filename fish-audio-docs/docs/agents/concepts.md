@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/concepts/
 title: Voice Agents Core Concepts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:30.976818+00:00
+fetched_at: 2026-12-21T17:00:58.715959+00:00
 ---
 
 # Voice Agents Core Concepts - Fish Audio
@@ -141,7 +141,7 @@ Languages| All 52 speaking languages| English, Japanese, Chinese, Korean, Spanis
 Voices| Any Voice Library voice, including your clones| Live 3’s own voices, or a Voice Library voice  
 Delivery controls| Speaking speed, expressive mode, pronunciation dictionaries| Set by the model, tuned with a situation prompt  
   
-New agents start on Live 3. Outside English, give the agent a Voice Library voice or one of your clones: Live 3’s own voices speak English only. A session in any other language runs on the cascade on its own. Switch to the cascade for the closest match to a cloned voice, or for control over delivery. Both run inside the agent’s default `pipeline` mode. In [realtime mode](https://docs.fish.audio/agents/build/realtime-mode) (preview), one speech-to-speech model runs the whole voice call instead.
+New agents start on Live 3. Outside English, give the agent a Voice Library voice or one of your clones: Live 3’s own voices speak English only. A session in any other language runs on the cascade on its own. Switch to the cascade for the closest match to a cloned voice, or for control over delivery. Both run inside the agent’s default `pipeline` mode. In [realtime mode](https://docs.fish.audio/agents/build/realtime-mode), one speech-to-speech model runs the whole voice call instead.
 
 ## Deleting resources
 

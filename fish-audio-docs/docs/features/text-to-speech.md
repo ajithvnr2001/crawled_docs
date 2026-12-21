@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:26.972143+00:00
+fetched_at: 2026-12-21T17:00:58.162665+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -41,7 +41,7 @@ Text to Speech
 
 Copy pageCopy page
 
-Turn text into lifelike speech
+How to generate speech with the Fish Audio API and the Python, JavaScript, and Go SDKs: pick a voice, clone one, stream audio, and set the output format.
 
 Copy pageCopy page
 

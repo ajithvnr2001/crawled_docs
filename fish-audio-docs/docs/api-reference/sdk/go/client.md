@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:17.927045+00:00
+fetched_at: 2026-12-21T17:00:51.303001+00:00
 ---
 
 # Client - Fish Audio
@@ -24,18 +24,22 @@ Back to top
     * func (*APIConnectionError) Unwrap
   * type ASRCommittedEvent
     * func (*ASRCommittedEvent) EventType
+  * type ASRCommittedSpeakerTurn
   * type ASRConfigureParams
   * type ASRConfiguredEvent
     * func (*ASRConfiguredEvent) EventType
   * type ASRContext
   * type ASRContextItem
   * type ASRContextRole
+  * type ASRDiarizationMode
   * type ASRDraftEvent
     * func (*ASRDraftEvent) EventType
+  * type ASRDraftSpeakerTurn
   * type ASREOTProbEvent
     * func (*ASREOTProbEvent) EventType
   * type ASREagerEndOfTurnEvent
     * func (*ASREagerEndOfTurnEvent) EventType
+  * type ASREagerSpeakerTurn
   * type ASRErrorEvent
     * func (*ASRErrorEvent) EventType
   * type ASREvent
@@ -84,6 +88,7 @@ Back to top
     * func (*ASRVADEvent) EventType
   * type ASRWord
   * type AccountService
+    * func (*AccountService) GetBillingUsage
     * func (*AccountService) GetCredits
     * func (*AccountService) GetPackage
   * type AudioFormat
@@ -98,6 +103,12 @@ Back to top
   * type AuthTokensService
     * func (*AuthTokensService) Create
   * type Author
+  * type BillingUsage
+  * type BillingUsageDay
+  * type BillingUsageGroupBy
+  * type BillingUsageItem
+  * type BillingUsagePricingBasis
+  * type BillingUsageSummary
   * type Client
     * func NewClient
     * func (*Client) Close
@@ -185,6 +196,7 @@ Back to top
     * func (EphemeralToken) Format
     * func (EphemeralToken) LogValue
   * type File
+  * type GetBillingUsageParams
   * type GetCreditsParams
   * type LatencyMode
   * type ListVoicesParams
@@ -283,7 +295,7 @@ The default model, s3-pro, is billed. With no API credit, set Model: fishaudio.M
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.13.0" // x-release-please-version
+        Version = "1.14.0" // x-release-please-version
     )
     
 
@@ -369,6 +381,10 @@ ASRCommittedEvent is the final transcript of a turn. Every turn has exactly one.
         LanguageCode string    `msgpack:"language_code"`
         AudioStartMS int       `msgpack:"audio_start_ms"`
         AudioEndMS   int       `msgpack:"audio_end_ms"`
+        // SpeakerTurns has one entry per speaker tag in Text, in order, with
+        // Results.SpeakerTurns on, Diarize not false and a commit that is not
+        // Degraded; nil otherwise.
+        SpeakerTurns []ASRCommittedSpeakerTurn `msgpack:"speaker_turns"`
         // Reason is why the turn ended: "eot", "finalize", "silence_timeout",
         // "max_turn_duration" or "audio_done". Treat an unknown value like "eot".
         Reason string `msgpack:"reason"`
@@ -392,6 +408,29 @@ ASRCommittedEvent is the final transcript of a turn. Every turn has exactly one.
     func (*ASRCommittedEvent) EventType() string
     
 
+## type ASRCommittedSpeakerTurn
+
+ASRCommittedSpeakerTurn is one speaker’s part of an ASRCommittedEvent (with Results.SpeakerTurns on).
+    
+    
+    type ASRCommittedSpeakerTurn struct {
+        // Speaker is the label "speaker:N", as in the "<|speaker:N|>" tag.
+        Speaker string `msgpack:"speaker"`
+        // Text is this speaker's part of the text, without tags.
+        Text string `msgpack:"text"`
+        // Start is the start in seconds. Set only when Results.IgnoreTimestamps
+        // is false and words fall in this part; nil otherwise.
+        Start *float64 `msgpack:"start"`
+        // End is the end in seconds, set together with Start.
+        End *float64 `msgpack:"end"`
+        // Confidence in the speaker label, from 0 to 1. Nil when unscored.
+        Confidence *float64 `msgpack:"confidence"`
+        // New is true the first time this speaker number appears in any text of
+        // the session.
+        New bool `msgpack:"new"`
+    }
+    
+
 ## type ASRConfigureParams
 
 ASRConfigureParams changes settings during a session. Everything left out keeps its current value.
@@ -401,7 +440,9 @@ ASRConfigureParams changes settings during a session. Everything left out keeps 
         // TurnDetection changes turn detection. Switching Mode without
         // SilenceTimeoutMS resets the timeout to the new mode's default.
         TurnDetection *ASRTurnDetection
-        // Results changes what the server sends back.
+        // Results changes what the server sends back. Verbatim is set when the
+        // session starts: changing it here has no effect on the output and may be
+        // rejected.
         Results *ASRResults
         // Terms replaces the list of terms. nil keeps the current list; an empty,
         // non-nil slice clears it.
@@ -473,6 +514,24 @@ ASRContextRole is the speaker of an ASRContextItem.
     )
     
 
+## type ASRDiarizationMode
+
+ASRDiarizationMode selects how transcribe-stream-2 tells speakers apart, for ASRResults.DiarizationMode.
+    
+    
+    type ASRDiarizationMode string
+    
+    
+    
+    const (
+        // ASRDiarizationModeStandard is the default speaker separation.
+        ASRDiarizationModeStandard ASRDiarizationMode = "standard"
+        // ASRDiarizationModePro is the enhanced speaker separation for several
+        // speakers, a paid add-on.
+        ASRDiarizationModePro ASRDiarizationMode = "pro"
+    )
+    
+
 ## type ASRDraftEvent
 
 ASRDraftEvent is a live draft of the open turn, sent when Results.Drafts is on. It is not final: take the final text from ASRCommittedEvent.
@@ -486,6 +545,9 @@ ASRDraftEvent is a live draft of the open turn, sent when Results.Drafts is on. 
         // SettledText is the beginning of Text that the server is confident will
         // not change. Often empty.
         SettledText string `msgpack:"settled_text"`
+        // SpeakerTurns has one entry per speaker tag in Text, with
+        // Results.SpeakerTurns on and Diarize not false; nil otherwise.
+        SpeakerTurns []ASRDraftSpeakerTurn `msgpack:"speaker_turns"`
         // Language is the English name of the detected language, if identified.
         Language string `msgpack:"language"`
         // LanguageCode is the ISO 639-1 code of the detected language, if identified.
@@ -502,6 +564,22 @@ ASRDraftEvent is a live draft of the open turn, sent when Results.Drafts is on. 
     
     
     func (*ASRDraftEvent) EventType() string
+    
+
+## type ASRDraftSpeakerTurn
+
+ASRDraftSpeakerTurn is one speaker’s part of an ASRDraftEvent (with Results.SpeakerTurns on). The k-th entry belongs to the k-th speaker tag in the draft’s Text.
+    
+    
+    type ASRDraftSpeakerTurn struct {
+        // Speaker is the label "speaker:N", as in the "<|speaker:N|>" tag.
+        Speaker string `msgpack:"speaker"`
+        // Confidence in the speaker label, from 0 to 1. Nil when unscored.
+        Confidence *float64 `msgpack:"confidence"`
+        // New is true the first time this speaker number appears in any text of
+        // the session.
+        New bool `msgpack:"new"`
+    }
     
 
 ## type ASREOTProbEvent
@@ -538,6 +616,10 @@ ASREagerEndOfTurnEvent says the turn has probably ended, sent when TurnDetection
         Language     string `msgpack:"language"`
         LanguageCode string `msgpack:"language_code"`
         AudioMS      int    `msgpack:"audio_ms"`
+        // SpeakerTurns is as ASRCommittedEvent will give it, without Start and
+        // End, unless ASRTurnResumedEvent follows. With Results.SpeakerTurns on
+        // and Diarize not false; nil otherwise.
+        SpeakerTurns []ASREagerSpeakerTurn `msgpack:"speaker_turns"`
     }
     
 
@@ -545,6 +627,24 @@ ASREagerEndOfTurnEvent says the turn has probably ended, sent when TurnDetection
     
     
     func (*ASREagerEndOfTurnEvent) EventType() string
+    
+
+## type ASREagerSpeakerTurn
+
+ASREagerSpeakerTurn is one speaker’s part of an ASREagerEndOfTurnEvent (with Results.SpeakerTurns on).
+    
+    
+    type ASREagerSpeakerTurn struct {
+        // Speaker is the label "speaker:N", as in the "<|speaker:N|>" tag.
+        Speaker string `msgpack:"speaker"`
+        // Text is this speaker's part of the text, without tags.
+        Text string `msgpack:"text"`
+        // Confidence in the speaker label, from 0 to 1. Nil when unscored.
+        Confidence *float64 `msgpack:"confidence"`
+        // New is true the first time this speaker number appears in any text of
+        // the session.
+        New bool `msgpack:"new"`
+    }
     
 
 ## type ASRErrorEvent
@@ -638,7 +738,8 @@ ASRModel specifies a speech-to-text model.
         ASRModelTranscribeStream1 ASRModel = "transcribe-stream-1"
         // ASRModelTranscribeStream2 is the recommended realtime model, and the
         // default of ASRService.StreamWebSocket. It also takes ASRResults.TextFormat,
-        // ASRResults.PrimarySpeaker and ASRRealtimeParams.LanguageHints.
+        // ASRResults.PrimarySpeaker, ASRResults.Verbatim,
+        // ASRResults.DiarizationMode and ASRRealtimeParams.LanguageHints.
         ASRModelTranscribeStream2 ASRModel = "transcribe-stream-2"
     )
     
@@ -782,7 +883,7 @@ Close ends the session now and closes the connection, without waiting for the op
     func (s *ASRRealtimeStream) Configure(params *ASRConfigureParams) error
     
 
-Configure changes settings during the session. The server answers with an ASRConfiguredEvent; if any value is invalid, nothing is applied and its OK is false.
+Configure changes settings during the session. The server answers with an ASRConfiguredEvent; if any value is invalid, nothing is applied and its OK is false. ASRResults.Verbatim is set when the session starts: changing it here has no effect on the output and may be rejected.
 
 ### func (*ASRRealtimeStream) Done
     
@@ -907,6 +1008,12 @@ ASRResults selects what the server sends back. A nil field is left out, so the s
         // TagAudioEvents controls sound tags such as "[laughter]" in the text.
         // Default: true.
         TagAudioEvents *bool `msgpack:"tag_audio_events,omitempty"`
+        // SpeakerTurns set to Bool(true) adds a SpeakerTurns list to
+        // ASRDraftEvent, ASREagerEndOfTurnEvent and ASRCommittedEvent: one entry
+        // per speaker tag in the text, in order. The server includes the list only
+        // when Diarize is not false. Default: false. It can be changed with
+        // Configure.
+        SpeakerTurns *bool `msgpack:"speaker_turns,omitempty"`
         // VADEvents sends ASRVADEvent messages. Default: false.
         VADEvents *bool `msgpack:"vad_events,omitempty"`
         // EOTEvents sends ASREOTProbEvent messages. Default: false.
@@ -914,9 +1021,11 @@ ASRResults selects what the server sends back. A nil field is left out, so the s
         // TextFormat is for transcribe-stream-2 only. It chooses how numbers,
         // amounts and times are written: ASRTextFormatWritten ("$25 at 3:30 PM",
         // the default) or ASRTextFormatSpoken ("twenty-five dollars at three
-        // thirty PM"). Set it when the session starts: the API defines it for
-        // the whole session. transcribe-stream-1 refuses the field with an
-        // invalid_config error, so leave it empty there.
+        // thirty PM"). It can be changed with Configure, for the turns that
+        // open after ASRConfiguredEvent. transcribe-stream-1 refuses the field,
+        // so leave it empty there: at the start that is an invalid_config error,
+        // and a Configure that carries it changes nothing (ASRConfiguredEvent.OK
+        // is false).
         TextFormat ASRTextFormat `msgpack:"text_format,omitempty"`
         // PrimarySpeaker is for transcribe-stream-2 only. Bool(true) transcribes
         // the person speaking to your agent and leaves out other voices in the
@@ -926,6 +1035,27 @@ ASRResults selects what the server sends back. A nil field is left out, so the s
         // a Configure that carries it changes nothing (ASRConfiguredEvent.OK is
         // false, with the reason in Message).
         PrimarySpeaker *bool `msgpack:"primary_speaker,omitempty"`
+        // Verbatim is for transcribe-stream-2 only. Bool(false) leaves out fillers
+        // such as "um" and "uh", stutters, accidental repetitions and short false
+        // starts. Default: true. Set it when the session starts; changing it with
+        // Configure has no effect on the output and may be rejected.
+        // transcribe-stream-1 refuses the field, also when it is Bool(true), so
+        // leave it nil there: at the start that is an invalid_config error, and a
+        // Configure that carries it changes nothing (ASRConfiguredEvent.OK is
+        // false, with the reason in Message).
+        Verbatim *bool `msgpack:"verbatim,omitempty"`
+        // DiarizationMode is for transcribe-stream-2 only. ASRDiarizationModePro
+        // separates the speakers of a conversation better than
+        // ASRDiarizationModeStandard, the default, while Diarize is not false.
+        // Pro is a paid add-on: +$0.06 per session hour, billed per second while
+        // it is on; switching back to standard or turning Diarize off during the
+        // session keeps the add-on for the rest of the session. With pro, the speaker numbers in drafts are provisional. It
+        // can be changed with Configure, for the turns that open after
+        // ASRConfiguredEvent. transcribe-stream-1 refuses the field, also
+        // ASRDiarizationModeStandard, so leave it empty there: at the start that
+        // is an invalid_config error, and a Configure that carries it changes
+        // nothing (ASRConfiguredEvent.OK is false).
+        DiarizationMode ASRDiarizationMode `msgpack:"diarization_mode,omitempty"`
     }
     
 
@@ -1273,6 +1403,25 @@ AccountService provides account and billing operations.
     }
     
 
+### func (*AccountService) GetBillingUsage
+    
+    
+    func (s *AccountService) GetBillingUsage(ctx context.Context, params *GetBillingUsageParams) (*BillingUsage, error)
+    
+
+GetBillingUsage returns the daily billing usage and cost of the whole team, across all API keys. It needs a key with the billing:read scope, or a Classic key of a team owner, admin or billing member. Days are UTC. Past days can be restated: read the trailing 7 days again and compare LastChangedAt. params may be nil. Example:
+    
+    
+    // The last 30 UTC days up to today; set From and To for another range.
+    usage, err := client.Account.GetBillingUsage(ctx, nil)
+    if err != nil {
+    	return err
+    }
+    if usage.Summary.CostUSD != nil {
+    	fmt.Printf("Total: $%s\n", *usage.Summary.CostUSD)
+    }
+    
+
 ### func (*AccountService) GetCredits
     
     
@@ -1451,6 +1600,153 @@ Author represents voice model author information.
         ID       string `json:"_id"`
         Nickname string `json:"nickname"`
         Avatar   string `json:"avatar"`
+    }
+    
+
+## type BillingUsage
+
+BillingUsage is the daily billing usage of the whole team, across all API keys. Amounts are exact decimal strings in USD dollars; a nil amount means no data. Invoices are authoritative.
+    
+    
+    type BillingUsage struct {
+        SchemaVersion   string `json:"schema_version"`
+        TeamID          string `json:"team_id"`
+        From            string `json:"from"`
+        To              string `json:"to"`
+        Timezone        string `json:"timezone"`
+        InvoiceTimezone string `json:"invoice_timezone"`
+        Currency        string `json:"currency"`
+        AmountUnit      string `json:"amount_unit"`
+        // PricingBasis is nil when the API leaves it out.
+        PricingBasis *BillingUsagePricingBasis `json:"pricing_basis"`
+        AsOf         string                    `json:"as_of"`
+        Summary      BillingUsageSummary       `json:"summary"`
+        Days         []BillingUsageDay         `json:"days"`
+    }
+    
+
+**func (*BillingUsage) UnmarshalJSON**
+    
+    
+    func (u *BillingUsage) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the schema’s default for a field the API leaves out. Like the SDK’s other decoders, it does not check that required fields are present.
+
+## type BillingUsageDay
+
+BillingUsageDay is the billing usage of one UTC day.
+    
+    
+    type BillingUsageDay struct {
+        // Date is the UTC date, YYYY-MM-DD.
+        Date string `json:"date"`
+        // Available is whether data exists for the day; when false the amounts are nil.
+        Available bool `json:"available"`
+        // Source is "ledger" or "legacy_stats" (no funding breakdown); nil when unavailable.
+        Source *string `json:"source"`
+        // IsPartial is true only for the current UTC day.
+        IsPartial bool `json:"is_partial"`
+        // LastChangedAt is when the day last changed; compare it to detect restatements.
+        LastChangedAt       *string `json:"last_changed_at"`
+        CostUSD             *string `json:"cost_usd"`
+        CoveredByCreditsUSD *string `json:"covered_by_credits_usd"`
+        PaidFromBalanceUSD  *string `json:"paid_from_balance_usd"`
+        OverageUSD          *string `json:"overage_usd"`
+        NetOfCreditsUSD     *string `json:"net_of_credits_usd"`
+        // Items is the breakdown by SKU or product; empty on a day with no usage.
+        Items []BillingUsageItem `json:"items"`
+    }
+    
+
+## type BillingUsageGroupBy
+
+BillingUsageGroupBy is the breakdown of each day of a billing usage report.
+    
+    
+    type BillingUsageGroupBy string
+    
+    
+    
+    const (
+        // BillingUsageGroupBySKU breaks a day down by product, model and SKU (the API's default).
+        BillingUsageGroupBySKU BillingUsageGroupBy = "sku"
+        // BillingUsageGroupByProduct rolls a day up per product and pricing mode.
+        BillingUsageGroupByProduct BillingUsageGroupBy = "product"
+    )
+    
+
+## type BillingUsageItem
+
+BillingUsageItem is one product, model or SKU of one day.
+    
+    
+    type BillingUsageItem struct {
+        // Product is the product, such as "tts" or "asr".
+        Product string `json:"product"`
+        // Model is the canonical model, such as "s3-pro"; nil with BillingUsageGroupByProduct.
+        Model *string `json:"model"`
+        // Category is nil when the SKU has none.
+        Category *string `json:"category"`
+        // SKU is the SKU, such as "tts:s3-pro"; nil with BillingUsageGroupByProduct.
+        SKU *string `json:"sku"`
+        // Unit is the unit of Quantity, such as "bytes" or "seconds".
+        Unit *string `json:"unit"`
+        // Pricing is "metered", "included_free" or "deferred_to_invoice".
+        Pricing string `json:"pricing"`
+        // Quantity is the refund-adjusted quantity in Unit, an exact decimal
+        // string; nil when unavailable or mixed across units.
+        Quantity            *string `json:"quantity"`
+        CostUSD             string  `json:"cost_usd"`
+        CoveredByCreditsUSD *string `json:"covered_by_credits_usd"`
+        PaidFromBalanceUSD  *string `json:"paid_from_balance_usd"`
+        OverageUSD          *string `json:"overage_usd"`
+        NetOfCreditsUSD     *string `json:"net_of_credits_usd"`
+    }
+    
+
+## type BillingUsagePricingBasis
+
+BillingUsagePricingBasis says how the amounts of a report are valued.
+    
+    
+    type BillingUsagePricingBasis struct {
+        // Discounts is "after_discounts": amounts are after refunds and rate discounts.
+        Discounts string `json:"discounts"`
+        // Credits is "broken_out": credit packages are shown in their own fields.
+        Credits string `json:"credits"`
+        // InvoiceAuthoritative is always true: the invoice is authoritative.
+        InvoiceAuthoritative bool `json:"invoice_authoritative"`
+        // Description is the rules above in words; "" when the API leaves it out
+        // (the schema's default text is not copied).
+        Description string `json:"description,omitempty"`
+    }
+    
+
+**func (*BillingUsagePricingBasis) UnmarshalJSON**
+    
+    
+    func (b *BillingUsagePricingBasis) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the schema’s default for a field the API leaves out.
+
+## type BillingUsageSummary
+
+BillingUsageSummary holds the totals over the requested days. A field is nil when no requested day has data; the four funding fields are also nil when an available day in the range has no funding breakdown (Source “legacy_stats”).
+    
+    
+    type BillingUsageSummary struct {
+        // CostUSD is the metered usage cost after discounts, before credits or balance.
+        CostUSD *string `json:"cost_usd"`
+        // CoveredByCreditsUSD is the part of CostUSD covered by credit packages.
+        CoveredByCreditsUSD *string `json:"covered_by_credits_usd"`
+        // PaidFromBalanceUSD is the part of CostUSD debited from prepaid balance.
+        PaidFromBalanceUSD *string `json:"paid_from_balance_usd"`
+        // OverageUSD is usage beyond credit packages and prepaid balance.
+        OverageUSD *string `json:"overage_usd"`
+        // NetOfCreditsUSD is PaidFromBalanceUSD + OverageUSD.
+        NetOfCreditsUSD *string `json:"net_of_credits_usd"`
     }
     
 
@@ -2568,6 +2864,34 @@ The SDK reads Content to the end before it sends the request, and does not close
         // .ogg and .m4a as audio, any other the type the system knows for its
         // extension, and the rest as application/octet-stream.
         ContentType string
+    }
+    
+
+## type GetBillingUsageParams
+
+GetBillingUsageParams contains parameters for getting billing usage. Every field is optional; a zero field is not sent.
+    
+    
+    type GetBillingUsageParams struct {
+        // From is the first UTC date, YYYY-MM-DD. The API's default is 29 days
+        // before To.
+        From string
+        // To is the last UTC date, YYYY-MM-DD. The API's default is today. At
+        // most 90 days in all, and 730 days back.
+        To  string
+        // GroupBy is BillingUsageGroupBySKU (the API's default) or
+        // BillingUsageGroupByProduct.
+        GroupBy BillingUsageGroupBy
+        // Product is a comma-separated product filter, such as "tts,asr".
+        Product string
+        // Model is a comma-separated model filter, such as "s3-pro,s2-pro".
+        Model string
+        // IncludeEmptyDays is whether a day with no usage is returned as a
+        // zero-cost day. Default: true.
+        IncludeEmptyDays *bool
+        // TeamID is an optional team assertion. An API key always reads its own
+        // team; passing a different TeamID returns 403 team_mismatch.
+        TeamID string
     }
     
 

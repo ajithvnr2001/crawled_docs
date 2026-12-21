@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:19.503864+00:00
+fetched_at: 2026-12-21T17:00:53.274208+00:00
 ---
 
 # Resources - Fish Audio
@@ -42,6 +42,13 @@ Back to top
     * get
     * delete
     * clear
+  * fishaudio.resources.agents.data_retention
+  * AgentsDataRetentionClient Objects
+    * get
+    * update
+  * AsyncAgentsDataRetentionClient Objects
+    * get
+    * update
   * fishaudio.resources.agents.templates
   * AgentsTemplatesClient Objects
     * list
@@ -171,16 +178,20 @@ Back to top
   * AgentsKnowledgeSourcesClient Objects
     * list
     * create
+    * create_from_url
     * get
     * update
     * delete
+    * refresh
     * list_agents
   * AsyncAgentsKnowledgeSourcesClient Objects
     * list
     * create
+    * create_from_url
     * get
     * update
     * delete
+    * refresh
     * list_agents
   * fishaudio.resources.agents.calls
   * AgentsCallsClient Objects
@@ -432,9 +443,11 @@ Back to top
   * AccountClient Objects
     * get_credits
     * get_package
+    * get_billing_usage
   * AsyncAccountClient Objects
     * get_credits
     * get_package
+    * get_billing_usage
 
 
 
@@ -865,6 +878,92 @@ Place no more calls to a contact. A contact whose call is in progress is removed
 
 Remove every contact of a draft campaign. **Arguments** :
 
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.data_retention
+
+`client.agents.data_retention`.
+
+## AgentsDataRetentionClient Objects
+    
+    
+    class AgentsDataRetentionClient()
+    
+
+Synchronous operations of `client.agents.data_retention`.
+
+#### get
+    
+    
+    def get(agent_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None
+            ) -> AgentDataRetention
+    
+
+Read how long this agent’s session content (transcripts, recordings, analysis and caller details) is kept, along with the team policy that bounds it. `hours` is the agent’s own setting (`null` follows the team default, `0` deletes content right after each call). `effective_hours` is the duration applied to new sessions after clamping against the team policy (`null` means content is kept indefinitely). Call duration and billing records are always kept. Requires an API key with the `agents:read` scope (or a classic key). **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(
+        agent_id: str,
+        *,
+        hours: Optional[int],
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentDataRetentionUpdateResult
+    
+
+Set how long this agent’s session content is kept, in integer hours. Pass `0` to delete content right after each call (once post-call processing finishes), or `null` to reset the agent to the team default. Values outside `[policy.min_hours, policy.max_hours]` are rejected with 422. Data retention is an agent-level compliance setting and is not versioned: changes apply to new sessions immediately and do not move on publish or rollback. Shortening the period also shortens the agent’s existing unpurged sessions (reported in `rescheduled_sessions`) and cannot be undone. Lengthening the period or resetting to indefinite only applies to new sessions. Requires an API key with the `agents:write` scope (or a classic key) created by an active team owner or admin. Calls made with a key whose creator is not currently an active owner or admin of the team return 403. **Arguments** :
+
+  * `hours` \- Data retention duration in integer hours, bounded by `policy.min_hours` and `policy.max_hours`. Pass `0` to delete session content right after each call, or `null` to reset the agent to the team default.
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsDataRetentionClient Objects
+    
+    
+    class AsyncAgentsDataRetentionClient()
+    
+
+Asynchronous operations of `client.agents.data_retention`.
+
+#### get
+    
+    
+    async def get(agent_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None
+                  ) -> AgentDataRetention
+    
+
+Read how long this agent’s session content (transcripts, recordings, analysis and caller details) is kept, along with the team policy that bounds it. `hours` is the agent’s own setting (`null` follows the team default, `0` deletes content right after each call). `effective_hours` is the duration applied to new sessions after clamping against the team policy (`null` means content is kept indefinitely). Call duration and billing records are always kept. Requires an API key with the `agents:read` scope (or a classic key). **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(
+        agent_id: str,
+        *,
+        hours: Optional[int],
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentDataRetentionUpdateResult
+    
+
+Set how long this agent’s session content is kept, in integer hours. Pass `0` to delete content right after each call (once post-call processing finishes), or `null` to reset the agent to the team default. Values outside `[policy.min_hours, policy.max_hours]` are rejected with 422. Data retention is an agent-level compliance setting and is not versioned: changes apply to new sessions immediately and do not move on publish or rollback. Shortening the period also shortens the agent’s existing unpurged sessions (reported in `rescheduled_sessions`) and cannot be undone. Lengthening the period or resetting to indefinite only applies to new sessions. Requires an API key with the `agents:write` scope (or a classic key) created by an active team owner or admin. Calls made with a key whose creator is not currently an active owner or admin of the team return 403. **Arguments** :
+
+  * `hours` \- Data retention duration in integer hours, bounded by `policy.min_hours` and `policy.max_hours`. Pass `0` to delete session content right after each call, or `null` to reset the agent to the team default.
   * `request_options` \- Request-level overrides
 
 
@@ -1984,7 +2083,7 @@ One campaign with its counts. **Arguments** :
                request_options: Optional[RequestOptions] = None) -> Campaign
     
 
-Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency`, `voicemail_message_on` and `calling_hours.excluded_dates`. A paused one also takes `agent_id`, `phone_number_ids`, `calling_hours` and `default_dynamic_variables`. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -2176,7 +2275,7 @@ One campaign with its counts. **Arguments** :
                      request_options: Optional[RequestOptions] = None) -> Campaign
     
 
-Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency`, `voicemail_message_on` and `calling_hours.excluded_dates`. A paused one also takes `agent_id`, `phone_number_ids`, `calling_hours` and `default_dynamic_variables`. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -3085,8 +3184,33 @@ List your team’s knowledge sources, newest first: the shared ones and the priv
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send `multipart/form-data` with the file in `source`; `name` defaults to the file name. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
+Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source; `name` defaults to the file name. To import a public web page instead, use create_from_url. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
 
+  * `source` \- The file to import: plain text or Markdown, UTF-8, up to 1 MB.
+  * `folder_id` \- If you pass `agent_id`, passing a folder ID returns 400. Omit `folder_id`, pass `root`, or pass an empty string to leave the source outside any folder. For a shared source, you can pass a folder ID from your default workspace. If the folder does not exist there, the request returns 404.
+  * `agent_id` \- Create the source as a private knowledge source of this agent, in the agent’s own workspace: it is appended to the agent’s draft `knowledge_base.knowledge_source_ids` and the draft’s `knowledge_base.enabled` is turned on. It reaches the live agent only after the next publish. 404 if the agent does not exist in your team; 400 if the draft already holds the maximum of 100 knowledge sources (nothing is created). Omit it to create a shared knowledge source in your default workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create_from_url
+    
+    
+    def create_from_url(
+            *,
+            url: str,
+            refresh_frequency: str = OMIT,
+            name: str = OMIT,
+            description: str = OMIT,
+            folder_id: str = OMIT,
+            agent_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeSource
+    
+
+Import a public web page as a knowledge source: the page is fetched during the request and its text becomes the source’s content; `name` defaults to the page’s title, and `source_url` keeps the address. Send `refresh_frequency` (`daily` or `weekly`) to have the page read again by itself; without it the source changes only when agents.knowledge.sources.refresh is called. Page imports and refreshes together are limited to 120 a minute per team (429). To upload a file instead, use create. To import a whole website, call this once per page, a second or so apart. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
+
+  * `url` \- The address of a public web page to import. The page is fetched once, now, and its text is stored as the source’s content: headings, lists and tables are kept, scripts are not run. An address without a scheme is read as https. 400 with the reason when the page cannot be imported: it cannot be reached, needs a sign-in, is not a web page, its robots.txt does not allow `FishAudioBot`, it has almost no text without JavaScript, or its text is over 1 MB.
+  * `refresh_frequency` \- How often the web page is read again by itself: `off` (the default), `daily` or `weekly`. Only for a source imported with `url`; any value but `off` with a file returns 400. While it is `daily` or `weekly`, sessions use the source’s newest text without the agent being published again.
   * `folder_id` \- If you pass `agent_id`, passing a folder ID returns 400. Omit `folder_id`, pass `root`, or pass an empty string to leave the source outside any folder. For a shared source, you can pass a folder ID from your default workspace. If the folder does not exist there, the request returns 404.
   * `agent_id` \- Create the source as a private knowledge source of this agent, in the agent’s own workspace: it is appended to the agent’s draft `knowledge_base.knowledge_source_ids` and the draft’s `knowledge_base.enabled` is turned on. It reaches the live agent only after the next publish. 404 if the agent does not exist in your team; 400 if the draft already holds the maximum of 100 knowledge sources (nothing is created). Omit it to create a shared knowledge source in your default workspace.
   * `request_options` \- Request-level overrides
@@ -3116,12 +3240,14 @@ Fetch the full text and current revision number of a knowledge source. Use the s
             source: FileInput = OMIT,
             name: str = OMIT,
             description: str = OMIT,
+            refresh_frequency: str = OMIT,
             folder_id: str = OMIT,
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Rename the source and/or replace its content by uploading a new file in `source` (multipart). Replacing content increments `revision_number` while the id stays stable, and every attached agent’s draft picks it up immediately; published versions pin the revision they were published with, so republish each affected agent to put the new content live — that two-step (sync content, republish) is the nightly content-sync recipe. Send `folder_id` to move the source into a knowledge folder, or `folder_id=root` to take it out of its folder; a move alone does not create a revision. Works the same for a private knowledge source, except that it cannot be put in a folder. Uploading the bytes the current revision already holds does not create a new revision. **Arguments** :
+Rename the source and/or replace its content by uploading a new file in `source` (multipart). Replacing content increments `revision_number` while the id stays stable, and every attached agent’s draft picks it up immediately; published versions pin the revision they were published with, so republish each affected agent to put the new content live — that two-step (sync content, republish) is the nightly content-sync recipe. Send `folder_id` to move the source into a knowledge folder, or `folder_id=root` to take it out of its folder; a move alone does not create a revision. Works the same for a private knowledge source, except that it cannot be put in a folder. Uploading the bytes the current revision already holds does not create a new revision. A source imported from a web page (`source_url` is set) can be renamed and moved, but not given a file: sending `source` returns 400. Its content changes through agents.knowledge.sources.refresh, or by itself when `refresh_frequency` is `daily` or `weekly`. **Arguments** :
 
+  * `refresh_frequency` \- Change how often the web page is read again by itself: `off`, `daily` or `weekly`. The next read is counted from now, and a refresh that was paused after failed reads starts again. Omit to leave it as it is. Any value but `off` for a source made from a file returns 400.
   * `folder_id` \- Move the source into this knowledge folder, which must be in the source’s own workspace. `root` (or an empty value) takes it out of its folder; omit to leave it where it is. Moving never creates a new revision. 404 if the folder does not exist there. A private knowledge source cannot be moved into a folder (400); `root` is accepted.
   * `request_options` \- Request-level overrides
 
@@ -3136,6 +3262,21 @@ Rename the source and/or replace its content by uploading a new file in `source`
     
 
 Delete a knowledge source, shared or private. It is archived: reads of it return 404, and it is taken off the draft of every agent that had it (a private one, off its own agent’s draft). Agents already published keep using it until they are published again, so a live agent does not change under you; to take it off a live agent right away, publish that agent again (any other unpublished changes in its draft go live with it). `GET /v1/agent/knowledge-sources/{source_id}/agents` lists the agents using it before you delete. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### refresh
+    
+    
+    def refresh(
+            source_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeSource
+    
+
+Read the web page of a source imported with `url` again and store its text. `last_fetched_at` moves every time. `revision_number` goes up only when the page’s text changed: then every attached agent’s draft picks the new revision up. When the text is the same, the content and `revision_number` stay as they were. 400 for a source made from a file (it has no page to read), and 400 with the reason when the page cannot be read now, in which case the source keeps the content it had. A refresh that works also clears `refresh_error` and restarts a paused automatic refresh. Page imports and refreshes together are limited to 120 a minute per team (429). **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -3201,8 +3342,33 @@ List your team’s knowledge sources, newest first: the shared ones and the priv
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send `multipart/form-data` with the file in `source`; `name` defaults to the file name. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
+Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source; `name` defaults to the file name. To import a public web page instead, use create_from_url. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
 
+  * `source` \- The file to import: plain text or Markdown, UTF-8, up to 1 MB.
+  * `folder_id` \- If you pass `agent_id`, passing a folder ID returns 400. Omit `folder_id`, pass `root`, or pass an empty string to leave the source outside any folder. For a shared source, you can pass a folder ID from your default workspace. If the folder does not exist there, the request returns 404.
+  * `agent_id` \- Create the source as a private knowledge source of this agent, in the agent’s own workspace: it is appended to the agent’s draft `knowledge_base.knowledge_source_ids` and the draft’s `knowledge_base.enabled` is turned on. It reaches the live agent only after the next publish. 404 if the agent does not exist in your team; 400 if the draft already holds the maximum of 100 knowledge sources (nothing is created). Omit it to create a shared knowledge source in your default workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create_from_url
+    
+    
+    async def create_from_url(
+            *,
+            url: str,
+            refresh_frequency: str = OMIT,
+            name: str = OMIT,
+            description: str = OMIT,
+            folder_id: str = OMIT,
+            agent_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeSource
+    
+
+Import a public web page as a knowledge source: the page is fetched during the request and its text becomes the source’s content; `name` defaults to the page’s title, and `source_url` keeps the address. Send `refresh_frequency` (`daily` or `weekly`) to have the page read again by itself; without it the source changes only when agents.knowledge.sources.refresh is called. Page imports and refreshes together are limited to 120 a minute per team (429). To upload a file instead, use create. To import a whole website, call this once per page, a second or so apart. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
+
+  * `url` \- The address of a public web page to import. The page is fetched once, now, and its text is stored as the source’s content: headings, lists and tables are kept, scripts are not run. An address without a scheme is read as https. 400 with the reason when the page cannot be imported: it cannot be reached, needs a sign-in, is not a web page, its robots.txt does not allow `FishAudioBot`, it has almost no text without JavaScript, or its text is over 1 MB.
+  * `refresh_frequency` \- How often the web page is read again by itself: `off` (the default), `daily` or `weekly`. Only for a source imported with `url`; any value but `off` with a file returns 400. While it is `daily` or `weekly`, sessions use the source’s newest text without the agent being published again.
   * `folder_id` \- If you pass `agent_id`, passing a folder ID returns 400. Omit `folder_id`, pass `root`, or pass an empty string to leave the source outside any folder. For a shared source, you can pass a folder ID from your default workspace. If the folder does not exist there, the request returns 404.
   * `agent_id` \- Create the source as a private knowledge source of this agent, in the agent’s own workspace: it is appended to the agent’s draft `knowledge_base.knowledge_source_ids` and the draft’s `knowledge_base.enabled` is turned on. It reaches the live agent only after the next publish. 404 if the agent does not exist in your team; 400 if the draft already holds the maximum of 100 knowledge sources (nothing is created). Omit it to create a shared knowledge source in your default workspace.
   * `request_options` \- Request-level overrides
@@ -3233,12 +3399,14 @@ Fetch the full text and current revision number of a knowledge source. Use the s
             source: FileInput = OMIT,
             name: str = OMIT,
             description: str = OMIT,
+            refresh_frequency: str = OMIT,
             folder_id: str = OMIT,
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Rename the source and/or replace its content by uploading a new file in `source` (multipart). Replacing content increments `revision_number` while the id stays stable, and every attached agent’s draft picks it up immediately; published versions pin the revision they were published with, so republish each affected agent to put the new content live — that two-step (sync content, republish) is the nightly content-sync recipe. Send `folder_id` to move the source into a knowledge folder, or `folder_id=root` to take it out of its folder; a move alone does not create a revision. Works the same for a private knowledge source, except that it cannot be put in a folder. Uploading the bytes the current revision already holds does not create a new revision. **Arguments** :
+Rename the source and/or replace its content by uploading a new file in `source` (multipart). Replacing content increments `revision_number` while the id stays stable, and every attached agent’s draft picks it up immediately; published versions pin the revision they were published with, so republish each affected agent to put the new content live — that two-step (sync content, republish) is the nightly content-sync recipe. Send `folder_id` to move the source into a knowledge folder, or `folder_id=root` to take it out of its folder; a move alone does not create a revision. Works the same for a private knowledge source, except that it cannot be put in a folder. Uploading the bytes the current revision already holds does not create a new revision. A source imported from a web page (`source_url` is set) can be renamed and moved, but not given a file: sending `source` returns 400. Its content changes through agents.knowledge.sources.refresh, or by itself when `refresh_frequency` is `daily` or `weekly`. **Arguments** :
 
+  * `refresh_frequency` \- Change how often the web page is read again by itself: `off`, `daily` or `weekly`. The next read is counted from now, and a refresh that was paused after failed reads starts again. Omit to leave it as it is. Any value but `off` for a source made from a file returns 400.
   * `folder_id` \- Move the source into this knowledge folder, which must be in the source’s own workspace. `root` (or an empty value) takes it out of its folder; omit to leave it where it is. Moving never creates a new revision. 404 if the folder does not exist there. A private knowledge source cannot be moved into a folder (400); `root` is accepted.
   * `request_options` \- Request-level overrides
 
@@ -3253,6 +3421,21 @@ Rename the source and/or replace its content by uploading a new file in `source`
     
 
 Delete a knowledge source, shared or private. It is archived: reads of it return 404, and it is taken off the draft of every agent that had it (a private one, off its own agent’s draft). Agents already published keep using it until they are published again, so a live agent does not change under you; to take it off a live agent right away, publish that agent again (any other unpublished changes in its draft go live with it). `GET /v1/agent/knowledge-sources/{source_id}/agents` lists the agents using it before you delete. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### refresh
+    
+    
+    async def refresh(
+            source_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeSource
+    
+
+Read the web page of a source imported with `url` again and store its text. `last_fetched_at` moves every time. `revision_number` goes up only when the page’s text changed: then every attached agent’s draft picks the new revision up. When the text is the same, the content and `revision_number` stay as they were. 400 for a source made from a file (it has no page to read), and 400 with the reason when the page cannot be read now, in which case the source keeps the content it had. A refresh that works also clears `refresh_error` and restarts a paused automatic refresh. Page imports and refreshes together are limited to 120 a minute per team (429). **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4099,7 +4282,7 @@ Patch the draft configuration section by section; omitted sections keep their va
 
 Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
 
-  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
   * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
   * `request_options` \- Request-level overrides
 
@@ -4171,7 +4354,7 @@ Patch the draft configuration section by section; omitted sections keep their va
 
 Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
 
-  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
   * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
   * `request_options` \- Request-level overrides
 
@@ -4631,7 +4814,7 @@ List your team’s sessions, newest first. Filter by agent, status, conversation
             request_options: Optional[RequestOptions] = None) -> AgentSessionToken
     
 
-Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `language` (and `overrides.language`) accepts `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`, `pt`, `it`, `nl`; anything else is 422. Omit it to use the agent’s configured speaking language. `overrides.asr.model` picks the speech recognition model for this session, nested like the agent config’s `asr` section and with the same values as `asr.model`. It needs an API key. `overrides.llm.fallback` replaces the agent’s `llm.fallback` for this session, with the same shape and rules; each `custom` model needs its `api_key`. It needs an API key and `llm.fallback` in the agent’s `overrides_allowed`. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. **Arguments** :
+Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `language` (and `overrides.language`) accepts `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`, `pt`, `it`, `nl`; anything else is 422. Omit it to use the agent’s configured speaking language. `overrides.asr.model` picks the speech recognition model for this session, nested like the agent config’s `asr` section and with the same values as `asr.model`. It needs an API key. `overrides.llm.fallback` replaces the agent’s `llm.fallback` for this session, with the same shape and rules; each `custom` model needs its `api_key`. It needs an API key and `llm.fallback` in the agent’s `overrides_allowed`. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. When the session has no voice it can speak the answer is 422 with `code: voice_unavailable`: the agent’s voice was deleted from the Voice Library or taken down since it was saved, or `overrides.voice_id` names a voice the agent’s workspace cannot use. Select another voice. **Arguments** :
 
   * `timezone` \- IANA timezone (like `Asia/Tokyo`) for the agent’s sense of local date and time in this session. Overrides the agent’s configured timezone, which defaults to UTC. Invalid names are rejected with 422.
   * `client_timezone` \- The end user’s device timezone as an IANA name (like `Asia/Tokyo`), used as a fallback hint: it applies only when neither `timezone` nor the agent’s configured timezone is set, and invalid values are ignored rather than rejected. The Web SDK fills it automatically from the browser for public agents. When your backend creates the session, forward the value from your client.
@@ -4807,7 +4990,7 @@ List your team’s sessions, newest first. Filter by agent, status, conversation
             request_options: Optional[RequestOptions] = None) -> AgentSessionToken
     
 
-Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `language` (and `overrides.language`) accepts `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`, `pt`, `it`, `nl`; anything else is 422. Omit it to use the agent’s configured speaking language. `overrides.asr.model` picks the speech recognition model for this session, nested like the agent config’s `asr` section and with the same values as `asr.model`. It needs an API key. `overrides.llm.fallback` replaces the agent’s `llm.fallback` for this session, with the same shape and rules; each `custom` model needs its `api_key`. It needs an API key and `llm.fallback` in the agent’s `overrides_allowed`. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. **Arguments** :
+Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `language` (and `overrides.language`) accepts `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`, `pt`, `it`, `nl`; anything else is 422. Omit it to use the agent’s configured speaking language. `overrides.asr.model` picks the speech recognition model for this session, nested like the agent config’s `asr` section and with the same values as `asr.model`. It needs an API key. `overrides.llm.fallback` replaces the agent’s `llm.fallback` for this session, with the same shape and rules; each `custom` model needs its `api_key`. It needs an API key and `llm.fallback` in the agent’s `overrides_allowed`. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. When the session has no voice it can speak the answer is 422 with `code: voice_unavailable`: the agent’s voice was deleted from the Voice Library or taken down since it was saved, or `overrides.voice_id` names a voice the agent’s workspace cannot use. Select another voice. **Arguments** :
 
   * `timezone` \- IANA timezone (like `Asia/Tokyo`) for the agent’s sense of local date and time in this session. Overrides the agent’s configured timezone, which defaults to UTC. Invalid names are rejected with 422.
   * `client_timezone` \- The end user’s device timezone as an IANA name (like `Asia/Tokyo`), used as a fallback hint: it applies only when neither `timezone` nor the agent’s configured timezone is set, and invalid values are ignored rather than rejected. The Web SDK fills it automatically from the browser for public agents. When your backend creates the session, forward the value from your client.
@@ -6340,7 +6523,7 @@ Add conversation context, typically each line your agent speaks.
                   terms: Optional[list[str]] = None) -> None
     
 
-Change settings during the session. The server answers with a configured event.
+Change settings during the session. The server answers with a configured event. `results.verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected.
 
 #### keepalive
     
@@ -6405,7 +6588,7 @@ Add conversation context, typically each line your agent speaks.
                         terms: Optional[list[str]] = None) -> None
     
 
-Change settings during the session. The server answers with a configured event.
+Change settings during the session. The server answers with a configured event. `results.verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected.
 
 #### keepalive
     
@@ -7152,6 +7335,8 @@ Transcribe audio to text. The SDK never sends it again itself, also not after a 
             terms: Optional[list[str]] = None,
             text_format: Optional[ASRTextFormat] = None,
             primary_speaker: Optional[bool] = None,
+            verbatim: Optional[bool] = None,
+            diarization_mode: Optional[ASRDiarizationMode] = None,
             language_hints: Optional[list[str]] = None,
             config: ASRRealtimeConfig = ASRRealtimeConfig(),
             model: str = "transcribe-stream-2",
@@ -7169,6 +7354,8 @@ Stream audio and receive transcripts in real-time via WebSocket. Audio is divide
   * `terms` \- Names, products and jargon to recognize (overrides config.context.terms if provided)
   * `text_format` \- `transcribe-stream-2` only. The style for numbers, amounts and times: “written” (digits and symbols, the server default) or “spoken” (words, the way they were said). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.text_format if provided)
   * `primary_speaker` \- `transcribe-stream-2` only. True transcribes the person speaking to your agent and leaves out other voices in the background (server default: False). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.primary_speaker if provided)
+  * `verbatim` \- `transcribe-stream-2` only. False removes fillers (“um”, “uh”), stutters, accidental repetitions and short false starts (server default: True). Set it when the session starts; changing it during the session has no effect on the output and may be rejected. `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.verbatim if provided)
+  * `diarization_mode` \- `transcribe-stream-2` only. “standard” (the server default) or “pro” (enhanced separation of several speakers while diarize is on, an add-on of +$0.06 per session hour, billed from when it is active to the end of the session, even if you switch back or turn diarize off). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.diarization_mode if provided)
   * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes one language and refuses more with invalid_config. `transcribe-stream-1` ignores it without an error. None keeps the value in config; the field is sent only when it ends up set (overrides config.language_hints if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
   * `model` \- Realtime speech-to-text model: “transcribe-stream-2” (the default) or “transcribe-stream-1”. Any other value gets a transcribe-stream-1 session, without an error from the API; the started event’s `config["model"]` names the model that serves the session, and the SDK emits a UserWarning when the API did not know the name and another model serves the session
@@ -7316,6 +7503,8 @@ Transcribe audio to text (async). The SDK never sends it again itself, also not 
             terms: Optional[list[str]] = None,
             text_format: Optional[ASRTextFormat] = None,
             primary_speaker: Optional[bool] = None,
+            verbatim: Optional[bool] = None,
+            diarization_mode: Optional[ASRDiarizationMode] = None,
             language_hints: Optional[list[str]] = None,
             config: ASRRealtimeConfig = ASRRealtimeConfig(),
             model: str = "transcribe-stream-2",
@@ -7334,6 +7523,8 @@ Stream audio and receive transcripts in real-time via WebSocket (async). Audio i
   * `terms` \- Names, products and jargon to recognize (overrides config.context.terms if provided)
   * `text_format` \- `transcribe-stream-2` only. The style for numbers, amounts and times: “written” (digits and symbols, the server default) or “spoken” (words, the way they were said). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.text_format if provided)
   * `primary_speaker` \- `transcribe-stream-2` only. True transcribes the person speaking to your agent and leaves out other voices in the background (server default: False). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.primary_speaker if provided)
+  * `verbatim` \- `transcribe-stream-2` only. False removes fillers (“um”, “uh”), stutters, accidental repetitions and short false starts (server default: True). Set it when the session starts; changing it during the session has no effect on the output and may be rejected. `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.verbatim if provided)
+  * `diarization_mode` \- `transcribe-stream-2` only. “standard” (the server default) or “pro” (enhanced separation of several speakers while diarize is on, an add-on of +$0.06 per session hour, billed from when it is active to the end of the session, even if you switch back or turn diarize off). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.diarization_mode if provided)
   * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes one language and refuses more with invalid_config. `transcribe-stream-1` ignores it without an error. None keeps the value in config; the field is sent only when it ends up set (overrides config.language_hints if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
   * `model` \- Realtime speech-to-text model: “transcribe-stream-2” (the default) or “transcribe-stream-1”. Any other value gets a transcribe-stream-1 session, without an error from the API; the started event’s `config["model"]` names the model that serves the session, and the SDK emits a UserWarning when the API did not know the name and another model serves the session
@@ -7457,6 +7648,43 @@ Get package information. Sent again after a lost connection, 408, 429 or 5xx, at
     print(f"Balance: {package.balance}/{package.total}")
     
 
+#### get_billing_usage
+    
+    
+    def get_billing_usage(
+            *,
+            from_: str = OMIT,
+            to: str = OMIT,
+            group_by: BillingUsageGroupBy = OMIT,
+            product: str = OMIT,
+            model: str = OMIT,
+            include_empty_days: bool = OMIT,
+            team_id: str = OMIT,
+            request_options: Optional[RequestOptionsLike] = None) -> BillingUsage
+    
+
+Get daily billing usage and cost of the whole team, across all API keys. Needs a key with the `billing:read` scope, or a Classic key of a team owner, admin or billing member. Days are UTC; amounts are exact `Decimal` values in USD dollars. Past days can be restated: re-read the trailing 7 days and compare `last_changed_at`. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
+
+  * `from_` \- First UTC date, `YYYY-MM-DD` (`from` on the wire). The API’s default is 29 days before `to`
+  * `to` \- Last UTC date, `YYYY-MM-DD`. The API’s default is today. At most 90 days in all, and 730 days back
+  * `group_by` \- `sku` (the API’s default) or `product`
+  * `product` \- Comma-separated product filter, such as `tts,asr`
+  * `model` \- Comma-separated model filter, such as `s3-pro,s2-pro`
+  * `include_empty_days` \- Whether a day with no usage is returned as a zero-cost day. The API’s default is `True`
+  * `team_id` \- Optional team assertion. An API key always reads its own team; passing a different `team_id` returns `403 team_mismatch`
+  * `request_options` \- Request-level overrides
+
+**Returns** : The usage report **Example** :
+    
+    
+    client = FishAudio(api_key="...")  # a key with billing:read
+    usage = client.account.get_billing_usage()  # 30 UTC days up to today
+    if usage.summary.cost_usd is not None:
+        print(f"Total: ${usage.summary.cost_usd}")
+    for day in usage.days:
+        print(day.date, day.cost_usd, len(day.items))
+    
+
 ## AsyncAccountClient Objects
     
     
@@ -7510,6 +7738,43 @@ Get package information (async). Sent again after a lost connection, 408, 429 or
     client = AsyncFishAudio(api_key="...")
     package = await client.account.get_package()
     print(f"Balance: {package.balance}/{package.total}")
+    
+
+#### get_billing_usage
+    
+    
+    async def get_billing_usage(
+            *,
+            from_: str = OMIT,
+            to: str = OMIT,
+            group_by: BillingUsageGroupBy = OMIT,
+            product: str = OMIT,
+            model: str = OMIT,
+            include_empty_days: bool = OMIT,
+            team_id: str = OMIT,
+            request_options: Optional[RequestOptionsLike] = None) -> BillingUsage
+    
+
+Get daily billing usage and cost of the whole team, across all API keys (async). Needs a key with the `billing:read` scope, or a Classic key of a team owner, admin or billing member. Days are UTC; amounts are exact `Decimal` values in USD dollars. Past days can be restated: re-read the trailing 7 days and compare `last_changed_at`. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
+
+  * `from_` \- First UTC date, `YYYY-MM-DD` (`from` on the wire). The API’s default is 29 days before `to`
+  * `to` \- Last UTC date, `YYYY-MM-DD`. The API’s default is today. At most 90 days in all, and 730 days back
+  * `group_by` \- `sku` (the API’s default) or `product`
+  * `product` \- Comma-separated product filter, such as `tts,asr`
+  * `model` \- Comma-separated model filter, such as `s3-pro,s2-pro`
+  * `include_empty_days` \- Whether a day with no usage is returned as a zero-cost day. The API’s default is `True`
+  * `team_id` \- Optional team assertion. An API key always reads its own team; passing a different `team_id` returns `403 team_mismatch`
+  * `request_options` \- Request-level overrides
+
+**Returns** : The usage report **Example** :
+    
+    
+    client = AsyncFishAudio(api_key="...")  # a key with billing:read
+    usage = await client.account.get_billing_usage()  # 30 UTC days up to today
+    if usage.summary.cost_usd is not None:
+        print(f"Total: ${usage.summary.cost_usd}")
+    for day in usage.days:
+        print(day.date, day.cost_usd, len(day.items))
     
 
 Was this page helpful?

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:31.318911+00:00
+fetched_at: 2026-12-21T17:00:53.428524+00:00
 ---
 
 # Streaming Speech to Text - Fish Audio
@@ -98,7 +98,7 @@ Two models serve this endpoint, with the same turn detection, messages, and limi
   * **`transcribe-stream-2` (recommended)**: send `model: transcribe-stream-2` or `?model=transcribe-stream-2`, written exactly. Adds: 
     * **`language_hints`** : pass a single language hint (from 52 supported codes), the language you expect such as `["en"]`, in `config` or `configure` to guide recognition.
     * **`results.text_format`** : choose `"written"` (the default) for digits and symbols, or `"spoken"` for words, the way they were said, in `config` or `configure`.
-    * **`results.verbatim`** : default `true` keeps filler words, stutters, repetitions, and false starts; set to `false` to leave them out without rewording, in `config` or `configure` (no extra cost). See [Verbatim](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#verbatim).
+    * **`results.verbatim`** : default `true` keeps filler words, stutters, repetitions, and false starts; set to `false` to leave them out without rewording (no extra cost). Set it in `config` when the session starts; changing it in `configure` has no effect on the output and may be rejected. See [Verbatim](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#verbatim).
     * **`results.primary_speaker`** : `true` transcribes the person speaking to your agent and leaves out background voices, using opt-in acoustic primary-speaker filtering on finalized multi-speaker turns (`config` or `configure`).
     * **`results.diarization_mode`** : choose `"standard"` (the default, built-in speaker tags included in the session price) or `"pro"` (enhanced multi-speaker separation, +$0.06 / session hour add-on) in `config` or `configure`.
   * **`transcribe-stream-1`** : the default when you name no model, or a [well-formed](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#choose-the-model) name that is not an exact match. This includes `transcribe-2-pro`, the model for recordings, which this endpoint does not serve. Refuses `results.text_format`, `results.verbatim`, `results.primary_speaker` and `results.diarization_mode` with `invalid_config` (or `configured` with `ok: false`), and ignores well-typed `language_hints`.
@@ -107,7 +107,7 @@ Both models also support structured [`results.speaker_turns`](https://docs.fish.
 
 ## Quick start
 
-With the Python or TypeScript SDK, name the model, pass an iterator of audio chunks and read the events it returns. Install it with `pip install --upgrade fish-audio-sdk` or `npm install fish-audio` and set `FISH_API_KEY` in your environment.
+With the Python or TypeScript SDK, name the model, pass an iterator of audio chunks and read the events it returns. Install it with `pip install --upgrade fish-audio-sdk` or `npm install fish-audio`. Set `FISH_API_KEY` in your environment to a key with `stt:write`. [Add this scope to a fish.ai key on fish.audio](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes#which-console-to-create-a-key-in).
 
 Python
 

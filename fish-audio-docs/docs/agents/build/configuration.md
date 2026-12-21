@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:31.221781+00:00
+fetched_at: 2026-12-21T17:00:58.809717+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -342,7 +342,7 @@ Section| What it holds| Documented in
 `variables`| Default values for the `{{placeholders}}` in the configured text and what a placeholder without a value does| [Dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables#default-values)  
 `llm`| Conversation model settings, including a custom LLM endpoint and fallback models| [Custom LLM](https://docs.fish.audio/agents/build/custom-llm), [LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback)  
   
-One field sits beside the sections: `mode` picks what runs the agent’s voice calls. `pipeline` (default) runs the language model (`llm`) with the speech model. `realtime` (preview) runs the whole call on one speech-to-speech model. See [Realtime mode](https://docs.fish.audio/agents/build/realtime-mode).
+One field sits beside the sections: `mode` picks what runs the agent’s voice calls. `pipeline` (default) runs the language model (`llm`) with the speech model. `realtime` runs the whole call on one speech-to-speech model. See [Realtime mode](https://docs.fish.audio/agents/build/realtime-mode).
 
 ## Going further
 

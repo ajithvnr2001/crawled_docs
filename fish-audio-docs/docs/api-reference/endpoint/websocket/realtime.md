@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:29.226485+00:00
+fetched_at: 2026-12-21T17:00:58.029018+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -59,10 +59,12 @@ To see how Realtime1-Mini compares with other speech-to-speech models, the [Fish
 
 This is a different endpoint from the [Duplex API](https://docs.fish.audio/features/duplex-api) (`/v1/duplex/converse`), where you bring your own language model, and from the [OpenAI-compatible Realtime endpoint](https://docs.fish.audio/developer-guide/compat/realtime-protocol) (`/compat/v1/realtime`), which offers text to speech and transcription without an agent or turn detection.
 
+The same model also takes one HTTP request per turn, with your own turn-taking: [Chat Completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions). [Fish Realtime](https://docs.fish.audio/features/fish-realtime) compares the two.
+
 ## Before you start
 
   * A [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and API credit. A Scoped key needs the `realtime:write` scope; a Classic key includes it. See [API Key Types, Scopes, and Spend Limits](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes).
-  * Connect from your server. Don’t ship your API key in a browser, mobile, or desktop app.
+  * Connect from your server. Don’t ship your API key in a browser, mobile, or desktop app: there, use a [one-time token](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens) that your server mints.
 
 
 
@@ -80,7 +82,7 @@ Status| Meaning
 400| The request is malformed: for example, the `model` header and `?model=` disagree (`x-fish-error-code: conflicting_model`), or the `model` value is invalid (`invalid_model_parameter`).  
 401| The API key is missing or invalid.  
 402| Not enough API credit, or the API key reached its spend limit.  
-403| The Scoped API key doesn’t have the `realtime:write` scope (`x-fish-error-code: insufficient_scope`).  
+403| `insufficient_scope`: the Scoped API key or token doesn’t have the `realtime:write` scope. [Grant `realtime:write` on fish.audio](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes#which-console-to-create-a-key-in) or mint a token with that scope. `origin_not_allowed`: check the token’s `allowed_origins`.  
 429| Your team is at its concurrency limit.  
 503| The service is temporarily unavailable. Retry later with backoff, and honor `Retry-After` when present.  
   
@@ -611,7 +613,28 @@ Go
     }
     
 
-To listen to the reply, convert it with `ffmpeg -f s16le -ar 24000 -ac 1 -i reply.pcm reply.wav`. For a live call, send the caller’s audio with `input_audio_buffer.append` as in the Quickstart (`await conn.input_audio_buffer.append(audio=...)` in Python), and answer tool calls as in Tool calls.
+To listen to the reply, convert it with `ffmpeg -f s16le -ar 24000 -ac 1 -i reply.pcm reply.wav`. For a live call, send the caller’s audio with `input_audio_buffer.append` as in the Quickstart (`await conn.input_audio_buffer.append(audio=...)` in Python), and answer tool calls as in Tool calls. In a browser, pass a [one-time token](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens) instead of your API key, and use the SDK’s `OpenAIRealtimeWebSocket`. Your server mints the token with the `realtime:write` scope, one per connection.
+
+Browser
+    
+    
+    import OpenAI from "openai";
+    import { OpenAIRealtimeWebSocket } from "openai/realtime/websocket";
+    
+    const { token } = await fetch("/api/fish-token", { method: "POST" }).then(r =>
+      r.json()
+    );
+    const client = new OpenAI({
+      apiKey: token,
+      baseURL: "https://api.fish.audio/v1",
+      dangerouslyAllowBrowser: true,
+    });
+    const rt = new OpenAIRealtimeWebSocket({ model: "realtime-1-mini" }, client);
+    rt.socket.addEventListener("open", () => rt.send({ type: "response.create" }));
+    rt.on("response.output_audio_transcript.delta", event =>
+      console.log(event.delta)
+    );
+    
 
 ## Session configuration
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:31.444213+00:00
+fetched_at: 2026-12-21T17:00:56.783043+00:00
 ---
 
 # Changelog - Fish Audio
@@ -31,7 +31,7 @@ December 19, 2026
 
 ## Realtime Speech to Text: Verbatim removal
 
-`transcribe-stream-2` on `wss://api.fish.audio/v1/asr/realtime` now supports `results.verbatim` (boolean, default `true`) in `config` and `configure` at no extra cost.
+`transcribe-stream-2` on `wss://api.fish.audio/v1/asr/realtime` now supports `results.verbatim` (boolean, default `true`) in `config` at no extra cost. Set it when the session starts; changing it in `configure` has no effect on the output and may be rejected.
 
   * **`true` (default)** keeps filler words, stutters, repetitions, and false starts.
   * **`false`** leaves out filler sounds (such as “um” and “uh”), stutters, accidental repetitions, and short false starts without rewording, across `draft`, `eager_end_of_turn` and `committed`.

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:32.365653+00:00
+fetched_at: 2026-12-21T17:00:57.066766+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -41,7 +41,7 @@ Copy pageCopy page
 
 ## API Pricing
 
-The Fish Audio API bills by actual usage. You can pay as you go with no monthly minimum, or subscribe to a monthly plan for a higher concurrency limit. A plan’s monthly fee becomes subscription credit of the same amount, which is used before your API credit and stays valid for its billing period and the next two.
+The Fish Audio API bills by actual usage. You can pay as you go with no monthly minimum, or subscribe to a monthly plan for a higher concurrency limit. A plan’s monthly fee becomes subscription credit of the same amount, which is used before your API credit and stays valid for its billing period and the next two. Fish.audio app credits (Plus or Pro) pay for creative tools, not API requests.
 
 ### Text-to-Speech (TTS) Models
 
@@ -225,7 +225,7 @@ A team that has never topped up or paid for a plan has 5 API concurrent requests
 
 Topping up adds API credit but does not raise your API concurrency limit. To get more API concurrency, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/). An upgrade applies as soon as the payment succeeds. If your account already has a higher limit, you keep it.
 
-Speech-to-text requests count against the same concurrency limit as your other API requests, shared by all API keys on your account. Each `/v1/asr` request holds one slot until its response is returned, which for long recordings can be several minutes. Each open `/v1/duplex/converse` WebSocket session likewise holds one concurrency slot from the moment it opens until it closes, shared with your other API requests. API responses report your limit and how many of your slots were in use when the request took its slot:
+Speech-to-text requests count against the same concurrency limit as your other API requests, shared by all API keys on your account. Each `/v1/asr` request holds one slot until its response is returned, which for long recordings can be several minutes. Each open `/v1/duplex/converse` WebSocket session likewise holds one concurrency slot from the moment it opens until it closes, shared with your other API requests. API responses report your limit and how many of your slots were in use when the request took its slot (the `/v1/asr/realtime` upgrade response omitted these headers in our tests):
     
     
     ratelimit-limit-concurrency: 5

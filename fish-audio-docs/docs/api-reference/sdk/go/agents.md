@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agents/
 title: Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:21.874869+00:00
+fetched_at: 2026-12-21T17:00:50.803066+00:00
 ---
 
 # Agents - Fish Audio
@@ -41,6 +41,9 @@ Back to top
   * type AgentsConfigService
     * func (*AgentsConfigService) Get
     * func (*AgentsConfigService) Update
+  * type AgentsDataRetentionService
+    * func (*AgentsDataRetentionService) Get
+    * func (*AgentsDataRetentionService) Update
   * type AgentsDeploymentsService
     * func (*AgentsDeploymentsService) List
   * type AgentsDisclosureClipsService
@@ -72,10 +75,12 @@ Back to top
   * type AgentsKnowledgeService
   * type AgentsKnowledgeSourcesService
     * func (*AgentsKnowledgeSourcesService) Create
+    * func (*AgentsKnowledgeSourcesService) CreateFromURL
     * func (*AgentsKnowledgeSourcesService) Delete
     * func (*AgentsKnowledgeSourcesService) Get
     * func (*AgentsKnowledgeSourcesService) List
     * func (*AgentsKnowledgeSourcesService) ListAgents
+    * func (*AgentsKnowledgeSourcesService) Refresh
     * func (*AgentsKnowledgeSourcesService) Update
   * type AgentsLLMModelsService
     * func (*AgentsLLMModelsService) List
@@ -404,7 +409,7 @@ Stop sends POST /v1/agent/campaigns/{campaign_id}/stop. End the campaign for goo
     func (s *AgentsCampaignsService) Update(ctx context.Context, campaignID string, params *CampaignUpdatePayload, opts ...RequestOptions) (*Campaign, error)
     
 
-Update sends PATCH /v1/agent/campaigns/{campaign_id}. Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes name, max_concurrency and voicemail_message_on. A paused one also takes agent_id, phone_number_ids and default_dynamic_variables.
+Update sends PATCH /v1/agent/campaigns/{campaign_id}. Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes name, max_concurrency, voicemail_message_on and calling_hours.excluded_dates. A paused one also takes agent_id, phone_number_ids, calling_hours and default_dynamic_variables.
 
 ## type AgentsConfigService
 
@@ -431,6 +436,32 @@ Get sends GET /v1/agent/agents/{agent_id}/config. Read the agent’s current dra
     
 
 Update sends PATCH /v1/agent/agents/{agent_id}/config. Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. prompt.system_prompt is limited to 64000 tokens, 32000 when llm.model is google/gemma-4-26b-a4b-it or the agent runs realtime-1-mini in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. voice.voice_id accepts any public voice model id. voice.speaking_language accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. voice.expressive (default true) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The asr section configures speech recognition. asr.model picks the model when voice.engine is fish_tts: fish_audio:transcribe-stream-2 or fish_audio:transcribe-stream-1 (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or deepgram:nova-3. Under live3, speech recognition is managed automatically by the platform. Its former id fish_audio:transcribe-1-pro-realtime is still accepted and reads back as fish_audio:transcribe-stream-1. asr.multilingual (default false) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect voice.speaking_language (models other than deepgram:nova-3 may still transcribe clear speech in another language). asr.strict_language (default false) enforces voice.speaking_language whatever asr.multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. asr.keyterms is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. [] clears it and 20-50 focused terms work best. voice.background_sound sets a looping ambience the worker mixes under the agent’s voice: preset is off (default) or one of office, call_center, restaurant, cafe, city_street, phone_line, phone_line_digital, custom. volume (0-1, default 0.15) is the ambience’s gain relative to the voice. custom_asset_id names a clip uploaded through POST /v1/agent/background-sounds; required with preset: “custom”, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. tool_ids and knowledge_source_ids replace their attachment lists wholesale and every id must resolve, else 422. The knowledge_sources list a config read returns under knowledge_base is read-only (422 if sent): drop it before sending a read knowledge_base back. llm.custom points the agent at your own OpenAI-compatible endpoint; mutually exclusive with llm.model, cleared with an explicit null. Its response_timeout_ms (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. llm.fallback sets what the agent tries after its model fails: platform (default), manual (models in order, 1 to 3) or off. In manual, each model and primary (the agent’s own model) take optional ttft_timeout_ms (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and total_timeout_ms (1000-120000, at least ttft_timeout_ms when both are set, no limit when not set), and the first model can set parallel.kick_in_ms (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request: - Every field comes back. Omitted fields keep their value or default. - asr.keyterms and voice.pronunciation_dictionary_ids are trimmed and de-duplicated in order. tool_ids is de-duplicated in order. - A tool that was archived drops out of tool_ids at the next tools write. - conversation.interruption_ignore_phrases collapses inner spaces and drops case-insensitive duplicates. - conversation.timezone, transfer phone numbers and transfer text fields are trimmed. - conversation.eagerness and conversation.response_wait_ms move together. The wait wins when both are sent, and the tier is derived from it. - conversation.response_max_wait_ms: 0 reads back as null (automatic). - conversation.backchannel keeps the fields you omit. strength: null goes back to the speech engine’s own setting. - conversation.reengage keeps the fields you omit, and conversation.reengage.schedule reads back as conversation.reengage.steps. - conversation also returns reengage_enabled, copied from reengage.enabled. It is deprecated. - knowledge_base.enabled becomes true when you attach sources and omit it. - llm.custom.base_url drops a trailing / and /chat/completions. llm.custom.model is trimmed. Setting llm.custom resets llm.model to the platform default. - Secrets read back as has_secret, and llm.custom.api_key as null. - voice.voice_id reads back as the name while the agent speaks one of the live3 voices. Switching voice.engine to fish_tts returns it to the agent’s Voice Library voice, and switching back to live3 restores the name. A new agent, and one still on the default voice when it switches to live3, starts on clara. - voice.live3_voice is deprecated and mirrors that name capitalized (Clara), null when voice.voice_id is a Voice Library voice. - voice also returns keyterms, multilingual_asr and asr_model copied from asr. They are deprecated. - config_hash and updated_at are set by the server. Compare against this response, or against config_hash, rather than the request body. Publishing never rewrites these values.
+
+## type AgentsDataRetentionService
+
+AgentsDataRetentionService is client.Agents.DataRetention.
+    
+    
+    type AgentsDataRetentionService struct {
+        // contains filtered or unexported fields
+    }
+    
+
+### func (*AgentsDataRetentionService) Get
+    
+    
+    func (s *AgentsDataRetentionService) Get(ctx context.Context, agentID string, opts ...RequestOptions) (*AgentDataRetention, error)
+    
+
+Get sends GET /v1/agent/agents/{agent_id}/data-retention. Read how long this agent’s session content (transcripts, recordings, analysis and caller details) is kept, along with the team policy that bounds it. hours is the agent’s own setting (null follows the team default, 0 deletes content right after each call). effective_hours is the duration applied to new sessions after clamping against the team policy (null means content is kept indefinitely). Call duration and billing records are always kept. Requires an API key with the agents:read scope (or a classic key).
+
+### func (*AgentsDataRetentionService) Update
+    
+    
+    func (s *AgentsDataRetentionService) Update(ctx context.Context, agentID string, params *AgentDataRetentionUpdatePayload, opts ...RequestOptions) (*AgentDataRetentionUpdateResult, error)
+    
+
+Update sends PUT /v1/agent/agents/{agent_id}/data-retention. Set how long this agent’s session content is kept, in integer hours. Pass 0 to delete content right after each call (once post-call processing finishes), or null to reset the agent to the team default. Values outside [policy.min_hours, policy.max_hours] are rejected with 422. Data retention is an agent-level compliance setting and is not versioned: changes apply to new sessions immediately and do not move on publish or rollback. Shortening the period also shortens the agent’s existing unpurged sessions (reported in rescheduled_sessions) and cannot be undone. Lengthening the period or resetting to indefinite only applies to new sessions. Requires an API key with the agents:write scope (or a classic key) created by an active team owner or admin. Calls made with a key whose creator is not currently an active owner or admin of the team return 403.
 
 ## type AgentsDeploymentsService
 
@@ -700,7 +731,15 @@ AgentsKnowledgeSourcesService is client.Agents.Knowledge.Sources.
     func (s *AgentsKnowledgeSourcesService) Create(ctx context.Context, params *KnowledgeSourcesCreateParams, opts ...RequestOptions) (*KnowledgeSource, error)
     
 
-Create sends POST /v1/agent/knowledge-sources. Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send multipart/form-data with the file in source; name defaults to the file name. Without agent_id it creates a shared knowledge source: send folder_id to put it in a knowledge folder (otherwise it is created outside any folder; folder_id=root says so explicitly), and attach it to agents via the agent config’s knowledge_base.knowledge_source_ids. With agent_id it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit folder_id, pass root, or pass an empty string.
+Create sends POST /v1/agent/knowledge-sources. Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source; name defaults to the file name. To import a public web page instead, use CreateFromURL. Without agent_id it creates a shared knowledge source: send folder_id to put it in a knowledge folder (otherwise it is created outside any folder; folder_id=root says so explicitly), and attach it to agents via the agent config’s knowledge_base.knowledge_source_ids. With agent_id it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit folder_id, pass root, or pass an empty string.
+
+### func (*AgentsKnowledgeSourcesService) CreateFromURL
+    
+    
+    func (s *AgentsKnowledgeSourcesService) CreateFromURL(ctx context.Context, params *KnowledgeSourcesCreateFromURLParams, opts ...RequestOptions) (*KnowledgeSource, error)
+    
+
+CreateFromURL sends POST /v1/agent/knowledge-sources. Import a public web page as a knowledge source: the page is fetched during the request and its text becomes the source’s content; name defaults to the page’s title, and source_url keeps the address. Send refresh_frequency (daily or weekly) to have the page read again by itself; without it the source changes only when Agents.Knowledge.Sources.Refresh is called. Page imports and refreshes together are limited to 120 a minute per team (429). To upload a file instead, use Create. To import a whole website, call this once per page, a second or so apart. Without agent_id it creates a shared knowledge source: send folder_id to put it in a knowledge folder (otherwise it is created outside any folder; folder_id=root says so explicitly), and attach it to agents via the agent config’s knowledge_base.knowledge_source_ids. With agent_id it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit folder_id, pass root, or pass an empty string.
 
 ### func (*AgentsKnowledgeSourcesService) Delete
     
@@ -734,13 +773,21 @@ List sends GET /v1/agent/knowledge-sources. List your team’s knowledge sources
 
 ListAgents sends GET /v1/agent/knowledge-sources/{source_id}/agents. Every agent that references this source in its draft or live version’s configuration — the check before a delete. For a private knowledge source this is at most its own agent, and only while it is mounted.
 
+### func (*AgentsKnowledgeSourcesService) Refresh
+    
+    
+    func (s *AgentsKnowledgeSourcesService) Refresh(ctx context.Context, sourceID string, opts ...RequestOptions) (*KnowledgeSource, error)
+    
+
+Refresh sends POST /v1/agent/knowledge-sources/{source_id}/refresh. Read the web page of a source imported with url again and store its text. last_fetched_at moves every time. revision_number goes up only when the page’s text changed: then every attached agent’s draft picks the new revision up. When the text is the same, the content and revision_number stay as they were. 400 for a source made from a file (it has no page to read), and 400 with the reason when the page cannot be read now, in which case the source keeps the content it had. A refresh that works also clears refresh_error and restarts a paused automatic refresh. Page imports and refreshes together are limited to 120 a minute per team (429).
+
 ### func (*AgentsKnowledgeSourcesService) Update
     
     
     func (s *AgentsKnowledgeSourcesService) Update(ctx context.Context, sourceID string, params *KnowledgeSourcesUpdateParams, opts ...RequestOptions) (*KnowledgeSource, error)
     
 
-Update sends PATCH /v1/agent/knowledge-sources/{source_id}. Rename the source and/or replace its content by uploading a new file in source (multipart). Replacing content increments revision_number while the id stays stable, and every attached agent’s draft picks it up immediately; published versions pin the revision they were published with, so republish each affected agent to put the new content live — that two-step (sync content, republish) is the nightly content-sync recipe. Send folder_id to move the source into a knowledge folder, or folder_id=root to take it out of its folder; a move alone does not create a revision. Works the same for a private knowledge source, except that it cannot be put in a folder. Uploading the bytes the current revision already holds does not create a new revision.
+Update sends PATCH /v1/agent/knowledge-sources/{source_id}. Rename the source and/or replace its content by uploading a new file in source (multipart). Replacing content increments revision_number while the id stays stable, and every attached agent’s draft picks it up immediately; published versions pin the revision they were published with, so republish each affected agent to put the new content live — that two-step (sync content, republish) is the nightly content-sync recipe. Send folder_id to move the source into a knowledge folder, or folder_id=root to take it out of its folder; a move alone does not create a revision. Works the same for a private knowledge source, except that it cannot be put in a folder. Uploading the bytes the current revision already holds does not create a new revision. A source imported from a web page (source_url is set) can be renamed and moved, but not given a file: sending source returns 400. Its content changes through Agents.Knowledge.Sources.Refresh, or by itself when refresh_frequency is daily or weekly.
 
 ## type AgentsLLMModelsService
 
@@ -844,6 +891,7 @@ AgentsService is the Agent API: client.Agents.
     
     type AgentsService struct {
         Config           *AgentsConfigService
+        DataRetention    *AgentsDataRetentionService
         Versions         *AgentsVersionsService
         Deployments      *AgentsDeploymentsService
         Tools            *AgentsToolsService
@@ -952,7 +1000,7 @@ AgentsSessionsService is client.Agents.Sessions.
     func (s *AgentsSessionsService) Create(ctx context.Context, params *AgentSessionCreatePayload, opts ...RequestOptions) (*AgentSessionToken, error)
     
 
-Create sends POST /v1/agent/sessions. Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request Origin must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before expires_at ends as failed. language (and overrides.language) accepts en, ja, zh, ko, es, fr, de, pt, it, nl; anything else is 422. Omit it to use the agent’s configured speaking language. overrides.asr.model picks the speech recognition model for this session, nested like the agent config’s asr section and with the same values as asr.model. It needs an API key. overrides.llm.fallback replaces the agent’s llm.fallback for this session, with the same shape and rules; each custom model needs its api_key. It needs an API key and llm.fallback in the agent’s overrides_allowed. When every concurrent line of your team is in use the answer is 429 with code: concurrency_limit_exceeded, a retry_after in seconds and a Retry-After header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it.
+Create sends POST /v1/agent/sessions. Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request Origin must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before expires_at ends as failed. language (and overrides.language) accepts en, ja, zh, ko, es, fr, de, pt, it, nl; anything else is 422. Omit it to use the agent’s configured speaking language. overrides.asr.model picks the speech recognition model for this session, nested like the agent config’s asr section and with the same values as asr.model. It needs an API key. overrides.llm.fallback replaces the agent’s llm.fallback for this session, with the same shape and rules; each custom model needs its api_key. It needs an API key and llm.fallback in the agent’s overrides_allowed. When every concurrent line of your team is in use the answer is 429 with code: concurrency_limit_exceeded, a retry_after in seconds and a Retry-After header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. When the session has no voice it can speak the answer is 422 with code: voice_unavailable: the agent’s voice was deleted from the Voice Library or taken down since it was saved, or overrides.voice_id names a voice the agent’s workspace cannot use. Select another voice.
 
 ### func (*AgentsSessionsService) Delete
     

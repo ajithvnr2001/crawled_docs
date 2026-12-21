@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech/
 title: Text to Speech API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:06.843493+00:00
+fetched_at: 2026-12-21T17:00:58.438234+00:00
 ---
 
 # Text to Speech API - Fish Audio
@@ -144,7 +144,7 @@ TTS (v1)
 
 Copy pageCopy page
 
-Convert text to speech
+POST /v1/tts reference: JSON or MessagePack body, model header (default s3-pro), reference_id, prosody, latency, and MP3, WAV, PCM, or Opus output.
 
 Copy pageCopy page
 
@@ -738,7 +738,11 @@ Show child attributes
 
 200
 
+audio/mpeg
+
 Request fulfilled, document follows
+
+The response is of type `file`.
 
 Was this page helpful?
 

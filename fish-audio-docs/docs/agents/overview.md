@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/overview/
 title: Voice Agents Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:26.701064+00:00
+fetched_at: 2026-12-21T17:00:58.579533+00:00
 ---
 
 # Voice Agents Overview - Fish Audio
@@ -107,7 +107,7 @@ Call your backend with [webhook tools](https://docs.fish.audio/agents/build/webh
 
 ## Realtime mode
 
-Run voice calls on one speech-to-speech model that hears the caller directly, in every language. In preview.
+Run voice calls on one speech-to-speech model that hears the caller directly, in every language.
 
 ## Dynamic variables
 
