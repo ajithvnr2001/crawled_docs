@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/
 title: Think \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:54:00.018169+00:00
+fetched_at: 2026-12-21T08:35:48.793399+00:00
 ---
 
 # Think · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-18T07:54:00.018169+00:00
 
 # Think
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick start Install Server Client Configuration TracingThink vs AIChatAgent When to use AIChatAgent When to use ThinkChoose a turn API runTurn() Pick a shortcut Add messages without a turnIn this sectionAcknowledgmentsExampleRelated
 
@@ -180,7 +180,7 @@ That is it. Think handles the WebSocket chat protocol, message persistence, the 
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-18",
+      "compatibility_date": "2026-12-21",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -207,7 +207,7 @@ That is it. Think handles the WebSocket chat protocol, message persistence, the 
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-18"
+    compatibility_date = "2026-12-21"
     compatibility_flags = ["nodejs_compat"]
     
     [ai]
@@ -240,7 +240,7 @@ cloudflare.config.tsts
       	name: "my-agent",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-18",
+      	compatibilityDate: "2026-12-21",
       	env: {
       		OTLP: bindings.otlp(),
       	},
@@ -553,9 +553,9 @@ Think's design is inspired by [Pi ↗︎](https://pi.dev).
 
 ## Example
 
-### [Assistant example](https://github.com/cloudflare/agents/tree/main/examples/assistant)
+### [Computer Skills example](https://github.com/cloudflare/agents/tree/main/examples/computer-skills)
 
-Explore a multi-session Think assistant with sub-agent routing, shared workspace, MCP, chat recovery, and GitHub OAuth.
+Explore a Think agent whose Agent Skills are plain files in its Workspace, with scripts run through exec.
 
 ## Related
 

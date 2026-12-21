@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-pipelines/sql-reference/scalar-functions/regex/
 title: Regex functions \u00b7 Cloudflare Basin Pipelines Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:26.459574+00:00
+fetched_at: 2026-12-21T08:35:47.961215+00:00
 ---
 
 # Regex functions · Cloudflare Basin Pipelines Docs
@@ -22,7 +22,7 @@ SQL reference
 
 # Regex functions
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-pipelines/sql-reference/scalar-functions/regex/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewregexp_likeregexp_matchregexp_replaceposition
 
@@ -66,7 +66,7 @@ Returns true if a [regular expression ↗︎](https://docs.rs/regex/latest/regex
     | true                                             |
     +--------------------------------------------------+
 
-Additional examples can be found [here ↗︎](https://github.com/apache/datafusion/blob/main/datafusion-examples/examples/regexp.rs)
+See the [Apache DataFusion regular expression examples ↗︎](https://github.com/apache/datafusion/blob/main/datafusion-examples/examples/builtin_functions/regexp.rs).
 
 ## `regexp_match`
 
@@ -104,7 +104,7 @@ Returns a list of [regular expression ↗︎](https://docs.rs/regex/latest/regex
     | [B]                                               |
     +---------------------------------------------------+
 
-Additional examples can be found [here ↗︎](https://github.com/apache/datafusion/blob/main/datafusion-examples/examples/regexp.rs)
+See the [Apache DataFusion regular expression examples ↗︎](https://github.com/apache/datafusion/blob/main/datafusion-examples/examples/builtin_functions/regexp.rs).
 
 ## `regexp_replace`
 
@@ -144,7 +144,7 @@ Replaces substrings in a string that match a [regular expression ↗︎](https:/
     | aAbBac                                                            |
     +-------------------------------------------------------------------+
 
-Additional examples can be found [here ↗︎](https://github.com/apache/datafusion/blob/main/datafusion-examples/examples/regexp.rs)
+See the [Apache DataFusion regular expression examples ↗︎](https://github.com/apache/datafusion/blob/main/datafusion-examples/examples/builtin_functions/regexp.rs).
 
 ## `position`
 

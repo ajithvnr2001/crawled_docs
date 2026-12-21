@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/key-transparency/api/namespaces/
 title: Namespaces \u00b7 Cloudflare Key Transparency Auditor docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:39.691103+00:00
+fetched_at: 2026-12-21T08:35:48.324176+00:00
 ---
 
 # Namespaces · Cloudflare Key Transparency Auditor docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:39.691103+00:00
 
 # Namespaces
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/key-transparency/api/namespaces/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a namespaceList all namespacesDisable a namespace
 
@@ -33,7 +33,7 @@ The following fields are required when making a `POST` request:
   * `root`
   * `signature_version`: 
     * 0x0001 for [Protobuf serialisation ↗︎](https://github.com/cloudflare/plexi/blob/main/plexi_core/src/proto/specs/types.proto) Ed25519 signature from the Auditor
-    * 0x0002 for [bincode serialisation ↗︎](https://github.com/bincode-org/bincode/blob/trunk/docs/spec.md) E25519 serialisation by the Auditor
+    * 0x0002 for [bincode serialisation ↗︎](https://docs.rs/bincode/2.0.1/bincode/spec/index.html) E25519 serialisation by the Auditor
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/build-an-api-to-access-d1/
 title: Build an API to access D1 using a proxy Worker \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:21.303691+00:00
+fetched_at: 2026-12-21T08:35:52.606910+00:00
 ---
 
 # Build an API to access D1 using a proxy Worker · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:21.303691+00:00
 
 # Build an API to access D1 using a proxy Worker
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a new project2\. Install Hono3\. Add an API_KEY4\. Initialize the application5\. Add API endpoints6\. Create a database7\. Add a binding8\. Create a table9\. Query the database10\. Test the API11\. Deploy the APISummaryNext steps
 
@@ -653,7 +653,7 @@ In this tutorial, you have:
 
 ## Next steps
 
-You can check out a similar implementation that uses Zod for validation in [this GitHub repository ↗︎](https://github.com/elithrar/http-api-d1-example). If you want to build an OpenAPI compliant API for your D1 database, you should use the [Cloudflare Workers OpenAPI 3.1 template ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/templates/worker-openapi).
+You can check out a similar implementation that uses Zod for validation in [this GitHub repository ↗︎](https://github.com/elithrar/http-api-d1-example). If you want to build an OpenAPI compliant API for your D1 database, you should use the [Cloudflare Workers OpenAPI 3.1 template ↗︎](https://github.com/cloudflare/templates/tree/main/chanfana-openapi-template).
 
 Was this helpful?
 

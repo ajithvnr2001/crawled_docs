@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/tutorials/generate-youtube-thumbnails-with-workers-and-images/
 title: Generate YouTube thumbnails with Workers and Cloudflare Image Resizing \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:14.728718+00:00
+fetched_at: 2026-12-21T08:35:52.387148+00:00
 ---
 
 # Generate YouTube thumbnails with Workers and Cloudflare Image Resizing · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-26T10:37:14.728718+00:00
 
 # Generate YouTube thumbnails with Workers and Cloudflare Image Resizing
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startLearning goalsUpload your image Upload with the dashboard Upload with the APICreate a Worker to transform text to imageCreate a Worker to display the original imageAdd custom text on your imageRelated resources
 
@@ -106,7 +106,7 @@ Now that you have uploaded your image, you will use it as the background image f
 
 ## Create a Worker to transform text to image
 
-After uploading your image, create a Worker that will enable you to transform text to image. This image can be used as an overlay on the background image you uploaded. Use the [rustwasm-worker-template ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/templates/worker-rust).
+After uploading your image, create a Worker that will enable you to transform text to image. This image can be used as an overlay on the background image you uploaded. Use the [workers-rs `hello-world` template ↗︎](https://github.com/cloudflare/workers-rs/tree/main/templates/hello-world).
 
 You will need the following before you begin:
 
@@ -298,7 +298,7 @@ You will now make a few changes to the files in your project directory.
       Ok(Response::from_bytes(text_png.data)?.with_headers(headers))
     }
 
-The final `lib.rs` file should look as follows. Find the full code as an example repository on [GitHub ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/templates/examples/worker-to-text).
+The final `lib.rs` file should look as follows. Find the full code as an example repository on [GitHub ↗︎](https://github.com/cloudflare/workers-sdk/tree/4653bbaf90930c5bf9e6e21e3ac311f9237f0d4a/templates/examples/worker-to-text).
     
     
     use text_to_png::{TextPng, TextRenderer};

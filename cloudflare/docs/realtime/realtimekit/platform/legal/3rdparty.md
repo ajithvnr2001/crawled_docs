@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/platform/legal/3rdparty/
 title: Third party licenses \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:44.420366+00:00
+fetched_at: 2026-12-21T08:35:50.743373+00:00
 ---
 
 # Third party licenses · Cloudflare Realtime docs
@@ -13,16 +13,16 @@ fetched_at: 2026-10-20T06:57:44.420366+00:00
   2. /[Realtime](https://developers.cloudflare.com/realtime/)
   3. /…
 
-[Realtimekit](https://developers.cloudflare.com/realtime/realtimekit/)[Platform](https://developers.cloudflare.com/realtime/realtimekit/platform/)
+[RealtimeKit](https://developers.cloudflare.com/realtime/realtimekit/)[Platform](https://developers.cloudflare.com/realtime/realtimekit/platform/)
 
   4. /[Legal](https://developers.cloudflare.com/realtime/realtimekit/platform/legal/)
-  5. /3rdparty
+  5. /Third party licenses
 
 
 
 # Third party licenses
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRealtimeKit Web SDKs MIT (6 packages) MIT (3 packages) MIT (uuid) MIT (bowser) MIT (sdp-transform) MIT (@babel/runtime) ISC (tslib) Apache-2.0 (@protobuf-ts/runtime) Unknown (hark) MIT (wildemitter) Apache-2.0 (hls.js) MIT (lodash-es) MIT (resize-observer-polyfill) Apache-2.0 (Volcomix/virtual-background)RealtimeKit Android SDKs Apache-2.0 (15 packages) Apache-2.0 (3 packages) Apache-2.0 (2 packages) Apache-2.0 (2 packages) Apache-2.0 (io.ktor:ktor-bom) Apache-2.0 (io.coil-kt:coil)RealtimeKit iOS SDKs Apache-2.0 (4 packages) Apache-2.0 (io.ktor:ktor-bom) Apache-2.0 (org.jetbrains.kotlinx:atomicfu-iosarm64) Apache-2.0 (org.jetbrains.kotlinx:kotlinx-coroutines-core-iosarm64) Apache-2.0 (org.jetbrains.kotlinx:kotlinx-serialization-json-iosarm64)RealtimeKit React Native SDKs MIT (15 packages) MIT (13 packages) MIT (9 packages) MIT (8 packages) BSD-2-Clause (7 packages) MIT (6 packages) MIT (5 packages) MIT (4 packages) MIT (4 packages) MIT (3 packages) MIT (3 packages) MIT (3 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (2 packages) MIT (uuid) MIT (bowser) MIT (sdp-transform) ISC (tslib) Apache-2.0 (@protobuf-ts/runtime) MIT (events) MIT (fast-base64-decode) MIT (node-libs-react-native) ISC (inherits) MIT (function-bind) MIT (get-proto) MIT (has-symbols) MIT (has-tostringtag) MIT (available-typed-arrays) MIT (has-property-descriptors) MIT (for-each) MIT (define-properties) MIT (object-keys) MIT (object.assign) MIT (browserify-zlib) MIT (pako) MIT (buffer) MIT (base64-js) BSD-3-Clause (ieee754) MIT (console-browserify) MIT (constants-browserify) Artistic License 2.0 (domain-browser) MIT (https-browserify) MIT (os-browserify) MIT (path-browserify) MIT (process) MIT (querystring-es3) MIT (react-native-crypto) MIT (browserify-cipher) MIT (browserify-aes) MIT (buffer-xor) MIT (safe-buffer) MIT (readable-stream) MIT (abort-controller) MIT (event-target-shim) MIT (string_decoder) MIT (ripemd160) MIT (sha.js) MIT (to-buffer) MIT (isarray) MIT (browserify-des) MIT (des.js) ISC (minimalistic-assert) ISC (browserify-sign) MIT (bn.js) MIT (browserify-rsa) MIT (elliptic) MIT (brorand) MIT (hash.js) MIT (hmac-drbg) MIT (minimalistic-crypto-utils) ISC (parse-asn1) MIT (asn1.js) MIT (safer-buffer) MIT (pbkdf2) MIT (create-ecdh) MIT (miller-rabin) MIT (react-native-randombytes) BSD-2-Clause (sjcl) MIT (stream-http) MIT (builtin-status-codes) MIT (xtend) MIT (timers-browserify) MIT (setimmediate) MIT (tty-browserify) MIT (url) BSD-3-Clause (qs) MIT (object-inspect) MIT (react-native-url-polyfill) MIT (whatwg-url-without-unicode) BSD-2-Clause (webidl-conversions) Apache-2.0 (text-encoding-polyfill) MIT (lodash) MIT (radio-buttons-react-native) MIT (react-native-element-dropdown) MIT (react-native-gifted-chat) MIT (@expo/react-native-action-sheet) BSD-2-Clause (hoist-non-react-statics) MIT (react-is) MIT (dayjs) MIT (lodash.isequal) MIT (react-native-communications) MIT (react-native-iphone-x-helper) MIT (react-native-lightbox-v2) MIT (react-native-parsed-text) MIT (prop-types) MIT (loose-envify) MIT (js-tokens) MIT (object-assign) MIT (react-native-svg-transformer) MIT (debug) MIT (ms) MIT (json5) ISC (semver) MIT (gensync) MIT (@babel/parser) MIT (@babel/helpers) ISC (picocolors) MIT (@jridgewell/resolve-uri) MIT (convert-source-map) ISC (lru-cache) MIT (browserslist) Apache-2.0 (baseline-browser-mapping) CC-BY-4.0 (caniuse-lite) ISC (electron-to-chromium) MIT (node-releases) MIT (update-browserslist-db) MIT (escalade) MIT (cosmiconfig) MIT (resolve-from) MIT (js-yaml) GPL-2.0 (argparse) MIT (svg-parser) MIT (deepmerge) MIT (svgo) MIT (commander) ISC (boolbase) MIT (dom-serializer) MIT (css-tree) CC0 1.0 Universal (mdn-data) BSD-3-Clause (source-map-js) MIT (csso) MIT (sax) MIT (path-dirname) MIT (react-native-switch) MIT (abortcontroller-polyfill) MIT (initials)
 
@@ -4663,7 +4663,7 @@ Used by:
 
 Used by:
 
-[https-browserify ↗︎](https://github.com/substack/https-browserify)
+[https-browserify ↗︎](https://www.npmjs.com/package/https-browserify)
     
     
     This software is released under the MIT license:

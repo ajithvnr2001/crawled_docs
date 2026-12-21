@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/
 title: Use Direct Upload with continuous integration \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:54.116831+00:00
+fetched_at: 2026-12-21T08:35:48.100945+00:00
 ---
 
 # Use Direct Upload with continuous integration · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:54.116831+00:00
 
 # Use Direct Upload with continuous integration
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy with WranglerGet credentials from Cloudflare Generate an API Token Get project account IDUse GitHub Actions Add Cloudflare credentials to GitHub secrets Set up a workflowUsing CircleCI for CI/CD Add Cloudflare credentials to CircleCI Set up a workflowTravis CI for CI/CD Add Cloudflare credentials to TravisCI Setup
 
@@ -174,7 +174,7 @@ Wrangler supports [Current, Active, and Maintenance LTS ↗︎](https://nodejs.o
 
 You can modify the Wrangler command with any [`wrangler pages deploy` options](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-deploy).
 
-After all the specified steps, define a `workflow` at the end of your file. You can learn more about creating a custom process with CircleCI from the [official documentation ↗︎](https://circleci.com/docs/2.0/concepts/).
+After all the specified steps, define a `workflow` at the end of your file. For more information on creating a custom process with CircleCI, refer to [CircleCI concepts ↗︎](https://circleci.com/docs/reference/concepts/).
 
 ## Travis CI for CI/CD
 

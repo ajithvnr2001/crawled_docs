@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/turn/what-is-turn/
 title: What is TURN? \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:38.840288+00:00
+fetched_at: 2026-12-21T08:35:49.330367+00:00
 ---
 
 # What is TURN? · Cloudflare Realtime docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:38.840288+00:00
 
 # What is TURN?
 
-Last updated Jun 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/turn/what-is-turn/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is TURN?How do I use TURN?Key concepts to know when understanding TURNHow TURN WorksTURN vs VPNWhy is TURN Useful?
 
@@ -32,7 +32,7 @@ Just like you would use a web browser or cURL to use the HTTP protocol, you need
 
 Most users of TURN will use it as part of a WebRTC library, such as the one in their browser or part of [Pion ↗︎](https://github.com/pion/webrtc), [webrtc-rs ↗︎](https://github.com/webrtc-rs/webrtc) or [libwebrtc ↗︎](https://webrtc.googlesource.com/src/).
 
-You can use TURN directly in your application too. [Pion ↗︎](https://github.com/pion/turn) offers a TURN client library in Golang, so does [webrtc-rs ↗︎](https://github.com/webrtc-rs/webrtc/tree/master/turn) in Rust.
+You can use TURN directly in your application too. [Pion ↗︎](https://github.com/pion/turn) offers a TURN client library in Golang, so does [webrtc-rs ↗︎](https://docs.rs/turn/latest/turn/) in Rust.
 
 ## Key concepts to know when understanding TURN
 

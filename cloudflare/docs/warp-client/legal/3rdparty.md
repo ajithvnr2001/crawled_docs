@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/warp-client/legal/3rdparty/
 title: Third party licenses \u00b7 Cloudflare WARP client docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:52.955014+00:00
+fetched_at: 2026-12-21T08:35:52.048012+00:00
 ---
 
 # Third party licenses · Cloudflare WARP client docs
@@ -10,15 +10,15 @@ fetched_at: 2026-10-08T07:16:52.955014+00:00
 > Source: https://developers.cloudflare.com/warp-client/legal/3rdparty/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Warp Client](https://developers.cloudflare.com/warp-client/)
+  2. /[WARP Client](https://developers.cloudflare.com/warp-client/)
   3. /[Legal](https://developers.cloudflare.com/warp-client/legal/)
-  4. /3rdparty
+  4. /Third party licenses
 
 
 
 # Third party licenses
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/warp-client/legal/3rdparty/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWindows NetSparkle Reactive Extensions NLog Visual Studio App Center SDK for .NET Font-Awesome-WPF WpfScreenHelperMac Sparkle ITSwitch Visual Studio App Center SDK for Apple platformsRust BSD Zero Clause License BSD Zero Clause License Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 Apache License 2.0 BSD 2-Clause "Simplified" License BSD 2-Clause "Simplified" License BSD 2-Clause "Simplified" License BSD 3-Clause "New" or "Revised" License BSD 3-Clause "New" or "Revised" License BSD 3-Clause "New" or "Revised" License BSD 3-Clause "New" or "Revised" License BSD 3-Clause "New" or "Revised" License BSD 3-Clause "New" or "Revised" License BSD 3-Clause "New" or "Revised" License ISC License ISC License ISC License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License MIT License Mozilla Public License 2.0Exhibit A - Source Code Form License NoticeExhibit B - "Incompatible With Secondary Licenses" Notice Mozilla Public License 2.0 OpenSSL License
 
@@ -434,7 +434,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
     * [wasm-bindgen ↗︎](https://github.com/rustwasm/wasm-bindgen)
 
-    * [wasm-bindgen-backend ↗︎](https://github.com/rustwasm/wasm-bindgen/tree/master/crates/backend)
+    * [wasm-bindgen-backend ↗︎](https://docs.rs/crate/wasm-bindgen-backend/latest)
 
     * [wasm-bindgen-futures ↗︎](https://github.com/rustwasm/wasm-bindgen/tree/master/crates/futures)
 

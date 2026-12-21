@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-catalog/config-examples/starrocks/
 title: StarRocks \u00b7 Cloudflare Basin Catalog docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:23.183543+00:00
+fetched_at: 2026-12-21T08:35:50.840415+00:00
 ---
 
 # StarRocks · Cloudflare Basin Catalog docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-08T07:05:23.183543+00:00
 
 # StarRocks
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-catalog/config-examples/starrocks/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesExample usage
 
-Below is an example of using [StarRocks ↗︎](https://docs.starrocks.io/docs/data_source/catalog/iceberg/iceberg_catalog/#rest) to connect, query, modify data from Basin Catalog (read-write).
+Below is an example of using [StarRocks ↗︎](https://docs.starrocks.io/docs/data_source/catalog/iceberg/#rest) to connect, query, modify data from Basin Catalog (read-write).
 
 ## Prerequisites
 

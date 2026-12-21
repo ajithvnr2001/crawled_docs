@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/languages/rust/crates/
 title: Supported crates \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:32.993482+00:00
+fetched_at: 2026-12-21T08:35:52.682142+00:00
 ---
 
 # Supported crates · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:17:32.993482+00:00
 
 # Supported crates
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/languages/rust/crates/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundtimetracingreqwesttokio-postgreshyper
 
@@ -56,9 +56,9 @@ The [`reqwest` library ↗︎](https://docs.rs/reqwest/latest/reqwest/) can be c
 
 The `hyper` crate contains two HTTP clients, the lower-level `conn` module and the higher-level `Client`. The `conn` module can be used with Workers `Socket`, however `Client` requires timing dependencies which are not yet Wasm friendly.
 
-[Refer to the `hyper` example ↗︎](https://github.com/cloudflare/workers-rs/tree/main/examples/hyper) for more information.
+[Refer to the `hyper` example ↗︎](https://github.com/cloudflare/workers-rs/tree/cfaabb5c021121a544c0981d05cf9317e4e03503/examples/hyper) for more information.
 
-[PreviousOverview](https://developers.cloudflare.com/workers/languages/rust/)[NextOverview](https://developers.cloudflare.com/workers/platform/)
+[PreviousOverview](https://developers.cloudflare.com/workers/languages/rust/)[NextOverview](https://developers.cloudflare.com/workers/authorization/)
 
 Was this helpful?
 

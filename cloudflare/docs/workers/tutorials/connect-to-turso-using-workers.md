@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/tutorials/connect-to-turso-using-workers/
 title: Connect to and query your Turso database using Workers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:00.106281+00:00
+fetched_at: 2026-12-21T08:35:52.222374+00:00
 ---
 
 # Connect to and query your Turso database using Workers · Cloudflare Workers docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:18:00.106281+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Tutorials](https://developers.cloudflare.com/workers/tutorials/)
-  4. /Connect To Turso Using Workers
+  4. /Connect to and query your Turso database using Workers
 
 
 
 # Connect to and query your Turso database using Workers
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/tutorials/connect-to-turso-using-workers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesInstall the Turso CLICreate and populate a databaseUse Wrangler to create a Workers projectConfigure your Worker for your Turso databaseInstall extra librariesWrite your WorkerRun the Worker locally with WranglerDeploy to CloudflareOptional: Clean upRelated resources
 
@@ -124,6 +124,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `TypeScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 
@@ -421,7 +422,7 @@ To clean up the resources you created as part of this tutorial:
 
 ## Related resources
 
-  * Find the [complete project source code on GitHub ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/templates/worker-turso-ts/).
+  * Find the [complete project source code on GitHub ↗︎](https://github.com/cloudflare/workers-sdk/tree/4653bbaf90930c5bf9e6e21e3ac311f9237f0d4a/templates/worker-turso-ts).
   * Understand how to [debug your Cloudflare Worker](https://developers.cloudflare.com/workers/observability/).
   * Join the [Cloudflare Developer Discord ↗︎](https://discord.cloudflare.com).
   * Join the [ChiselStrike (Turso) Discord ↗︎](https://discord.com/invite/4B5D7hYwub).

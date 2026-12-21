@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/worker-api/
 title: Workers Binding API \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:57.155088+00:00
+fetched_at: 2026-12-21T08:35:51.239340+00:00
 ---
 
 # Workers Binding API · Cloudflare D1 docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-08T12:57:57.155088+00:00
 
 # Workers Binding API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTypeScript supportType conversionAPI playground 1\. Complete the Get started tutorial 2\. Modify the content of index.js
 
@@ -193,7 +193,6 @@ index.js
 ### 4\. Test the APIs
 
 Change the URL to test the various D1 Worker Binding APIs.
-
 
 [PreviousGlobal read replication](https://developers.cloudflare.com/d1/best-practices/read-replication/)[NextD1 Database](https://developers.cloudflare.com/d1/worker-api/d1-database/)
 

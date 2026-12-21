@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/guides/tutorials/how-to-choose-the-right-text-generation-model/
 title: Choose the Right Text Generation Model \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:00.688267+00:00
+fetched_at: 2026-12-21T08:35:48.474495+00:00
 ---
 
 # Choose the Right Text Generation Model · Cloudflare Workers AI docs
@@ -10,19 +10,19 @@ fetched_at: 2026-10-08T07:17:00.688267+00:00
 > Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/how-to-choose-the-right-text-generation-model/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Workers Ai](https://developers.cloudflare.com/workers-ai/)
+  2. /[Workers AI](https://developers.cloudflare.com/workers-ai/)
   3. /…
 
-[Guides](https://developers.cloudflare.com/workers-ai/guides/)
+Guides
 
   4. /[Tutorials](https://developers.cloudflare.com/workers-ai/guides/tutorials/)
-  5. /How To Choose The Right Text Generation Model
+  5. /Choose the Right Text Generation Model
 
 
 
 # Choose the Right Text Generation Model
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/guides/tutorials/how-to-choose-the-right-text-generation-model/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow to Choose The Right Text Generation Model Configuring your environment Getting to know your models Language Translation Information Retrieval and Summarization Content Creation Text Classification
 
@@ -108,13 +108,12 @@ If you want to add these files to your environment, you can create a new file na
                         ]}
                     )
                     elapsed = timer() - start
+                    response.raise_for_status()
                     inference = response.json()
                     display(Markdown(inference["result"]["response"]))
                     display(Markdown(f"_Generated in *{elapsed:.2f}* seconds_"))
-                except Exception as ex:
-                    print("uh oh")
-                    print(ex)
-                    print(inference)
+                except (requests.RequestException, ValueError, KeyError, TypeError) as ex:
+                    print(f"Request to {model} failed: {ex}")
     
             display(Markdown("\n\n---"))
 

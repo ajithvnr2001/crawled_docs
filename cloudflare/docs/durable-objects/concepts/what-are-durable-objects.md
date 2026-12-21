@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/
 title: What are Durable Objects? \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:30.821500+00:00
+fetched_at: 2026-12-21T08:35:48.033504+00:00
 ---
 
 # What are Durable Objects? · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:30.821500+00:00
 
 # What are Durable Objects?
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDurable Objects highlightsDurable Objects features In-memory state Storage API Alarms API WebSockets RPCActor programming modelDurable Objects in CloudflareGet started
 
@@ -45,7 +45,7 @@ Durable Objects have properties that make them a great fit for distributed state
 
 **Storage colocated with compute**
 
-  * Each Durable Object has its own [durable, transactional, and strongly consistent storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) (up to 10 GB1), persisted across requests, and accessible only within that object.
+  * Each Durable Object has its own [durable, transactional, and strongly consistent storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) (up to 10 GB), persisted across requests, and accessible only within that object.
 
 
 
@@ -143,13 +143,6 @@ Finally, the following blog posts may help you learn some of the technical imple
 ## Get started
 
 Get started now by following the ["Get started" guide](https://developers.cloudflare.com/durable-objects/get-started/) to create your first application using Durable Objects.
-
-## Footnotes
-
-  1. Storage per Durable Object with SQLite is currently 1 GB. This will be raised to 10 GB for general availability. ↩
-
-
-
 
 [PreviousGetting started](https://developers.cloudflare.com/durable-objects/get-started/)[NextLifecycle of a Durable Object](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/)
 

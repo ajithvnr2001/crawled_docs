@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/kv/examples/cache-data-with-workers-kv/
 title: Cache data with Workers KV \u00b7 Cloudflare Workers KV docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:50.356533+00:00
+fetched_at: 2026-12-21T08:35:49.414893+00:00
 ---
 
 # Cache data with Workers KV · Cloudflare Workers KV docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-25T10:59:50.356533+00:00
 
 Cache data or API responses in Workers KV to improve application performance
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCache data in Workers KV from your Worker applicationRelated resources
 
@@ -45,7 +45,7 @@ src/index.jsjs
     
     export default {
     	async fetch(request, env, ctx) {
-    		const EXPIRATION_TTL = 30; // Cache expiration in seconds
+    		const EXPIRATION_TTL = 60; // Cache expiration in seconds (the minimum KV allows)
     		const url = "https://example.com";
     		const cacheKey = "cache-json-example";
     
@@ -96,13 +96,13 @@ src/index.jsjs
     
     // Helper function to extract title from HTML
     function helperExtractTitle(html) {
-    	const titleMatch = html.match(/<title>(.\*?)<\/title>/i);
+    	const titleMatch = html.match(/<title>(.*?)<\/title>/i);
     	return titleMatch ? titleMatch[1] : "No title found";
     }
     
     // Helper function to extract content from HTML
     function helperExtractContent(html) {
-    	const bodyMatch = html.match(/<body>(.\*?)<\/body>/is);
+    	const bodyMatch = html.match(/<body>(.*?)<\/body>/is);
     	if (!bodyMatch) return "No content found";
     
     	// Strip HTML tags for a simple text representation
@@ -124,7 +124,7 @@ src/index.tsts
     export default {
       async fetch(request, env, ctx): Promise<Response> {
     
-         const EXPIRATION_TTL = 30; // Cache expiration in seconds
+         const EXPIRATION_TTL = 60; // Cache expiration in seconds (the minimum KV allows)
         const url = 'https://example.com';
         const cacheKey = "cache-json-example";
     
@@ -172,13 +172,13 @@ src/index.tsts
     
     // Helper function to extract title from HTML
     function helperExtractTitle(html: string) {
-    const titleMatch = html.match(/<title>(.\*?)<\/title>/i);
+    const titleMatch = html.match(/<title>(.*?)<\/title>/i);
     return titleMatch ? titleMatch[1] : 'No title found';
     }
     
     // Helper function to extract content from HTML
     function helperExtractContent(html: string) {
-    const bodyMatch = html.match(/<body>(.\*?)<\/body>/is);
+    const bodyMatch = html.match(/<body>(.*?)<\/body>/is);
     if (!bodyMatch) return 'No content found';
     
         // Strip HTML tags for a simple text representation
@@ -205,7 +205,7 @@ cloudflare.config.tsts
       	name: "<ENTER_WORKER_NAME>",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-11-25",
+      	compatibilityDate: "2026-12-21",
       	observability: {
       		enabled: true,
       	},
@@ -224,7 +224,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-25",
+    	"compatibility_date": "2026-12-21",
     	"observability": {
     		"enabled": true
     	},
@@ -242,7 +242,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-25"
+    compatibility_date = "2026-12-21"
     
     [observability]
     enabled = true

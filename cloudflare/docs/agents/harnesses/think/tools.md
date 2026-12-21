@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/tools/
 title: Tools \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:05.209004+00:00
+fetched_at: 2026-12-21T08:35:49.233533+00:00
 ---
 
 # Tools · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-10T16:35:05.209004+00:00
 
 # Tools
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTool merge orderConnect a workspaceBuilt-in workspace tools Run code with exec Call the agent's tools from code Change the tools Upgrade to Computer 0.10 Upgrade from @cloudflare/shellCustom toolsTool approvalPer-turn tool overridesMCP toolsCode execution tool Approvals (human-in-the-loop) The runtime handleFetch toolBrowser toolsExtensions Static extensions LLM-driven extensions Extension context blocks
 
@@ -566,7 +566,7 @@ Note
 
 **Render approval cards from`pendingExecutions()`, not the transcript.** The `pending` array in the paused tool output is a _truncated preview_ — args are bounded (~2 KB each) so they do not blow up model context, but the full args (up to 1 MB) are what actually execute on approve. A human approving a gated call must see the authoritative args, so fetch them via `pendingExecutions(executionId)` before enabling the Approve button.
 
-For a working approval card, refer to the [`assistant` example ↗︎](https://github.com/cloudflare/agents/tree/main/examples/assistant).
+For a working approval card, refer to the [`assistant` example ↗︎](https://github.com/cloudflare/agents/tree/b372289fdee424366b6bd8a8ae9923afb3ac803f/examples/assistant).
 
 ### The runtime handle
 

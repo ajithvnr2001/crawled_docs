@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/api/alarms/
 title: Alarms \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:06.684729+00:00
+fetched_at: 2026-12-21T08:35:49.487739+00:00
 ---
 
 # Alarms · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:06.684729+00:00
 
 # Alarms
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundScheduling multiple events with a single alarmStorage methods getAlarm setAlarm deleteAlarmHandler methods alarmExampleRelated resources
 
@@ -184,6 +184,7 @@ This example shows how to both set alarms with the `setAlarm(timestamp)` method 
     		if (currentAlarm == null) {
     			this.storage.setAlarm(Date.now() + 10 * SECONDS);
     		}
+    		return new Response("Alarm is set");
     	}
     	async alarm() {
     		// The alarm handler will be invoked whenever an alarm fires.
@@ -195,7 +196,7 @@ This example shows how to both set alarms with the `setAlarm(timestamp)` method 
     
     import time
     
-    from workers import DurableObject, WorkerEntrypoint
+    from workers import DurableObject, Response, WorkerEntrypoint
     
     class Default(WorkerEntrypoint):
         async def fetch(self, request):
@@ -213,6 +214,7 @@ This example shows how to both set alarms with the `setAlarm(timestamp)` method 
             current_alarm = await self.storage.getAlarm()
             if current_alarm is None:
                 self.storage.setAlarm(int(time.time() * 1000) + 10 * SECONDS)
+            return Response("Alarm is set")
     
         async def alarm(self):
             # The alarm handler will be invoked whenever an alarm fires.
@@ -227,7 +229,7 @@ The following example shows how to use the `alarmInfo` property to identify if t
     	async alarm(alarmInfo) {
     		if (alarmInfo?.retryCount != 0) {
     			console.log(
-    				"This alarm event has been attempted ${alarmInfo?.retryCount} times before.",
+    				`This alarm event has been attempted ${alarmInfo?.retryCount} times before.`,
     			);
     		}
     	}

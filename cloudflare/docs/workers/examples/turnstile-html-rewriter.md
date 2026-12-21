@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/examples/turnstile-html-rewriter/
 title: Turnstile with Workers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:28.066635+00:00
+fetched_at: 2026-12-21T08:35:48.969198+00:00
 ---
 
 # Turnstile with Workers · Cloudflare Workers docs
@@ -12,7 +12,7 @@ fetched_at: 2026-10-08T07:17:28.066635+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Examples](https://developers.cloudflare.com/workers/examples/)
-  4. /Turnstile Html Rewriter
+  4. /Turnstile with Workers
 
 
 
@@ -20,7 +20,7 @@ fetched_at: 2026-10-08T07:17:28.066635+00:00
 
 Inject [Turnstile](https://developers.cloudflare.com/turnstile/) implicitly into HTML elements using the HTMLRewriter runtime API.
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/examples/turnstile-html-rewriter/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
     
     
     export default {
@@ -184,7 +184,7 @@ Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers
     		},
     	);
     
-    	const outcome = await verifyResult.json<{ success: boolean }>;
+    	const outcome = await verifyResult.json<{ success: boolean }>();
     
     	// If verification fails, return an error
     	if (!outcome.success) {
@@ -244,7 +244,7 @@ This is only half the implementation for Turnstile. The corresponding token that
     
     
     async function handlePost(request, env) {
-        const body = await request.formData();
+        const body = await request.clone().formData();
         // Turnstile injects a token in `cf-turnstile-response`.
         const token = body.get('cf-turnstile-response');
         const ip = request.headers.get('CF-Connecting-IP');
@@ -253,7 +253,7 @@ This is only half the implementation for Turnstile. The corresponding token that
         let formData = new FormData();
     
         // `secret_key` here is the Turnstile Secret key, which should be set using Wrangler secrets
-        formData.append('secret', self.env.SECRET_KEY);
+        formData.append('secret', env.SECRET_KEY);
         formData.append('response', token);
         formData.append('remoteip', ip); //This is optional.
     
@@ -286,11 +286,11 @@ This is only half the implementation for Turnstile. The corresponding token that
     		const SITE_KEY = env.SITE_KEY; // The Turnstile Sitekey of your widget (pass as env or secret)
     		const TURNSTILE_ATTR_NAME = 'your_id_to_replace'; // The id of the element to put a Turnstile widget in
     
-    		let res = await fetch(request)
-    
     		if (request.method === 'POST') {
     			return handlePost(request, env)
     		}
+    
+    		let res = await fetch(request)
     
     		// Instantiate the API to run on specific elements, for example, `head`, `div`
     		let newRes = new HTMLRewriter()
@@ -305,7 +305,7 @@ This is only half the implementation for Turnstile. The corresponding token that
     			.on('div', {
     				element(element) {
     					// You are using the `getAttribute` method here to retrieve the `id` or `class` of an element
-    					if (element.getAttribute('id') === <NAME_OF_ATTRIBUTE>) {
+    					if (element.getAttribute('id') === TURNSTILE_ATTR_NAME) {
     						element.append(`<div class="cf-turnstile" data-sitekey="${SITE_KEY}" data-theme="light"></div>`, { html: true });
     					}
     				},

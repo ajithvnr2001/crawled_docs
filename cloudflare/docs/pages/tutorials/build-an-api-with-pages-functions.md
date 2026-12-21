@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/tutorials/build-an-api-with-pages-functions/
 title: Build an API for your front end using Pages Functions \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:35.532981+00:00
+fetched_at: 2026-12-21T08:35:48.561296+00:00
 ---
 
 # Build an API for your front end using Pages Functions · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:35.532981+00:00
 
 # Build an API for your front end using Pages Functions
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewVideo Tutorial1\. Build your front end Create a new React project Set up your React project2\. Build your API Write your Pages Function3\. Deploy Deploy with Wrangler Deploy via the dashboardRelated resources
 
@@ -55,7 +55,7 @@ Create a new React applicationsh
 
 To set up your React project:
 
-  1. Install [React Router ↗︎](https://reactrouter.com/en/main/start/tutorial) in the root of your `blog-frontend` directory:
+  1. Install [React Router ↗︎](https://reactrouter.com/start/declarative/installation) in the root of your `blog-frontend` directory:
 
 npmyarnpnpmbun
          

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/api-reference/
 title: API reference \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:45.436979+00:00
+fetched_at: 2026-12-21T08:35:48.285170+00:00
 ---
 
 # API reference · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:45.436979+00:00
 
 # API reference
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethods onRequests env.ASSETS.fetch()Types EventContext EnvWithFetch
 
@@ -48,6 +48,12 @@ The `onRequest` method is called unless a more specific `onRequestVerb` method i
     * Invoked on all `OPTIONS` requests.
 
 
+
+HEAD requests
+
+A method-specific handler runs only for its own method. A `HEAD` request does not invoke `onRequestGet`. If you export neither `onRequestHead` nor `onRequest`, the request falls back to [static assets](https://developers.cloudflare.com/pages/configuration/serving-pages/). Pages returns the asset at that path if one exists. Otherwise, it returns your `404.html` with a `404` status, or your root `index.html` if your project has no top-level `404.html`.
+
+To answer `HEAD` requests, export `onRequestHead` or `onRequest`. `onRequest` is invoked for every method that has no method-specific handler.
 
 ### `env.ASSETS.fetch()`
 

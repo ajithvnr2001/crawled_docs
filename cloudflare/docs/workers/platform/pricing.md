@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/pricing/
 title: Pricing \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:44.632722+00:00
+fetched_at: 2026-12-21T08:35:51.383500+00:00
 ---
 
 # Pricing · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:44.632722+00:00
 
 # Pricing
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewControl usage costsWorkers Example pricing How to switch usage modelsWorkers LogsWorkers Trace Events LogpushWorkers KVHyperdriveQueuesWorkflowsD1 DefinitionsDurable Objects Compute billing Storage billingVectorize Calculating vector dimensionsR2Containers Network EgressService bindingsFine Print
 
@@ -436,7 +436,7 @@ For more information and [examples of Durable Objects billing](https://developer
 
 ## Vectorize
 
-Vectorize is currently only available on the Workers paid plan.
+Vectorize is available on both the Workers Free and Workers Paid plans.
 
 | [Workers Free](https://developers.cloudflare.com/workers/platform/pricing/#workers) | [Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/#workers)  
 ---|---|---  

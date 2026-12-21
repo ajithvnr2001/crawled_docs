@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/cloudflare-site-crawling/
 title: Cloudflare crawlers \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:47.014058+00:00
+fetched_at: 2026-12-21T08:35:52.097748+00:00
 ---
 
 # Cloudflare crawlers · Cloudflare Fundamentals docs
@@ -18,11 +18,11 @@ fetched_at: 2026-12-15T21:23:47.014058+00:00
 
 # Cloudflare crawlers
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCrawling situations Specific products Other situationsDeveloper product crawlers
 
-Cloudflare may crawl or make HTTP requests to your site to make sure its protected and performing properly.
+Cloudflare may crawl or make HTTP requests to your site to make sure it is protected and performing properly.
 
 ## Crawling situations
 

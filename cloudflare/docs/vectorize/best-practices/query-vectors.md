@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/best-practices/query-vectors/
 title: Query vectors \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:14.156028+00:00
+fetched_at: 2026-12-21T08:35:51.047735+00:00
 ---
 
 # Query vectors · Cloudflare Vectorize docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:14.156028+00:00
 
 # Query vectors
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/vectorize/best-practices/query-vectors/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExample queryQuery by vector identifierControl over scoring precision and query accuracyWorkers AIOpenAI
 
@@ -123,7 +123,7 @@ Passing `queryVector` or `queryVector.data` will cause `query()` to return an er
 
 ## OpenAI
 
-When using OpenAI's [JavaScript client API ↗︎](https://github.com/openai/openai-node) and [Embeddings API ↗︎](https://platform.openai.com/docs/guides/embeddings/what-are-embeddings), the response type from `embeddings.create` is an object that includes the model, usage information and the requested vector embedding.
+When using OpenAI's [JavaScript client API ↗︎](https://github.com/openai/openai-node) and [Embeddings API ↗︎](https://developers.openai.com/api/docs/guides/embeddings), the response type from `embeddings.create` is an object that includes the model, usage information, and the requested vector embedding.
     
     
     const openai = new OpenAI({ apiKey: env.YOUR_OPENAPI_KEY });

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/recording-guide/custom-cloud-storage/
 title: Upload Recording to Your Cloud \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:13:06.572253+00:00
+fetched_at: 2026-12-21T08:35:49.667018+00:00
 ---
 
 # Upload Recording to Your Cloud · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:13:06.572253+00:00
 
 # Upload Recording to Your Cloud
 
-Last updated May 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/realtimekit/recording-guide/custom-cloud-storage/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet storage configuration Set Storage Configuration Details Using RealtimeKit Dashboard Using the storage_config option in the Start Recording APISupported Cloud Providers Cloudflare R2 AWS S3 Azure Blob Storage DigitalOcean Google Cloud Storage (GCS)Update the Recording File Name
 
@@ -126,7 +126,7 @@ To transfer recordings to the Azure Blob Storage, set the following fields in th
 To transfer recordings to the DigitalOcean Spaces, set the following fields in the `storage_config` parameter:
 
   * Type: Specify `digitalocean`.
-  * Access key: Enter your digital ocean access key. For more information, see [Create DigitalOcean Space and API Key ↗︎](https://www.digitalocean.com/community/tutorials/how-to-create-a-digitalocean-space-and-api-key).
+  * Access key: Enter your digital ocean access key. For more information, see [Create a DigitalOcean Spaces bucket ↗︎](https://docs.digitalocean.com/products/spaces/how-to/create/) and [an access key ↗︎](https://docs.digitalocean.com/products/spaces/how-to/manage-access/).
   * Bucket: Enter the name of your Spaces bucket.
   * (Optional) Path: Specify the path to a sub-folder where recordings should be transferred. If this parameter is not passed, recordings will be transferred to the root folder of the container.
   * Secret: Enter your Spaces secret.

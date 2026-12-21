@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/domain-support/custom-metadata/
 title: Custom metadata \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:29.782396+00:00
+fetched_at: 2026-12-21T08:35:50.927111+00:00
 ---
 
 # Custom metadata · Cloudflare for Platforms docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:38:29.782396+00:00
 
 # Custom metadata
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExamplesSubmitting custom metadataAccessing custom metadata from a Cloudflare WorkerAccessing custom metadata in a rule expressionBest practicesLimitations Terraform support
 
@@ -146,7 +146,7 @@ The following rule expression defines that there will be a rule match if the `se
 
 
 
-General guidance is to follow [Google's JSON Style guide ↗︎](https://google.github.io/styleguide/jsoncstyleguide.xml) where appropriate.
+General guidance is to follow [Google's JSON Style guide ↗︎](https://google.github.io/styleguide/jsoncguide.html) where appropriate.
 
 * * *
 

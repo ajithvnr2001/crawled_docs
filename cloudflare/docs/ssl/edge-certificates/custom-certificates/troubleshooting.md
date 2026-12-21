@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:53.847213+00:00
+fetched_at: 2026-12-21T08:35:49.567882+00:00
 ---
 
 # Troubleshooting · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:53.847213+00:00
 
 # Troubleshooting
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGeneric troubleshooting Make sure your key and certificate match Check the certificate details Remove password from private key Private key format requirementsMoved domainsLet's Encrypt chain updateServed chain is different from the uploaded chainKnown issues Certificates expiring in less than 14 days are not always rejectedError codes Invalid certificate. (Code: 1002) Missing certificate key (Code: 1202) You have reached the maximum number of custom certificates. (Code: 1212) This certificate has already been submitted. (Code: 1220) Custom certificate IP quota exceeded for this zone (Code: 1221) You already have a certificate of this signature type. (Code: 1228) This certificate cannot be deleted at this time. (Code: 1305) Rate limit reached for the update operation. Please try again in a minute. (Code: 1400) Only root CA certificate is allowed. (Code: 1411) The SSL attribute is invalid. Please refer to the API documentation, check your input and try again. (Code: 1434) Hit maximum cert allocation (Code: 1445) You have reached your quota for the requested resource. (Code: 2005) The certificate chain you uploaded cannot be bundled using Cloudflare's trust store. Please check your input and try again. (Code: 2100) The certificate chain you uploaded has no leaf certificates. Please check your input and try again. (Code: 2101) The certificate chain you uploaded does not include any hostnames from your zone. Please check your input and try again. (Code: 2103) The private key you uploaded is invalid. Please check your input and try again. (Code: 2106) The certificate and private key pair you uploaded is invalid. (Code: 2200) An unknown error has occurred. (Code: 2000)
 
@@ -286,7 +286,7 @@ Add the leaf to the `.crt` file, or just use the leaf by itself since the Certif
 
 **Root cause**
 
-Cloudflare verifies that uploaded custom certificates include a hostname for the associated zone. Moreover, this hostname must be included as a Subject Alternative Name (SAN). This is following the standard set by the [CA/Browser Forum ↗︎](https://cabforum.org/wp-content/uploads/BRv1.2.5.pdf#page=16).
+Cloudflare verifies that uploaded custom certificates include a hostname for the associated zone. Moreover, this hostname must be included as a Subject Alternative Name (SAN). This is following the standard set by the [CA/Browser Forum ↗︎](https://cabforum.org/uploads/BRv1.2.5.pdf#page=16).
 
 **Solution**
 

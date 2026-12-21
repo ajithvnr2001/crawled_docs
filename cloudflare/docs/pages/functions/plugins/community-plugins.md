@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/plugins/community-plugins/
 title: Community Plugins \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:43.461866+00:00
+fetched_at: 2026-12-21T08:35:48.599950+00:00
 ---
 
 # Community Plugins · Cloudflare Pages docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:43.461866+00:00
 
 # Community Plugins
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/plugins/community-plugins/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 The following are some of the community-maintained Pages Plugins. If you have created a Pages Plugin and would like to share it with developers, create a PR to add it to this alphabetically-ordered list using the link in the footer.
 
@@ -37,9 +37,6 @@ Move traffic around your Cloudflare Pages domain with ease. Proxyflare is a reve
     * Port forward, redirect, and reroute HTTP and websocket traffic anywhere on the Internet.
     * Mount an entire website on a subpath (for example, `mysite.com/docs`) on your apex domain.
     * Serve static text (like `robots.txt` and other structured metadata) from any endpoint.
-
-Refer to [Proxyflare ↗︎](https://proxyflare.works) for more information.
-
   * [cloudflare-pages-plugin-rollbar ↗︎](https://github.com/hckr-studio/cloudflare-pages-plugin-rollbar)
 
 The [Rollbar ↗︎](https://rollbar.com/) Pages Plugin captures and logs all exceptions which occur below it in the execution chain of your [Pages Functions](https://developers.cloudflare.com/pages/functions/). Discover, predict, and resolve errors in real-time.
