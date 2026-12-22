@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/cloud/api-reference/
 title: Cloud API-Referenz - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:55.743466+00:00
+fetched_at: 2026-12-22T14:52:06.783890+00:00
 ---
 
 # Cloud API-Referenz - ComfyUI
@@ -52,7 +52,7 @@ Seite kopierenSeite kopieren
 
 Diese Seite enthält vollständige Beispiele für gängige Operationen der Comfy Cloud API.
 
-**Abonnement erforderlich:** Das Ausführen von Workflows über die API erfordert ein aktives Comfy Cloud-Abonnement. Details finden Sie unter [Preispläne](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=cloud-api).
+**Abonnement erforderlich:** Das Ausführen von Workflows über die API erfordert ein aktives Comfy Cloud-Abonnement. Details finden Sie unter [Preispläne](https://www.comfy.org/cloud/pricing?utm_source=comfy_docs&utm_medium=product&utm_campaign=cloud-api).
 
 ## Setup
 
@@ -1358,6 +1358,8 @@ Ausnahmetyp| Beschreibung
 `InsufficientFundsError`| Kontoguthaben zu niedrig (für Partner-Nodes)  
 `InactiveSubscriptionError`| Abonnement nicht aktiv  
   
+Zuletzt geändert am 19. Dezember 2026
+
 War diese Seite hilfreich?
 
 JaNein

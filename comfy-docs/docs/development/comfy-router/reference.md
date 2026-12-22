@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/reference/
 title: Comfy Router API reference - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:09.499872+00:00
+fetched_at: 2026-12-22T14:52:07.324781+00:00
 ---
 
 # Comfy Router API reference - ComfyUI
@@ -77,6 +77,7 @@ Back to top
     * RouterNativeKlingErrorResponse
     * RouterPageCursor
     * RouterProviderSegment
+    * RouterQueueCancelInFlightResponse
     * RouterQueueCancelResponse
     * RouterQueueCancelStatus
     * RouterQueuePosition
@@ -436,7 +437,7 @@ Inspect `X-Comfy-Error-Type`: `concurrency_limit_exceeded` means reduce in-fligh
 
 RouterErrorResponse
 
-The provider’s own response could not be turned into a result (`provider_error`).Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (when the poll leg left the generation unresolved)
+For `no_output` (the image model returned no image), use a new `Idempotency-Key` unless `detail` says retrying with the same key runs it again, and for `provider_error` with `Retry-After` reuse the original key to collect the running generation.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (when the poll leg left the generation unresolved)
 
 503
 
@@ -814,7 +815,7 @@ RouterErrorResponse
 
 RouterErrorResponse
 
-Router is temporarily unavailable. Retry with backoff.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router is temporarily unavailable. Retry with backoff.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (busy read refusals only)
 
 409
 
@@ -836,7 +837,7 @@ A Router request-level failure, or the stored terminal failure of a queued reque
 
 ### `PUT /v2/models/{provider}/{model}/requests/{request_id}/cancel`
 
-**Ask for one submitted request to be cancelled.** Asks Comfy to stop a request that has not finished. It is a request, not a guarantee, and the `202` says exactly that: `CANCELLATION_REQUESTED` means the ask was accepted, not that the run has stopped. A run already on the wire at a partner may complete anyway - and a partner generation that completes is charged, whether or not anyone collected it - so a caller who needs to know what actually happened reads the status endpoint afterwards, where a cancellation that took effect is `COMPLETED` carrying an `error_type` like every other terminal outcome. **Parameters**
+**Ask for one submitted request to be cancelled.** Asks Comfy to stop a submitted request. A `202 CANCELLATION_REQUESTED` acknowledges the ask. Poll the request status to learn whether it stopped. **Parameters**
 
 provider
 
@@ -874,7 +875,13 @@ Accepted - `CANCELLATION_REQUESTED`.Body: `RouterQueueCancelResponse` — Header
 
 RouterQueueCancelResponse
 
-Conflict - `ALREADY_COMPLETED`.Body: `RouterQueueCancelResponse` — Headers: `X-Comfy-Request-Id`
+Conflict.Body: `RouterQueueCancelResponse` — Headers: `X-Comfy-Request-Id`
+
+422
+
+RouterQueueCancelInFlightResponse
+
+`IN_FLIGHT`.Body: `RouterQueueCancelInFlightResponse` — Headers: `X-Comfy-Request-Id`
 
 400
 
@@ -1583,6 +1590,12 @@ Retry-After
 
 integer
 
+Seconds to wait before you read this result again.Sent on: `503`
+
+Retry-After
+
+integer
+
 Seconds to wait before retrying the same request with the same `Idempotency-Key`.Sent on: `409`, `502`, `504`
 
 X-Comfy-Asset-Outputs
@@ -1655,19 +1668,19 @@ X-Comfy-Router-Dropped-Params
 
 string
 
-One JSON-encoded string holding an array of strings - decode it with a JSON parser rather than splitting it on commas, because it is a single string on the wire, not a comma-separated OpenAPI array, and each entry is a sentence carrying commas of its own - present whenever a translation produced this call’s request body and could not express one or more native fields exactly on the provider that served it, naming each dropped field and why, whether the caller asked for that translation with `model_provider` (`strict_mode=false`, the default) or an automatic `fallback_provider` retry ran it.
+One JSON-encoded string holding an array of strings - decode it with a JSON parser rather than splitting it on commas, because it is a single string on the wire, not a comma-separated OpenAPI array, and each entry is a sentence carrying commas of its own - present whenever a translation produced this call’s request body and could not express one or more native fields exactly on the provider that served it, naming each dropped field and why, when the caller asked for that translation with `model_provider` (`strict_mode=false`, the default); an automatic `fallback_provider` retry is made only onto a provider whose translation drops nothing, so it never adds an entry.
 
 X-Comfy-Router-Fallback-Provider
 
 string
 
-Present, naming the provider, only when `fallback_provider` actually retried this call against a second provider and that retry succeeded - the provider that ultimately served the call, never one that was attempted and also failed.
+Present, naming the provider, only when `fallback_provider` actually retried this call against a second provider and that retry succeeded - the provider that ultimately served the call, never one that was attempted and also failed - or when a provider’s own proxy-level cascade (the `vertexai` Gemini chain) served it from a fallback rung, named by that rung (for example `secondary-gcp`).
 
 X-Comfy-Router-Provider
 
 string
 
-The provider of the Router leg that served this call, present on every successful run response - the provider Comfy Router chose to serve a call that named no `model_provider` (the model’s own, or another Comfy routed it to), the alternate provider `model_provider` named, or the provider a `fallback_provider` retry landed on (which `X-Comfy-Router-Fallback-Provider` also names, only in that case) - which is the leg Router dispatched to and not necessarily the vendor that produced the output, since a proxy-level cascade inside a native leg (the `vertexai` Gemini image chain, for one) can hand the call to a different vendor that no header names.
+The provider of the Router leg that served this call, present on every successful run response - the provider Comfy Router chose to serve a call that named no `model_provider` (the model’s own, or another Comfy routed it to), the alternate provider `model_provider` named, or the provider a `fallback_provider` retry landed on (which `X-Comfy-Router-Fallback-Provider` also names, only in that case) - which is the leg Router dispatched to and not necessarily the vendor that produced the output, since a proxy-level cascade inside a native leg (the `vertexai` Gemini image chain, for one) can hand the call to a different vendor, which `X-Comfy-Router-Fallback-Provider` then names.
 
 X-Comfy-Upstream-Detail
 
@@ -1766,6 +1779,7 @@ Models| What is copied onto Comfy storage| Maximum Comfy-hosted URL lifetime
 `bfl/*`| the finished asset, and the draft-cache asset when the result carries one| 24 hours  
 `byteplus/*` video models (`seedance`, `dreamina-seedance`)| the finished video, and the last-frame image when the result carries one| 24 hours  
 `fal/h3-max`, `fal/h3-max-turbo`| the finished video| 24 hours  
+`meta/muse-video-2.0`| the finished video| 12 hours  
 `minimax/*`| the finished video| 12 hours  
 `mio/*`| the finished video| 24 hours  
 `xai/*`| every generated image, and the finished video| 24 hours  
@@ -2110,7 +2124,7 @@ options
 
 object
 
-General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. An explicit null `options` is treated as absent.
+General configuration such as watermark options. `callback_url` and `external_task_id` are not supported: both are removed, at the top level and inside `options`, before the request reaches Kling. Poll by the task id in the submit response. An explicit null `options` is treated as absent.
 
 ### KlingV4OmniVideoRequest
 
@@ -2136,7 +2150,7 @@ options
 
 object
 
-General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. An explicit null `options` is treated as absent.
+General configuration such as watermark options. `callback_url` and `external_task_id` are not supported: both are removed, at the top level and inside `options`, before the request reaches Kling. Poll by the task id in the submit response. An explicit null `options` is treated as absent.
 
 ### KlingV4Text2VideoOptions
 
@@ -2172,7 +2186,7 @@ options
 
 object
 
-General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. A top-level `callback_url` or `external_task_id` is not part of this schema and is removed before the request reaches Kling. An explicit null `options` is treated as absent, as the /proxy Kling 4.0 check and Kling do.
+General configuration such as watermark options. `callback_url` and `external_task_id` are not supported: both are removed, at the top level and inside `options`, before the request reaches Kling. Poll by the task id in the submit response. An explicit null `options` is treated as absent, as the /proxy Kling 4.0 check and Kling do.
 
 ### RouterAsset
 
@@ -2370,7 +2384,7 @@ upstream_detail
 
 string
 
-A bounded, sanitized reason for an `invalid_input` rejection, or the provider’s moderation sentence for a `content_policy_violation`. On the synchronous route it is the reason the model provider gave, and it is present only when `X-Comfy-Upstream-Status` is a provider `4xx` or `2xx` and one of two things holds. Either `error_type` is `invalid_input` \- i.e. the provider refused the request as malformed and said why - or `error_type` is `content_policy_violation` and the provider’s refusal is one of a fixed set of moderation sentences Router recognizes, such as `Azure MAI blocked this request through content moderation.`; Router never forwards a refusal’s free-form text. Usually that status is a `4xx`; it is a `2xx` for a provider that reports a rejected generation inside a success envelope (a BytePlus failed-task poll is HTTP `200` with the reason in its body). Router reads the reason of some providers only, so branch on its presence. It is absent on every other failure, including provider `5xx`, transport failures, other content-policy refusals and any refusal Router raised about itself, and it mirrors the `X-Comfy-Upstream-Detail` header. The queued collect (`GET /v2/models/{provider}/{model}/requests/{request_id}`) of a run that ended `invalid_input` or `content_policy_violation` carries the same reason in this field on every collect while the request is retained, and the status read carries it as `RouterQueueStatusFields.upstream_detail`. A request from a zero-data-retention workspace is the exception: its first collect deletes the reason, so a later collect or status read answers the same `error_type` (and, on the collect, `detail`) without it. Those reads send neither header. The queued collect also uses this field for Router’s own reason when Router refused the request before sending it to the provider and can state why in one sentence, which the synchronous route answers in `detail`; a refusal that names individual fields carries none.
+A bounded, sanitized reason for an `invalid_input` rejection, or the provider’s moderation sentence for a `content_policy_violation`. On the synchronous route it is the reason the model provider gave, and it is present only when `X-Comfy-Upstream-Status` is a provider `4xx` or `2xx` and one of two things holds. Either `error_type` is `invalid_input` \- i.e. the provider refused the request as malformed and said why - or `error_type` is `content_policy_violation` and the provider’s refusal is one of a fixed set of moderation sentences Router recognizes, such as `Azure MAI blocked this request through content moderation.`. For Gemini, when Google’s refusal text is not one Router recognizes, it is a label that names Google’s reason, such as `Google finish reason: IMAGE_SAFETY.` or `Google block reason: PROHIBITED_CONTENT.`. Router never forwards a refusal’s free-form text. Usually that status is a `4xx`; it is a `2xx` for a provider that reports a rejected generation inside a success envelope (a BytePlus failed-task poll is HTTP `200` with the reason in its body). Router reads the reason of some providers only, so branch on its presence. It is absent on every other failure, including provider `5xx`, transport failures, other content-policy refusals and any refusal Router raised about itself, and it mirrors the `X-Comfy-Upstream-Detail` header. The queued collect (`GET /v2/models/{provider}/{model}/requests/{request_id}`) of a run that ended `invalid_input` or `content_policy_violation` carries the same reason in this field on every collect while the request is retained, and the status read carries it as `RouterQueueStatusFields.upstream_detail`. A request from a zero-data-retention workspace is the exception: its first collect deletes the reason, so a later collect or status read answers the same `error_type` (and, on the collect, `detail`) without it. Those reads send neither header. The queued collect also uses this field for Router’s own reason when Router refused the request before sending it to the provider and can state why in one sentence, which the synchronous route answers in `detail`; a refusal that names individual fields carries none.
 
 refusal_subject
 
@@ -2684,6 +2698,30 @@ An opaque catalog cursor. Pass it back unchanged as `cursor`. Type: `string` —
 
 The provider portion of a `{provider}/{model}` model ID. Type: `string` — Alphanumeric slug, e.g. `anthropic`, Up to 64 characters
 
+### RouterQueueCancelInFlightResponse
+
+**Fields**
+
+request_id
+
+RouterQueueRequestId
+
+required
+
+Identifier of one queued Router request - the handle a caller polls, cancels and collects a result by.Type: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, Up to 36 characters
+
+status
+
+string
+
+required
+
+detail
+
+string
+
+Why the cancellation was refused.
+
 ### RouterQueueCancelResponse
 
 The answer to a cancellation ask on the two statuses that describe a request this route resolved - the `202` and the `409`. One body shape across both rather than a success envelope plus an error envelope, because both are the same statement - what cancelling found - and a client that has to parse a different type per status code gains nothing from the split. **Fields**
@@ -2702,11 +2740,11 @@ RouterQueueCancelStatus
 
 required
 
-What a cancellation ask found, for the two outcomes that describe a request this route actually resolved. Both are mirrored by the HTTP status, so a client may branch on either.Type: `RouterQueueCancelStatus`
+The state reported by a cancellation response. `CANCELLATION_REQUESTED` acknowledges the cancellation request. `ALREADY_COMPLETED` reports a terminal request.Type: `RouterQueueCancelStatus`
 
 ### RouterQueueCancelStatus
 
-What a cancellation ask found, for the two outcomes that describe a request this route actually resolved. Both are mirrored by the HTTP status, so a client may branch on either. Type: `string`
+The state reported by a cancellation response. `CANCELLATION_REQUESTED` acknowledges the cancellation request. `ALREADY_COMPLETED` reports a terminal request. Type: `string`
 
 ### RouterQueuePosition
 
@@ -3069,6 +3107,8 @@ array of RouterValidationErrorDetail
 required
 
 Every validation failure found on the request, one entry per offending field.Type: array of `RouterValidationErrorDetail`
+
+Last modified on December 22, 2026
 
 Was this page helpful?
 

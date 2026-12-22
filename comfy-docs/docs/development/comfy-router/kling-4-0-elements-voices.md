@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/kling-4-0-elements-voices/
 title: Kling 4.0 elements and voices in Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:22.648414+00:00
+fetched_at: 2026-12-22T14:51:56.557921+00:00
 ---
 
 # Kling 4.0 elements and voices in Comfy Router - ComfyUI
@@ -22,7 +22,7 @@ Back to top
 
 
 
-Router API
+Model guides
 
 # Kling 4.0 elements and voices in Comfy Router
 
@@ -102,10 +102,12 @@ Router answers `201` with a `request_id`. Poll and collect the result as describ
 
 Router does not offer endpoints to create, upload or list Kling elements or voices. It only passes the `element_id` and `voice_id` values you send to Kling. Kling ties element IDs and custom voice IDs to the Kling account that created them. Router sends requests to Kling with Comfy’s credentials, not with yours, so an element or custom voice created in your own Kling account may be rejected. To keep a subject consistent without an element, send reference images as `refer_image` items or a reference video as a `feature_video` item, and give each one an `id` to reference in the prompt.
 
+Last modified on November 24, 2026
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/kling-4-0-elements-voices.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/kling-4-0-elements-voices)
 
-[Realtime models](https://docs.comfy.org/development/comfy-router/realtime)[API Reference](https://docs.comfy.org/development/comfy-router/reference)
+[LiteLLM](https://docs.comfy.org/development/comfy-router/litellm)[Realtime models](https://docs.comfy.org/development/comfy-router/realtime)

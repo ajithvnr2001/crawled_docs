@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/video/wan/vace/
 title: Wan2.1 VACE in ComfyUI: Workflows f\u00fcr Videogenerierung und -bearbeitung - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:56.475858+00:00
+fetched_at: 2026-12-22T14:52:07.741299+00:00
 ---
 
 # Wan2.1 VACE in ComfyUI: Workflows für Videogenerierung und -bearbeitung - ComfyUI
@@ -399,6 +399,8 @@ Start-Frame-Bild. Im Node `Load Image` laden.
 End-Frame-Bild. Im Node `Load Image` laden.
 
 Damit der erste und der letzte Frame wirksam sind, muss die Einstellung `length` des Videos die Bedingung erfüllen, dass `length-1` durch 4 teilbar ist. Die entsprechende Einstellung `Batch_size` muss die Bedingung `Batch_size = length - 2` erfüllen. [Wird noch aktualisiert]
+
+Zuletzt geändert am 19. Dezember 2026
 
 War diese Seite hilfreich?
 

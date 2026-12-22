@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/billing/
 title: Comfy Router billing - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:49:43.972766+00:00
+fetched_at: 2026-12-22T14:51:57.616849+00:00
 ---
 
 # Comfy Router billing - ComfyUI
@@ -11,58 +11,149 @@ fetched_at: 2026-10-17T10:49:43.972766+00:00
 
 ## On this page
 
-  * Model billing facts
-  * Reconcile charges
-  * Next
+Back to top
+
+  * Check how Router prices a run
+  * Check whether a failed call was charged
+  * Check whether a policy refusal is charged
+  * Keep the workspace funded
+  * Estimate a run before you send it
+  * Read what a run cost
+  * Run with your own provider key
+  * Plan for realtime session billing
+  * Related pages
 
 
 
-Router API
+Billing and spend
 
 # Comfy Router billing
 
 Copy pageCopy page
 
-How Comfy Router charges for model calls, what the catalog’s policy-refusal billing field means, and how to reconcile usage.
+Plan Comfy Router spend: when a run is charged, which failures are not, pre-flight estimates, the 402 insufficient_credits flow, and reading run costs.
 
 Copy pageCopy page
 
-You are billed when the provider bills Comfy. The same rule applies to synchronous and [queued](https://docs.comfy.org/development/comfy-router/queue#idempotency-and-billing) calls, and a same-key [retry](https://docs.comfy.org/development/comfy-router/errors#retry-outcomes) that replays a result is not a second charge.
+You can price a Router call before you send it, keep your workspace funded, and read what each run cost. This applies whether the call generates an image, a video, or a live voice session. Router bills these calls to your workspace’s Comfy Credits, and whether a refused or failed call is charged depends on the model and on how the call ended. This page covers when Router charges, how to check a failed call, how to keep the workspace funded, how to estimate a run, and how to read what a run cost.
 
-## 
+## Check how Router prices a run
 
-​
+Before you plan spend, check which workspace pays, when a run is charged, and which rate your request body selects. Router charges each run to your workspace’s Comfy Credits, and 211 credits = $1 USD. You don’t need a subscription to use Router. If the workspace has one, its monthly credits also cover Router runs. Per-model prices are on [router.comfy.org/pricing](https://router.comfy.org/pricing/). Router bills the workspace your API key belongs to: a key from your personal workspace bills your personal workspace, even when you’re also a member of a funded Team Workspace. Router charges a run when the provider completes the generation, whether or not your client was still connected to receive the result. A generation that fails or never completes isn’t charged, with the exceptions in Check whether a failed call was charged. The price is Comfy’s standard list price, at the rates in force when the run is rated. A workspace with negotiated pricing is charged its contract rate instead. Some models are billed the cost their provider reports after the run, so the final figure is known only once the run completes. The body you send decides which operation Router bills, and each operation can have its own rate:
 
-Model billing facts
+  * **Image models that also edit** : an input image switches the call to the model’s image-to-image operation.
+  * **Seedance video models** : when the model’s own provider serves the call, billing follows the media kinds in `content`, not the roles. A final render from a `draft_task` item bills as the operation of the Draft it renders. Otherwise: 
+    * Any video input bills as video-to-video.
+    * No video and any image bills as image-to-video.
+    * Text only bills as text-to-video.
 
-`GET /v2/models` and the model detail response include `billing.charges_on_policy_rejection`. This describes a policy refusal, not every failure or a price estimate.
+A call that Router serves on another provider, through `model_provider` or a `fallback_provider` retry, can be metered at that provider’s own rate. When a fallback served the call, the `X-Comfy-Router-Fallback-Provider` response header names the provider.
+
+## Check whether a failed call was charged
+
+A retry can pay for the same generation twice, so check whether the first attempt was charged before you retry a call that failed. Use this table to decide.
+
+A new `Idempotency-Key` starts a new billable call. After a timeout, a dropped connection, or a `502` with `Retry-After`, retry with the same key to collect the original generation.
+
+Outcome| Charged| What to do  
+---|---|---  
+Success (`200`)| Yes| Read the cost from the response headers.  
+Replay of a same-key retry (`Idempotent-Replayed: true`)| No. The original run was charged once.| Use the replayed result.  
+Refused before dispatch: `402`, `403`, `404`, `400` / `invalid_input`, a `422` without `X-Comfy-Upstream-Status`, or `429` / `rate_limited`| No| Fix the cause and send the same `Idempotency-Key` again.  
+`content_policy_violation`| Depends on the model| Check `charges_on_policy_rejection`.  
+`502` / `provider_error` without `Retry-After`| Can be. A failed xAI Grok Imagine video that xAI reports usage for is charged, and a provider success that Router can’t read as a result can be charged.| Read `detail` before you retry.  
+`502` / `provider_error` with `Retry-After`| Yes, when the generation completes| Retry with the same `Idempotency-Key` after the interval to collect it.  
+`504` / `deadline_exceeded`, or a dropped connection| Yes, if the provider completes the generation| Retry with the same `Idempotency-Key` to collect it.  
+Queued request cancelled while `IN_QUEUE`, or `queue_timeout`| No| Submit a new request if you still need the result.  
+Queued request cancelled after it was admitted| Yes, if the provider completes the generation| Read the request’s status to see how it ended.  
+  
+A `422` without `X-Comfy-Upstream-Status` means Router rejected the body against the model’s schema before it called the provider. A `422` that carries `X-Comfy-Upstream-Status` came from the provider itself, so correct the body and send it with a new `Idempotency-Key`. To see how each status affects your key, read the [retry outcomes](https://docs.comfy.org/development/comfy-router/errors#retry-outcomes) on the errors page.
+
+## Check whether a policy refusal is charged
+
+Some providers charge for a generation they refuse on content-policy grounds, and others don’t. Router states this per model, so you can check before you call: `GET /v2/models` and the model detail response include `billing.charges_on_policy_rejection`. The field describes a policy refusal only, not every failure, and it carries no price.
 
 Value| Meaning  
 ---|---  
 `yes`| A policy refusal is charged.  
-`no`| A policy refusal is not charged.  
-`unknown`| Nobody has established the behavior yet. Treat it as maybe charged.  
+`no`| A policy refusal isn’t charged.  
+`unknown`| Router has no recorded answer for this model. Treat the refusal as possibly charged.  
   
-Compare these strings explicitly: `"no"` is truthy in Python and JavaScript. Treat any unrecognized value as `unknown`. A request refused for lack of credits reports `insufficient_credits`.
+Compare the value as a string, and treat any value other than `yes` or `no` as `unknown`. When the value is `yes` and the provider refused the model’s generated output, the synchronous `content_policy_violation` error carries `X-Comfy-Credits-Used` with the amount Comfy recorded. A refusal of your input, a same-key replay, and a charge too small to show in the header’s two decimals don’t carry it. A refusal without the header isn’t proof that it was free.
 
-## 
+## Keep the workspace funded
 
-​
+Router refuses a run that your workspace can’t fund, so add credits before you run models. On the synchronous route, Router checks the balance before it validates the request body: a workspace that can’t fund the run gets `402` with `error_type: insufficient_credits`, even for a body that would fail validation. A queued submit is checked when you submit it, before anything is queued. Nothing is dispatched or charged, and the `Idempotency-Key` is released. Only the workspace owner can add credits. If you’re a member, ask the owner to add them. To add credits:
 
-Reconcile charges
+  1. Open the workspace’s [**Billing**](https://platform.comfy.org/settings/billing) page.
+  2. In **Add credits** , pick an amount, and pay on Stripe. The credits reach the workspace once the payment goes through.
+  3. Send the refused request again with the same `Idempotency-Key`.
 
-Provider payloads may include their own cost or usage numbers; those are not the Comfy charge. `X-Comfy-Credits-Used` is available only for some models and successful responses. When Router replays a result for the same `Idempotency-Key`, it repeats the original header with `Idempotent-Replayed: true`. The call is still charged once, so do not count a replayed header again. An absent header does not mean the call was free. Use [workspace usage and invoices](https://platform.comfy.org) for reconciliation, and preserve the request ID when investigating a charge.
 
-## 
 
-​
+## Estimate a run before you send it
 
-Next
+Before you spend credits on a run, send the same body to the model’s `/estimate` route. The estimate runs nothing, isn’t charged, and needs no credit balance, so it also confirms that your API key and request body work. The route ignores `Idempotency-Key`, so you can send the same key on the run that follows. This example estimates the Nano Banana 2 image call from the [quickstart](https://docs.comfy.org/development/comfy-router/quickstart). It reads your key from `COMFY_API_KEY`:
+    
+    
+    curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/estimate \
+      -H "X-API-Key: $COMFY_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d "{\"contents\": [{\"role\":\"user\",\"parts\":[{\"text\":\"a single red maple leaf on a plain white background, studio lighting\"}]}], \"generationConfig\": {\"responseModalities\":[\"IMAGE\"],\"imageConfig\":{\"aspectRatio\":\"1:1\"}}}"
+    
 
-  * [Limitations](https://docs.comfy.org/development/comfy-router/limitations#comfy-charges-and-usage): what Router does and does not report about charges.
+A `200` returns a JSON quote in US dollars. Read `source` before you read any amount:
+
+`source`| What the quote carries  
+---|---  
+`exact`| `amount`, and `credits` with the same figure in Comfy Credits.  
+`estimated`| `min_amount` and `max_amount`, and no `amount`.  
+`free`| `amount` of `"0"`: the rate card prices this request at zero.  
+`unknown`| No figure, and a `reason`.  
+  
+Read any other `source` value as `unknown`. An `unknown` quote means Router can’t price the call before it runs, for example because the price depends on what the provider reports back. It doesn’t mean the run is free. The models that have no pre-flight estimate are listed in [models without a pre-flight estimate](https://docs.comfy.org/development/comfy-router/limitations#models-without-a-pre-flight-estimate). Any other model can still answer `unknown` for a particular body, so read `source` on every estimate. Keep these limits in mind when you use a quote:
+
+  * **Validation matches a run.** The estimate validates the body the same way a run does. A body that fails the model’s schema gets the same `422`, and nothing is charged.
+  * **A quote isn’t a price lock.** The settled charge in your workspace’s usage and billing records is what you pay.
+  * **The quote uses the list price.** The quote uses Comfy’s standard list price, even for a workspace with negotiated pricing.
+
+
+
+A [queued request](https://docs.comfy.org/development/comfy-router/queue) carries an `estimate` in the same shape on its `201`. That quote arrives after the run is admitted, and the run is charged unless you cancel it before dispatch.
+
+## Read what a run cost
+
+After a run, `X-Comfy-Credits-Used` gives what it cost in Comfy Credits, rounded to two decimals. On a run that reached the provider through more than one billed call, the header is their sum. On a queued request, the status read and the result carry the header once a successful run’s cost is known. Treat the header as a report, not a receipt:
+
+  * **An absent header isn’t free.** The header is absent on a run billed to your own provider key, on a model whose cost Router doesn’t report, and on a charge that didn’t reach billing. It’s also absent on error responses, except the charged policy refusal. Branch on whether the header is present, not on whether it’s non-zero: a rated run that cost nothing reads `0`.
+  * **A replay restates the original cost.** A response with `Idempotent-Replayed: true` restates the original run’s figure. Don’t add the header up across retries of one `Idempotency-Key`.
+  * **A price can arrive before the charge settles.** On some models, the header shows the price Router will bill before the charge settles.
+
+The settled charge in your workspace’s usage and billing records is what you pay. To reconcile, click **View usage** on the workspace’s [**Billing**](https://platform.comfy.org/settings/billing) page. Provider payloads can include their own cost or usage fields, and those aren’t the Comfy charge. Every Router response carries a request ID in `X-Comfy-Request-Id`. Include it when you ask support about a charge.
+
+## Run with your own provider key
+
+When a call runs on your own provider key (bring your own key, BYOK), the provider bills your provider account, and Comfy bills nothing for the run. Save the key on the workspace’s [**Provider Keys**](https://platform.comfy.org/settings/provider-keys) page. It applies to your own requests in that workspace, including requests made with your API keys, so each teammate saves their own. Router skips the credit check for these calls, so they don’t get a `402`. Their responses don’t carry `X-Comfy-Credits-Used`. `/estimate` still quotes the Comfy price for these calls. A queued submit’s `estimate` answers `source: unknown` with `reason: byok`.
+
+## Plan for realtime session billing
+
+A [realtime session](https://docs.comfy.org/development/comfy-router/realtime) bills from the same workspace credit balance. How much of the session you pay for depends on its transport:
+
+  * **WebSocket sessions** (Genie 4, Grok Voice): billed per second of session time, rounded up to whole seconds, with a minimum of one second.
+  * **WebRTC sessions** (the fal world models): billed for the session’s full length cap, even when you close it early.
+
+Per-second rates are on [router.comfy.org/pricing](https://router.comfy.org/pricing/). When the balance can’t cover the session, Router refuses to open it with `402`, so keep the workspace funded before you connect.
+
+## Related pages
+
+After you know what a run costs, these pages cover retrying safely and collecting queued results.
+
   * [Errors and retries](https://docs.comfy.org/development/comfy-router/errors): retry without creating a second billable call.
+  * [Queued requests](https://docs.comfy.org/development/comfy-router/queue): submit, poll, cancel, and collect a run.
 
 
+
+Last modified on December 16, 2026
 
 Was this page helpful?
 
@@ -70,26 +161,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/billing.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/billing)
 
-[Comfy Router errors and retriesPrevious](https://docs.comfy.org/development/comfy-router/errors)[Comfy Router API referenceNext](https://docs.comfy.org/development/comfy-router/reference)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Errors and retries](https://docs.comfy.org/development/comfy-router/errors)[LiteLLM](https://docs.comfy.org/development/comfy-router/litellm)

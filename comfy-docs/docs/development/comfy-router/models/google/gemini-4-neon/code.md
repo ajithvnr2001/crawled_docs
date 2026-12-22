@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/google/gemini-4-neon/code/
 title: Use Gemini 4 Neon with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T22:58:49.648197+00:00
+fetched_at: 2026-12-22T14:51:59.449955+00:00
 ---
 
 # Use Gemini 4 Neon with Comfy Router - ComfyUI
@@ -883,6 +883,24 @@ usageMetadata
 
 object
 
+usageMetadata.cacheTokensDetails
+
+object[]
+
+Output only. Breakdown of cached input tokens by modality.
+
+usageMetadata.cacheTokensDetails[].modality
+
+string
+
+Type of input or output content modality.Possible values: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+
+usageMetadata.cacheTokensDetails[].tokenCount
+
+integer
+
+Number of tokens for the given modality.
+
 usageMetadata.cachedContentTokenCount
 
 integer
@@ -1027,7 +1045,7 @@ Traffic type used for the request (e.g., PROVISIONED_THROUGHPUT).
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -1041,10 +1059,12 @@ Model discovery, validation errors, retries, and billing.
 
 What Router does not do today, and what to use instead.
 
+Last modified on December 22, 2026
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/google/gemini-4-neon/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/google/gemini-4-neon/code)
 
-[Gemini 4 Hydrogen](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-hydrogen/code)[Gemini Nano Banana 2.1](https://docs.comfy.org/development/comfy-router/models/google/gemini-nano-banana-2-1/code)
+[Gemini 4 Hydrogen](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-hydrogen/code)[Gemini Helium](https://docs.comfy.org/development/comfy-router/models/google/gemini-helium/code)

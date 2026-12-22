@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/overview/
 title: \u0417\u043d\u0430\u043a\u043e\u043c\u0441\u0442\u0432\u043e \u0441 Comfy Desktop: Home, \u0431\u043e\u043a\u043e\u0432\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c \u0438 \u0441\u0442\u0440\u043e\u043a\u0430 \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0430 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:32.108957+00:00
+fetched_at: 2026-12-22T14:51:55.790185+00:00
 ---
 
 # Знакомство с Comfy Desktop: Home, боковая панель и строка заголовка - ComfyUI
@@ -118,7 +118,7 @@ fetched_at: 2026-12-21T16:43:32.108957+00:00
 
 ## Использовать панель заголовка
 
-**Панель заголовка** проходит вдоль верхнего края каждого окна Comfy Desktop. ![Правый край панели заголовка Comfy Desktop с номерами: 1: колокольчик What's new, 2: Загрузки, 3: Меню](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=0d315266c49028c557f399d83e95fe68) Кнопки справа:
+**Панель заголовка** проходит вдоль верхнего края каждого окна Comfy Desktop. ![Правый край панели заголовка Comfy Desktop с номерами: 1: колокольчик What's new, 2: Загрузки, 3: Меню](https://mintcdn.com/dripart/Wsm6fYYpx876UM2z/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=Wsm6fYYpx876UM2z&q=85&s=ad51e4a263df604acc9d6e950fb57538) Кнопки справа:
 
   1. **What’s new** (колокольчик): открывает меню с пунктом **Пройти ознакомление**. См. Повторить ознакомление.
   2. **Загрузки** : открывает панель загрузок. Счётчик на кнопке показывает количество загрузок в процессе, загрузок с ошибкой и завершённых загрузок, которые вы ещё не просмотрели.

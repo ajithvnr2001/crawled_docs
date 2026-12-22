@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/overview/
 title: Get around Comfy Desktop: Home, sidebar, and title bar - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:33.089344+00:00
+fetched_at: 2026-12-22T14:51:58.017482+00:00
 ---
 
 # Get around Comfy Desktop: Home, sidebar, and title bar - ComfyUI
@@ -118,7 +118,7 @@ Click a workflow card to open the workflow in its build, or an app card to open 
 
 ## Use the title bar
 
-The **title bar** runs along the top of every Comfy Desktop window. ![Right end of the Comfy Desktop title bar, numbered: 1 the What's new bell, 2 Downloads, 3 Menu](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=0d315266c49028c557f399d83e95fe68) Its buttons on the right are:
+The **title bar** runs along the top of every Comfy Desktop window. ![Right end of the Comfy Desktop title bar, numbered: 1 the What's new bell, 2 Downloads, 3 Menu](https://mintcdn.com/dripart/Wsm6fYYpx876UM2z/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=Wsm6fYYpx876UM2z&q=85&s=ad51e4a263df604acc9d6e950fb57538) Its buttons on the right are:
 
   1. **What’s new** (the bell): opens a menu with **Take the tour**. See Replay the tour.
   2. **Downloads** : opens the downloads tray. A badge counts downloads in progress, failed downloads, and finished downloads you haven’t seen.

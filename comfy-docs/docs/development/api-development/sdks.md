@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/api-development/sdks/
 title: Comfy SDKs: Python and TypeScript Clients for ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:58.835416+00:00
+fetched_at: 2026-12-22T14:51:57.547570+00:00
 ---
 
 # Comfy SDKs: Python and TypeScript Clients for ComfyUI - ComfyUI
@@ -23,6 +23,7 @@ Back to top
   * Retrying a submit: the idempotency key
   * Watching a job run
     * events() is not subscribe()
+  * Failure categories
   * Tracing an output back to its workflow
   * Label jobs and find them later
     * Over HTTP
@@ -323,6 +324,86 @@ Call| Surface| What it yields
   
 There is no `subscribe()` on the Comfy Cloud client, and no `job.subscribe()` anywhere. The Cloud equivalent of `subscribe` is `run()`: submit and wait for a terminal state. The stream is a live feed, not a replayable log. It exists so you can render progress, not so you can rely on it for results. Polling the job is what is authoritative, and `run()`, `wait()`, and `result()` fall back to polling automatically. See [Design Notes](https://docs.comfy.org/development/api-development/sdks-design#poll-first-stream-for-progress) for why.
 
+## Failure categories
+
+When a job fails, `error.category` says why in one word, so your code can choose what to do without parsing `error.message`. Only jobs on a Comfy API deployment carry it. Comfy Cloud does not set it.
+
+Category| What happened  
+---|---  
+`invalid_input`| An input value or file was rejected, or went over a limit.  
+`content_refused`| A partner node’s moderation refused the content.  
+`out_of_gpu_memory`| The GPU ran out of memory.  
+`missing_model_or_node`| The workflow needs a model file, a node class or a Python package that the deployment does not have.  
+`workflow_logic`| The workflow itself is wrong: a type, link or shape mismatch, no output node, or a dependency cycle.  
+`other`| None of the above. A provider outage or a timeout on its own also lands here.  
+  
+A job gets a category only when its workflow or its inputs caused the failure. **The field is on the job’s`error` object** in the response to submit, get and cancel. The job list does not carry it: list items hold only the error message and detail, so read the job by its id. After a `failed` status on the event stream, read the job by its id too. **The field is absent when:**
+
+  * The job has not failed.
+  * The platform caused the failure, or the failure could not be traced to your workflow or inputs.
+  * The job failed before categories were available.
+  * The account’s job content has been scrubbed.
+  * The job ran on Comfy Cloud.
+
+**Treat an unknown value as`other`.** The set of categories can grow within v2. An absent category means the job has none, and you can handle that like `other` too. **A category describes the failure report stored with the job.** Reading the job again never classifies it again, and a category is a best-effort label, not a guarantee of accuracy. Use it to pick a next step, such as asking the user to fix an input. The current SDK release does not expose the field yet. The Python SDK drops it from `JobFailed.error`, so read the job over HTTP. The TypeScript SDK carries it at runtime but does not type it, so cast the error:
+
+Python
+
+TypeScript
+    
+    
+    import os
+    import httpx
+    from comfy_sdk import JobFailed
+    
+    KNOWN_CATEGORIES = {
+        "invalid_input",
+        "content_refused",
+        "out_of_gpu_memory",
+        "missing_model_or_node",
+        "workflow_logic",
+        "other",
+    }
+    
+    api_key = "comfyui-..."  # the same key you pass to Comfy(api_key=...)
+    base_url = os.environ.get("COMFY_BASE_URL") or "https://cloud.comfy.org"  # unset or blank means Comfy Cloud, as for the client
+    
+    job = client.submit(wf)
+    try:
+        job.result()
+    except JobFailed:
+        response = httpx.get(
+            f"{base_url}/api/v2/jobs/{job.id}",
+            headers={"Authorization": f"Bearer {api_key}"},
+        )
+        response.raise_for_status()
+        category = (response.json().get("error") or {}).get("category")
+        if category not in KNOWN_CATEGORIES:
+            category = "other"  # absent or unknown
+    
+    
+    
+    import { JobFailed } from "@comfyorg/sdk";
+    
+    const KNOWN_CATEGORIES = new Set([
+      "invalid_input",
+      "content_refused",
+      "out_of_gpu_memory",
+      "missing_model_or_node",
+      "workflow_logic",
+      "other",
+    ]);
+    
+    try {
+      await client.run(wf);
+    } catch (err) {
+      if (!(err instanceof JobFailed)) throw err;
+      const raw = (err.error as { category?: string } | null)?.category;
+      const category =
+        raw !== undefined && KNOWN_CATEGORIES.has(raw) ? raw : "other"; // absent or unknown
+    }
+    
+
 ## Tracing an output back to its workflow
 
 Outputs carry the id of the job that produced them, so you can start from a file and work backwards without keeping a side table.
@@ -506,10 +587,12 @@ The other surface in the same package: `comfy.models.run` against partner models
 
 Report what is awkward, what you expected to find and did not, and what you had to work around. The `#developer-platform` channel in [our Discord](https://discord.com/invite/comfyorg) is the place for it. If you want a first-party SDK in another language, say so there. Both SDKs sit on the same documented HTTP contract, so any language can talk to the API today, but we would rather know where the demand is.
 
+Last modified on November 19, 2026
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/api-development/sdks.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/api-development/sdks)
 
-[First workflow](https://docs.comfy.org/development/api-development/quickstart)[API Proxy](https://docs.comfy.org/development/comfyui-server/api-proxy)
+[First workflow](https://docs.comfy.org/development/api-development/quickstart)[Projects](https://docs.comfy.org/development/api-development/projects)

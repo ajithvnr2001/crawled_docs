@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/billing/
 title: Abrechnung bei Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:56.014290+00:00
+fetched_at: 2026-12-22T14:52:05.987853+00:00
 ---
 
 # Abrechnung bei Comfy Router - ComfyUI
@@ -13,46 +13,147 @@ fetched_at: 2026-12-04T15:44:56.014290+00:00
 
 Nach oben
 
-  * Fakten zur Modellabrechnung
-  * Abbuchungen abgleichen
-  * Weiter
+  * Prüfen, wie Router einen Lauf bepreist
+  * Prüfen, ob ein fehlgeschlagener Aufruf abgerechnet wurde
+  * Prüfen, ob eine Ablehnung aus Richtlinengründen abgerechnet wird
+  * Den Workspace mit ausreichend Credits versorgen
+  * Kosten eines Laufs vor dem Senden schätzen
+  * Ablesen, was ein Lauf gekostet hat
+  * Mit Ihrem eigenen Anbieter-Schlüssel ausführen
+  * Abrechnungsplan für Realtime-Sitzungen
+  * Verwandte Seiten
 
 
 
-Router API
+Billing and spend
 
 # Abrechnung bei Comfy Router
 
 Seite kopierenSeite kopieren
 
-Wie Comfy Router Modellaufrufe abrechnet, was das Abrechnungsfeld für Richtlinienablehnungen bedeutet und wie Sie die Nutzung abgleichen.
+Comfy Router Ausgaben planen: wann ein Lauf berechnet wird, welche Fehler nicht, Vorab-Schätzungen, der 402 insufficient_credits Ablauf sowie Laufkosten lesen.
 
 Seite kopierenSeite kopieren
 
-Sie werden abgerechnet, wenn der Anbieter Comfy abrechnet. Dieselbe Regel gilt für synchrone und [in der Warteschlange befindliche](https://docs.comfy.org/de/development/comfy-router/queue#idempotenz-und-abrechnung) Aufrufe, und ein [erneuter Versuch](https://docs.comfy.org/de/development/comfy-router/errors#wiederholungsergebnisse) mit demselben Schlüssel, der ein Ergebnis erneut ausliefert, ist keine zweite Abbuchung.
+Sie können die Kosten eines Router-Aufrufs ermitteln, bevor Sie ihn senden, Ihren Workspace mit Guthaben ausstatten und nachlesen, was jeder Lauf gekostet hat. Das gilt unabhängig davon, ob der Aufruf ein Bild, ein Video oder eine Live-Sprachsitzung erzeugt. Router rechnet diese Aufrufe mit den Comfy Credits Ihres Workspace ab, und ob ein abgelehnter oder fehlgeschlagener Aufruf berechnet wird, hängt vom Modell und davon ab, wie der Aufruf beendet wurde. Diese Seite behandelt, wann Router in Rechnung stellt, wie Sie einen fehlgeschlagenen Aufruf prüfen, wie Sie den Workspace mit Guthaben ausstatten, wie Sie einen Lauf schätzen und wie Sie nachlesen, was ein Lauf gekostet hat.
 
-## Fakten zur Modellabrechnung
+## Prüfen, wie Router einen Lauf bepreist
 
-`GET /v2/models` und die Detailantwort eines Modells enthalten `billing.charges_on_policy_rejection`. Dieses Feld beschreibt eine Richtlinienablehnung, nicht jeden Fehler und auch keine Preisschätzung.
+Bevor Sie Ihre Ausgaben planen, prüfen Sie, welcher Workspace zahlt, wann ein Lauf abgerechnet wird und welchen Tarif Ihr Request-Body auswählt. Router rechnet jeden Lauf mit den Comfy Credits Ihres Workspace ab, und 211 Credits = $1 USD. Sie benötigen kein Abonnement, um Router zu verwenden. Wenn der Workspace eines hat, decken seine monatlichen Credits auch Router-Läufe ab. Preise pro Modell finden Sie auf [router.comfy.org/pricing](https://router.comfy.org/pricing/). Router rechnet den Workspace ab, zu dem Ihr API-Schlüssel gehört: Ein Schlüssel aus Ihrem persönlichen Workspace rechnet Ihren persönlichen Workspace ab, auch wenn Sie zusätzlich Mitglied eines finanzierten Team-Workspace sind. Router rechnet einen Lauf ab, wenn der Anbieter die Generierung abschließt, unabhängig davon, ob Ihr Client zum Empfang des Ergebnisses noch verbunden war. Eine Generierung, die fehlschlägt oder nie abgeschlossen wird, wird nicht abgerechnet, mit den Ausnahmen unter Prüfen, ob ein fehlgeschlagener Aufruf abgerechnet wurde. Der Preis ist der Standardlistenpreis von Comfy zu den Tarifen, die zum Zeitpunkt der Abrechnung des Laufs gelten. Bei einem Workspace mit ausgehandelten Preisen wird stattdessen der Vertragstarif abgerechnet. Bei einigen Modellen werden die Kosten abgerechnet, die ihr Anbieter nach dem Lauf meldet; der endgültige Betrag ist daher erst bekannt, wenn der Lauf abgeschlossen ist. Der Body, den Sie senden, entscheidet, welchen Vorgang Router abrechnet, und jeder Vorgang kann einen eigenen Tarif haben:
+
+  * **Bildmodelle, die auch bearbeiten** : Ein Eingabebild schaltet den Aufruf auf den Bild-zu-Bild-Vorgang des Modells um.
+  * **Seedance-Videomodelle** : Wenn der eigene Anbieter des Modells den Aufruf bedient, richtet sich die Abrechnung nach den Medienarten in `content`, nicht nach den Rollen. Ein finaler Render eines `draft_task`-Eintrags wird als der Vorgang des Draft abgerechnet, den er rendert. Andernfalls gilt: 
+    * Jede Videoeingabe wird als Video-zu-Video abgerechnet.
+    * Ohne Video und mit einem beliebigen Bild wird als Bild-zu-Video abgerechnet.
+    * Nur Text wird als Text-zu-Video abgerechnet.
+
+Ein Aufruf, den Router bei einem anderen Anbieter bedient, über `model_provider` oder einen `fallback_provider`-Wiederholungsversuch, kann mit dem eigenen Tarif dieses Anbieters abgerechnet werden. Wenn ein Fallback den Aufruf bedient hat, nennt der Antwort-Header `X-Comfy-Router-Fallback-Provider` den Anbieter.
+
+## Prüfen, ob ein fehlgeschlagener Aufruf abgerechnet wurde
+
+Ein Wiederholungsversuch kann dieselbe Generierung doppelt bezahlen. Prüfen Sie daher, ob der erste Versuch abgerechnet wurde, bevor Sie einen fehlgeschlagenen Aufruf erneut versuchen. Nutzen Sie die folgende Tabelle zur Entscheidung.
+
+Ein neuer `Idempotency-Key` startet einen neuen abrechenbaren Aufruf. Nach einem Timeout, einer unterbrochenen Verbindung oder einem `502` mit `Retry-After` versuchen Sie es mit demselben Schlüssel erneut, um die ursprüngliche Generierung abzuholen.
+
+Ergebnis| Abgerechnet| Vorgehen  
+---|---|---  
+Erfolg (`200`)| Ja| Lesen Sie die Kosten aus den Antwort-Headern.  
+Wiederholung der Antwort eines erneuten Versuchs mit demselben Schlüssel (`Idempotent-Replayed: true`)| Nein. Der ursprüngliche Lauf wurde einmal abgerechnet.| Verwenden Sie das erneut gelieferte Ergebnis.  
+Vor dem Versand abgelehnt: `402`, `403`, `404`, `400` / `invalid_input`, ein `422` ohne `X-Comfy-Upstream-Status` oder `429` / `rate_limited`| Nein| Beheben Sie die Ursache und senden Sie denselben `Idempotency-Key` erneut.  
+`content_policy_violation`| Hängt vom Modell ab| Prüfen Sie `charges_on_policy_rejection`.  
+`502` / `provider_error` ohne `Retry-After`| Kann sein. Ein fehlgeschlagenes xAI Grok Imagine Video, für das xAI Nutzung meldet, wird abgerechnet, und ein Erfolg eines Anbieters, den Router nicht als Ergebnis lesen kann, kann abgerechnet werden.| Lesen Sie `detail`, bevor Sie es erneut versuchen.  
+`502` / `provider_error` mit `Retry-After`| Ja, wenn die Generierung abgeschlossen ist| Versuchen Sie es nach dem Intervall mit demselben `Idempotency-Key` erneut, um sie abzuholen.  
+`504` / `deadline_exceeded` oder eine unterbrochene Verbindung| Ja, wenn der Anbieter die Generierung abschließt| Versuchen Sie es mit demselben `Idempotency-Key` erneut, um sie abzuholen.  
+In der Warteschlange befindliche Anfrage, abgebrochen während `IN_QUEUE`, oder `queue_timeout`| Nein| Senden Sie eine neue Anfrage ab, wenn Sie das Ergebnis noch benötigen.  
+In der Warteschlange befindliche Anfrage, abgebrochen nach der Annahme| Ja, wenn der Anbieter die Generierung abschließt| Lesen Sie den Status der Anfrage, um zu sehen, wie sie beendet wurde.  
+  
+Ein `422` ohne `X-Comfy-Upstream-Status` bedeutet, dass Router den Body gegen das Schema des Modells abgelehnt hat, bevor er den Anbieter aufgerufen hat. Ein `422` mit `X-Comfy-Upstream-Status` stammt vom Anbieter selbst. Korrigieren Sie daher den Body und senden Sie ihn mit einem neuen `Idempotency-Key`. Um zu sehen, wie sich jeder Status auf Ihren Schlüssel auswirkt, lesen Sie die [Ergebnisse erneuter Versuche](https://docs.comfy.org/de/development/comfy-router/errors#antwort-auf-einen-wiederholungsversuch-mit-demselben-schl%C3%BCssel-lesen) auf der Fehlerseite.
+
+## Prüfen, ob eine Ablehnung aus Richtlinengründen abgerechnet wird
+
+Einige Anbieter berechnen eine Generierung, die sie aus Gründen der Inhaltsrichtlinie ablehnen, andere nicht. Router gibt dies pro Modell an, sodass Sie es vor dem Aufruf prüfen können: `GET /v2/models` und die Antwort mit den Modelldetails enthalten `billing.charges_on_policy_rejection`. Das Feld beschreibt ausschließlich eine Ablehnung aus Richtlinengründen, nicht jeden Fehler, und es enthält keinen Preis.
 
 Wert| Bedeutung  
 ---|---  
-`yes`| Eine Richtlinienablehnung wird abgerechnet.  
-`no`| Eine Richtlinienablehnung wird nicht abgerechnet.  
-`unknown`| Das Verhalten wurde noch nicht festgestellt. Behandeln Sie es als möglicherweise abgerechnet.  
+`yes`| Eine Ablehnung aus Richtlinienründen wird abgerechnet.  
+`no`| Eine Ablehnung aus Richtlinienründen wird nicht abgerechnet.  
+`unknown`| Router hat für dieses Modell keine aufgezeichnete Antwort. Behandeln Sie die Ablehnung als möglicherweise abgerechnet.  
   
-Vergleichen Sie diese Zeichenketten explizit: `"no"` ist in Python und JavaScript truthy. Behandeln Sie jeden nicht erkannten Wert als `unknown`. Eine Anfrage, die wegen fehlender Credits abgelehnt wird, meldet `insufficient_credits`.
+Vergleichen Sie den Wert als Zeichenkette und behandeln Sie jeden Wert, der nicht `yes` oder `no` ist, als `unknown`. Wenn der Wert `yes` ist und der Anbieter die generierte Ausgabe des Modells abgelehnt hat, enthält der synchrone Fehler `content_policy_violation` den Header `X-Comfy-Credits-Used` mit dem Betrag, den Comfy aufgezeichnet hat. Eine Ablehnung Ihrer Eingabe, eine Wiederholung mit demselben Schlüssel und eine Abbuchung, die zu klein ist, um in den zwei Dezimalstellen des Headers zu erscheinen, enthalten ihn nicht. Eine Ablehnung ohne den Header ist kein Beweis dafür, dass sie kostenlos war.
 
-## Abbuchungen abgleichen
+## Den Workspace mit ausreichend Credits versorgen
 
-Payloads von Anbietern können eigene Kosten- oder Nutzungszahlen enthalten; diese sind nicht die Abbuchung von Comfy. `X-Comfy-Credits-Used` ist nur für einige Modelle und nur bei erfolgreichen Antworten verfügbar. Wenn Router ein Ergebnis für denselben `Idempotency-Key` erneut ausliefert, wiederholt es den ursprünglichen Header mit `Idempotent-Replayed: true`. Der Aufruf wird trotzdem nur einmal abgerechnet, zählen Sie einen erneut ausgelieferten Header also nicht noch einmal mit. Ein fehlender Header bedeutet nicht, dass der Aufruf kostenlos war. Nutzen Sie [Workspace-Nutzung und Rechnungen](https://platform.comfy.org/settings/billing) für den Abgleich und bewahren Sie die Request-ID auf, wenn Sie eine Abbuchung untersuchen.
+Router lehnt eine Ausführung ab, die Ihr Workspace nicht finanzieren kann. Fügen Sie daher Credits hinzu, bevor Sie Modelle ausführen. Auf der synchronen Route prüft Router das Guthaben, bevor er den Request-Body validiert: Ein Workspace, der die Ausführung nicht finanzieren kann, erhält `402` mit `error_type: insufficient_credits`, selbst bei einem Body, der die Validierung nicht bestehen würde. Ein Absenden in die Warteschlange wird beim Absenden geprüft, noch bevor etwas in die Warteschlange gestellt wird. Nichts wird zugestellt oder berechnet, und der `Idempotency-Key` wird freigegeben. Nur der Inhaber des Workspace kann Credits hinzufügen. Wenn Sie Mitglied sind, fragen Sie den Inhaber, ob er Credits hinzufügen kann. So fügen Sie Credits hinzu:
 
-## Weiter
+  1. Öffnen Sie die Seite [**Billing**](https://platform.comfy.org/settings/billing) Ihres Workspace.
+  2. Wählen Sie in **Add credits** eine Menge aus und bezahlen Sie bei Stripe. Die Credits werden dem Workspace gutgeschrieben, sobald die Zahlung abgeschlossen ist.
+  3. Senden Sie die abgelehnte Anfrage mit demselben `Idempotency-Key` erneut.
 
-  * [Einschränkungen](https://docs.comfy.org/de/development/comfy-router/limitations#comfy-charges-and-usage): was Router über Abbuchungen meldet und was nicht.
-  * [Fehler und erneute Versuche](https://docs.comfy.org/de/development/comfy-router/errors): erneut versuchen, ohne einen zweiten abgerechneten Aufruf zu erzeugen.
 
 
+## Kosten eines Laufs vor dem Senden schätzen
+
+Bevor Sie Credits für einen Lauf ausgeben, senden Sie denselben Body an die Route `/estimate` des Modells. Die Schätzung führt nichts aus, verursacht keine Abbuchung und benötigt kein Guthaben. Sie bestätigt daher auch, dass Ihr API-Schlüssel und Ihr Request-Body funktionieren. Die Route ignoriert `Idempotency-Key`, sodass Sie denselben Schlüssel beim darauffolgenden Lauf senden können. Dieses Beispiel schätzt den Nano Banana 2-Bildaufruf aus dem [Schnellstart](https://docs.comfy.org/de/development/comfy-router/quickstart). Es liest Ihren Schlüssel aus `COMFY_API_KEY`:
+    
+    
+    curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/estimate \
+      -H "X-API-Key: $COMFY_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d "{\"contents\": [{\"role\":\"user\",\"parts\":[{\"text\":\"a single red maple leaf on a plain white background, studio lighting\"}]}], \"generationConfig\": {\"responseModalities\":[\"IMAGE\"],\"imageConfig\":{\"aspectRatio\":\"1:1\"}}}"
+    
+
+Ein `200` liefert einen JSON-Kostenvoranschlag in US-Dollar. Lesen Sie `source`, bevor Sie einen Betrag lesen:
+
+`source`| Was der Kostenvoranschlag enthält  
+---|---  
+`exact`| `amount` und `credits` mit demselben Betrag in Comfy Credits.  
+`estimated`| `min_amount` und `max_amount` sowie kein `amount`.  
+`free`| `amount` mit `"0"`: Die Preisliste setzt diese Anfrage mit null an.  
+`unknown`| Keinen Betrag und einen `reason`.  
+  
+Behandeln Sie jeden anderen Wert von `source` als `unknown`. Ein Kostenvoranschlag mit `unknown` bedeutet, dass Router den Aufruf nicht vor seiner Ausführung bepreisen kann, zum Beispiel weil der Preis davon abhängt, was der Anbieter zurückmeldet. Er bedeutet nicht, dass der Lauf kostenlos ist. Modelle, für die es keine Vorab-Schätzung gibt, sind unter [Modelle ohne Vorab-Schätzung](https://docs.comfy.org/de/development/comfy-router/limitations#models-without-a-pre-flight-estimate) aufgeführt. Auch jedes andere Modell kann für einen bestimmten Body `unknown` zurückgeben, daher sollten Sie bei jeder Schätzung `source` lesen. Beachten Sie beim Verwenden eines Kostenvoranschlags diese Grenzen:
+
+  * **Die Validierung entspricht einem Lauf.** Die Schätzung validiert den Body genauso wie ein Lauf. Ein Body, der das Schema des Modells nicht erfüllt, erhält dieselbe `422`, und es erfolgt keine Abbuchung.
+  * **Ein Kostenvoranschlag ist keine Preisgarantie.** Die endgültige Abbuchung in den Nutzungs- und Abrechnungsdaten Ihres Workspace ist der Betrag, den Sie zahlen.
+  * **Der Kostenvoranschlag verwendet den Listenpreis.** Der Kostenvoranschlag verwendet den Standard-Listenpreis von Comfy, auch für einen Workspace mit ausgehandelten Preisen.
+
+
+
+Eine [Anfrage in der Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) enthält bei ihrer `201` ein `estimate` in derselben Form. Dieser Kostenvoranschlag trifft ein, nachdem der Lauf angenommen wurde, und für den Lauf erfolgt eine Abbuchung, sofern Sie ihn nicht vor dem Versand abbrechen.
+
+## Ablesen, was ein Lauf gekostet hat
+
+Nach einem Lauf gibt `X-Comfy-Credits-Used` an, was er in Comfy Credits gekostet hat, auf zwei Dezimalstellen gerundet. Bei einem Lauf, der den Anbieter über mehr als einen abgerechneten Aufruf erreicht hat, enthält der Header deren Summe. Bei einer Anfrage in der Warteschlange tragen die Statusabfrage und das Ergebnis den Header, sobald die Kosten eines erfolgreichen Laufs bekannt sind. Behandeln Sie den Header als Bericht, nicht als Quittung:
+
+  * **Ein fehlender Header bedeutet nicht, dass der Lauf kostenlos war.** Der Header fehlt bei einem Lauf, der über Ihren eigenen Anbieter-Schlüssel abgerechnet wird, bei einem Modell, dessen Kosten Router nicht meldet, und bei einer Abbuchung, die nicht bis zur Abrechnung gelangt ist. Er fehlt außerdem bei Fehlerantworten, mit Ausnahme der kostenpflichtigen Richtlinienablehnung. Verzweigen Sie danach, ob der Header vorhanden ist, nicht danach, ob er ungleich null ist: Ein tarifierter Lauf, der nichts gekostet hat, liefert `0`.
+  * **Eine Wiederholung gibt die ursprünglichen Kosten erneut an.** Eine Antwort mit `Idempotent-Replayed: true` gibt den Wert des ursprünglichen Laufs erneut an. Addieren Sie den Header nicht über Wiederholungen eines `Idempotency-Key` hinweg.
+  * **Ein Preis kann eintreffen, bevor die Abbuchung abgeschlossen ist.** Bei einigen Modellen zeigt der Header den Preis an, den Router abrechnen wird, bevor die Abbuchung abgeschlossen ist.
+
+Die verbuchte Abbuchung in den Nutzungs- und Abrechnungsaufzeichnungen Ihres Workspace ist der Betrag, den Sie zahlen. Klicken Sie zum Abgleich auf **Nutzung anzeigen** auf der Seite [**Abrechnung**](https://platform.comfy.org/settings/billing) Ihres Workspace. Anbieter-Payloads können eigene Kosten- oder Nutzungsfelder enthalten, und diese sind nicht die Comfy-Abbuchung. Jede Router-Antwort enthält eine Anfrage-ID in `X-Comfy-Request-Id`. Nennen Sie sie, wenn Sie den Support zu einer Abbuchung kontaktieren.
+
+## Mit Ihrem eigenen Anbieter-Schlüssel ausführen
+
+Wenn ein Aufruf über Ihren eigenen Anbieter-Schlüssel ausgeführt wird (Bring Your Own Key, BYOK), belastet der Anbieter Ihr Anbieterkonto, und Comfy belastet für den Lauf nichts. Speichern Sie den Schlüssel auf der Seite [**Provider Keys**](https://platform.comfy.org/settings/provider-keys) des Workspace. Er gilt für Ihre eigenen Anfragen in diesem Workspace, einschließlich Anfragen mit Ihren API-Schlüsseln; daher speichert jedes Teammitglied seinen eigenen. Router überspringt für diese Aufrufe die Credit-Prüfung, daher erhalten sie kein `402`. Ihre Antworten enthalten kein `X-Comfy-Credits-Used`. `/estimate` nennt für diese Aufrufe weiterhin den Comfy-Preis. Ein `estimate` eines in der Warteschlange befindlichen Absendens liefert `source: unknown` mit `reason: byok`.
+
+## Abrechnungsplan für Realtime-Sitzungen
+
+Eine [Realtime-Sitzung](https://docs.comfy.org/de/development/comfy-router/realtime) wird über dasselbe Workspace-Guthaben abgerechnet. Wie viel Sie für die Sitzung bezahlen, hängt vom Transport ab:
+
+  * **WebSocket-Sitzungen** (Genie 4, Grok Voice): Die Abrechnung erfolgt pro Sekunde Sitzungszeit, auf ganze Sekunden aufgerundet, mit einer Mindestdauer von einer Sekunde.
+  * **WebRTC-Sitzungen** (die fal-Weltmodelle): Die Abrechnung erfolgt für die volle maximale Dauer der Sitzung, auch wenn Sie sie vorzeitig beenden.
+
+Die Sekundenpreise finden Sie auf [router.comfy.org/pricing](https://router.comfy.org/pricing/). Wenn das Guthaben nicht für die Sitzung reicht, lehnt Router das Öffnen mit `402` ab. Halten Sie daher den Workspace ausreichend gedeckt, bevor Sie sich verbinden.
+
+## Verwandte Seiten
+
+Wenn Sie wissen, was ein Lauf kostet, zeigen Ihnen diese Seiten, wie Sie sicher erneut versuchen und Ergebnisse aus der Warteschlange abholen.
+
+  * [Fehler und Wiederholungen](https://docs.comfy.org/de/development/comfy-router/errors): erneut versuchen, ohne einen zweiten kostenpflichtigen Aufruf zu erzeugen.
+  * [Anfragen in der Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue): einen Lauf absenden, abfragen, abbrechen und die Ergebnisse abholen.
+
+
+
+Zuletzt geändert am 19. Dezember 2026
 
 War diese Seite hilfreich?
 

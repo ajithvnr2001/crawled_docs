@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/schemas/
 title: Comfy Router model schemas and results - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:50:53.476990+00:00
+fetched_at: 2026-12-22T14:51:57.948944+00:00
 ---
 
 # Comfy Router model schemas and results - ComfyUI
@@ -11,49 +11,146 @@ fetched_at: 2026-10-17T10:50:53.476990+00:00
 
 ## On this page
 
-  * Read input and output schemas
-    * Cache a schema
-  * Validation and fallback schemas
+Back to top
+
+  * Before you start
+  * Fetch a model’s schema
+    * Read the Router extension fields
+    * Check whether a schema was authored
+  * Cache a schema
   * Read the result
+    * Download files from a URL result
+    * Decode a base64 result
+    * Save a binary result
   * Next
 
 
 
-Router API
+Guides
 
 # Comfy Router model schemas and results
 
 Copy pageCopy page
 
-Fetch a Router model’s OpenAPI input and output schema, cache it with ETags, and read the model’s native result shape.
+Fetch a Router model’s OpenAPI input and output schema, cache it with ETags, and read results that hold URLs, base64 data, or binary bytes.
 
 Copy pageCopy page
 
-Each Router model accepts its own native request body and returns its own native result. Read the model’s schema to learn both.
+You can fetch the request and result shape for any Comfy Router model, such as a Flux image model or an ElevenLabs voice model. Each model takes its own native request body and returns its own native result. Router publishes each model’s request and result shapes as a standalone OpenAPI document. Fetch that document before you build a request, cache it, and use it to read the result your call returns.
 
-## 
+## Before you start
 
-​
+The examples on this page call Comfy Router from a terminal, so you need:
 
-Read input and output schemas
+  * **A Comfy API key in`COMFY_API_KEY`**: create one in the [quickstart](https://docs.comfy.org/development/comfy-router/quickstart#create-an-api-key). A variable you `export` lasts only in the current terminal session. Add the `export` line to your shell profile to keep it.
+  * **A Bash-compatible terminal with`curl` and `jq`**: the examples use both.
 
-Each model exposes a standalone OpenAPI document:
+
+
+## Fetch a model’s schema
+
+The schema tells you which fields a model accepts and what it returns, and fetching it spends no credits. A schema fetch is a safe first request because it also confirms your API key works. Append `/openapi.json` to the model’s ID:
     
     
     curl --dump-header schema-headers.txt \
+      -o flux-2-pro.openapi.json \
       -H "X-API-Key: $COMFY_API_KEY" \
       https://api.comfy.org/v2/models/bfl/flux-2-pro/openapi.json
     
 
-Within the model operation, `requestBody` describes the input, and the `200` response describes the output when an output schema has been authored. Input validation and output documentation are different: Router validates against its input schema but does not validate the returned provider result against its output schema. Inspect the output media type as well as its fields. An unauthored output can use `*/*`, and some models return binary data rather than JSON.
+When it works, the response is `200` and the file is an OpenAPI document whose `info.title` is the model ID. A `401` means the key is missing or invalid. A `404` with `X-Comfy-Error-Type: model_not_found` means the ID names no model. The document describes one operation, `POST /v2/models/{provider}/{model}`:
 
-### 
+  * **`requestBody`** : the input. Router validates your request against this schema before it calls the provider.
+  * **`200` response**: the output. Router doesn’t validate the provider’s result against this schema, so the schema describes what the provider sends.
 
-​
+This excerpt from the `bfl/flux-2-pro` document is abridged to two input fields and the output’s media type:
+    
+    
+    {
+      "openapi": "3.0.2",
+      "info": { "title": "bfl/flux-2-pro" },
+      "paths": {
+        "/v2/models/bfl/flux-2-pro": {
+          "post": {
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "required": ["prompt"],
+                    "properties": {
+                      "prompt": { "type": "string", "description": "Text description of the image to generate." },
+                      "output_format": { "type": "string", "enum": ["jpeg", "png"], "default": "jpeg" }
+                    }
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": { "content": { "application/json": { "schema": { "...": "..." } } } }
+            }
+          }
+        }
+      },
+      "x-comfy-router-model-id": "bfl/flux-2-pro",
+      "x-comfy-input-schema-authored": true,
+      "x-comfy-output-schema-authored": true,
+      "x-comfy-router-input-modalities": ["text", "image"],
+      "x-comfy-router-output-modalities": ["image"]
+    }
+    
 
-Cache a schema
+### Read the Router extension fields
 
-Save the schema and its `ETag`. On a later schema fetch, pass that ETag in `If-None-Match`. A `304` has no body; keep the cached document. A `200` supplies a replacement document and ETag.
+The `x-comfy-*` fields at the root of the document tell you what the schema alone can’t. Print them with:
+    
+    
+    jq 'with_entries(select(.key | startswith("x-comfy-")))' flux-2-pro.openapi.json
+    
+
+Field| What it tells you  
+---|---  
+`x-comfy-router-model-id`| The model ID the document describes, so a saved copy still names its model.  
+`x-comfy-input-schema-authored`| `true` when Comfy wrote the input schema for this model. `false` when the input is a permissive fallback that accepts any JSON object.  
+`x-comfy-output-schema-authored`| The same flag for the output schema. Read it separately: a model can have an authored input and an unauthored output.  
+`x-comfy-router-input-modalities`| The media kinds the model is documented to accept: `text`, `image`, `video`, `audio`, or `3d`.  
+`x-comfy-router-output-modalities`| The media kinds the model returns, from the same values. The first entry is the primary output, so a video model that also returns a soundtrack lists `["video", "audio"]`.  
+`x-comfy-router-alt-providers`| Present only on a model that other providers also serve. Each entry names a `provider` and, when it has one, the `model_id` of that provider’s own document.  
+`x-comfy-router-alias-of`| Present only on another provider’s copy of a model. It names the native model this copy serves.  
+`x-comfy-router-alias-provider`| Present with `x-comfy-router-alias-of`. It names the provider that serves this copy.  
+  
+Use `x-comfy-router-input-modalities`, not the request schema, to see which media a model accepts. Sibling models share request schemas, so a schema can admit a media kind this model ignores.
+
+### Check whether a schema was authored
+
+An output schema exists only when Comfy has authored one. Every model in the catalog answers this route with `200`, and a model whose schemas aren’t written yet gets a permissive document instead of a `404`. Check both flags before you rely on a schema:
+
+  * **`x-comfy-input-schema-authored: true`** : build the request from the schema. When Router rejects it before the provider call with `422`, read the field path in each `detail[]` entry’s `loc`. See [validation errors](https://docs.comfy.org/development/comfy-router/errors#validation-errors).
+  * **`x-comfy-input-schema-authored: false`** : check the request yourself. Router forwards it without model-specific validation, so the provider can still reject it.
+  * **`x-comfy-output-schema-authored: true`** : read the result’s fields and media type from the `200` response.
+  * **`x-comfy-output-schema-authored: false`** : the `200` response is keyed `*/*`, so read the result’s `Content-Type` as Read the result shows.
+
+
+
+## Cache a schema
+
+A model’s schema changes rarely, so fetch it once and revalidate your copy instead of downloading it before every call.
+
+1
+
+Save the ETag
+
+Keep the document you fetched, and read its `ETag` from the saved headers:
+    
+    
+    grep -i '^etag' schema-headers.txt
+    
+
+2
+
+Send it in If-None-Match
+
+On a later fetch, send that value in `If-None-Match`:
     
     
     curl -H "X-API-Key: $COMFY_API_KEY" \
@@ -61,34 +158,162 @@ Save the schema and its `ETag`. On a later schema fetch, pass that ETag in `If-N
       https://api.comfy.org/v2/models/bfl/flux-2-pro/openapi.json
     
 
-The schema route uses `Cache-Control: private, must-revalidate`. Keep authenticated responses out of shared caches. This ETag/304 behavior applies only to the schema endpoint.
+3
 
-## 
+Act on the status
 
-​
+  * **`304`** : the response has no body. Keep your cached document.
+  * **`200`** : the response carries a replacement document and a new `ETag`. Replace both.
 
-Validation and fallback schemas
 
-An authored input schema rejects invalid fields before the provider call with `422` and a `detail[]` array. Read the field paths in `loc`; see [validation errors](https://docs.comfy.org/development/comfy-router/errors#validation-errors). Some schemas accept any JSON object and set `x-comfy-input-schema-authored: false`. Router forwards those requests without model-specific validation, so the provider can still reject them.
 
-## 
+The route sends `Cache-Control: private, max-age=300, must-revalidate` on both answers. Store the document in a private cache, never a shared one, because the request is authenticated. The catalog routes `GET /v2/models` and `GET /v2/models/{provider}/{model}` follow the same `ETag` and `304` rules.
 
-​
+## Read the result
 
-Read the result
+Router returns each model’s native result. There is no common image, video, or text envelope, so each model puts its output in its own place. Text models return the provider’s JSON document, so read the field the output schema names. A media result is one of three kinds:
 
-Router returns each model’s terminal result shape. There is no common image, video, or text envelope: BFL image output uses `result.sample`, while other models can return URL lists or inline bytes. Some asset URLs are rehosted by Comfy; others remain provider URLs or inline bytes. Check [result assets](https://docs.comfy.org/development/comfy-router/reference#result-assets) and download expiring assets promptly. Replays do not renew URLs.
+Kind| How to tell| Example model| What to do  
+---|---|---|---  
+JSON with URLs| Response `Content-Type` is `application/json`. The output schema marks the field `format: uri`.| `bfl/flux-2-pro`| Download each URL before it expires.  
+JSON with base64| Response `Content-Type` is `application/json`. The output schema describes the field as base64 data.| `openai/gpt-image-1.5`| Decode the field into a file.  
+Binary| Response `Content-Type` is the provider’s media type, such as `audio/mpeg`, not `application/json`. The output schema is keyed `*/*` with `format: binary`.| `elevenlabs/eleven_v3`| Save the body as a file.  
+  
+Check the response `Content-Type` before you parse the body.
 
-## 
+Each example below runs a model and spends Comfy Credits. See [billing](https://docs.comfy.org/development/comfy-router/billing) for how runs are charged, and [router.comfy.org/pricing](https://router.comfy.org/pricing/) for each model’s price.
 
-​
+### Download files from a URL result
 
-Next
+`bfl/flux-2-pro` returns the image as a URL in `result.sample`.
+
+1
+
+Run the model
+
+Save the headers and body:
+    
+    
+    curl --dump-header run-headers.txt -o result.json \
+      -H "X-API-Key: $COMFY_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"prompt": "A single red maple leaf on a plain white background."}' \
+      https://api.comfy.org/v2/models/bfl/flux-2-pro
+    
+
+An abridged result:
+    
+    
+    {
+      "id": "b2e0c1a4-0f2f-4a55-9f2e-2f9a1c0d4e77",
+      "status": "Ready",
+      "result": {
+        "sample": "https://example.invalid/bfl/flux-2-pro/sample.png",
+        "seed": 2784347701
+      }
+    }
+    
+
+2
+
+Download the file
+
+The image is a JPEG unless your request set `output_format` to `png`:
+    
+    
+    curl -o leaf.jpeg "$(jq -r '.result.sample' result.json)"
+    
+
+Download the file when you get the result, instead of storing the URL, because the URL expires:
+
+  * Router copies the image to Comfy storage and rewrites `result.sample` to a Comfy-hosted URL that lasts up to 24 hours.
+  * If the copy fails, the field keeps the provider’s own URL, which expires sooner.
+  * A later poll or a replay can return a URL with less time left, and a replay doesn’t renew it.
+
+[Result assets](https://docs.comfy.org/development/comfy-router/reference#result-assets) lists which models’ files Router copies.
+
+### Decode a base64 result
+
+`openai/gpt-image-1.5` returns the image inline as base64 in `data[].b64_json`. The image bytes are in the response body, so there’s no URL to expire.
+
+1
+
+Run the model
+    
+    
+    curl --dump-header run-headers.txt -o result.json \
+      -H "X-API-Key: $COMFY_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"prompt": "a rocketship on a launchpad", "quality": "low", "size": "1024x1024"}' \
+      https://api.comfy.org/v2/models/openai/gpt-image-1.5
+    
+
+An abridged result:
+    
+    
+    {
+      "created": 1767225600,
+      "data": [{ "b64_json": "PGJhc2U2ND4=" }]
+    }
+    
+
+2
+
+Decode the first image
+
+The result’s `output_format` field names the image encoding: `png`, `webp`, or `jpeg`. The value is `png` when your request didn’t set `output_format`.
+    
+    
+    jq -r '.data[0].b64_json' result.json | base64 --decode > rocketship.png
+    
+
+### Save a binary result
+
+`elevenlabs/eleven_v3` returns raw audio bytes, not JSON, so write the body to a file instead of parsing it.
+
+1
+
+Run the model and save the body
+
+Run it on the synchronous route:
+    
+    
+    curl --dump-header run-headers.txt -o result.bin \
+      -H "X-API-Key: $COMFY_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"inputs": [{"text": "Hello from Comfy Router.", "voice_id": "21m00Tcm4TlvDq8ikWAM"}]}' \
+      https://api.comfy.org/v2/models/elevenlabs/eleven_v3
+    
+
+2
+
+Read the media type
+    
+    
+    grep -i '^content-type' run-headers.txt
+    
+
+A value such as `audio/mpeg` means `result.bin` holds the audio.
+
+3
+
+Rename the file
+
+Give the file the extension that matches its media type, for example `result.mp3` for `audio/mpeg`.
+
+A model that returns binary bytes can’t be queued. The [queued submit](https://docs.comfy.org/development/comfy-router/queue) refuses it with `403` and `X-Comfy-Error-Type: not_enabled`, and nothing is charged. Run it on the synchronous route, as in this example.
+
+## Next
+
+Once you can read a result, queue longer runs, keep their files, or handle failures:
 
   * [Queued requests](https://docs.comfy.org/development/comfy-router/queue): submit a run and collect the result later.
+  * [Save outputs](https://docs.comfy.org/development/comfy-router/save-outputs): keep a queued run’s files in your Comfy Cloud workspace.
   * [Errors and retries](https://docs.comfy.org/development/comfy-router/errors): handle failures without paying twice.
 
 
+
+Last modified on December 16, 2026
 
 Was this page helpful?
 
@@ -96,26 +321,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/schemas.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/schemas)
 
-[Discover Comfy Router modelsPrevious](https://docs.comfy.org/development/comfy-router/discover-models)[Queue Comfy Router requestsNext](https://docs.comfy.org/development/comfy-router/queue)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Discover models](https://docs.comfy.org/development/comfy-router/discover-models)[Queued requests](https://docs.comfy.org/development/comfy-router/queue)

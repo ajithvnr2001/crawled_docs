@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/headers/
 title: Comfy Router headers - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:45.623131+00:00
+fetched_at: 2026-12-22T14:51:56.465674+00:00
 ---
 
 # Comfy Router headers - ComfyUI
@@ -143,6 +143,8 @@ Status| `X-Comfy-Error-Type`| What to do
   * [Limitations](https://docs.comfy.org/development/comfy-router/limitations): what Router does not do today, and what to use instead.
 
 
+
+Last modified on November 8, 2026
 
 Was this page helpful?
 

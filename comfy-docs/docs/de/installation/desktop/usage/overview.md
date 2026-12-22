@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/overview/
 title: Comfy Desktop verwenden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:34.177536+00:00
+fetched_at: 2026-12-22T14:52:07.398524+00:00
 ---
 
 # Comfy Desktop verwenden - ComfyUI
@@ -118,7 +118,7 @@ Klicken Sie auf eine Workflow-Karte, um den Workflow in seinem Build zu öffnen,
 
 ## Titelleiste verwenden
 
-Die **Titelleiste** verläuft am oberen Rand jedes Fensters von Comfy Desktop. ![Rechtes Ende der Titelleiste von Comfy Desktop, nummeriert: 1 die Glocke für What's new, 2 Downloads, 3 Menü](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=0d315266c49028c557f399d83e95fe68) Die Schaltflächen auf der rechten Seite sind:
+Die **Titelleiste** verläuft am oberen Rand jedes Fensters von Comfy Desktop. ![Rechtes Ende der Titelleiste von Comfy Desktop, nummeriert: 1 die Glocke für What's new, 2 Downloads, 3 Menü](https://mintcdn.com/dripart/Wsm6fYYpx876UM2z/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=Wsm6fYYpx876UM2z&q=85&s=ad51e4a263df604acc9d6e950fb57538) Die Schaltflächen auf der rechten Seite sind:
 
   1. **What’s new** (die Glocke): öffnet ein Menü mit **Tour starten**. Siehe Tour erneut ansehen.
   2. **Downloads** : öffnet den Download-Bereich. Ein Badge zählt Downloads in Bearbeitung, fehlgeschlagene Downloads und abgeschlossene Downloads, die Sie noch nicht gesehen haben.

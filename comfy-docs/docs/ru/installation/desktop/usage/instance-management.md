@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/instance-management/
 title: Builds \u0432 Comfy Desktop: \u043a\u0430\u043a \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0438 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0441\u0431\u043e\u0440\u043a\u0443 ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:32.591662+00:00
+fetched_at: 2026-12-22T14:51:55.882391+00:00
 ---
 
 # Builds в Comfy Desktop: как установить и запустить сборку ComfyUI - ComfyUI
@@ -53,7 +53,7 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
 
 ## Найти свои сборки
 
-Страница **Builds** содержит список всех сборок в вашем рабочем пространстве. Чтобы открыть её, нажмите **Builds** в **боковой панели**. ![Страница Builds в Comfy Desktop с номерами: 1 кнопка New build, 2 фильтры All, This computer и Cloud, 3 сортировка Last used, 4 поле Search builds, 5 карточка сборки ComfyUI, 6 карточка Comfy Cloud](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=a1e997adde1118e16da9d3d78520ecb3)
+Страница **Builds** содержит список всех сборок в вашем рабочем пространстве. Чтобы открыть её, нажмите **Builds** в **боковой панели**. ![Страница Builds в Comfy Desktop с номерами: 1 кнопка New build, 2 фильтры All, This computer и Cloud, 3 сортировка Last used, 4 поле Search builds, 5 карточка сборки ComfyUI, 6 карточка Comfy Cloud](https://mintcdn.com/dripart/Wsm6fYYpx876UM2z/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=Wsm6fYYpx876UM2z&q=85&s=7cab052041fce4dcd8b4734f23b547b0)
 
   1. **New build** : запускает сборку. Стрелка рядом с ней открывает **More build options**.
   2. **Where it runs** : **All** , **This computer** , **Cloud** или **Remote** , когда у вас есть сборка соответствующего типа.

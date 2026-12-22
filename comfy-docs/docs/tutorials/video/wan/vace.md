@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/video/wan/vace/
 title: Wan2.1 VACE in ComfyUI: Video Generation and Editing Workflows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:06:52.314472+00:00
+fetched_at: 2026-12-22T14:51:56.067910+00:00
 ---
 
 # Wan2.1 VACE in ComfyUI: Video Generation and Editing Workflows - ComfyUI
@@ -167,7 +167,7 @@ Since the models used in the workflows covered in this document are consistent, 
 
 ### How to toggle Node Bypass Status
 
-When a node is set to Bypass status, data passing through the node will not be affected by the node and will be output directly. We often set nodes to Bypass status when we don’t need them. Here are three ways to toggle a node’s Bypass status: ![Toggle Bypass](https://mintlify.s3.us-west-1.amazonaws.com/dripart/images/interface/nodes/cancel-bypass.jpg)
+When a node is set to Bypass status, data passing through the node will not be affected by the node and will be output directly. We often set nodes to Bypass status when we don’t need them. Here are three ways to toggle a node’s Bypass status: ![Toggle Bypass](https://mintcdn.com/dripart/qYv6P0RgI3co7-eH/images/interface/nodes/cancel-bypass.jpg?fit=max&auto=format&n=qYv6P0RgI3co7-eH&q=85&s=3a57352f6bc6f1c16ce0792d384d16fd)
 
   1. After selecting the node, click the arrow in the indicator section of the selection toolbox to quickly toggle the node’s Bypass status
   2. After selecting the node, right-click the node and select `Mode` -> `Always` to switch to Always mode
@@ -401,6 +401,8 @@ Starting frame image. Load in the `Load Image` node.
 Ending frame image. Load in the `Load Image` node.
 
 To ensure that the first and last frames are effective, the video `length` setting must satisfy that `length-1` is divisible by 4. The corresponding `Batch_size` setting must satisfy `Batch_size = length - 2`. [To be updated]
+
+Last modified on December 19, 2026
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/usage/overview/
 title: C\u00f3mo usar Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:33.410454+00:00
+fetched_at: 2026-12-22T14:52:07.998205+00:00
 ---
 
 # Cómo usar Comfy Desktop - ComfyUI
@@ -118,7 +118,7 @@ Haz clic en una tarjeta de flujo de trabajo para abrirlo en su build, o en una d
 
 ## Usar la barra de título
 
-La **barra de título** recorre la parte superior de cada ventana de Comfy Desktop. ![Extremo derecho de la barra de título de Comfy Desktop, numerado: 1 la campana de Novedades, 2 Descargas, 3 Menú](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=0d315266c49028c557f399d83e95fe68) Sus botones a la derecha son:
+La **barra de título** recorre la parte superior de cada ventana de Comfy Desktop. ![Extremo derecho de la barra de título de Comfy Desktop, numerado: 1 la campana de Novedades, 2 Descargas, 3 Menú](https://mintcdn.com/dripart/Wsm6fYYpx876UM2z/images/desktop/usage/comfy-desktop-title-bar.png?fit=max&auto=format&n=Wsm6fYYpx876UM2z&q=85&s=ad51e4a263df604acc9d6e950fb57538) Sus botones a la derecha son:
 
   1. **Novedades** (la campana): abre un menú con **Hacer el recorrido**. Consulta Repetir el recorrido.
   2. **Descargas** : abre la bandeja de descargas. Una insignia cuenta las descargas en progreso, las descargas fallidas y las descargas finalizadas que no has visto.

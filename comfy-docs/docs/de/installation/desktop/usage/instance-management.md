@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/instance-management/
 title: Builds in Comfy Desktop: ComfyUI-Build installieren, ausf\u00fchren und starten - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:34.355634+00:00
+fetched_at: 2026-12-22T14:52:07.831701+00:00
 ---
 
 # Builds in Comfy Desktop: ComfyUI-Build installieren, ausführen und starten - ComfyUI
@@ -53,7 +53,7 @@ Comfy Cloud zeigt **Log in to use** an, bis Sie sich [anmelden](https://docs.com
 
 ## Ihre Builds finden
 
-Die Seite **Builds** listet jeden Build in Ihrem Workspace auf. Um sie zu öffnen, klicken Sie in der **Seitenleiste** auf **Builds**. ![Seite „Builds“ in Comfy Desktop, nummeriert: 1 die Schaltfläche New build, 2 die Filter All, This computer und Cloud, 3 die Sortierung Last used, 4 das Feld Search builds, 5 die Karte des ComfyUI-Builds, 6 die Karte von Comfy Cloud](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=a1e997adde1118e16da9d3d78520ecb3)
+Die Seite **Builds** listet jeden Build in Ihrem Workspace auf. Um sie zu öffnen, klicken Sie in der **Seitenleiste** auf **Builds**. ![Seite „Builds“ in Comfy Desktop, nummeriert: 1 die Schaltfläche New build, 2 die Filter All, This computer und Cloud, 3 die Sortierung Last used, 4 das Feld Search builds, 5 die Karte des ComfyUI-Builds, 6 die Karte von Comfy Cloud](https://mintcdn.com/dripart/Wsm6fYYpx876UM2z/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=Wsm6fYYpx876UM2z&q=85&s=7cab052041fce4dcd8b4734f23b547b0)
 
   1. **New build** : startet einen Build. Der Pfeil daneben öffnet **More build options**.
   2. **Where it runs** : **All** , **This computer** , **Cloud** oder **Remote** , wenn Sie einen Build dieser Art haben.

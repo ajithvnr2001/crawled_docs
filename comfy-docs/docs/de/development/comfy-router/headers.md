@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/headers/
 title: Header f\u00fcr Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:56.065483+00:00
+fetched_at: 2026-12-22T14:52:06.209210+00:00
 ---
 
 # Header für Comfy Router - ComfyUI
@@ -50,7 +50,7 @@ Idempotency-Key
 
 string
 
-Identifiziert eine logische Generierung. Generieren und speichern Sie vor dem Aufruf eine UUID und verwenden Sie dieselbe bei erneuten Versuchen der unveränderten Anfrage. Der Schlüssel kann bis zu 24 Stunden lang ein Ergebnis erneut ausliefern oder angenommene Arbeit sammeln. Die SDKs generieren Schlüssel und erlauben es Ihnen, einen eigenen anzugeben (`idempotency_key=` in Python, `idempotencyKey` in TypeScript). Unter [Ergebnisse erneuter Versuche](https://docs.comfy.org/de/development/comfy-router/errors#wiederholungsergebnisse) finden Sie Informationen zu Konflikten, Ablauf und nicht wiedergebbaren Ergebnissen.
+Identifiziert eine logische Generierung. Generieren und speichern Sie vor dem Aufruf eine UUID und verwenden Sie dieselbe bei erneuten Versuchen der unveränderten Anfrage. Der Schlüssel kann bis zu 24 Stunden lang ein Ergebnis erneut ausliefern oder angenommene Arbeit sammeln. Die SDKs generieren Schlüssel und erlauben es Ihnen, einen eigenen anzugeben (`idempotency_key=` in Python, `idempotencyKey` in TypeScript). Unter [Ergebnisse erneuter Versuche](https://docs.comfy.org/de/development/comfy-router/errors#antwort-auf-einen-wiederholungsversuch-mit-demselben-schl%C3%BCssel-lesen) finden Sie Informationen zu Konflikten, Ablauf und nicht wiedergebbaren Ergebnissen.
 
 Content-Type
 
@@ -133,7 +133,7 @@ Status| `X-Comfy-Error-Type`| Was zu tun ist
 `429`| `concurrency_limit_exceeded`| Zu viele Aufrufe gleichzeitig unterwegs oder die Obergrenze für zugesagte Ausgaben (siehe die Header `X-Committed-Spend-*`). Der Zustand endet, sobald einer Ihrer eigenen Aufrufe abgeschlossen ist.  
 `429`| `rate_limited`| Warten Sie `Retry-After` ab, bevor Sie es erneut versuchen.  
 `504`| `deadline_exceeded`| Die eigene 10-Minuten-Grenze des Routers. Mit `Retry-After` senden Sie denselben Schlüssel erneut, um die laufende Generierung abzuholen.  
-`504`| `provider_timeout`| Der Partner hat das Zeitlimit überschritten. Folgen Sie der [Guidance zu erneutem Versuch und Abrechnung](https://docs.comfy.org/de/development/comfy-router/errors#wiederholungsergebnisse); behandeln Sie dies nicht als Garantie dafür, dass keine Abbuchung erfolgt.  
+`504`| `provider_timeout`| Der Partner hat das Zeitlimit überschritten. Folgen Sie der [Guidance zu erneutem Versuch und Abrechnung](https://docs.comfy.org/de/development/comfy-router/errors#antwort-auf-einen-wiederholungsversuch-mit-demselben-schl%C3%BCssel-lesen); behandeln Sie dies nicht als Garantie dafür, dass keine Abbuchung erfolgt.  
   
 ## Nächstes
 
@@ -143,6 +143,8 @@ Status| `X-Comfy-Error-Type`| Was zu tun ist
   * [Einschränkungen](https://docs.comfy.org/de/development/comfy-router/limitations): was Router heute nicht leistet und was Sie stattdessen verwenden sollten.
 
 
+
+Zuletzt geändert am 19. Dezember 2026
 
 War diese Seite hilfreich?
 

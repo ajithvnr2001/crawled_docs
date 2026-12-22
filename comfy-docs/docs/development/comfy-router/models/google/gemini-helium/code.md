@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/google/gemini-helium/code/
 title: Use Gemini Helium with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:00:19.914435+00:00
+fetched_at: 2026-12-22T14:51:59.869263+00:00
 ---
 
 # Use Gemini Helium with Comfy Router - ComfyUI
@@ -883,6 +883,24 @@ usageMetadata
 
 object
 
+usageMetadata.cacheTokensDetails
+
+object[]
+
+Output only. Breakdown of cached input tokens by modality.
+
+usageMetadata.cacheTokensDetails[].modality
+
+string
+
+Type of input or output content modality.Possible values: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+
+usageMetadata.cacheTokensDetails[].tokenCount
+
+integer
+
+Number of tokens for the given modality.
+
 usageMetadata.cachedContentTokenCount
 
 integer
@@ -1040,6 +1058,8 @@ Model discovery, validation errors, retries, and billing.
 ## Limitations
 
 What Router does not do today, and what to use instead.
+
+Last modified on December 22, 2026
 
 Was this page helpful?
 

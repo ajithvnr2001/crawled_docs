@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/pricing/
 title: Comfy Router Preise - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:27.574251+00:00
+fetched_at: 2026-12-22T14:52:07.455178+00:00
 ---
 
 # Comfy Router Preise - ComfyUI
@@ -27,7 +27,9 @@ Comfy Router berechnet den Listenpreis des Modellherstellers. Jeder Aufruf wird 
 
 Aktuelle Preise pro Modell für Comfy Router.
 
-Nicht veröffentlichte Preise bedeuten nicht, dass die Nutzung kostenlos ist. Fakten zur Abrechnung pro Modell, etwa ob eine Ablehnung durch eine Richtlinie in Rechnung gestellt wird, entnehmen Sie dem Feld `billing` aus `GET /v2/models` oder der Antwort mit den Modelldetails. Dieses Feld enthält keine Preise. Wenn Sie einen bestimmten Aufruf bepreisen möchten, bevor Sie ihn ausführen, verwenden Sie `POST /v2/models/{provider}/{model}/estimate`. Siehe [Abrechnung](https://docs.comfy.org/de/development/comfy-router/billing#fakten-zur-modellabrechnung) und die [API-Referenz](https://docs.comfy.org/de/development/comfy-router/reference).
+Nicht veröffentlichte Preise bedeuten nicht, dass die Nutzung kostenlos ist. Fakten zur Abrechnung pro Modell, etwa ob eine Ablehnung durch eine Richtlinie in Rechnung gestellt wird, entnehmen Sie dem Feld `billing` aus `GET /v2/models` oder der Antwort mit den Modelldetails. Dieses Feld enthält keine Preise. Wenn Sie einen bestimmten Aufruf bepreisen möchten, bevor Sie ihn ausführen, verwenden Sie `POST /v2/models/{provider}/{model}/estimate`. Siehe [Abrechnung](https://docs.comfy.org/de/development/comfy-router/billing) und die [API-Referenz](https://docs.comfy.org/de/development/comfy-router/reference).
+
+Zuletzt geändert am 19. Dezember 2026
 
 War diese Seite hilfreich?
 

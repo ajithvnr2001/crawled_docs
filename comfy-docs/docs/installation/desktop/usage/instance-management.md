@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/instance-management/
 title: Builds in Comfy Desktop: install, run, and start a ComfyUI build - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:32.771031+00:00
+fetched_at: 2026-12-22T14:51:57.723438+00:00
 ---
 
 # Builds in Comfy Desktop: install, run, and start a ComfyUI build - ComfyUI
@@ -53,7 +53,7 @@ Comfy Cloud shows **Log in to use** until you [log in](https://docs.comfy.org/in
 
 ## Find your builds
 
-The **Builds** page lists every build in your workspace. To open it, click **Builds** in the **sidebar**. ![Builds page in Comfy Desktop, numbered: 1 the New build button, 2 the All, This computer, and Cloud filters, 3 the Last used sort, 4 the Search builds box, 5 the ComfyUI build card, 6 the Comfy Cloud card](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=a1e997adde1118e16da9d3d78520ecb3)
+The **Builds** page lists every build in your workspace. To open it, click **Builds** in the **sidebar**. ![Builds page in Comfy Desktop, numbered: 1 the New build button, 2 the All, This computer, and Cloud filters, 3 the Last used sort, 4 the Search builds box, 5 the ComfyUI build card, 6 the Comfy Cloud card](https://mintcdn.com/dripart/Wsm6fYYpx876UM2z/images/desktop/installation/comfy-desktop-builds.png?fit=max&auto=format&n=Wsm6fYYpx876UM2z&q=85&s=7cab052041fce4dcd8b4734f23b547b0)
 
   1. **New build** : starts a build. The arrow next to it opens **More build options**.
   2. **Where it runs** : **All** , **This computer** , **Cloud** , or **Remote** when you have that kind of build.

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/pricing/
 title: Precios de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:10.048174+00:00
+fetched_at: 2026-12-22T14:52:08.236493+00:00
 ---
 
 # Precios de Comfy Router - ComfyUI
@@ -15,11 +15,21 @@ Models
 
 Copiar páginaCopiar página
 
-Compara los precios de los modelos de Comfy Router en créditos o USD según el proveedor que los sirve en imagen, video, texto, audio y 3D.
+Cómo cobra Comfy Router las llamadas a modelos desde los créditos del espacio de trabajo al precio de lista del creador y dónde ver los precios actuales.
 
 Copiar páginaCopiar página
 
-211 créditos = $1 USD. Las tarifas por uso varían según la solicitud. Los precios no publicados no significan que el uso sea gratuito. Precios actualizados: 1 oct 2026.
+Comfy Router cobra el precio de lista del creador del modelo. Cada llamada se cobra de los créditos de tu espacio de trabajo, y 211 créditos = 1 USD.
+
+**Los precios de Comfy Router se han trasladado a[router.comfy.org](https://router.comfy.org).** Consulta allí los precios actuales y compara modelos.
+
+## Ver los precios de Router en router.comfy.org
+
+Precios actuales por modelo de Comfy Router.
+
+Que un precio no esté publicado no significa que el uso sea gratuito. Para conocer los datos de facturación de cada modelo, como si se cobra un rechazo por política, lee el campo `billing` de `GET /v2/models` o de la respuesta de detalle del modelo. Ese campo no incluye precios. Para estimar el precio de una llamada concreta antes de ejecutarla, usa `POST /v2/models/{provider}/{model}/estimate`. Consulta [Facturación](https://docs.comfy.org/es/development/comfy-router/billing) y la [referencia de la API](https://docs.comfy.org/es/development/comfy-router/reference).
+
+Última modificación el 19 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

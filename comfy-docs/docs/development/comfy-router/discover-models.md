@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/discover-models/
 title: Discover Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:49:44.362670+00:00
+fetched_at: 2026-12-22T14:51:56.957638+00:00
 ---
 
 # Discover Comfy Router models - ComfyUI
@@ -11,39 +11,41 @@ fetched_at: 2026-10-17T10:49:44.362670+00:00
 
 ## On this page
 
-  * Discover the catalog
-    * Pagination
+Back to top
+
+  * List the catalog
+  * Page through the catalog
+  * Filter by provider
+  * Find models by input and output
   * Read one model
   * Next
 
 
 
-Router API
+Guides
 
 # Discover Comfy Router models
 
 Copy pageCopy page
 
-List the Comfy Router catalog with GET /v2/models, page through it with cursors, and fetch one model’s entry by its ID.
+List the Comfy Router catalog, page through it, filter models by provider, and check which inputs and outputs a model takes.
 
 Copy pageCopy page
 
-Every Router model is addressed by an ID of the form `{provider}/{model}`. Use the catalog to find that ID, then call `POST /v2/models/{provider}/{model}`.
+Comfy Router runs each model at its own ID, such as `bfl/flux-2-pro` for FLUX 2 Pro, and `GET /v2/models` lists the models you can run. Each catalog entry carries the model’s ID and billing facts, not its prices or the media it takes and returns. You list the catalog to find an ID, filter the entries yourself, and read a model’s inputs and outputs from its schema.
 
-## 
+## List the catalog
 
-​
+You need a model’s ID before you can call it with `POST /v2/models/{provider}/{model}`. Listing the catalog runs no model and spends no credits. These examples send your Comfy API Key in the `X-API-Key` header, read from the `COMFY_API_KEY` environment variable. The [Comfy Router quickstart](https://docs.comfy.org/development/comfy-router/quickstart) shows how to create the key and set the variable. The variable lasts only for the current terminal session.
 
-Discover the catalog
+  * Run this command to list the first 50 models:
+        
+        curl -H "X-API-Key: $COMFY_API_KEY" \
+          "https://api.comfy.org/v2/models?limit=50"
+        
 
-List models with the same API key used for generation:
-    
-    
-    curl -H "X-API-Key: $COMFY_API_KEY" \
-      "https://api.comfy.org/v2/models?limit=50"
-    
 
-An abbreviated catalog response:
+A `200` returns one page of the catalog. This example shows one entry:
     
     
     {
@@ -61,47 +63,225 @@ An abbreviated catalog response:
     }
     
 
-Use `id` in the invocation path. The `billing` object contains billing facts, not a price. Read [policy-refusal billing](https://docs.comfy.org/development/comfy-router/billing#model-billing-facts) before relying on it.
+A `401` with `unauthorized` in the `X-Comfy-Error-Type` header means Router doesn’t accept the key. Check that `COMFY_API_KEY` holds the whole key. Each entry has these fields:
 
-### 
+  * **`id`** : The model ID, `provider` and `model` joined by `/`. Use it in the path of `POST /v2/models/{provider}/{model}`.
+  * **`provider`** and **`model`** : The two path segments of the ID, so you can build the path without splitting `id`.
+  * **`billing`** : Billing facts you can check before you call the model, not a price. The `charges_on_policy_rejection` field is `yes`, `no`, or `unknown`. It says whether Router charges a call the model refuses on content-policy grounds. 
+    * [Check whether a policy refusal is charged](https://docs.comfy.org/development/comfy-router/billing#check-whether-a-policy-refusal-is-charged) explains each value.
+    * Per-model prices are on [router.comfy.org/pricing](https://router.comfy.org/pricing/).
+  * **`schema_etag`** : The current `ETag` of the model’s schema document. Compare it with the value you saw last time to learn which models’ schemas changed without fetching every schema. When it’s absent, fetch the model’s schema to get its current tag.
+  * **`realtime`** : Present only on a realtime model. `POST /v2/models/{provider}/{model}` doesn’t run a realtime model and answers `model_not_found`. Open a session at the `connect_url` in the `realtime` field instead.
 
-​
 
-Pagination
 
-  * When `has_more` is `true`, pass the returned `next_cursor` as `cursor`. Stop when `has_more` is `false`, even if an earlier page was shorter than requested.
-  * Treat cursors as opaque. URL-encode the value, for example with cURL `--get --data-urlencode "cursor=$NEXT_CURSOR"`; do not calculate offsets or modify the cursor.
-  * `limit` defaults to 20 and is capped at 100. Values above the cap are clamped; zero and negative values select the default. The response reports the limit actually used.
-  * An invalid cursor returns `400` / `invalid_input`. It does not silently restart the list.
-  * A cursor can remain valid across catalog updates, but traversal is not a snapshot: a model added before your current position may not appear in that walk.
+## Page through the catalog
 
-`503` / `service_unavailable` is temporary. Retry with backoff; do not treat it as an empty catalog. SDK run methods call the selected model directly.
+One page holds at most 100 models. To see the whole catalog, fetch pages until Router says no page is left. Each page tells you whether another page follows and how to fetch it:
 
-## 
+  * **`limit`** : Defaults to `20`. Router serves a value above `100` as `100`, and uses the default for `0` or a negative value. The response’s `limit` is the page size Router served, so page with that number.
+  * **`has_more`** : Keep fetching while it’s `true`. Stop when it’s `false`, even if an earlier page held fewer models than `limit`.
+  * **`next_cursor`** : Present only when `has_more` is `true`. Pass it back unchanged as the `cursor` query parameter. It isn’t an offset or a model ID, so don’t build or edit one.
 
-​
+Each tab below is a complete loop that walks the catalog 100 models at a time and collects every entry. Pick the language you use. The cURL tab is a Bash script that needs `jq`. To run it:
 
-Read one model
+  1. Save the script as `list-models.sh`.
+  2. Run `bash list-models.sh`.
 
-Fetch a catalog entry directly when you know the model ID:
+The script writes one entry per line to `models.jsonl`.
+
+Python
+
+TypeScript
+
+cURL
     
     
-    curl -H "X-API-Key: $COMFY_API_KEY" \
-      https://api.comfy.org/v2/models/bfl/flux-2-pro
+    import json
+    import os
+    import urllib.parse
+    import urllib.request
+    
+    BASE_URL = "https://api.comfy.org/v2/models"
+    API_KEY = os.environ["COMFY_API_KEY"]
+    
+    
+    def list_models():
+        models = []
+        cursor = None
+        while True:
+            params = {"limit": 100}
+            if cursor is not None:
+                params["cursor"] = cursor
+            request = urllib.request.Request(
+                f"{BASE_URL}?{urllib.parse.urlencode(params)}",
+                headers={"X-API-Key": API_KEY},
+            )
+            with urllib.request.urlopen(request) as response:
+                page = json.load(response)
+            models.extend(page["data"])
+            if not page["has_more"]:
+                return models
+            cursor = page["next_cursor"]
+    
+    
+    models = list_models()
+    for entry in models:
+        print(entry["id"])
+    print(f"{len(models)} models")
+    
+    
+    
+    const BASE_URL = "https://api.comfy.org/v2/models";
+    const apiKey = process.env.COMFY_API_KEY;
+    if (!apiKey) throw new Error("Set COMFY_API_KEY first.");
+    
+    interface ModelEntry {
+      id: string;
+      provider: string;
+      model: string;
+      billing: { charges_on_policy_rejection: string };
+      schema_etag?: string;
+      realtime?: { connect_url: string; method: string };
+    }
+    
+    interface ModelPage {
+      data: ModelEntry[];
+      has_more: boolean;
+      next_cursor?: string;
+      limit: number;
+    }
+    
+    async function listModels(): Promise<ModelEntry[]> {
+      const models: ModelEntry[] = [];
+      let cursor: string | undefined;
+      while (true) {
+        const url = new URL(BASE_URL);
+        url.searchParams.set("limit", "100");
+        if (cursor) url.searchParams.set("cursor", cursor);
+        const response = await fetch(url, { headers: { "X-API-Key": apiKey! } });
+        if (!response.ok) {
+          throw new Error(
+            `GET /v2/models: ${response.status} ${response.headers.get("X-Comfy-Error-Type")}`,
+          );
+        }
+        const page = (await response.json()) as ModelPage;
+        models.push(...page.data);
+        if (!page.has_more) return models;
+        cursor = page.next_cursor;
+      }
+    }
+    
+    listModels().then((models) => {
+      for (const entry of models) console.log(entry.id);
+      console.log(`${models.length} models`);
+    });
+    
+    
+    
+    #!/usr/bin/env bash
+    cursor=""
+    : > models.jsonl
+    while true; do
+      args=(--get --data-urlencode "limit=100")
+      if [ -n "$cursor" ]; then
+        args+=(--data-urlencode "cursor=$cursor")
+      fi
+      page=$(curl -sS --fail-with-body -H "X-API-Key: $COMFY_API_KEY" \
+        "${args[@]}" https://api.comfy.org/v2/models) || { echo "$page" >&2; exit 1; }
+      jq -c '.data[]' <<< "$page" >> models.jsonl
+      if [ "$(jq -r '.has_more' <<< "$page")" != "true" ]; then
+        break
+      fi
+      cursor=$(jq -r '.next_cursor' <<< "$page")
+    done
+    wc -l < models.jsonl
     
 
-The model detail endpoint avoids walking the entire catalog. Use the [API reference](https://docs.comfy.org/development/comfy-router/reference) for the complete entry fields.
+When the loop works, it prints each model ID and then the number of models it collected. If a request fails, the loop stops and shows the status. Handle these answers:
 
-## 
+  * **`400` with `invalid_input`**: Router can’t use the cursor. Start the walk again without a cursor. Router never restarts the list on its own.
+  * **`429` with `rate_limited`**: You sent too many requests. Wait the number of seconds in the `Retry-After` header, then send the same request again.
+  * **`503` with `service_unavailable`**: Router can’t answer right now. Retry the same request after a short wait, and don’t treat the answer as an empty catalog.
 
-​
+A walk isn’t a snapshot of the catalog. A cursor stays valid when the catalog changes, but a model added before your position in the walk doesn’t appear until your next walk.
 
-Next
+Each page carries an `ETag` header. To re-read a page you already have, send that value in `If-None-Match`. Router answers `304` with no body while the page is unchanged.
 
-  * [Schemas and results](https://docs.comfy.org/development/comfy-router/schemas): read a model’s input and output schema before calling it.
-  * [All models](https://docs.comfy.org/development/comfy-router/models): browse the catalog with a working request for each model.
+## Filter by provider
+
+`GET /v2/models` takes only `cursor` and `limit`: it has no parameter that filters by provider, input, or output. To list one provider’s models, collect the catalog with the loop above and keep the entries whose `provider` matches. Each tab below lists the `bfl` models from the entries the matching loop collected. Pick the language you used for the loop.
+
+Python
+
+TypeScript
+
+cURL
+    
+    
+    bfl_models = [entry["id"] for entry in models if entry["provider"] == "bfl"]
+    print(bfl_models)
+    
+    
+    
+    listModels().then((models) => {
+      const bflModels = models.filter((entry) => entry.provider === "bfl").map((entry) => entry.id);
+      console.log(bflModels);
+    });
+    
+    
+    
+    jq -r 'select(.provider == "bfl") | .id' models.jsonl
+    
+
+## Find models by input and output
+
+The catalog doesn’t say which media a model takes or returns. Each model’s schema document carries that at its root:
+
+  * **`x-comfy-router-input-modalities`** : The kinds of media the model accepts, such as `["text", "image"]`. Read this list, not the request schema, to learn what the model accepts: the request schema can be shared with sibling models and admit media this model ignores.
+  * **`x-comfy-router-output-modalities`** : The kinds of media the model returns. The first value is the main output, and any later value is a secondary one, such as the soundtrack of a video model (`["video", "audio"]`).
+
+Each value is `text`, `image`, `video`, `audio`, or `3d`.
+
+  * Run this command to read the inputs and outputs of FLUX 2 Pro:
+        
+        curl -s -H "X-API-Key: $COMFY_API_KEY" \
+          https://api.comfy.org/v2/models/bfl/flux-2-pro/openapi.json \
+          | jq -c '{input: ."x-comfy-router-input-modalities", output: ."x-comfy-router-output-modalities"}'
+        
 
 
+The command prints the two lists:
+    
+    
+    {"input":["text","image"],"output":["image"]}
+    
+
+To find every model that produces video without fetching each model’s schema, open **Find by output** on the [Comfy Router models](https://docs.comfy.org/development/comfy-router/models#find-by-output) page. Its provider tables list each model’s input and output. [Comfy Router model schemas and results](https://docs.comfy.org/development/comfy-router/schemas) explains the rest of the schema document.
+
+## Read one model
+
+When you already know a model’s ID, fetch its entry without walking the catalog. The answer holds the same fields as the model’s catalog entry.
+
+  * Run this command to read the entry for FLUX 2 Pro:
+        
+        curl -H "X-API-Key: $COMFY_API_KEY" \
+          https://api.comfy.org/v2/models/bfl/flux-2-pro
+        
+
+
+An ID Router doesn’t know returns `404` with `error_type: model_not_found`, and its `detail` can suggest model IDs close to the one you sent.
+
+## Next
+
+After you find a model ID, read its schema and browse the rest of the catalog:
+
+  * [Comfy Router model schemas and results](https://docs.comfy.org/development/comfy-router/schemas): read a model’s input and output schema before you call it.
+  * [Comfy Router models](https://docs.comfy.org/development/comfy-router/models): browse every model by output and by provider, with a working request for each.
+
+
+
+Last modified on December 16, 2026
 
 Was this page helpful?
 
@@ -109,26 +289,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/discover-models.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/discover-models)
 
-[Comfy Router API overviewPrevious](https://docs.comfy.org/development/comfy-router/api)[Comfy Router model schemas and resultsNext](https://docs.comfy.org/development/comfy-router/schemas)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Native pass-through](https://docs.comfy.org/development/comfy-router/native-passthrough)[Schemas and results](https://docs.comfy.org/development/comfy-router/schemas)

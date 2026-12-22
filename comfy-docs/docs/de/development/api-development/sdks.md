@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/api-development/sdks/
 title: Comfy SDKs: Python- und TypeScript-Clients f\u00fcr ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:55.359494+00:00
+fetched_at: 2026-12-22T14:52:06.924595+00:00
 ---
 
 # Comfy SDKs: Python- und TypeScript-Clients für ComfyUI - ComfyUI
@@ -262,7 +262,7 @@ TypeScript
 
 `client.jobs.get(job_id)` ist der Rehydrierungspfad des SDK und benötigt eine ID. Aus diesem Grund macht erst das Aufzeichnen der ID in dem Moment, in dem ein Absenden zurückkehrt, diesen Vorgang überhaupt wiederherstellbar. Unter [Comfy API v2](https://docs.comfy.org/de/api-reference/v2/overview) finden Sie den vollständigen Vertrag für den Schlüssel bei `POST /api/v2/jobs`.
 
-Der `Idempotency-Key` von Comfy Router verhält sich **anders**. Bei Router dient der Schlüssel als Handle für die Wiedergabe und nicht als Einweg-Token: Das erneute Senden eines in der Warteschlange befindlichen Absendens unter demselben Schlüssel gibt die ursprüngliche Anfrage zurück, statt eine zweite in die Warteschlange einzustellen. Siehe [Idempotenz und Abrechnung in der Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue#idempotenz-und-abrechnung) und [Ergebnisse erneuter Versuche bei Router](https://docs.comfy.org/de/development/comfy-router/errors#wiederholungsergebnisse). Die beiden Oberflächen teilen lediglich einen Header-Namen, keinen Vertrag.
+Der `Idempotency-Key` von Comfy Router verhält sich **anders**. Bei Router dient der Schlüssel als Handle für die Wiedergabe und nicht als Einweg-Token: Das erneute Senden eines in der Warteschlange befindlichen Absendens unter demselben Schlüssel gibt die ursprüngliche Anfrage zurück, statt eine zweite in die Warteschlange einzustellen. Siehe [Idempotenz und Abrechnung in der Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue#idempotenz-und-abrechnung) und [Ergebnisse erneuter Versuche bei Router](https://docs.comfy.org/de/development/comfy-router/errors#antwort-auf-einen-wiederholungsversuch-mit-demselben-schl%C3%BCssel-lesen). Die beiden Oberflächen teilen lediglich einen Header-Namen, keinen Vertrag.
 
 ## Eine Aufgabe überwachen
 
@@ -587,10 +587,12 @@ Die andere Oberfläche im selben Paket: `comfy.models.run` für Partnermodelle w
 
 Melden Sie, was umständlich ist, was Sie erwartet und nicht gefunden haben und was Sie umgehen mussten. Der Kanal `#developer-platform` in [unserem Discord](https://discord.com/invite/comfyorg) ist der richtige Ort dafür. Wenn Sie ein First-Party-SDK in einer anderen Sprache wünschen, sagen Sie es dort. Beide SDKs basieren auf demselben dokumentierten HTTP-Vertrag, daher kann heute jede Sprache mit der API kommunizieren, aber wir möchten lieber wissen, wo die Nachfrage besteht.
 
+Zuletzt geändert am 19. Dezember 2026
+
 War diese Seite hilfreich?
 
 JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/development/api-development/sdks.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/development/api-development/sdks)
 
-[Erster Workflow](https://docs.comfy.org/de/development/api-development/quickstart)[API-Proxy](https://docs.comfy.org/de/development/comfyui-server/api-proxy)
+[Erster Workflow](https://docs.comfy.org/de/development/api-development/quickstart)[Projekte](https://docs.comfy.org/de/development/api-development/projects)

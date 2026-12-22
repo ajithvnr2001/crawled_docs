@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/ideogram/ideogram-4-5/code/
 title: Use Ideogram 4.5 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:01.245197+00:00
+fetched_at: 2026-12-22T14:51:58.230051+00:00
 ---
 
 # Use Ideogram 4.5 with Comfy Router - ComfyUI
@@ -229,7 +229,7 @@ quality
 
 string
 
-Quality tier, which is also the billed rate. With source images: very_low, low, medium, or high (default medium). Without source images: low, medium, or high (default high); very_low on a text-to-image request is refused.Possible values: `very_low`, `low`, `medium`, `high`
+Quality tier, which sets the billed rate. With source images: very_low, low, medium, or high (default medium). Without source images: low, medium, or high (default high); very_low on a text-to-image request is refused. At high, a request with source images bills the higher edit price.Possible values: `very_low`, `low`, `medium`, `high`
 
 reference_images
 
@@ -345,6 +345,8 @@ Model discovery, validation errors, retries, and billing.
 ## Limitations
 
 What Router does not do today, and what to use instead.
+
+Last modified on December 22, 2026
 
 Was this page helpful?
 

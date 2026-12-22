@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/
 title: Modelos de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T13:42:59.050385+00:00
+fetched_at: 2026-12-22T14:52:11.394627+00:00
 ---
 
 # Modelos de Comfy Router - ComfyUI
@@ -21,6 +21,7 @@ Volver arriba
   * BytePlus
   * Byteplusomnihuman
   * Cartwheel
+  * Comfy Cloud
   * Elevenlabs
   * fal
   * Fishaudio
@@ -39,6 +40,7 @@ Volver arriba
   * Meshy
   * Meta
   * MiniMax
+  * Moss
   * OpenAI
   * Openrouter
   * Pika
@@ -73,11 +75,11 @@ Todos los modelos disponibles en Comfy Router, agrupados por proveedor, con su m
 
 Copiar páginaCopiar página
 
-Total de modelos en esta página: 372. Por salida: Video (110), Imagen (147), Audio (74), 3D (58), Texto (54). Los modelos con varias salidas se cuentan una vez en el total y una vez por cada salida. Todos los modelos que aparecen a continuación se sirven por la misma ruta, `POST /v2/models/{provider}/{model}`, con el cuerpo JSON propio del modelo. Cada página muestra una solicitud funcional en Python, TypeScript y cURL. Para descubrimiento, esquemas, errores, reintentos y facturación, consulta [Usar la API de Comfy Router](https://docs.comfy.org/es/development/comfy-router/api). Algunos de estos modelos también los puede servir un agregador en la misma ruta y con el mismo ID de modelo. [Proveedores de servicio](https://docs.comfy.org/es/development/comfy-router/providers) indica qué proveedor cubre cada modelo y cómo seleccionar uno.
+Total de modelos en esta página: 379. Por salida: Video (111), Imagen (150), Audio (75), 3D (58), Texto (57). Los modelos con varias salidas se cuentan una vez en el total y una vez por cada salida. Todos los modelos que aparecen a continuación se sirven por la misma ruta, `POST /v2/models/{provider}/{model}`, con el cuerpo JSON propio del modelo. Cada página muestra una solicitud funcional en Python, TypeScript y cURL. Para descubrimiento, esquemas, errores, reintentos y facturación, consulta [Usar la API de Comfy Router](https://docs.comfy.org/es/development/comfy-router/api). Algunos de estos modelos también los puede servir un agregador en la misma ruta y con el mismo ID de modelo. [Proveedores de servicio](https://docs.comfy.org/es/development/comfy-router/providers) indica qué proveedor cubre cada modelo y cómo seleccionar uno.
 
 ## Buscar por salida
 
-Video (110)
+Video (111)
 
   * [SwitchX](https://docs.comfy.org/es/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3.1 Video](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/flux-3-1-video/code): `bfl/flux-3.1-video`
@@ -93,6 +95,7 @@ Video (110)
   * [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code): `byteplus/dreamina-seedance-2-0-mini`
   * [Dreamina Seedance 2.5 260628](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code): `byteplus/dreamina-seedance-2-5-260628`
   * [Dreamina Seedance 2.5 Flash 261115](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code): `byteplus/dreamina-seedance-2-5-flash-261115`
+  * [Dreamina Seedance 2.6 261215](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code): `byteplus/dreamina-seedance-2-6-261215`
   * [Seed Audio 1.5 261128](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code): `byteplus/seed-audio-1-5-261128`
   * [Seedance 1.0 Pro 250528](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code): `byteplus/seedance-1-0-pro-250528`
   * [Seedance 1.0 Pro Fast 251015](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code): `byteplus/seedance-1-0-pro-fast-251015`
@@ -192,7 +195,7 @@ Video (110)
 
 
 
-Imagen (147)
+Imagen (150)
 
   * [SwitchX](https://docs.comfy.org/es/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [Erase V1](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/erase-v1/code): `bfl/erase-v1`
@@ -230,6 +233,8 @@ Imagen (147)
   * [Seedream 5.0 Flash 260915](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code): `byteplus/seedream-5-0-flash-260915`
   * [Seedream 5.0 Pro 260628](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code): `byteplus/seedream-5-0-pro-260628`
   * [Seedream 5.5 261028](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seedream-5-5-261028/code): `byteplus/seedream-5-5-261028`
+  * [Comfy Tatami Image To Material](https://docs.comfy.org/es/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code): `comfy-cloud/comfy-tatami-image-to-material`
+  * [Comfy Tatami Text To Material](https://docs.comfy.org/es/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code): `comfy-cloud/comfy-tatami-text-to-material`
   * [Crystal Upscaler](https://docs.comfy.org/es/development/comfy-router/models/fal/crystal-upscaler/code): `fal/crystal-upscaler`
   * [Patina](https://docs.comfy.org/es/development/comfy-router/models/fal/patina/code): `fal/patina`
   * [AI Image Relight](https://docs.comfy.org/es/development/comfy-router/models/freepik/ai-image-relight/code): `freepik/ai-image-relight`
@@ -267,7 +272,8 @@ Imagen (147)
   * [Muse Image 2.0](https://docs.comfy.org/es/development/comfy-router/models/meta/muse-image-2-0/code): `meta/muse-image-2.0`
   * [MiniMax H3 Image Highspeed](https://docs.comfy.org/es/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code): `minimax/minimax-h3-image-highspeed`
   * [MiniMax H3 Image](https://docs.comfy.org/es/development/comfy-router/models/minimax/minimax-h3-image/code): `minimax/minimax-h3-image`
-  * [GPT Image 1.5](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-1-5/code): `openai/gpt-image-1.5`
+  * [Moss Image Base 1.0](https://docs.comfy.org/es/development/comfy-router/models/moss/moss-image-base-1-0/code): `moss/moss-image-base-1.0`
+  * [Moss Image Sft 1.0](https://docs.comfy.org/es/development/comfy-router/models/moss/moss-image-sft-1-0/code): `moss/moss-image-sft-1.0`
   * [GPT Image 2.5 Flare](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-2-5-flare/code): `openai/gpt-image-2.5-flare`
   * [GPT Image 2.5 Sunburst](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code): `openai/gpt-image-2.5-sunburst`
   * [GPT Image 2.6 Flare](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-2-6-flare/code): `openai/gpt-image-2.6-flare`
@@ -344,7 +350,7 @@ Imagen (147)
 
 
 
-Audio (74)
+Audio (75)
 
   * [FLUX 3.1 Video](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/flux-3-1-video/code): `bfl/flux-3.1-video`
   * [FLUX 3 Video](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
@@ -354,6 +360,7 @@ Audio (74)
   * [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code): `byteplus/dreamina-seedance-2-0-mini`
   * [Dreamina Seedance 2.5 260628](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code): `byteplus/dreamina-seedance-2-5-260628`
   * [Dreamina Seedance 2.5 Flash 261115](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code): `byteplus/dreamina-seedance-2-5-flash-261115`
+  * [Dreamina Seedance 2.6 261215](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code): `byteplus/dreamina-seedance-2-6-261215`
   * [Seed Audio 1.0 Multilingual](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code): `byteplus/seed-audio-1.0-multilingual`
   * [Seed Audio 1.0](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-audio-1-0/code): `byteplus/seed-audio-1.0`
   * [Seed Audio 1.5 261128](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code): `byteplus/seed-audio-1-5-261128`
@@ -486,7 +493,7 @@ Audio (74)
 
 
 
-Texto (54)
+Texto (57)
 
   * [Claude Fable 5.1](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-fable-5-1/code): `anthropic/claude-fable-5-1`
   * [Claude Fable 5.2](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-fable-5-2/code): `anthropic/claude-fable-5-2`
@@ -496,9 +503,11 @@ Texto (54)
   * [Claude Opus 4.7](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-4-7/code): `anthropic/claude-opus-4-7`
   * [Claude Opus 4.8](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-4-8/code): `anthropic/claude-opus-4-8`
   * [Claude Opus 5.5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-5-5/code): `anthropic/claude-opus-5-5`
+  * [Claude Opus 5.6](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-5-6/code): `anthropic/claude-opus-5-6`
   * [Claude Opus 5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-5/code): `anthropic/claude-opus-5`
   * [Claude Sonnet 4.6](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-4-6/code): `anthropic/claude-sonnet-4-6`
   * [Claude Sonnet 5.5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-5-5/code): `anthropic/claude-sonnet-5-5`
+  * [Claude Sonnet 5.6](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-5-6/code): `anthropic/claude-sonnet-5-6`
   * [Claude Sonnet 5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-5/code): `anthropic/claude-sonnet-5`
   * [Seed 2.0 Lite 260228](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code): `byteplus/seed-2-0-lite-260228`
   * [Seed 2.0 Mini 260215](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code): `byteplus/seed-2-0-mini-260215`
@@ -516,6 +525,7 @@ Texto (54)
   * [Gemini 4 Carbon](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-4-carbon/code): `vertexai/gemini-4-carbon`
   * [Gemini 4 Hydrogen](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-4-hydrogen/code): `vertexai/gemini-4-hydrogen`
   * [Gemini 4 Neon](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-4-neon/code): `vertexai/gemini-4-neon`
+  * [Gemini Helium](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-helium/code): `vertexai/gemini-helium`
   * [Gemini Nano Banana 2.1](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-nano-banana-2-1/code): `vertexai/gemini-nano-banana-2.1`
   * [Gemini Nano Banana Pro 3](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-nano-banana-pro-3/code): `vertexai/gemini-nano-banana-pro-3`
   * [Google Gemini](https://docs.comfy.org/es/development/comfy-router/models/google/gemini/code): `vertexai/gemini-3.1-pro-preview`
@@ -557,9 +567,11 @@ Modelo| ID| Entrada| Salida
 [Claude Opus 4.7](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-4-7/code)| `anthropic/claude-opus-4-7`| Texto, Imagen| Texto  
 [Claude Opus 4.8](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-4-8/code)| `anthropic/claude-opus-4-8`| Texto, Imagen| Texto  
 [Claude Opus 5.5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-5-5/code)| `anthropic/claude-opus-5-5`| Texto, Imagen| Texto  
+[Claude Opus 5.6](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-5-6/code)| `anthropic/claude-opus-5-6`| Texto, Imagen| Texto  
 [Claude Opus 5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-opus-5/code)| `anthropic/claude-opus-5`| Texto, Imagen| Texto  
 [Claude Sonnet 4.6](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-4-6/code)| `anthropic/claude-sonnet-4-6`| Texto, Imagen| Texto  
 [Claude Sonnet 5.5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-5-5/code)| `anthropic/claude-sonnet-5-5`| Texto, Imagen| Texto  
+[Claude Sonnet 5.6](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-5-6/code)| `anthropic/claude-sonnet-5-6`| Texto, Imagen| Texto  
 [Claude Sonnet 5](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-sonnet-5/code)| `anthropic/claude-sonnet-5`| Texto, Imagen| Texto  
   
 ## Beeble
@@ -625,6 +637,7 @@ Modelo| ID| Entrada| Salida
 [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code)| `byteplus/dreamina-seedance-2-0-mini`| Texto, Imagen, Video, Audio| Video + Audio  
 [Dreamina Seedance 2.5 260628](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code)| `byteplus/dreamina-seedance-2-5-260628`| Texto, Imagen, Video, Audio| Video + Audio  
 [Dreamina Seedance 2.5 Flash 261115](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code)| `byteplus/dreamina-seedance-2-5-flash-261115`| Texto, Imagen, Video, Audio| Video + Audio  
+[Dreamina Seedance 2.6 261215](https://docs.comfy.org/es/development/comfy-router/models/byteplus/dreamina-seedance-2-6-261215/code)| `byteplus/dreamina-seedance-2-6-261215`| Texto, Imagen, Video, Audio| Video + Audio  
 [Seed 2.0 Lite 260228](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code)| `byteplus/seed-2-0-lite-260228`| Texto, Imagen| Texto  
 [Seed 2.0 Mini 260215](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code)| `byteplus/seed-2-0-mini-260215`| Texto, Imagen| Texto  
 [Seed 2.0 Pro 260328](https://docs.comfy.org/es/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code)| `byteplus/seed-2-0-pro-260328`| Texto, Imagen| Texto  
@@ -654,6 +667,13 @@ Modelo| ID| Entrada| Salida
 ---|---|---|---  
 [Swing Choreo](https://docs.comfy.org/es/development/comfy-router/models/cartwheel/swing-choreo/code)| `cartwheel/swing-choreo`| Texto| 3D  
 [Swing Sketch](https://docs.comfy.org/es/development/comfy-router/models/cartwheel/swing-sketch/code)| `cartwheel/swing-sketch`| Texto| 3D  
+  
+## Comfy Cloud
+
+Modelo| ID| Entrada| Salida  
+---|---|---|---  
+[Comfy Tatami Image To Material](https://docs.comfy.org/es/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code)| `comfy-cloud/comfy-tatami-image-to-material`| Imagen| Imagen  
+[Comfy Tatami Text To Material](https://docs.comfy.org/es/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code)| `comfy-cloud/comfy-tatami-text-to-material`| Texto| Imagen  
   
 ## Elevenlabs
 
@@ -727,6 +747,7 @@ Modelo| ID| Entrada| Salida
 [Gemini 4 Carbon](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-4-carbon/code)| `vertexai/gemini-4-carbon`| Texto, Imagen, Audio, Video| Texto  
 [Gemini 4 Hydrogen](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-4-hydrogen/code)| `vertexai/gemini-4-hydrogen`| Texto, Imagen, Audio, Video| Texto  
 [Gemini 4 Neon](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-4-neon/code)| `vertexai/gemini-4-neon`| Texto, Imagen, Audio, Video| Texto  
+[Gemini Helium](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-helium/code)| `vertexai/gemini-helium`| Texto, Imagen, Audio, Video| Texto  
 [Gemini Nano Banana 2.1](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-nano-banana-2-1/code)| `vertexai/gemini-nano-banana-2.1`| Texto, Imagen, Video| Imagen + Texto  
 [Gemini Nano Banana Pro 3](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-nano-banana-pro-3/code)| `vertexai/gemini-nano-banana-pro-3`| Texto, Imagen| Imagen + Texto  
 [Google Gemini](https://docs.comfy.org/es/development/comfy-router/models/google/gemini/code)| `vertexai/gemini-3.1-pro-preview`| Texto, Imagen, Audio, Video| Texto  
@@ -865,6 +886,13 @@ Modelo| ID| Entrada| Salida
 [MiniMax H3 Image](https://docs.comfy.org/es/development/comfy-router/models/minimax/minimax-h3-image/code)| `minimax/minimax-h3-image`| Texto, Imagen| Imagen  
 [MiniMax H3](https://docs.comfy.org/es/development/comfy-router/models/minimax/minimax-h3/code)| `minimax/minimax-h3`| Texto, Imagen| Video + Audio  
   
+## Moss
+
+Modelo| ID| Entrada| Salida  
+---|---|---|---  
+[Moss Image Base 1.0](https://docs.comfy.org/es/development/comfy-router/models/moss/moss-image-base-1-0/code)| `moss/moss-image-base-1.0`| Texto| Imagen  
+[Moss Image Sft 1.0](https://docs.comfy.org/es/development/comfy-router/models/moss/moss-image-sft-1-0/code)| `moss/moss-image-sft-1.0`| Texto| Imagen  
+  
 ## OpenAI
 
 Modelo| ID| Entrada| Salida  
@@ -885,7 +913,6 @@ Modelo| ID| Entrada| Salida
 [GPT 6 Astra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-astra/code)| `openai/gpt-6-astra`| Texto, Imagen| Texto  
 [GPT 6 Luna](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-luna/code)| `openai/gpt-6-luna`| Texto, Imagen| Texto  
 [GPT 6 Sol](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-sol/code)| `openai/gpt-6-sol`| Texto, Imagen| Texto  
-[GPT Image 1.5](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-1-5/code)| `openai/gpt-image-1.5`| Texto, Imagen| Imagen  
 [GPT Image 2.5 Flare](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-2-5-flare/code)| `openai/gpt-image-2.5-flare`| Texto, Imagen| Imagen  
 [GPT Image 2.5 Sunburst](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-2-5-sunburst/code)| `openai/gpt-image-2.5-sunburst`| Texto, Imagen| Imagen  
 [GPT Image 2.6 Flare](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-image-2-6-flare/code)| `openai/gpt-image-2.6-flare`| Texto, Imagen| Imagen  
@@ -1147,6 +1174,8 @@ Modelo| ID| Entrada| Salida
 [Grok Imagine Video 1.5](https://docs.comfy.org/es/development/comfy-router/models/xai/grok-imagine-video-1-5/code)| `xai/grok-imagine-video-1.5`| Texto, Imagen| Video  
 [Grok Imagine Video](https://docs.comfy.org/es/development/comfy-router/models/xai/grok-imagine-video/code)| `xai/grok-imagine-video`| Texto, Imagen| Video  
   
+Última modificación el 22 de diciembre de 2026
+
 ¿Esta página le ayudó?
 
 SíNo

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/kling-4-0-elements-voices/
 title: Kling 4.0 en Comfy Router: elementos y voces - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:25.866946+00:00
+fetched_at: 2026-12-22T14:52:12.514692+00:00
 ---
 
 # Kling 4.0 en Comfy Router: elementos y voces - ComfyUI
@@ -22,7 +22,7 @@ Volver arriba
 
 
 
-Router API
+Model guides
 
 # Kling 4.0 en Comfy Router: elementos y voces
 
@@ -68,7 +68,7 @@ Video omni acepta hasta 15 entradas además del prompt, así que Router rechaza 
   * 7 elementos
   * 3 voces
 
-Router comprueba estos límites antes de que la solicitud llegue a Kling y responde a una solicitud que supere alguno con `422` y una entrada de `detail[]` que nombra `contents`. Consulta los [errores de validación](https://docs.comfy.org/es/development/comfy-router/errors#errores-de-validaci%C3%B3n). Una solicitud que incluye un elemento de personaje de video se factura con la tarifa de entrada de video, igual que las solicitudes con `feature_video` o `base_video`.
+Router comprueba estos límites antes de que la solicitud llegue a Kling y responde a una solicitud que supere alguno con `422` y una entrada de `detail[]` que nombra `contents`. Consulta los [errores de validación](https://docs.comfy.org/es/development/comfy-router/errors#corregir-errores-de-validaci%C3%B3n). Una solicitud que incluye un elemento de personaje de video se factura con la tarifa de entrada de video, igual que las solicitudes con `feature_video` o `base_video`.
 
 ## Ejemplo de solicitud
 
@@ -102,10 +102,12 @@ Router responde `201` con un `request_id`. Consulta el estado y recoge el result
 
 Router no ofrece endpoints para crear, subir ni listar elementos o voces de Kling. Solo pasa a Kling los valores de `element_id` y `voice_id` que envías. Kling vincula los ID de elementos y de voces personalizadas a la cuenta de Kling que los creó. Router envía las solicitudes a Kling con las credenciales de Comfy, no con las tuyas, así que un elemento o una voz personalizada creados en tu propia cuenta de Kling pueden ser rechazados. Para mantener un sujeto coherente sin un elemento, envía imágenes de referencia como elementos `refer_image` o un video de referencia como elemento `feature_video`, y asigna a cada uno un `id` para referenciarlo en el prompt.
 
+Última modificación el 19 de diciembre de 2026
+
 ¿Esta página le ayudó?
 
 SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/kling-4-0-elements-voices.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/kling-4-0-elements-voices)
 
-[Modelos en tiempo real](https://docs.comfy.org/es/development/comfy-router/realtime)[Referencia de la API](https://docs.comfy.org/es/development/comfy-router/reference)
+[LiteLLM](https://docs.comfy.org/es/development/comfy-router/litellm)[Modelos en tiempo real](https://docs.comfy.org/es/development/comfy-router/realtime)

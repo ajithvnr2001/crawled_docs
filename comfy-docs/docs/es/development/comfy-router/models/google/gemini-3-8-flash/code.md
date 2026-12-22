@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/google/gemini-3-8-flash/code/
 title: Usa Gemini 3.8 Flash con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:03:05.226710+00:00
+fetched_at: 2026-12-22T14:52:11.102936+00:00
 ---
 
 # Usa Gemini 3.8 Flash con Comfy Router - ComfyUI
@@ -30,23 +30,19 @@ Google
 
 Copiar páginaCopiar página
 
-Llama a vertexai/gemini-3.8-flash con Comfy Router: endpoint, forma de la solicitud y respuesta que devuelve Router.
+Llama a vertexai/gemini-3.8-flash mediante Comfy Router: endpoint, forma de la solicitud y la respuesta que devuelve Router.
 
 Copiar páginaCopiar página
 
-Referencia de API para `vertexai/gemini-3.8-flash`, servida por Comfy Router desde Google. **Entrada:** Texto, Imagen, Audio, Video · **Salida:** Texto
+Referencia de API para `vertexai/gemini-3.8-flash`, ofrecida por Comfy Router desde Google. **Entrada:** Texto, Imagen, Audio, Video · **Salida:** Texto
 
-## 
+## Inicio rápido
 
-​
+Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada mediante HTTP sin procesar. **ID del modelo:** `vertexai/gemini-3.8-flash` **Endpoint:** `POST https://api.comfy.org/v2/models/vertexai/gemini-3.8-flash`
 
-Inicio rápido
+  * Esperar el resultado
 
-Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada sobre HTTP directo. **ID del modelo:** `vertexai/gemini-3.8-flash` **Endpoint:** `POST https://api.comfy.org/v2/models/vertexai/gemini-3.8-flash`
-
-  * Espera el resultado
-
-  * Envía a la cola y recoge más tarde
+  * Encolar y recoger más tarde
 
 
 
@@ -111,7 +107,7 @@ cURL
       -d "{\"contents\": [{\"parts\":[{\"text\":\"Describe a robot learning to paint, in two sentences.\"}],\"role\":\"user\"}]}"
     
 
-El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/vertexai/gemini-3.8-flash/requests`. Router responde `201` con un `request_id` en cuanto se admite la ejecución, y el resultado se recoge cuando está listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) recorre el estado, la cancelación y la recogida.
+El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/vertexai/gemini-3.8-flash/requests`. Router responde `201` con un `request_id` en cuanto se admite la ejecución, y el resultado se recoge cuando está listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) explica el estado, la cancelación y la recolección del resultado.
 
 Python
 
@@ -142,13 +138,13 @@ cURL
                     ],
                 },
             )
-            print("request_id:", handle.request_id)  # junto con el ID del modelo, es todo lo que otro proceso necesita
+            print("request_id:", handle.request_id)  # con el ID del modelo, todo lo que necesita otro proceso
     
             # Consulta hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
-            # El payload propio del proveedor, el mismo valor que devuelve models.run().
+            # La carga útil propia del proveedor, el mismo valor que devuelve models.run().
             # Una solicitud que falló o se canceló lanza aquí el error tipado de Router.
             result = await handle.get()
     
@@ -174,14 +170,14 @@ cURL
         },
       ],
     });
-    console.log("requestId:", handle.requestId); // junto con el ID del modelo, es todo lo que otro proceso necesita
+    console.log("requestId:", handle.requestId); // con el ID del modelo, todo lo que necesita otro proceso
     
     // Consulta hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
     
-    // El mismo resultado que devuelve models.run(). Una solicitud que falló o se canceló se rechaza aquí.
+    // El mismo resultado que devuelve models.run(). Una solicitud que falló o se canceló provoca un rechazo aquí.
     const result = await handle.get();
     
     console.log(result.data);
@@ -205,19 +201,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Esquema
 
-​
-
-Esquema
-
-### 
-
-​
-
-Entrada
-
-​
+### Entrada
 
 contents
 
@@ -225,9 +211,7 @@ object[]
 
 requerido
 
-El contenido de la conversación actual con el modelo. Para consultas de un solo turno, es una sola instancia. Para consultas de varios turnos, es un campo repetido que contiene el historial de la conversación y la solicitud más reciente.
-
-​
+El contenido de la conversación actual con el modelo. Para consultas de un solo turno, esta es una única instancia. Para consultas de varios turnos, este es un campo repetido que contiene el historial de la conversación y la última solicitud.
 
 contents[].parts
 
@@ -235,15 +219,11 @@ object[]
 
 requerido
 
-​
-
 contents[].parts[].fileData
 
 object
 
 Datos basados en URI.
-
-​
 
 contents[].parts[].fileData.fileUri
 
@@ -251,55 +231,79 @@ string
 
 URI
 
-​
-
 contents[].parts[].fileData.mimeType
 
 string
 
-El tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de las imágenes.Valores posibles: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
+Tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de imágenes.Posibles valores: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
-​
+contents[].parts[].imageMetadata
+
+object
+
+Cómo una edición de imagen usa esta imagen de entrada. Solo algunos modelos de imagen documentan este campo; se elimina para los demás modelos y cuando usas una clave BYOK de Google AI Studio.
+
+contents[].parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` para la imagen que vas a editar, o `MASK` para la máscara de edición, donde el blanco marca el área que se debe cambiar. Google verifica el valor.
 
 contents[].parts[].inlineData
 
 object
 
-Datos insertados en bytes sin procesar. Para gemini-2.0-flash-lite y gemini-2.0-flash, puedes especificar hasta 3000 imágenes usando inlineData.
-
-​
+Datos en línea en bytes sin procesar. Para gemini-2.0-flash-lite y gemini-2.0-flash, puedes especificar hasta 3000 imágenes usando inlineData.
 
 contents[].parts[].inlineData.data
 
 string (byte)
 
-La codificación base64 de la imagen, el PDF o el video que se incluirá directamente en el prompt. Cuando incluyas medios directamente, también debes especificar el tipo de medio (mimeType) de los datos. Límite de tamaño: 20MBFormato: `byte`
-
-​
+La codificación base64 de la imagen, el PDF o el video que quieres incluir directamente en el prompt. Cuando incluyas medios directamente, también debes especificar el tipo de medio (`mimeType`) de los datos. Límite de tamaño: 20MBFormato: `byte`
 
 contents[].parts[].inlineData.mimeType
 
 string
 
-El tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de las imágenes.Valores posibles: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
-
-​
+Tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de imágenes.Posibles valores: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
 contents[].parts[].mediaProcessing
 
 string
 
-Cómo lee el modelo el video de esta parte. Establece “AGENTIC” para que el modelo decida qué segmentos inspeccionar, en lugar del muestreo de fotogramas a tasa fija. Omítelo para usar el muestreo de tasa fija predeterminado. Compatible con gemini-3.7-flash y modelos Flash más recientes.
+Cómo lee el modelo el video de esta parte. Establece “AGENTIC” para que el modelo decida qué segmentos inspeccionar en lugar de usar un muestreo fijo de fotogramas. Omítelo para usar el muestreo fijo predeterminado. Compatible con gemini-3.7-flash y modelos Flash más recientes.
 
-​
+contents[].parts[].mediaResolution
+
+object
+
+El nivel de detalle con el que el modelo lee la imagen de esta parte. Un nivel más alto usa más tokens de entrada. Esta configuración prevalece sobre `generationConfig.mediaResolution` para esta parte.
+
+contents[].parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` o `MEDIA_RESOLUTION_ULTRA_HIGH`. Google verifica el valor.
+
+contents[].parts[].speechMetadata
+
+object
+
+Configuraciones por turno para los modelos de texto a voz. speaker nombra al hablante configurado que lee esta parte en una solicitud con varios hablantes. style describe el modo de locución, por ejemplo “cheerful”. Ambos cuentan como tokens de entrada.
+
+contents[].parts[].speechMetadata.speaker
+
+string
+
+contents[].parts[].speechMetadata.style
+
+string
 
 contents[].parts[].text
 
 string
 
-Un prompt de texto o fragmento de código.
-
-​
+Un prompt de texto o un fragmento de código.
 
 contents[].parts[].thought
 
@@ -307,23 +311,35 @@ boolean
 
 Indica que esta parte es un paso de pensamiento/razonamiento del modelo.
 
-​
+contents[].parts[].thoughtSignature
+
+string
+
+Una firma opaca que el modelo devuelve en una parte. En una solicitud de varios turnos, envía las partes de cada turno anterior del modelo con sus firmas sin cambios. Una firma puede pesar varios megabytes.
+
+contents[].parts[].toolCall
+
+object
+
+Una llamada a herramienta que realizó el modelo, devuelta tal como la envía Google. Una tarea de imagen `SVG_LAYERING` devuelve su SVG en `toolCall.args.svg_code`.
+
+contents[].parts[].toolResponse
+
+object
+
+El resultado de un `toolCall` anterior, devuelto en un turno posterior tal como lo define Google.
 
 contents[].role
 
 string
 
-Valores posibles: `user`, `model`
-
-​
+Posibles valores: `user`, `model`
 
 generationConfig
 
 object
 
-Configuraciones de muestreo, longitud y salida para la generación. Todos los campos son opcionales: los campos a continuación que declaran un `default` lo aplican cuando se omiten, y el resto recurre al comportamiento propio del modelo.
-
-​
+Configuraciones de muestreo, longitud y salida para la generación. Todos los campos son opcionales: los campos a continuación que declaran un `default` lo aplican cuando los omites, y el resto recurre al comportamiento propio del modelo.
 
 generationConfig.imageConfig
 
@@ -331,23 +347,23 @@ object
 
 Configuración para la generación de imágenes
 
-​
-
 generationConfig.imageConfig.aspectRatio
 
 string
 
-Relación de aspecto de las imágenes generadas
+Relación de aspecto para las imágenes generadas
 
-​
+generationConfig.imageConfig.background
+
+string
+
+Opcional. `TRANSPARENT` solicita un PNG con canal alfa y fondo transparente. Solo algunos modelos de imagen documentan este campo.
 
 generationConfig.imageConfig.imageOutputOptions
 
 object
 
-Opcional. El formato de salida de las imágenes generadas.
-
-​
+Opcional. El formato de salida de imagen para las imágenes generadas.
 
 generationConfig.imageConfig.imageOutputOptions.compressionQuality
 
@@ -355,51 +371,103 @@ integer
 
 Opcional. La calidad de compresión de la imagen de salida.
 
-​
-
 generationConfig.imageConfig.imageOutputOptions.mimeType
 
 string
 
-Opcional. El formato de imagen con el que se debe guardar la salida, en las rutas de Vertex AI: solicitudes atendidas por las credenciales propias de Comfy y solicitudes BYOK autenticadas con una cuenta de servicio de GCP. Los valores aceptados allí son `image/png` e `image/jpeg`, que se comparan sin distinguir mayúsculas y minúsculas y se normalizan a minúsculas antes de reenviar la solicitud; cualquier otro valor se rechaza con un 400 que nombra este campo. De forma predeterminada es `image/png` cuando se omite. Una solicitud BYOK autenticada con una clave API de Google AI Studio es la excepción: ese upstream no tiene esa propiedad y rechaza toda la llamada si está presente, así que el campo se elimina de la solicitud en lugar de respetarse o rechazarse, y el formato de salida es el que elija AI Studio. En todas las rutas, lee el tipo de medio de la parte de la respuesta que recibes (`inlineData.mimeType`, o `fileData.mimeType` cuando `uploadImagesToStorage` está establecido) en lugar de dar por hecho el valor que enviaste.
-
-​
+Opcional. El formato de imagen con el que se debe guardar la salida, en las rutas de Vertex AI: solicitudes atendidas por las credenciales propias de Comfy y solicitudes BYOK autenticadas con una cuenta de servicio de GCP. Los valores aceptados en esas rutas son `image/png` y `image/jpeg`, que se comparan sin distinguir mayúsculas de minúsculas y se normalizan a minúsculas antes de reenviar la solicitud; cualquier otro valor se rechaza con un 400 que menciona este campo. Su valor predeterminado es `image/png` cuando se omite. Una solicitud BYOK autenticada con una clave API de Google AI Studio es la excepción: ese upstream no tiene esa propiedad y rechaza toda la llamada si está presente, por lo que el campo se descarta de la solicitud en lugar de respetarlo o rechazarlo, y el formato de salida es el que elija AI Studio. En todas las rutas, lee el tipo de medio a partir de la parte de respuesta que recibes (`inlineData.mimeType`, o `fileData.mimeType` cuando `uploadImagesToStorage` está establecido) en lugar de suponer el valor que enviaste.
 
 generationConfig.imageConfig.imageSize
 
 string
 
-Opcional. Especifica el tamaño de las imágenes generadas. Los valores admitidos son 1K, 2K, 4K. Si no se especifica, el modelo usará el valor predeterminado 1K.
+Opcional. Especifica el tamaño de las imágenes generadas. Los valores admitidos son 1K, 2K y 4K. Si no se especifica, el modelo usará el valor predeterminado de 1K. Algunos modelos también aceptan un tamaño exacto escrito como `WIDTHxHEIGHT` en píxeles, por ejemplo `1536x1024`, y algunos usan 2K de forma predeterminada.
 
-​
+generationConfig.imageConfig.task
+
+string
+
+Opcional. Solicita una tarea de imagen en lugar de una generación simple: `SVG_LAYERING` devuelve un SVG por capas editable en una parte `toolCall` (`toolCall.args.svg_code`), y `UPSCALE` aplica upscale a la imagen de entrada. Solo algunos modelos de imagen documentan este campo.
 
 generationConfig.maxOutputTokens
 
 integer
 
-Número máximo de tokens que se pueden generar en la respuesta. Un token equivale aproximadamente a 4 caracteres. 100 tokens corresponden a unas 60-80 palabras.Rango: `16` a `65536`
+Número máximo de tokens que pueden generarse en la respuesta. Un token equivale aproximadamente a 4 caracteres. 100 tokens corresponden a unas 60-80 palabras.Rango: `16` a `65536`
 
-​
+generationConfig.mediaResolution
+
+string
+
+Opcional. El nivel de detalle predeterminado con el que el modelo lee las imágenes de entrada: `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM` o `MEDIA_RESOLUTION_HIGH`. Un nivel más alto consume más tokens de entrada. El `mediaResolution` propio de una parte tiene prioridad sobre este valor. Google verifica el valor.
+
+generationConfig.responseFormat
+
+object[]
+
+El formato de audio de salida de los modelos de texto a voz. Establece `audio.mimeType` en `AUDIO_WAV`, `AUDIO_L16`, `AUDIO_MULAW` o `AUDIO_ALAW`. Si lo omites, el audio es `AUDIO_WAV`.
+
+generationConfig.responseFormat[].audio
+
+object
+
+generationConfig.responseFormat[].audio.mimeType
+
+string
+
+Uno de AUDIO_WAV, AUDIO_L16, AUDIO_MULAW o AUDIO_ALAW.
 
 generationConfig.responseModalities
 
-`TEXT`, `IMAGE`[]
-
-​
+`TEXT`, `IMAGE`, `AUDIO`[]
 
 generationConfig.seed
 
 integer
 
-Cuando la semilla se fija en un valor específico, el modelo hace su mejor esfuerzo por ofrecer la misma respuesta ante solicitudes repetidas. No se garantiza una salida determinista. Además, cambiar el modelo o los ajustes de los parámetros, como la temperatura, puede provocar variaciones en la respuesta incluso cuando usas el mismo valor de semilla. De forma predeterminada, se usa un valor de semilla aleatorio. Disponible para los siguientes modelos:, gemini-2.5-flash, gemini-2.5-pro, gemini-2.5-flash-preview-04-1, gemini-2.5-pro-preview-05-0, gemini-2.0-flash-lite-00, gemini-2.0-flash-001
+Cuando la semilla se fija a un valor específico, el modelo hace su mejor esfuerzo por proporcionar la misma respuesta para solicitudes repetidas. No se garantiza una salida determinista. Además, cambiar el modelo o las configuraciones de parámetros, como la temperatura, puede causar variaciones en la respuesta incluso cuando usas el mismo valor de semilla. De forma predeterminada, se usa un valor de semilla aleatorio. Disponible para los siguientes modelos:, gemini-2.5-flash, gemini-2.5-pro, gemini-2.5-flash-preview-04-1, gemini-2.5-pro-preview-05-0, gemini-2.0-flash-lite-00, gemini-2.0-flash-001
 
-​
+generationConfig.speechConfig
+
+object
+
+Configuraciones de voz para los modelos de texto a voz (gemini-3.8-flash-tts y gemini-3.8-flash-lite-tts). Establece voiceConfig para un hablante o multiSpeakerVoiceConfig para dos hablantes.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig
+
+object
+
+Las voces de una conversación de dos hablantes. Cada nombre de hablante debe coincidir con el speechMetadata.speaker de las partes que ese hablante lee.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs
+
+object[]
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs[].speaker
+
+string
+
+El nombre del hablante, tal como se usa en speechMetadata.speaker.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs[].voiceConfig
+
+object
+
+La voz de un hablante de texto a voz: un nombre de voz predefinido como Kore o Puck, o un id de Extended Voice Library.
+
+generationConfig.speechConfig.voiceConfig
+
+object
+
+La voz de un hablante de texto a voz: un nombre de voz predefinido como Kore o Puck, o un id de Extended Voice Library.
+
+generationConfig.speechConfig.voiceConfig.voice
+
+string
 
 generationConfig.stopSequences
 
 string[]
-
-​
 
 generationConfig.temperature
 
@@ -407,9 +475,7 @@ number
 
 predeterminado:"1"
 
-La temperatura se usa para el muestreo durante la generación de la respuesta, que ocurre cuando se aplican topP y topK. La temperatura controla el grado de aleatoriedad en la selección de tokens. Las temperaturas bajas son adecuadas para prompts que requieren una respuesta menos abierta o creativa, mientras que las temperaturas altas pueden dar lugar a resultados más diversos o creativos. Una temperatura de 0 significa que siempre se seleccionan los tokens con mayor probabilidad. En este caso, las respuestas para un prompt dado son en su mayoría deterministas, pero aún es posible una pequeña cantidad de variación. Si el modelo devuelve una respuesta demasiado genérica, demasiado corta, o el modelo da una respuesta de reserva, prueba a aumentar la temperaturaRango: `0` a `2`Formato: `float`
-
-​
+La temperatura se usa para el muestreo durante la generación de respuestas, que ocurre al aplicar topP y topK. La temperatura controla el grado de aleatoriedad en la selección de tokens. Las temperaturas más bajas son buenas para prompts que requieren una respuesta menos abierta o creativa, mientras que las temperaturas más altas pueden dar lugar a resultados más diversos o creativos. Una temperatura de 0 significa que siempre se seleccionan los tokens con mayor probabilidad. En este caso, las respuestas para un prompt dado son en su mayoría deterministas, pero aún es posible una pequeña cantidad de variación. Si el modelo devuelve una respuesta demasiado genérica, demasiado corta, o el modelo da una respuesta de respaldo, intenta aumentar la temperatura.Rango: `0` a `2`Formato: `float`
 
 generationConfig.thinkingConfig
 
@@ -417,15 +483,11 @@ object
 
 Opcional. Configuración para las funciones de pensamiento. El pensamiento es un proceso en el que el modelo descompone una tarea compleja en pasos más pequeños para generar una respuesta de mayor calidad.
 
-​
-
 generationConfig.thinkingConfig.includeThoughts
 
 boolean
 
-Opcional. Si es verdadero, el modelo incluirá sus pensamientos en la respuesta.
-
-​
+Opcional. Si es verdadero, el modelo incluirá sus razonamientos en la respuesta.
 
 generationConfig.thinkingConfig.thinkingBudget
 
@@ -433,15 +495,11 @@ integer
 
 Opcional. El presupuesto de tokens para el proceso de pensamiento del modelo. El modelo hará su mejor esfuerzo por mantenerse dentro de este presupuesto.
 
-​
-
 generationConfig.thinkingConfig.thinkingLevel
 
 string
 
-Opcional. El nivel de pensamiento del modelo.Valores posibles: `THINKING_LEVEL_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `MINIMAL`
-
-​
+Opcional. El nivel de pensamiento del modelo.Posibles valores: `THINKING_LEVEL_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `MINIMAL`, `XHIGH`
 
 generationConfig.topK
 
@@ -449,9 +507,7 @@ integer
 
 predeterminado:"40"
 
-Top-K cambia cómo el modelo selecciona los tokens para la salida. Un top-K de 1 significa que el siguiente token seleccionado es el más probable entre todos los tokens del vocabulario del modelo. Un top-K de 3 significa que el siguiente token se selecciona entre los 3 tokens más probables usando la temperatura.Rango: `1` a `…`
-
-​
+Top-K cambia la forma en que el modelo selecciona los tokens de salida. Un Top-K de 1 significa que el siguiente token seleccionado es el más probable entre todos los tokens del vocabulario del modelo. Un Top-K de 3 significa que el siguiente token se selecciona entre los 3 tokens más probables usando la temperatura.Rango: `1` a `…`
 
 generationConfig.topP
 
@@ -459,17 +515,13 @@ number
 
 predeterminado:"0.95"
 
-Si se especifica, se usa el muestreo de núcleo. Top-P cambia cómo el modelo selecciona los tokens para la salida. Los tokens se seleccionan del más (ver top-K) al menos probable hasta que la suma de sus probabilidades sea igual al valor de top-P. Por ejemplo, si los tokens A, B y C tienen una probabilidad de 0.3, 0.2 y 0.1 y el valor de top-P es 0.5, entonces el modelo seleccionará A o B como el siguiente token usando la temperatura y excluirá C como candidato. Especifica un valor más bajo para respuestas menos aleatorias y un valor más alto para respuestas más aleatorias.Rango: `0` a `1`Formato: `float`
-
-​
+Si se especifica, se utiliza el muestreo de núcleo. Top-P cambia la forma en que el modelo selecciona tokens para la salida. Los tokens se seleccionan del más probable (consulta top-K) al menos probable hasta que la suma de sus probabilidades iguale el valor de top-P. Por ejemplo, si los tokens A, B y C tienen una probabilidad de 0.3, 0.2 y 0.1 y el valor de top-P es 0.5, entonces el modelo seleccionará A o B como el siguiente token usando la temperatura y excluye a C como candidato. Especifica un valor más bajo para respuestas menos aleatorias y un valor más alto para respuestas más aleatorias.Rango: `0` a `1`Formato: `float`
 
 safetySettings
 
 object[]
 
-Configuraciones por solicitud para bloquear contenido no seguro. Se aplican a GenerateContentResponse.candidates.
-
-​
+Configuraciones por solicitud para bloquear contenido no seguro. Se aplica en GenerateContentResponse.candidates.
 
 safetySettings[].category
 
@@ -477,9 +529,7 @@ string
 
 requerido
 
-Valores posibles: `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_DANGEROUS_CONTENT`
-
-​
+Posibles valores: `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_DANGEROUS_CONTENT`
 
 safetySettings[].threshold
 
@@ -487,17 +537,13 @@ string
 
 requerido
 
-Valores posibles: `OFF`, `BLOCK_NONE`, `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`
-
-​
+Posibles valores: `OFF`, `BLOCK_NONE`, `BLOCK_LOW_AND_ABOVE`, `BLOCK_MEDIUM_AND_ABOVE`, `BLOCK_ONLY_HIGH`
 
 systemInstruction
 
 object
 
-Instrucciones para orientar al modelo hacia un mejor rendimiento. Por ejemplo, “Responde de la forma más concisa posible” o “No uses términos técnicos en tu respuesta”. Las cadenas de texto cuentan para el límite de tokens. El campo role de systemInstruction se ignora y no afecta al rendimiento del modelo. Nota: En las partes solo se debe usar texto y el contenido de cada parte debe ir en un párrafo separado.
-
-​
+Instrucciones para el modelo que lo orientan hacia un mejor rendimiento. Por ejemplo: “Responde de la forma más concisa posible” o “No uses términos técnicos en tu respuesta”. Las cadenas de texto cuentan para el límite de tokens. El campo role de systemInstruction se ignora y no afecta el rendimiento del modelo. Nota: En parts solo debes usar texto, y el contenido de cada part debe ir en un párrafo separado.
 
 systemInstruction.parts
 
@@ -505,9 +551,7 @@ object[]
 
 requerido
 
-Una lista de partes ordenadas que componen un único mensaje. Las distintas partes pueden tener diferentes tipos MIME de IANA. Para conocer los límites de las entradas, como el número máximo de tokens o el número de imágenes, consulta las especificaciones del modelo en la página de modelos de Google.
-
-​
+Una lista de partes ordenadas que componen un solo mensaje. Las distintas partes pueden tener distintos tipos MIME de IANA. Para conocer los límites de las entradas, como el número máximo de tokens o la cantidad de imágenes, consulta las especificaciones del modelo en la página de modelos de Google.
 
 systemInstruction.parts[].text
 
@@ -515,35 +559,25 @@ string
 
 Un prompt de texto o un fragmento de código.
 
-​
-
 systemInstruction.role
 
 string
 
-La identidad de la entidad que crea el mensaje. Se admiten los siguientes valores: user: indica que el mensaje lo envía una persona real, normalmente un mensaje generado por el usuario. model: indica que el mensaje lo genera el modelo. El valor model se usa para insertar mensajes del modelo en la conversación durante conversaciones de varios turnos. En las conversaciones que no son de varios turnos, este campo puede dejarse en blanco o sin definir.Valores posibles: `user`, `model`
-
-​
+La identidad de la entidad que crea el mensaje. Se admiten los siguientes valores: user: Indica que el mensaje lo envía una persona real, normalmente un mensaje generado por el usuario. model: Indica que el mensaje lo genera el modelo. El valor model se usa para insertar mensajes del modelo en la conversación durante conversaciones de varios turnos. En conversaciones que no son de varios turnos, este campo puede dejarse en blanco o sin definir.Posibles valores: `user`, `model`
 
 tools
 
 object[]
 
-Un fragmento de código que permite al sistema interactuar con sistemas externos para realizar una acción, o un conjunto de acciones, fuera del conocimiento y el alcance del modelo. Consulta Llamada a funciones.
-
-​
+Un fragmento de código que permite al sistema interactuar con sistemas externos para realizar una acción, o un conjunto de acciones, fuera del conocimiento y el alcance del modelo. Consulta Function calling.
 
 tools[].functionDeclarations
 
 object[]
 
-​
-
 tools[].functionDeclarations[].description
 
 string
-
-​
 
 tools[].functionDeclarations[].name
 
@@ -551,123 +585,87 @@ string
 
 requerido
 
-​
-
 tools[].functionDeclarations[].parameters
 
 object
 
-Esquema JSON de los parámetros de la función
-
-​
+Esquema JSON para los parámetros de la función
 
 uploadImagesToStorage
 
 boolean
 
-Si es verdadero, las imágenes generadas se subirán al almacenamiento en la nube y se devolverán como URL firmadas en lugar de datos base64 en línea. Las URL caducan después de 24 horas.
-
-​
+Si es verdadero, las imágenes generadas se subirán a almacenamiento en la nube y se devolverán como URLs firmadas en lugar de datos base64 en línea. Las URLs caducan después de 24 horas.
 
 videoMetadata
 
 object
 
-Para la entrada de video, el desplazamiento de inicio y fin del video en formato Duration. Por ejemplo, para especificar un clip de 10 segundos que comienza en 1:00, define “startOffset”: { “seconds”: 60 } y “endOffset”: { “seconds”: 70 }. Los metadatos solo deben especificarse mientras los datos del video se presentan en inlineData o fileData.
-
-​
+Para la entrada de video, el desplazamiento de inicio y fin del video en formato Duración. Por ejemplo, para especificar un clip de 10 segundos que comienza en 1:00, establece `"startOffset": { "seconds": 60 }` y `"endOffset": { "seconds": 70 }`. Los metadatos solo deben especificarse mientras los datos del video se presentan en `inlineData` o `fileData`.
 
 videoMetadata.endOffset
 
 object
 
-Representa un desplazamiento de duración para posiciones de la línea de tiempo del video.
-
-​
+Representa un desplazamiento de duración para las posiciones de la línea de tiempo de video.
 
 videoMetadata.endOffset.nanos
 
 integer
 
-Fracciones de segundo con signo a resolución de nanosegundos. Los valores negativos de segundos con fracciones deben seguir teniendo valores de nanos no negativos.Rango: `0` a `999999999`
-
-​
+Fracciones de segundo con signo con resolución de nanosegundos. Los valores negativos de segundos con fracciones deben seguir teniendo valores de nanos no negativos.Rango: `0` a `999999999`
 
 videoMetadata.endOffset.seconds
 
 integer
 
-Segundos con signo del intervalo de tiempo. Debe estar entre -315,576,000,000 y +315,576,000,000 inclusive.Rango: `-315576000000` a `315576000000`
-
-​
+Segundos con signo de la extensión del tiempo. Debe estar en el rango de -315,576,000,000 a +315,576,000,000 inclusive.Rango: `-315576000000` a `315576000000`
 
 videoMetadata.startOffset
 
 object
 
-Representa un desplazamiento de duración para posiciones de la línea de tiempo del video.
-
-​
+Representa un desplazamiento de duración para las posiciones de la línea de tiempo de video.
 
 videoMetadata.startOffset.nanos
 
 integer
 
-Fracciones de segundo con signo a resolución de nanosegundos. Los valores negativos de segundos con fracciones deben seguir teniendo valores de nanos no negativos.Rango: `0` a `999999999`
-
-​
+Fracciones de segundo con signo con resolución de nanosegundos. Los valores negativos de segundos con fracciones deben seguir teniendo valores de nanos no negativos.Rango: `0` a `999999999`
 
 videoMetadata.startOffset.seconds
 
 integer
 
-Segundos con signo del intervalo de tiempo. Debe estar entre -315,576,000,000 y +315,576,000,000 inclusive.Rango: `-315576000000` a `315576000000`
+Segundos con signo de la extensión del tiempo. Debe estar en el rango de -315,576,000,000 a +315,576,000,000 inclusive.Rango: `-315576000000` a `315576000000`
 
-Generado a partir del esquema que Router sirve en `GET /v2/models/vertexai/gemini-3.8-flash/openapi.json`, el mismo documento con el que valida una llamada antes de que la solicitud llegue al proveedor.
+Generado a partir del esquema que el Router sirve en `GET /v2/models/vertexai/gemini-3.8-flash/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
 
-### 
-
-​
-
-Salida
-
-​
+### Salida
 
 candidates
 
 object[]
 
-​
-
 candidates[].citationMetadata
 
 object
-
-​
 
 candidates[].citationMetadata.citations
 
 object[]
 
-​
-
 candidates[].citationMetadata.citations[].authors
 
 string[]
-
-​
 
 candidates[].citationMetadata.citations[].endIndex
 
 integer
 
-​
-
 candidates[].citationMetadata.citations[].license
 
 string
-
-​
 
 candidates[].citationMetadata.citations[].publicationDate
 
@@ -675,25 +673,17 @@ string (date)
 
 Formato: `date`
 
-​
-
 candidates[].citationMetadata.citations[].startIndex
 
 integer
-
-​
 
 candidates[].citationMetadata.citations[].title
 
 string
 
-​
-
 candidates[].citationMetadata.citations[].uri
 
 string
-
-​
 
 candidates[].content
 
@@ -701,15 +691,11 @@ object
 
 El contenido de la conversación actual con el modelo. Para consultas de un solo turno, esta es una única instancia. Para consultas de varios turnos, este es un campo repetido que contiene el historial de la conversación y la última solicitud.
 
-​
-
 candidates[].content.parts
 
 object[]
 
 requerido
-
-​
 
 candidates[].content.parts[].fileData
 
@@ -717,23 +703,29 @@ object
 
 Datos basados en URI.
 
-​
-
 candidates[].content.parts[].fileData.fileUri
 
 string
 
 URI
 
-​
-
 candidates[].content.parts[].fileData.mimeType
 
 string
 
-El tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de imágenes.Valores posibles: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
+Tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de imágenes.Posibles valores: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
-​
+candidates[].content.parts[].imageMetadata
+
+object
+
+Cómo una edición de imagen usa esta imagen de entrada. Solo algunos modelos de imagen documentan este campo; se elimina para los demás modelos y cuando usas una clave BYOK de Google AI Studio.
+
+candidates[].content.parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` para la imagen que vas a editar, o `MASK` para la máscara de edición, donde el blanco marca el área que se debe cambiar. Google verifica el valor.
 
 candidates[].content.parts[].inlineData
 
@@ -741,31 +733,49 @@ object
 
 Datos en línea en bytes sin procesar. Para gemini-2.0-flash-lite y gemini-2.0-flash, puedes especificar hasta 3000 imágenes usando inlineData.
 
-​
-
 candidates[].content.parts[].inlineData.data
 
 string (byte)
 
-La codificación base64 de la imagen, PDF o video que se incluirá en línea en el prompt. Cuando incluyas medios en línea, también debes especificar el tipo de medio (mimeType) de los datos. Límite de tamaño: 20MBFormato: `byte`
-
-​
+La codificación base64 de la imagen, el PDF o el video que quieres incluir directamente en el prompt. Cuando incluyas medios directamente, también debes especificar el tipo de medio (`mimeType`) de los datos. Límite de tamaño: 20MBFormato: `byte`
 
 candidates[].content.parts[].inlineData.mimeType
 
 string
 
-El tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de imágenes.Valores posibles: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
-
-​
+Tipo de medio del archivo especificado en los campos data o fileUri. Los valores aceptables incluyen los siguientes. Para gemini-2.0-flash-lite y gemini-2.0-flash, la duración máxima de un archivo de audio es de 8.4 horas y la duración máxima de un archivo de video (sin audio) es de una hora. Para obtener más información, consulta los requisitos de audio y video de Gemini. Los archivos de texto deben estar codificados en UTF-8. El contenido del archivo de texto cuenta para el límite de tokens. No hay límite en la resolución de imágenes.Posibles valores: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
 candidates[].content.parts[].mediaProcessing
 
 string
 
-Cómo lee el modelo el video de esta parte. Establece “AGENTIC” para que el modelo decida qué segmentos inspeccionar, en lugar de usar un muestreo de fotogramas a tasa fija. Omítelo para usar el muestreo a tasa fija predeterminado. Compatible con gemini-3.7-flash y modelos Flash más recientes.
+Cómo lee el modelo el video de esta parte. Establece “AGENTIC” para que el modelo decida qué segmentos inspeccionar en lugar de usar un muestreo fijo de fotogramas. Omítelo para usar el muestreo fijo predeterminado. Compatible con gemini-3.7-flash y modelos Flash más recientes.
 
-​
+candidates[].content.parts[].mediaResolution
+
+object
+
+El nivel de detalle con el que el modelo lee la imagen de esta parte. Un nivel más alto usa más tokens de entrada. Esta configuración prevalece sobre `generationConfig.mediaResolution` para esta parte.
+
+candidates[].content.parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` o `MEDIA_RESOLUTION_ULTRA_HIGH`. Google verifica el valor.
+
+candidates[].content.parts[].speechMetadata
+
+object
+
+Configuraciones por turno para los modelos de texto a voz. speaker nombra al hablante configurado que lee esta parte en una solicitud con varios hablantes. style describe el modo de locución, por ejemplo “cheerful”. Ambos cuentan como tokens de entrada.
+
+candidates[].content.parts[].speechMetadata.speaker
+
+string
+
+candidates[].content.parts[].speechMetadata.style
+
+string
 
 candidates[].content.parts[].text
 
@@ -773,107 +783,95 @@ string
 
 Un prompt de texto o un fragmento de código.
 
-​
-
 candidates[].content.parts[].thought
 
 boolean
 
-Indica que esta parte es un paso de pensamiento o razonamiento del modelo.
+Indica que esta parte es un paso de pensamiento/razonamiento del modelo.
 
-​
+candidates[].content.parts[].thoughtSignature
+
+string
+
+Una firma opaca que el modelo devuelve en una parte. En una solicitud de varios turnos, envía las partes de cada turno anterior del modelo con sus firmas sin cambios. Una firma puede pesar varios megabytes.
+
+candidates[].content.parts[].toolCall
+
+object
+
+Una llamada a herramienta que realizó el modelo, devuelta tal como la envía Google. Una tarea de imagen `SVG_LAYERING` devuelve su SVG en `toolCall.args.svg_code`.
+
+candidates[].content.parts[].toolResponse
+
+object
+
+El resultado de un `toolCall` anterior, devuelto en un turno posterior tal como lo define Google.
 
 candidates[].content.role
 
 string
 
-Valores posibles: `user`, `model`
-
-​
+Posibles valores: `user`, `model`
 
 candidates[].finishReason
 
 string
 
-​
-
 candidates[].safetyRatings
 
 object[]
-
-​
 
 candidates[].safetyRatings[].category
 
 string
 
-Valores posibles: `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_DANGEROUS_CONTENT`
-
-​
+Posibles valores: `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_DANGEROUS_CONTENT`
 
 candidates[].safetyRatings[].probability
 
 string
 
-La probabilidad de que el contenido infrinja la categoría de seguridad especificadaValores posibles: `NEGLIGIBLE`, `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`
-
-​
+La probabilidad de que el contenido viole la categoría de seguridad especificadaPosibles valores: `NEGLIGIBLE`, `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`
 
 createTime
 
 string
 
-Marca de tiempo de cuando se creó la respuesta.
-
-​
+Marca de tiempo de cuándo se creó la respuesta.
 
 modelVersion
 
 string
 
-La versión del modelo usada para generar la respuesta.
-
-​
+La versión del modelo utilizada para generar la respuesta.
 
 promptFeedback
 
 object
 
-​
-
 promptFeedback.blockReason
 
 string
-
-​
 
 promptFeedback.blockReasonMessage
 
 string
 
-​
-
 promptFeedback.safetyRatings
 
 object[]
-
-​
 
 promptFeedback.safetyRatings[].category
 
 string
 
-La categoría de seguridad a la que se aplica esta calificación.Valores posibles: `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_DANGEROUS_CONTENT`
-
-​
+Posibles valores: `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_DANGEROUS_CONTENT`
 
 promptFeedback.safetyRatings[].probability
 
 string
 
-La probabilidad de que el contenido infrinja la categoría de seguridad especificadaValores posibles: `NEGLIGIBLE`, `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`
-
-​
+La probabilidad de que el contenido viole la categoría de seguridad especificadaPosibles valores: `NEGLIGIBLE`, `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`
 
 responseId
 
@@ -881,13 +879,27 @@ string
 
 Identificador único de la respuesta.
 
-​
-
 usageMetadata
 
 object
 
-​
+usageMetadata.cacheTokensDetails
+
+object[]
+
+Solo de salida. Desglose de los tokens de entrada en caché por modalidad.
+
+usageMetadata.cacheTokensDetails[].modality
+
+string
+
+Tipo de modalidad del contenido de entrada o salida.Posibles valores: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
+
+usageMetadata.cacheTokensDetails[].tokenCount
+
+integer
+
+Número de tokens para la modalidad indicada.
 
 usageMetadata.cachedContentTokenCount
 
@@ -895,71 +907,53 @@ integer
 
 Solo salida. Número de tokens en la parte en caché de la entrada (el contenido en caché).
 
-​
-
 usageMetadata.candidatesTokenCount
 
 integer
 
 Número de tokens en la(s) respuesta(s).
 
-​
-
 usageMetadata.candidatesTokensDetails
 
 object[]
 
-Desglose de los tokens de candidatos por modalidad.
-
-​
+Desglose de tokens candidatos por modalidad.
 
 usageMetadata.candidatesTokensDetails[].modality
 
 string
 
-Tipo de modalidad del contenido de entrada o salida.Valores posibles: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
-
-​
+Tipo de modalidad del contenido de entrada o salida.Posibles valores: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
 
 usageMetadata.candidatesTokensDetails[].tokenCount
 
 integer
 
-Número de tokens para la modalidad dada.
-
-​
+Número de tokens para la modalidad indicada.
 
 usageMetadata.promptTokenCount
 
 integer
 
-Número de tokens en la solicitud. Cuando se establece cachedContent, este sigue siendo el tamaño total efectivo del prompt, lo que significa que incluye el número de tokens del contenido en caché.
-
-​
+Número de tokens en la solicitud. Cuando cachedContent está establecido, esto sigue siendo el tamaño total efectivo del prompt, es decir, incluye el número de tokens del contenido en caché.
 
 usageMetadata.promptTokensDetails
 
 object[]
 
-Desglose de los tokens del prompt por modalidad.
-
-​
+Desglose de tokens del prompt por modalidad.
 
 usageMetadata.promptTokensDetails[].modality
 
 string
 
-Tipo de modalidad del contenido de entrada o salida.Valores posibles: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
-
-​
+Tipo de modalidad del contenido de entrada o salida.Posibles valores: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
 
 usageMetadata.promptTokensDetails[].tokenCount
 
 integer
 
-Número de tokens para la modalidad dada.
-
-​
+Número de tokens para la modalidad indicada.
 
 usageMetadata.thoughtsTokenCount
 
@@ -967,15 +961,11 @@ integer
 
 Número de tokens presentes en la salida de pensamientos.
 
-​
-
 usageMetadata.toolUsePromptTokenCount
 
 integer
 
-Número de tokens presentes en el/los prompt(s) de uso de herramientas.
-
-​
+Número de tokens presentes en el o los prompts de uso de herramientas.
 
 usageMetadata.toolUsePromptTokensDetails
 
@@ -983,23 +973,17 @@ object[]
 
 Desglose de los tokens del prompt de uso de herramientas por modalidad.
 
-​
-
 usageMetadata.toolUsePromptTokensDetails[].modality
 
 string
 
-Tipo de modalidad del contenido de entrada o salida.Valores posibles: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
-
-​
+Tipo de modalidad del contenido de entrada o salida.Posibles valores: `MODALITY_UNSPECIFIED`, `TEXT`, `IMAGE`, `VIDEO`, `AUDIO`, `DOCUMENT`
 
 usageMetadata.toolUsePromptTokensDetails[].tokenCount
 
 integer
 
-Número de tokens para la modalidad dada.
-
-​
+Número de tokens para la modalidad indicada.
 
 usageMetadata.totalTokenCount
 
@@ -1007,25 +991,15 @@ integer
 
 Número total de tokens (prompt + candidatos).
 
-​
-
 usageMetadata.trafficType
 
 string
 
-Tipo de tráfico usado para la solicitud (p. ej., PROVISIONED_THROUGHPUT).
+Tipo de tráfico usado para la solicitud (por ejemplo, PROVISIONED_THROUGHPUT).
 
-## 
+## Ejemplos
 
-​
-
-Ejemplos
-
-### 
-
-​
-
-Entrada
+### Entrada
     
     
     {
@@ -1042,11 +1016,7 @@ Entrada
     }
     
 
-### 
-
-​
-
-Salida
+### Salida
     
     
     {
@@ -1073,13 +1043,9 @@ Salida
     }
     
 
-## 
+## Antes de lanzar
 
-​
-
-Antes de lanzar
-
-Los SDK crean una `Idempotency-Key` y la reutilizan para los reintentos automáticos. Para los reintentos manuales, reutiliza la clave original. Router puede mantener la conexión abierta hasta 10 minutos. Cuando una solicitud falla, Router envía un encabezado de respuesta `X-Comfy-Error-Type` que explica el motivo. Un `422` significa que Router rechazó la entrada antes de llamar al proveedor, y un `413` significa que el cuerpo de la solicitud era más grande de lo que Router acepta. Descarga los recursos generados de inmediato, porque [las URL de resultados pueden caducar](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado). Cualquier límite de tamaño mencionado en la descripción de un campo más arriba es el límite propio del proveedor para ese campo, citado de la especificación del proveedor. Router aplica un tope aparte al cuerpo completo de la solicitud, con el que cuentan los medios codificados en base64: consulta [tamaño del cuerpo de la solicitud](https://docs.comfy.org/es/development/comfy-router/limitations#los-cuerpos-de-las-solicitudes-tienen-un-l%C3%ADmite). Esta página documenta un modelo socio al que se llama a través de Comfy Router. El mismo paquete `comfy-sdk` / `@comfyorg/sdk` también incluye un segundo cliente, para ejecutar todo un gráfico de flujo de trabajo de ComfyUI en Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, con `client.workflows`, `client.assets` y `client.jobs`. Consulta [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks).
+Los SDK crean una `Idempotency-Key` y la reutilizan para los reintentos automáticos. Para los reintentos manuales, reutiliza la clave original. Router puede mantener la conexión abierta hasta 10 minutos. Cuando una solicitud falla, Router envía un encabezado de respuesta `X-Comfy-Error-Type` que explica el motivo. Un `422` significa que Router rechazó la entrada antes de llamar al proveedor, y un `413` significa que el cuerpo de la solicitud era más grande de lo que Router acepta. Descarga los recursos generados de inmediato, porque [las URL de resultados pueden caducar](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado). Cualquier límite de tamaño mencionado en la descripción de un campo más arriba es el límite propio del proveedor para ese campo, citado de la especificación del proveedor. Router aplica un tope aparte al cuerpo completo de la solicitud, con el que cuentan los medios codificados en base64: consulta [tamaño del cuerpo de la solicitud](https://docs.comfy.org/es/development/comfy-router/limitations#los-cuerpos-de-las-solicitudes-tienen-un-l%C3%ADmite). Esta página documenta un modelo socio al que se llama a través de Comfy Router. El mismo paquete `comfy-sdk` / `@comfyorg/sdk` también incluye un segundo cliente, para ejecutar todo un gráfico de flujo de trabajo de ComfyUI en Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, con `client.workflows`, `client.assets` y `client.jobs`. Consulta [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks). Para consultar el precio de este modelo y cómo se compara con otros modelos, consulta [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Encabezados
 
@@ -1093,10 +1059,12 @@ Descubrimiento de modelos, errores de validación, reintentos y facturación.
 
 Lo que Router no hace hoy y qué usar en su lugar.
 
+Última modificación el 22 de diciembre de 2026
+
 ¿Esta página le ayudó?
 
 SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/models/google/gemini-3-8-flash/code.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/models/google/gemini-3-8-flash/code)
 
-[Gemini 3.7 Flash](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-3-7-flash/code)[Gemini Nano Banana 2.1](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-nano-banana-2-1/code)
+[Gemini 3.8 Flash TTS](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-3-8-flash-tts/code)[Gemini 4 Argon](https://docs.comfy.org/es/development/comfy-router/models/google/gemini-4-argon/code)
