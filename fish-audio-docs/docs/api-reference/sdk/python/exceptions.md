@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.299775+00:00
+fetched_at: 2026-12-22T15:10:15.144945+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -33,6 +33,7 @@ Back to top
   * WebSocketConnectionError Objects
   * ASRRealtimeError Objects
   * DuplexError Objects
+  * TTSStreamError Objects
   * ValidationError Objects
   * DependencyError Objects
 
@@ -246,6 +247,19 @@ Raised when a Duplex session ends with an error, or a sender cannot send. **Attr
   * `recoverable` \- The error event’s `recoverable`. None without one
   * `close_code` \- WebSocket close code (e.g., 4400, 4408). None if the session ended before a close arrived
   * `session_id` \- From `session.started`. None before it
+
+
+
+## TTSStreamError Objects
+    
+    
+    class TTSStreamError(FishAudioError)
+    
+
+Raised when a text-to-speech stream with timestamps (`tts.stream_with_timestamps()`, `tts.convert_with_timestamps()`) fails after its response headers arrived. Check `kind`, not the message. **Attributes** :
+
+  * `kind` \- Why the stream failed; stable, unlike the message. It is `"server_error"` when the API reported an error inside the stream (an `error` event), `"malformed_event"` when the API sent an event the SDK cannot read, `"incomplete"` when the stream ended in the middle of an event, so the audio is incomplete, and `"closed"` when `collect()` cannot return the whole result, because the stream was closed before its end.
+  * `trace_id` \- The `x-fish-trace-id` of the stream’s response, or None
 
 
 

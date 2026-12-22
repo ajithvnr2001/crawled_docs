@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:50.357900+00:00
+fetched_at: 2026-12-22T15:10:15.398890+00:00
 ---
 
 # Core - Fish Audio
@@ -1030,7 +1030,8 @@ Stop the stream and release the underlying connection. Safe to call more than on
 
 Read the whole stream and return the complete audio with its timings. Call this instead of iterating, not after it. Events that were already yielded are not kept, so the complete audio can no longer be returned once iteration has started; in that case use the audio you received and read `segments` when the stream ends. **Returns** : TTSTimestampResult with the complete audio and final timings. When the API has no timings for the text, `segments` is empty and `duration` is None; the audio is still complete. **Raises** :
 
-  * `RuntimeError` \- If iteration has already started
+  * `RuntimeError` \- If iteration has already started, also when the stream was closed after that (as before)
+  * `TTSStreamError` \- `kind` “closed” if the stream was closed (`close()`, or leaving its `with` block) before it was read; “server_error”, “malformed_event” or “incomplete” if the stream fails while it is read. The audio read so far is dropped.
 
 
 
@@ -1100,7 +1101,8 @@ Stop the stream and release the underlying connection. Safe to call more than on
 
 Read the whole stream and return the complete audio with its timings. Call this instead of iterating, not after it. Events that were already yielded are not kept, so the complete audio can no longer be returned once iteration has started; in that case use the audio you received and read `segments` when the stream ends. **Returns** : TTSTimestampResult with the complete audio and final timings. When the API has no timings for the text, `segments` is empty and `duration` is None; the audio is still complete. **Raises** :
 
-  * `RuntimeError` \- If iteration has already started
+  * `RuntimeError` \- If iteration has already started, also when the stream was closed after that (as before)
+  * `TTSStreamError` \- `kind` “closed” if the stream was closed (`aclose()`, or leaving its `async with` block) before it was read; “server_error”, “malformed_event” or “incomplete” if the stream fails while it is read. The audio read so far is dropped.
 
 
 

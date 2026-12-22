@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:53.274208+00:00
+fetched_at: 2026-12-22T15:10:18.473562+00:00
 ---
 
 # Resources - Fish Audio
@@ -6520,10 +6520,11 @@ Add conversation context, typically each line your agent speaks.
     def configure(*,
                   turn_detection: Optional[ASRTurnDetection] = None,
                   results: Optional[ASRResults] = None,
-                  terms: Optional[list[str]] = None) -> None
+                  terms: Optional[list[str]] = None,
+                  language_hints: Optional[list[str]] = None) -> None
     
 
-Change settings during the session. The server answers with a configured event. `results.verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected.
+Change settings during the session. The server answers with a configured event. `language_hints` (`transcribe-stream-2` only) sets the language you expect from now on, such as `["en"]`; `[]` clears it. It applies to turns that open after the configured event, whose config shows the hint in effect (“ja-JP” comes back as “ja”). An invalid hint gets ok False, and the previous hint stays. `results.verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected.
 
 #### keepalive
     
@@ -6585,10 +6586,11 @@ Add conversation context, typically each line your agent speaks.
     async def configure(*,
                         turn_detection: Optional[ASRTurnDetection] = None,
                         results: Optional[ASRResults] = None,
-                        terms: Optional[list[str]] = None) -> None
+                        terms: Optional[list[str]] = None,
+                        language_hints: Optional[list[str]] = None) -> None
     
 
-Change settings during the session. The server answers with a configured event. `results.verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected.
+Change settings during the session. The server answers with a configured event. `language_hints` (`transcribe-stream-2` only) sets the language you expect from now on, such as `["en"]`; `[]` clears it. It applies to turns that open after the configured event, whose config shows the hint in effect (“ja-JP” comes back as “ja”). An invalid hint gets ok False, and the previous hint stays. `results.verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected.
 
 #### keepalive
     
@@ -6745,9 +6747,9 @@ Stream text-to-speech audio together with word-level timestamps. Each event carr
 
 **Returns** : TTSTimestampStream that yields TTSTimestampEvent objects **Raises** :
 
-  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402). Raised by this call, before the stream is returned.
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402), or a 2xx that is not `text/event-stream` (`APIError` itself; its body is not read). Raised by this call, before the stream is returned.
   * `APIConnectionError` \- The connection failed or timed out (`APITimeoutError`) before the answer, raised by this call; or it broke or timed out between chunks, raised while you iterate the stream or call `collect()`. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.” Audio you read before a break is yours; `collect()` raises and drops it.
-  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read; raised while you iterate the stream or call `collect()`, with the trace id.
+  * `TTSStreamError` \- The server reported an error inside the stream (`kind` “server_error”), sent an event the SDK cannot read (“malformed_event”), or the stream ended in the middle of an event (“incomplete”: the audio is incomplete); raised while you iterate the stream or call `collect()`, after the audio that arrived before it, with the trace id. A cut between two complete events cannot be detected: the API sends no final event.
 
 **Example** :
     
@@ -6798,9 +6800,9 @@ Convert text to speech and return the audio with word-level timestamps. This is 
 
 **Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Raises** :
 
-  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402).
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402), or a 2xx that is not `text/event-stream` (`APIError` itself; its body is not read).
   * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
-  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read, with the trace id.
+  * `TTSStreamError` \- The server reported an error inside the stream (`kind` “server_error”), sent an event the SDK cannot read (“malformed_event”), or the stream ended in the middle of an event (“incomplete”: the audio is incomplete), with the trace id. The audio received before it is dropped; to keep it, use stream_with_timestamps() and keep what it yielded.
 
 **Example** :
     
@@ -7068,9 +7070,9 @@ Stream text-to-speech audio together with word-level timestamps (async). Each ev
 
 **Returns** : AsyncTTSTimestampStream that yields TTSTimestampEvent objects **Raises** :
 
-  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402). Raised by this call, before the stream is returned.
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402), or a 2xx that is not `text/event-stream` (`APIError` itself; its body is not read). Raised by this call, before the stream is returned.
   * `APIConnectionError` \- The connection failed or timed out (`APITimeoutError`) before the answer, raised by this call; or it broke or timed out between chunks, raised while you iterate the stream or call `collect()`. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.” Audio you read before a break is yours; `collect()` raises and drops it.
-  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read; raised while you iterate the stream or call `collect()`, with the trace id.
+  * `TTSStreamError` \- The server reported an error inside the stream (`kind` “server_error”), sent an event the SDK cannot read (“malformed_event”), or the stream ended in the middle of an event (“incomplete”: the audio is incomplete); raised while you iterate the stream or call `collect()`, after the audio that arrived before it, with the trace id. A cut between two complete events cannot be detected: the API sends no final event.
 
 **Example** :
     
@@ -7122,9 +7124,9 @@ Convert text to speech and return the audio with word-level timestamps (async). 
 
 **Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Raises** :
 
-  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402).
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402), or a 2xx that is not `text/event-stream` (`APIError` itself; its body is not read).
   * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
-  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read, with the trace id.
+  * `TTSStreamError` \- The server reported an error inside the stream (`kind` “server_error”), sent an event the SDK cannot read (“malformed_event”), or the stream ended in the middle of an event (“incomplete”: the audio is incomplete), with the trace id. The audio received before it is dropped; to keep it, use stream_with_timestamps() and keep what it yielded.
 
 **Example** :
     

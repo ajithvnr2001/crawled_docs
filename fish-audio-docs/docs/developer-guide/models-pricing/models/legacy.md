@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/legacy/
 title: Legacy Models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.172403+00:00
+fetched_at: 2026-12-22T15:10:13.096490+00:00
 ---
 
 # Legacy Models - Fish Audio
@@ -67,7 +67,7 @@ These models are still served. For new projects, we recommend [S3 Pro](https://d
   * 80+ languages
   * 100ms time-to-first-audio
   * Full SGLang-based serving stack
-  * Open-source
+  * Open weights under the [Fish Audio Research License](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md): commercial use of the weights needs a separate written license
 
 
 

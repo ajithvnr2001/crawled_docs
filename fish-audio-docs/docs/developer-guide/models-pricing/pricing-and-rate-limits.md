@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:57.066766+00:00
+fetched_at: 2026-12-22T15:10:13.602242+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -41,7 +41,7 @@ Copy pageCopy page
 
 ## API Pricing
 
-The Fish Audio API bills by actual usage. You can pay as you go with no monthly minimum, or subscribe to a monthly plan for a higher concurrency limit. A plan’s monthly fee becomes subscription credit of the same amount, which is used before your API credit and stays valid for its billing period and the next two. Fish.audio app credits (Plus or Pro) pay for creative tools, not API requests.
+The Fish Audio API bills by actual usage. You can pay as you go with no monthly minimum, or subscribe to a monthly plan for a higher concurrency limit. A plan’s monthly fee becomes subscription credit of the same amount, which is used before your API credit and stays valid for its billing period and the next two. Fish.audio app credits (Plus or Pro) pay for creative tools, not API requests. Under the [Terms of Use](https://fish.audio/terms/), you can use the paid API commercially, subject to the Terms and to the rights in the voices and content you use.
 
 ### Text-to-Speech (TTS) Models
 

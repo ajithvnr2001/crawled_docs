@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:52.103990+00:00
+fetched_at: 2026-12-22T15:10:15.040766+00:00
 ---
 
 # Types - Fish Audio
@@ -5822,6 +5822,7 @@ Change settings during the session. Answered by a configured event. **Attributes
   * `turn_detection` \- Turn detection changes; omitted fields keep their values
   * `results` \- Result changes; omitted fields keep their values. `verbatim` is set when the session starts: changing it here has no effect on the output and may be rejected
   * `context` \- Only `terms` is accepted here; it replaces the list of terms
+  * `language_hints` \- `transcribe-stream-2` only. The language you expect from now on, such as `["en"]`; `[]` clears the hint and returns to automatic detection, None keeps the current hint. It applies to turns that open after the configured event. An invalid hint is a configured event whose ok is False, and the previous hint stays. The configured event’s config shows the hint in effect (“ja-JP” comes back as “ja”)
 
 
 

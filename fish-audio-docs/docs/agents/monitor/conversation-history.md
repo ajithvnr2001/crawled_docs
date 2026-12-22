@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.676785+00:00
+fetched_at: 2026-12-22T15:10:15.960570+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -30,6 +30,7 @@ Back to top
     * After the transfer
     * Correlate with live events
   * Download recordings
+  * Set data retention over the API
   * Access semantics
   * Going further
 
@@ -508,6 +509,147 @@ API (curl)
     
 
 Signed URLs are short-lived: store the `session_id` and request fresh URLs when you need the audio. For the same reason, recordings are not embedded in the session detail response. Neither the list nor the session detail says whether a session has a recording. Ask the recording endpoint: it answers with the status and URLs of each track, and `404` when the session has none.
+
+## Set data retention over the API
+
+Each agent has its own data retention: how long its session content (transcripts, recordings, post-call analysis and caller details) is kept. Call duration and billing records are always kept. [Get Data Retention](https://docs.fish.audio/api-reference/endpoint/agent/get-agent-data-retention) reads it, and [Update Data Retention](https://docs.fish.audio/api-reference/endpoint/agent/update-agent-data-retention) sets it, in whole hours.
+
+`hours`| Session content is  
+---|---  
+`null`| Kept as the team default says (`policy.default_hours`)  
+`0`| Deleted right after each call, once post-call processing finishes  
+`1` or more| Kept for that many hours  
+  
+Read the current value and the team’s bounds first:
+
+API (curl)
+
+Python
+
+JavaScript
+
+Go
+    
+    
+    curl "https://api.fish.audio/v1/agent/agents/YOUR_AGENT_ID/data-retention" \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    retention = client.agents.data_retention.get("YOUR_AGENT_ID")
+    print(retention.hours, retention.effective_hours)
+    print(retention.policy.min_hours, retention.policy.max_hours)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    const { agents } = new FishAudioClient(); // reads FISH_API_KEY
+    
+    const retention = await agents.dataRetention.get("YOUR_AGENT_ID");
+    console.log(retention.hours, retention.effective_hours);
+    console.log(retention.policy.min_hours, retention.policy.max_hours);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	ctx := context.Background()
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    
+    	retention, err := client.Agents.DataRetention.Get(ctx, "YOUR_AGENT_ID")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(retention.Hours, retention.EffectiveHours)
+    	fmt.Println(retention.Policy.MinHours, retention.Policy.MaxHours)
+    }
+    
+
+  * **`effective_hours`** is what new sessions get once the team policy is applied. `null` means content is kept with no end date.
+  * **Bounds.** A value outside `policy.min_hours` to `policy.max_hours` returns `422`.
+
+
+
+A shorter period also applies to the agent’s existing sessions whose content isn’t deleted yet; `rescheduled_sessions` counts them. This can’t be undone. A longer period applies to new sessions only.
+
+Then set it:
+
+API (curl)
+
+Python
+
+JavaScript
+
+Go
+    
+    
+    curl --request PUT "https://api.fish.audio/v1/agent/agents/YOUR_AGENT_ID/data-retention" \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{"hours": 720}'
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    result = client.agents.data_retention.update("YOUR_AGENT_ID", hours=720)
+    print(result.effective_hours, result.rescheduled_sessions)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    const { agents } = new FishAudioClient(); // reads FISH_API_KEY
+    
+    const result = await agents.dataRetention.update("YOUR_AGENT_ID", { hours: 720 });
+    console.log(result.effective_hours, result.rescheduled_sessions);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	ctx := context.Background()
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    
+    	result, err := client.Agents.DataRetention.Update(ctx, "YOUR_AGENT_ID", &fishaudio.AgentDataRetentionUpdatePayload{
+    		Hours: fishaudio.Value(720),
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(result.EffectiveHours, result.RescheduledSessions)
+    }
+    
+
+  * **Not versioned.** A change applies to new sessions at once. Publishing or rolling back the agent doesn’t change it.
+  * **Who can change it.** Reading needs a key with the `agents:read` scope or a classic key. Updating needs a key with `agents:write` or a classic key, and the key’s creator must currently be an active owner or admin of the team: otherwise the call returns `403`. A missing or invalid key returns `401`.
+
+
 
 ## Access semantics
 

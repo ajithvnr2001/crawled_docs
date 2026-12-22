@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/outbound-calls/
 title: Outbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:23.237043+00:00
+fetched_at: 2026-12-22T15:10:13.719491+00:00
 ---
 
 # Outbound Calls with Voice Agents - Fish Audio
@@ -129,7 +129,7 @@ A number you dial may be answered by an automated phone menu. With **Press keys*
 
 Ringing is never billed; metering starts when the callee answers. A call that is never answered is not billed and not analyzed. You learn how the dial ended in either of two ways:
 
-  * **Push** : subscribe to the [`phone_call.dial_finished` webhook](https://docs.fish.audio/agents/monitor/webhooks). It fires exactly once per outbound call, whether or not anyone picked up, before `call.ended`.
+  * **Push** : subscribe to the [`phone_call.dial_finished` webhook](https://docs.fish.audio/agents/monitor/webhooks). It fires when the dial resolves, whether or not anyone picked up. Like any webhook, it can arrive more than once, or after `call.ended`; see [Delivery semantics](https://docs.fish.audio/agents/monitor/webhooks#delivery-semantics).
   * **Poll** : read `GET /v1/agent/sessions/{session_id}` until `dial_status` is set.
 
 
@@ -189,7 +189,7 @@ Calls from purchased numbers can reach fixed-line and mobile numbers in the US, 
 
 ## Errors
 
-Unlike most [Agents API errors](https://docs.fish.audio/api-reference/agent-errors), phone-call errors carry a machine-readable `reason` alongside the `message`:
+Unlike most [Agents API errors](https://docs.fish.audio/api-reference/agent-errors), most refusals of a phone call carry a machine-readable `reason` alongside the `message`:
     
     
     {
@@ -214,7 +214,7 @@ Status| Reason| Cause
 `429`| `concurrency_limit_exceeded`| Every [line](https://docs.fish.audio/agents/pricing#concurrent-calls) of your team is in use. Retry after `retry_after`.  
 `429`| `cps_limit_exceeded`| New calls are being started faster than your team’s [dial rate](https://docs.fish.audio/agents/pricing#outbound-dial-rate). Retry after `retry_after`.  
   
-`502` follows the [general guidance](https://docs.fish.audio/api-reference/agent-errors#5xx): retrying is safe, especially with an `Idempotency-Key`.
+After a `502` the call may already be dialing: retry only with the same `Idempotency-Key`, as in Retry safely.
 
 ## Going further
 
