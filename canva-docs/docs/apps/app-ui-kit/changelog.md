@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/app-ui-kit/changelog/
 title: Changelog - App UI Kit reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T12:06:24.619538+00:00
+fetched_at: 2026-12-22T17:17:44.587059+00:00
 ---
 
 # Changelog - App UI Kit reference - Canva Developers SDK Documentation
@@ -30,6 +30,34 @@ UI Patterns
 The latest changes to the App UI Kit.
 
 Copy page
+
+## 5.17.0 - 2026-12-21
+
+### Changed
+
+  * Responsive breakpoints and adaptive theming no longer fall back to the deprecated `addListener` and `removeListener` methods, which only Safari 13 and older needed.
+  * `Flyout`, `FlyoutMenu` and `Select` now defer rendering and measuring their popup until it opens, reducing layout work while closed.
+
+
+
+### Added
+
+  * The `Button` component now supports `disclosure`, `ariaHasPopup`, `ariaControls` and `id` props, so a button that opens a `Flyout` or a custom `FlyoutMenu` can tell screen readers whether its content is expanded. With `disclosure`, the `pressed` prop sets `aria-expanded`.
+  * Form controls now accept `ariaLabel`, `ariaLabelledBy` and `ariaDescribedBy` props, so they can be given an accessible name and description, and `FormField` now passes its label and description IDs to its `control`.
+
+
+
+### Fixed
+
+  * The `FileInput` dropzone overlay now lists accepted file types using the locale's list formatting instead of always separating them with commas.
+  * Fixed `Flyout` snapping back open, instead of closing, when quickly dragged down in its mobile sheet view.
+  * Pressing Escape closes a `Flyout` in its mobile sheet view again. Pressing Escape in an open `Select` now closes only the `Select`, not a surrounding `Flyout`.
+  * Fixed hidden `Placeholder` visuals staying mounted and animating in the background.
+  * Fixed focused content in a `Flyout` scrolling behind its header or footer, such as when tabbing.
+  * Fixed the expanded clickable area of small `Button` components and `TabList` scroll buttons being shifted to the left in right-to-left layouts.
+  * Fixed the `Checkbox` prop types rejecting a checkbox without a `label`. A checkbox named with `ariaLabel` or `ariaLabelledBy` now type-checks, though `description` still requires a `label`.
+
+
 
 ## 5.16.2 - 2026-12-02
 
