@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/mcp-apps/
 title: MCP Apps
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:27.775225+00:00
+fetched_at: 2026-12-22T10:00:24.908539+00:00
 ---
 
 # MCP Apps

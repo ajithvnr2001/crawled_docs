@@ -2,85 +2,49 @@
 url: https://docs.copilotkit.ai/teams/connect/
 title: Connect and run your agent in Microsoft Teams
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T11:41:05.209273+00:00
+fetched_at: 2026-12-22T10:00:57.607797+00:00
 ---
 
 # Connect and run your agent in Microsoft Teams
 
 > Source: https://docs.copilotkit.ai/teams/connect/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelTeamsAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/teams)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/teams/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/teams/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/teams/tools)[Identity and Memory](https://docs.copilotkit.ai/teams/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/teams/rich-messages)[Posting JSX as images](https://docs.copilotkit.ai/teams/posting-jsx-as-images)[Render and carousel](https://docs.copilotkit.ai/teams/render-and-carousel)[Interactive messages and approvals](https://docs.copilotkit.ai/teams/interactive)[Commands and reactions](https://docs.copilotkit.ai/teams/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/teams/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/teams/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/teams/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/teams/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/teams/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Connect and run your agent
-
-Getting Started
-
 # Connect and run your agent in Microsoft Teams
 
 Run any supported agent framework in Teams through a cloud-hosted Intelligence connection.
 
-In this guide, you will connect an AG-UI agent to a managed Microsoft Teams bot, start a long-running Channels SDK listener, and verify a real Microsoft Teams message. CopilotKit Intelligence owns the public messaging endpoint and Teams credentials; your process owns the agent and application logic.
+Copy MarkdownOpen
 
-The bot is created in your own Microsoft tenant and belongs to you. Setup registers it in Teams Developer Portal — no Azure subscription and no Azure Bot resource are involved.
+Run your agent as a Microsoft Teams bot. CopilotKit Intelligence owns the messaging endpoint and the Teams credentials, and your process owns the agent and the application logic.
+
+The bot is created in your own Microsoft tenant and belongs to you. Setup registers it in Teams Developer Portal. No Azure subscription and no Azure Bot resource are involved. If you approve bots for your tenant, see What kind of bot this is.
 
 New to the product? Start with the [Channels overview](https://docs.copilotkit.ai/teams) to understand how the SDK, Runtime, Intelligence, and provider connection fit together.
 
 Before you continue, [configure the Channel in Intelligence](https://docs.copilotkit.ai/teams/intelligence). You should have `CHANNEL_CODE` and `CPK_INTELLIGENCE_API_KEY`.
 
-## Start with your coding agent#
+## Start with your coding agentCopy Anchor Link
 
-Use this prompt to connect your agent to Microsoft Teams, start the Channels SDK listener, and verify a real channel message. You can also follow the manual steps below.
+Use this prompt to connect your agent to Microsoft Teams, start the runner, and verify a real channel message. You can also follow the manual steps below.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
-## What kind of bot this is#
-
-Microsoft supports more than one kind of bot identity. Setup creates a **Teams-managed** bot: Teams Developer Portal owns the registration, and its app ID and client secrets live there under **Tools → Bot management** , in your directory, rotatable by your own admins. It is registered single-tenant, so it is scoped to your organization. Nothing is created in your Azure account and nothing is billable. If you stop using CopilotKit the registration stays in your Developer Portal; removing it is yours to do.
-
-The alternative Microsoft offers is an **Azure Bot** — a billable Azure Bot Service resource in your own subscription, needing a subscription, resource group, and region. Microsoft's Teams CLI recognizes only these two kinds; a self-managed Microsoft Entra app registration that you create and manage yourself is not something it can produce or consume.
-
-Treat the choice as permanent. Microsoft provides a one-way `teams app bot migrate` to Azure that replaces the existing registration, with nothing to migrate back. CopilotKit itself is indifferent to which kind you point a Channel at — Intelligence performs an ordinary client-credentials grant with the app ID, tenant ID, and secret — but the app ID is embedded in the app package as the bot ID, so changing identity means generating a fresh package, uploading it, and re-installing.
-
-## Before you start#
+## Before you startCopy Anchor Link
 
   * Node.js 22 or later; the managed launcher requires the global `WebSocket` available in Node.js 22+
   * A long-running Node host or container; serverless request handlers cannot own the persistent gateway connection
 
 
 
-## Build and run your Channel#
+## Build and run your ChannelCopy Anchor Link
 
-### Create the runner#
+### Create the runnerCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     mkdir my-teams-channel
@@ -91,16 +55,22 @@ Terminal
 Use this tested package combination. Keep exact versions in your lockfile and verify compatibility before changing either package.
 
 Terminal
+
+Copy Text
     
     
     npm install --save-exact @copilotkit/channels@0.11.0 @copilotkit/runtime@1.73.3
 
 Terminal
+
+Copy Text
     
     
     npm install -D tsx typescript @types/node
 
 tsconfig.json
+
+Copy Text
     
     
     {
@@ -116,34 +86,19 @@ tsconfig.json
       "include": ["*.ts", "*.tsx"]
     }
 
-### Connect your agent backend#
+### Connect your agent backendCopy Anchor Link
 
 The selector's **Agent backend** controls the setup below. It must export a fresh `makeAgent(threadId)` result for each Teams conversation.
 
-The Built-in Agent runs in the same Node.js process as Channels, so it does not need an `AGENT_URL` or a second server. Follow the [Built-in Agent quickstart](https://docs.copilotkit.ai/quickstart) to configure your model provider, then use the Runtime package already installed by the Channels runner.
+### Declare the managed Teams ChannelCopy Anchor Link
 
-Create a new agent for each channel thread:
-
-agent.ts
-    
-    
-    import { BuiltInAgent } from "@copilotkit/runtime/v2";
-    
-    export function makeAgent(threadId: string) {
-      const agent = new BuiltInAgent({
-        model: "openai:gpt-6-luna",
-      });
-      agent.threadId = threadId;
-      return agent;
-    }
-
-### Declare the managed Teams Channel#
-
-Create the listener below. Replace `support-teams` with the exact Code shown in Intelligence.
+Create the runner below. Replace `support-teams` with the exact Code shown in Intelligence.
 
 Set `agent: makeAgent` on the Channel because this handler calls `thread.runAgent()`. Channels do not inherit `runtime.agents`. A Channel whose handlers reply directly without `runAgent()` can omit `agent`.
 
 channel.ts
+
+Copy Text
     
     
     import { createServer } from "node:http";
@@ -169,14 +124,6 @@ channel.ts
     
     channel.onMessage(async ({ thread, message }) => {
       await thread.runAgent({
-        prompt: message.contentParts?.length
-          ? [
-              ...(message.text
-                ? [{ type: "text" as const, text: message.text }]
-                : []),
-              ...message.contentParts,
-            ]
-          : message.text,
         context: [
           { description: "Originating platform", value: message.platform },
         ],
@@ -231,13 +178,15 @@ channel.ts
       console.log(`Teams Channel online; lifecycle server listening on :${port}`);
     });
 
-Creating the Node listener starts the Channel: it owns its own process lifetime, so a declared Channel connects because it was declared. `ready()` is therefore optional and purely await-and-observe — it resolves once activation settles and rejects with the activation failure. Because it can settle with setup still required, inspect `status()` before reporting the Channel online. Skip `ready()` and activation failures land in your logs instead.
+Calling `createCopilotNodeListener` starts the Channel. `ready()` is optional. It waits until the start settles and throws if it fails. `ready()` can settle while setup is still incomplete, so check `status()` before you report the Channel online. Without `ready()`, start failures appear in your logs.
 
 The runner does not expose a Teams webhook. Teams delivers to the Intelligence messaging endpoint, which setup registered on the bot for you.
 
-### Configure secrets and start#
+### Configure secrets and startCopy Anchor Link
 
 .env
+
+Copy Text
     
     
     CPK_INTELLIGENCE_API_KEY=<project-api-key>
@@ -249,81 +198,95 @@ The runner does not expose a Teams webhook. Teams delivers to the Intelligence m
     # INTELLIGENCE_API_URL=https://intelligence.example.com
     # INTELLIGENCE_GATEWAY_WS_URL=wss://realtime.intelligence.example.com
 
-The lifecycle server uses port `3001` so it can run alongside a web app on port `3000`. If `3001` is already in use, set `PORT` to another free port.
+The runner uses port `3001` so it can run alongside a web app on port `3000`. If `3001` is already in use, set `PORT` to another free port.
 
-#### Where these values come from
+#### Where these values come fromCopy Anchor Link
 
-Three variables matter here, and you supply only one:
+Three variables matter here:
 
   * `OPENAI_API_KEY`, or the key for whichever model provider your agent uses. This one is yours to create and paste.
-  * `CPK_INTELLIGENCE_API_KEY` is written for you by `copilotkit project select`, which provisions the project and its key.
-  * `CHANNEL_CODE` is written for you by the onboarding run once it has declared the Channel; the run knows the Code it just created.
+  * `CPK_INTELLIGENCE_API_KEY`: `npx copilotkit@latest project select` writes it to `.env` and provisions the project and its key.
+  * `CHANNEL_CODE`: the Code shown on the Channel in Intelligence.
 
 
 
-So both Intelligence values land in the environment file your app loads and you never copy either one by hand. Setting them yourself still works: see [configure the runtime handoff](https://docs.copilotkit.ai/teams/intelligence#configure-the-runtime-handoff) for where each value appears in Intelligence.
+If you started with the coding-agent prompt above, the onboarding run writes both Intelligence values for you. To set them yourself, see [configure the runtime handoff](https://docs.copilotkit.ai/teams/intelligence#configure-the-runtime-handoff) for where each value appears in Intelligence.
 
 Cloud-hosted Intelligence supplies both default base URLs. For a self-hosted or non-production deployment, override both together. The REST and realtime planes use separate hosts, so do not derive the WebSocket URL from the API URL. Pass each as a bare base URL without `/api`, `/socket`, `/runner`, or `/client`. Create the project-scoped runtime key from **API Keys** in the Intelligence project sidebar.
 
 Start the selected agent backend, then run:
 
 Terminal
+
+Copy Text
     
     
     node --env-file=.env --import tsx channel.ts
 
 Intelligence should report **Online**.
 
-#### Know the healthy state
-
-Starting the process is what connects the Channel, so it should become **Online** on its own; the `await channels.ready(...)` in this guide only waits for that to settle.
+#### Know the healthy stateCopy Anchor Link
 
 Status| What to check  
 ---|---  
 **Disabled**|  Enable the Channel before expecting delivery.  
 **Setup incomplete**|  Finish the selected provider's required setup fields before starting the runtime.  
 **Setup failed**|  Reopen platform setup and correct the rejected credentials or configuration.  
-**Waiting for runtime**|  Start the process — creating the listener connects the Channel — and match its Code and provider to this Channel.  
+**Waiting for runtime**|  Start the process, and match its Code and provider to this Channel.  
 **Conflict**|  Compare every replica's complete Channel declaration set. Identical replicas should elect one active owner and connected standbys; different but overlapping sets are unsafe.  
-**Offline**|  Check the listener process, network, and Intelligence gateway connection.  
+**Offline**|  Check the runner process, network, and Intelligence gateway connection.  
 **Delivery failing**|  Check platform credentials, app permissions, and the provider response.  
 **Online**|  The runtime is connected; send a real provider message to verify the full path.  
   
-### Verify a real Teams message#
+### Verify a real Teams messageCopy Anchor Link
 
 Open the app in Teams, add it to a chat or team, then send:
 
 Microsoft Teams
+
+Copy Text
     
     
     Summarize the decisions in this conversation.
 
 In a team channel, mention the bot. A message that does not mention it is ambient, and an ambient message only reaches your agent once a thread has been subscribed to.
 
-A real response validates the bot registration, Intelligence messaging endpoint, managed credentials, gateway listener, agent, and Adaptive Card reply path.
+A real response validates the bot registration, Intelligence messaging endpoint, managed credentials, the runner, the agent, and the Adaptive Card reply path.
 
-## Troubleshooting#
+## TroubleshootingCopy Anchor Link
 
-The Channel stays at Waiting for runtime
+### The Channel stays at Waiting for runtime
 
 Confirm the Code matches `CHANNEL_CODE` and the API key belongs to the same Intelligence project. Provider routing comes from the Teams connection attached in Intelligence, not from a `createChannel` option.
 
-Teams cannot reach the bot
+### Teams cannot reach the bot
 
-In Teams Developer Portal, open **Tools → Bot management** , select the bot, and compare its endpoint address with the messaging endpoint shown in Intelligence. They must match exactly, including no leading or trailing space — Developer Portal rejects a padded value and reports it as a save failure, which reads like a portal fault rather than a bad value. A bot with the wrong endpoint completes setup and then never receives anything.
+In Teams Developer Portal, open **Tools → Bot management** , select the bot, and compare its endpoint address with the messaging endpoint shown in Intelligence. They must match exactly, including no leading or trailing space. Developer Portal rejects a padded value and reports it as a save failure, which reads like a portal fault rather than a bad value. A bot with the wrong endpoint completes setup and then never receives anything.
 
 This is not your runner's `PORT`. The runner takes no inbound provider traffic at all.
 
-The app package is rejected
+### The app package is rejected
 
-Upload the complete zip that setup produced; do not unzip it and upload only `manifest.json`. If the app is already in the team and you are re-adding it to change permissions, remove it first — Teams settles app permissions only while the app is being added.
+Upload the complete zip that setup produced; do not unzip it and upload only `manifest.json`. If the app is already in the team and you are re-adding it to change permissions, remove it first, because Teams settles app permissions only while the app is being added.
 
-Startup settles but does not become Online
+### Startup settles but does not become Online
 
 Inspect `channels.status()` after the guard in the runner. Finish any **Setup incomplete** state in Intelligence. If Intelligence reports **Conflict** , compare the complete Channel declaration set on every replica; identical replicas should elect an active owner and standbys.
 
+## What kind of bot this isCopy Anchor Link
+
+This section is for the Microsoft 365 admin who approves the bot. You do not need it to run the Channel.
+
+Microsoft supports more than one kind of bot identity. Setup creates a **Teams-managed** bot: Teams Developer Portal owns the registration, and its app ID and client secrets live there under **Tools → Bot management** , in your directory, rotatable by your own admins. It is registered single-tenant, so it is scoped to your organization. Nothing is created in your Azure account and nothing is billable. If you stop using CopilotKit the registration stays in your Developer Portal; removing it is yours to do.
+
+The alternative Microsoft offers is an **Azure Bot** : a billable Azure Bot Service resource in your own subscription, needing a subscription, resource group, and region. Microsoft's Teams CLI recognizes only these two kinds; a self-managed Microsoft Entra app registration that you create and manage yourself is not something it can produce or consume.
+
+Treat the choice as permanent. Microsoft provides a one-way `teams app bot migrate` to Azure that replaces the existing registration, with nothing to migrate back. CopilotKit itself is indifferent to which kind you point a Channel at (Intelligence performs an ordinary client-credentials grant with the app ID, tenant ID, and secret), but the app ID is embedded in the app package as the bot ID, so changing identity means generating a fresh package, uploading it, and re-installing.
+
 Next, [map application users and choose Memory grants](https://docs.copilotkit.ai/teams/identity-and-memory), add [tools and context](https://docs.copilotkit.ai/teams/tools), or build [interactive approvals](https://docs.copilotkit.ai/teams/interactive).
 
-### On this page
+How is this guide?
 
-Start with your coding agentWhat kind of bot this isBefore you startBuild and run your ChannelTroubleshooting
+GoodBad
+
+[Previous PageConfigure the Channel in Intelligence](https://docs.copilotkit.ai/teams/intelligence)[Next PageTools and context](https://docs.copilotkit.ai/teams/tools)

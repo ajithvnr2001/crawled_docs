@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/langgraph-python/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:54.714794+00:00
+fetched_at: 2026-12-22T10:00:58.272166+00:00
 ---
 
 # State Rendering

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/vue/headless-threads/
 title: Headless Threads
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:56.667437+00:00
+fetched_at: 2026-12-22T10:00:56.534135+00:00
 ---
 
 # Headless Threads

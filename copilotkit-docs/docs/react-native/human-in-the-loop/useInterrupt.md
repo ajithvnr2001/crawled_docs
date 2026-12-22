@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/human-in-the-loop/useInterrupt/
 title: Pausing the Agent for Input
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:54.765751+00:00
+fetched_at: 2026-12-22T10:00:58.316319+00:00
 ---
 
 # Pausing the Agent for Input

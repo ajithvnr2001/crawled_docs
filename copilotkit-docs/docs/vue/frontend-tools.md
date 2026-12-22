@@ -2,114 +2,26 @@
 url: https://docs.copilotkit.ai/vue/frontend-tools/
 title: Frontend Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:06.882499+00:00
+fetched_at: 2026-12-22T10:00:57.129284+00:00
 ---
 
 # Frontend Tools
 
 > Source: https://docs.copilotkit.ai/vue/frontend-tools/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Frontend-tools
-
-Basics
-
 # Frontend Tools
 
 Let your agent interact with and update your application's UI.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## What is this?Copy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+A frontend tool is a function that you register in the browser. Your agent can call it, and the function runs in the user's browser. Because the handler runs in the browser, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update Vue state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
 
-## What is this?#
+This page covers the "agent drives the UI" shape of frontend tools. To render a component for a tool call, see [Components as Tools](https://docs.copilotkit.ai/vue/generative-ui/tool-based). To ask the user before a tool runs, see [Human in the Loop](https://docs.copilotkit.ai/vue/human-in-the-loop).
 
-Frontend tools let your agent define and invoke client-side functions that run entirely in the user's browser. Because the handler executes on the frontend, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update Vue state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
-
-This page covers the "agent drives the UI" shape of frontend tools. The same primitive also powers Generative UI and Human-in-the-loop; see those pages for interaction patterns.
-
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use frontend tools when your agent needs to:
 
@@ -118,15 +30,16 @@ Use frontend tools when your agent needs to:
   * Trigger UI updates, animations, or transitions
   * Show alerts, toasts, or notifications
   * Interact with third-party frontend libraries
-  * Perform anything that requires the user's immediate browser context
 
 
 
-## How it works in code#
+## How it works in codeCopy Anchor Link
 
 Register a frontend tool with `useFrontendTool`. Give it a name, a Zod schema for parameters, and a handler. The agent can then call it like any other tool and your frontend runs it in the browser.
 
 src/components/DashboardAgent.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -159,9 +72,11 @@ src/components/DashboardAgent.vue
 
 The handler receives the parsed, type-safe parameters and can do anything the browser can: update state, call an API, or touch the DOM. Its return value is sent back to the agent as the tool result so the model can reason about what happened.
 
-The second argument is an array of Vue watch sources. Include refs or getters read by the registration so the handler sees current values.
+The second argument is an optional array of Vue watch sources. When one changes, CopilotKit registers the tool again. The handler reads refs when it runs, so it always sees current values.
 
 src/App.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -175,12 +90,25 @@ src/App.vue
       </CopilotKitProvider>
     </template>
 
-Your agent discovers the name, description, and parameter schema through the runtime connection. Make descriptions narrow, validate inputs, and ask for explicit confirmation before irreversible actions. Privileged mutations, secret-bearing API calls, and authorization decisions belong on a trusted backend. For a tool that must wait for a user's answer, use `useHumanInTheLoop` instead.
+Ask the agent to show only sev1 incidents. "Current filter" changes to `sev1`, and the agent replies after it reads the `{ applied: true }` result.
 
-## Choose your AI backend
+Your agent discovers the name, description, and parameter schema through the runtime connection. Before you ship a tool:
 
-See [Integrations](https://ssr-placeholder.invalid//integrations) for all available frameworks (frontend-tools).
+  * Keep the description narrow.
+  * Validate the inputs.
+  * Ask the user before an action that cannot be undone.
+  * Keep privileged changes, secret API calls, and authorization checks on your backend.
 
-### On this page
 
-What is this?When should I use this?How it works in code
+
+For a tool that must wait for a user's answer, use `useHumanInTheLoop` instead.
+
+## Choose your AI backendCopy Anchor Link
+
+[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain (Python)](https://docs.copilotkit.ai/vue/langgraph-python/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain (JavaScript)](https://docs.copilotkit.ai/vue/langgraph-typescript/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain (Python, FastAPI)](https://docs.copilotkit.ai/vue/langgraph-fastapi/frontend-tools)### [Langchain DeepAgents](https://docs.copilotkit.ai/vue/deepagents/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Google ADK](https://docs.copilotkit.ai/vue/google-adk/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)ADK JS](https://docs.copilotkit.ai/vue/google-adk-js/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)Mastra](https://docs.copilotkit.ai/vue/mastra/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI Flows](https://docs.copilotkit.ai/vue/crewai-crews/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)PydanticAI](https://docs.copilotkit.ai/vue/pydantic-ai/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity](https://docs.copilotkit.ai/vue/google-antigravity/frontend-tools)### [OpenAI Agents SDK (Python)](https://docs.copilotkit.ai/vue/openai-agents-python/frontend-tools)[![](https://docs.copilotkit.ai/logos/cloudflare-agents.svg)Cloudflare Agents](https://docs.copilotkit.ai/vue/cloudflare-agents/frontend-tools)### [Claude Agent SDK (Python)](https://docs.copilotkit.ai/vue/claude-sdk-python/frontend-tools)### [Claude Agent SDK (TypeScript)](https://docs.copilotkit.ai/vue/claude-sdk-typescript/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)Agno](https://docs.copilotkit.ai/vue/agno/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2](https://docs.copilotkit.ai/vue/ag2/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndex](https://docs.copilotkit.ai/vue/llamaindex/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (Python)](https://docs.copilotkit.ai/vue/strands/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (TypeScript)](https://docs.copilotkit.ai/vue/strands-typescript/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (Python)](https://docs.copilotkit.ai/vue/ms-agent-python/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (.NET)](https://docs.copilotkit.ai/vue/ms-agent-dotnet/frontend-tools)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Harness (.NET)](https://docs.copilotkit.ai/vue/ms-agent-harness-dotnet/frontend-tools)
+
+How is this guide?
+
+GoodBad
+
+[Previous PageHeadless Threads](https://docs.copilotkit.ai/vue/headless-threads)[Next PageComponents as Tools](https://docs.copilotkit.ai/vue/generative-ui/tool-based)

@@ -2,202 +2,159 @@
 url: https://docs.copilotkit.ai/agno/generative-ui/mcp-apps/
 title: MCP Apps
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:47:04.087852+00:00
+fetched_at: 2026-12-22T10:00:51.504767+00:00
 ---
 
 # MCP Apps
 
 > Source: https://docs.copilotkit.ai/agno/generative-ui/mcp-apps/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAgno
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/agno)[Quickstart](https://docs.copilotkit.ai/agno/quickstart)[Build with agents](https://docs.copilotkit.ai/agno/build-with-agents)[Intelligence](https://docs.copilotkit.ai/agno/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/agno/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
 Open-ended
-
-[MCP Apps](https://docs.copilotkit.ai/agno/generative-ui/mcp-apps)[Open Generative UI](https://docs.copilotkit.ai/agno/generative-ui/open-generative-ui)
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/agno/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/agno/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/agno/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/agno/learning)
-
-[User Memories](https://docs.copilotkit.ai/agno/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/agno/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/agno/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/agno/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/agno/intelligence/analytics)[Channels](https://docs.copilotkit.ai/agno/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/agno/telemetry)[Community frameworks](https://docs.copilotkit.ai/agno/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-MCP Apps
-
-Generative UIOpen-ended
 
 # MCP Apps
 
 Render interactive UI components from MCP servers directly in your chat interface.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+MCP Apps
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+DemoCode
 
-## Prerequisites#
+[](https://showcase-agno-production.up.railway.app/demos/mcp-apps "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/agno/src/app/demos/mcp-apps "View the code on GitHub")
 
-Before you begin, you'll need the following:
+Waking up the demo
 
-  * An OpenAI API key (or API key for your preferred LLM provider)
-  * Node.js 20+
-  * Your favorite package manager
-  * An MCP server running (see Example MCP Servers below)
+## What is this?Copy Anchor Link
 
-
-
-## What are MCP Apps?#
-
-MCP Apps are MCP servers that expose tools with associated UI resources. When the agent calls one of these tools, CopilotKit automatically fetches and renders the UI component in the chat - no additional frontend code required.
+MCP Apps are MCP servers that expose tools with associated UI resources. When the agent calls one of these tools, CopilotKit automatically fetches the resource and renders its UI (the widget) in the chat. You do not write any frontend code for it.
 
 Key benefits:
 
-  * **Zero frontend code** \- UI components are served by the MCP server
-  * **Full interactivity** \- Components can use HTML, CSS, and JavaScript
-  * **Secure sandboxing** \- Content runs in isolated iframes
-  * **Direct server communication** \- The middleware securely proxies communication between the rendered UI and the MCP server, enabling real-time interactions
-  * **Thread persistence** \- MCP Apps are stored in conversation history and restored on reconnect
+  * **Zero frontend code** : the MCP server serves the widgets
+  * **Full interactivity** : widgets can use HTML, CSS, and JavaScript
+  * **Secure sandboxing** : widgets run in isolated iframes
+  * **Thread persistence** : MCP Apps are stored in conversation history and restored on reconnect
 
 
 
-## Quickstart#
+## Wire the runtime to your MCP server(s)Copy Anchor Link
 
-Want to try MCP Apps out with a new application? We have a pre-built example app you can use via our CLI.
+Add your MCP server to `mcpApps.servers` on `CopilotRuntime`:
+
+route.ts
+
+Copy Text
     
     
-    npx copilotkit create -f mcp-apps
-
-## Getting started#
-
-If you're looking to add an MCP App into an existing application, let's walk through the process.
-
-### (Optional) Create a new application#
-
-We'll be starting from scratch for this example, but feel free to skip this step if you already have an application.
-
-For the sake of this example, we'll be using Next.js but the process will slot into any frontend React framework.
-    
-    
-    npx create-next-app@latest
-
-### Add the dependencies#
-    
-    
-    npm install @copilotkit/react-core @copilotkit/runtime @ag-ui/mcp-apps-middleware
-
-### Configure your agent#
-
-Add your agent configuration to CopilotRuntime with your MCP server configurations:
-
-This same process will work with any agent configuration.
-    
-    
-    touch app/api/copilotkit/route.ts
-
-app/api/copilotkit/[[...slug]]/route.ts
-    
-    
-    import {
-      CopilotRuntime,
-      createCopilotRuntimeHandler,
-      InMemoryAgentRunner,
-    } from "@copilotkit/runtime/v2";
-    import { BuiltInAgent } from "@copilotkit/runtime/v2";
-    
-    // 1. Create your agent
-    const agent = new BuiltInAgent({
-      model: "openai/gpt-5.4",
-      prompt: "You are a helpful assistant.",
-    });
-    
-    // 2. Create a service adapter, empty if not relevant
-    
-    // 3. Create the runtime with mcpApps configured
+    // The `mcpApps.servers` config is all you need server-side. The runtime
+    // auto-applies the MCP Apps middleware: on each MCP tool call it fetches
+    // the associated UI resource and emits an `activity` event that the
+    // built-in `MCPAppsActivityRenderer` renders inline in the chat.
     const runtime = new CopilotRuntime({
       agents: {
-        default: agent,
+        // @ts-ignore -- see main route.ts; published CopilotRuntime's `agents`
+        // type wraps Record in MaybePromise<NonEmptyRecord<...>> which rejects
+        // plain Records. Fixed in source, pending release.
+        "headless-complete": headlessCompleteAgent,
+        "mcp-apps": mcpAppsAgent,
       },
       mcpApps: {
         servers: [
           {
             type: "http",
-            url: "http://localhost:3108/mcp",
-            serverId: "my-server", // Recommended: stable identifier
+            url: process.env.MCP_SERVER_URL || "https://mcp.excalidraw.com",
+            // Always pin a stable `serverId`. Without it CopilotKit hashes the
+            // URL, and a URL change silently breaks restoration of persisted
+            // MCP Apps in prior conversation threads.
+            serverId: "excalidraw",
           },
         ],
       },
-      runner: new InMemoryAgentRunner(),
+    });
+
+The runtime adds the MCP Apps middleware to every agent. When an agent calls a tool with a UI resource, the middleware fetches the resource. The built-in `MCPAppsActivityRenderer` then renders the widget in the chat as a sandboxed iframe.
+
+On an Intelligence runtime, keep `mcpApps` as it is. See MCP Apps with Intelligence.
+
+Always pin a serverId
+
+In production, always provide a stable `serverId`. Without it, CopilotKit hashes the server URL, and a URL change (for example between environments) silently breaks restoration of MCP Apps persisted in earlier conversation threads.
+
+## No frontend renderer neededCopy Anchor Link
+
+Unlike custom activity types, the MCP Apps renderer is already registered by `CopilotKit`. A plain `<CopilotChat />` is enough; no `renderActivityMessages` prop, no manual `useRenderActivityMessage` wiring.
+
+page.tsx
+
+Copy Text
+    
+    
+      // No `renderActivityMessages`, no `useRenderActivityMessage` — the
+      // CopilotKitProvider auto-registers the built-in `MCPAppsActivityRenderer`
+      // for the "mcp-apps" activity type. A plain <CopilotChat /> is enough.
+      return (
+        <CopilotKit runtimeUrl="/api/copilotkit-mcp-apps" agent="mcp-apps">
+          <div className="flex justify-center items-center h-screen w-full">
+            <div className="h-full w-full max-w-4xl">
+              <Chat />
+            </div>
+          </div>
+        </CopilotKit>
+      );
+
+The demo's `Chat` component renders `<CopilotChat agentId="mcp-apps" />` and adds suggestion pills. In your app, render `<CopilotChat />` in its place.
+
+To check the setup, ask the agent to draw a flowchart with Excalidraw. The Excalidraw widget renders in the chat as an interactive iframe.
+
+## MCP Apps with IntelligenceCopy Anchor Link
+
+The `mcpApps` option works the same way on a runtime connected to [Intelligence](https://docs.copilotkit.ai/agno/intelligence/quickstart). The two options do different jobs:
+
+  * `mcpApps` configures the agent side. On every run, the runtime attaches the MCP Apps middleware to the agent.
+  * `intelligence` replaces the runner. Intelligence stores the threads and runs, so the MCP Apps in a conversation are restored when the thread is loaded.
+
+
+
+To move an existing MCP Apps runtime to Intelligence, keep `mcpApps` as it is. Remove `runner`, then add `intelligence` and `identifyUser`:
+
+app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
+    
+    
+    import {
+      BuiltInAgent,
+      CopilotKitIntelligence,
+      CopilotRuntime,
+      createCopilotRuntimeHandler,
+    } from "@copilotkit/runtime/v2";
+    
+    const agent = new BuiltInAgent({
+      model: "openai/gpt-6-luna",
+      prompt: "You are a helpful assistant.",
     });
     
-    // 4. Create the API route
+    const runtime = new CopilotRuntime({
+      agents: { default: agent },
+      // Intelligence stores threads and runs. Do not pass `runner` as well.
+      intelligence: new CopilotKitIntelligence({
+        apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,
+      }),
+      // Replace this fixed user with the user from your verified session.
+      identifyUser: () => ({ id: "demo-user", name: "Demo User" }),
+      // Unchanged from the in-memory setup.
+      mcpApps: {
+        servers: [
+          {
+            type: "http",
+            url: "https://mcp.excalidraw.com/mcp",
+            serverId: "excalidraw",
+          },
+        ],
+      },
+    });
+    
     const handler = createCopilotRuntimeHandler({
       runtime,
       basePath: "/api/copilotkit",
@@ -205,136 +162,52 @@ app/api/copilotkit/[[...slug]]/route.ts
     
     export const GET = handler;
     export const POST = handler;
+    export const PATCH = handler;
+    export const DELETE = handler;
 
-Server ID
+Keep the same `serverId` values when you move to Intelligence. The stored MCP Apps in a thread refer to the server by that ID.
 
-Always provide a `serverId` for production deployments. Without it, CopilotKit generates a hash from the server URL. If your URL changes (e.g., different environments), previously stored MCP Apps in conversation history won't load correctly.
+To give a server to one agent only, add `agentId` to its entry in `mcpApps.servers`. On an Intelligence runtime, prefer this to attaching `MCPAppsMiddleware` to the agent yourself: the runtime then checks each request from an MCP App against the servers of that agent.
 
-Alternatively, if you want to scope MCP Apps to specific agents, you can use `MCPAppsMiddleware` directly on the agent via `.use()`:
+For the API key, user identity, and route protection, follow the [Intelligence quickstart](https://docs.copilotkit.ai/agno/intelligence/quickstart).
 
-app/api/copilotkit/route.ts
-    
-    
-    import { MCPAppsMiddleware } from "@ag-ui/mcp-apps-middleware";
-    
-    const agent = new BuiltInAgent({
-      model: "openai/gpt-5.4",
-      prompt: "You are a helpful assistant.",
-    }).use(
-      new MCPAppsMiddleware({
-        mcpServers: [
-          {
-            type: "http",
-            url: "http://localhost:3108/mcp",
-            serverId: "my-server",
-          },
-        ],
-      }),
-    );
+## Sandbox and widget storageCopy Anchor Link
 
-### Configure environment#
+Each widget runs in a sandboxed iframe with an opaque origin. Inside the sandbox, a widget:
 
-Create a `.env.local` file in your frontend directory and add your API key:
+  * cannot read the cookies, storage, or DOM of your page.
+  * cannot read responses from your APIs, unless an API allows cross-origin requests (for example with `Access-Control-Allow-Origin: *`).
+  * can still send requests. Protect state-changing endpoints against cross-site request forgery, as you do for any other site.
+  * cannot use `localStorage`, `sessionStorage`, `IndexedDB`, or cookies of its own.
 
-.env.local
-    
-    
-    OPENAI_API_KEY=your_openai_api_key
 
-What about other models?
 
-The example is configured to use OpenAI's GPT-4o by default, but you can modify the BuiltInAgent to use any language model supported by CopilotKit.
+Requests a widget makes that need CORS, such as `<script type="module">` and `fetch`, are sent with `Origin: null`. Serve public widget assets with `Access-Control-Allow-Origin: *`. Classic `<script src>` tags don't need CORS. To avoid CORS entirely, bundle the widget into a single HTML file, as the [ext-apps examples](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples) do with `vite-plugin-singlefile`.
 
-### Configure CopilotKit Provider#
+The MCP Apps spec pairs `allow-same-origin` with a sandbox served from a separate origin. CopilotKit loads the sandbox inline, so it leaves `allow-same-origin` off rather than give widgets your page's origin.
 
-Wrap your application with the CopilotKit provider:
+If you wrote a widget yourself and it needs storage, you can restore `allow-same-origin`:
 
-app/providers.tsx
+Copy Text
     
     
-    "use client";
-    
-    import { CopilotKit } from "@copilotkit/react-core/v2";
-    
-    export function Providers({ children }: { children: React.ReactNode }) {
-      return (
-        <CopilotKit runtimeUrl="/api/copilotkit" useSingleEndpoint={false}>
-          {children}
-        </CopilotKit>
-      );
-    }
+    <CopilotKit runtimeUrl="/api/copilotkit" mcpApps={{ allowSameOriginFallback: true }}>
+      {children}
+    </CopilotKit>
 
-`app/layout.tsx` is a server component and cannot import the provider directly, so it renders your client file instead:
+Only for widgets you trust
 
-app/layout.tsx
-    
-    
-    import { Providers } from "./providers";
-    import "@copilotkit/react-core/v2/styles.css";
-    
-    // ...
-    
-    export default function RootLayout({ children }: {children: React.ReactNode}) {
-        return (
-            <html lang="en">
-                <body>
-                    <Providers>
-                        {children}
-                    </Providers>
-                </body>
-            </html>
-        );
-    }
+If you connect a third-party MCP server, do not set `allowSameOriginFallback`. With this option, every widget runs with the origin of your page. A widget from any connected MCP server can then read your cookies and storage and act as the signed-in user.
 
-### Add the chat interface#
-
-Add the CopilotSidebar component to your page:
-
-app/page.tsx
-    
-    
-    "use client";
-    
-    import { CopilotSidebar } from "@copilotkit/react-core/v2";
-    
-    export default function Page() {
-        return (
-            <main>
-                <h1>Your App</h1>
-                <CopilotSidebar />
-            </main>
-        );
-    }
-
-### Start your UI#
-
-Start the development server:
-
-npmpnpmyarnbun
-    
-    
-    npm run dev
-    
-    
-    pnpm dev
-    
-    
-    yarn dev
-    
-    
-    bun dev
-
-Your application will be available at `http://localhost:3000`.
-
-That's it! MCP Apps will now render automatically when the agent uses tools that have associated UI resources.
-
-## Transport Types#
+## Transport typesCopy Anchor Link
 
 The middleware supports two transport types:
 
-### HTTP Transport#
+### HTTPCopy Anchor Link
 
-For MCP servers using HTTP-based communication:
+Use this format to connect to an MCP server that accepts standard HTTP requests:
+
+Copy Text
     
     
     {
@@ -343,9 +216,11 @@ For MCP servers using HTTP-based communication:
       serverId: "my-http-server"
     }
 
-### SSE Transport#
+### SSECopy Anchor Link
 
-For MCP servers using Server-Sent Events:
+Use this format to connect to an MCP server that streams events over a persistent connection:
+
+Copy Text
     
     
     {
@@ -357,24 +232,100 @@ For MCP servers using Server-Sent Events:
       serverId: "my-sse-server"
     }
 
-## Threading Support#
+## Display modesCopy Anchor Link
 
-MCP Apps integrate fully with CopilotKit's threading system:
+A widget can ask the host for a display mode through `ui/request-display-mode`. CopilotKit renders two modes in React, Vue and Angular: `inline`, the default inside the chat, and `fullscreen`, which takes over the viewport with a close button and Escape to return inline. `pip` is not rendered: a widget requesting it keeps its current mode, and the response carries the mode still applied.
 
-  * **Persistence** \- When you save a thread, MCP Apps are stored as part of the conversation history
-  * **Restoration** \- Loading a thread restores all MCP Apps with their original state
-  * **Server ID stability** \- Using consistent `serverId` values ensures MCP Apps load correctly across sessions
+The host announces the current `displayMode` and the `availableDisplayModes` it offers in the `hostContext` of the `ui/initialize` response, and every change, whether the widget asked for it or the user closed fullscreen, reaches the widget as a `ui/notifications/host-context-changed` notification. A widget that declares `availableDisplayModes` in its own `appCapabilities` is never switched to a mode outside that list. Fullscreen is only granted right after the user clicked or typed in that widget: a key press in the chat, or a click in another widget, does not count, so a widget cannot take the page over on its own.
+
+To keep widgets inline only, narrow the modes on offer through the host options. The option has the same shape in the three frontends:
+
+React
+
+Copy Text
+    
+    
+    <CopilotKit
+      runtimeUrl="/api/copilotkit"
+      mcpApps={{ hostContext: { availableDisplayModes: ["inline"] } }}
+    >
+      {children}
+    </CopilotKit>
+
+Vue
+
+Copy Text
+    
+    
+    <CopilotKitProvider
+      runtime-url="/api/copilotkit"
+      :mcp-apps="{ hostContext: { availableDisplayModes: ['inline'] } }"
+    >
+      <slot />
+    </CopilotKitProvider>
+
+Angular
+
+Copy Text
+    
+    
+    provideMCPApps({ hostContext: { availableDisplayModes: ["inline"] } });
+
+## Let a widget tell the model what the user is looking atCopy Anchor Link
+
+A widget can share its state with the model through `ui/update-model-context`: a selection, the filters it shows, a cart. Nothing appears in the chat and no run starts; the latest state rides along with the next turns of the conversation.
+
+Copy Text
+    
+    
+    await app.updateModelContext({
+      content: [{ type: "text", text: "The user is looking at the Lyon station." }],
+      structuredContent: { stationId: "lyon", filter: "available" },
+    });
+    
+    // Optionally, start a turn that uses it.
+    await app.sendMessage({
+      role: "user",
+      content: [{ type: "text", text: "Which departures are available?" }],
+    });
+
+It is off by default. Turn it on with `mcpApps.modelContext` in React and Vue, or `provideMCPApps({ modelContext: true })` in Angular:
+
+Copy Text
+    
+    
+    <CopilotKit runtimeUrl="/api/copilotkit" mcpApps={{ modelContext: true }}>
+      {children}
+    </CopilotKit>
+
+While it is off, CopilotKit does not announce the capability and answers the request with "method not found".
+
+Only for MCP servers you trust
+
+With `modelContext`, the widget of any MCP server your agent uses can write into the system prompt of the built-in agent, as soon as it loads and without any action from the user, who does not see what it wrote. Don't enable it if you connect third-party MCP servers.
+
+Once it is on:
+
+  * Each update replaces the widget's previous state. There is one state per widget in a conversation: two different widgets keep separate states, and two instances of the same widget share one. Sending no content and no `structuredContent` clears it.
+  * Text blocks and `structuredContent` are supported. Images, audio and resources are refused with an error, and so is a state whose serialized JSON is longer than 32,768 characters (measured on the string's length, not its byte size).
+  * The state belongs to the conversation the widget was opened in and is never sent to another one. It stays in memory while the page is open, survives the widget leaving the screen, and is removed when the conversation is deleted. It is not restored after a page reload.
+  * The state is sent to the agent in the run's `context`. The built-in agent adds it to its prompt; another agent has to read `RunAgentInput.context` to use it.
 
 
 
-## Example MCP Servers#
+## Example MCP serversCopy Anchor Link
 
 Try these open-source MCP Apps servers to get started:
 
-<https://github.com/modelcontextprotocol/ext-apps>
+  * [Excalidraw](https://mcp.excalidraw.com): collaborative whiteboard rendered in-chat
+  * [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps): canonical reference implementations
 
-This repo contains multiple demo servers with tools like budget allocators, data visualizations, and interactive dashboards.
 
-### On this page
 
-PrerequisitesWhat are MCP Apps?QuickstartGetting startedTransport TypesHTTP TransportSSE TransportThreading SupportExample MCP Servers
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+
+How is this guide?
+
+GoodBad
+
+[Previous PageHashbrown](https://docs.copilotkit.ai/agno/generative-ui/hashbrown)[Next PageOpen Generative UI](https://docs.copilotkit.ai/agno/generative-ui/open-generative-ui)

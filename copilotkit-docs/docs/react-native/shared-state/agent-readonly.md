@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:55.328313+00:00
+fetched_at: 2026-12-22T10:00:57.955360+00:00
 ---
 
 # Agent Read-Only Context
@@ -43,7 +43,7 @@ Call `useAgentContext({ description, value })` once per value you want to send. 
 
   * Refreshed whenever `value` changes.
   * Removed when the component unmounts.
-  * Sent to the agent with every run. The Built-in Agent adds each entry to the system prompt. Python LangGraph agents need `CopilotKitMiddleware` to add the entries, and ADK agents need an instruction provider. Microsoft Agent Framework, CrewAI Flows, and Pydantic AI agents drop the entries silently unless you wire them. The setup above shows the code for your framework.
+  * Sent to the agent with every run. The Built-in Agent adds each entry to the system prompt. Python LangChain agents need `CopilotKitMiddleware` to add the entries, and ADK agents need an instruction provider. Microsoft Agent Framework, CrewAI Flows, and Pydantic AI agents drop the entries silently unless you wire them. The setup above shows the code for your framework.
 
 
 

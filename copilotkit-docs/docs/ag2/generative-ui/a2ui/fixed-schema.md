@@ -2,133 +2,30 @@
 url: https://docs.copilotkit.ai/ag2/generative-ui/a2ui/fixed-schema/
 title: Fixed Schema A2UI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:44:07.876004+00:00
+fetched_at: 2026-12-22T10:00:54.639782+00:00
 ---
 
 # Fixed Schema A2UI
 
 > Source: https://docs.copilotkit.ai/ag2/generative-ui/a2ui/fixed-schema/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAG2
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ag2)[Quickstart](https://docs.copilotkit.ai/ag2/quickstart)[Build with agents](https://docs.copilotkit.ai/ag2/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ag2/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-[A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui)
-
-[Dynamic Schema A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/dynamic-schema)[Fixed Schema A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/fixed-schema)
-
-[JSON Render](https://docs.copilotkit.ai/ag2/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/ag2/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ag2/webmcp)
-
-Agent capabilities
-
-AG2
-
-[Sub-agents](https://docs.copilotkit.ai/ag2/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ag2/learning)
-
-[User Memories](https://docs.copilotkit.ai/ag2/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ag2/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ag2/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ag2/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ag2/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ag2/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ag2/telemetry)[Community frameworks](https://docs.copilotkit.ai/ag2/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Fixed Schema A2UI
-
-Generative UIDeclarativeA2UI
+Declarative/[A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui)
 
 # Fixed Schema A2UI
 
 Pre-defined A2UI schema with dynamic data. The fastest approach, with no LLM schema generation needed.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+A2UI (Fixed Schema)
 
 DemoCode
 
-a2ui_fixed.py
+[](https://showcase-ag2-production.up.railway.app/demos/a2ui-fixed-schema "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ag2/src/app/demos/a2ui-fixed-schema "View the code on GitHub")
 
-flight_schema.json
+Waking up the demo
 
-page.tsx
-
-catalog.ts
-
-definitions.ts
-
-renderers.tsx
-
-route.ts
-    
-    
-    """AG2 agent for the Declarative Generative UI (A2UI Fixed Schema) demo.Fixed-schema A2UI: the component tree (schema) is authored ahead of timeas JSON and shipped with the backend. The agent only streams *data* intothe data model at runtime via the `display_flight` tool. The frontendregisters a matching catalog (see`src/app/demos/a2ui-fixed-schema/a2ui/catalog.ts`).Mirrors the langgraph-python `a2ui_fixed.py` reference. The dedicatedruntime route at `api/copilotkit-a2ui-fixed-schema/route.ts` runs theA2UI middleware with `injectA2UITool: false` because the backend ownsthe rendering tool itself."""from __future__ import annotationsimport jsonfrom pathlib import Pathfrom typing import Annotatedfrom autogen import ConversableAgent, LLMConfigfrom autogen.ag_ui import AGUIStreamfrom fastapi import FastAPICATALOG_ID = "copilotkit://flight-fixed-catalog"SURFACE_ID = "flight-fixed-schema"_SCHEMAS_DIR = Path(__file__).parent / "a2ui_schemas"def _load_schema(filename: str) -> list[dict]:    """Load an A2UI fixed schema from the local schemas directory."""    with open(_SCHEMAS_DIR / filename, "r", encoding="utf-8") as fh:        return json.load(fh)FLIGHT_SCHEMA = _load_schema("flight_schema.json")async def display_flight(    origin: Annotated[str, "Origin airport code, e.g. 'SFO'"],    destination: Annotated[str, "Destination airport code, e.g. 'JFK'"],    airline: Annotated[str, "Airline name, e.g. 'United'"],    price: Annotated[str, "Price string, e.g. '$289'"],) -> str:    """Show a flight card for the given trip.    Emits an `a2ui_operations` container the runtime A2UI middleware    detects in tool results and forwards to the frontend renderer. The    frontend catalog resolves component names against the local React    components.    """    # A2UI v0.9 NESTED operation format (createSurface/updateComponents/    # updateDataModel keys) — the runtime A2UI middleware's    # getOperationSurfaceId and the frontend renderer only understand this    # shape (mirrors copilotkit.a2ui helpers in sdk-python/copilotkit/a2ui.py).    # The previous flat {"type": "create_surface", ...} form parsed as a    # container but produced ops the renderer could not apply, so the    # a2ui-fixed-card never mounted.    operations = [        {            "version": "v0.9",            "createSurface": {                "surfaceId": SURFACE_ID,                "catalogId": CATALOG_ID,            },        },        {            "version": "v0.9",            "updateComponents": {                "surfaceId": SURFACE_ID,                "components": FLIGHT_SCHEMA,            },        },        {            "version": "v0.9",            "updateDataModel": {                "surfaceId": SURFACE_ID,                "path": "/",                "value": {                    "origin": origin,                    "destination": destination,                    "airline": airline,                    "price": price,                },            },        },    ]    return json.dumps({"a2ui_operations": operations})SYSTEM_PROMPT = (    "You help users find flights. When asked about a flight, call "    "display_flight with origin (3-letter code), destination (3-letter "    "code), airline, and price (e.g. '$289'). Keep any chat reply to one "    "short sentence.")agent = ConversableAgent(    name="a2ui_fixed_assistant",    system_message=SYSTEM_PROMPT,    llm_config=LLMConfig({"model": "gpt-5-mini", "stream": True}),    human_input_mode="NEVER",    max_consecutive_auto_reply=4,    functions=[display_flight],)stream = AGUIStream(agent)a2ui_fixed_app = FastAPI()a2ui_fixed_app.mount("", stream.build_asgi())
-
-In the fixed-schema approach, you design the UI schema once (by hand, or using the [A2UI Composer](https://a2ui-composer.ag-ui.com/)) and keep it on the agent side. The agent tool only provides the _data_ ; the surface appears instantly when the tool returns because nothing has to be generated at runtime.
+Use a fixed schema when your agent always shows the same kind of card, such as a flight or an order. You design the layout once (by hand, or with the [A2UI Composer](https://a2ui-composer.ag-ui.com/)) and keep it on the agent side. The agent tool supplies only the _data_ , so the card appears as soon as the tool returns.
 
 How the schema is _delivered_ to the runtime is the only thing that varies between integrations:
 
@@ -138,15 +35,9 @@ How the schema is _delivered_ to the runtime is the only thing that varies betwe
 
 
 
-Ask about a flight and the agent renders a fully structured card from a pre-defined schema:
+The examples on this page use a flight card. Use your own components and tool.
 
-The flight card is an illustrative domain
-
-Everything below uses flight booking so the wiring has something concrete to render — `display_flight`, `flight-fixed-catalog`, and the airport/airline components are this page's example, not part of the API.
-
-What transfers is the **shape** : a fixed catalog, a tool that returns data against it, and an operations container with `createSurface` \+ `updateComponents` \+ `updateDataModel`. Keep your own application's domain and substitute your own components and tool — a page teaching the pattern is not a brief to build a flight booker.
-
-## How it works#
+## How it worksCopy Anchor Link
 
   1. The schema is made available to the agent, either loaded from a JSON file at startup, declared inline, or generated per-request, depending on the integration.
   2. The agent's `display_flight` tool receives data from the primary LLM (origin / destination / airline / price).
@@ -155,9 +46,11 @@ What transfers is the **shape** : a fixed catalog, a tool that returns data agai
 
 
 
-## Compositional schemas#
+## Compositional schemasCopy Anchor Link
 
 The example below ships a flight card assembled compositionally from small sub-components rather than one monolithic `FlightCard`:
+
+Copy Text
     
     
     Card
@@ -167,24 +60,32 @@ The example below ships a flight card assembled compositionally from small sub-c
          ├─ Row          (AirlineBadge · PriceTag)
          └─ Button       (Book)
 
-That tree lives backend-side, as a JSON file, an inline literal, or a per-request LLM output, depending on the integration. Components without data bindings (like `Title` or `Arrow`) carry their value inline; components bound to the LLM's data (like `Airport`) reference fields via JSON Pointer paths such as `{ "path": "/origin" }`. The A2UI binder resolves those paths _before_ the React renderer runs, so your renderer receives the resolved value and never sees the path — but the _definition_ still has to declare that prop as a literal-or-binding union, because that union is the only signal the binder has that the prop is bindable. See Declare the component definitions.
+That tree lives backend-side, as a JSON file, an inline literal, or a per-request LLM output, depending on the integration. Components without data bindings (like `Title` or `Arrow`) carry their value inline; components bound to the LLM's data (like `Airport`) reference fields via JSON Pointer paths such as `{ "path": "/origin" }`. The binder resolves each path before your renderer runs. Your renderer gets the value, not the path. To declare a bound prop, see Declare the component definitions.
 
-## The 5-component custom catalog#
+## The 5-component custom catalogCopy Anchor Link
 
 The frontend catalog declares just the domain-specific primitives (Title, Airport, Arrow, AirlineBadge, PriceTag) and merges in CopilotKit's basic catalog (Card, Column, Row, Text, Button, …) via `includeBasicCatalog: true`.
 
-### Install the renderer package#
+### Install the renderer packageCopy Anchor Link
 
 The catalog, definitions and renderers below all import from `@copilotkit/a2ui-renderer`. It ships separately from `@copilotkit/react-core`, and the definitions use `zod` for prop schemas:
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+Copy Text
     
     
     npm install @copilotkit/a2ui-renderer zod
 
-### Declare the component definitions#
+### Declare the component definitionsCopy Anchor Link
 
-Each component declares its props as a Zod schema. Any prop the schema binds to the data model — anything that can arrive as `{ "path": "/origin" }` rather than a literal — **must** be declared as a union of the literal type and the binding object. That is what the `DynString` helper below is for, and why `Airport`'s `code` uses it rather than a plain `z.string()`.
-
-The binder decides whether to resolve a prop by _inspecting its Zod type_ : a union with a `{ path }` member is treated as dynamic and resolved against the data model, while a plain literal type is treated as static and passed through untouched. So declaring a bound prop as `z.string()` does not merely lose type precision — it tells the binder not to resolve it, and the raw `{ path: "/origin" }` object reaches your renderer.
+Declare every prop that the schema binds to data as `DynString` (a string or a `{ path }` object). With a plain `z.string()`, the binder does not resolve the prop, and the raw `{ path }` object reaches your renderer.
 
 Plain `z.string()` on a bound prop crashes the render
 
@@ -192,57 +93,430 @@ Because the unresolved object reaches the renderer, the first thing that renders
 
 Props that are never bound (`Arrow`, or a `variant` enum) are fine as plain types. This applies only to props the schema binds.
 
-Once the union is declared, the binder resolves the path before your renderer runs, so the renderer still receives a plain string — the union describes what the _schema_ may send, not what the renderer must handle. `@copilotkit/a2ui-renderer` re-exports A2UI's canonical `DynamicStringSchema` (plus `DynamicNumberSchema`, `DynamicBooleanSchema` and the matching types) if you would rather not hand-roll the union:
+`@copilotkit/a2ui-renderer` also exports `DynamicStringSchema`, `DynamicNumberSchema`, and `DynamicBooleanSchema`. Use them in place of a hand-written union:
+
+Copy Text
     
     
     import { DynamicStringSchema } from "@copilotkit/a2ui-renderer";
 
 definitions.ts
+
+Copy Text
     
     
-    import { z } from "zod";import type { CatalogDefinitions } from "@copilotkit/a2ui-renderer";/** * Dynamic string: literal OR a data-model path binding. The GenericBinder * resolves path bindings to the actual value at render time. */const DynString = z.union([z.string(), z.object({ path: z.string() })]);export const definitions = {  /**   * Card override: gives the outer flight-card container a ShadCN look   * (rounded-xl, neutral-200 border, soft shadow). The basic catalog's   * Card uses inline styles; overriding here lets the demo's renderer   * adopt the demo's Tailwind aesthetic without touching the schema JSON.   */  Card: {    description: "A container card with a single child.",    props: z.object({      child: z.string(),    }),  },  Title: {    description: "A prominent heading for the flight card.",    props: z.object({      text: DynString,    }),  },  Airport: {    description: "A 3-letter airport code, displayed large.",    props: z.object({      code: DynString,    }),  },  Arrow: {    description: "A right-pointing arrow used between airports.",    props: z.object({}),  },  AirlineBadge: {    description: "A pill-styled airline name tag.",    props: z.object({      name: DynString,    }),  },  PriceTag: {    description: "A stylized price display (e.g. '$289').",    props: z.object({      amount: DynString,    }),  },  /**   * Button override: swaps in an ActionButton renderer that tracks   * its own `done` state so clicking "Book flight" visually updates to   * a "Booked ✓" confirmation. The basic catalog's Button is stateless,   * so without this override the click fires the action but the button   * looks unchanged. Mirrors the pattern in beautiful-chat   * (src/app/demos/beautiful-chat/declarative-generative-ui/renderers.tsx).   */  Button: {    description:      "An interactive button with an action event. Use 'child' with a Text component ID for the label. After click, the button shows a confirmation state.",    props: z.object({      child: z        .string()        .describe(          "The ID of the child component (e.g. a Text component for the label).",        ),      variant: z.enum(["primary", "secondary", "ghost"]).optional(),      // Union with { event } so GenericBinder resolves this as ACTION → callable () => void.      action: z        .union([          z.object({            event: z.object({              name: z.string(),              context: z.record(z.any()).optional(),            }),          }),          z.null(),        ])        .optional(),    }),  },} satisfies CatalogDefinitions;
+    import { z } from "zod";
+    import type { CatalogDefinitions } from "@copilotkit/a2ui-renderer";
+    
+    /**
+     * Dynamic string: literal OR a data-model path binding. The GenericBinder
+     * resolves path bindings to the actual value at render time.
+     */
+    const DynString = z.union([z.string(), z.object({ path: z.string() })]);
+    
+    export const definitions = {
+      /**
+       * Card override: gives the outer flight-card container a ShadCN look
+       * (rounded-xl, neutral-200 border, soft shadow). The basic catalog's
+       * Card uses inline styles; overriding here lets the demo's renderer
+       * adopt the demo's Tailwind aesthetic without touching the schema JSON.
+       */
+      Card: {
+        description: "A container card with a single child.",
+        props: z.object({
+          child: z.string(),
+        }),
+      },
+      Title: {
+        description: "A prominent heading for the flight card.",
+        props: z.object({
+          text: DynString,
+        }),
+      },
+      Airport: {
+        description: "A 3-letter airport code, displayed large.",
+        props: z.object({
+          code: DynString,
+        }),
+      },
+      Arrow: {
+        description: "A right-pointing arrow used between airports.",
+        props: z.object({}),
+      },
+      AirlineBadge: {
+        description: "A pill-styled airline name tag.",
+        props: z.object({
+          name: DynString,
+        }),
+      },
+      PriceTag: {
+        description: "A stylized price display (e.g. '$289').",
+        props: z.object({
+          amount: DynString,
+        }),
+      },
+      /**
+       * Button override: swaps in an ActionButton renderer that tracks
+       * its own `done` state so clicking "Book flight" visually updates to
+       * a "Booked ✓" confirmation. The basic catalog's Button is stateless,
+       * so without this override the click fires the action but the button
+       * looks unchanged. Mirrors the pattern in beautiful-chat
+       * (src/app/demos/beautiful-chat/declarative-generative-ui/renderers.tsx).
+       */
+      Button: {
+        description:
+          "An interactive button with an action event. Use 'child' with a Text component ID for the label. After click, the button shows a confirmation state.",
+        props: z.object({
+          child: z
+            .string()
+            .describe(
+              "The ID of the child component (e.g. a Text component for the label).",
+            ),
+          variant: z.enum(["primary", "secondary", "ghost"]).optional(),
+          // Union with { event } so GenericBinder resolves this as ACTION → callable () => void.
+          action: z
+            .union([
+              z.object({
+                event: z.object({
+                  name: z.string(),
+                  context: z.record(z.any()).optional(),
+                }),
+              }),
+              z.null(),
+            ])
+            .optional(),
+        }),
+      },
+    } satisfies CatalogDefinitions;
 
-### Implement the React renderers#
+### Implement the React renderersCopy Anchor Link
 
-TypeScript enforces that the renderer map's keys and prop shapes match the definitions exactly, so refactors stay safe:
+TypeScript enforces that the renderer map's keys and prop shapes match the definitions exactly, so refactors stay safe. The demo renderers use the demo's own `Card`, `Badge`, `Button`, and `Separator` components. They also call an `s()` helper, `(v) => (typeof v === "string" ? v : "")`, that narrows a value to a string. Use your own components in their place:
 
 renderers.tsx
-    
-    
-    export const renderers: CatalogRenderers<Definitions> = {  /**   * Card override: ShadCN-style outer container. The basic catalog's Card   * uses inline styles; overriding here keeps the demo's tailwind aesthetic.   * The flight schema renders Card > Column > [Title, Row, …]; the inner   * Column adds the vertical spacing.   */  Card: ({ props, children }) => (    <Card className="w-full max-w-md p-5" data-testid="a2ui-fixed-card">      {props.child ? children(props.child) : null}    </Card>  ),  Title: ({ props }) => (    <div className="flex items-center justify-between">      <div className="space-y-1">        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">          Itinerary        </p>        <h3 className="text-base font-semibold leading-none tracking-tight text-neutral-900">          {s(props.text)}        </h3>      </div>      <Badge variant="outline" className="font-mono">        1-stop · economy      </Badge>    </div>  ),  Airport: ({ props }) => (    <div className="flex flex-col items-center">      <span className="font-mono text-2xl font-semibold tracking-wider text-neutral-900">        {s(props.code)}      </span>    </div>  ),  Arrow: () => (    <div className="flex flex-1 items-center px-3">      <Separator className="flex-1 bg-neutral-200" />      <svg        width="16"        height="16"        viewBox="0 0 24 24"        fill="none"        stroke="currentColor"        strokeWidth="2"        strokeLinecap="round"        strokeLinejoin="round"        className="mx-1 text-neutral-400"        aria-hidden      >        <line x1="5" y1="12" x2="19" y2="12" />        <polyline points="12 5 19 12 12 19" />      </svg>      <Separator className="flex-1 bg-neutral-200" />    </div>  ),  AirlineBadge: ({ props }) => (    <Badge variant="secondary" className="uppercase tracking-[0.08em]">      {s(props.name)}    </Badge>  ),  PriceTag: ({ props }) => (    <div className="flex items-baseline gap-1">      <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">        Total      </span>      <span className="font-mono text-base font-semibold text-neutral-900">        {s(props.amount)}      </span>    </div>  ),  /**   * Button override: this is a pure-presentation demo, so the button just   * renders its label. The schema declares an `action` for visual fidelity,   * but the click handler is inert until the Python SDK exposes   * `action_handlers=` on `a2ui.render` (see `src/agents/a2ui_fixed.py`).   */  Button: ({ props, children }) => (    <UIButton className="w-full">      {props.child ? children(props.child) : null}    </UIButton>  ),};
 
-### Wire the catalog#
+Copy Text
+    
+    
+    export const renderers: CatalogRenderers<Definitions> = {
+      /**
+       * Card override: ShadCN-style outer container. The basic catalog's Card
+       * uses inline styles; overriding here keeps the demo's tailwind aesthetic.
+       * The flight schema renders Card > Column > [Title, Row, …]; the inner
+       * Column adds the vertical spacing.
+       */
+      Card: ({ props, children }) => (
+        <Card className="w-full max-w-md p-5" data-testid="a2ui-fixed-card">
+          {props.child ? children(props.child) : null}
+        </Card>
+      ),
+      Title: ({ props }) => (
+        <div className="flex items-center justify-between">
+          <div className="space-y-1">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500 dark:text-muted-foreground">
+              Itinerary
+            </p>
+            <h3 className="text-base font-semibold leading-none tracking-tight text-neutral-900 dark:text-foreground">
+              {s(props.text)}
+            </h3>
+          </div>
+          <Badge variant="outline" className="font-mono">
+            1-stop · economy
+          </Badge>
+        </div>
+      ),
+      Airport: ({ props }) => (
+        <div className="flex flex-col items-center">
+          <span className="font-mono text-2xl font-semibold tracking-wider text-neutral-900 dark:text-foreground">
+            {s(props.code)}
+          </span>
+        </div>
+      ),
+      Arrow: () => (
+        <div className="flex flex-1 items-center px-3">
+          <Separator className="flex-1 bg-neutral-200 dark:bg-border" />
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="mx-1 text-neutral-400 dark:text-muted-foreground"
+            aria-hidden
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+          <Separator className="flex-1 bg-neutral-200 dark:bg-border" />
+        </div>
+      ),
+      AirlineBadge: ({ props }) => (
+        <Badge variant="secondary" className="uppercase tracking-[0.08em]">
+          {s(props.name)}
+        </Badge>
+      ),
+      PriceTag: ({ props }) => (
+        <div className="flex items-baseline gap-1">
+          <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500 dark:text-muted-foreground">
+            Total
+          </span>
+          <span className="font-mono text-base font-semibold text-neutral-900 dark:text-foreground">
+            {s(props.amount)}
+          </span>
+        </div>
+      ),
+      /**
+       * Button override: this is a pure-presentation demo, so the button just
+       * renders its label. The schema declares an `action` for visual fidelity,
+       * but the click handler is inert until the Python SDK exposes
+       * `action_handlers=` on `a2ui.render` (see `src/agents/a2ui_fixed.py`).
+       */
+      Button: ({ props, children }) => (
+        <UIButton className="w-full">
+          {props.child ? children(props.child) : null}
+        </UIButton>
+      ),
+    };
+
+### Wire the catalogCopy Anchor Link
 
 `createCatalog(..., { includeBasicCatalog: true })` merges the custom renderers with CopilotKit's built-ins so the schema can reference `Card`, `Column`, `Row`, `Button` alongside the domain primitives:
 
 catalog.ts
-    
-    
-    import { createCatalog } from "@copilotkit/a2ui-renderer";import { definitions } from "./definitions";import { renderers } from "./renderers";export const CATALOG_ID = "copilotkit://flight-fixed-catalog";export const catalog = createCatalog(definitions, renderers, {  catalogId: CATALOG_ID,  includeBasicCatalog: true,});
 
-### Load the schema JSON at startup#
+Copy Text
+    
+    
+    import { createCatalog } from "@copilotkit/a2ui-renderer";
+    
+    import { definitions } from "./definitions";
+    import { renderers } from "./renderers";
+    
+    export const CATALOG_ID = "copilotkit://flight-fixed-catalog";
+    
+    export const catalog = createCatalog(definitions, renderers, {
+      catalogId: CATALOG_ID,
+      includeBasicCatalog: true,
+    });
+
+### Load the schema JSON at startupCopy Anchor Link
+
+Save the component tree as `a2ui_schemas/flight_schema.json` next to the agent. Each `{ "path": ... }` value binds a prop to the data model:
+
+a2ui_schemas/flight_schema.json
+
+Copy Text
+    
+    
+    [
+      { "id": "root", "component": "Card", "child": "content" },
+      {
+        "id": "content",
+        "component": "Column",
+        "children": ["title", "route", "meta", "bookButton"]
+      },
+      { "id": "title", "component": "Title", "text": "Flight Details" },
+      {
+        "id": "route",
+        "component": "Row",
+        "justify": "spaceBetween",
+        "align": "center",
+        "children": ["from", "arrow", "to"]
+      },
+      { "id": "from", "component": "Airport", "code": { "path": "/origin" } },
+      { "id": "arrow", "component": "Arrow" },
+      { "id": "to", "component": "Airport", "code": { "path": "/destination" } },
+      {
+        "id": "meta",
+        "component": "Row",
+        "justify": "spaceBetween",
+        "align": "center",
+        "children": ["airline", "price"]
+      },
+      { "id": "airline", "component": "AirlineBadge", "name": { "path": "/airline" } },
+      { "id": "price", "component": "PriceTag", "amount": { "path": "/price" } },
+      {
+        "id": "bookButton",
+        "component": "Button",
+        "variant": "primary",
+        "child": "bookButtonLabel",
+        "action": {
+          "event": {
+            "name": "book_flight",
+            "context": {
+              "origin": { "path": "/origin" },
+              "destination": { "path": "/destination" },
+              "airline": { "path": "/airline" },
+              "price": { "path": "/price" }
+            }
+          }
+        }
+      },
+      { "id": "bookButtonLabel", "component": "Text", "text": "Book flight" }
+    ]
 
 The integration parses the pre-authored JSON schema once at startup. The agent then reuses that component tree for every tool call:
 
-Missing snippet
+a2ui_fixed.py
 
-Region `backend-schema-json-load` not found in `ag2::a2ui-fixed-schema`. Tag the relevant source lines with `// @region[backend-schema-json-load]` / `// @endregion[backend-schema-json-load]`.
+Copy Text
+    
+    
+    from __future__ import annotations
+    
+    import json
+    from pathlib import Path
+    from typing import Annotated
+    
+    from ag2 import Agent
+    from ag2.ag_ui import AGUIStream
+    from ag2.config.openai import OpenAIResponsesConfig
+    from fastapi import FastAPI
+    from pydantic import Field
+    
+    CATALOG_ID = "copilotkit://flight-fixed-catalog"
+    SURFACE_ID = "flight-fixed-schema"
+    
+    _SCHEMAS_DIR = Path(__file__).parent / "a2ui_schemas"
+    
+    
+    def _load_schema(filename: str) -> list[dict]:
+        """Load an A2UI fixed schema from the local schemas directory."""
+        with open(_SCHEMAS_DIR / filename, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    
+    
+    FLIGHT_SCHEMA = _load_schema("flight_schema.json")
 
-Available: catalog-creation, definitions-types, renderers-tsx
-
-### Return render operations from the tool#
+### Return render operations from the toolCopy Anchor Link
 
 The agent tool returns an A2UI operations container. The A2UI middleware detects it in the tool result and forwards it to the frontend renderer. The LLM only supplies the four data fields (`origin`, `destination`, `airline`, `price`); the pre-authored schema defines the component tree:
 
-Missing snippet
+a2ui_fixed.py
 
-Region `backend-render-operations` not found in `ag2::a2ui-fixed-schema`. Tag the relevant source lines with `// @region[backend-render-operations]` / `// @endregion[backend-render-operations]`.
+Copy Text
+    
+    
+    from __future__ import annotations
+    
+    import json
+    from pathlib import Path
+    from typing import Annotated
+    
+    from ag2 import Agent
+    from ag2.ag_ui import AGUIStream
+    from ag2.config.openai import OpenAIResponsesConfig
+    from fastapi import FastAPI
+    from pydantic import Field
+    
+    CATALOG_ID = "copilotkit://flight-fixed-catalog"
+    SURFACE_ID = "flight-fixed-schema"
+    
+    _SCHEMAS_DIR = Path(__file__).parent / "a2ui_schemas"
+    
+    
+    def _load_schema(filename: str) -> list[dict]:
+        """Load an A2UI fixed schema from the local schemas directory."""
+        with open(_SCHEMAS_DIR / filename, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    
+    
+    FLIGHT_SCHEMA = _load_schema("flight_schema.json")
+    
+    
+    async def display_flight(
+        origin: Annotated[str, Field(description="Origin airport code, e.g. 'SFO'")],
+        destination: Annotated[
+            str, Field(description="Destination airport code, e.g. 'JFK'")
+        ],
+        airline: Annotated[str, Field(description="Airline name, e.g. 'United'")],
+        price: Annotated[str, Field(description="Price string, e.g. '$289'")],
+    ) -> str:
+        """Show a flight card for the given trip.
+    
+        Emits an `a2ui_operations` container the runtime A2UI middleware
+        detects in tool results and forwards to the frontend renderer. The
+        frontend catalog resolves component names against the local React
+        components.
+        """
+        # A2UI v0.9 NESTED operation format (createSurface/updateComponents/
+        # updateDataModel keys) — the runtime A2UI middleware's
+        # getOperationSurfaceId and the frontend renderer only understand this
+        # shape (mirrors copilotkit.a2ui helpers in sdk-python/copilotkit/a2ui.py).
+        # The previous flat {"type": "create_surface", ...} form parsed as a
+        # container but produced ops the renderer could not apply, so the
+        # a2ui-fixed-card never mounted.
+        operations = [
+            {
+                "version": "v0.9",
+                "createSurface": {
+                    "surfaceId": SURFACE_ID,
+                    "catalogId": CATALOG_ID,
+                },
+            },
+            {
+                "version": "v0.9",
+                "updateComponents": {
+                    "surfaceId": SURFACE_ID,
+                    "components": FLIGHT_SCHEMA,
+                },
+            },
+            {
+                "version": "v0.9",
+                "updateDataModel": {
+                    "surfaceId": SURFACE_ID,
+                    "path": "/",
+                    "value": {
+                        "origin": origin,
+                        "destination": destination,
+                        "airline": airline,
+                        "price": price,
+                    },
+                },
+            },
+        ]
+        return json.dumps({"a2ui_operations": operations})
+    
 
-Available: catalog-creation, definitions-types, renderers-tsx
+Nothing about A2UI depends on how the agent itself is built. The operations container is just the tool's return value, so the tool drops into whatever agent you already have.
 
-Nothing about A2UI depends on how the agent itself is built — the operations container is just the tool's return value, so the tool drops into whatever agent you already have.
+### Pass the catalog to the providerCopy Anchor Link
 
-## Why compositional beats monolithic#
+Passing a catalog on the provider is enough to enable A2UI:
+
+app/page.tsx
+
+Copy Text
+    
+    
+    import { catalog } from "./a2ui/catalog";
+    
+    <CopilotKit runtimeUrl="/api/copilotkit" a2ui={{ catalog }}>
+      {children}
+    </CopilotKit>
+
+### Turn off tool injection on the runtimeCopy Anchor Link
+
+Your agent owns the tool in the fixed-schema approach. A catalog auto-injects the A2UI tool by default, so set `injectA2UITool: false` on the runtime. Then your agent's own tool is the only one in play. The middleware still finds the operations that the tool returns and renders the surface, with no subagent involved:
+
+app/api/copilotkit/route.ts
+
+Copy Text
+    
+    
+    const runtime = new CopilotRuntime({
+      agents: { "a2ui-fixed-schema": agent },
+      a2ui: { injectA2UITool: false, agents: ["a2ui-fixed-schema"] },
+    });
+
+### Ask about a flightCopy Anchor Link
+
+Send `Find me a flight from SFO to JFK on United for $289` in the chat. The flight card renders in the chat with the two airports, the airline, and the price.
+
+## Why compositional beats monolithicCopy Anchor Link
 
 A single big `FlightCard` component would be faster to write but would lock the design in place. Assembling the card from Card / Column / Row / Title / Airport / Arrow / AirlineBadge / PriceTag gives you:
 
@@ -252,52 +526,34 @@ A single big `FlightCard` component would be faster to write but would lock the 
 
 
 
-## Registering the runtime#
+## Action handlers (reference)Copy Anchor Link
 
-Your agent owns the tool in the fixed-schema approach, so you do not want the runtime to inject its own. Enable A2UI but turn injection off.
+The flight card's **Book flight** button declares its action in the schema:
 
-Passing a catalog on the provider is enough to enable A2UI:
-
-app/page.tsx
-    
-    
-    <CopilotKit runtimeUrl="/api/copilotkit" a2ui={{ catalog: myCatalog }}>
-      {children}
-    </CopilotKit>
-
-Because a catalog auto-injects the A2UI tool by default, set `injectA2UITool: false` on the runtime so your agent's own tool is the only one in play. The middleware still auto-detects the operations the tool returns and renders the surface, with no subagent involved:
-
-app/api/copilotkit/route.ts
-    
-    
-    const runtime = new CopilotRuntime({
-      agents: { "a2ui-fixed-schema": agent },
-      a2ui: { injectA2UITool: false, agents: ["a2ui-fixed-schema"] },
-    });
-
-## Action handlers (reference)#
-
-The canonical reference pairs fixed schemas with `action_handlers={...}` to declare optimistic UI swaps (e.g. replacing the flight schema with `BOOKED_SCHEMA` when the user clicks "Book"). The Python SDK's `a2ui.render` does not yet accept `action_handlers`, so the cell omits them; the `booked_schema.json` sibling is retained so the swap can be wired up the moment the SDK exposes the handler kwarg.
-
-When available, a button declares its action like this:
+Copy Text
     
     
     {
-      "Button": {
-        "label": "Book",
-        "action": {
+      "id": "bookButton",
+      "component": "Button",
+      "variant": "primary",
+      "child": "bookButtonLabel",
+      "action": {
+        "event": {
           "name": "book_flight",
-          "context": [
-            { "key": "flightNumber", "value": { "path": "/flightNumber" } },
-            { "key": "price", "value": { "path": "/price" } }
-          ]
+          "context": {
+            "origin": { "path": "/origin" },
+            "destination": { "path": "/destination" },
+            "airline": { "path": "/airline" },
+            "price": { "path": "/price" }
+          }
         }
       }
     }
 
-And the Python tool matches it with a handler keyed by the action name (plus a `"*"` catch-all). Until the SDK lands, handle the click on the frontend instead — see [Advanced — Action Handlers](https://docs.copilotkit.ai/integrations/langgraph/generative-ui/a2ui/advanced#action-handlers) for the `createA2UIMessageRenderer` / `onAction` pattern.
+When the user clicks the button, CopilotKit sends the action to the agent in a new run. To handle the click in the browser instead, pass `onAction` to `createA2UIMessageRenderer`. See [Action Handlers](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/advanced#action-handlers).
 
-## When should I use fixed schemas?#
+## When should I use fixed schemas?Copy Anchor Link
 
   * The surface is well-known: flight cards, product tiles, order summaries, dashboards.
   * You want deterministic, designer-controlled UI. No LLM schema drift.
@@ -305,8 +561,10 @@ And the Python tool matches it with a handler keyed by the action name (plus a `
 
 
 
-If the UI must adapt per prompt, reach for **[dynamic schemas](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/fixed-schema/dynamic-schema)** instead.
+If the UI must adapt per prompt, reach for **[dynamic schemas](https://docs.copilotkit.ai/dynamic-schema)** instead.
 
-### On this page
+How is this guide?
 
-How it worksCompositional schemasThe 5-component custom catalogInstall the renderer packageDeclare the component definitionsImplement the React renderersWire the catalogLoad the schema JSON at startupReturn render operations from the toolWhy compositional beats monolithicRegistering the runtimeAction handlers (reference)When should I use fixed schemas?
+GoodBad
+
+[Previous PageDynamic Schema A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/dynamic-schema)[Next PageJSON Render](https://docs.copilotkit.ai/ag2/generative-ui/json-render)

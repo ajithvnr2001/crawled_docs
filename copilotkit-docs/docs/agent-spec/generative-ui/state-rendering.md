@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:52.535828+00:00
+fetched_at: 2026-12-22T10:00:53.283937+00:00
 ---
 
 # State Rendering
@@ -19,7 +19,7 @@ Copy MarkdownOpen
 
 Not available for agent-spec yet
 
-The code on this page comes from the showcase's `shared-state-streaming` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/state-rendering), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/state-rendering), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/state-rendering).
+The code on this page comes from the showcase's `shared-state-streaming` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/state-rendering), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/state-rendering), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/state-rendering).
 
 ## What is this?Copy Anchor Link
 

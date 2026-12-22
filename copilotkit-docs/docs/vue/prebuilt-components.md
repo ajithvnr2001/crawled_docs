@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/vue/prebuilt-components/
 title: Prebuilt Components
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:56.365590+00:00
+fetched_at: 2026-12-22T10:00:56.163006+00:00
 ---
 
 # Prebuilt Components

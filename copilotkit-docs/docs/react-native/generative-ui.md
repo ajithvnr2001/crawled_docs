@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/generative-ui/
 title: Generative UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:54.243518+00:00
+fetched_at: 2026-12-22T10:00:58.736574+00:00
 ---
 
 # Generative UI

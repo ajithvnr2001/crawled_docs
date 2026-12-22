@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/custom-look-and-feel/headless-ui/
 title: Headless UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:54.015169+00:00
+fetched_at: 2026-12-22T10:00:59.034719+00:00
 ---
 
 # Headless UI

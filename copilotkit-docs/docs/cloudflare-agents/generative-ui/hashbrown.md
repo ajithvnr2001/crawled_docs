@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/hashbrown/
 title: Hashbrown
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:27.342214+00:00
+fetched_at: 2026-12-22T10:00:25.004725+00:00
 ---
 
 # Hashbrown

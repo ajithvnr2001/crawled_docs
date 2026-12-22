@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/reasoning/
 title: Reasoning
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:28.615715+00:00
+fetched_at: 2026-12-22T10:00:24.853419+00:00
 ---
 
 # Reasoning

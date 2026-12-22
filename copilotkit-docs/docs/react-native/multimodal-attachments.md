@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/multimodal-attachments/
 title: Multimodal Attachments
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:55.098833+00:00
+fetched_at: 2026-12-22T10:00:58.225078+00:00
 ---
 
 # Multimodal Attachments

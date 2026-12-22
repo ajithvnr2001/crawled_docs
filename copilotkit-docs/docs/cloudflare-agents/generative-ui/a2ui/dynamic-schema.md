@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/a2ui/dynamic-schema/
 title: Dynamic Schema A2UI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:27.921905+00:00
+fetched_at: 2026-12-22T10:00:30.222463+00:00
 ---
 
 # Dynamic Schema A2UI

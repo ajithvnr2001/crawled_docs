@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/human-in-the-loop/governed-actions/
 title: Governed Action Approval UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:54.376206+00:00
+fetched_at: 2026-12-22T10:00:58.404830+00:00
 ---
 
 # Governed Action Approval UI
@@ -177,7 +177,7 @@ The sample reads the action from either interrupt shape:
 
 
 
-On resume, the agent runs the action only when it receives an approved answer for the same action id and reference. In a LangGraph Python agent, the tool calls `interrupt()` with the action and checks the resume value:
+On resume, the agent runs the action only when it receives an approved answer for the same action id and reference. In a LangChain Python agent, the tool calls `interrupt()` with the action and checks the resume value:
 
 agent.py
 
@@ -285,4 +285,4 @@ How is this guide?
 
 GoodBad
 
-[Previous PageHeadless Interrupts](https://docs.copilotkit.ai/react-native/human-in-the-loop/headless)[Next PageWebMCP](https://docs.copilotkit.ai/react-native/webmcp)
+[Previous PageHeadless Interrupts](https://docs.copilotkit.ai/react-native/human-in-the-loop/headless)[Next PageServer Tools](https://docs.copilotkit.ai/react-native/server-tools)

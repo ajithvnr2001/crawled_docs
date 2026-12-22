@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/interactive/
 title: Interactive components
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:27.606651+00:00
+fetched_at: 2026-12-22T10:00:24.966701+00:00
 ---
 
 # Interactive components

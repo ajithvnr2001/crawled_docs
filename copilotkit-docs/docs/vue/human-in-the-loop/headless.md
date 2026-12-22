@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/vue/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:56.406261+00:00
+fetched_at: 2026-12-22T10:00:56.748727+00:00
 ---
 
 # Headless Interrupts

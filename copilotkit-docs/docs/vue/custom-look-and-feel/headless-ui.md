@@ -2,120 +2,26 @@
 url: https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui/
 title: Fully Headless UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T10:48:38.989598+00:00
+fetched_at: 2026-12-22T10:00:57.552645+00:00
 ---
 
 # Fully Headless UI
 
 > Source: https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-[Prebuilt Components](https://docs.copilotkit.ai/vue/prebuilt-components)
-
-Custom Look and Feel
-
-[Slots](https://docs.copilotkit.ai/vue/custom-look-and-feel/slots)[Headless UI](https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui)
-
-[Programmatic Control](https://docs.copilotkit.ai/vue/programmatic-control)
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Headless UI
-
-BasicsChatCustom Look and Feel
+Chat/Custom Look and Feel
 
 # Fully Headless UI
 
 Build a Vue surface on CopilotKit’s reactive agent and runtime primitives.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 A headless UI gives you full control over the experience. You bring your own components, layout, and styling while CopilotKit handles agent communication, reactive message state, tool registration, and streaming. No `CopilotChat` shell is required: your Vue components compose the low-level primitives.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use headless UI when:
 
@@ -126,9 +32,9 @@ Use headless UI when:
 
 
 
-Going headless also transfers responsibility for the composer, accessibility, scroll behavior, attachments, reasoning, interrupts, and every message role to your application unless you deliberately compose the public Vue chat leaves.
+Going headless also transfers responsibility for the composer, accessibility, scroll behavior, attachments, reasoning, interrupts, and every message role to your application, unless you compose the CopilotKit chat components (`CopilotChatMessageView`, `CopilotChatAssistantMessage`, `CopilotChatUserMessage`).
 
-## The core composables#
+## The core composablesCopy Anchor Link
 
 These composables provide the same agent and runtime state used by the prebuilt chat:
 
@@ -141,15 +47,13 @@ These composables provide the same agent and runtime state used by the prebuilt 
 
 Composables must execute in a component below `CopilotKitProvider`; calling one above the provider has no injected runtime context.
 
-Vue has no useRenderToolCall composable
-
-The current Vue public API can register renderers with `useRenderTool` and `useDefaultRenderTool`, but it does not expose React's resolver-style `useRenderToolCall`. Use `CopilotChatMessageView` when a custom outer layout still needs the registered tool-rendering pipeline, or own tool-call dispatch explicitly through Vue slots.
-
-## Minimal example#
+## Minimal exampleCopy Anchor Link
 
 Start with a text-only message list and composer built from `useAgent` and `useCopilotKit`:
 
 HeadlessChat.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -191,6 +95,8 @@ HeadlessChat.vue
     </template>
 
 Render it below the runtime provider and a chat-configuration provider so agent-scoped custom renderers can resolve consistently:
+
+Copy Text
     
     
     <CopilotKitProvider runtime-url="/api/copilotkit">
@@ -199,13 +105,17 @@ Render it below the runtime provider and a chat-configuration provider so agent-
       </CopilotChatConfigurationProvider>
     </CopilotKitProvider>
 
+Type a message and press **Send**. Your message appears in the list, "Thinking…" shows while the agent runs, and then the reply appears.
+
 The trade-off is deliberate: this minimal example renders only text. Tool calls, reasoning messages, activity messages, interrupts, attachments, and custom before/after content do not appear until you wire them in.
 
-## Complete example#
+## Complete exampleCopy Anchor Link
 
-For a custom outer layout that should retain CopilotKit's complete message composition, use the public Vue leaves rather than rebuilding their state machines. `CopilotChatMessageView` already dispatches assistant, user, reasoning, tool, activity, interrupt, and custom before/after content:
+For a custom outer layout that should retain CopilotKit's complete message composition, use these chat components rather than rebuilding their state machines. `CopilotChatMessageView` already dispatches assistant, user, reasoning, tool, activity, interrupt, and custom before/after content:
 
 RenderedMessages.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -237,11 +147,11 @@ RenderedMessages.vue
       </CopilotChatMessageView>
     </template>
 
-### The Vue composition equivalent#
+### The Vue composition equivalentCopy Anchor Link
 
-React's complete example manually builds `useRenderedMessages()` from `useRenderToolCall`, `useRenderActivityMessage`, and `useRenderCustomMessages`. Vue exposes the latter two resolvers but not `useRenderToolCall`, so there is no honest one-for-one manual hook recreation. `CopilotChatMessageView` is the supported public composition boundary when you need all registered tool renderers.
+`CopilotChatMessageView` is the public component that renders tool calls with every registered tool renderer. Use it as shown above when your layout needs those renderers.
 
-### Per-role dispatch#
+### Per-role dispatchCopy Anchor Link
 
 If you choose a completely manual renderer, switch on every AG-UI message role:
 
@@ -256,21 +166,16 @@ If you choose a completely manual renderer, switch on every AG-UI message role:
 
 Missing a role means that content silently disappears from your custom surface.
 
-### Tool-call composition#
+### Tool-call compositionCopy Anchor Link
 
-The prebuilt message view resolves tool calls in this order: a named `tool-call-<name>` slot, the `tool-call` fallback slot, then renderers registered through `useRenderTool` / `useDefaultRenderTool`. Keep the public message view to retain that behavior. A fully manual Vue surface must own its tool-call rendering because no public resolver composable currently exposes the registered renderer as a callable function.
+`CopilotChatMessageView` resolves tool calls in this order: a named `tool-call-<name>` slot, the `tool-call` fallback slot, then renderers registered through `useRenderTool` / `useDefaultRenderTool`. Keep `CopilotChatMessageView` to retain that behavior. A fully manual Vue surface must own its tool-call rendering because no public resolver composable currently exposes the registered renderer as a callable function.
 
-### Bubble chrome#
+### Bubble chromeCopy Anchor Link
 
-Keep bubble components as pure chrome around already-rendered public leaves. That lets your design system own spacing, colors, and layout without copying the message parsing, toolbar, Markdown, tool-call, or reasoning logic.
+Keep bubble components as pure chrome around these already-rendered chat components. That lets your design system own spacing, colors, and layout without copying the message parsing, toolbar, Markdown, tool-call, or reasoning logic.
 
-## Next steps#
+How is this guide?
 
-  * [Slots](https://docs.copilotkit.ai/vue/custom-look-and-feel/slots) for a lower-effort customization.
-  * [CSS customization](https://docs.copilotkit.ai/vue/custom-look-and-feel/css) when only the visual design needs to change.
+GoodBad
 
-
-
-### On this page
-
-What is this?When should I use this?The core composablesMinimal exampleComplete exampleThe Vue composition equivalentPer-role dispatchTool-call compositionBubble chromeNext steps
+[Previous PageSlots (Subcomponents)](https://docs.copilotkit.ai/vue/custom-look-and-feel/slots)[Next PageThreads Drawer](https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer)

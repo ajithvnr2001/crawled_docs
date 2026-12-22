@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/langgraph-python/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:54.829899+00:00
+fetched_at: 2026-12-22T10:00:57.917545+00:00
 ---
 
 # State Streaming
@@ -198,8 +198,8 @@ Streamed values are previews. When the node finishes, the state it returns repla
 
 The backend pattern is always the same: map one streaming tool argument to one shared-state key. Each framework does this in its own way:
 
-  * LangGraph Python: `StateStreamingMiddleware` with `StateItem(...)` entries.
-  * LangGraph TypeScript: `copilotkitCustomizeConfig` with an `emitIntermediateState` mapping.
+  * LangChain Python: `StateStreamingMiddleware` with `StateItem(...)` entries.
+  * LangChain TypeScript: `copilotkitCustomizeConfig` with an `emitIntermediateState` mapping.
   * Direct SDK adapters: parse partial tool arguments in the streaming loop, and emit `STATE_SNAPSHOT` whenever the mapped value changes.
   * LlamaIndex and Pydantic AI: there is no per-token mapping. A backend tool sends a state snapshot after each step or tool call instead (see the setup above).
 

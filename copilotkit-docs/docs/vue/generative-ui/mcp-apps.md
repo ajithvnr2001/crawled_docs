@@ -2,129 +2,41 @@
 url: https://docs.copilotkit.ai/vue/generative-ui/mcp-apps/
 title: MCP Apps
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:06.836731+00:00
+fetched_at: 2026-12-22T10:00:57.218691+00:00
 ---
 
 # MCP Apps
 
 > Source: https://docs.copilotkit.ai/vue/generative-ui/mcp-apps/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
 Open-ended
-
-[MCP Apps](https://docs.copilotkit.ai/vue/generative-ui/mcp-apps)
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-MCP Apps
-
-Generative UIOpen-ended
 
 # MCP Apps
 
 Render interactive UI components from MCP servers directly in your chat interface.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## What is this?Copy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
-
-MCP Apps are MCP servers that expose tools with associated UI resources. When the agent calls one of these tools, CopilotKit automatically fetches the resource and renders the UI component in the chat; no additional frontend code required.
-
-**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/) — a free DeepLearning.AI short course taught by CopilotKit's CEO covering the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+MCP Apps are MCP servers that expose tools with associated UI resources. When the agent calls one of these tools, CopilotKit automatically fetches the resource and renders the UI component in the chat. You do not need to write more frontend code.
 
 Key benefits:
 
-  * **Zero frontend code** — UI components are served by the MCP server
-  * **Full interactivity** — components can use HTML, CSS, and JavaScript
-  * **Secure sandboxing** — content runs in isolated iframes
-  * **Thread persistence** — MCP Apps are stored in conversation history and restored on reconnect
+  * **Zero frontend code** : UI components are served by the MCP server
+  * **Full interactivity** : components can use HTML, CSS, and JavaScript
+  * **Secure sandboxing** : content runs in isolated iframes
+  * **Thread persistence** : MCP Apps are stored in conversation history and restored on reconnect
 
 
 
-## Wire the runtime to your MCP server(s)#
+## Wire the runtime to your MCP server(s)Copy Anchor Link
 
-A single `mcpApps.servers` entry on the runtime is all it takes. The runtime auto-applies the MCP Apps middleware to every registered agent: each time an agent calls a tool backed by an MCP UI resource, the middleware fetches the resource and emits an `activity` event that Vue's built-in `MCPAppsActivityRenderer` renders inline in the chat as a sandboxed iframe.
+Add your servers to `mcpApps.servers` on the runtime. The runtime adds the MCP Apps middleware to every registered agent. When an agent calls a tool that has a UI resource, the middleware gets the resource and sends an `activity` event. The Vue `MCPAppsActivityRenderer` shows it in the chat as a sandboxed iframe.
 
 server.ts
+
+Copy Text
     
     
     import { CopilotRuntime } from "@copilotkit/runtime/v2";
@@ -146,11 +58,13 @@ Always pin a serverId
 
 In production, always provide a stable `serverId`. Without it, CopilotKit hashes the server URL, and a URL change (for example between environments) silently breaks restoration of MCP Apps persisted in earlier conversation threads.
 
-## No frontend renderer needed#
+## No frontend renderer neededCopy Anchor Link
 
-Unlike custom activity types, the MCP Apps renderer is already registered by `CopilotKitProvider` out of the box. A plain `<CopilotChat />` is enough; no manual renderer wiring is required.
+Unlike custom activity types, the MCP Apps renderer is already registered by `CopilotKitProvider`. A plain `<CopilotChat />` is enough; no manual renderer wiring is required.
 
 src/App.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -163,7 +77,9 @@ src/App.vue
       </CopilotKitProvider>
     </template>
 
-## Sandbox and widget storage#
+Ask the agent to use a tool from your MCP server. The tool's UI appears in the chat as an iframe.
+
+## Sandbox and widget storageCopy Anchor Link
 
 Each MCP App runs in a sandboxed iframe with an opaque origin. A widget can't read your page's cookies, storage or DOM. It can't read responses from your APIs either, unless an API allows cross-origin requests, for example with `Access-Control-Allow-Origin: *`. It can still send requests, so protect state-changing endpoints against cross-site request forgery as you would for any other site. The trade-off is that the widget can't use `localStorage`, `sessionStorage`, `IndexedDB` or cookies of its own either.
 
@@ -174,6 +90,8 @@ The MCP Apps spec pairs `allow-same-origin` with a sandbox served from a separat
 If you wrote a widget yourself and it needs storage, you can restore `allow-same-origin`:
 
 Trusted widget configuration
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -193,13 +111,15 @@ Only for widgets you trust
 
 With `allowSameOriginFallback`, every MCP App runs with your page's origin. Any connected MCP server's widget can then read your cookies and storage and act as the signed-in user. Don't enable it if you connect third-party MCP servers.
 
-## Transport types#
+## Transport typesCopy Anchor Link
 
 The middleware supports two transport types:
 
-### HTTP#
+### HTTPCopy Anchor Link
 
 Use this format to connect to an MCP server that accepts standard HTTP requests:
+
+Copy Text
     
     
     {
@@ -208,9 +128,11 @@ Use this format to connect to an MCP server that accepts standard HTTP requests:
       serverId: "my-http-server"
     }
 
-### SSE#
+### SSECopy Anchor Link
 
 Use this format to connect to an MCP server that streams events over a persistent connection:
+
+Copy Text
     
     
     {
@@ -224,19 +146,21 @@ Use this format to connect to an MCP server that streams events over a persisten
 
 Keep credentials on the runtime; do not expose private MCP tokens in Vue code.
 
-## Example MCP servers#
+## Example MCP serversCopy Anchor Link
 
 Try these open-source MCP Apps servers to get started:
 
-  * [Excalidraw](https://mcp.excalidraw.com) — collaborative whiteboard rendered in-chat
-  * [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps) — canonical reference implementations
+  * [Excalidraw](https://mcp.excalidraw.com): collaborative whiteboard rendered in-chat
+  * [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps): canonical reference implementations
 
 
 
-## Choose your AI backend
+## Choose your AI backendCopy Anchor Link
 
-See [Integrations](https://ssr-placeholder.invalid//integrations) for all available frameworks (generative-ui/mcp-apps).
+[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain (Python)](https://docs.copilotkit.ai/vue/langgraph-python/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain (JavaScript)](https://docs.copilotkit.ai/vue/langgraph-typescript/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain (Python, FastAPI)](https://docs.copilotkit.ai/vue/langgraph-fastapi/generative-ui/mcp-apps)### [Langchain DeepAgents](https://docs.copilotkit.ai/vue/deepagents/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Google ADK](https://docs.copilotkit.ai/vue/google-adk/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)ADK JS](https://docs.copilotkit.ai/vue/google-adk-js/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)Mastra](https://docs.copilotkit.ai/vue/mastra/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI Flows](https://docs.copilotkit.ai/vue/crewai-crews/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)PydanticAI](https://docs.copilotkit.ai/vue/pydantic-ai/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity](https://docs.copilotkit.ai/vue/google-antigravity/generative-ui/mcp-apps)### [OpenAI Agents SDK (Python)](https://docs.copilotkit.ai/vue/openai-agents-python/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/cloudflare-agents.svg)Cloudflare Agents](https://docs.copilotkit.ai/vue/cloudflare-agents/generative-ui/mcp-apps)### [Claude Agent SDK (Python)](https://docs.copilotkit.ai/vue/claude-sdk-python/generative-ui/mcp-apps)### [Claude Agent SDK (TypeScript)](https://docs.copilotkit.ai/vue/claude-sdk-typescript/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)Agno](https://docs.copilotkit.ai/vue/agno/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2](https://docs.copilotkit.ai/vue/ag2/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndex](https://docs.copilotkit.ai/vue/llamaindex/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (Python)](https://docs.copilotkit.ai/vue/strands/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (TypeScript)](https://docs.copilotkit.ai/vue/strands-typescript/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (Python)](https://docs.copilotkit.ai/vue/ms-agent-python/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (.NET)](https://docs.copilotkit.ai/vue/ms-agent-dotnet/generative-ui/mcp-apps)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Harness (.NET)](https://docs.copilotkit.ai/vue/ms-agent-harness-dotnet/generative-ui/mcp-apps)
 
-### On this page
+How is this guide?
 
-What is this?Wire the runtime to your MCP server(s)No frontend renderer neededSandbox and widget storageTransport typesHTTPSSEExample MCP servers
+GoodBad
+
+[Previous PageTool Call Rendering](https://docs.copilotkit.ai/vue/generative-ui/tool-rendering)[Next PageShared State](https://docs.copilotkit.ai/vue/shared-state)

@@ -1,263 +1,158 @@
 ---
 url: https://docs.copilotkit.ai/ag2/generative-ui/tool-based/
-title: Tool Rendering
+title: Components as Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:44:11.110788+00:00
+fetched_at: 2026-12-22T10:00:53.437481+00:00
 ---
 
-# Tool Rendering
+# Components as Tools
 
 > Source: https://docs.copilotkit.ai/ag2/generative-ui/tool-based/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAG2
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ag2)[Quickstart](https://docs.copilotkit.ai/ag2/quickstart)[Build with agents](https://docs.copilotkit.ai/ag2/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ag2/frontend-tools)
-
-Generative UI
-
 Controlled
 
-[Components as Tools](https://docs.copilotkit.ai/ag2/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/ag2/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/ag2/generative-ui/state-rendering)
+# Components as Tools
 
-Declarative
+Let your agent render rich React components directly in the chat by calling them as tools.
 
-Open-ended
+Copy MarkdownOpen
 
-Interactivity
+Tool-Based Generative UI
 
-Shared state
+DemoCode
 
-Human-in-the-loop
+[](https://showcase-ag2-production.up.railway.app/demos/gen-ui-tool-based "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ag2/src/app/demos/gen-ui-tool-based "View the code on GitHub")
 
-[WebMCP](https://docs.copilotkit.ai/ag2/webmcp)
+Waking up the demo
 
-Agent capabilities
+## What is this?Copy Anchor Link
 
-AG2
+Tool-based Generative UI is the simplest form of Generative UI: you register a React component with `useComponent`, and CopilotKit exposes it to the agent as a tool. When the agent calls the tool, CopilotKit renders your component inline in the chat, passing the tool's arguments straight through as typed props.
 
-[Sub-agents](https://docs.copilotkit.ai/ag2/multi-agent/subagents)
+Unlike [tool rendering](https://docs.copilotkit.ai/ag2/generative-ui/tool-rendering), which wraps a real backend tool in a custom UI, tool-based GenUI is the component. There is no handler, no user interaction, no server-side execution. The agent decides when to show it, populates the data, and CopilotKit renders it.
 
-Intelligence
+## When should I use this?Copy Anchor Link
 
-[Overview](https://docs.copilotkit.ai/ag2/intelligence/overview)
+Use `useComponent` when you want to:
 
-Get started
+  * Display rich UI (cards, charts, tables, dashboards) inline in the chat
+  * Show structured data the agent has derived from its reasoning
+  * Render previews, status indicators, or visual summaries
+  * Let the agent present information beyond plain text
 
-Features
 
-AG-UI Streams
 
-[Automatic Learning](https://docs.copilotkit.ai/ag2/learning)
+For components that need user interaction, see [Human-in-the-loop](https://docs.copilotkit.ai/ag2/human-in-the-loop). For operational transparency around a real backend tool, see [Tool rendering](https://docs.copilotkit.ai/ag2/generative-ui/tool-rendering).
 
-[User Memories](https://docs.copilotkit.ai/ag2/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ag2/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ag2/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ag2/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ag2/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ag2/intelligence/channels)
+## How it works in codeCopy Anchor Link
 
-Hosting
+### Nothing to wire on the agentCopy Anchor Link
 
-Backend
+AG2's AG-UI stream surfaces frontend-registered tools to the model on every run, so the agent declares none of its own. A component registered with `useComponent` reaches the model through the AG-UI request payload, and the model calls it by name. Leave `tools` empty when the only tools in play are frontend ones.
 
-Runtime
+src/agents/chart_agent.py
 
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ag2/telemetry)[Community frameworks](https://docs.copilotkit.ai/ag2/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Tool Call Rendering
-
-Generative UIControlled
-
-# Tool Rendering
-
-Render your agent's tool calls with custom UI components.
-
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
-
-Tools are a way for the LLM to call predefined, typically, deterministic functions. CopilotKit allows you to render these tools in the UI as a custom component, which we call **Generative UI**.
-
-CopilotKit consumes AG-UI protocol events streamed by AG2 over `/chat`. See the [AG2 AG-UI integration docs](https://docs.ag2.ai/docs/user-guide/ag-ui/).
-
-## When should I use this?#
-
-Rendering tools in the UI is useful when you want to provide the user with feedback about what your agent is doing, specifically when your agent is calling tools. CopilotKit allows you to fully customize how these tools are rendered in the chat.
-
-## Implementation#
-
-### Run and connect your agent#
-
-Start your AG2 backend with a `/chat` endpoint and connect CopilotKit to that endpoint.
-
-### Give your agent a tool to call#
-
-Python
-
-agent.py
+Copy Text
     
     
-    from typing import Annotated
-    
-    from fastapi import FastAPI, Header
-    from fastapi.responses import StreamingResponse
-    from pydantic import Field
-    
-    from ag2 import Agent, tool
-    from ag2.ag_ui import AGUIStream, RunAgentInput
+    from ag2 import Agent
+    from ag2.ag_ui import AGUIStream
     from ag2.config import OpenAIResponsesConfig
     
-    @tool
-    def get_weather(
-        location: Annotated[str, Field(description="Fully spelled out location")],
-    ) -> str:
-        """Get the weather for a given location. Ensure location is fully spelled out."""
-        return f"The weather in {location} is sunny."
-    
-    agent = Agent(
-        name="assistant",
-        prompt="You are a helpful assistant.",
-        config=OpenAIResponsesConfig(model="gpt-5.5"),
-        tools=[get_weather],
+    chart_agent = Agent(
+        name="chart_agent",
+        prompt=SYSTEM_PROMPT,
+        config=OpenAIResponsesConfig(model="gpt-6-luna"),
+        tools=[],
     )
     
-    stream = AGUIStream(agent)
-    app = FastAPI()
-    
-    @app.post("/chat")
-    async def run_agent(
-        message: RunAgentInput,
-    accept: str | None = Header(None),
-    ) -> StreamingResponse:
-        return StreamingResponse(
-            stream.dispatch(message, accept=accept),
-            media_type=accept or "text/event-stream",
-        )
+    chart_stream = AGUIStream(chart_agent)
 
-### Render the tool call in your frontend#
+### Tell the model when to call itCopy Anchor Link
 
-At this point, your agent will be able to call the `get_weather` tool. Now we just need to add a `useRenderTool` hook to render the tool call in the UI.
+This is the part that is easy to miss. The tool arrives on every run, but a model with no instruction about it will answer in prose and never call it. Name the tool in `prompt` and say what it is for.
 
-Important
+src/agents/chart_agent.py
 
-In order to render a tool call in the UI, the name of the action must match the name of the tool.
-
-app/page.tsx
+Copy Text
     
     
-    import { z } from "zod"; 
-    import { useRenderTool } from "@copilotkit/react-core/v2"; 
-    // ...
-    
-    const YourMainContent = () => {
-      // ...
-      useRenderTool({
-        name: "get_weather",
-        parameters: z.object({ location: z.string() }),
-        render: ({status, parameters}) => {
-          return (
-            <p className="text-gray-500 mt-2">
-              {status !== "complete" && "Calling weather API..."}
-              {status === "complete" && `Called the weather API for ${parameters.location}.`}
-            </p>
-          );
-        },
-      });
-      // ...
-    }
+    SYSTEM_PROMPT = (
+        "You are a data visualization assistant. "
+        "When the user asks for a chart, call `render_bar_chart` with a "
+        "concise title and a `data` array of `{label, value}` items. "
+        "Keep chat responses brief and let the chart do the talking."
+    )
 
-#### Render structured results
+The built-in agent needs no backend step. Import the hook and Zod in the component that registers the tool:
 
-A tool that returns structured data (a Pydantic model, a dict, a list) reaches the frontend as its serialized JSON in `result`, because the protocol has no JSON part. Parse it before rendering it as a card:
-
-app/page.tsx
+Copy Text
     
     
-    useRenderTool({
-      name: "get_weather",
-      parameters: z.object({ location: z.string() }),
-      render: ({ status, result }) => {
-    if (status !== "complete" || typeof result !== "string") return <p>Calling weather API...</p>;
-        const weather = JSON.parse(result) as { temperature: number; conditions: string };
-        return <p>{weather.temperature}° · {weather.conditions}</p>;
-      },
+    import { useComponent } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+
+`useComponent` takes a name, a Zod schema for its props, and the component to render. The hook registers it as a frontend tool, so the agent can call it. The schema becomes the tool's parameters, which tell the model which arguments to send.
+
+`parameters` is optional, but leaving it out advertises the tool with an empty parameter schema (`{ "type": "object", "properties": {} }`). The model then has nothing to fill in, so it calls the tool with no arguments and your component renders with no props. Pass a schema for any component that needs data.
+
+Define the props of your component as a Zod schema:
+
+bar-chart.tsx
+
+Copy Text
+    
+    
+    import { z } from "zod";
+    
+    export const barChartPropsSchema = z.object({
+      title: z.string().describe("Chart title"),
+      description: z.string().describe("Brief description or subtitle"),
+      data: z.array(
+        z.object({
+          label: z.string(),
+          value: z.number(),
+        }),
+      ),
     });
 
-### Give it a try!#
+Pass the schema and your component to `useComponent`:
 
-Try asking the agent to get the weather for a location. You should see the custom UI component that we added render the tool call and display the arguments that were passed to the tool.
+page.tsx
 
-## Default Tool Rendering#
-
-`useDefaultRenderTool` provides a catch-all renderer for **any tool** that doesn't have a specific `useRenderToolCall` defined. This is useful for:
-
-  * Displaying all tool calls during development
-  * Rendering MCP (Model Context Protocol) tools
-  * Providing a generic fallback UI for unexpected tools
-
-
-
-app/page.tsx
+Copy Text
     
     
-    import { useDefaultRenderTool } from "@copilotkit/react-core/v2"; 
-    // ...
-    
-    const YourMainContent = () => {
-      // ...
-      useDefaultRenderTool({
-        render: ({ name, args, status, result }) => {
-          return (
-            <div style={{ color: "black" }}>
-              <span>
-                {status === "complete" ? "✓" : "⏳"}
-                {name}
-              </span>
-              {status === "complete" && result && (
-                <pre>{JSON.stringify(result, null, 2)}</pre>
-              )}
-            </div>
-          );
-        },
+      useComponent({
+        name: "render_bar_chart",
+        description: "Display a bar chart with labeled numeric values.",
+        parameters: barChartPropsSchema,
+        render: BarChart,
       });
-      // ...
-    };
 
-Unlike `useRenderToolCall`, which targets a specific tool by name, `useDefaultRenderTool` catches **all** tools that don't have a dedicated renderer.
+`BarChart` is your own React component. It reads only its props and can stream in as the agent fills the payload. The demo builds it with [Recharts](https://recharts.org). It does not know anything about CopilotKit.
 
-In v2, use [`useDefaultRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useDefaultRenderTool) for wildcard fallback rendering, and [`useRenderTool`](https://docs.copilotkit.ai/reference/v2/hooks/useRenderTool) for named or wildcard renderer registration.
+The `name` you pass to `useComponent` is what the agent sees as the tool name. Make it a verb like `render_bar_chart` or `show_weather` so the LLM reliably picks it when the user asks for that visualization.
 
-### On this page
+To check it, ask the agent for a bar chart of quarterly sales. The bar chart renders inline in the chat with the data from the agent.
 
-What is this?When should I use this?ImplementationRun and connect your agentGive your agent a tool to callRender the tool call in your frontendGive it a try!Default Tool Rendering
+## Rendering in a headless chatCopy Anchor Link
+
+CopilotKit's built-in chat components render registered components for you. A headless or custom chat renders the message list itself, so no tool call renders unless you render it. The component is registered and the agent calls it, but the chat stays empty.
+
+Render the tool calls on each assistant message with `CopilotChatToolCallsView`:
+
+Copy Text
+    
+    
+    import { CopilotChatToolCallsView } from "@copilotkit/react-core/v2";
+    
+    <CopilotChatToolCallsView message={assistantMessage} messages={allMessages} />;
+
+It looks up the sibling `tool`-role message for each tool call and hands both to the registered renderer. For finer placement, call `useRenderToolCall()` and render each tool call yourself. See [Headless UI](https://docs.copilotkit.ai/ag2/custom-look-and-feel/headless-ui).
+
+How is this guide?
+
+GoodBad
+
+[Previous PageFrontend-tools](https://docs.copilotkit.ai/ag2/frontend-tools)[Next PageTool Call Rendering](https://docs.copilotkit.ai/ag2/generative-ui/tool-rendering)

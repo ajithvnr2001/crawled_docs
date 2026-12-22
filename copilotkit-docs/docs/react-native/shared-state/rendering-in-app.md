@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/shared-state/rendering-in-app/
 title: Render agent state in your app
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:55.165453+00:00
+fetched_at: 2026-12-22T10:00:58.053008+00:00
 ---
 
 # Render agent state in your app

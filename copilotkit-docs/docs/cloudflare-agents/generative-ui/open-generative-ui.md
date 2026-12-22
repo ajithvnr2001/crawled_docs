@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/open-generative-ui/
 title: Open Generative UI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:27.694079+00:00
+fetched_at: 2026-12-22T10:00:24.813289+00:00
 ---
 
 # Open Generative UI

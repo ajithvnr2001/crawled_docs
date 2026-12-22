@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/a2ui/fixed-schema/
 title: Fixed Schema A2UI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:27.519863+00:00
+fetched_at: 2026-12-22T10:00:30.071520+00:00
 ---
 
 # Fixed Schema A2UI

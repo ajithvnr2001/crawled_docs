@@ -2,138 +2,46 @@
 url: https://docs.copilotkit.ai/vue/custom-look-and-feel/slots/
 title: Slots (Subcomponents)
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T10:48:38.929852+00:00
+fetched_at: 2026-12-22T10:00:57.359292+00:00
 ---
 
 # Slots (Subcomponents)
 
 > Source: https://docs.copilotkit.ai/vue/custom-look-and-feel/slots/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-[Prebuilt Components](https://docs.copilotkit.ai/vue/prebuilt-components)
-
-Custom Look and Feel
-
-[Slots](https://docs.copilotkit.ai/vue/custom-look-and-feel/slots)[Headless UI](https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui)
-
-[Programmatic Control](https://docs.copilotkit.ai/vue/programmatic-control)
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Slots
-
-BasicsChatCustom Look and Feel
+Chat/Custom Look and Feel
 
 # Slots (Subcomponents)
 
 Customize Vue chat surfaces with named and scoped slots.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Every CopilotKit Vue chat component is composed from named slots. Use them to replace one visible piece while retaining the runtime connection, reactive message state, streaming behavior, and the rest of the prebuilt surface.
 
 Vue offers three practical levels of slot customization:
 
-  1. **Classes and attributes on public leaves** — compose a leaf such as `CopilotChatMessageView` and pass `class` or other attributes to it.
-  2. **Scoped-slot composition** — consume the slot's data and actions while replacing only that part of the template.
-  3. **Custom components** — render your own Vue component inside the slot.
+  1. **Classes and attributes on the chat components** : compose one of the chat components (`CopilotChatMessageView`, `CopilotChatAssistantMessage`, `CopilotChatUserMessage`, `CopilotChatInput`) and pass `class` or other attributes to it.
+  2. **Scoped-slot composition** : consume the slot's data and actions while replacing only that part of the template.
+  3. **Custom components** : render your own Vue component inside the slot.
 
 
 
-Slots are recursive: a root `message-view` slot can render the public message view, whose `assistant-message` slot can render the public assistant leaf, whose `copy-button` slot can replace one toolbar control. This is Vue's native equivalent of the React slot-object hierarchy; React-style component or props-override objects are not Vue APIs.
+Slots are recursive: a root `message-view` slot can render `CopilotChatMessageView`, whose `assistant-message` slot can render `CopilotChatAssistantMessage`, whose `copy-button` slot can replace one toolbar control.
 
-## What it looks like in code#
+## What it looks like in codeCopy Anchor Link
 
-The examples below replace the same three surfaces as the root guide: the welcome screen, assistant message card, and input disclaimer.
+The examples below replace the welcome screen, the assistant message card, and the input disclaimer.
 
-### Welcome screen slot#
+### Welcome screen slotCopy Anchor Link
 
 The `welcome-screen` slot replaces the empty state shown before the first message. Its scoped props include the input and suggestion actions, so a custom screen can still submit a message through the existing chat:
 
 SupportChat.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -153,11 +61,13 @@ SupportChat.vue
       </CopilotChat>
     </template>
 
-### Assistant message slot#
+### Assistant message slotCopy Anchor Link
 
-Use the `message-view` slot to compose the public message leaf components, then customize their own slots or events. This keeps the component hierarchy and provider ancestry intact:
+Use the `message-view` slot to compose the chat components, then customize their own slots or events. This keeps the component hierarchy and provider ancestry intact:
 
 SupportChat.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -190,14 +100,21 @@ SupportChat.vue
 
 The message components expose further named slots for user messages, assistant toolbars and buttons, tool calls, reasoning messages, and activity messages. For activity rendering, `CopilotChatMessageView` first looks for `activity-<activityType>`, then `activity-message`.
 
-### Disclaimer slot#
+### Disclaimer slotCopy Anchor Link
 
 The input's `disclaimer` slot replaces the text below the composer while leaving the textarea, send button, attachments, and transcription controls alone:
+
+Copy Text
     
     
     <CopilotChat>
       <template #input="inputProps">
-        <CopilotChatInput v-bind="inputProps">
+        <CopilotChatInput
+          v-bind="inputProps"
+          :mode="inputProps.inputMode"
+          :tools-menu="inputProps.inputToolsMenu"
+          :show-disclaimer="true"
+        >
           <template #disclaimer>
             <p class="support-disclaimer">Responses may be inaccurate.</p>
           </template>
@@ -205,9 +122,11 @@ The input's `disclaimer` slot replaces the text below the composer while leaving
       </template>
     </CopilotChat>
 
-## Tailwind Classes#
+## Tailwind ClassesCopy Anchor Link
 
-Vue does not accept a Tailwind string in place of a slot. Add `class` to the public leaf you compose inside the scoped slot, or add classes to your own markup:
+Add `class` to the chat component you compose inside the scoped slot, or add classes to your own markup:
+
+Copy Text
     
     
     <CopilotChat>
@@ -220,9 +139,11 @@ Vue does not accept a Tailwind string in place of a slot. Add `class` to the pub
       </template>
     </CopilotChat>
 
-## Props Override#
+## Props OverrideCopy Anchor Link
 
-React's slot-object props override has no direct Vue equivalent. Bind props, listeners, and attributes to the public Vue leaf rendered inside the slot:
+Bind props, listeners, and attributes to the chat component rendered inside the slot:
+
+Copy Text
     
     
     <CopilotChat>
@@ -235,9 +156,11 @@ React's slot-object props override has no direct Vue equivalent. Bind props, lis
       </template>
     </CopilotChat>
 
-## Custom Components#
+## Custom ComponentsCopy Anchor Link
 
 For full control, render your own component. It receives the scoped data you choose to pass through:
+
+Copy Text
     
     
     <CopilotChat>
@@ -246,15 +169,17 @@ For full control, render your own component. It receives the scoped data you cho
       </template>
     </CopilotChat>
 
-Once you replace a complete slot, your component owns that part's rendering. Compose public leaves when you want to preserve CopilotKit's default behavior.
+Once you replace a complete slot, your component owns that part's rendering. Compose the chat components when you want to preserve CopilotKit's default behavior.
 
-## Nested Slots (Drill-Down)#
+## Nested Slots (Drill-Down)Copy Anchor Link
 
-Named slots nest through public Vue leaves instead of nested configuration objects.
+Named slots nest through the chat components.
 
-### Two levels deep#
+### Two levels deepCopy Anchor Link
 
 Override the assistant toolbar while keeping the default message renderer:
+
+Copy Text
     
     
     <CopilotChat>
@@ -271,9 +196,11 @@ Override the assistant toolbar while keeping the default message renderer:
       </template>
     </CopilotChat>
 
-### Three levels deep#
+### Three levels deepCopy Anchor Link
 
 Replace a specific toolbar button and keep its imperative action attached:
+
+Copy Text
     
     
     <CopilotChatAssistantMessage v-bind="assistantProps">
@@ -282,9 +209,11 @@ Replace a specific toolbar button and keep its imperative action attached:
       </template>
     </CopilotChatAssistantMessage>
 
-## Labels#
+## LabelsCopy Anchor Link
 
 Use the `labels` prop on a prebuilt surface for text-only changes:
+
+Copy Text
     
     
     <CopilotChat
@@ -297,9 +226,9 @@ Use the `labels` prop on a prebuilt surface for text-only changes:
 
 Use slots for structure and behavior, and labels for the existing user-facing copy.
 
-## Available Slots#
+## Available SlotsCopy Anchor Link
 
-### `CopilotChat` / `CopilotSidebar` / `CopilotPopup`#
+### `CopilotChat` / `CopilotSidebar` / `CopilotPopup`Copy Anchor Link
 
 The chat surfaces expose these root slots. Most are scoped with the state and actions needed to preserve the default behavior:
 
@@ -314,6 +243,8 @@ Slot| Description
 `welcome-message`| Only the default welcome copy area.  
 `interrupt`| A pending interrupt and its resolver.  
   
+Every slot above works the same on `CopilotChat`, `CopilotSidebar`, and `CopilotPopup`.
+
 `CopilotSidebar` and `CopilotPopup` additionally expose:
 
 Slot| Description  
@@ -321,7 +252,7 @@ Slot| Description
 `header`| Modal header with open state and close actions.  
 `toggle-button`| Launcher with `isOpen`, `toggle`, `open`, and `close`.  
   
-### `CopilotChatMessageView`#
+### `CopilotChatMessageView`Copy Anchor Link
 
 Slot| Description  
 ---|---  
@@ -335,7 +266,7 @@ Slot| Description
 `message-before` / `message-after`| Metadata-aware content around each message.  
 `cursor`| Streaming cursor.  
   
-### Public message and input leaves#
+### Message and input chat componentsCopy Anchor Link
 
   * `CopilotChatAssistantMessage` exposes `layout`, `message-renderer`, `tool-calls-view`, `toolbar`, `toolbar-items`, and individual copy, feedback, read-aloud, and regenerate button slots.
   * `CopilotChatUserMessage` exposes `layout`, `message-renderer`, `toolbar`, `toolbar-items`, copy/edit buttons, and branch navigation.
@@ -345,6 +276,8 @@ Slot| Description
 
 Use the narrowest slot that expresses the change. It preserves more built-in behavior and reduces the amount of state and accessibility wiring you own.
 
-### On this page
+How is this guide?
 
-What is this?What it looks like in codeWelcome screen slotAssistant message slotDisclaimer slotTailwind ClassesProps OverrideCustom ComponentsNested Slots (Drill-Down)Two levels deepThree levels deepLabelsAvailable SlotsCopilotChat / CopilotSidebar / CopilotPopupCopilotChatMessageViewPublic message and input leaves
+GoodBad
+
+[Previous PagePrebuilt Components](https://docs.copilotkit.ai/vue/prebuilt-components)[Next PageFully Headless UI](https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui)

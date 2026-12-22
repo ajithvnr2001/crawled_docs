@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.849839+00:00
+fetched_at: 2026-12-22T10:00:59.268044+00:00
 ---
 
 # Voice

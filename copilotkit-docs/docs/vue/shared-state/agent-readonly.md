@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/vue/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:55.810870+00:00
+fetched_at: 2026-12-22T10:00:55.931318+00:00
 ---
 
 # Agent Read-Only Context
@@ -41,7 +41,7 @@ Call `useAgentContext({ description, value })` once per value you want to publis
 
   * Refreshed whenever the supplied ref or getter changes.
   * Automatically removed when the component unmounts.
-  * Sent to the agent with every run. The Built-in Agent adds each entry to its system prompt. A Python LangGraph agent adds the entries through `CopilotKitMiddleware`.
+  * Sent to the agent with every run. The Built-in Agent adds each entry to its system prompt. A Python LangChain agent adds the entries through `CopilotKitMiddleware`.
 
 
 

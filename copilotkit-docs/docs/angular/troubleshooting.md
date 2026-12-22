@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/troubleshooting/
 title: Troubleshooting Angular apps
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.756495+00:00
+fetched_at: 2026-12-22T10:00:59.304811+00:00
 ---
 
 # Troubleshooting Angular apps

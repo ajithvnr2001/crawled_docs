@@ -2,75 +2,47 @@
 url: https://docs.copilotkit.ai/slack/connect/
 title: Connect and run your agent in Slack
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:26:55.615991+00:00
+fetched_at: 2026-12-22T10:00:57.663575+00:00
 ---
 
 # Connect and run your agent in Slack
 
 > Source: https://docs.copilotkit.ai/slack/connect/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelSlackAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/slack)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/slack/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/slack/tools)[Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/slack/rich-messages)[Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive)[Commands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/slack/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/slack/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Connect and run your agent
-
-Getting Started
-
 # Connect and run your agent in Slack
 
 Run any supported agent framework in Slack through a cloud-hosted Intelligence connection.
 
-In this guide, you will connect an AG-UI agent to a managed Slack app, start a long-running Channels SDK listener, and verify a real workspace message. CopilotKit Intelligence holds the Slack credentials; your process holds the agent and application logic.
+Copy MarkdownOpen
+
+Run your agent as a Slack app. CopilotKit Intelligence holds the Slack credentials, and your process holds the agent and the application logic.
 
 New to the product? Start with the [Channels overview](https://docs.copilotkit.ai/slack) to understand how the SDK, Runtime, Intelligence, and provider connection fit together.
 
 Before you continue, [configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence). You should have `CHANNEL_CODE` and `CPK_INTELLIGENCE_API_KEY`.
 
-## Start with your coding agent#
+## Start with your coding agentCopy Anchor Link
 
-Use this prompt to connect your agent to Slack, start the Channels SDK listener, and verify a real workspace message. You can also follow the manual steps below.
+Use this prompt to connect your agent to Slack, start the runner, and verify a real workspace message. You can also follow the manual steps below.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
-## Before you start#
+## Before you startCopy Anchor Link
 
   * Node.js 22 or later; the managed launcher requires the global `WebSocket` available in Node.js 22+
   * A long-running Node host or container; serverless request handlers cannot own the persistent gateway connection
 
 
 
-## Build and run your Channel#
+## Build and run your ChannelCopy Anchor Link
 
-### Create the runner#
+### Create the runnerCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     mkdir my-slack-channel
@@ -81,11 +53,15 @@ Terminal
 Use this tested package combination. Keep exact versions in your lockfile and verify compatibility before changing either package.
 
 Terminal
+
+Copy Text
     
     
     npm install --save-exact @copilotkit/channels@0.11.0 @copilotkit/runtime@1.73.3
 
 Terminal
+
+Copy Text
     
     
     npm install -D tsx typescript @types/node
@@ -93,6 +69,8 @@ Terminal
 Add a NodeNext TypeScript configuration:
 
 tsconfig.json
+
+Copy Text
     
     
     {
@@ -108,34 +86,19 @@ tsconfig.json
       "include": ["*.ts", "*.tsx"]
     }
 
-### Connect your agent backend#
+### Connect your agent backendCopy Anchor Link
 
-The Channels process can use any supported backend. The selector's **Agent backend** controls the setup below. It must export a fresh `makeAgent(threadId)` result for each Slack conversation; do not share one stateful agent instance across threads.
+The runner can use any supported backend. The selector's **Agent backend** controls the setup below. It must export a fresh `makeAgent(threadId)` result for each Slack conversation; do not share one stateful agent instance across threads.
 
-The Built-in Agent runs in the same Node.js process as Channels, so it does not need an `AGENT_URL` or a second server. Follow the [Built-in Agent quickstart](https://docs.copilotkit.ai/quickstart) to configure your model provider, then use the Runtime package already installed by the Channels runner.
+### Declare the managed Slack ChannelCopy Anchor Link
 
-Create a new agent for each channel thread:
-
-agent.ts
-    
-    
-    import { BuiltInAgent } from "@copilotkit/runtime/v2";
-    
-    export function makeAgent(threadId: string) {
-      const agent = new BuiltInAgent({
-        model: "openai:gpt-5.4-mini",
-      });
-      agent.threadId = threadId;
-      return agent;
-    }
-
-### Declare the managed Slack Channel#
-
-Create the listener below. Replace `support-slack` with the exact Code shown in Intelligence.
+Create the runner below. Replace `support-slack` with the exact Code shown in Intelligence.
 
 Set `agent: makeAgent` on the Channel because this handler calls `thread.runAgent()`. Channels do not inherit `runtime.agents`. A Channel whose handlers reply directly without `runAgent()` can omit `agent`.
 
 channel.ts
+
+Copy Text
     
     
     import { createServer } from "node:http";
@@ -161,15 +124,6 @@ channel.ts
     
     channel.onMessage(async ({ thread, message }) => {
       await thread.runAgent({
-        // Combine text and attachments explicitly when both are present.
-        prompt: message.contentParts?.length
-          ? [
-              ...(message.text
-                ? [{ type: "text" as const, text: message.text }]
-                : []),
-              ...message.contentParts,
-            ]
-          : message.text,
         context: [
           { description: "Originating platform", value: message.platform },
         ],
@@ -224,11 +178,13 @@ channel.ts
       console.log(`Slack Channel online; lifecycle server listening on :${port}`);
     });
 
-Creating the Node listener starts the Channel: it owns its own process lifetime, so a declared Channel connects because it was declared. `ready()` is therefore optional and purely await-and-observe — it resolves once activation settles and rejects with the activation failure. Because it can settle with setup still required, inspect `status()` before reporting the Channel online. Skip `ready()` and activation failures land in your logs instead.
+Calling `createCopilotNodeListener` starts the Channel. `ready()` is optional. It waits until the start settles and throws if it fails. `ready()` can settle while setup is still incomplete, so check `status()` before you report the Channel online. Without `ready()`, start failures appear in your logs.
 
-### Configure secrets and start#
+### Configure secrets and startCopy Anchor Link
 
 .env
+
+Copy Text
     
     
     CPK_INTELLIGENCE_API_KEY=<project-api-key>
@@ -240,65 +196,75 @@ Creating the Node listener starts the Channel: it owns its own process lifetime,
     # INTELLIGENCE_API_URL=https://intelligence.example.com
     # INTELLIGENCE_GATEWAY_WS_URL=wss://realtime.intelligence.example.com
 
-The lifecycle server uses port `3001` so it can run alongside a web app on port `3000`. If `3001` is already in use, set `PORT` to another free port.
+The runner uses port `3001` so it can run alongside a web app on port `3000`. If `3001` is already in use, set `PORT` to another free port.
 
-#### Where these values come from
+#### Where these values come fromCopy Anchor Link
 
-Three variables matter here, and you supply only one:
+Three variables matter here:
 
   * `OPENAI_API_KEY`, or the key for whichever model provider your agent uses. This one is yours to create and paste.
-  * `CPK_INTELLIGENCE_API_KEY` is written for you by `copilotkit project select`, which provisions the project and its key.
-  * `CHANNEL_CODE` is written for you by the onboarding run once it has declared the Channel; the run knows the Code it just created.
+  * `CPK_INTELLIGENCE_API_KEY`: `npx copilotkit@latest project select` writes it to `.env` and provisions the project and its key.
+  * `CHANNEL_CODE`: the Code shown on the Channel in Intelligence.
 
 
 
-So both Intelligence values land in the environment file your app loads and you never copy either one by hand. Setting them yourself still works: see [configure the runtime handoff](https://docs.copilotkit.ai/slack/intelligence#configure-the-runtime-handoff) for where each value appears in Intelligence.
+If you started with the coding-agent prompt above, the onboarding run writes both Intelligence values for you. To set them yourself, see [configure the runtime handoff](https://docs.copilotkit.ai/slack/intelligence#configure-the-runtime-handoff) for where each value appears in Intelligence.
 
 Cloud-hosted Intelligence supplies both default base URLs. For a self-hosted or non-production deployment, override both together. The REST and realtime planes use separate hosts, so do not derive the WebSocket URL from the API URL. Pass each as a bare base URL without `/api`, `/socket`, `/runner`, or `/client`. Create the project-scoped runtime key from **API Keys** in the Intelligence project sidebar.
 
-Keep `.env` out of source control, start the selected agent backend, then run:
+  1. Add `.env` to `.gitignore`.
+
+  2. Start the selected agent backend.
+
+  3. Start the runner:
 
 Terminal
-    
-    
-    node --env-file=.env --import tsx channel.ts
+
+Copy Text
+         
+         node --env-file=.env --import tsx channel.ts
+
+
+
 
 Intelligence should change from **Waiting for runtime** to **Online**.
 
-#### Know the healthy state
-
-Starting the process is what connects the Channel, so it should become **Online** on its own; the `await channels.ready(...)` in this guide only waits for that to settle.
+#### Know the healthy stateCopy Anchor Link
 
 Status| What to check  
 ---|---  
 **Disabled**|  Enable the Channel before expecting delivery.  
 **Setup incomplete**|  Finish the selected provider's required setup fields before starting the runtime.  
 **Setup failed**|  Reopen platform setup and correct the rejected credentials or configuration.  
-**Waiting for runtime**|  Start the process — creating the listener connects the Channel — and match its Code and provider to this Channel.  
+**Waiting for runtime**|  Start the process, and match its Code and provider to this Channel.  
 **Conflict**|  Compare every replica's complete Channel declaration set. Identical replicas should elect one active owner and connected standbys; different but overlapping sets are unsafe.  
-**Offline**|  Check the listener process, network, and Intelligence gateway connection.  
+**Offline**|  Check the runner process, network, and Intelligence gateway connection.  
 **Delivery failing**|  Check platform credentials, app permissions, and the provider response.  
 **Online**|  The runtime is connected; send a real provider message to verify the full path.  
   
-### Verify a real Slack message#
+### Verify a real Slack messageCopy Anchor Link
 
 Invite the app if needed, then mention it in a channel:
 
 Slack
+
+Copy Text
     
     
     /invite @your-app
     @your-app summarize the decisions in this thread
 
-Also test a direct message. A response in the real workspace validates the Slack token pair, Intelligence delivery, gateway listener, AG-UI agent, and reply path end to end.
+Also test a direct message. A response in the real workspace validates the Slack token pair, Intelligence delivery, the runner, the AG-UI agent, and reply path end to end.
 
-## Tool-call progress#
+## Tool-call progressCopy Anchor Link
 
 Managed Slack keeps tool-call progress out of the streamed reply by default, so the conversation ends with a clean result. Tool lifecycle events still remain in Intelligence history and are available during replay.
 
 Opt in per Channel when the live tool timeline is useful:
 
 channel.ts
+
+Copy Text
     
     
     const channel = createChannel({
@@ -308,26 +274,28 @@ channel.ts
       showToolStatus: true,
     });
 
-## Troubleshooting#
+## TroubleshootingCopy Anchor Link
 
-The Channel stays at Waiting for runtime
+### The Channel stays at Waiting for runtime
 
 Confirm `CHANNEL_CODE` exactly matches the Intelligence Code and the project-scoped `CPK_INTELLIGENCE_API_KEY` belongs to the same project. Provider routing comes from the Slack connection attached in Intelligence, not from a `createChannel` option.
 
-Startup reports setup_required
+### Startup reports setup_required
 
 Reopen the Channel in Intelligence and finish the Slack credential steps. `ready()` settling does not by itself mean the provider is online.
 
-The app is Online but never receives a mention
+### The app is Online but never receives a mention
 
 Invite it to the channel, then verify the `xoxb-…` Bot User OAuth token and Signing Secret came from the same Slack app. Intelligence cannot fully detect valid but mismatched credentials during setup. If you updated the manifest or scopes, reinstall the app and save the current bot token in Intelligence before retrying.
 
-The agent mixes conversations
+### The agent mixes conversations
 
-Ensure `makeAgent` creates a new agent for every `threadId` and assigns that id where the selected framework requires it.
+Make sure that `makeAgent` creates a new agent for every `threadId` and assigns that id where the selected framework requires it.
 
 Next, [map application users and choose Memory grants](https://docs.copilotkit.ai/slack/identity-and-memory), add [tools and context](https://docs.copilotkit.ai/slack/tools), or build [interactive approvals](https://docs.copilotkit.ai/slack/interactive).
 
-### On this page
+How is this guide?
 
-Start with your coding agentBefore you startBuild and run your ChannelTool-call progressTroubleshooting
+GoodBad
+
+[Previous PageConfigure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Next PageTools and context](https://docs.copilotkit.ai/slack/tools)

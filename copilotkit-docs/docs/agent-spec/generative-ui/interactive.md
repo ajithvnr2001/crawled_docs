@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/generative-ui/interactive/
 title: Interactive components
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:52.335712+00:00
+fetched_at: 2026-12-22T10:00:53.340051+00:00
 ---
 
 # Interactive components
@@ -17,7 +17,7 @@ Copy MarkdownOpen
 
 Not available for agent-spec yet
 
-The code on this page comes from the showcase's `gen-ui-interrupt` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/interactive), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/interactive), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/interactive).
+The code on this page comes from the showcase's `gen-ui-interrupt` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/interactive), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/interactive), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/interactive).
 
 ## What is this?Copy Anchor Link
 

@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/agno/generative-ui/tool-based/",
   "file": "agno/generative-ui/tool-based.md",
-  "title": "Tool Rendering",
+  "title": "Components as Tools",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T08:47:03.955942+00:00",
-  "html_len": 240524,
-  "md_len": 7373,
-  "depth": 0
+  "fetched_at": "2026-12-22T10:00:51.293354+00:00"
 }

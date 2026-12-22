@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.590308+00:00
+fetched_at: 2026-12-22T10:00:59.342347+00:00
 ---
 
 # Agent Read-Only Context

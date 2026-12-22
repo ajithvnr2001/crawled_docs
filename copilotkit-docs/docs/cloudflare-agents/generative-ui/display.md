@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/generative-ui/display/
 title: Display components
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:27.400711+00:00
+fetched_at: 2026-12-22T10:00:24.757562+00:00
 ---
 
 # Display components

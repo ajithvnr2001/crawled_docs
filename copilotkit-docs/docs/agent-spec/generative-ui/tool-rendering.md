@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/generative-ui/tool-rendering/
 title: Tool Call Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:52.469648+00:00
+fetched_at: 2026-12-22T10:00:53.647023+00:00
 ---
 
 # Tool Call Rendering
@@ -19,7 +19,7 @@ Copy MarkdownOpen
 
 Not available for agent-spec yet
 
-The code on this page comes from the showcase's `tool-rendering` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/tool-rendering), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/tool-rendering), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/tool-rendering).
+The code on this page comes from the showcase's `tool-rendering` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/generative-ui/tool-rendering), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/generative-ui/tool-rendering), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/generative-ui/tool-rendering).
 
 ## What is this?Copy Anchor Link
 

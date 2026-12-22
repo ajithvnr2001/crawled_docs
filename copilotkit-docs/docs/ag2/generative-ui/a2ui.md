@@ -2,227 +2,140 @@
 url: https://docs.copilotkit.ai/ag2/generative-ui/a2ui/
 title: A2UI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:44:04.517232+00:00
+fetched_at: 2026-12-22T10:00:55.538440+00:00
 ---
 
 # A2UI
 
 > Source: https://docs.copilotkit.ai/ag2/generative-ui/a2ui/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAG2
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ag2)[Quickstart](https://docs.copilotkit.ai/ag2/quickstart)[Build with agents](https://docs.copilotkit.ai/ag2/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ag2/frontend-tools)
-
-Generative UI
-
-Controlled
-
 Declarative
-
-[A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui)
-
-[Dynamic Schema A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/dynamic-schema)[Fixed Schema A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/fixed-schema)
-
-[JSON Render](https://docs.copilotkit.ai/ag2/generative-ui/json-render)[Hashbrown](https://docs.copilotkit.ai/ag2/generative-ui/hashbrown)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ag2/webmcp)
-
-Agent capabilities
-
-AG2
-
-[Sub-agents](https://docs.copilotkit.ai/ag2/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ag2/learning)
-
-[User Memories](https://docs.copilotkit.ai/ag2/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ag2/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ag2/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ag2/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ag2/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ag2/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ag2/telemetry)[Community frameworks](https://docs.copilotkit.ai/ag2/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-A2UI
-
-Generative UIDeclarativeA2UI
 
 # A2UI
 
-Render declarative UI components using the A2UI specification.
+Render rich, declarative UI surfaces from your agent using the A2UI protocol.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## What is this?Copy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+[A2UI](https://a2ui.org) (Agent-to-UI) is a declarative Generative UI specification. Your agent sends a JSON schema in place of plain text. The frontend renders that schema as cards, rows, columns, badges, and price tags from a catalog of components that you (or the platform) define.
 
-# A2UI - Google's Generative UI Spec
+You can design and preview A2UI schemas visually using the [A2UI Composer](https://a2ui-composer.ag-ui.com/).
 
-**A2UI** is Google's declarative, LLM-friendly Generative UI specification that enables agents to generate dynamic user interfaces.
+**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/), a free DeepLearning.AI short course taught by CopilotKit's CEO covering the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
 
-![Generative UI Specs](https://docs.copilotkit.ai/images/gen-ui-specs-light.webp)![Generative UI Specs](https://docs.copilotkit.ai/images/gen-ui-specs-dark.webp)
+## The two approachesCopy Anchor Link
 
-## What is A2UI?#
+CopilotKit ships two complementary A2UI approaches:
 
-A2UI is a declarative generative UI specification launched by Google. It's designed to be:
+  * **[Dynamic Schema](https://docs.copilotkit.ai/a2ui/dynamic-schema)** : a secondary LLM generates both the schema _and_ the data. Maximum flexibility, so the agent can produce any UI for any prompt.
 
-  * **JSONL-based** \- Uses JSON Lines format for streaming
-  * **LLM-friendly** \- Easy for language models to generate
-  * **Platform-agnostic** \- Can be rendered on any platform
-  * **Streaming-first** \- Built for real-time, progressive rendering
+  * **[Fixed Schema](https://docs.copilotkit.ai/a2ui/fixed-schema)** : the component tree is authored ahead of time as JSON. The agent only streams _data_ into the data model at runtime. Fastest, with no LLM schema generation.
 
 
 
-## Why A2UI?#
 
-### Declarative Approach#
+Both approaches share the same A2UI wire protocol and the same frontend renderer. The difference is _where the schema comes from_ and _how data reaches the client_.
 
-A2UI allows agents to describe UI components declaratively, making it easier for LLMs to generate dynamic interfaces without needing to understand implementation details.
+This page uses A2UI v0.9 through the `a2ui` prop. For A2UI v1.0 with your own React components, in the chat and in areas of your page, see [Components and surfaces](https://docs.copilotkit.ai/ag2/generative-ui/components).
 
-### Streaming Support#
+## How it worksCopy Anchor Link
 
-Built with streaming in mind, A2UI enables progressive rendering as the agent generates responses, providing a better user experience.
+Every A2UI surface is assembled from three operations emitted by the agent and consumed by the frontend renderer:
 
-### Platform Agnostic#
+  1. **`createSurface`** initializes the surface with its catalog and must come first.
+  2. **`updateComponents`** defines the component tree (the schema) for the surface.
+  3. **`updateDataModel`** supplies the data that populates the components via JSON Pointer paths.
 
-A2UI specifications can be rendered on web, mobile, or any other platform, making your agent's UI truly universal.
 
-## Setup with CopilotKit#
 
-### Backend#
+The CopilotKit Python SDK provides helpers for each:
 
-Enable A2UI in `CopilotRuntime` by passing `a2ui: {}`:
-
-app/api/copilotkit/route.ts
+Copy Text
     
     
-    import {
-      CopilotRuntime,
-      createCopilotRuntimeHandler,
-    } from "@copilotkit/runtime/v2";
+    from copilotkit import a2ui
     
-    const runtime = new CopilotRuntime({
-      agents: { default: myAgent },
-      a2ui: {},
-    });
-    
-    // Single-route: only POST needed, no catch-all [...path] required
-    const handler = createCopilotRuntimeHandler({
-      runtime,
-      basePath: "/api/copilotkit",
-      mode: "single-route",
-    });
-    
-    export { handler as POST };
+    a2ui.create_surface(surface_id, catalog_id=...)
+    a2ui.update_components(surface_id, components)
+    a2ui.update_data_model(surface_id, {"items": data})
+    a2ui.render(operations=[...])  # wraps in a2ui_operations and serializes
 
-This automatically applies `A2UIMiddleware` to all registered agents. To scope it to specific agents, you can specify agents with the `agents` property: `a2ui: { agents: ["my-agent"] }`.
+## SetupCopy Anchor Link
 
-Both halves of this page are v2 entry points: `@copilotkit/runtime/v2` on the server, `@copilotkit/react-core/v2` in the browser. If you are on the legacy `@copilotkit/runtime` root import with `copilotRuntimeNextJSAppRouterEndpoint`, A2UI still works — that class forwards `a2ui` straight to the v2 runtime — but the v2 handler is the current API, and our own showcase integrations moved to it (#6618). See [Deploy to any runtime](https://docs.copilotkit.ai/ag2/runtime-server-adapter) for the other hosts.
+A2UI turns on in one of two ways. Most apps use the first.
 
-Once configured, any A2UI output returned from your agent will automatically be rendered in the chat interface — no additional frontend code required.
+### Pass a catalog on the provider (recommended)Copy Anchor Link
 
-### Frontend#
+Pass an A2UI catalog to the `<CopilotKit>` provider. The catalog tells the renderer which components your agent can draw, and it does two things for you automatically: it enables A2UI and it injects the A2UI tool into your agent. No `a2ui` block on the runtime is required.
 
-The A2UI renderer activates automatically — no extra configuration needed on the frontend. Optionally, pass a custom theme:
+Build `myCatalog` with `createCatalog`, as shown in [Dynamic Schema](https://docs.copilotkit.ai/a2ui/dynamic-schema).
+
+app/page.tsx
+
+Copy Text
     
     
-    import { CopilotKit, type A2UITheme } from "@copilotkit/react-core/v2";
+    import { CopilotKit } from "@copilotkit/react-core/v2";
     
-    // Your own theme object — the renderer reads the keys it understands.
-    // Leave the `a2ui` prop off entirely to keep the built-in theme.
-    const myCustomTheme: A2UITheme = {
-      // ...your theme keys
-    };
-    
-    <CopilotKit runtimeUrl="/api/copilotkit" a2ui={{ theme: myCustomTheme }}>
+    <CopilotKit runtimeUrl="/api/copilotkit" a2ui={{ catalog: myCatalog }}>
       {children}
     </CopilotKit>;
 
-The `a2ui` prop on `<CopilotKit>` is only needed if you want to override the default theme provided.
+### Enable on the runtime without a catalogCopy Anchor Link
 
-## Using A2UI with CopilotKit#
+If you do not pass a catalog, enable A2UI on the runtime instead. `a2ui: {}` applies the middleware so the surfaces your agent emits are rendered; add `injectA2UITool: true` to also inject the render tool so the agent can generate surfaces dynamically:
 
-[Get started with A2UI](https://docs.copilotkit.ai/docs/integrations/a2a/generative-ui/declarative-a2ui) and A2A with CopilotKit
+app/api/copilotkit/[[...slug]]/route.ts
 
-Check out the [A2UI Composer](https://a2ui-editor.ag-ui.com/gallery) to create and find widgets
+Copy Text
+    
+    
+    import { CopilotRuntime, InMemoryAgentRunner } from "@copilotkit/runtime/v2";
+    
+    const runtime = new CopilotRuntime({
+      agents: { default: myAgent },
+      a2ui: { injectA2UITool: true },
+      runner: new InMemoryAgentRunner(),
+    });
 
-## Learn More#
+The middleware finds tool results that contain A2UI operations. It renders them as surfaces in the chat.
 
-  * [Generative UI Specs Overview](https://docs.copilotkit.ai/ag2/concepts/generative-ui-overview) \- Compare all supported specifications
-  * [Generative UI Guide](https://docs.copilotkit.ai/ag2/generative-ui/tool-based) \- Build with Generative UI in CopilotKit
-  * [A2UI Site](https://a2ui.org/) \- Visit the A2UI site
-  * [AG-UI Protocol](https://docs.copilotkit.ai/ag2/agentic-protocols/ag-ui) \- Learn about the protocol that supports A2UI
-  * [MCP Apps](https://docs.copilotkit.ai/ag2/generative-ui/mcp-apps) \- Iframe-based Generative UI extending MCP
+With neither a catalog on the provider nor `a2ui` on the runtime, A2UI surfaces will not render. The operations fall through as plain tool results.
 
+### What gets injectedCopy Anchor Link
 
+When injection is on, the runtime adds a tool named `render_a2ui` to your agent. The agent's model calls it with the surface components and data, and the A2UI middleware renders the surface in the chat.
 
-## Serving A2UI from an AG2 Agent#
+LangChain agents that use the CopilotKit middleware (`CopilotKitMiddleware` in Python, `copilotkitMiddleware` in TypeScript) get `generate_a2ui` in its place. Calling `generate_a2ui` runs a secondary LLM, a subagent, that designs the full A2UI surface (components, layout, and data) from your catalog, then streams it into the chat. You do not write this tool yourself. See [Dynamic Schema](https://docs.copilotkit.ai/a2ui/dynamic-schema) for the full flow.
 
-AG2 (1.0+) ships a first-class A2UI integration in the `ag2.a2ui` module: wrap any plain `Agent` in an `A2UIServer` with the `AgUiTransport`, and its validated A2UI output streams to CopilotKit over the AG-UI protocol — no custom bridge code required.
+### Customize or opt outCopy Anchor Link
 
-### Backend#
+To provide the tool yourself, set `injectA2UITool: false`. Then add the tool from the AG-UI factory: `get_a2ui_tools()` in Python or `getA2UITools()` in TypeScript. In the factory, you set the model, the default catalog id, and more. An explicit `injectA2UITool: false` always wins, even when a catalog is present. This is also how the [Fixed Schema](https://docs.copilotkit.ai/a2ui/fixed-schema) approach works: your agent owns a data-only tool and no subagent is injected.
+
+### Serve A2UI from an AG2 agentCopy Anchor Link
+
+AG2 has an A2UI module, `ag2.a2ui`. Wrap a plain `Agent` in an `A2UIServer` with the `AgUiTransport`. The server streams validated A2UI output to CopilotKit over the AG-UI protocol, so you write no bridge code.
 
 Install AG2 with the A2UI, AG-UI and OpenAI extras:
+
+Copy Text
     
     
     pip install "ag2[a2ui,ag-ui,openai]>=1.1.2" uvicorn
 
-Build a plain agent and wrap it in `A2UIServer`. The server instance is the ASGI app; `AgUiTransport` serves the AG-UI endpoint, and functions decorated with `@a2ui_action` become clickable buttons whose handlers run on the server:
+Build a plain agent and wrap it in `A2UIServer`:
+
+  * The `A2UIServer` instance is the ASGI app.
+  * `AgUiTransport` serves the AG-UI endpoint.
+  * A function with `@a2ui_action` becomes a button. Its handler runs on the server.
+
+
 
 server.py
+
+Copy Text
     
     
     import uvicorn
@@ -242,7 +155,7 @@ server.py
             "Answer with an A2UI surface whenever a list, a choice, or a "
             "confirmation would help the user."
         ),
-        config=OpenAIResponsesConfig(model="gpt-5.5"),
+        config=OpenAIResponsesConfig(model="gpt-6-luna"),
     )
     
     app = A2UIServer(
@@ -255,13 +168,13 @@ server.py
     if __name__ == "__main__":
         uvicorn.run(app, host="127.0.0.1", port=8000)
 
-`A2UIServer` validates every A2UI message the agent produces against the component catalog (with retry on validation errors), so malformed UI never reaches the client. The `AgUiTransport` then emits the validated messages as an AG-UI activity snapshot (`activityType: "a2ui-surface"`) — the exact wire contract the CopilotKit A2UI renderer consumes.
-
-### Connect it to CopilotKit#
+`A2UIServer` validates every A2UI message the agent produces against the component catalog, and retries on validation errors, so malformed UI never reaches the client. The `AgUiTransport` then emits the validated messages as an AG-UI activity snapshot (`activityType: "a2ui-surface"`), which is the wire contract the CopilotKit A2UI renderer consumes.
 
 Register the AG2 endpoint in your Copilot Runtime and enable A2UI:
 
 app/api/copilotkit/route.ts
+
+Copy Text
     
     
     import { HttpAgent } from "@ag-ui/client";
@@ -272,7 +185,7 @@ app/api/copilotkit/route.ts
     
     const runtime = new CopilotRuntime({
       agents: {
-        ui_agent: new HttpAgent({ url: "http://localhost:8000/" }),
+        default: new HttpAgent({ url: "http://localhost:8000/" }),
       },
       a2ui: {},
     });
@@ -285,10 +198,33 @@ app/api/copilotkit/route.ts
     
     export { handler as POST };
 
-That's it — A2UI surfaces generated by your AG2 agent now render in the chat automatically, and button clicks travel back to your `@a2ui_action` handlers through the same connection.
+A2UI surfaces from your AG2 agent now render in the chat, and button clicks travel back to your `@a2ui_action` handlers through the same connection.
 
-AG2's A2UI transports support protocol versions `v0.9` (default), `v0.9.1`, and `v1.0` via the `protocol_version` parameter. See the [AG2 AG-UI integration docs](https://docs.ag2.ai/docs/user-guide/ag-ui/) for the underlying protocol bridge.
+AG2's A2UI transports support protocol versions `v0.9` (default), `v0.9.1`, and `v1.0` through the `protocol_version` parameter. See the [AG2 AG-UI integration docs](https://docs.ag2.ai/docs/user-guide/ag-ui/) for the underlying protocol bridge.
 
-### On this page
+## Colors and dark modeCopy Anchor Link
 
-What is A2UI?Why A2UI?Declarative ApproachStreaming SupportPlatform AgnosticSetup with CopilotKitBackendFrontendUsing A2UI with CopilotKitLearn MoreServing A2UI from an AG2 AgentBackendConnect it to CopilotKit
+The built-in basic catalog takes its colors from CSS variables. In dark mode (`.dark` on an ancestor of the chat) CopilotKit's stylesheet sets them from the chat theme, so cards, chips and buttons stay readable. To use your own colors, set the variables on the surface: `.a2ui-surface` in React and Vue, `copilot-a2ui-surface` in Angular.
+
+Copy Text
+    
+    
+    .a2ui-surface {
+      --a2ui-color-surface: #fafafa; /* card, modal, chip and button backgrounds */
+      --a2ui-color-border: #e5e5e5; /* borders, tab rule, divider */
+      --a2ui-color-muted: #737373; /* captions and secondary text */
+      --a2ui-color-error: #dc2626; /* validation errors */
+      --a2ui-primary-color: #2563eb; /* primary buttons, selected chips, active tab */
+    }
+
+Values you set on the surface apply in both light and dark mode. Scope them with `.dark .a2ui-surface` to set dark colors only. For fonts, image sizes, and a full theme file, see [Styling](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/styling).
+
+## Choose your approachCopy Anchor Link
+
+### [Dynamic SchemaA secondary LLM generates both the schema and data. Any UI from any prompt.](https://docs.copilotkit.ai/a2ui/dynamic-schema)### [Fixed SchemaPre-authored JSON schema, agent streams data. Fastest path to production-quality UI.](https://docs.copilotkit.ai/a2ui/fixed-schema)
+
+How is this guide?
+
+GoodBad
+
+[Previous PageAdopt from A2UI](https://docs.copilotkit.ai/ag2/generative-ui/components/from-a2ui)[Next PageDynamic Schema A2UI](https://docs.copilotkit.ai/ag2/generative-ui/a2ui/dynamic-schema)

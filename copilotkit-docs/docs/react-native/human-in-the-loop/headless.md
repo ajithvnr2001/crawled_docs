@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-native/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:54.663488+00:00
+fetched_at: 2026-12-22T10:00:58.342597+00:00
 ---
 
 # Headless Interrupts

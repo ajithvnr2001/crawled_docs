@@ -70,8 +70,8 @@
 {"url": "https://docs.copilotkit.ai/ag2/generative-ui/open-generative-ui/", "file": "ag2/generative-ui/open-generative-ui.md", "title": "Open Generative UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/generative-ui/state-rendering/", "file": "ag2/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/generative-ui/your-components/display-only/", "file": "ag2/generative-ui/your-components/display-only.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ag2/generative-ui/tool-rendering/", "file": "ag2/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ag2/generative-ui/tool-based/", "file": "ag2/generative-ui/tool-based.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ag2/generative-ui/tool-rendering/", "file": "ag2/generative-ui/tool-rendering.md", "title": "Tool Call Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ag2/generative-ui/tool-based/", "file": "ag2/generative-ui/tool-based.md", "title": "Components as Tools", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/human-in-the-loop/headless/", "file": "ag2/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/headless/", "file": "ag2/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/generative-ui/your-components/interactive/", "file": "ag2/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
@@ -241,8 +241,8 @@
 {"url": "https://docs.copilotkit.ai/agno/generative-ui/state-rendering/", "file": "agno/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/generative-ui/reasoning/", "file": "agno/generative-ui/reasoning.md", "title": "Reasoning", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/generative-ui/open-generative-ui/", "file": "agno/generative-ui/open-generative-ui.md", "title": "Open Generative UI", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/agno/generative-ui/tool-based/", "file": "agno/generative-ui/tool-based.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/agno/generative-ui/tool-rendering/", "file": "agno/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/agno/generative-ui/tool-based/", "file": "agno/generative-ui/tool-based.md", "title": "Components as Tools", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/agno/generative-ui/tool-rendering/", "file": "agno/generative-ui/tool-rendering.md", "title": "Tool Call Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/generative-ui/mcp-apps/", "file": "agno/generative-ui/mcp-apps.md", "title": "MCP Apps", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/headless/", "file": "agno/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/generative-ui/your-components/interactive/", "file": "agno/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
@@ -2946,7 +2946,7 @@
 {"url": "https://docs.copilotkit.ai/reference/", "file": "reference.md", "title": "Reference", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/quickstart/", "file": "quickstart.md", "title": "Quickstart", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/react-spa/", "file": "react-spa.md", "title": "React SPA", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/react-native/", "file": "react-native.md", "title": "React Native quickstart", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/react-native/", "file": "react-native.md", "title": "React Native", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/reference/angular/components/CopilotActivity/", "file": "reference/angular/components/CopilotActivity.md", "title": "CopilotActivity", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/reference/angular/components/CopilotChatAssistantMessage/", "file": "reference/angular/components/CopilotChatAssistantMessage.md", "title": "CopilotChatAssistantMessage", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/reference/angular/components/CopilotChat/", "file": "reference/angular/components/CopilotChat.md", "title": "CopilotChat", "method": "scrapling+scrapegraph"}
@@ -3978,7 +3978,7 @@
 {"url": "https://docs.copilotkit.ai/voice/", "file": "voice.md", "title": "Voice", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/tutorials/ai-todo-app/step-4-frontend-tools/", "file": "tutorials/ai-todo-app/step-4-frontend-tools.md", "title": "CopilotKit: bring your agent into any app", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/tutorials/multi-conversation-chat/", "file": "tutorials/multi-conversation-chat.md", "title": "CopilotKit: bring your agent into any app", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/vue/", "file": "vue.md", "title": "Vue quickstart", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/vue/", "file": "vue.md", "title": "Vue", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/vue/using-these-docs/", "file": "vue/using-these-docs.md", "title": "Vue: Using these docs", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/webmcp/", "file": "webmcp.md", "title": "WebMCP", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/whats-new/", "file": "whats-new.md", "title": "Recent Updates", "method": "scrapling+scrapegraph"}
