@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/
 title: Client errors \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:46.791104+00:00
+fetched_at: 2026-12-22T08:38:21.128255+00:00
 ---
 
 # Client errors · Cloudflare One docs
@@ -22,9 +22,9 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Client errors
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCF_CAPTIVE_PORTAL_TIMED_OUT Symptoms Cause ResolutionCF_CONNECTIVITY_FAILURE_UNKNOWN Symptoms Cause ResolutionCF_DNS_LOOKUP_FAILURE Symptoms Cause ResolutionCF_DNS_PROXY_FAILURE Symptoms Cause ResolutionCF_FAILED_READ_SYSTEM_DNS_CONFIG Symptoms Cause ResolutionCF_FAILED_TO_SET_MTLS Symptoms Cause ResolutionCF_HAPPY_EYEBALLS_MITM_FAILURE Symptoms Cause ResolutionCF_HOST_UNREACHABLE_CHECK Symptoms Cause ResolutionCF_INSUFFICIENT_DISK Symptoms Cause ResolutionCF_INSUFFICIENT_FILE_DESCRIPTORS Symptoms Cause ResolutionCF_INSUFFICIENT_MEMORY Symptoms Cause ResolutionCF_LOCAL_POLICY_FILE_FAILED_TO_PARSE Symptoms Cause ResolutionCF_NO_NETWORK Symptoms Cause ResolutionCF_PACKET_TUNNEL_AWAITING_SYSTEM Symptoms Cause ResolutionCF_PACKET_TUNNEL_SETUP_REQUIRED Symptoms Cause ResolutionCF_PACKET_TUNNEL_UNAVAILABLE Symptoms Cause ResolutionCF_REGISTRATION_MISSING Symptoms Cause Resolution CF_REGISTRATION_MISSING (Revoked)CF_SERVICE_CONNECTION_LOST Symptoms Cause ResolutionCF_SERVICE_NOT_ACCEPTING Symptoms Cause ResolutionCF_SERVICE_NOT_RESPONDING Symptoms Cause ResolutionCF_SERVICE_NOT_RUNNING Symptoms Cause ResolutionCF_TLS_INTERCEPTION_BLOCKING_DOH Symptoms Cause ResolutionCF_TLS_INTERCEPTION_CHECK Symptoms Cause ResolutionAdmin directed disconnect Symptoms Cause ResolutionRestart the client service
+OverviewCF_CAPTIVE_PORTAL_TIMED_OUT Symptoms Cause ResolutionCF_CONNECTIVITY_FAILURE_UNKNOWN Symptoms Cause ResolutionCF_DNS_LOOKUP_FAILURE Symptoms Cause ResolutionCF_DNS_PROXY_FAILURE Symptoms Cause ResolutionCF_FAILED_READ_SYSTEM_DNS_CONFIG Symptoms Cause ResolutionCF_FAILED_TO_SET_MTLS Symptoms Cause ResolutionCF_HAPPY_EYEBALLS_MITM_FAILURE Symptoms Cause ResolutionCF_HOST_UNREACHABLE_CHECK Symptoms Cause ResolutionCF_INSUFFICIENT_DISK Symptoms Cause ResolutionCF_INSUFFICIENT_FILE_DESCRIPTORS Symptoms Cause ResolutionCF_INSUFFICIENT_MEMORY Symptoms Cause ResolutionCF_INVALID_SERVER_AUTH_CONFIGURATION Symptoms Cause ResolutionCF_LOCAL_POLICY_FILE_FAILED_TO_PARSE Symptoms Cause ResolutionCF_NO_NETWORK Symptoms Cause ResolutionCF_PACKET_TUNNEL_AWAITING_SYSTEM Symptoms Cause ResolutionCF_PACKET_TUNNEL_SETUP_REQUIRED Symptoms Cause ResolutionCF_PACKET_TUNNEL_UNAVAILABLE Symptoms Cause ResolutionCF_REGIONAL_CONFIGURATION_REJECTED Symptoms Cause ResolutionCF_REGIONAL_TRANSPORT_UNSUPPORTED Symptoms Cause ResolutionCF_REGISTRATION_MISSING Symptoms Cause Resolution CF_REGISTRATION_MISSING (Revoked)CF_SERVICE_CONNECTION_LOST Symptoms Cause ResolutionCF_SERVICE_NOT_ACCEPTING Symptoms Cause ResolutionCF_SERVICE_NOT_RESPONDING Symptoms Cause ResolutionCF_SERVICE_NOT_RUNNING Symptoms Cause ResolutionCF_TLS_INTERCEPTION_BLOCKING_DOH Symptoms Cause ResolutionCF_TLS_INTERCEPTION_CHECK Symptoms Cause ResolutionAdmin directed disconnect Symptoms Cause ResolutionRestart the client service
 
 This page lists the error codes that can appear in the Cloudflare One Client (formerly WARP) GUI. If you do not see your error below, refer to [common issues](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/common-issues/) or [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
 
@@ -290,6 +290,27 @@ The device does not have enough memory to run the Cloudflare One Client.
 
 
 
+## CF_INVALID_SERVER_AUTH_CONFIGURATION
+
+### Symptoms
+
+  * Unable to connect the Cloudflare One Client
+  * The client shows **Invalid server authentication configuration**
+
+
+
+### Cause
+
+An MDM file sets the [`server_auth_config` or `regionalization` parameter](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#server_auth_config) incorrectly. For example, the file sets `regionalization` without `server_auth_config`, sets `server_auth_config` without `regionalization` on a [regionalized account](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/), or contains a malformed value.
+
+### Resolution
+
+  1. On the device, run `warp-cli settings`. If the `Server auth config` line starts with `(local policy)` and shows `invalid`, the reason follows in parentheses.
+  2. In the MDM file, correct or remove the parameter that the reason refers to.
+  3. If the device does not use an MDM file, or the error continues, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) and [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
+
+
+
 ## CF_LOCAL_POLICY_FILE_FAILED_TO_PARSE
 
 ### Symptoms
@@ -393,6 +414,55 @@ The device uses the [macOS Network Extension](https://developers.cloudflare.com/
   1. Wait for the client to retry.
   2. If the error continues, restart the Mac.
   3. If this does not resolve the error, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) for the device.
+
+
+
+## CF_REGIONAL_CONFIGURATION_REJECTED
+
+### Symptoms
+
+  * Unable to connect the Cloudflare One Client
+  * The client shows **Regional configuration rejected**
+
+
+
+### Cause
+
+The Cloudflare server did not accept the device's regional configuration. One of the following occurred:
+
+  * The server reported that the device's configuration does not match the account's region. This can happen to any account, for example shortly after the account's [processing region](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/#switch-regions) changes.
+  * On a [regionalized account](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/), the client could not verify the server's certificate, or the server ended the TLS handshake.
+
+
+
+The client fetches the latest configuration and retries automatically. The wait between retries starts at a few seconds and increases to a maximum of five minutes.
+
+### Resolution
+
+  1. Wait for the client to retry. After a region switch, the client usually connects once it receives the new configuration.
+  2. If the error continues, run `warp-cli settings` on the device. If the `Regionalization` or `Server auth config` line starts with `(local policy)`, an MDM file pins the device to a region. Update or remove the [`regionalization` and `server_auth_config` parameters](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#regionalization) so that they match the account's active processing region.
+  3. Ensure that no third-party security product performs TLS decryption on traffic to the [Cloudflare One Client ingress IPs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/firewall/#warp-ingress-ip).
+  4. If this does not resolve the error, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) and [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
+
+
+
+## CF_REGIONAL_TRANSPORT_UNSUPPORTED
+
+### Symptoms
+
+  * Unable to connect the Cloudflare One Client
+  * The client shows **Unsupported tunnel protocol for your region**
+
+
+
+### Cause
+
+The account is [regionalized](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/), which requires the MASQUE [device tunnel protocol](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#device-tunnel-protocol) over HTTP/3. The device is configured to use WireGuard.
+
+### Resolution
+
+  1. In the device profile, set **Device tunnel protocol** to **MASQUE**.
+  2. If the device uses an MDM file, set [`warp_tunnel_protocol`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#warp_tunnel_protocol) to `masque`, or remove the parameter.
 
 
 

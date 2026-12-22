@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/configuration/environment-variables/
 title: Environment Variables \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T09:28:48.503769+00:00
+fetched_at: 2026-12-22T08:38:16.688429+00:00
 ---
 
 # Environment Variables · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-10T09:28:48.503769+00:00
 
 # Environment Variables
 
-Last updated Nov 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRuntime environment variablesUser-defined environment variables
 
@@ -49,7 +49,11 @@ Pass environment variables in the `env` option when you start a container instan
     	},
     });
 
-Processes that you start with [`exec()`](https://developers.cloudflare.com/containers/api/durable-object-container/#exec) do not receive these variables, except `PATH`. Pass them in the `env` option of `exec()` instead.
+In production, processes that you start with [`exec()`](https://developers.cloudflare.com/containers/api/durable-object-container/#exec) do not receive these variables, except `PATH`. Local Docker development can inherit them. To make your code work in both environments, pass the variables in the `env` option of `exec()`.
+
+Outbound HTTPS interception
+
+If you use `NODE_EXTRA_CA_CERTS` to [trust the outbound HTTPS interception CA](https://developers.cloudflare.com/containers/configuration/outbound-traffic/#trust-the-ca-certificate), set it before Node.js starts. For the main container process, set it in your Dockerfile with `ENV`, in the entrypoint, or in the `env` option of `start()`. For a process that you launch with `exec()`, pass it in the `env` option of that call.
 
 More details about defining environment variables and secrets can be found in [this example](https://developers.cloudflare.com/containers/examples/env-vars-and-secrets).
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/configuration/
 title: Configuration - Wrangler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:45.713870+00:00
+fetched_at: 2026-12-22T08:38:18.037115+00:00
 ---
 
 # Configuration - Wrangler · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:45.713870+00:00
 
 # Configuration
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSample Wrangler configurationEnvironmentsAutomatic provisioningTop-level only keysInheritable keysNon-inheritable keysTypes of routes Custom Domains Routes workers.devTriggersObservability IssuesCustom buildsLimitsBindings Browser Run D1 databases Dispatch namespace bindings (Workers for Platforms) Durable Objects Email bindings Environment variables Flagship Hyperdrive Images KV namespaces AI Search namespaces AI Search instances Queues R2 buckets Vectorize indexes Service bindings Static assets Analytics Engine Datasets Analytics SQL mTLS Certificates Federated credentials OIDC tokens Workers AI WorkflowsAssetsContainers default scheduling policy durable_object scheduling policy Custom instance types SSH Authorized keysBundling Importing modules within a Worker Find additional modules Unbundled Workers Python WorkersLocal development settingsSecrets secrets configuration property Local developmentModule Aliasing Bundling issues Example: Aliasing dependencies from NPM Example: Aliasing Node.js APIsSource mapsWorkers SitesProxy supportSource of truthGenerated Wrangler configuration Custom build tool example
 
@@ -48,7 +48,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-16",
+    	"compatibility_date": "2026-12-22",
     	"workers_dev": false,
     	"route": {
     		"pattern": "example.org/*",
@@ -83,7 +83,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-16"
+    compatibility_date = "2026-12-22"
     workers_dev = false
     
     [route]
@@ -435,11 +435,11 @@ Example:
 The [Observability](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) setting allows you to automatically ingest, store, filter, and analyze logging and tracing data emitted from Cloudflare Workers directly from your Cloudflare Worker's dashboard.
 
   * `enabled` `boolean` optional
-    * Shorthand for `logs.enabled`. Enables logs only — does not enable traces (`traces.enabled` defaults to `false`). Defaults to `true` for all new Workers.
+    * Shorthand for `logs.enabled`. Turns on logs only (`traces.enabled` defaults to `false`). Defaults to `true` for newly created Workers.
   * `head_sampling_rate` `number` optional
     * Shorthand for `logs.head_sampling_rate`. A number between `0` and `1`, where `0` indicates zero out of one hundred requests are logged and `1` indicates every request is logged. Defaults to `1`. Refer to [Head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling).
   * `redact_query_string` `boolean` optional
-    * Whether to redact query string values from logged request URLs.
+    * Whether to remove query strings from request URLs in both logs and traces. Defaults to `false`.
   * `logs` `object` optional
     * `enabled` `boolean` optional Whether [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) is enabled for the Worker.
     * `head_sampling_rate` `number` optional A number between `0` and `1` controlling the fraction of invocations logged. Defaults to `1`.

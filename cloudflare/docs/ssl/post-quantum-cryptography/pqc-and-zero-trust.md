@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/
 title: Post-quantum cryptography in Cloudflare One \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:59.271918+00:00
+fetched_at: 2026-12-22T08:38:22.429546+00:00
 ---
 
 # Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-18T07:53:59.271918+00:00
 
 # Post-quantum cryptography in Cloudflare One
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBrowser to self-hosted applicationCloudflare One ClientCloudflare IPsecCloudflare IPsec with third-party devicesSecure Web Gateway
 
@@ -83,7 +83,7 @@ _Note: Labels in this image may reflect a previous product name._
 
 **1\. Connection via Cloudflare One Client**
 
-The Cloudflare One Client uses the MASQUE protocol to connect from the device to Cloudflare's global network, using TLS 1.3 with hybrid ML-KEM.
+The Cloudflare One Client uses the MASQUE protocol to connect from the device to Cloudflare's global network, using TLS 1.3 with hybrid post-quantum key agreement. From version 2026.10, the Windows, macOS, and Linux clients use hybrid ML-KEM. Earlier versions and the iOS, Android, and ChromeOS clients use P256Kyber768Draft00.
 
 **2\. Within Cloudflare's global network**
 
@@ -137,7 +137,7 @@ The client reaches Gateway through one of the post-quantum on-ramps: the Cloudfl
 
 A TLS connection is initiated from a data center in Cloudflare's network to the origin server, which is typically controlled by a third party. The connection from Cloudflare's SWG supports post-quantum key agreement, as long as the third-party origin server also supports post-quantum key agreement. You can test this out by using <https://pq.cloudflareresearch.com/>[ ↗︎](https://pq.cloudflareresearch.com/) as your third-party origin server.
 
-[PreviousPQC to your origin](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/)[NextTLS protocols](https://developers.cloudflare.com/ssl/reference/protocols/)
+[PreviousPQC to your origin](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/)[NextPQC for JWTs](https://developers.cloudflare.com/ssl/post-quantum-cryptography/jwt-discovery/)
 
 Was this helpful?
 

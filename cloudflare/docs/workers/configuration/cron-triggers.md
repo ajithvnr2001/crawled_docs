@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/cron-triggers/
 title: Cron Triggers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:46.931169+00:00
+fetched_at: 2026-12-22T08:38:19.828829+00:00
 ---
 
 # Cron Triggers · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:46.931169+00:00
 
 # Cron Triggers
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundAdd a Cron Trigger 1\. Define a scheduled event listener 2\. Update configurationSupported cron expressions ExamplesTest Cron Triggers locally Use Local Explorer Use an HTTP requestView past eventsRemove a Cron Trigger Via the dashboardLimitsGreen ComputeRelated resources
 
@@ -28,7 +28,7 @@ Cron Triggers allow users to map a cron expression to a Worker using a [`schedul
 
 Cron Triggers are ideal for running periodic jobs, such as for maintenance or calling third-party APIs to collect up-to-date data. Workers scheduled by Cron Triggers will run on underutilized machines to make the best use of Cloudflare's capacity and route traffic efficiently.
 
-[Worker Placement](https://developers.cloudflare.com/workers/configuration/placement/) does not apply directly to `scheduled()` handlers. To run scheduled work close to a specific database or API, bind your Worker to itself (or to a separate placed Worker), call `fetch()` on that Service Binding from `scheduled()`, and configure an explicit Placement Hint. For an example, refer to [Scheduled handlers (Cron Triggers)](https://developers.cloudflare.com/workers/configuration/placement/#scheduled-handlers-cron-triggers).
+[Worker Placement](https://developers.cloudflare.com/workers/configuration/placement/) does not apply directly to `scheduled()` handlers. To run scheduled work near a database or API, configure an explicit Placement Hint on a Worker with a `fetch()` handler. Then call that handler from `scheduled()` through a Service Binding. For an example, refer to [Scheduled handlers (Cron Triggers)](https://developers.cloudflare.com/workers/configuration/placement/#scheduled-handlers-cron-triggers).
 
 Note
 
@@ -369,7 +369,7 @@ The response uses the Local Explorer API envelope. Its `result` includes the han
 
 ## View past events
 
-To view Cron history (the execution history of your Cron Triggers), inspect **Cron Events** :
+To view the execution history of your Cron Triggers, go to **Cron Events** :
 
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 
@@ -383,7 +383,7 @@ To view Cron history (the execution history of your Cron Triggers), inspect **Cr
 
 
 
-**Cron Events** stores Cron history for the 100 most recent invocations of the Cron scheduled event. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) also records invocation logs for the Cron Trigger with a longer retention period and a filter and query interface. To access Cron history programmatically, use Cloudflare's [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/).
+**Cron Events** stores the 100 most recent invocations of your Cron Triggers. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) also records invocation logs with longer retention and filtering. To query past Cron events programmatically, use Cloudflare's [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/).
 
 Note
 

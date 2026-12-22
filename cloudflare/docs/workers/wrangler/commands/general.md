@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/commands/general/
 title: General commands \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:07.366072+00:00
+fetched_at: 2026-12-22T08:38:24.201050+00:00
 ---
 
 # General commands · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:18:07.366072+00:00
 
 # General commands
 
-Last updated Sep 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/wrangler/commands/general/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewlogin Use wrangler login on a remote machine Use wrangler login in a container Use wrangler login without a local callback server Storing OAuth credentials in the OS keychainlogoutauth auth tokentelemetry disable enable statuscomplete Setup Usage
 
@@ -198,7 +198,7 @@ For those cases, pass `--device` to use the [OAuth 2.0 Device Authorization Gran
     Attempting to login via OAuth Device Authorization Grant...
     To authorize Wrangler, please visit:
     
-      https://dash.cloudflare.com/oauth2/device
+      https://dash.cloudflare.com/oauth2/device/verify
     
     and enter the code:
     
@@ -206,7 +206,7 @@ For those cases, pass `--device` to use the [OAuth 2.0 Device Authorization Gran
     
     You have 5 minutes to approve this request.
     
-    Opening a link in your default browser: https://dash.cloudflare.com/oauth2/device?user_code=jPqK6Qvs
+    Opening a link in your default browser: https://dash.cloudflare.com/oauth2/device/verify?user_code=jPqK6Qvs
     Successfully logged in.
 
 The URL Wrangler opens in your browser has the user code already filled in, so you only need to confirm the code and approve the request. Wrangler always prints the plain verification URL and the user code as well, so you can approve on a phone or another machine, or enter the code by hand if the browser cannot open.

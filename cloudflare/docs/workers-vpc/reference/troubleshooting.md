@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/reference/troubleshooting/
 title: Troubleshoot and debug \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:02.131560+00:00
+fetched_at: 2026-12-22T08:38:23.801033+00:00
 ---
 
 # Troubleshoot and debug · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:02.131560+00:00
 
 # Troubleshoot and debug
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFind a Worker's sessions in logsConnection error codes Bad Upstream errors Client errors Internal errorsTunnel errorsPermission errors Error 10196 when deploying a Worker with a VPC binding
 
@@ -102,13 +102,13 @@ Requests not staying within VPC | Worker requests using `.fetch()` with a public
   
 ## Permission errors
 
-If you cannot view, create, or bind VPC Services and Tunnels in the dashboard or CLI, ensure your user has the required roles.
+If you cannot manage VPC Services or add a VPC binding, check the permissions of the member or API token you use.
 
 Workers VPC uses the following account roles:
 
   * `Connectivity Directory Read` to view Workers VPC Services and Tunnels.
   * `Connectivity Directory Bind` to list, read, and bind VPC Services in Workers.
-  * `Connectivity Directory Admin` to create, update, and delete VPC Services, and bind directly to tunnels through a VPC Network binding.
+  * `Connectivity Directory Admin` to create, update, and delete VPC Services, and to use [VPC Network bindings](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#required-roles).
 
 
 
@@ -132,20 +132,20 @@ If your roles were recently updated and commands are still failing, refresh Wran
     npx wrangler logout
     npx wrangler login
 
-If you authenticate with an API token (`CLOUDFLARE_API_TOKEN`), ensure the token belongs to a user with the required roles.
+If you authenticate with an API token (`CLOUDFLARE_API_TOKEN`), include the required permission for the account in the token.
 
 ### Error 10196 when deploying a Worker with a VPC binding
 
-Error `10196` means the account member or API token that deploys the Worker cannot use Workers VPC.
+Error `10196` means the credentials used to upload or deploy the Worker do not have permission to bind to the requested VPC resource.
 
-To fix this error:
+Check the binding type before changing permissions:
 
-  1. Assign the **Connectivity Directory Bind** or **Connectivity Directory Admin** role to the member. Binding directly to a Cloudflare Tunnel (`tunnelId` in `cloudflare.config.ts` or `tunnel_id` in Wrangler configuration) requires **Connectivity Directory Admin**.
-  2. If you deploy with an API token, add the matching permission to the token.
+  * For an existing **VPC Service** , use **Connectivity Directory Bind** or **Connectivity Directory Admin**.
+  * For a **VPC Network** , use **Connectivity Directory Admin**. This applies to `cf1:network` and `cf1:vnet:<UUID>` even if you do not specify a Cloudflare Tunnel.
 
 
 
-API tokens inherit the permissions of the member who created them. Roles that come only from a single sign-on (SSO) group mapping may not be inherited, so assign the role to the member directly.
+Assign the role on the Worker's account, and include the matching account permission if you use an API token. For user API tokens, roles granted only through a single sign-on (SSO) group mapping may not be inherited. If that happens, assign the role directly to the token owner.
 
 [PreviousCLI commands](https://developers.cloudflare.com/workers-vpc/reference/cli-commands/)[NextWorkers Binding API](https://developers.cloudflare.com/workers-vpc/api/)
 

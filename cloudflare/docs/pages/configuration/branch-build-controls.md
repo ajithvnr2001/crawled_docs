@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/branch-build-controls/
 title: Branch deployment controls \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:48.367822+00:00
+fetched_at: 2026-12-22T08:38:20.021057+00:00
 ---
 
 # Branch deployment controls · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:48.367822+00:00
 
 # Branch deployment controls
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProduction branch controlPreview branch control Custom preview branch controlBuild skip behavior and evaluation order Superseded queued builds
 
@@ -113,20 +113,20 @@ This deploys only branches starting with `release/` and skips all other branches
 
 ## Build skip behavior and evaluation order
 
-Retries and non-push triggers — such as ad-hoc deployments and [Deploy Hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/) — are never skipped.
+Pages never skips retries or non-push triggers, such as manual deployments and [Deploy Hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/).
 
-When you push to a connected Git repository, Pages evaluates build-skip conditions in the following order:
+When you push to a connected Git repository, Pages evaluates skip rules in the following order and records the matching `skip_reason` on the deployment in the API:
 
   1. **Production deployments turned off (`production_deployments_disabled`):** Skips pushes to the production branch when automatic production deployments are turned off.
-  2. **Commit message skip directives (`commit_message`):** Skips commits whose message starts with a [skip directive](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#skipping-a-build-via-a-commit-message) such as `[CI Skip]` or `[CF-Pages-Skip]`.
-  3. **Build watch paths (`path_config`):** Skips pushes when changed files do not match your configured [build watch paths](https://developers.cloudflare.com/pages/configuration/build-watch-paths/). Pages bypasses path matching and builds anyway when a push contains `0` file changes, `3,000` or more file changes, or `20` or more commits.
-  4. **Preview deployment settings (`preview_deployments_disabled`) and custom preview branch rules (`branch_config`):** Skips pushes to non-production branches when preview deployments are set to **None** , or when the branch matches an exclude rule or does not match an include rule under **Custom branches**.
+  2. **Commit message skip directives (`commit_message`):** Skips commits whose message contains a [skip directive](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#skipping-a-build-via-a-commit-message) such as `[CI Skip]` or `[CF-Pages-Skip]`.
+  3. **Build watch paths (`path_config`):** Skips pushes when changed files do not match your [build watch paths](https://developers.cloudflare.com/pages/configuration/build-watch-paths/). Pages ignores path matching and builds anyway when a push has zero file changes, 3,000 or more file changes, or 20 or more commits.
+  4. **Preview branch rules (`preview_deployments_disabled`, `branch_config`):** Skips non-production pushes when preview deployments are set to **None** , or when **Custom branches** rules exclude the branch or do not include it.
 
 
 
 ### Superseded queued builds
 
-When multiple builds are queued for the same project, branch, and environment (`production` or `preview`), Cloudflare automatically skips older queued builds in favor of the latest queued build and records the skip reason as `superseded_queued_build`. This behavior is normal queue deduplication rather than a build queue outage.
+When multiple builds are queued for the same project, branch, and environment (`production` or `preview`), Pages skips older queued builds and runs only the latest one. The API records these skipped builds with `skip_reason` set to `superseded_queued_build`. This avoids building outdated commits and is expected behavior, not a build failure.
 
 [PreviousMigrate to Workers ↗︎](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)[NextBuild caching](https://developers.cloudflare.com/pages/configuration/build-caching/)
 

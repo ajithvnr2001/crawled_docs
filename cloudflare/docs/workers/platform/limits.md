@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/limits/
 title: Limits \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:58.493266+00:00
+fetched_at: 2026-12-22T08:38:16.288632+00:00
 ---
 
 # Limits · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-18T07:53:58.493266+00:00
 
 # Limits
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSpending limitsAccount plan limitsRequest and response limitsCPU timeMemoryDuration Runtime updatesDaily requestsSubrequests Worker-to-Worker subrequestsSimultaneous open connectionsEnvironment variablesWorker sizeWorker startup timeNumber of WorkersVersionsRoutes and domains Routes with wrangler dev --remoteCache API limitsLog sizeImage Resizing with WorkersStatic AssetsUnbound and Bundled plan limitsWall time limits by invocation typeRelated resources
 
@@ -100,21 +100,26 @@ Most Workers consume very little CPU time. The average Worker uses approximately
 
 Each [isolate](https://developers.cloudflare.com/workers/reference/how-workers-works/#isolates) has some built-in flexibility to allow for cases where your Worker infrequently runs over the configured limit. If your Worker starts hitting the limit consistently, its execution will be terminated according to the limit configured.
 
+Redeploy after a Workers Paid upgrade
+
+Cloudflare sets the default CPU time limit on each [Worker version](https://developers.cloudflare.com/workers/versions-and-deployments/#versions) at upload time, based on your account plan at that moment. Versions deployed before you upgrade from Workers Free to Workers Paid do not automatically receive the Workers Paid default for their invocation type. Deploy a new version to apply the Workers Paid default. You do not need to change your code or configuration.
+
 #### Error: exceeded CPU time limit
 
 When a Worker exceeds its CPU time limit, Cloudflare returns [Error 1102](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1102/#error-1102-worker-exceeded-resource-limits) to the client with the message `Worker exceeded resource limits`. In the dashboard, this appears as `Exceeded CPU limit` in the **Errors by outcome** panel on the **Metrics** tab. In analytics and Logpush, the invocation outcome is `exceededCpu`.
 
 To resolve a CPU time limit error:
 
-  1. **Increase the CPU time limit** — On the Workers Paid plan, you can raise the limit from the default 30 seconds up to 5 minutes (300,000 ms). Set this in your Wrangler configuration or in the dashboard.
-  2. **Optimize your code** — Use [CPU profiling with DevTools](https://developers.cloudflare.com/workers/observability/dev-tools/cpu-usage/) to identify CPU-intensive sections of your code.
-  3. **Offload work** — Move expensive computation to [Durable Objects](https://developers.cloudflare.com/durable-objects/) or process data in smaller chunks across multiple requests.
+  1. **Redeploy after a Workers Paid upgrade** — If the serving [Worker version](https://developers.cloudflare.com/workers/versions-and-deployments/#versions) predates your upgrade, deploy a new version (for example, run [`npx wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy)) and retest before investigating billing or optimizing code. You do not need to change your code or configuration.
+  2. **Increase the CPU time limit** — On Workers Paid, you can raise the CPU time limit for HTTP requests and Cron Triggers with intervals under one hour.
+  3. **Optimize your code** — Use [CPU profiling with DevTools](https://developers.cloudflare.com/workers/observability/dev-tools/cpu-usage/) to identify CPU-intensive sections of your code.
+  4. **Offload work** — Move expensive computation to [Durable Objects](https://developers.cloudflare.com/durable-objects/) or process data in smaller chunks across multiple requests.
 
 
 
 #### Increasing the CPU time limit
 
-On the Workers Paid plan, you can increase the maximum CPU time from the default 30 seconds to 5 minutes (300,000 ms).
+On Workers Paid, HTTP requests and Cron Triggers with intervals under one hour default to 30 seconds of CPU time. You can raise this limit to 5 minutes (300,000 ms). Cron Triggers with intervals of one hour or more have a separate 15-minute CPU time limit.
     
     
     {

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/reference-architecture/design-guides/designing-ztna-access-policies/
 title: Designing ZTNA access policies for Cloudflare Access \u00b7 Cloudflare Reference Architecture docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:33.299489+00:00
+fetched_at: 2026-12-22T08:38:23.691073+00:00
 ---
 
 # Designing ZTNA access policies for Cloudflare Access · Cloudflare Reference Architecture docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:33.299489+00:00
 
 # Designing ZTNA access policies for Cloudflare Access
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntroduction Who is this document for and what will you learn?Prerequisites Active domain in Cloudflare Network route to applications Identity Device postureBuilding policies Access application types Authentication Policies Access GroupsUse cases Only allow company wiki access to users on trusted devices Secure access to Salesforce Only allow secure admins access to database tools Secure RDP accessSummary
 
@@ -263,7 +263,7 @@ For example, you can define "Employees" once as an Access Group, and then use th
 
 Below is a diagram featuring an Access Group named "Secure Administrators," which uses a range of attributes to define the characteristics of secure administrators. The diagram shows the addition of two other Access Groups within "Secure Administrators". The groups include devices running on either the latest Windows or macOS, along with the requirement that the device must have either File
 
-![Figure 6 - An access group that matches to IT administrators on secure systems.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1132,height=360,format=svg/_astro/figure6.aWooHqll.svg)Figure 6 - An access group that matches to IT administrators on secure systems.
+![Figure 6 - An access group that matches to IT administrators on secure systems.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1132,height=360,format=svg/_astro/cf1-ref-arch-24.aWooHqll.svg)Figure 6 - An access group that matches to IT administrators on secure systems.
 
 ## Use cases
 

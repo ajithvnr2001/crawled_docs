@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/features/sip/receive-a-call/
 title: Receive a call \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:57.485322+00:00
+fetched_at: 2026-12-22T08:38:21.224175+00:00
 ---
 
 # Receive a call · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-18T07:53:57.485322+00:00
 
 # Receive a call
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate an SFU appCreate a dial-in addressPrepare to answerAnswer the phonePlay the caller in the browserChange speakers and end the call
 
@@ -197,11 +197,13 @@ After the call connects, [replace the entire mix](https://developers.cloudflare.
 
 Use a new `requestId` for each change. After a timeout or `503`, retry the same request with the same ID. An empty list sends silence. Changing the mix does not change the caller's publication.
 
-Have the caller hang up or [end the call from your backend](https://developers.cloudflare.com/realtime/sfu/features/sip/api/#end-a-call). On `sip.call_ended`, stop playback, [close the receiving track](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/#close-media-tracks), and clear the active call. If the end event does not arrive, reconcile the stored call against `GET /sip/calls/{callId}` before treating the line as busy.
+Have the caller hang up or [end the call from your backend](https://developers.cloudflare.com/realtime/sfu/features/sip/api/#end-a-call). On `sip.call_ended`, stop playback, [close the receiving track](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/#close-media-tracks), and clear the state for that `callId`.
+
+If the end event does not arrive, check `GET /sip/calls/{callId}` before treating the line as busy. If the status is `SIP_CALL_STATUS_TERMINATED`, clean up that call.
 
 Dial again to verify the line accepts another call. To stop future calls, remove the provider route and [delete the SIP configuration](https://developers.cloudflare.com/realtime/sfu/features/sip/api/#delete-a-configuration). Deleting the address does not end active calls.
 
-[PreviousOverview](https://developers.cloudflare.com/realtime/sfu/features/sip/)[NextProviders](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/)
+[PreviousOverview](https://developers.cloudflare.com/realtime/sfu/features/sip/)[NextProvider requirements](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/tunnel/
 title: Cloudflare Tunnel \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.125102+00:00
+fetched_at: 2026-12-22T08:38:24.266953+00:00
 ---
 
 # Cloudflare Tunnel · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:52.125102+00:00
 
 # Cloudflare Tunnel
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate and run tunnel (cloudflared)Cloud platform setup guidesNext steps
 
@@ -51,7 +51,7 @@ Cloudflare Tunnels can be created one of two ways:
 
 
 
-For Workers VPC, we recommend creating a remotely-managed tunnel through the dashboard or the Cloudflare CLI. Follow the [Workers VPC setup guide](https://developers.cloudflare.com/workers-vpc/get-started/#2-set-up-cloudflare-tunnel) to create your tunnel. For all `cf tunnels` commands, refer to [Useful commands](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/tunnel-useful-commands/).
+For Workers VPC, we recommend creating a remotely-managed tunnel through the dashboard or the Cloudflare CLI. Follow the [Workers VPC setup guide](https://developers.cloudflare.com/workers-vpc/get-started/#2-set-up-cloudflare-tunnel) to create your tunnel. For all `cf tunnels` commands, refer to [Useful commands](https://developers.cloudflare.com/tunnel/reference/useful-commands/).
 
 For locally-managed tunnels, refer to the [`cloudflared` locally-managed tunnels](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/) guide. For manual installation, refer to the [`cloudflared` downloads page](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) for platform-specific installation instructions.
 

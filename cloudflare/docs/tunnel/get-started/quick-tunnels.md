@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
 title: Quick Tunnels \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:51.314889+00:00
+fetched_at: 2026-12-22T08:38:24.518934+00:00
 ---
 
 # Quick Tunnels · Cloudflare Docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:51.314889+00:00
 
 # Quick Tunnels
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a Quick TunnelRestrict access by email Repeat the flag Use a comma-separated list Allow an email domainLimitations
 
@@ -30,7 +30,7 @@ Quick Tunnels are for testing and development. For production, [create a Cloudfl
 
 ## Prerequisites
 
-  * [Install the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) or [install `cloudflared`](https://developers.cloudflare.com/tunnel/downloads/). You do not need to sign in to `cf` to create a Quick Tunnel. If `cloudflared` is not installed, `cf` offers to download it.
+  * [Install the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) or [install `cloudflared`](https://developers.cloudflare.com/tunnel/downloads/). You do not need to sign in to `cf` to create a Quick Tunnel.
   * Start a local HTTP server. This example uses `http://localhost:8080`.
 
 
@@ -109,7 +109,7 @@ Use `*@example.com` to allow every address from a domain. Enclose wildcard value
     
     cloudflared tunnel --url http://localhost:8080 --allowed-mail '*@example.com'
 
-To change who can access the service, stop the process and start a new Quick Tunnel. Access ends for everyone when the process stops.
+To change who can access the service, stop the process and start a new Quick Tunnel.
 
 ## Limitations
 

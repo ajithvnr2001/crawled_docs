@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/
 title: Add phone dial-in to a meeting \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:56.790970+00:00
+fetched_at: 2026-12-22T08:38:22.509494+00:00
 ---
 
 # Add phone dial-in to a meeting · Cloudflare Realtime docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-18T07:53:56.790970+00:00
 
 # Add phone dial-in to a meeting
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesTurn on dial-inConnect your voice providerTest a callWhat the caller hearsTurn off dial-in
 
@@ -97,11 +97,11 @@ Both requests return the meeting ID in `data.id` and the dial-in settings in `da
 
 Meeting access
 
-Phone callers join with the reserved `sip_preset` and skip the waiting room. To require a PIN or screen callers, configure your provider to check access before forwarding calls.
+Phone callers skip the waiting room. To require a PIN or screen callers, configure your provider to check access before forwarding calls.
 
 Route your phone number to the full `data.sip.sip_uri` address. For SIP digest authentication, use `data.sip.username` and `data.sip.password`. Share only the phone number with callers.
 
-If you use Twilio, follow the [Twilio setup guide](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/).
+For provider-specific instructions, follow [Telnyx setup](https://developers.cloudflare.com/realtime/sfu/features/sip/telnyx/) or [Twilio setup](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/).
 
 ## Test a call
 
@@ -115,9 +115,9 @@ If you use Twilio, follow the [Twilio setup guide](https://developers.cloudflare
 
 ## What the caller hears
 
-Each caller hears up to [32 audio tracks](https://developers.cloudflare.com/realtime/realtimekit/platform/limits/#sip-dial-in) from other participants, including other phone callers. The mix excludes the caller's own voice, screen-share audio, and video. RealtimeKit updates the mix about 300 ms after someone joins or leaves.
+Each caller hears up to [32 audio tracks](https://developers.cloudflare.com/realtime/realtimekit/platform/limits/#sip-dial-in) from other participants, including other phone callers. The mix excludes the caller's own voice, screen-share audio, and video. When someone joins or leaves, the mix can take a moment to update.
 
-A muted microphone can stay in the mix, but it stays silent until the speaker unmutes. If a host mutes a phone participant, RealtimeKit removes that caller's audio from the other callers' mixes.
+A muted microphone can stay in the mix, but callers cannot hear it. If a host mutes a phone participant, other callers cannot hear that participant.
 
 If audio is missing or a call ends unexpectedly, [troubleshoot meeting audio](https://developers.cloudflare.com/realtime/sfu/observability/sip/#realtimekit-meeting-audio).
 

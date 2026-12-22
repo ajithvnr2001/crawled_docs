@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/manage-members/roles/
 title: Account roles \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:53.349076+00:00
+fetched_at: 2026-12-22T08:38:24.345668+00:00
 ---
 
 # Account roles · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:53.349076+00:00
 
 # Roles
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOrganization-scoped roles Account-scoped roles you can assign at Organization scopeAccount-scoped rolesDomain-scoped rolesResource-scoped roles
 
@@ -105,7 +105,7 @@ Zero Trust HTTP Policies Admin | Can create, edit, delete, and reorder all Gatew
 Zero Trust Network Policies Admin | Can create, edit, delete, and reorder all Gateway [network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) in an account.  
 Zero Trust Proxy Endpoints Admin | Can create, edit, and delete all Gateway [proxy endpoints](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/) in an account.  
 Zero Trust Resolver Policies Admin | Can create, edit, delete, and reorder all Gateway [resolver policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/) in an account.  
-Connectivity Directory Admin | Can view, edit, create, and delete [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/) and bind to [Cloudflare Tunnel](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/).  
+Connectivity Directory Admin | Can view, edit, create, and delete [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/). Can also use [VPC Network bindings](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/), including bindings to Cloudflare Tunnel and virtual networks.  
 Connectivity Directory Bind | Can read, list, and bind to [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/), as well as read and list [Cloudflare Tunnels](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/).  
 Connectivity Directory Read | Can view [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/) and [Cloudflare Tunnels](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/).  
 DNS | Can edit [DNS records](https://developers.cloudflare.com/dns/manage-dns-records/).  
@@ -155,7 +155,7 @@ Workers Platform Admin | Grants edit and read access to all products typically u
 Workers Platform (Read-only) | Grants read-only access to all products typically used as part of Cloudflare's Developer Platform, including [Workers](https://developers.cloudflare.com/workers/), [Pages](https://developers.cloudflare.com/pages/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), [KV](https://developers.cloudflare.com/kv/), [R2](https://developers.cloudflare.com/r2/), Zones, [Zone Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/) and [Page Rules](https://developers.cloudflare.com/rules/). Cloudflare may add additional read-only permissions to this role as new products are introduced.  
 Connectivity Directory Read | Can view [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/) and [Cloudflare Tunnels](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/).  
 Connectivity Directory Bind | Can read, list, and bind to [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/), as well as read and list [Cloudflare Tunnels](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/).  
-Connectivity Directory Admin | Can view, edit, create, and delete [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/), including the ability to create VPC Services that bind to [Cloudflare Tunnel](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/).  
+Connectivity Directory Admin | Can view, edit, create, and delete [Workers VPC Services](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/). Can also use [VPC Network bindings](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/), including bindings to Cloudflare Tunnel and virtual networks.  
 Zaraz Admin | Can edit and publish [Zaraz](https://developers.cloudflare.com/zaraz/) configuration.  
 Zaraz Edit | Can edit [Zaraz](https://developers.cloudflare.com/zaraz/) configuration.  
 Zaraz Read only | Can read [Zaraz](https://developers.cloudflare.com/zaraz/) configuration.  

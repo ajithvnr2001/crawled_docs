@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/sql-api/sql-reference/statements/
 title: Statements and clauses \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:17.248652+00:00
+fetched_at: 2026-12-22T08:38:22.841902+00:00
 ---
 
 # Statements and clauses · Cloudflare Analytics docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:05:17.248652+00:00
 
 # Statements and clauses
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/sql-api/sql-reference/statements/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSELECTWHEREGROUP BYHAVINGORDER BYLIMITOFFSETFORMATDerived table projection
 
@@ -64,7 +64,7 @@ Use `WHERE` to set tenancy, time, and data filters.
       AND timestamp >= NOW() - INTERVAL '1' DAY
       AND edgeResponseStatus >= 500
 
-Every HTTP API query requires an account or zone scope. You can provide scope through the JSON request instead of SQL. The [Workers binding](https://developers.cloudflare.com/analytics/sql-api/workers-binding/) supplies account scope automatically, so do not include a tenancy predicate in binding queries. Supported SQL tenancy forms for HTTP API queries are:
+On the account-scoped endpoint, the account comes from the URL path, so a tenancy predicate is optional. Any explicit account scope must match the path account, and every zone must belong to it. On the deprecated `/analytics/sql` endpoint, every query requires an account or zone scope in the SQL statement or JSON request body. The [Workers binding](https://developers.cloudflare.com/analytics/sql-api/workers-binding/) supplies account scope automatically, so do not include a tenancy predicate in binding queries. Supported SQL tenancy forms for HTTP API queries are:
     
     
     accountTag = '<ACCOUNT_TAG>'
@@ -74,6 +74,8 @@ Every HTTP API query requires an account or zone scope. You can provide scope th
 A query can select only one account. Specify zone tenancy in one `zoneTag` predicate. Use `IN` to select multiple zones. Tenancy predicates must be top-level conditions joined with `AND`. Do not place `accountTag` or `zoneTag` inside `OR`, `NOT`, or `NOT IN` expressions.
 
 Any query containing `zoneTag` requires either **Zone Analytics Read** permission for every named zone or **Account Analytics Read** permission for their owning account.
+
+Some datasets accept only one tenancy level. Zone-scoped log datasets, such as `logs.httpRequests`, reject an account-scoped query with HTTP `422`. Supply a `zoneTag` predicate or request-level zone scope instead. Account-scoped datasets, such as `logs.workersLogs`, reject zone scope.
 
 Every query also requires a lower bound on the dataset timestamp field. Use `>`, `>=`, or `BETWEEN` to provide the lower bound, or use request-level `time_range`. The timestamp field name varies by dataset.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/api/
 title: Workers Binding API \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:52.999124+00:00
+fetched_at: 2026-12-22T08:38:23.935370+00:00
 ---
 
 # Workers Binding API · Cloudflare Workers VPC
@@ -17,7 +17,7 @@ fetched_at: 2026-12-17T08:12:52.999124+00:00
 
 # Workers Binding API
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBinding types VPC Service VPC Networkfetch() Parameters Return value Examplesconnect() Parameters Return value ExamplesRequired rolesNext steps
 
@@ -194,7 +194,16 @@ Note
 
 ## Required roles
 
-To bind a VPC Service or VPC Network in a Worker, your user needs `Connectivity Directory Bind` (or `Connectivity Directory Admin`). Binding directly to a Cloudflare Tunnel through a VPC Network binding requires `Connectivity Directory Admin`. For role definitions, refer to [Roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles).
+Use the appropriate role on the Worker's account:
+
+  * **VPC Service binding:** Use **Connectivity Directory Bind** or **Connectivity Directory Admin** to bind an existing VPC Service.
+  * **VPC Network binding:** Use **Connectivity Directory Admin** for `cf1:network`, `cf1:vnet:<UUID>`, or a direct Cloudflare Tunnel binding. **Connectivity Directory Bind** does not authorize VPC Network bindings.
+
+
+
+If you authenticate with an API token, include the matching account permission in the token. These permissions are in addition to the [Workers permissions needed to upload or deploy](https://developers.cloudflare.com/workers/authorization/workers/#wrangler).
+
+For role definitions, refer to [Roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles).
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/features/sip/api/
 title: SIP API reference \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:57.028275+00:00
+fetched_at: 2026-12-22T08:38:22.330285+00:00
 ---
 
 # SIP API reference · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-18T07:53:57.028275+00:00
 
 # SIP API reference
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewManage a dial-in address Create a configuration List configurations Get a configuration Update a configuration Rotate credentials Revoke previous credentials Delete a configuration Route calls with a destination parameterControl a call Get call state Accept a call Reject a call End a callChange what the caller hearsError responses
 
@@ -148,7 +148,7 @@ Reject a call | `POST /calls/{callId}/reject`
 Change what the caller hears | `POST /calls/{callId}/mix`  
 End a call | `POST /calls/{callId}/terminate`  
   
-If an accept, reject, or terminate request times out or returns `503`, check `GET /calls/{callId}` before retrying. The first decision wins. A conflicting decision returns `409`.
+If an accept, reject, or terminate request times out or returns `503`, check `GET /calls/{callId}` before retrying. Once you accept or reject a call, the opposite decision returns `409`.
 
 ### Get call state
 
@@ -208,7 +208,9 @@ For example, `{"statusCode":486,"reason":"Busy Here"}` sends SIP `486` to the pr
 
 ### End a call
 
-To hang up an accepted or connected call, send only `reason`, for example `{"reason":"agent_hangup"}`. Use a nonempty, single-line string up to 256 UTF-8 bytes. Repeating the request returns the final state without changing the original reason. For a pending call, reject it instead.
+To end an accepted or connected call, send only `reason`, for example `{"reason":"agent_hangup"}`. Use a nonempty, single-line string up to 256 UTF-8 bytes. Repeating the request returns the final state without changing the original reason. For a pending call, reject it instead.
+
+`SIP_CALL_STATUS_TERMINATED` describes the SFU side of the call. It does not confirm that your provider received the SIP `BYE`. If the phone stays connected, refer to [Known issues in beta](https://developers.cloudflare.com/realtime/sfu/features/sip/#known-issues-in-beta).
 
 ## Change what the caller hears
 
@@ -228,12 +230,14 @@ Both `mixConfig.inputs` and `initialMixConfig.inputs` accept up to 32 distinct `
 
 Choose published audio tracks in the same app without variants. Supported codecs are Opus, PCMA, and PCMU. Exclude the caller's own `callsIngress` track.
 
-Send one update at a time per call. Give each change a new, nonblank `requestId` of 1 to 256 UTF-8 bytes. Handle the result as follows:
+Send one update at a time per call. Give each change a new, nonblank `requestId` of 1 to 256 UTF-8 bytes.
+
+In the call state, `desiredMixConfig` and `desiredMixRevision` describe the last mix you requested. Only a `200` response to the mix update confirms that the change took effect:
 
 Result | Next action  
 ---|---  
-`200` | Cloudflare installed the mix. If the phone is silent, check that the publishers are sending audio.  
-Timeout or `503` | Retry with the same `requestId` and the same set of inputs. `GET` reports the desired revision even if installation failed or remains unconfirmed.  
+`200` | If the phone is silent, check that the publishers are sending audio.  
+Timeout or `503` | Retry with the same `requestId` and the same set of inputs.  
 `400` | Check the input constraints. Reusing the current `requestId` with different tracks is invalid.  
 `409` | Check the call state. Do not replay a change that a newer update replaced.  
 `422` | The previous mix keeps playing. Check the tracks and send a corrected mix with a new `requestId`.  
@@ -256,7 +260,7 @@ HTTP status | `errorCode` | Next action
 `401` | `unauthorized` | Check the bearer token. Use the App Secret, not the SIP password or webhook signing secret.  
 `404` | `not_found` | Check the app, configuration, or call ID.  
 `405` | `invalid_params` | Use the HTTP method listed for the path.  
-`409` | `invalid_state` | Read the call state. The caller may have hung up, or another decision or mix change may have won.  
+`409` | `invalid_state` | Check whether the call ended or your request conflicts with a previous decision or a newer mix.  
 `409` | `conflict` | The app changed during a configuration request. Check the app before retrying.  
 `413` | `invalid_params` | Reduce the JSON body to 256 KiB or less.  
 `422` | `mix_attachment_failed` | Check that every requested track is available and supported.  

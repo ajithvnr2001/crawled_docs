@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/configuration/
 title: Configuration \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:58.922228+00:00
+fetched_at: 2026-12-22T08:38:24.578608+00:00
 ---
 
 # Configuration · Cloudflare Docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-18T07:53:58.922228+00:00
 
 # Configuration
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReplicas and high availability Deploy a replicaPost-quantum authentication (beta)Firewall rules Required portsRun parametersOrigin parametersPermissions
 
@@ -74,7 +74,7 @@ To deploy a replica for a remotely-managed or [locally-managed tunnel](https://d
 
   1. Get the tunnel token:
          
-         cf tunnels token get <TUNNEL_ID> | jq -r '.'
+         cf tunnels token get <TUNNEL_ID>
 
   2. On the additional host, run the tunnel with the token:
          

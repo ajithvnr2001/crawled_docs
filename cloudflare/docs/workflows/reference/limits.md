@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/reference/limits/
 title: Limits \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:44.449414+00:00
+fetched_at: 2026-12-22T08:38:24.481558+00:00
 ---
 
 # Limits · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:44.449414+00:00
 
 # Limits
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview waiting instances do not count towards instance concurrency limits Cron-triggered instances on Workers Paid Increasing Workflow step limits Increasing Workflow CPU limits Increasing Workflow subrequest limitsWall time limits by invocation type
 
@@ -39,7 +39,7 @@ Duration (wall clock) per step 1 | Unlimited | Unlimited - for example, waiting 
 Maximum non-stream step result per step 2 | 1MiB (2^20 bytes) | 1MiB (2^20 bytes)  
 Maximum event [payload size](https://developers.cloudflare.com/workflows/build/events-and-parameters/) | 1MiB (2^20 bytes) | 1MiB (2^20 bytes)  
 Maximum state that can be persisted per Workflow instance 3 | 100MB | 1GB  
-Maximum `step.sleep` duration | 365 days (1 year) | 365 days (1 year)  
+Maximum `step.sleep`, `step.sleepUntil`, and `step.waitForEvent` timeout duration | 5 years | 5 years  
 Maximum steps per Workflow 4 | 1,024 | 10,000 (default) / configurable up to 25,000  
 Maximum Workflow executions | 100,000 per day [shared with Workers daily limit](https://developers.cloudflare.com/workers/platform/limits/#account-plan-limits) | Unlimited  
 Concurrent Workflow instances (executions) per account 5 | 100 | 50,000  
@@ -52,9 +52,13 @@ Maximum length of a Workflow instance ID 10 | 100 characters | 100 characters
 Maximum number of subrequests per Workflow instance | 50/request | 10,000/request (default) / configurable up to 10 million  
 Maximum number of retries per step | 10,000 | 10,000  
   
-Need a higher limit?
+Request a limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 In JavaScript Workflows, if you need to persist large binary output from a step, return a `ReadableStream<Uint8Array>`. Streamed outputs still count toward the per-instance storage limit, so store very large or long-lived artifacts in external storage such as [R2](https://developers.cloudflare.com/r2/) and return a reference when appropriate.
 

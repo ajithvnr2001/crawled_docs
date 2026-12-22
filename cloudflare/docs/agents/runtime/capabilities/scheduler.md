@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/
 title: Scheduler \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:16.587022+00:00
+fetched_at: 2026-12-22T08:38:20.684397+00:00
 ---
 
 # Scheduler · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:16.587022+00:00
 
 # Scheduler
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstall the capabilityOptionsSchedule work Per-schedule optionsManage schedulesFailures and retriesLimitsParse schedules from natural languageObservabilityOn the Agent class
 
@@ -139,9 +139,22 @@ Pass options as the fourth argument:
 Option | Description  
 ---|---  
 `retry` | Overrides the scheduler's retry policy for this schedule  
-`idempotent` | Returns an existing schedule with the same callback, timing, and payload instead of adding a row  
+`idempotent` | Reuses an existing matching schedule instead of adding a row (matching criteria depend on type)  
   
 `idempotent` defaults to `true` for cron and interval schedules. You can create recurring schedules in `onStart()` without adding a row on every wake. It defaults to `false` for delayed and dated schedules, which add a row on every call unless you pass `{ idempotent: true }`.
+
+When `idempotent` is `true`, the scheduler compares pending schedules owned by the same capability on schedule `type`, `callback`, and serialized `payload`, plus type-specific fields:
+
+Schedule type | Additional matching criteria  
+---|---  
+`cron` | `cron` expression  
+`interval` | `intervalSeconds`  
+`delayed` | None (requested delay is not compared)  
+`scheduled` | None (requested `Date` is not compared)  
+  
+One-shot deduplication keeps the original run time
+
+Because `delayed` and `scheduled` deduplication ignores the requested run time, calling `set()` with `{ idempotent: true }` for an existing type, callback, and payload returns the existing schedule ID and keeps its original run time instead of moving it. To reschedule a one-shot job, call `cancel(id)` first and create its replacement. To schedule two independent one-shot runs with the same callback and payload, leave `idempotent` off.
 
 ## Manage schedules
 

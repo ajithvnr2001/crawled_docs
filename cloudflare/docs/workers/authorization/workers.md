@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/authorization/workers/
 title: Workers roles and permissions \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:48.875610+00:00
+fetched_at: 2026-12-22T08:38:24.002753+00:00
 ---
 
 # Workers roles and permissions · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:48.875610+00:00
 
 # Workers roles and permissions
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkers rolesGrant access to all or selected WorkersCombine product-level and per-Worker accessMembers, User Groups, and API tokensRoutes and Custom DomainsWranglerLegacy Workers permissionsCloudflare PagesBindingsLimitationsRelated resources
 
@@ -127,9 +127,11 @@ Pages Write | Create, update, and delete Pages projects and Pages content.
   
 ## Bindings
 
-To deploy a Worker that has [bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) to resources like [Workers KV](https://developers.cloudflare.com/kv/), [R2](https://developers.cloudflare.com/r2/), or [D1](https://developers.cloudflare.com/d1/), you need `Editor` access to the Worker. You do not need separate permissions on the bound resources to deploy the Worker.
+To deploy a Worker that has [bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) to resources like [Workers KV](https://developers.cloudflare.com/kv/), [R2](https://developers.cloudflare.com/r2/), or [D1](https://developers.cloudflare.com/d1/), you need `Editor` access to the Worker. For those resources, you do not need separate permissions on the bound resources to deploy the Worker.
 
-Permissions on bound resources are only required if you need to access those resources directly, for example, reading KV keys, querying a D1 database, or listing R2 objects.
+You need permissions on those resources if you access them directly, for example, to read KV keys, query a D1 database, or list R2 objects.
+
+VPC Service and VPC Network bindings require [Workers VPC permissions](https://developers.cloudflare.com/workers-vpc/api/#required-roles) in addition to `Editor` access.
 
 ## Limitations
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/queue-tasks/
 title: Queue tasks \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:49.283665+00:00
+fetched_at: 2026-12-22T08:38:20.481669+00:00
 ---
 
 # Queue tasks · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-28T08:03:49.283665+00:00
 
 # Queue tasks
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewQueueItem typeCore methods queue() dequeue() dequeueAll() dequeueAllByCallback() getQueue() getQueues()How queue processing worksQueue callback methodsUse cases Background processing Batch operationsError handlingBest practicesIntegration with other featuresLimitationsQueue vs ScheduleNext steps
 
@@ -26,7 +26,7 @@ The Agents SDK provides a built-in queue system that allows you to schedule task
 
 ## Overview
 
-The queue system is built into the base `Agent` class. Tasks are stored in a SQLite table and processed automatically in FIFO (First In, First Out) order.
+The queue system is built into the base `Agent` class. Tasks are stored in the [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) in SQLite and processed automatically in FIFO (First In, First Out) order.
 
 ## `QueueItem` type
     
@@ -166,10 +166,10 @@ Removes all tasks that match a specific callback method. This method is synchron
 
 ### `getQueue()`
 
-Retrieves a specific queued task by ID. This method is synchronous.
+Retrieves a specific queued task by ID. This method is asynchronous.
     
     
-    getQueue<T>(id: string): QueueItem<T> | undefined
+    async getQueue<T>(id: string): Promise<QueueItem<T> | undefined>
 
 **Parameters:**
 
@@ -177,21 +177,21 @@ Retrieves a specific queued task by ID. This method is synchronous.
 
 
 
-**Returns:** The `QueueItem` with parsed payload or `undefined` if not found
+**Returns:** A `Promise` that resolves to the `QueueItem` with parsed payload, or `undefined` if not found
 
-The payload is automatically parsed from JSON before being returned.
+The payload is automatically parsed from JSON before being returned. Always `await` the call before checking for absence — testing an unawaited `Promise` in `if (task)` always evaluates to truthy, even when no task exists.
 
 **Example:**
     
     
-    const task = agent.getQueue("abc123def");
+    const task = await agent.getQueue("abc123def");
     if (task) {
     	console.log(`Task callback: ${task.callback}`);
     	console.log(`Task payload:`, task.payload);
     }
     
     
-    const task = agent.getQueue("abc123def");
+    const task = await agent.getQueue("abc123def");
     if (task) {
     	console.log(`Task callback: ${task.callback}`);
     	console.log(`Task payload:`, task.payload);
@@ -199,10 +199,10 @@ The payload is automatically parsed from JSON before being returned.
 
 ### `getQueues()`
 
-Retrieves all queued tasks that match a specific key-value pair in their payload. This method is synchronous.
+Retrieves all queued tasks that match a specific key-value pair in their payload. This method is asynchronous.
     
     
-    getQueues<T>(key: string, value: string): QueueItem<T>[]
+    async getQueues<T>(key: string, value: string): Promise<QueueItem<T>[]>
 
 **Parameters:**
 
@@ -211,7 +211,7 @@ Retrieves all queued tasks that match a specific key-value pair in their payload
 
 
 
-**Returns:** Array of matching `QueueItem` objects
+**Returns:** A `Promise` that resolves to an array of matching `QueueItem` objects
 
 This method fetches all queue items and filters them in memory by parsing each payload and checking if the specified key matches the value.
 
@@ -219,21 +219,21 @@ This method fetches all queue items and filters them in memory by parsing each p
     
     
     // Find all tasks for a specific user
-    const userTasks = agent.getQueues("userId", "12345");
+    const userTasks = await agent.getQueues("userId", "12345");
     
     
     // Find all tasks for a specific user
-    const userTasks = agent.getQueues("userId", "12345");
+    const userTasks = await agent.getQueues("userId", "12345");
 
 ## How queue processing works
 
   1. **Validation** : When calling `queue()`, the method validates that the callback exists as a function on the agent.
   2. **Automatic processing** : After queuing, the system automatically attempts to flush the queue.
   3. **FIFO order** : Tasks are processed in the order they were created (`created_at` timestamp).
-  4. **Context preservation** : Each queued task runs with the same agent context (connection, request, email).
+  4. **Agent instance context** : Each queued callback runs in the Agent instance's context (`this` and [`getCurrentAgent()`](https://developers.cloudflare.com/agents/runtime/lifecycle/get-current-agent/) expose the `agent` instance), but it does not retain the originating `request`, `connection`, or `email` (those fields are `undefined`). Pass any serializable identifiers or job inputs you need in the task `payload` or store them in durable state.
   5. **Automatic dequeue** : Successfully executed tasks are automatically removed from the queue.
   6. **Error handling** : If a callback method does not exist at execution time, an error is logged and the task is skipped.
-  7. **Persistence** : Tasks are stored in the `cf_agents_queues` SQL table and survive agent restarts.
+  7. **Persistence** : Tasks are stored in the [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) in SQLite and survive agent restarts. Use the SDK queue methods to inspect or clean up tasks rather than querying internal tables directly.
 
 
 
@@ -449,7 +449,7 @@ The queue system works with other Agent SDK features:
 
   * **State management** : Access agent state within queued callbacks.
   * **Scheduling** : Combine with [`schedule()`](https://developers.cloudflare.com/agents/agent-class/schedule-tasks/) for time-based queue processing.
-  * **Context** : Queued tasks maintain the original request context.
+  * **Context** : Queued callbacks run with access to the Agent instance (`this` and `getCurrentAgent().agent`), not the originating `request`, `connection`, or `email`. Include needed serializable identifiers or inputs in the task `payload` or store them in durable state.
   * **Database** : Uses the same database as other agent data.
 
 
@@ -464,13 +464,13 @@ The queue system works with other Agent SDK features:
 
 ## Queue vs Schedule
 
-Use **queue** when you want tasks to execute as soon as possible in order. Use [**schedule**](https://developers.cloudflare.com/agents/agent-class/schedule-tasks/) when you need tasks to run at specific times or on a recurring basis.
+Use **queue** when you want tasks to execute as soon as possible in order. Use [**schedule**](https://developers.cloudflare.com/agents/agent-class/schedule-tasks/) when you need tasks to run at specific times or on a recurring basis. Both are backed by the shared [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) in SQLite (legacy `cf_agents_queues` and `cf_agents_schedules` tables are migrated automatically). Use the SDK queue and schedule APIs for inspection and cleanup instead of querying private internal tables.
 
 Feature | Queue | Schedule  
 ---|---|---  
-Execution timing | Immediate (FIFO) | Specific time or cron  
+Execution timing | Immediate (FIFO) | Specific time, delay, interval, or cron  
 Use case | Background processing | Delayed or recurring tasks  
-Storage | `cf_agents_queues` table | `cf_agents_schedules` table  
+Storage | Shared [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) | Shared [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/)  
   
 ## Next steps
 

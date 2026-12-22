@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/sql-api/query-api/
 title: Query the API \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:16.838699+00:00
+fetched_at: 2026-12-22T08:38:22.913205+00:00
 ---
 
 # Query the API · Cloudflare Analytics docs
@@ -18,16 +18,18 @@ fetched_at: 2026-10-08T07:05:16.838699+00:00
 
 # Query the API
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/sql-api/query-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewJSON requestParametersRequest-level scopeRequest-level time rangeRaw SQL requestResponse formats
 
 Send a `GET` or `POST` request to:
     
     
-    https://api.cloudflare.com/client/v4/analytics/sql
+    https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql
 
 Include an `Authorization: Bearer <API_TOKEN>` header with every request.
+
+The account in the URL path scopes the query. The legacy `/analytics/sql` endpoint is deprecated; when you use it, supply the account or zone scope in the SQL statement or request body instead.
 
 Cloudflare recommends `POST` with a JSON body. `POST` also accepts raw SQL, and `GET` accepts SQL in the `query` query parameter.
 
@@ -37,8 +39,8 @@ The recommended request format is a JSON object:
     
     
     {
-    	"query": "SELECT timestamp, clientRequestHttpHost FROM events.httpRequests WHERE accountTag = $1 AND timestamp >= $2 LIMIT 100",
-    	"params": ["<ACCOUNT_TAG>", "2026-09-15T00:00:00Z"]
+    	"query": "SELECT timestamp, clientRequestHttpHost FROM events.httpRequests WHERE timestamp >= $1 LIMIT 100",
+    	"params": ["2026-09-15T00:00:00Z"]
     }
 
 The request object supports the following fields:
@@ -47,7 +49,7 @@ Field | Type | Required | Description
 ---|---|---|---  
 `query` | string | Yes | One SQL `SELECT` statement.  
 `params` | array or object | No | Values for positional or named placeholders in `query`.  
-`scope` | object | No | An account or zone scope supplied separately from SQL.  
+`scope` | object | No | An optional zone scope, or deprecated account scope that must match the path account. Zones must belong to the path account.  
 `time_range` | object | No | A time range supplied separately from the SQL statement.  
   
 ## Parameters
@@ -58,17 +60,16 @@ Use `$1`, `$2`, and subsequent placeholders with an array:
     
     
     {
-    	"query": "SELECT timestamp FROM events.httpRequests WHERE accountTag = $1 AND timestamp >= $2 LIMIT 10",
-    	"params": ["<ACCOUNT_TAG>", "2026-09-15T00:00:00Z"]
+    	"query": "SELECT timestamp FROM events.httpRequests WHERE timestamp >= $1 LIMIT 10",
+    	"params": ["2026-09-15T00:00:00Z"]
     }
 
 Use `$name` placeholders with an object:
     
     
     {
-    	"query": "SELECT timestamp FROM events.httpRequests WHERE accountTag = $account AND timestamp >= $start LIMIT 10",
+    	"query": "SELECT timestamp FROM events.httpRequests WHERE timestamp >= $start LIMIT 10",
     	"params": {
-    		"account": "<ACCOUNT_TAG>",
     		"start": "2026-09-15T00:00:00Z"
     	}
     }
@@ -79,20 +80,7 @@ For `GET` and raw SQL `POST` requests, bind placeholders with URL query paramete
 
 ## Request-level scope
 
-You can supply the account or zone scope outside the SQL statement. This allows applications to reuse SQL without embedding a tenancy predicate.
-
-Use `accountTag` for account scope:
-    
-    
-    {
-    	"query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= $start GROUP BY edgeResponseStatus",
-    	"params": {
-    		"start": "<START_TIME>"
-    	},
-    	"scope": {
-    		"accountTag": "<ACCOUNT_TAG>"
-    	}
-    }
+You can supply a scope outside the SQL statement. On the account-scoped endpoint this is usually unnecessary: the account comes from the URL path, so supply `scope` only to restrict the query to a zone owned by that account.
 
 Use `zoneTag` for zone scope:
     
@@ -107,9 +95,11 @@ Use `zoneTag` for zone scope:
     	}
     }
 
-A query that contains `zoneTag`, including request-level zone scope, requires either **Zone Analytics Read** permission for every named zone or **Account Analytics Read** permission for their owning account.
+A query that contains `zoneTag`, including request-level zone scope, requires either **Zone Analytics Read** permission for every named zone or **Account Analytics Read** permission for their owning account, and every zone must belong to the account in the URL path.
 
-The `scope` object must contain exactly one of `accountTag` or `zoneTag`. Do not combine request-level scope with an `accountTag`, `zoneTag`, or resource tenancy predicate in SQL. The API returns HTTP `422` if the request specifies tenancy in both places.
+The `scope.accountTag` field is deprecated. Omit it on account-scoped requests. During migration, it remains accepted but must match the account in the URL path.
+
+When you supply `scope`, it must contain exactly one of `accountTag` or `zoneTag`. Do not combine request-level scope with an `accountTag`, `zoneTag`, or resource tenancy predicate in SQL. The API returns HTTP `422` if the request specifies tenancy in both places or the scope disagrees with the path account.
 
 Account and zone tags must be 32-character lowercase hexadecimal strings.
 
@@ -121,10 +111,7 @@ You can supply a time range outside the SQL statement. This is useful when an ap
     
     
     {
-    	"query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests WHERE accountTag = $account GROUP BY edgeResponseStatus",
-    	"params": {
-    		"account": "<ACCOUNT_TAG>"
-    	},
+    	"query": "SELECT edgeResponseStatus AS status, COUNT(*) AS requests FROM events.httpRequests GROUP BY edgeResponseStatus",
     	"time_range": {
     		"start": "2026-09-15T00:00:00Z",
     		"end": "2026-09-15T01:00:00Z"
@@ -140,17 +127,16 @@ Do not combine `time_range` with a time predicate in SQL. The API rejects a requ
 The API also accepts SQL text as the request body:
     
     
-    curl "https://api.cloudflare.com/client/v4/analytics/sql" \
+    curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql" \
       --header "Authorization: Bearer <API_TOKEN>" \
-      --data "SELECT COUNT(*) AS requests FROM events.httpRequests WHERE accountTag = '<ACCOUNT_TAG>' AND timestamp >= NOW() - INTERVAL '1' HOUR"
+      --data "SELECT COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= NOW() - INTERVAL '1' HOUR"
 
 Raw SQL requests can use URL parameter bindings:
     
     
-    curl --get "https://api.cloudflare.com/client/v4/analytics/sql" \
+    curl --get "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_TAG>/analytics/sql" \
       --header "Authorization: Bearer <API_TOKEN>" \
-      --data-urlencode 'query=SELECT COUNT(*) AS requests FROM events.httpRequests WHERE accountTag = $account AND timestamp >= $start' \
-      --data-urlencode "param_account=<ACCOUNT_TAG>" \
+      --data-urlencode 'query=SELECT COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= $start' \
       --data-urlencode "param_start=<START_TIME>"
 
 For a raw SQL `POST`, place SQL in the request body and use the same `param_*` URL parameters for values. Use the JSON request format when an application supplies request-level scope or a time range.
@@ -196,8 +182,7 @@ For Log Explorer datasets, `FORMAT JSON` returns the same `data` and `rows` shap
     
     SELECT timestamp, edgeResponseStatus
     FROM events.httpRequests
-    WHERE accountTag = '<ACCOUNT_TAG>'
-      AND timestamp >= NOW() - INTERVAL '1' HOUR
+    WHERE timestamp >= NOW() - INTERVAL '1' HOUR
     LIMIT 10
     FORMAT JSONEachRow
 

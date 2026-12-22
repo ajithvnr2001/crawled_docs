@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/examples/phone-dial-in/
 title: Phone dial-in \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:56.863213+00:00
+fetched_at: 2026-12-22T08:38:22.230303+00:00
 ---
 
 # Phone dial-in · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-18T07:53:56.863213+00:00
 
 # Phone dial-in
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesPrepare the lineCreate the addressDeploy the exampleVerify two-way audioHow the example worksClean up
 
@@ -111,7 +111,7 @@ npm
 
   3. Open the deployed hostname. Sign in through Access, select **Join line** , and allow the microphone. Wait for **Waiting for a call**. The line now answers incoming calls automatically.
 
-  4. [Route your number](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#route-a-phone-number) to `sipUri` with the provider username and password. For a Twilio number, you can use the [TwiML Bin instructions](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/).
+  4. [Route your number](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#route-a-phone-number) to `sipUri` with the SIP username and password. For provider-specific instructions, follow [Telnyx setup](https://developers.cloudflare.com/realtime/sfu/features/sip/telnyx/) or [Twilio setup](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/).
 
 
 

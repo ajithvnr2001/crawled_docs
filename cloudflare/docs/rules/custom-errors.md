@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/custom-errors/
 title: Custom Errors \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:34.048271+00:00
+fetched_at: 2026-12-22T08:38:22.557846+00:00
 ---
 
 # Custom Errors · Cloudflare Rules docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-05T10:23:34.048271+00:00
 
 # Custom Errors
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksAvailabilityError PagesCustom Error RulesCustom Error Assets Size limits
 
@@ -98,9 +98,9 @@ When defining the content to serve, you provide either an inline response or the
 
 When you provide a URL, Cloudflare will gather any required images, CSS, and JavaScript code and save a minified version of the full page in the Cloudflare global network. This resource is called a custom error asset, which you can use in one or more custom error rules in the same scope of the asset (zone or account).
 
-When a custom error rule is triggered, Cloudflare will replace the body with the response you previously defined and (optionally) the response HTTP status code sent to the visitor. Cloudflare will keep any existing HTTP response headers except for `Content-Type` and `Content-Length`.
+When a custom error rule is triggered, Cloudflare will replace the body with the response you previously defined and (optionally) the response HTTP status code sent to the visitor. When a custom error rule replaces an origin error response, the origin's response headers, including `Content-Security-Policy`, are not carried over.
 
-Additionally, you can configure [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) for error responses to add, change, or remove HTTP headers from the response.
+If your site relies on `Content-Security-Policy` or other origin response headers, set them on matching error responses with a [Response Header Transform Rule](https://developers.cloudflare.com/rules/transform/response-header-modification/), and verify that the headers are present when the custom error rule triggers. Response Header Transform Rules run after custom error rules, so you can use them to add, change, or remove HTTP headers on custom error responses.
 
 Custom error rules have priority over Error Pages.
 

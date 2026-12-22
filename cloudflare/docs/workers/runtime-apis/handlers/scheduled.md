@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/
 title: Scheduled Handler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:47.032703+00:00
+fetched_at: 2026-12-22T08:38:18.684499+00:00
 ---
 
 # Scheduled Handler · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-17T08:12:47.032703+00:00
 
 # Scheduled Handler
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundSyntax Properties Handle multiple cron triggers Methods
 
@@ -30,7 +30,7 @@ OverviewBackgroundSyntax Properties Handle multiple cron triggers Methods
 
 When a Worker is invoked via a [Cron Trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/), the `scheduled()` handler handles the invocation.
 
-The `scheduled()` handler runs on underutilized machines across Cloudflare's network and does not use [Worker Placement](https://developers.cloudflare.com/workers/configuration/placement/) directly. To run scheduled work in a specific location, call a `fetch()` handler through a Service Binding on a Worker configured with an explicit Placement Hint. For details and an example, refer to [Scheduled handlers (Cron Triggers)](https://developers.cloudflare.com/workers/configuration/placement/#scheduled-handlers-cron-triggers).
+The `scheduled()` handler runs on underutilized machines across Cloudflare's network and does not use [Worker Placement](https://developers.cloudflare.com/workers/configuration/placement/) directly. To run scheduled work in a specific location, configure an explicit Placement Hint and call a placed Worker's `fetch()` handler through a Service Binding. For details and an example, refer to [Scheduled handlers (Cron Triggers)](https://developers.cloudflare.com/workers/configuration/placement/#scheduled-handlers-cron-triggers).
 
 Testing scheduled() handlers in local development
 

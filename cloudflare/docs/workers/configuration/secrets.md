@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/secrets/
 title: Secrets \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:47.329757+00:00
+fetched_at: 2026-12-22T08:38:19.027728+00:00
 ---
 
 # Secrets · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:47.329757+00:00
 
 # Secrets
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundAccess your secrets with WorkersLocal Development with SecretsSecrets on deployed Workers Move a value between a variable and a secret Validate secrets before deploy Add TypeScript types for optional secrets Adding secrets to your project Delete secrets from your projectCompare secrets and environment variablesRelated resources
 
@@ -271,7 +271,7 @@ Secrets not included in the file are preserved from the previous version. This i
 
 Preserve secrets via the REST API
 
-When you update Worker code directly with the REST API, preserve existing `secret_text` bindings without re-uploading secret values by setting `keep_bindings: ["secret_text"]` in the upload `metadata` or by using `inherit` bindings with `version_id: "latest"`. For details, refer to [Multipart upload metadata](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
+When uploading Worker code with the REST API, you do not need to re-send secret values. Set `keep_bindings: ["secret_text"]` in `metadata`, or add an `inherit` binding with `version_id: "latest"`. For more information, refer to [Multipart upload metadata](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
 
 ### Delete secrets from your project
 

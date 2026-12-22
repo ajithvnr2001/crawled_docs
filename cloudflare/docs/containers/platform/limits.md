@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/platform/limits/
 title: Limits and Instance Types \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:45.496628+00:00
+fetched_at: 2026-12-22T08:38:22.373764+00:00
 ---
 
 # Limits and Instance Types · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:45.496628+00:00
 
 # Limits and Instance Types
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstance Types Custom Instance TypesAccount limitsEnvironment variable limitsOutbound HTTP request body sizeSnapshot limits
 
@@ -69,9 +69,9 @@ The following limits apply per account:
 
 Resource | Limit  
 ---|---  
-vCPU per instance | 4  
-Memory per instance | 12 GiB  
-Disk per instance | 20 GB  
+vCPU per instance | 8  
+Memory per instance | 24 GiB  
+Disk per instance | 40 GB  
 Concurrent memory | 60 TiB  
 Concurrent vCPU | 15,000  
 Concurrent disk | 300 TB  

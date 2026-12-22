@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
 title: PQC in Cloudflare products \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:59.439004+00:00
+fetched_at: 2026-12-22T08:38:22.784902+00:00
 ---
 
 # PQC in Cloudflare products · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-18T07:53:59.439004+00:00
 
 # PQC in Cloudflare products
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewVisitor to CloudflareCloudflare internal networkCloudflare to originCloudflare TunnelCloudflare One Cloudflare One Client Cloudflare Mesh Cloudflare Gateway Access for Infrastructure SSH Cloudflare IPsec Cloudflare One Appliance Cloudflare Email SecurityContributing
 
@@ -109,9 +109,11 @@ MASQUE tunnel (TLS 1.3) from an end-user device to Cloudflare's global network, 
 
 Protection | Status  
 ---|---  
-Key agreement | ✅ X25519MLKEM768  
+Key agreement | ✅ X25519MLKEM768 (Windows, macOS, and Linux version 2026.10 or later)  
 Signatures | Not yet  
   
+Windows, macOS, and Linux versions earlier than 2026.10 use P256Kyber768Draft00. The iOS, Android, and ChromeOS clients also use P256Kyber768Draft00.
+
 Reference: [PQC and Cloudflare One: Cloudflare One Client](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/#cloudflare-one-client).
 
 This connection also serves as a post-quantum on-ramp for traffic that traverses Cloudflare Gateway.

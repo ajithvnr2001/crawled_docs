@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/events-and-parameters/
 title: Events and parameters \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:17.730566+00:00
+fetched_at: 2026-12-22T08:38:24.419685+00:00
 ---
 
 # Events and parameters · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:17.730566+00:00
 
 # Events and parameters
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPass data to a Workflow Wait for events Send events to running workflowsTypeScript and type parameters
 
@@ -176,7 +176,7 @@ The default timeout for a `waitForEvent` call is 24 hours, which can be changed 
     		{ type: "approval-flow", timeout: "15 minutes" },
     	);
 
-You can specify a timeout between 1 second and up to 365 days.
+You can specify a timeout between 1 second and up to 5 years.
 
 Timeout behavior
 

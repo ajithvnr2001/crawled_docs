@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/billing/manage/spend-management/
 title: Spending limits and alerts \u00b7 Cloudflare Billing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:51.962829+00:00
+fetched_at: 2026-12-22T08:38:17.079417+00:00
 ---
 
 # Spending limits and alerts · Cloudflare Billing docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:51.962829+00:00
 
 # Spending limits and alerts
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose a controlWhat counts toward a limitSet a spending limit in the dashboardManage spending limits and email alerts with the cf CLIExample: a $50 spending limit for WorkersEmail alerts and statusResume service or change a limitReview historyRelated resources
 
@@ -42,7 +42,7 @@ Choose how to configure spending limits and email alerts for Workers or Durable 
 Control | Scope | What happens at the threshold  
 ---|---|---  
 Spending limit | Workers or Durable Objects, across your account | Cloudflare blocks the product's supported operations.  
-[AI Gateway spend limit](https://developers.cloudflare.com/ai-gateway/features/spend-limits/) | AI requests routed through your gateway, scoped by user, model, or provider | AI Gateway blocks matching requests until the budget window resets.  
+[AI Gateway spend limit](https://developers.cloudflare.com/ai-gateway/features/spend-limits/) | AI requests routed through your gateway, scoped by user, model, or provider | AI Gateway blocks matching requests until spending falls within the budget.  
 Email alert | Workers or Durable Objects, across your account | Cloudflare emails the address you configure. The product keeps running.  
 [Budget alert](https://developers.cloudflare.com/billing/manage/budget-alerts/) | Account-wide usage-based spend | Cloudflare emails your recipients. Products keep running.  
   

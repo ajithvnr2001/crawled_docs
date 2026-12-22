@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/
 title: TCP sockets \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:44.928142+00:00
+fetched_at: 2026-12-22T08:38:18.159386+00:00
 ---
 
 # TCP sockets · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:44.928142+00:00
 
 # TCP sockets
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewconnect() SocketAddress SocketOptions SocketInfo SocketOpportunistic TLS (StartTLS)Handle errorsClose TCP connectionsConsiderationsTroubleshooting proxy request failed, cannot connect to the specified address TCP Loop detected Connections to port 25 are prohibited
 
@@ -65,7 +65,8 @@ The `connect()` function returns a TCP socket, with both a [readable](https://de
     } satisfies ExportedHandler;
 
   * `connect(address: SocketAddress | string, options?: optional SocketOptions)` : `Socket`
-    * `connect()` accepts either a URL string or [`SocketAddress`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketaddress) to define the hostname and port number to connect to, and an optional configuration object, [`SocketOptions`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketoptions). It returns an instance of a [`Socket`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socket).
+    * `connect()` accepts either a socket address string in `"hostname:port"` format (for example, `"db.example.com:5432"`) or a [`SocketAddress`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketaddress) object (for example, `{ hostname: "db.example.com", port: 5432 }`), and an optional configuration object, [`SocketOptions`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketoptions). It returns an instance of a [`Socket`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socket).
+    * Do not pass a URL string with a scheme (such as `https://db.example.com`): `connect()` requires a hostname and an explicit port without a scheme and throws a `TypeError` otherwise. Configure TLS using the [`secureTransport`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketoptions) option rather than a URL scheme.
 
 
 
@@ -88,7 +89,8 @@ The `connect()` function returns a TCP socket, with both a [readable](https://de
     * `"off"` — Do not use TLS.
     * `"on"` — Use TLS from the start of the connection.
     * `"starttls"` — Do not use TLS initially, but allow the socket to upgrade to TLS by calling [`startTls()`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#opportunistic-tls-starttls).
-    * Both `"on"` and `startTls()` enforce **TLS 1.2 or higher** (TLS 1.0 and TLS 1.1 are rejected) and validate the server certificate against trusted public certificate authority (CA) roots, checking expiration and hostname match. Custom CA certificates, turning off certificate verification, and `startTls({ expectedServerHostname })` are not supported.
+    * Both `"on"` and `startTls()` require TLS 1.2 or higher and reject TLS 1.0 and TLS 1.1. They verify the server certificate hostname, expiration, and chain against trusted public certificate authority (CA) roots.
+    * Custom CA certificates, turning off certificate verification, and `startTls({ expectedServerHostname })` are not supported.
   * `allowHalfOpen` boolean — Defaults to `false`
 
     * Defines whether the writable side of the TCP socket will automatically close on end-of-file (EOF). When set to `false`, the writable side of the TCP socket will automatically close on EOF. When set to `true`, the writable side of the TCP socket will remain open on EOF.

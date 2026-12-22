@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/infrastructure-as-code/
 title: Infrastructure as Code (IaC) \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:46.080875+00:00
+fetched_at: 2026-12-22T08:38:19.219936+00:00
 ---
 
 # Infrastructure as Code (IaC) · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:46.080875+00:00
 
 # Infrastructure as Code (IaC)
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkers BundlingTerraformBindings in Terraform KV Namespace Binding R2 Bucket Binding D1 Database Binding Durable Object Binding Service Binding Queue Binding Vectorize Binding Workers AI Binding Hyperdrive Binding VPC Service Binding Analytics Engine Binding Environment Variables Secret Text Binding Complete ExampleCloudflare API LibrariesCloudflare REST API multipart/form-data upload API Python WorkersConsiderations with Durable Objects REST API migrations object shapeConsiderations with Worker Versions Resource immutability Module Content Import Behavior Examples
 
@@ -967,7 +967,7 @@ For [Workers for Platforms](https://developers.cloudflare.com/cloudflare-for-pla
 
 ### Python Workers
 
-[Python Workers](https://developers.cloudflare.com/workers/languages/python/) use the `text/x-python` content type and the `python_workers` compatibility flag when uploading through the `multipart/form-data` API. For compatibility dates on or after `2026-04-21`, direct API uploads fail with `ModuleNotFoundError: No module named 'workers'` unless `workers-py` `1.9` or later bundles `workers-runtime-sdk` or you include `"disable_python_external_sdk"` in `compatibility_flags`. Refer to the [Python external SDK compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#python-external-sdk).
+[Python Workers](https://developers.cloudflare.com/workers/languages/python/) use the `text/x-python` content type and the `python_workers` compatibility flag when uploading through the `multipart/form-data` API. Starting with compatibility date `2026-04-21`, the runtime no longer bundles the Python `workers` SDK by default. When uploading a single file directly through the API, add `"disable_python_external_sdk"` to `compatibility_flags` (or bundle `workers-runtime-sdk` using `workers-py` `1.9` or later). Otherwise, the Worker fails with `ModuleNotFoundError: No module named 'workers'`. Refer to the [Python external SDK compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#python-external-sdk).
     
     
     curl https://api.cloudflare.com/client/v4/accounts/<account_id>/workers/scripts/my-hello-world-script \
@@ -1067,7 +1067,7 @@ To apply multiple migration steps in one upload, pass a `steps` array inside the
     	}
     }
 
-On a first-time deploy, omit `old_tag` (or pass `""`). Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `400` (error `10021`). On subsequent migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
+On a first-time deploy, omit `old_tag` or set it to `""`. Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `412` (error `10079`). On later migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
 
 ## Considerations with Worker Versions
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/observability/sip/
 title: Troubleshoot SIP dial-in \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:57.382220+00:00
+fetched_at: 2026-12-22T08:38:21.633047+00:00
 ---
 
 # Troubleshoot SIP dial-in · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-18T07:53:57.382220+00:00
 
 # Troubleshoot SIP dial-in
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCall setupRealtime SFU call control The next caller hears a busy signalOne-way audioRealtimeKit meeting audio
 
@@ -34,7 +34,7 @@ Compare the provider's call record with the [SIP provider requirements](https://
 
 Symptom | Check next | Action  
 ---|---|---  
-The number rings elsewhere or plays an old greeting | Did the provider send an `INVITE` to the full Cloudflare SIP address? | Correct the number's route. For [Twilio](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/#connect-the-number), check the selected TwiML Bin.  
+The number rings elsewhere or plays an old greeting | Did the provider send an `INVITE` to the full Cloudflare SIP address? | Check the [Telnyx app](https://developers.cloudflare.com/realtime/sfu/features/sip/telnyx/#connect-the-number) or [Twilio bin](https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/#connect-the-number).  
 TLS fails before the first SIP response | Does the provider send the destination hostname as its TLS server name? | Confirm the SIP hostname with the provider. Check [known provider issues](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#known-issues).  
 SIP `401` repeats | One digest challenge is normal. Does the provider retry with the username for this address? | Refresh the route and credentials after [SFU password rotation](https://developers.cloudflare.com/realtime/sfu/features/sip/api/#rotate-credentials) or turning meeting dial-in back on.  
 SIP `480` for a RealtimeKit meeting | Is anyone in the live session, not just the waiting room? | [Join the meeting](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/#test-a-call) from a browser or mobile client before dialing.  
@@ -69,7 +69,7 @@ Symptom | Check next | Action
 The browser cannot hear the phone | Does the browser subscription match `callsIngress.sessionId` and `callsIngress.trackName` from the connected call? | [Subscribe to the caller's track](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/#receive-a-published-track), complete negotiation, and allow PCMA and PCMU.  
 The subscribed browser is silent | Do [inbound audio bytes](https://developers.cloudflare.com/realtime/sfu/observability/#inspect-browser-media-statistics) increase while the caller speaks? | If yes, check playback permissions, mute, and output. If not, check that the provider sends audio from the offered IPv4 address to the media endpoint in Cloudflare's SDP answer.  
 The phone cannot hear the browser | Is the microphone sending audio? Does `desiredMixConfig.inputs` include its current `sessionId` and `trackName`? An empty mix means silence. | Unmute and publish the microphone. On the connected call, [replace the mix](https://developers.cloudflare.com/realtime/sfu/features/sip/api/#change-what-the-caller-hears) with all current tracks the caller should hear.  
-The phone still hears the old mix | Check `POST /calls/{callId}/mix` for HTTP `200`. `desiredMixConfig` shows the requested mix, not necessarily the installed one. | For HTTP `422`, replace unavailable tracks and use a new `requestId`. After a timeout or HTTP `503`, retry with the same `requestId` and identical inputs.  
+The phone still hears the old mix | Did `POST /calls/{callId}/mix` return HTTP `200`? `desiredMixConfig` shows the requested mix, not necessarily the active mix. | For HTTP `422`, replace unavailable tracks and use a new `requestId`. After a timeout or HTTP `503`, retry with the same `requestId` and identical inputs.  
 The phone goes silent mid-call | Did the provider change its UDP source port? | [Keep the original port](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#one-way-audio-after-a-port-change) open for return audio.  
   
 ## RealtimeKit meeting audio

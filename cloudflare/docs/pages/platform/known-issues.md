@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/platform/known-issues/
 title: Known issues \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:59.006989+00:00
+fetched_at: 2026-12-22T08:38:19.622632+00:00
 ---
 
 # Known issues · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-18T07:53:59.006989+00:00
 
 # Known issues
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBuilds and deploymentGit configurationBuild configurationCustom DomainsBrowser Integrity Check on PagesPages FunctionsEnable Access on your *.pages.dev domainUse Pages as Origin in Cloudflare Load Balancer
 
@@ -41,7 +41,7 @@ Here are some known bugs and issues with Cloudflare Pages:
 
   * If you deploy using the Git integration, you cannot switch to Direct Upload later. However, if you already use a Git-integrated project and do not want to trigger deployments every time you push a commit, you can [disable/pause automatic deployments](https://developers.cloudflare.com/pages/configuration/git-integration/#disable-automatic-deployments). Alternatively, you can delete your Pages project and create a new one pointing at a different repository if you need to update it.
 
-  * Pages Git integration does not support GitHub repositories that use the SHA-256 Git object format (64-character commit hashes). Builds fail during repository cloning with `fatal: couldn't find remote ref <64-character commit ID>`. As a workaround, deploy your project with [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) (`wrangler pages deploy`) or an [external CI/CD pipeline](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/).
+  * Pages Git integration supports SHA-1 Git repositories only. Git repositories using the SHA-256 Git object format (64-character commit hashes) fail during cloning with `fatal: couldn't find remote ref <64-character commit ID>`. As a workaround, deploy your project with [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) (`wrangler pages deploy`) or an [external CI/CD pipeline](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/).
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 title: Custom Domains \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:47.945023+00:00
+fetched_at: 2026-12-22T08:38:18.920124+00:00
 ---
 
 # Custom Domains · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-17T08:12:47.945023+00:00
 
 # Custom Domains
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBackgroundAdd a Custom Domain Set up a Custom Domain in the dashboard Require sign-in for a Custom Domain Set up a Custom Domain in your Wrangler configuration fileWorker to Worker communication Security evaluation of same-zone subrequestsRequest matching behaviourInteraction with RoutesCertificatesRedirect between www and root domainMigrate from Routes Migrate from Routes via the dashboard Migrate from Routes via Wrangler
+OverviewBackgroundAdd a Custom Domain Set up a Custom Domain in the dashboard Require sign-in for a Custom Domain Set up a Custom Domain in your Worker configurationWorker to Worker communication Security evaluation of same-zone subrequestsRequest matching behaviourInteraction with RoutesCertificatesRedirect between www and root domainMigrate from Routes Migrate from Routes via the dashboard Migrate from Routes via Wrangler
 
 ## Background
 
@@ -49,15 +49,17 @@ To add a Custom Domain, you must have:
 
 
 
-Custom Domains can be attached to your Worker via the Cloudflare dashboard, [Wrangler](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#set-up-a-custom-domain-in-your-wrangler-configuration-file) or the [API](https://developers.cloudflare.com/api/resources/workers/subresources/domains/methods/list/).
+You can attach a Custom Domain to your Worker through the Cloudflare dashboard, the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), Wrangler, or the [API](https://developers.cloudflare.com/api/resources/workers/subresources/domains/methods/list/).
 
 Caution
+
+Cloudflare issues a certificate for the exact hostname you attach. That hostname can appear in public Certificate Transparency (CT) logs, even if you already have a wildcard certificate. This discloses the hostname itself rather than granting access to the Worker. Refer to Certificates for issuance details and [Certificate Transparency Monitoring](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/certificate-transparency-monitoring/) for background on public CT logs.
 
 You cannot create a Custom Domain on a hostname with an existing CNAME DNS record or on a zone you do not own.
 
 Reassign a Custom Domain via the API
 
-Reassigning a Custom Domain that is already attached to another Worker via `PUT /accounts/{account_id}/workers/domains` returns HTTP `409` (error code `100116`) unless you pass `"override_existing_origin": true` in the request body.
+To move a Custom Domain from another Worker with `PUT /accounts/{account_id}/workers/domains`, set `"override_existing_origin": true` in the request body. Without it, the request returns HTTP `409` (error code `100116`).
 
 ### Set up a Custom Domain in the dashboard
 
@@ -85,9 +87,33 @@ To require visitors to sign in before they can access a Custom Domain, use [Clou
 
 You can protect a Custom Domain with hostname-based Access, or protect the Worker itself across its routes, Custom Domains, `workers.dev` hostname, and previews. For more information, refer to [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/).
 
-### Set up a Custom Domain in your Wrangler configuration file
+### Set up a Custom Domain in your Worker configuration
 
-To configure a Custom Domain in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/), add the `custom_domain=true` option on each pattern under `routes`. For example, to configure a Custom Domain:
+With `cf`, add each hostname to `worker.domains` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). With [Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/), set `custom_domain` to `true` for each hostname in `routes`.
+
+For example, to attach `shop.example.com`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "shop",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-22",
+      	domains: ["shop.example.com"],
+      },
+    });
+
+Wrangler
     
     
     {
@@ -105,6 +131,28 @@ To configure a Custom Domain in your [Wrangler configuration file](https://devel
     custom_domain = true
 
 To configure multiple Custom Domains:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "shop",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-22",
+      	domains: ["shop.example.com", "shop-two.example.com"],
+      },
+    });
+
+Wrangler
     
     
     {
@@ -128,6 +176,8 @@ To configure multiple Custom Domains:
     [[routes]]
     pattern = "shop-two.example.com"
     custom_domain = true
+
+Run `cf deploy` or `wrangler deploy` to apply the configuration.
 
 ## Worker to Worker communication
 
@@ -196,7 +246,7 @@ auth-workerjs
 
 ## Certificates
 
-Creating a Custom Domain will also generate an [Advanced Certificate](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/) on your target zone for your target hostname.
+Creating a Custom Domain will also generate an [Advanced Certificate](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/) on your target zone for your target hostname. Because this certificate is issued for the exact attached hostname, that hostname can appear in public Certificate Transparency (CT) logs even if your zone already has a wildcard certificate (for background on CT logs, refer to [Certificate Transparency Monitoring](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/certificate-transparency-monitoring/)).
 
 This includes multi-level subdomains such as `realms.app.example.com`. [Universal SSL](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/) covers the apex and one level of subdomain only, so Universal SSL does not cover a hostname at the second level or deeper. The certificate generated for the Custom Domain covers it instead, and no separate Advanced Certificate Manager subscription is required.
 

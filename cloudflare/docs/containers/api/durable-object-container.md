@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/api/durable-object-container/
 title: Durable Object Container API \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:13.580958+00:00
+fetched_at: 2026-12-22T08:38:17.349547+00:00
 ---
 
 # Durable Object Container API · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:13.580958+00:00
 
 # Durable Object Container API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAttributes images  runningMethods start inspect exec snapshotContainer  destroy signal setInactivityTimeout getTcpPort monitor interceptOutboundHttp interceptAllOutboundHttp interceptOutboundHttpsRelated resources
 
@@ -138,7 +138,7 @@ The required options depend on the application's scheduling policy.
 #### Parameters
 
   * `options` (`object`, conditionally required): Startup options. Required for applications that use the `durable_object` scheduling policy and optional for applications that use the `default` scheduling policy. 
-    * `env` (`Record<string, string>`, optional): Environment variables to pass to the container. Each variable can use up to 16,000 UTF-8 bytes for its name and value combined. Refer to [Environment variable limits](https://developers.cloudflare.com/containers/platform/limits/#environment-variable-limits) for the total limit. Processes that you start with `exec()` do not receive these variables, except `PATH`.
+    * `env` (`Record<string, string>`, optional): Environment variables to pass to the container. Each variable can use up to 16,000 UTF-8 bytes for its name and value combined. Refer to [Environment variable limits](https://developers.cloudflare.com/containers/platform/limits/#environment-variable-limits) for the total limit. In production, processes that you start with `exec()` do not receive these variables, except `PATH`.
     * `entrypoint` (`string[]`, optional): Command and arguments to run in the container.
     * `enableInternet` (`boolean`, optional): Whether to allow outbound Internet access. Defaults to `false`.
     * `image` (`string`, conditionally required) durable_object policy only: Image reference to start. Required unless you pass `containerSnapshot`. Pass the [`cloudflare/debian-trixie` managed image](https://developers.cloudflare.com/containers/guides/image-management/#use-the-cloudflare-managed-image) or a value from `ctx.container.images`.
@@ -260,7 +260,7 @@ The following RPC method checks that the container is running before executing a
     * `stdout` (`"pipe" | "ignore"`, optional, default `"pipe"`): Captures or discards standard output.
     * `stderr` (`"pipe" | "ignore" | "combined"`, optional, default `"pipe"`): Captures, discards, or merges standard error into standard output. The `"combined"` value requires `stdout: "pipe"`. Combined output does not guarantee ordering between its source streams.
     * `cwd` (`string`, optional): Working directory for the process.
-    * `env` (`Record<string, string>`, optional): Environment variables for the process. Other variables from `start()` or the image are not inherited, except for `PATH`. Unless overridden here, `PATH` uses the container's startup value, including any override passed to `start()`.
+    * `env` (`Record<string, string>`, optional): Environment variables for the process. In production, the process inherits only `PATH` from `start()` or the image. Unless you override `PATH` here, it uses the container's startup value, including any override you pass to `start()`. Local Docker development can inherit other variables. Pass values here to use them in both environments.
     * `user` (`string`, optional): Linux user and optional group for the process, as `user[:group]`. Each value can be a name or numeric ID. When omitted, the process runs as the image user.
     * `signal` (`AbortSignal`, optional): Aborting the signal sends `SIGKILL` to the process. If the signal is already aborted, `exec()` rejects with `signal.reason` before dispatching the command. If the signal aborts while `exec()` is in flight, `exec()` still resolves and immediately queues `SIGKILL`.
     * `pty` (`boolean | { cols?: number; rows?: number }`, optional): Runs the process attached to a pseudo-terminal. `true` uses 80 columns and 24 rows.

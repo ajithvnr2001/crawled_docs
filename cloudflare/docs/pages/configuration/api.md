@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/api/
 title: REST API \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:48.701778+00:00
+fetched_at: 2026-12-22T08:38:20.328762+00:00
 ---
 
 # REST API · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:48.701778+00:00
 
 # REST API
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow to use the API Get an API token Make requestsDirect Upload via API Manifest format and asset hashes Multipart form encoding Asset upload response shapesExamples Trigger a new build every hour Delete old deployments after a week Share project informationRelated resources
 
@@ -48,7 +48,7 @@ After creating your token, authenticate requests using your API token in the `Au
 
 #### List projects
 
-To list the Pages projects in your account, send a `GET` request to [List Cloudflare Pages projects](https://developers.cloudflare.com/api/resources/pages/subresources/projects/methods/list/) (`/accounts/{account_id}/pages/projects`). For this endpoint, `page` starts at `1` and `per_page` accepts integers from `1` to `10` (default `10`). Requesting a `page` or `per_page` value outside the supported range returns an HTTP `400` error (`8000024`).
+To list the Pages projects in your account, send a `GET` request to [List Cloudflare Pages projects](https://developers.cloudflare.com/api/resources/pages/subresources/projects/methods/list/) (`/accounts/{account_id}/pages/projects`). This endpoint accepts `per_page` values from `1` to `10` (default `10`).
 
 For example, to fetch the second page of up to 10 projects:
 
@@ -69,7 +69,7 @@ List Cloudflare Pages projectsbash
 
 #### List deployments
 
-To list deployments in a project, send a `GET` request to `/accounts/{account_id}/pages/projects/{project_name}/deployments`. For this endpoint, `page` starts at `1` and `per_page` accepts integers from `1` to `25` (default `25`). Requesting a `page` or `per_page` value outside the supported range returns an HTTP `400` error (`8000024`).
+To list deployments in a project, send a `GET` request to `/accounts/{account_id}/pages/projects/{project_name}/deployments`. This endpoint accepts `per_page` values from `1` to `25` (default `25`).
 
 Required API token permissions
 
@@ -90,7 +90,9 @@ Replace `$ACCOUNT_ID`, `$PROJECT_NAME`, and `$CLOUDFLARE_API_TOKEN` with your va
 
 Pagination limits
 
-Maximum and default `per_page` values vary by endpoint (`page` starts at `1`, and out-of-range values return HTTP `400` with code `8000024`):
+For paginated Pages endpoints, `page` starts at `1`. Out-of-range `page` or `per_page` values return HTTP `400` (`8000024`).
+
+Maximum and default `per_page` values vary by endpoint:
 
 Endpoint | `per_page` range | Default `per_page`  
 ---|---|---  
@@ -100,23 +102,33 @@ Endpoint | `per_page` range | Default `per_page`
   
 ## Direct Upload via API
 
-When you automate [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) deployments through the Pages REST API instead of Wrangler, your requests must follow specific manifest, hashing, multipart encoding, and response requirements.
+If you automate [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) deployments with the REST API instead of Wrangler, follow the formatting rules in this section.
+
+Authenticate `/pages/assets/*` requests (`check-missing`, `upload`, and `upsert-hashes`) with the short-lived JWT returned by `GET /accounts/{account_id}/pages/projects/{project_name}/upload-token`. Authenticate deployment creation (`POST /accounts/{account_id}/pages/projects/{project_name}/deployments`) with your API token.
 
 ### Manifest format and asset hashes
 
-The `manifest` JSON object maps each URL path to the content hash of its uploaded asset:
+The `manifest` JSON object maps each URL path to the content hash of its uploaded asset.
 
-  * **Leading slashes in keys:** Every key in `manifest` must start with `/` (for example, `"/index.html"` or `"/style.css"`). `POST /accounts/{account_id}/pages/projects/{project_name}/deployments` accepts slash-less keys (such as `"index.html"`) with HTTP `200`, but every route on the deployed site returns HTTP `404`.
-  * **Hash format:** Every hash value in `manifest` must be 32 lowercase hexadecimal characters (`^[0-9a-f]{32}$`). Invalid hash formats fail deployment with HTTP `400` (`8000144`). If `manifest` references a 32-character hexadecimal hash that you did not upload to `POST /pages/assets/upload`, requests to that path return HTTP `500` with an empty body.
-  * **Recommended hash formula:** To deduplicate assets with Wrangler (`POST /pages/assets/check-missing`) and avoid collisions between identical files that have different extensions, compute `blake3(base64(bytes) + extension).slice(0, 32)`. Pass `extension` without a leading dot (for example, `"html"`, or `""` when the filename has no extension).
+#### Leading slashes in keys
 
+Start every key in `manifest` with `/` (for example, `"/index.html"` or `"/style.css"`). The API accepts keys without a leading `/` (such as `"index.html"`) with HTTP `200`, but routes whose keys omit `/` return HTTP `404` when served.
 
+#### Hash format
+
+Every hash value in `manifest` must be 32 lowercase hexadecimal characters (`^[0-9a-f]{32}$`). Invalid hash formats fail deployment with HTTP `400` (`8000144`).
+
+Upload every referenced hash with `POST /pages/assets/upload` before creating the deployment. If a manifest references a hash that you did not upload, requests to that path return HTTP `500` with an empty body.
+
+#### Recommended hash formula
+
+To deduplicate assets with Wrangler (`POST /pages/assets/check-missing`), compute the lowercase hexadecimal BLAKE3 digest of `base64(bytes) + extension` and take the first 32 characters (`slice(0, 32)`). Pass `extension` without a leading dot (for example, `"html"`, or `""` when the filename has no extension). Including the extension prevents hash collisions between identical files that have different extensions.
 
 ### Multipart form encoding
 
-When sending a `multipart/form-data` request to `POST /accounts/{account_id}/pages/projects/{project_name}/deployments`, send `manifest` as a plain text string field. Do not attach `manifest` as a file part or JSON `Blob` with a filename, because sending `manifest` as a file part fails with HTTP `400` (`8000096`).
+In a `multipart/form-data` request to `POST /accounts/{account_id}/pages/projects/{project_name}/deployments`, send `manifest` as a plain text string field. Attaching `manifest` as a file part or named `Blob` fails on Direct Upload projects with HTTP `400` (`8000096`).
 
-Send `_headers`, `_redirects`, and `_routes.json` as multipart file parts with a filename. Sending these files as plain text string fields causes Pages to silently ignore them.
+Send `_headers`, `_redirects`, and `_routes.json` as file parts with filenames. Pages silently ignores these files if you send them as plain text fields.
 
 ### Asset upload response shapes
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/sql-api/limits/
 title: Limits \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:16.933994+00:00
+fetched_at: 2026-12-22T08:38:22.979734+00:00
 ---
 
 # Limits · Cloudflare Analytics docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:16.933994+00:00
 
 # Limits
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/sql-api/limits/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 The following limits apply to SQL API queries:
 
@@ -33,7 +33,7 @@ Minimum time constraint | A lower timestamp bound is required.
 `ORDER BY` | Requires `LIMIT`, except for Workers Analytics Engine datasets.  
 `LIMIT` and `OFFSET` | Non-negative integer literals. `OFFSET` normally requires `LIMIT`.  
   
-The lower timestamp bound and tenancy scope can be supplied in SQL or through the JSON request fields.
+On account-scoped HTTP endpoints, the URL path supplies account scope. Supply the lower timestamp bound and any additional zone scope in SQL or through the JSON request fields. The deprecated legacy endpoints require account or zone scope in SQL or the JSON request body.
 
 Dataset-specific limits can restrict field availability, the number of selected fields, historical retention, query duration, and the maximum number of returned rows. These limits depend on the dataset, your plan, and the account or zone being queried. A dataset-specific maximum page size rejects an explicit `LIMIT` above the maximum. It does not add a limit to a query that omits one.
 

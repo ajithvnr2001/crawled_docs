@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/headers/
 title: Headers \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:48.015568+00:00
+fetched_at: 2026-12-22T08:38:20.248944+00:00
 ---
 
 # Headers · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:48.015568+00:00
 
 # Headers
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCustom headers Attach a header Detach a header Match a path
 
@@ -96,7 +96,7 @@ To give one file a different value from the rule that already covers it, detach 
 
 ### Detach a header
 
-You may wish to remove a default header or a header which has been added by a more pervasive rule. Prepend the header name with an exclamation mark followed by a single space (`! `). A single space after `!` is required (`! Header-Name`, not `!Header-Name`).
+To remove a default header or a header added by an earlier rule, prepend the header name with `!` followed by a single space (`! Header-Name`, not `!Header-Name`).
 
 Because rules are applied in file order, `! ` removes only what earlier rules have already added. A detach placed above the rule it is meant to override has no effect, so put the narrower rule after the broader one.
     

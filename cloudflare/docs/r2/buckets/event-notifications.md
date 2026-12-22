@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/event-notifications/
 title: Event notifications \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:20.200985+00:00
+fetched_at: 2026-12-22T08:38:16.458016+00:00
 ---
 
 # Event notifications · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:20.200985+00:00
 
 # Event notifications
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started with event notifications Prerequisites Enable event notifications via Dashboard Enable event notifications via CLIEvent notification rulesEvent typesMessage format PropertiesNotes
 
@@ -62,7 +62,7 @@ Cloudflare CLI
          
          cf auth login
 
-  2. Find your queue ID with `cf queues list`, then add [event notification rules](https://developers.cloudflare.com/r2/buckets/event-notifications/#event-notification-rules) with [`cf r2 buckets event-notifications create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-event-notifications-create). Specify trigger actions (such as `PutObject`, `CopyObject`, `CompleteMultipartUpload`, `DeleteObject`, or `LifecycleDeletion`) in `--rules`:
+  2. Find your queue ID with `cf queues list`, then add [event notification rules](https://developers.cloudflare.com/r2/buckets/event-notifications/#event-notification-rules) with [`cf r2 buckets event-notifications create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-event-notifications-create). Specify trigger actions (such as `PutObject`, `CopyObject`, `CompleteMultipartUpload`, `DeleteObject`, or `LifecycleDeletion`) in `--rules`. For an unfiltered rule, use this command. To filter by prefix or suffix, use one of the examples after this step instead.
          
          cf r2 buckets event-notifications create <QUEUE_ID> \
            --bucket-name <BUCKET_NAME> \
@@ -71,7 +71,13 @@ Cloudflare CLI
 
 
 
-To filter by `prefix` or `suffix`, include those fields in each rule object (or pass the contents of a JSON file with `--rules "$(cat rules.json)"`):
+The `create` command adds rules rather than replacing them. If you already added an unfiltered rule for the same queue and actions, R2 rejects a filtered rule that overlaps it. Find the unfiltered rule's ID, then [delete only that rule](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-event-notifications-delete). Omitting `--rule-ids` deletes all rules for that bucket and queue.
+    
+    
+    cf r2 buckets event-notifications get <QUEUE_ID> --bucket-name <BUCKET_NAME>
+    cf r2 buckets event-notifications delete <QUEUE_ID> --bucket-name <BUCKET_NAME> --rule-ids <RULE_ID>
+
+To filter by `prefix` or `suffix`, choose one of these examples or pass the contents of a JSON file with `--rules "$(cat rules.json)"`:
     
     
     # Filter using prefix

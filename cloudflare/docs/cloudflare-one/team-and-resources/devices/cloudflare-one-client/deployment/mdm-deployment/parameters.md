@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/
 title: Parameters \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:47.027576+00:00
+fetched_at: 2026-12-22T08:38:21.799054+00:00
 ---
 
 # Parameters · Cloudflare One docs
@@ -22,9 +22,9 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Parameters
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRequired for full Cloudflare Zero Trust features organizationRequired for DNS-only policy enforcement gateway_unique_idOrganization parameters allow_managed_deployments allow_updates auth_client_id auth_client_secret auto_connect display_name enable_netbt enable_pmtud enable_post_quantum enforce_routes  environment external_emergency_signal_fingerprint external_emergency_signal_interval external_emergency_signal_url hardware_backed_registration local_emergency_signal_enabled managed_network_probe_count managed_network_probe_interval_secs mdm_file_debounce_secs mdm_file_unavailable_debounce_secs onboarding override_api_endpoint override_doh_endpoint override_warp_endpoint service_mode support_url switch_locked tunnel_provider  unique_client_id use_in_app_webview warp_tunnel_protocolTop-level parameters configs multi_user organization_configs pre_loginPer-app VPN parameters (Android) app_identifier is_browser
+OverviewRequired for full Cloudflare Zero Trust features organizationRequired for DNS-only policy enforcement gateway_unique_idOrganization parameters allow_managed_deployments allow_updates auth_client_id auth_client_secret auto_connect display_name enable_netbt enable_pmtud enable_post_quantum enforce_routes  environment external_emergency_signal_fingerprint external_emergency_signal_interval external_emergency_signal_url hardware_backed_registration local_emergency_signal_enabled managed_network_probe_count managed_network_probe_interval_secs mdm_file_debounce_secs mdm_file_unavailable_debounce_secs onboarding override_api_endpoint override_doh_endpoint override_warp_endpoint regionalization  server_auth_config  service_mode support_url switch_locked tunnel_provider  unique_client_id use_in_app_webview warp_tunnel_protocolTop-level parameters configs multi_user organization_configs pre_loginPer-app VPN parameters (Android) app_identifier is_browser
 
 Each Cloudflare One Client (formerly WARP) supports the following set of parameters as part of their deployment, regardless of the deployment mechanism.
 
@@ -567,6 +567,117 @@ This functionality is intended for use with a Cloudflare China local network par
 **Value:** `203.0.113.0:500` — Redirect all Cloudflare One Client traffic to `203.0.113.0` on port `500`.
 
 The string must be a valid IPv4 or IPv6 socket address (containing the IP address and port number), otherwise the Cloudflare One Client will fail to parse the entire MDM file.
+
+### `regionalization` Beta
+
+Feature availability
+
+[Client modes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/modes/) | [Zero Trust plans ↗︎](https://www.cloudflare.com/teams-pricing/)  
+---|---  
+  
+  * Traffic and DNS mode
+  * Traffic only mode
+  * Local proxy mode
+
+| Enterprise plans with [Regional Services](https://developers.cloudflare.com/data-localization/regional-services/)  
+  
+System | Availability | Minimum client version  
+---|---|---  
+Windows | ✅ | 2026.10.2792.1  
+macOS | ✅ | 2026.10.2792.1  
+Linux | ✅ | 2026.10.2792.1  
+iOS | ❌ | —  
+Android | ❌ | —  
+ChromeOS | ❌ | —  
+  
+Pins the device to a region. Together with `server_auth_config`, it sets the region and certificates that the Cloudflare One Client uses to connect, regardless of the device profile. Client regionalization is in beta and must be enabled for your account. For more information, refer to [Regionalization](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/regionalization/).
+
+By default, the client receives these values from the device profile. Most IT admins should not set this parameter.
+
+Caution
+
+A pinned region does not follow region switches. It must match the account's active processing region. Update or remove it before you switch regions, or pinned devices may fail to connect with [`CF_REGIONAL_CONFIGURATION_REJECTED`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#cf_regional_configuration_rejected).
+
+Set `regionalization` together with `server_auth_config`. If either is missing or invalid, the client does not connect and shows [`CF_INVALID_SERVER_AUTH_CONFIGURATION`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#cf_invalid_server_auth_configuration).
+
+When `regionalization` is set, the WARP tunnel requires the MASQUE device tunnel protocol over HTTP/3. A device that uses WireGuard does not connect and shows [`CF_REGIONAL_TRANSPORT_UNSUPPORTED`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#cf_regional_transport_unsupported).
+
+**Value Type:** `dict`
+
+**Value:**
+
+  * `region_key` (`string`) — The region key that the client shows in its GUI and in `warp-cli settings`. Must not be empty.
+  * `region_short_id` (`integer`) — The numeric region ID that the client uses to steer its connection to the region. An unsigned 32-bit integer.
+
+
+
+`region_key` and `region_short_id` must identify the same region. The client does not check that they match. If they differ, the client may show the wrong region or fail to connect.
+
+Example configuration:
+    
+    
+    <key>regionalization</key>
+    <dict>
+    	<key>region_key</key>
+    	<string>REGION_KEY</string>
+    	<key>region_short_id</key>
+    	<integer>REGION_SHORT_ID</integer>
+    </dict>
+    <key>server_auth_config</key>
+    <dict>
+    	<key>ca_bundle</key>
+    	<string>-----BEGIN CERTIFICATE-----
+    ...
+    -----END CERTIFICATE-----</string>
+    	<key>sni</key>
+    	<dict>
+    		<key>tunnel</key>
+    		<string>TUNNEL_SNI</string>
+    		<key>proxy</key>
+    		<string>PROXY_SNI</string>
+    	</dict>
+    </dict>
+
+### `server_auth_config` Beta
+
+Feature availability
+
+[Client modes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/modes/) | [Zero Trust plans ↗︎](https://www.cloudflare.com/teams-pricing/)  
+---|---  
+  
+  * Traffic and DNS mode
+  * Traffic only mode
+  * Local proxy mode
+
+| All plans  
+  
+System | Availability | Minimum client version  
+---|---|---  
+Windows | ✅ | 2026.10.2792.1  
+macOS | ✅ | 2026.10.2792.1  
+Linux | ✅ | 2026.10.2792.1  
+iOS | ❌ | —  
+Android | ❌ | —  
+ChromeOS | ❌ | —  
+  
+Pins the certificates that the Cloudflare One Client uses to authenticate Cloudflare's servers over MASQUE, regardless of the device profile. The client trusts only the CA bundle in this parameter, not the operating system's certificate store, and checks the server name against the configured SNI.
+
+By default, the client receives this value from the device profile when Cloudflare provides one. Most IT admins should not set this parameter. On a regionalized account, set it together with `regionalization`.
+
+If the value is malformed, or if it is set without `regionalization` on a regionalized account, the client does not connect and shows [`CF_INVALID_SERVER_AUTH_CONFIGURATION`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#cf_invalid_server_auth_configuration).
+
+**Value Type:** `dict`
+
+**Value:**
+
+  * `ca_bundle` (`string`) — One or more PEM-encoded CA certificates that the client trusts for Cloudflare's servers.
+  * `sni` (`dict`) — The server names that the client sends and verifies: 
+    * `tunnel` (`string`) — Server name for the WARP tunnel. Must not be empty.
+    * `proxy` (`string`) — Server name for Local proxy mode. Must not be empty.
+
+
+
+For an example, refer to `regionalization`.
 
 ### `service_mode`
 

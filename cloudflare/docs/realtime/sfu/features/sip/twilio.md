@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/features/sip/twilio/
 title: Route a Twilio number to Cloudflare \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:57.321571+00:00
+fetched_at: 2026-12-22T08:38:21.872697+00:00
 ---
 
 # Route a Twilio number to Cloudflare · Cloudflare Realtime docs
@@ -22,11 +22,11 @@ fetched_at: 2026-12-18T07:53:57.321571+00:00
 
 # Route a Twilio number to Cloudflare
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a TwiML BinConnect the numberTest the route
 
-If you use Twilio as your voice provider, a [TwiML Bin ↗︎](https://www.twilio.com/docs/serverless/twiml-bins/getting-started) tells Twilio which Cloudflare SIP address to dial when someone calls your number.
+This guide uses Twilio Programmable Voice, not [Elastic SIP Trunking](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#choose-a-route). A [TwiML Bin ↗︎](https://www.twilio.com/docs/serverless/twiml-bins/getting-started) tells Twilio which Cloudflare SIP address to dial when someone calls your number.
 
 ## Prerequisites
 
@@ -34,7 +34,7 @@ You need:
 
   * A paid Twilio account. [Trial accounts ↗︎](https://www.twilio.com/docs/usage/trials/try-out-voice#blocked-verbs) block `<Dial><Sip>`.
   * A Twilio number with the **Voice** capability.
-  * The [SIP address, username, and password](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/) for your Realtime SFU app or RealtimeKit meeting.
+  * The [SIP address, username, and password](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#route-a-phone-number) for your Realtime SFU app or RealtimeKit meeting.
 
 
 
@@ -49,13 +49,16 @@ Restrict access to the bin. Anyone who can view its XML can read the SIP passwor
          <?xml version="1.0" encoding="UTF-8"?>
          <Response>
            <Dial answerOnBridge="true">
-             <Sip username="SIP_USERNAME" password="SIP_PASSWORD">sip:SIP_USERNAME@sip.rtc.live.cloudflare.com;transport=tls</Sip>
+             <Sip
+               username="SIP_USER"
+               password="SIP_PASSWORD"
+             >sip:SIP_USER@sip.rtc.live.cloudflare.com;transport=tls</Sip>
            </Dial>
          </Response>
 
-  3. In the `<Sip>` attributes, replace `SIP_USERNAME` and `SIP_PASSWORD` with the SIP credentials from Cloudflare.
+  3. Replace `SIP_USER` in both places with your Cloudflare SIP username. Replace `SIP_PASSWORD` with the matching SIP password.
 
-  4. Between the `<Sip>` tags, paste the full `sipUri` (Realtime SFU) or `data.sip.sip_uri` (RealtimeKit). For [Twilio's TLS syntax ↗︎](https://www.twilio.com/docs/voice/api/sip-interface), change the leading `sips:` to `sip:` and append `;transport=tls`. This encrypts signaling only. Keep any existing address parameters.
+  4. Compare the address between the `<Sip>` tags with `sipUri` (Realtime SFU) or `data.sip.sip_uri` (RealtimeKit). For [Twilio's TLS syntax ↗︎](https://www.twilio.com/docs/voice/twiml/sip), use `sip:` instead of `sips:` and append `;transport=tls`. Preserve any other address parameters. TLS encrypts signaling only.
 
   5. Confirm Twilio validates the TwiML and save the bin.
 
@@ -74,15 +77,17 @@ For Realtime SFU, keep your [webhook URL](https://developers.cloudflare.com/real
 
 ## Test the route
 
-  1. For Realtime SFU, prepare your backend to [answer the call](https://developers.cloudflare.com/realtime/sfu/features/sip/receive-a-call/) or run the [shared phone line example](https://developers.cloudflare.com/realtime/sfu/examples/phone-dial-in/). For RealtimeKit, [join the meeting](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/#test-a-call) before dialing.
-  2. Call the Twilio number. Confirm your SFU backend receives `sip.incoming_call` or the phone appears as a RealtimeKit participant.
-  3. Speak into the phone, then into the unmuted browser microphone. Confirm each side hears the other.
+  1. For Realtime SFU, [prepare your backend to answer](https://developers.cloudflare.com/realtime/sfu/features/sip/receive-a-call/#prepare-to-answer) or [join the shared phone line](https://developers.cloudflare.com/realtime/sfu/examples/phone-dial-in/#deploy-the-example). For RealtimeKit, [join the meeting](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/#test-a-call) before dialing.
+  2. Call the number you configured. Confirm your SFU backend receives `sip.incoming_call` and accepts the call, or the caller appears as a RealtimeKit participant.
+  3. Speak into the phone. Confirm you hear the caller in the browser.
+  4. Unmute the browser microphone and speak. Confirm you hear the speaker on the phone.
+  5. Hang up. Confirm your SFU backend receives `sip.call_ended` or the caller leaves the meeting. Dial again to verify the line accepts another call.
 
 
 
 If you hear an old greeting, check which bin **A call comes in** selects. If Twilio dials Cloudflare but the call fails, check the SIP response on the dialed leg in Twilio's call logs and [troubleshoot SIP dial-in](https://developers.cloudflare.com/realtime/sfu/observability/sip/).
 
-[PreviousProviders](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/)[NextWebhooks](https://developers.cloudflare.com/realtime/sfu/features/sip/webhooks/)
+[PreviousTelnyx setup](https://developers.cloudflare.com/realtime/sfu/features/sip/telnyx/)[NextWebhooks](https://developers.cloudflare.com/realtime/sfu/features/sip/webhooks/)
 
 Was this helpful?
 

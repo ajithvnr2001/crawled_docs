@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/context/
 title: Context (ctx) \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:45.168106+00:00
+fetched_at: 2026-12-22T08:38:18.435970+00:00
 ---
 
 # Context (ctx) · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:45.168106+00:00
 
 # Context (ctx)
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewpropsexports Specifying ctx.props when using ctx.exports TypeScript types for ctx.exports and ctx.propstracingwaitUntilpassThroughOnException
 
@@ -113,7 +113,7 @@ Here, we've placed a `docId` property in `ctx.props`. The `DocumentApi` class co
 
 Compatibility date and flag
 
-`ctx.exports` is enabled by default for Workers with a `compatibility_date` of `2025-11-17` or later. You only need to set the [`enable_ctx_exports` compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-ctxexports) for earlier compatibility dates. Specifying `enable_ctx_exports` with a compatibility date of `2025-11-17` or later is redundant and triggers a warning in current `workerd` releases (or an error on older releases).
+`ctx.exports` is on by default for Workers with a `compatibility_date` of `2025-11-17` or later. You only need the [`enable_ctx_exports` compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-ctxexports) for earlier dates. Omit `enable_ctx_exports` on `2025-11-17` or later to avoid a redundant-flag warning.
 
 `ctx.exports` provides automatically-configured "loopback" bindings for all of your top-level exports.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/
 title: Troubleshoot prefix validation \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:49.243156+00:00
+fetched_at: 2026-12-22T08:38:23.493060+00:00
 ---
 
 # Troubleshoot prefix validation · Cloudflare BYOIP docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-17T08:12:49.243156+00:00
 
 # Troubleshoot prefix validation
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAdd Prefix errorsIRR validationRPKI validationPrefix ownership validationNo ownership validation tokenASN ownership validationASPA validation
+OverviewAdd Prefix errorsPending statesIRR validationRPKI validationPrefix ownership validationNo ownership validation tokenASN ownership validationASPA validation
 
 Use this page if you cannot add your prefix during [BYOIP onboarding](https://developers.cloudflare.com/byoip/get-started/). Also use it if your prefix does not pass validation.
 
@@ -76,6 +76,8 @@ Field | Meaning
 
 After applying the necessary changes, use the Validate Prefix endpoint to queue validation. Checks run asynchronously. Use the [Prefix Details endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/get/) to monitor the results. You do not need to submit repeated validation requests while checks are pending.
 
+This endpoint is a write request, not a status check. It resets `irr_validation_state` and `rpki_validation_state` to `pending` and restarts the checks. Until the checks finish, Prefix Details returns `pending`.
+
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
@@ -98,6 +100,10 @@ Error code | Cause | Solution
 ---|---|---  
 `prefix_entitlement_limit_exceeded` | Your account has reached the maximum number of prefixes. Existing prefixes count toward this limit. | To add the same prefix again, delete the existing prefix first. To add more prefixes, contact your account team.  
   
+## Pending states
+
+`pending` means the check is queued. Calling the Validate Prefix endpoint again returns `irr_validation_state` and `rpki_validation_state` to `pending` and restarts the check, including a check that is still in progress. To read the current state, use the [Prefix Details endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/get/) and do not send another validation request.
+
 ## IRR validation
 
 Use the following guidance for `irr_validation_state`:

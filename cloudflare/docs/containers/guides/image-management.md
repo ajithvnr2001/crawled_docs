@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/guides/image-management/
 title: Image Management \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:21.968235+00:00
+fetched_at: 2026-12-22T08:38:16.923977+00:00
 ---
 
 # Image Management · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:21.968235+00:00
 
 # Image Management
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse images with the durable_object scheduling policy Use the Cloudflare-managed image Configure named images Roll out a named image update Use an external imageUse images with the default scheduling policy Push images during deploy Use pre-built container imagesPush images to the Cloudflare Registry Use images from other registries Get the digest of a pushed image Push images with CIRegistry limits
 
@@ -51,6 +51,10 @@ src/index.tsts
     	image: "cloudflare/debian-trixie",
     	enableInternet: false,
     });
+
+Outbound HTTPS interception and CA certificates
+
+`cloudflare/debian-trixie` does not include the `ca-certificates` package, and Node.js does not trust the outbound HTTPS interception CA by default. Set `NODE_EXTRA_CA_CERTS` when you launch Node.js to trust the interception CA without changing the OS trust store. Refer to [Trust the CA in the managed Node.js image](https://developers.cloudflare.com/containers/configuration/outbound-traffic/#trust-the-ca-in-the-managed-nodejs-image) for an example.
 
 ### Configure named images
 
@@ -88,7 +92,7 @@ cloudflare.config.tsts
       	name: "agent-computer",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-22",
       	exports: {
       		AgentComputer: exports.durableObject({
       			storage: "sqlite",
@@ -380,7 +384,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-22",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -454,7 +458,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-22",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -673,7 +677,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-22",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -794,7 +798,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-22",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -911,7 +915,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-22",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -974,7 +978,7 @@ cloudflare.config.tsts
       	name: "agent-computer",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-22",
       	exports: {
       		AgentComputer: exports.durableObject({
       			storage: "sqlite",

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/get-started/
 title: Get started \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:49.362555+00:00
+fetched_at: 2026-12-22T08:38:23.606421+00:00
 ---
 
 # Get started · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-17T08:12:49.362555+00:00
 
 # Get started
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Add and validate your prefix Add your prefix Validate prefix ownership Validate ASN ownership Check ASPA authorization Queue validation Optional: Delegate the prefix2\. Create service bindings Create the default service binding Optional: Create more-specific service bindings3\. Advertise the BGP prefix4\. Configure address maps for CDN
 
@@ -213,6 +213,8 @@ Validate Prefixbash
     	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
 Checks run asynchronously. Use the [Prefix Details endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/get/) to monitor the results. You do not need to submit repeated validation requests while checks are pending.
+
+The Validate Prefix endpoint is a write request, not a status check. It resets `irr_validation_state` and `rpki_validation_state` to `pending` and restarts the checks. Until the checks finish, Prefix Details returns `pending`.
 
 When all applicable checks pass, the `approved` field returns `"V"`. Checks include IRR, RPKI, prefix ownership, and, when applicable, ASN ownership and ASPA authorization. IRR validation also passes when `irr_validation_state` is `mismatch_less_specific`.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/
 title: VPC Networks \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:02.414571+00:00
+fetched_at: 2026-12-22T08:38:23.884601+00:00
 ---
 
 # VPC Networks · Cloudflare Workers VPC
@@ -18,9 +18,9 @@ fetched_at: 2026-12-08T12:58:02.414571+00:00
 
 # VPC Networks
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBind to a Cloudflare TunnelBind to Cloudflare MeshEgress to the public Internet Use dedicated egress IPsSelect a virtual network TCP via connect()
+OverviewRequired rolesBind to a Cloudflare TunnelBind to Cloudflare MeshEgress to the public Internet Use dedicated egress IPsSelect a virtual network TCP via connect()
 
 VPC Networks allow your Workers to access any service in your private network without pre-registering individual hosts or ports. You can bind to a specific [Cloudflare Tunnel](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/) to reach any service behind that tunnel, or bind to [Cloudflare Mesh](https://developers.cloudflare.com/mesh/) to reach any Mesh node, client device, subnet route or hostname route announced through Cloudflare Tunnel or Mesh, or destination reachable through a [Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/) on-ramp (GRE, IPsec, or CNI).
 
@@ -30,11 +30,11 @@ Note
 
 Workers VPC is currently in beta. Features and APIs may change before general availability. While in beta, Workers VPC is available for free to all Workers plans.
 
+## Required roles
+
+Use **Connectivity Directory Admin** on the Worker's account for all VPC Network bindings. This includes `cf1:network`, `cf1:vnet:<UUID>`, and direct Cloudflare Tunnel bindings. If you use an API token, include **Connectivity Directory Admin** in the token's account permissions. For details, refer to [Workers VPC required roles](https://developers.cloudflare.com/workers-vpc/api/#required-roles).
+
 ## Bind to a Cloudflare Tunnel
-
-Note
-
-Binding directly to a Cloudflare Tunnel through a VPC Network binding requires the **Connectivity Directory Admin** role.
 
 Reference a specific Cloudflare Tunnel directly by its UUID:
 
@@ -53,7 +53,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-22",
       	env: {
       		MY_VPC: bindings.vpcNetwork({
       			tunnelId: "550e8400-e29b-41d4-a716-446655440000",
@@ -131,7 +131,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-22",
       	env: {
       		MY_VPC: bindings.vpcNetwork({
       			networkId: "cf1:network",
@@ -181,7 +181,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-22",
       	env: {
       		EGRESS: bindings.vpcNetwork({
       			networkId: "cf1:network",
@@ -268,7 +268,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-22",
       	env: {
       		PRODUCTION: bindings.vpcNetwork({
       			networkId: "cf1:vnet:<PRODUCTION_VNET_UUID>",

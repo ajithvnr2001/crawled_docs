@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/logs/workers-logs/
 title: Workers Logs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:46.755400+00:00
+fetched_at: 2026-12-22T08:38:19.510368+00:00
 ---
 
 # Workers Logs · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-17T08:12:46.755400+00:00
 
 # Workers Logs
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable Workers Logs Full observability configuration Enabling with environmentsView logs from the dashboardStream logs using cf observability tailAlert on application events Notify on failures with Issues Alert on warning queries with MonitorsBest Practices Logging structured JSON objectsFeatures Invocation Logs Custom logs Head-based samplingLimitsData locationPricing Examples
 
@@ -61,11 +61,51 @@ You must add the observability setting for your Worker to write logs to Workers 
 
 [Head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling) allows you to set the percentage of Workers requests that are logged.
 
-Setting `observability.enabled` to `true` enables logs only — it does **not** enable [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/) (`observability.traces.enabled` defaults to `false`).
+Setting `observability.enabled` to `true` turns on logs only. To turn on [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/), set `observability.traces.enabled` to `true`.
 
 ### Full observability configuration
 
-You can configure logs, traces, issues, and query string redaction under the `observability` key in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/#observability):
+You can configure logs, traces, issues, and query string removal under the `observability` key in your [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/#observability):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-22",
+      	observability: {
+      		redactQueryString: true,
+      		logs: {
+      			enabled: true,
+      			headSamplingRate: 1,
+      			invocationLogs: true,
+      			persist: true,
+      			destinations: ["logs-destination-name"],
+      		},
+      		traces: {
+      			enabled: false,
+      			headSamplingRate: 0.1,
+      			persist: true,
+      			destinations: ["tracing-destination-name"],
+      		},
+      		issues: {
+      			enabled: true,
+      		},
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -114,17 +154,17 @@ The `observability` object supports the following fields:
 
 Field | Description  
 ---|---  
-`logs.enabled` | Enables Workers Logs (`observability.enabled` is shorthand for `logs.enabled` and does not enable traces).  
-`logs.head_sampling_rate` | Fraction of invocations to log, from `0` to `1` (defaults to `1`). `observability.head_sampling_rate` is shorthand for this field.  
-`logs.invocation_logs` | Emits one invocation log per Worker invocation (defaults to `true`).  
-`logs.persist` | Stores logs in Cloudflare (defaults to `true`). Set to `false` to export logs only to `logs.destinations`.  
+`redact_query_string` | Removes query strings from request URLs in both logs and traces. Defaults to `false`.  
+`logs.enabled` | Turns on Workers Logs. `observability.enabled` is shorthand for `logs.enabled` and does not turn on traces.  
+`logs.head_sampling_rate` | Fraction of invocations to log, from `0` to `1`. Defaults to `1`. `observability.head_sampling_rate` is shorthand for this field.  
+`logs.invocation_logs` | Emits one invocation log per Worker invocation. Defaults to `true`.  
+`logs.persist` | Stores logs in Cloudflare. Defaults to `true`. Set to `false` to export logs only to `logs.destinations`.  
 `logs.destinations` | [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names for logs.  
-`redact_query_string` | Redacts query string values from logged request URLs.  
-`traces.enabled` | Enables [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/) (defaults to `false`).  
-`traces.head_sampling_rate` | Fraction of invocations to trace, from `0` to `1` (defaults to `1` when traces are enabled).  
-`traces.persist` | Stores traces in Cloudflare (defaults to `true`). Set to `false` to export traces only to `traces.destinations`.  
+`traces.enabled` | Turns on [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/). Defaults to `false`.  
+`traces.head_sampling_rate` | Fraction of invocations to trace, from `0` to `1`. Defaults to `1` when traces are on.  
+`traces.persist` | Stores traces in Cloudflare. Defaults to `true`. Set to `false` to export traces only to `traces.destinations`.  
 `traces.destinations` | [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names for traces.  
-`issues.enabled` | Enables [Workers Issues](https://developers.cloudflare.com/workers/observability/issues/) to detect and group recurring failures.  
+`issues.enabled` | Turns on [Workers Issues](https://developers.cloudflare.com/workers/observability/issues/) to detect and group recurring failures. Defaults to `false` (requires Wrangler `4.134.0` or later).  
   
 ### Enabling with environments
 
@@ -168,9 +208,9 @@ Access logs for your Worker from the Cloudflare dashboard:
 
 To run structured queries, filters, and aggregations across stored logs, use the [Query Builder](https://developers.cloudflare.com/workers/observability/query-builder/).
 
-Expect approximately 15–60 seconds of ingestion latency before newly generated logs appear in Workers Logs and Query Builder.
+Newly generated logs typically appear in Workers Logs and Query Builder within 15 to 60 seconds.
 
-To query telemetry programmatically, send requests to `POST /accounts/{account_id}/workers/observability/telemetry/query` and list available dataset fields with `POST /accounts/{account_id}/workers/observability/telemetry/keys`. For API query details and caveats, refer to [Query telemetry via the REST API](https://developers.cloudflare.com/workers/observability/query-builder/#query-telemetry-via-the-rest-api).
+To query logs through the REST API, send requests to `POST /accounts/{account_id}/workers/observability/telemetry/query`. To list available dataset fields, use `POST /accounts/{account_id}/workers/observability/telemetry/keys`. For API query behavior and examples, refer to [Query telemetry via the REST API](https://developers.cloudflare.com/workers/observability/query-builder/#query-telemetry-via-the-rest-api).
 
 ## Stream logs using `cf observability tail`
 
@@ -258,9 +298,7 @@ Each Workers invocation returns a single invocation log that contains details su
 
 In the Workers Logs UI, logs are presented with a localized timestamp and a message. The message is dependent on the invocation handler. For example, Fetch requests will have a message describing the request method and the request URL, while cron events will be listed as cron. Below is a list of invocation handlers along with their invocation message.
 
-Invocation logs can be disabled in wrangler by adding the `invocation_logs = false` configuration.
-
-Requests served directly by [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) do not invoke your Worker and do not generate Worker logs unless [`assets.run_worker_first`](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) matches the request.
+To turn off invocation logs, set `invocation_logs` to `false` in your configuration:
     
     
     {
@@ -276,6 +314,8 @@ Requests served directly by [Workers Static Assets](https://developers.cloudflar
     [observability.logs]
     enabled = true
     invocation_logs = false
+
+Requests served directly by [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) do not invoke your Worker and do not generate Worker logs unless [`assets.run_worker_first`](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) matches the request.
 
 Invocation Handler | Invocation Message  
 ---|---  

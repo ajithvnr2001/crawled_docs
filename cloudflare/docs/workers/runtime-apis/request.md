@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/request/
 title: Request \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:48.105220+00:00
+fetched_at: 2026-12-22T08:38:23.254394+00:00
 ---
 
 # Request · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:48.105220+00:00
 
 # Request
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundConstructor ParametersProperties IncomingRequestCfPropertiesMethods Instance methodsThe Request context When passing a promise to fetch event .respondWith() Errors when attempting to access an inactive Request context Set the Content-Length headerDifferences The cf property The headers property Immutability Redirect handlingRelated resources
 
@@ -115,6 +115,7 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
   * `cacheKey` `string` optional
 
     * A request’s cache key is what determines if two requests are the same for caching purposes. If a request has the same cache key as some previous request, then Cloudflare can serve the same cached response for both.
+    * On outgoing `fetch()` subrequests, custom `cacheKey` overrides require an Enterprise plan (refer to [Cache Keys](https://developers.cloudflare.com/cache/how-to/cache-keys/)). On [Workers Cache](https://developers.cloudflare.com/workers/cache/cache-keys/) subrequests through `ctx.exports`, `cf.cacheKey` is available on all plans.
   * `cacheTags` Array<string> optional
 
     * Adds [cache tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits) to the response that `fetch()` caches. Cloudflare combines the origin tags with the Worker tags and ignores tag changes from Cache Response Rules. Cloudflare ignores `cacheTags` when you fetch a hostname on another Cloudflare zone.

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/features/sip/
 title: SIP dial-in \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:56.946232+00:00
+fetched_at: 2026-12-22T08:38:22.147377+00:00
 ---
 
 # SIP dial-in · Cloudflare Realtime docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-18T07:53:56.946232+00:00
 
 # SIP dial-in
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewTwo directions of audioBefore you connect a numberLearn with an example
+OverviewTwo directions of audioBefore you connect a numberKnown issues in betaLearn with an example
 
 Connect a phone number to your WebRTC application through a Session Initiation Protocol (SIP) provider. Your backend decides when to answer. Realtime SFU publishes the caller's voice as an audio track and mixes the tracks you choose back to the phone.
 
@@ -73,14 +73,23 @@ Your backend exchanges [signed webhooks](https://developers.cloudflare.com/realt
 
 ## Before you connect a number
 
-Choose a [compatible provider](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/) that supports SIP digest authentication and TLS signaling. Audio between the provider and Cloudflare uses **unencrypted RTP**. The SFU receives calls only. It does not provide phone numbers or dial out.
+Choose a [compatible provider](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/) that supports SIP digest authentication and Transport Layer Security (TLS) for signaling. The SFU receives calls only. It does not provide phone numbers or dial out.
 
-Check [provider issues](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#known-issues) and [dial-in limits](https://developers.cloudflare.com/realtime/sfu/platform/limits/#sip-dial-in) before routing calls. For a failed call or one-way audio, [troubleshoot SIP dial-in](https://developers.cloudflare.com/realtime/sfu/observability/sip/).
+Check [provider routes](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#choose-a-route), [known provider issues](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#known-issues), and [dial-in limits](https://developers.cloudflare.com/realtime/sfu/platform/limits/#sip-dial-in). For a failed call or one-way audio, [troubleshoot SIP dial-in](https://developers.cloudflare.com/realtime/sfu/observability/sip/).
+
+## Known issues in beta
+
+  * **SIP dial-in does not support Secure RTP (SRTP).** TLS encrypts signaling only. Audio between your provider and Cloudflare uses [plain RTP](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/#audio-requirements) without encryption.
+  * **The phone can stay connected after your backend ends a call.** A successful [termination request](https://developers.cloudflare.com/realtime/sfu/features/sip/api/#end-a-call) and `sip.call_ended` confirm that the SFU ended the call. Check the provider's call status separately. If the phone is still connected, end the call through your provider or ask the caller to hang up.
+  * **The WebSocket adapter cannot convert a SIP caller's audio to PCM.** [PCM output requires an Opus track](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/#send-audio-or-video-to-your-service), but SIP callers publish G.711 audio. [Subscribe over WebRTC](https://developers.cloudflare.com/realtime/sfu/features/sip/receive-a-call/#play-the-caller-in-the-browser) and decode PCMA or PCMU in your application.
+  * **Service updates can interrupt active calls.** Affected callers must dial again to reconnect.
+
+
 
 ## Learn with an example
 
   * [Share a phone line in a browser](https://developers.cloudflare.com/realtime/sfu/examples/phone-dial-in/). Publish a microphone, talk to a caller, and answer a second call.
-  * [Connect an audio service](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/). Send the caller's track to a transcription service and mix a separate generated speech track back to the phone.
+  * [Send generated speech into the SFU](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/#send-audio-into-the-sfu). Add the resulting audio track to the caller's mix.
 
 
 

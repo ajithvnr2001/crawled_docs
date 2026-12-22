@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/messagechannel/
 title: MessageChannel \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:45.125626+00:00
+fetched_at: 2026-12-22T08:38:20.878722+00:00
 ---
 
 # MessageChannel · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:17:45.125626+00:00
 
 # MessageChannel
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/runtime-apis/messagechannel/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundDifferences
 
@@ -35,7 +35,7 @@ The Workers runtime provides a minimal implementation of the `MessageChannel` AP
     	console.log('Received message:', event.data);
     };
     
-    port2.postMessage('Hello from port2!');
+    port1.postMessage('Hello from port1!');
 
 Any value that can be used with the `structuredClone(...)` API can be sent over the port.
 

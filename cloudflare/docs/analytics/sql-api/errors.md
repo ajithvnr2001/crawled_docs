@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/sql-api/errors/
 title: Error responses \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:16.591193+00:00
+fetched_at: 2026-12-22T08:38:23.359410+00:00
 ---
 
 # Error responses · Cloudflare Analytics docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:16.591193+00:00
 
 # Error responses
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/sql-api/errors/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInvalid SQLIntrospection errorsRetry behavior
 
@@ -39,7 +39,7 @@ Status | Meaning | Action
 
 An HTTP `422` response begins with `Input was invalid:` and describes the validation failure. Common causes include:
 
-  * For HTTP API requests, missing account or zone scope in both SQL and the request body. The [Workers binding](https://developers.cloudflare.com/analytics/sql-api/workers-binding/) supplies scope automatically and rejects SQL tenancy predicates.
+  * An account or zone scope that disagrees with the account in the URL path, or a zone that does not belong to that account. On the deprecated `/analytics/sql` endpoint, missing account or zone scope in both SQL and the request body. The [Workers binding](https://developers.cloudflare.com/analytics/sql-api/workers-binding/) supplies scope automatically and rejects SQL tenancy predicates.
   * Missing lower timestamp bound in both SQL and `time_range`.
   * Supplying tenancy or time bounds in both SQL and the corresponding request field.
   * A bare dataset name instead of a schema-qualified name.

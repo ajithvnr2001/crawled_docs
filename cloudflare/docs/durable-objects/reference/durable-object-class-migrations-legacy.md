@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/
 title: Durable Object class migrations (legacy) \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:46.600316+00:00
+fetched_at: 2026-12-22T08:38:20.197481+00:00
 ---
 
 # Durable Object class migrations (legacy) · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:46.600316+00:00
 
 # Durable Object class migrations (legacy)
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate migration Create Durable Object class with key-value storageDelete migrationRename migrationTransfer migrationMigration Wrangler configurationREST API migrations format
 
@@ -499,7 +499,17 @@ Durable Object migrations are atomic operations and cannot be gradually deployed
 
 Unlike Wrangler's `migrations` array, the Workers script upload endpoint (`PUT /accounts/{account_id}/workers/scripts/{script_name}`) accepts `migrations` as a single object in the upload `metadata` JSON.
 
-Pass migration directives directly on the object for a single step (`{ "new_tag": "v1", "new_sqlite_classes": ["MyDO"] }`), or pass multiple steps using a `steps` array:
+For a single-step migration, place migration directives directly on the object:
+    
+    
+    {
+    	"migrations": {
+    		"new_tag": "v1",
+    		"new_sqlite_classes": ["MyDO"]
+    	}
+    }
+
+For multiple steps in one upload, pass a `steps` array inside the object:
     
     
     {
@@ -514,7 +524,7 @@ Pass migration directives directly on the object for a single step (`{ "new_tag"
     	}
     }
 
-On a first-time deploy, omit `old_tag` (or pass `""`). Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `400` (error `10021`). On subsequent migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
+On a first-time deploy, omit `old_tag` or set it to `""`. Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `412` (error `10079`). On later migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
 
 [PreviousGlossary](https://developers.cloudflare.com/durable-objects/reference/glossary/)[NextRelease notes](https://developers.cloudflare.com/durable-objects/release-notes/)
 

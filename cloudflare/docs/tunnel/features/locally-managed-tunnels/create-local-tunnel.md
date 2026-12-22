@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/create-local-tunnel/
 title: Create a locally-managed tunnel \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:51.664130+00:00
+fetched_at: 2026-12-22T08:38:24.633177+00:00
 ---
 
 # Create a locally-managed tunnel · Cloudflare Docs
@@ -22,11 +22,11 @@ Features
 
 # Create a locally-managed tunnel
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Download and install cloudflared2\. Authenticate cloudflared3\. Create a tunnel and give it a name4\. Create a configuration file5\. Start routing traffic6\. Run the tunnel7\. Check the tunnel
 
-Follow this step-by-step guide to get your first tunnel up and running using the CLI. You can use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or `cloudflared` directly. `cf` runs `cloudflared` for you. It uses the binary set in `CLOUDFLARED_PATH`, then the one in your `PATH`, and offers to download `cloudflared` if it finds neither.
+Follow this step-by-step guide to get your first tunnel up and running using the CLI. You can use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or `cloudflared` directly. `cf` runs `cloudflared` for you.
 
 ## Prerequisites
 

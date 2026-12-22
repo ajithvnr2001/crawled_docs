@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/static-assets/headers/
 title: Headers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:46.229857+00:00
+fetched_at: 2026-12-22T08:38:17.614005+00:00
 ---
 
 # Headers · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:46.229857+00:00
 
 # Headers
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDefault headersCustom headers Attach a header Detach a header Match a path
 
@@ -106,9 +106,9 @@ You may define up to 100 header rules. Each line in the `_headers` file has a 2,
 
 If a header is applied twice in the `_headers` file, the values are joined with a comma separator.
 
-Workers Static Assets stores rules keyed by path or URL pattern and evaluates matching rules in UTF-8 byte (lexicographical) order of the path or URL pattern, not in file order. For example, `/*` always runs before `/a/*` because `*` (`0x2A`) precedes `a` (`0x61`), regardless of which block appears first in `_headers`.
+Matching rules run in alphabetical (UTF-8 byte) order of their path or URL pattern, not in the order they appear in `_headers`. For example, `/*` always runs before `/a/*` because `*` sorts before `a`.
 
-If you define multiple blocks with the exact same path or URL pattern, Workers merges them into a single rule. Within any rule, all detach (`! `) directives execute before header assignments. As a result, a later block for the exact same path cannot detach a header set by an earlier block for that path.
+Multiple blocks with the exact same pattern merge into a single rule. Within any rule, detach (`! `) directives always run before header assignments. A second block for the same path cannot detach a header set in an earlier block for that path.
 
 Caution
 
@@ -123,17 +123,15 @@ To give one file a different value from the rule that already covers it, detach 
 
 ### Detach a header
 
-You can remove a Cloudflare default header or a header added by another matching rule by prepending the header name with an exclamation mark followed by a space (`! Header-Name`).
+To remove a Cloudflare default header or a header from an earlier matching rule, prefix the header name with `! ` (for example, `! Header-Name`). Include the space after `!` — writing `!Header-Name` fails deployment with HTTP `400` (error `100324`: `Expected a colon-separated header pair`).
 
-Include a space after `!` (write `! Header-Name`, not `!Header-Name`). Omitting the space fails deployment with HTTP `400`, error code `100324` (`Expected a colon-separated header pair`).
+Because rules run in UTF-8 byte order, `! ` only removes default headers or headers from patterns that sort earlier. Watch for two cases where a narrower pattern sorts before a broader one:
 
-Because matching rules run in UTF-8 byte order of the path or URL pattern, `! ` removes a header only if it is a Cloudflare default header or was added by a rule whose pattern sorts earlier in UTF-8 byte order. Watch for patterns where a narrower rule sorts before a broader rule:
-
-  * Digits (`0`–`9`, `0x30`–`0x39`) sort before the placeholder character `:` (`0x3A`). Because `/p/0.txt` runs before `/p/:name`, a `! ` directive in `/p/0.txt` cannot detach a header set in `/p/:name`.
-  * Relative paths starting with `/` (`0x2F`) sort before absolute URLs starting with `https://` (`0x68`). Because `/abs/item.txt` runs before `https://example.com/abs/*`, a `! ` directive in `/abs/item.txt` cannot detach a header set in `https://example.com/abs/*`.
-
-
-    
+Narrower pattern | Broader pattern | Why `! ` in the narrower rule has no effect  
+---|---|---  
+`/p/0.txt` | `/p/:name` | Digits (`0`–`9`) sort before `:`  
+`/abs/item.txt` | `https://example.com/abs/*` | Relative paths (`/`) sort before absolute URLs (`https://`)  
+      
     
     /*
       Content-Security-Policy: default-src 'self';
@@ -151,7 +149,7 @@ Detaching and setting the header again gives one file a different value for a he
       ! Cache-Control
       Cache-Control: public, max-age=604800
 
-`/assets/model.bin` is served with `Cache-Control: public, max-age=604800` alone. Because `/assets/*` (`*` is `0x2A`) always sorts before `/assets/model.bin` (`m` is `0x6D`) regardless of file order, reversing the two blocks produces the same `Cache-Control: public, max-age=604800` result.
+`/assets/model.bin` receives only `Cache-Control: public, max-age=604800`. Because `/assets/*` always sorts before `/assets/model.bin`, reversing the two blocks produces the same result.
 
 ### Match a path
 

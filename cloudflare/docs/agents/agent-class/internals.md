@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/internals/
 title: Agent class internals \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:35.348620+00:00
+fetched_at: 2026-12-22T08:38:20.992289+00:00
 ---
 
 # Agent class internals · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:35.348620+00:00
 
 # Agent class internals
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is the Agent?Layer 0: Durable Object constructor RPC fetch() WebSockets alarm() this.ctx this.ctx.storage this.ctx.envLayer 1: Server (partyserver) Addressing onStart onRequest and onConnect WebSockets this.nameLayer 2: Agent this.state and this.setState() this.sql RPC and Callable Methods this.queue and friends this.schedule and friends this.mcp and friends Email Handling Context Management this.onError this.onFetchError this.destroy static options this.keepAlive() and this.keepAliveWhile() RoutingLayer 3: AIChatAgent
 
@@ -289,7 +289,7 @@ Agents include a built-in task queue for deferred execution. This is useful for 
     	}
     }
 
-Tasks are stored in the `cf_agents_queues` SQL table and are automatically flushed in sequence. If a task succeeds, it is automatically dequeued.
+Tasks are stored in the shared [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) (`cf_agents_jobs` SQL table; legacy `cf_agents_queues` rows are migrated and the old table is dropped automatically) and are automatically flushed in sequence. If a task succeeds, it is automatically dequeued. Use the SDK queue methods rather than querying internal tables directly.
 
 ### `this.schedule` and friends
 
@@ -325,7 +325,7 @@ Since Durable Objects only allow one alarm at a time, the `Agent` class works ar
     	}
     }
 
-Schedules are stored in the `cf_agents_schedules` SQL table. Cron schedules automatically reschedule themselves after execution, while one-time schedules are deleted.
+Schedules are stored in the same [Lifecycle job queue](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/) (`cf_agents_jobs` SQL table; legacy `cf_agents_schedules` rows are migrated and the old table is dropped automatically). Cron and interval schedules automatically reschedule themselves after execution, while one-time schedules are deleted. Use the SDK schedule methods rather than querying internal tables directly.
 
 ### `this.mcp` and friends
 
