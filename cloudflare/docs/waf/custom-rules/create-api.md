@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/custom-rules/create-api/
 title: Create a custom rule via API for a zone \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:53.415399+00:00
+fetched_at: 2026-12-23T08:30:51.568299+00:00
 ---
 
 # Create a custom rule via API for a zone · Cloudflare Web Application Firewall (WAF) docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-19T07:36:53.415399+00:00
 
 # Create a custom rule via API
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCreate a custom rule Example A Example BNext stepsMore resources
+OverviewCreate a custom rule Example A Example B Example CNext stepsMore resources
 
 Use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/rulesets-api/) to create a custom rule via API at the zone level.
 
@@ -91,6 +91,45 @@ Create a zone ruleset rulebash
 To define a specific position for the new rule, include a `position` object in the request body according to the guidelines in [Change the order of a rule in a ruleset](https://developers.cloudflare.com/ruleset-engine/rulesets-api/update-rule/#change-the-order-of-a-rule-in-a-ruleset).
 
 For instructions on creating an entry point ruleset and defining its rules using a single API call, refer to [Add rules to phase entry point rulesets](https://developers.cloudflare.com/ruleset-engine/basic-operations/add-rule-phase-rulesets/).
+
+### Example C
+
+This example request adds a rule with a custom response that includes HTTP response headers. Cloudflare adds the headers to the block response in the order you list them.
+
+Create a zone ruleset rulebash
+    
+    
+    curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/rulesets/$RULESET_ID/rules" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"description": "Block with custom response headers",
+    		"expression": "(ip.src.country eq \"GB\" or ip.src.country eq \"FR\") and cf.waf.score lt 20",
+    		"action": "block",
+    		"action_parameters": {
+    				"response": {
+    						"status_code": 403,
+    						"content": "{\"error\": \"Request blocked\"}",
+    						"content_type": "application/json",
+    						"headers": [
+    								{
+    										"name": "X-Block-Reason",
+    										"value": "waf-attack-score"
+    								},
+    								{
+    										"name": "X-Request-Path",
+    										"expression": "http.request.uri.path"
+    								}
+    						]
+    				}
+    		}
+    	}'
+
+Each header has a `name` and either a literal `value` or an `expression` that returns a string. Expressions support the functions available in [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) and the fields available in custom rules for your plan.
+
+You can configure up to 30 headers. You cannot set `Content-Type` (use `content_type` instead), `Cache-Control`, `Expires`, `Referrer-Policy`, `X-Frame-Options`, `Content-Encoding`, or `Retry-After`. Headers that [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/#important-remarks) cannot modify, including names that start with `cf-` or `x-cf-`, are also rejected.
+
+Response headers are currently only available in the API. Custom responses require a Pro plan or above.
 
 * * *
 

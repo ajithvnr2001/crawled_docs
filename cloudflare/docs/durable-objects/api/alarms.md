@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/api/alarms/
 title: Alarms \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T08:35:49.487739+00:00
+fetched_at: 2026-12-23T08:30:50.911358+00:00
 ---
 
 # Alarms · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-21T08:35:49.487739+00:00
 
 # Alarms
 
-Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundScheduling multiple events with a single alarmStorage methods getAlarm setAlarm deleteAlarmHandler methods alarmExampleRelated resources
 
@@ -133,12 +133,13 @@ This is due to the fact that, if the Durable Object wakes up after being inactiv
 
   * `alarm(alarmInfo `Object`)`: `void`
 
-    * Called by the system when a scheduled alarm time is reached.
+    * Called by the system at or after the scheduled time.
 
-    * The optional parameter `alarmInfo` object has two properties:
+    * The optional parameter `alarmInfo` object has three properties:
 
       * `retryCount` `number`: The number of times this alarm event has been retried.
       * `isRetry` `boolean`: A boolean value to indicate if the alarm has been retried. This value is `true` if this alarm event is a retry.
+      * `scheduledTime` `number`: The scheduled time for this alarm, in milliseconds since the Unix epoch.
     * Only one instance of `alarm()` will ever run at a given time per Durable Object instance.
 
     * The `alarm()` handler has guaranteed at-least-once execution and will be retried upon failure using exponential backoff, starting at 2 second delays for up to 6 retries. This only applies to the most recent `setAlarm()` call. Retries will be performed if the method fails with an uncaught exception.

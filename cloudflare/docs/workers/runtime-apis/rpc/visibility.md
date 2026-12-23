@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/rpc/visibility/
 title: Workers RPC \u2014 Visibility and Security Model \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:48.853023+00:00
+fetched_at: 2026-12-23T08:30:49.126222+00:00
 ---
 
 # Workers RPC — Visibility and Security Model · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:17:48.853023+00:00
 
 # Visibility and Security Model
 
-Last updated Jul 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/runtime-apis/rpc/visibility/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSecurity ModelVisibility of Methods and Properties Private properties Arrow functions Class instance properties "Own" properties of functions
 
@@ -85,6 +85,10 @@ This behavior is intentional — it is intended to protect you from accidentally
 Since the RPC interface between two of your Workers may be a security boundary, we need to be extra-careful, so instance properties are always private when communicating between Workers using RPC, whether or not they have the `#` prefix. You can always declare an explicit getter at the class level if you wish to expose the property, as shown above.
 
 These visibility rules apply only to objects that extend `RpcTarget`, `WorkerEntrypoint`, or `DurableObject`, and do not apply to plain objects. Plain objects are passed "by value", sending all of their "own" properties.
+
+If you assign a wrapper to a method on `this` in the constructor, the wrapper shadows the prototype method. Workers RPC rejects the call with a `TypeError` instead of calling the original method. To add logging or metrics, keep the method on the class prototype and call your helper from inside it.
+
+To check which methods callers can invoke on a Durable Object, [test through its stub](https://developers.cloudflare.com/durable-objects/examples/testing-with-durable-objects/#unit-tests-with-direct-durable-object-access).
 
 ### "Own" properties of functions
 

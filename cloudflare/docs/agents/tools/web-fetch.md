@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/tools/web-fetch/
 title: Web fetch \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:31.583300+00:00
+fetched_at: 2026-12-23T08:30:51.250598+00:00
 ---
 
 # Web fetch · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:31.583300+00:00
 
 # Web fetch
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat the tool addsAdd the tool to your harness Pi Durable AI SDK TanStack AI Other harnessesRead long pagesControl requestsHandle errors and choose a browser when needed
 
@@ -108,7 +108,11 @@ In [Pi's code mode](https://developers.cloudflare.com/agents/tools/browser/#use-
     
     { url, status, contentType, title?, content, offset, nextOffset, totalChars }
 
-`url` is the URL after redirects. `content` stays wrapped in the `untrusted_web_content` tags, so text that a script hands back to the model is still marked as data. Pass `nextOffset` as `offset` to read on. It is `null` at the end. A failed fetch rejects with the model's text. With [`web_search`](https://developers.cloudflare.com/agents/tools/web-search/) installed too, one script can search and read the results in parallel:
+`url` is the URL after redirects. `content` stays wrapped in the `untrusted_web_content` tags, so text that a script hands back to the model is still marked as data. Pass `nextOffset` as `offset` to read on. It is `null` at the end. A failed fetch rejects with the model's text.
+
+From Agents SDK v0.38.0, the script's result also records each call's `subject`: `{ url }`, plus `finalUrl` when a completed fetch was redirected. To read it, refer to [Read what a code mode script called](https://developers.cloudflare.com/agents/harnesses/pi/extensions/#read-what-a-code-mode-script-called).
+
+With [`web_search`](https://developers.cloudflare.com/agents/tools/web-search/) installed too, one script can search and read the results in parallel:
     
     
     const found = await tools.web_search({ query: "Durable Objects alarms" });

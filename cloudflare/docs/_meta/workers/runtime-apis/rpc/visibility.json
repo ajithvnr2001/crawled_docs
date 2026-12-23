@@ -3,8 +3,5 @@
   "file": "workers/runtime-apis/rpc/visibility.md",
   "title": "Workers RPC \u2014 Visibility and Security Model \u00b7 Cloudflare Workers docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:17:48.853222+00:00",
-  "html_len": 190793,
-  "md_len": 5052,
-  "depth": 0
+  "fetched_at": "2026-12-23T08:30:49.126635+00:00"
 }

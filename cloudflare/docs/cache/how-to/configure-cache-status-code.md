@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/how-to/configure-cache-status-code/
 title: Cache by status code \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:44.720904+00:00
+fetched_at: 2026-12-23T08:30:50.135285+00:00
 ---
 
 # Cache by status code · Cloudflare Cache (CDN) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:44.720904+00:00
 
 # Cache by status code
 
-Last updated Sep 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cache/how-to/configure-cache-status-code/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCaching limitsEdge TTLSet cache TTL by response status via the Cloudflare dashboardSet cache TTL by response status via the Cloudflare API SyntaxSet cache TTL by response status via a Cloudflare WorkerTTL handling for 304 and 200 status codes
 
@@ -28,11 +28,11 @@ Setting cache TTL based on response status overrides the [default cache behavior
 
 ## Caching limits
 
-The maximum caching limit for Free, Pro, and Business customers is 512 MB per file, and the maximum caching limit for Enterprise customers is 5 GB per file. If you need to raise the limits, contact your account team.
+The maximum caching limit for Free, Pro, and Business customers is 512 MB per file. For Enterprise customers, the default limit is 5 GB per file, or 200 GB per file for requests that use [Origin Range Requests](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#origin-range-requests). For details, refer to [Cacheable size limits](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits).
 
 ## Edge TTL
 
-By default, Cloudflare caches certain HTTP response codes with the following Edge Cache TTL when a `cache-control` directive or `expires` response header are not present.
+By default, Cloudflare caches certain HTTP response codes with the following [Edge Cache TTL](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/#edge-cache-ttl) when a `cache-control` directive or `expires` response header are not present.
 
 HTTP status code | Default TTL  
 ---|---  

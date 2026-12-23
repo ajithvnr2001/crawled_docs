@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/best-practices/websockets/
 title: Use WebSockets \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:47.629004+00:00
+fetched_at: 2026-12-23T08:30:48.525924+00:00
 ---
 
 # Use WebSockets · Cloudflare Durable Objects docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-19T07:36:47.629004+00:00
 
 # Use WebSockets
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewWhat are WebSockets? Why use Hibernation?Durable Objects Hibernation WebSocket API How hibernation works Hibernation example Automatic ping/pong handling Batch messages to reduce overhead Extended methods
+OverviewWhat are WebSockets? Why use Hibernation?Handle disconnects Close code 1006 Reconnect and restore state Durable Object sessionsDurable Objects Hibernation WebSocket API How hibernation works Hibernation example Automatic ping/pong handling Batch messages to reduce overhead Extended methods
 
 Durable Objects can act as WebSocket servers that connect thousands of clients per instance. You can also use WebSockets as a client to connect to other servers or Durable Objects.
 
@@ -54,6 +54,26 @@ The Hibernation WebSocket API reduces costs by allowing Durable Objects to sleep
   * When a message arrives, the Durable Object wakes up automatically
 
 
+
+## Handle disconnects
+
+WebSocket connections can end when a client disconnects or loses network connectivity. A disconnect does not necessarily mean the server shut down.
+
+### Close code 1006
+
+A client reports close code `1006` when the connection ends without receiving a Close frame. The client reports this code itself; the server does not send it ([RFC 6455, section 7.4.1 ↗︎](https://www.rfc-editor.org/rfc/rfc6455#section-7.4.1)).
+
+The code alone does not identify the cause of the disconnection.
+
+### Reconnect and restore state
+
+After an unexpected disconnect, [reconnect with backoff and jitter ↗︎](https://www.rfc-editor.org/rfc/rfc6455#section-7.2.3). Restore the application session when the new connection is established.
+
+### Durable Object sessions
+
+Restore session state from [Durable Object storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) after reconnecting. WebSocket attachments are lost when the connection closes.
+
+If your application tracks online users, use heartbeats to refresh a presence deadline and mark users offline when that deadline expires. Close callbacks can remove presence immediately when a disconnect is detected.
 
 ## Durable Objects Hibernation WebSocket API
 

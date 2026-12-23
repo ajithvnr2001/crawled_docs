@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/
 title: Lifecycle of a Durable Object \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:22.287020+00:00
+fetched_at: 2026-12-23T08:30:47.991726+00:00
 ---
 
 # Lifecycle of a Durable Object · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-31T08:10:22.287020+00:00
 
 # Lifecycle of a Durable Object
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDurable Object Lifecycle state transitionsShutdown behavior Code updates Working without shutdown hooks
 
@@ -110,7 +110,7 @@ Durable Objects will occasionally shut down and objects are restarted, which wil
 When a Durable Object is shut down, the object instance is automatically restarted and new requests are routed to the new instance. In-flight requests are handled as follows:
 
   * **HTTP & RPC requests**: In-flight requests are allowed to finish if they do not access a Durable Object's storage. If a request attempts to access a Durable Object's storage, it will be stopped immediately and return an error to maintain Durable Objects global uniqueness property. When the Worker runtime system is being updated, in-flight requests have up to 30 seconds to complete.
-  * **WebSocket connections** : When a Durable Object shuts down, WebSocket connections are terminated automatically. This allows the new instance to take over the connection as soon as possible.
+  * **WebSocket connections** : When a Durable Object shuts down, WebSocket connections are terminated automatically. Clients must [reconnect and restore their session](https://developers.cloudflare.com/durable-objects/best-practices/websockets/#handle-disconnects). The new Durable Object instance cannot automatically resume the terminated client connection. [Hibernation](https://developers.cloudflare.com/durable-objects/best-practices/websockets/#how-hibernation-works) lets the Durable Object sleep without disconnecting its WebSocket clients.
   * **Other invocations (email, cron)** : Other invocations are treated similarly to HTTP requests.
 
 

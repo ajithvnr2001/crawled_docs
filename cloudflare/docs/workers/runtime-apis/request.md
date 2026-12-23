@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/request/
 title: Request \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T08:38:23.254394+00:00
+fetched_at: 2026-12-23T08:30:48.981431+00:00
 ---
 
 # Request · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-22T08:38:23.254394+00:00
 
 # Request
 
-Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBackgroundConstructor ParametersProperties IncomingRequestCfPropertiesMethods Instance methodsThe Request context When passing a promise to fetch event .respondWith() Errors when attempting to access an inactive Request context Set the Content-Length headerDifferences The cf property The headers property Immutability Redirect handlingRelated resources
+OverviewBackgroundConstructor ParametersProperties IncomingRequestCfPropertiesMethods Instance methodsThe Request context When passing a promise to fetch event .respondWith() Errors when attempting to access an inactive Request context Set the Content-Length headerModify an incoming Request
 
 The [`Request` ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request) interface represents an HTTP request and is part of the [Fetch API](https://developers.cloudflare.com/workers/runtime-apis/fetch/).
 
@@ -126,6 +126,9 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
   * `cacheTtlByStatus` `{ [key: string]: number }` optional
 
     * This option is a version of the `cacheTtl` feature which chooses a TTL based on the response’s status code. If the response to this request has a status code that matches, Cloudflare will cache for the instructed time and override cache instructives sent by the origin. For example: `{ "200-299": 86400, "404": 1, "500-599": 0 }`. The value can be any integer, including zero and negative integers. A value of `0` indicates that the cache asset expires immediately. Any negative value instructs Cloudflare not to cache at all. This option applies to `GET` and `HEAD` request methods only.
+  * `originRangeRequests` `string` optional
+
+    * Turns [Origin Range Requests](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#origin-range-requests) on or off for a single `fetch()` request. The possible values are `on` and `off`. If both `cf.originRangeRequests` and a Cache Rule set Origin Range Requests, `cf.originRangeRequests` takes precedence for this subrequest. On Enterprise plans, requests that use Origin Range Requests have a default [cacheable size limit](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits) of 200 GB. Cloudflare ignores `originRangeRequests` when you fetch a hostname on another Cloudflare zone.
   * `vary` `RequestInitCfPropertiesVary` optional
 
     * Controls how Cloudflare caches origin responses with a `Vary` header for a single `fetch()` request. If both `cf.vary` and [Cache Rules Vary](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#vary) apply, `cf.vary` takes precedence for this subrequest.
@@ -509,6 +512,54 @@ Using any other type of `ReadableStream` as the body of a request will result in
 
 * * *
 
+## Modify an incoming `Request`
+
+An incoming `Request` has immutable headers. Calling `request.headers.set()` or `request.headers.delete()` directly on it throws a `TypeError`.
+
+Choose how to construct the new request based on what you want to keep:
+
+  * **Keep the URL:** Use `new Request(request)` to create a request with mutable headers. The new request takes over the original body stream, if present.
+  * **Change the URL and keep the request's settings:** Use `new Request(url, request)` to copy the method, headers, redirect mode, `cache` mode, and `cf` properties. Both requests share the same body stream, if present.
+  * **Change the URL and choose what to forward:** Use a URL string and a plain `RequestInit` object. Set the options you want explicitly. The new request does not inherit `cf` or `cache` from the original.
+
+
+
+When you build a `RequestInit` object, use `new Headers(request.headers)` if you want to copy and edit the incoming headers. That copies HTTP cache headers such as `Cache-Control` too. Omit `body` for `GET` and `HEAD` requests.
+
+Construct the new request before reading the original body. This example forwards a request to your API origin and adds the original host as a header:
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(request) {
+    		const originalUrl = new URL(request.url);
+    		const targetUrl = new URL(originalUrl);
+    		targetUrl.hostname = "api.example.com";
+    
+    		const forwardedRequest = new Request(targetUrl.toString(), request);
+    		forwardedRequest.headers.set("X-Forwarded-Host", originalUrl.host);
+    		return fetch(forwardedRequest);
+    	},
+    };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(request): Promise<Response> {
+    		const originalUrl = new URL(request.url);
+    		const targetUrl = new URL(originalUrl);
+    		targetUrl.hostname = "api.example.com";
+    
+    		const forwardedRequest = new Request(targetUrl.toString(), request);
+    		forwardedRequest.headers.set("X-Forwarded-Host", originalUrl.host);
+    		return fetch(forwardedRequest);
+    	},
+    } satisfies ExportedHandler;
+
+* * *
+
 ## Differences
 
 The Workers implementation of the `Request` interface includes several extensions to the web standard `Request` API. These differences are intentional and provide additional functionality specific to the Workers runtime.
@@ -527,7 +578,7 @@ The `headers` property returns a Workers-specific [`Headers`](https://developers
 
 ### Immutability
 
-Incoming `Request` objects passed to the [`fetch()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) are immutable. To modify properties of an incoming request, you must create a new `Request` object.
+The [`fetch()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) receives an immutable `Request`. To change its properties or headers, create a new `Request`.
 
 ### Redirect handling
 

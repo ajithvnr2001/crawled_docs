@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/
 title: VPC Networks \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T08:38:23.884601+00:00
+fetched_at: 2026-12-23T08:30:50.504559+00:00
 ---
 
 # VPC Networks · Cloudflare Workers VPC
@@ -18,9 +18,9 @@ fetched_at: 2026-12-22T08:38:23.884601+00:00
 
 # VPC Networks
 
-Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRequired rolesBind to a Cloudflare TunnelBind to Cloudflare MeshEgress to the public Internet Use dedicated egress IPsSelect a virtual network TCP via connect()
+OverviewRequired rolesBind to a Cloudflare TunnelBind to Cloudflare MeshEgress to the public Internet Use dedicated egress IPsSelect a virtual network TCP via connect()LogsVPC Networks vs VPC ServicesNext steps
 
 VPC Networks allow your Workers to access any service in your private network without pre-registering individual hosts or ports. You can bind to a specific [Cloudflare Tunnel](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/) to reach any service behind that tunnel, or bind to [Cloudflare Mesh](https://developers.cloudflare.com/mesh/) to reach any Mesh node, client device, subnet route or hostname route announced through Cloudflare Tunnel or Mesh, or destination reachable through a [Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/) on-ramp (GRE, IPsec, or CNI).
 
@@ -53,7 +53,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-22",
+      	compatibilityDate: "2026-12-23",
       	env: {
       		MY_VPC: bindings.vpcNetwork({
       			tunnelId: "550e8400-e29b-41d4-a716-446655440000",
@@ -131,7 +131,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-22",
+      	compatibilityDate: "2026-12-23",
       	env: {
       		MY_VPC: bindings.vpcNetwork({
       			networkId: "cf1:network",
@@ -181,7 +181,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-22",
+      	compatibilityDate: "2026-12-23",
       	env: {
       		EGRESS: bindings.vpcNetwork({
       			networkId: "cf1:network",
@@ -235,7 +235,7 @@ When you route Worker egress through Gateway, note these behaviors:
   * Only calls made on the binding go through Gateway. A global `fetch()` does not.
   * The binding works in request handlers, Durable Object alarms, Queue consumers, and Cron Triggers, because it is part of the Worker version.
   * [Service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) between Workers stay inside Cloudflare. They never reach the public Internet and do not use an egress IP.
-  * `connect()` supports plaintext TCP only. Refer to TCP via `connect()`.
+  * `connect()` supports plaintext TCP and TLS. Refer to TCP via `connect()`.
 
 
 
@@ -268,7 +268,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-22",
+      	compatibilityDate: "2026-12-23",
       	env: {
       		PRODUCTION: bindings.vpcNetwork({
       			networkId: "cf1:vnet:<PRODUCTION_VNET_UUID>",
@@ -393,7 +393,7 @@ src/index.jsjs
     export default {
     	async fetch(_request, env) {
     		// Open a TCP connection to a private Redis instance
-    		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
+    		const socket = env.MY_VPC.connect("10.0.1.50:6379");
     
     		// Write a Redis PING command
     		const writer = socket.writable.getWriter();
@@ -410,7 +410,7 @@ src/index.tsts
     export default {
     	async fetch(_request: Request, env: Env): Promise<Response> {
     		// Open a TCP connection to a private Redis instance
-    		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
+    		const socket = env.MY_VPC.connect("10.0.1.50:6379");
     
     		// Write a Redis PING command
     		const writer = socket.writable.getWriter();
@@ -421,11 +421,57 @@ src/index.tsts
     	},
     } satisfies ExportedHandler<Env>;
 
-When a VPC Network cannot establish a TCP connection, `connect()` throws an exception.
+When a VPC Network cannot establish a TCP connection, `socket.opened` rejects.
 
-Note
+#### TLS
 
-`connect()` over VPC Networks currently supports plaintext TCP only. Workers VPC does not establish TLS for `connect()`, so destinations that require implicit TLS, such as SMTP on port 465, are not supported. To reach an HTTPS destination, use `fetch()` with an `https://` URL.
+To connect to a destination that requires TLS from the start, such as Redis, Valkey, or MQTT over TLS, or SMTP on port 465, pass `secureTransport: "on"`:
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(_request, env) {
+    		const socket = env.MY_VPC.connect("redis.internal.example:6380", {
+    			secureTransport: "on",
+    		});
+    
+    		// Resolves after the TLS handshake with the destination succeeds
+    		await socket.opened;
+    
+    		const writer = socket.writable.getWriter();
+    		await writer.write(new TextEncoder().encode("PING\r\n"));
+    		await writer.close();
+    
+    		return new Response(socket.readable);
+    	},
+    };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(_request: Request, env: Env): Promise<Response> {
+    		const socket = env.MY_VPC.connect("redis.internal.example:6380", {
+    			secureTransport: "on",
+    		});
+    
+    		// Resolves after the TLS handshake with the destination succeeds
+    		await socket.opened;
+    
+    		const writer = socket.writable.getWriter();
+    		await writer.write(new TextEncoder().encode("PING\r\n"));
+    		await writer.close();
+    
+    		return new Response(socket.readable);
+    	},
+    } satisfies ExportedHandler<Env>;
+
+Workers VPC establishes TLS with the destination before `socket.opened` resolves. Data you write before then is held and sent only after the handshake succeeds. If the handshake fails, `socket.opened` rejects, and Workers VPC does not fall back to plaintext.
+
+VPC Networks verify the destination's certificate against publicly trusted CAs, using the hostname you pass to `connect()` for Server Name Indication (SNI) and hostname verification. You cannot configure a custom CA or client certificate on a VPC Network binding. For a destination with a certificate issued by a private CA, or one that requires a client certificate (mTLS), create a [VPC Service](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#connect-to-tcp-services-with-connect) with [custom CA and client certificates](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#custom-ca-and-client-certificates).
+
+Opportunistic TLS (`secureTransport: "starttls"` with `socket.startTls()`) is not supported. For HTTPS destinations, use `fetch()` with an `https://` URL.
 
 ## Logs
 
@@ -452,7 +498,8 @@ Feature | VPC Networks | VPC Services
 ---|---|---  
 Scope | Cloudflare Tunnel or routes in a virtual network | Specific host + port  
 Configuration | `tunnelId` / `tunnel_id`, `cf1:network`, or `cf1:vnet:<UUID>` | `id` / `service_id`  
-Protocols | HTTP (`fetch()`) and TCP (`connect()`) | HTTP (`fetch()`) or TCP (via [Hyperdrive](https://developers.cloudflare.com/hyperdrive/))  
+Protocols | HTTP (`fetch()`) and TCP (`connect()`) | HTTP (`fetch()`) or TCP (`connect()` or [Hyperdrive](https://developers.cloudflare.com/hyperdrive/))  
+TLS for `connect()` | Publicly trusted certificates | Publicly trusted, Origin CA, or your own CA, with optional mTLS  
 Service registration | Not required | Required for each target  
 Use when | Dynamic discovery or access to routes in a virtual network | Fixed, cataloged services  
   

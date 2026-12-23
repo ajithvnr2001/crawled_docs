@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/
 title: Opportunistic Encryption \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:38.733011+00:00
+fetched_at: 2026-12-23T08:30:52.168456+00:00
 ---
 
 # Opportunistic Encryption · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:38.733011+00:00
 
 # Opportunistic Encryption
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityEnable Opportunistic Encryption
 
@@ -56,7 +56,11 @@ Note
 
 To use this feature on specific hostnames - instead of across your entire zone - use a [configuration rule](https://developers.cloudflare.com/rules/configuration-rules/).
 
-[PreviousAlways Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/)[NextOverview](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/)
+Note
+
+If you use a configuration rule to turn on Opportunistic Encryption for only some paths, the rule must also match `/.well-known/http-opportunistic`. Refer to [Configuration Rules settings](https://developers.cloudflare.com/rules/configuration-rules/settings/#opportunistic-encryption) for details.
+
+[PreviousOCSP stapling](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/ocsp-stapling/)[NextOverview](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/)
 
 Was this helpful?
 

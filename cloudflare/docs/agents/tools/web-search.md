@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/tools/web-search/
 title: Web search \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:31.453008+00:00
+fetched_at: 2026-12-23T08:30:51.335775+00:00
 ---
 
 # Web search · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:31.453008+00:00
 
 # Web search
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to use itWhy use the toolAdd the tool to your harness Pi Durable AI SDK TanStack AI Other harnessesRead search resultsControl searchesSearch without a modelHandle errorsRelated resources
 
@@ -118,6 +118,8 @@ In [Pi's code mode](https://developers.cloudflare.com/agents/tools/browser/#use-
     { query, items: [{ title, url, description?, lastModifiedDate? }] }
 
 Descriptions are trimmed as they are for the model. A failed search rejects with the model's text. To search, then read the results in the same script, refer to [Web fetch](https://developers.cloudflare.com/agents/tools/web-fetch/#pi-durable).
+
+From Agents SDK v0.38.0, the script's result also records each call's `{ query }` as its `subject`. To read it, refer to [Read what a code mode script called](https://developers.cloudflare.com/agents/harnesses/pi/extensions/#read-what-a-code-mode-script-called).
 
 ### AI SDK
 

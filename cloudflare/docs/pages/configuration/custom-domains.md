@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/custom-domains/
 title: Custom domains \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:48.443989+00:00
+fetched_at: 2026-12-23T08:30:49.270294+00:00
 ---
 
 # Custom domains · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:48.443989+00:00
 
 # Custom domains
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd a custom domain Add a custom apex domain Add a custom subdomain Add a custom domain using the APIDelete a custom domainDisable access to *.pages.dev subdomainZone settingsCachingKnown issues CAA records Change DNS entry away from Pages and then back againRelevant resources
 
@@ -126,7 +126,7 @@ Some settings are managed separately from your zone:
 
 Setting | Pages behavior  
 ---|---  
-Minimum Transport Layer Security (TLS) version and cipher suites | Pages manages these settings for the custom hostname. Your zone's [minimum TLS version](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls/#availability) and [cipher suites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/#limitations) settings do not apply. You cannot customize these settings for Pages hostnames.  
+Minimum Transport Layer Security (TLS) version and cipher suites | Pages manages the [minimum TLS version](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls/#availability) and [cipher suites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/#limitations) for custom domains. You cannot override these settings through your zone. To use your zone's settings, [migrate your site from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/) and configure a [Workers Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#add-a-custom-domain).  
 Browser Integrity Check | Pages can block a request even when you turn off or skip Browser Integrity Check in your zone. Refer to [Browser Integrity Check on Pages](https://developers.cloudflare.com/pages/platform/known-issues/#browser-integrity-check-on-pages).  
 Early Hints | Pages enables Early Hints independently of your zone's setting. Refer to [Early Hints](https://developers.cloudflare.com/pages/configuration/early-hints/#disable-early-hints-on-pages).  
   

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ruleset-engine/rules-language/functions/
 title: Functions reference \u00b7 Cloudflare Ruleset Engine docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:35.855735+00:00
+fetched_at: 2026-12-23T08:30:51.952269+00:00
 ---
 
 # Functions reference · Cloudflare Ruleset Engine docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-28T09:57:35.855735+00:00
 
 # Functions
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewTransformation functions any all encode_base64 cidr cidr6 coalesce concat decode_base64 encode_hex ends_with format_date hash_in_range hmac_md5 hmac_sha1 hmac_sha256 hmac_sha512 join has_key has_value is_jwt_present is_jwt_valid len lookup_json_integer lookup_json_string lower md5 regex_replace remove_bytes remove_query_args sha1 sha256 sha512 sign_sigv4_hmac_sha256 split starts_with substring to_string trim trim_end trim_start upper url_decode uuidv4 wildcard_replaceCloudflare Network Firewall Functions bit_sliceHMAC validation Overview Usage MessageMACHMAC validation examples MessageMAC in a single field Concatenated MessageMAC argument
+OverviewTransformation functions any all encode_base64 cidr cidr6 coalesce concat decode_base64 encode_hex ends_with format_date hash_in_range hmac_md5 hmac_sha1 hmac_sha256 hmac_sha512 join has_key has_value is_jwt_present is_jwt_valid len lookup_json_integer lookup_json_string lower md5 regex_replace remove_bytes remove_query_args sha1 sha256 sha512 sign_sigv4_hmac_sha256 split starts_with strip_prefix strip_suffix substring to_string trim trim_end trim_start upper url_decode uuidv4 wildcard_replaceCloudflare Network Firewall Functions bit_sliceHMAC validation Overview Usage MessageMACHMAC validation examples MessageMAC in a single field Concatenated MessageMAC argument
 
 The Cloudflare Rules language provides functions for manipulating and validating values in an expression:
 
@@ -753,6 +753,46 @@ The `split()` function is only available in [response header transform rules](ht
 Returns `true` when the source starts with a given substring. Returns `false` otherwise. The source cannot be a literal value (like `"foo"`).
 
 For example, if `http.request.uri.path` is `"/blog/first-post"`, then `starts_with(http.request.uri.path, "/blog")` will return `true`.
+
+### `strip_prefix`
+
+`strip_prefix(source `String | Bytes`, prefix `String`)`: `String | Bytes`
+
+Removes `prefix` from the start of `source` once. If `source` does not start with `prefix`, the function returns `source` unchanged.
+
+The `source` must be a field or a function result. It cannot be a literal value. The `prefix` argument must be a non-empty constant string.
+
+The function matches bytes exactly and is case-sensitive.
+
+If `source` is nil, the function returns nil. For details, refer to [Missing values](https://developers.cloudflare.com/ruleset-engine/rules-language/values/#missing-values).
+
+All HTTP products support this function on all plans.
+
+For example, if `http.request.uri.path` is `"/api/v1/users"`, this expression returns `"/v1/users"`:
+    
+    
+    strip_prefix(http.request.uri.path, "/api")
+
+The function removes the prefix only once. If `http.request.uri.path` is `"/api/api/users"`, the same expression returns `"/api/users"`.
+
+### `strip_suffix`
+
+`strip_suffix(source `String | Bytes`, suffix `String`)`: `String | Bytes`
+
+Removes `suffix` from the end of `source` once. If `source` does not end with `suffix`, the function returns `source` unchanged.
+
+The `source` must be a field or a function result. It cannot be a literal value. The `suffix` argument must be a non-empty constant string.
+
+The function matches bytes exactly and is case-sensitive.
+
+If `source` is nil, the function returns nil. For details, refer to [Missing values](https://developers.cloudflare.com/ruleset-engine/rules-language/values/#missing-values).
+
+All HTTP products support this function on all plans.
+
+For example, if `http.host` is `"shop.example.com"`, this expression returns `"shop"`:
+    
+    
+    strip_suffix(http.host, ".example.com")
 
 ### `substring`
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/how-to/cache-rules/settings/
 title: Cache Rules settings \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:34.000009+00:00
+fetched_at: 2026-12-23T08:30:50.590840+00:00
 ---
 
 # Cache Rules settings · Cloudflare Cache (CDN) docs
@@ -22,7 +22,7 @@ Cache configuration
 
 # Available settings
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFieldsOperatorsCache eligibility Bypass cache Eligible for cache settings
 
@@ -397,7 +397,7 @@ Refer to [Create a cache rule via API](https://developers.cloudflare.com/cache/h
 
 Origin Range Requests let Cloudflare fetch large files from your origin in cache-aligned byte ranges. Cloudflare may expand a client range and issue several single-range origin requests. Your origin may receive ranges that differ from the client's `Range` header.
 
-This setting does not make a request or response cacheable. Cloudflare can use origin range fetching for an eligible `GET` even if the response is not stored. File-size limits apply to the complete object, not the requested range. [Cache Reserve](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/#limits) does not support Origin Range Requests.
+This setting does not make a request or response cacheable. Cloudflare can use origin range fetching for an eligible `GET` even if the response is not stored. File-size limits apply to the complete object, not the requested range. On Enterprise plans, requests that use Origin Range Requests have a default [cacheable size limit](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits) of 200 GB instead of 5 GB. [Cache Reserve](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/#limits) does not support Origin Range Requests.
 
 Cloudflare asks the origin for unencoded content. Origins should return compatible range responses throughout the request. If an origin ignores `Range` and returns `200 OK`, Cloudflare can use the response but must download the complete file. For all origin and client response requirements, refer to [Range request behavior](https://developers.cloudflare.com/cache/reference/range-requests/).
 

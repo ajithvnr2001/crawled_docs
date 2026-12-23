@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
 title: Default Cache Behavior \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:41.598712+00:00
+fetched_at: 2026-12-23T08:30:50.409939+00:00
 ---
 
 # Default Cache Behavior · Cloudflare Cache (CDN) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:41.598712+00:00
 
 # Default cache behavior
 
-Last updated Sep 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewClient-side range requestsRequest collapsingDefault cached file extensionsEdge TTLCustomization options and limits Upload limits Cacheable size limitsWhen does Cloudflare cache successfully?
 
@@ -75,7 +75,7 @@ To cache additional content, refer to [Cache Rules](https://developers.cloudflar
 
 ## Edge TTL
 
-By default, Cloudflare caches certain HTTP response codes with the following Edge Cache TTL when a `cache-control` directive or `expires` response header are not present.
+By default, Cloudflare caches certain HTTP response codes with the following [Edge Cache TTL](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/#edge-cache-ttl) when a `cache-control` directive or `expires` response header are not present.
 
 HTTP status code | Default TTL  
 ---|---  
@@ -118,9 +118,14 @@ If you require a larger upload, you can group requests into smaller chunks, uplo
 Cloudflare cacheable file limits:
 
   * Free, Pro and Business customers have a limit of 512 MB.
-  * For Enterprise customers the default maximum cacheable file size is 5 GB. Contact your account team or [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to request a limit increase.
+  * For Enterprise customers, the default limit is 5 GB.
+  * For Enterprise customers, requests that use [Origin Range Requests](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#origin-range-requests) have a default limit of 200 GB.
 
 
+
+To cache files larger than 5 GB on an Enterprise plan, create a [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/) for those files. The rule must make the files eligible for cache and turn on Origin Range Requests. Files that do not use Origin Range Requests keep the 5 GB limit.
+
+If Cloudflare set a custom limit for your zone, that limit applies to all requests, including requests that use Origin Range Requests. If the custom limit is lower than 200 GB, you can use the default limits instead. Turn on Origin Range Requests for all files larger than 5 GB, because files without it return to the 5 GB limit. Then contact your account team or [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to remove the custom limit.
 
 ## When does Cloudflare cache successfully?
 

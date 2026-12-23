@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/pi/
 title: Pi \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:59.905646+00:00
+fetched_at: 2026-12-23T08:30:51.505688+00:00
 ---
 
 # Pi · Cloudflare Agents docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-18T07:53:59.905646+00:00
 
 # Pi
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow it worksInstallCreate the agentOptionsAdd tools and a system promptSend prompts Label input the user did not type Inputs queued behind a failed runWork with sessions Seed a session with an existing historyWatch sessions from clientsTools that wait Wait for a subagentTrace runs Identity Tracing optionsRecovery Tasks that keep crashingLimitationsRelated resources
+OverviewHow it worksInstallCreate the agentOptionsAdd tools and a system promptSend prompts Abort a session Label input the user did not type Inputs queued behind a failed runWork with sessions Seed a session with an existing historyWatch sessions from clientsTools that wait Wait for a subagentTrace runs Identity Tracing optionsRecovery Tasks that keep crashingLimitationsRelated resources
 
 [Pi ↗︎](https://pi.dev/) is a minimal, extensible agent harness. The Agents SDK provides first-class support for building agents using the Pi harness, and this page shows how to run [Pi Durable ↗︎](https://earendil.com/posts/pi-durable/) in a Cloudflare Durable Object with `PiHarness` from the Agents SDK.
 
@@ -61,9 +61,11 @@ npmyarnpnpmbun
     
     bun add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord
 
-The Pi packages are optional peer dependencies of `agents`, at `~1.8.0`. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports one Pi minor version. Install the versions your package manager resolves for `agents`.
+The Pi packages are optional peer dependencies of `agents`, at `~1.11.0`. Install all of them at the same version. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports at most two Pi minor versions. Install the versions your package manager resolves for `agents`.
 
-Agents SDK 0.35 uses Pi 1.8. After you upgrade, you cannot go back to an earlier Pi. The first time a Durable Object starts on Pi 1.8, Pi changes the format of the session data it stores in that object. Pi 1.6 and Pi 1.7 cannot open the new format. If you then deploy an Agents SDK version that uses an earlier Pi, those objects fail to start. To fix a bad deploy, deploy a fix on Agents SDK 0.35.0 or later instead of rolling back.
+Agents SDK 0.38 uses Pi 1.11. It does not support Pi 1.10 or earlier.
+
+Do not roll back to an earlier version after you upgrade, because an earlier Pi cannot always read what a later Pi stored. Fix a bad deploy by deploying a fix on your current version.
 
 The `agents/models/pi-ai` entry point supports AI Gateway and Workers AI models, so you can get started with Cloudflare models right away or use your existing Pi AI provider. The examples on this page use Workers AI through the `AI` binding and the [Pi AI model provider](https://developers.cloudflare.com/agents/models/pi-ai/). Add the binding and a SQLite-backed Durable Object to your Wrangler configuration:
     
@@ -73,7 +75,7 @@ The `agents/models/pi-ai` entry point supports AI Gateway and Workers AI models,
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-18",
+    	"compatibility_date": "2026-12-23",
     	"compatibility_flags": ["nodejs_compat"],
     	"ai": {
     		"binding": "AI",
@@ -89,7 +91,7 @@ The `agents/models/pi-ai` entry point supports AI Gateway and Workers AI models,
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-18"
+    compatibility_date = "2026-12-23"
     compatibility_flags = [ "nodejs_compat" ]
     
     [ai]
@@ -260,9 +262,37 @@ An `operationId` makes a submission idempotent. Submitting the same id again ret
 
 A submission made while the session is running is queued and answered after the current run, as its own run. Set `whenBusy: "steer"`, or call `session.steer()`, to join the running work after its current tool round instead. Set `whenIdle: "reject"` so an idle session refuses the input with Pi's `ConversationIdle` instead of starting a run. With `whenBusy: "steer"` as well, the input joins the running work or is refused, without racing the end of the run.
 
-Aborting a session withdraws the inputs queued in it. Set `onAbort: "keep"` on input that its sender cannot send again, such as another agent's message, and the input stays queued through an abort instead. The next input, `continue()`, or `reset()` runs it first. A kept steer waits for the next input or `continue()`. `abort(operationId)` still withdraws it.
-
 `harness.pending()` lists submissions Pi has not finished, with their status: `queued` or `running`.
+
+### Abort a session
+
+`session.abort()` stops the running work, withdraws the inputs queued in the session, and resolves once the session is idle. `harness.abort({ session })` does the same.
+
+Set `onAbort: "keep"` on input that its sender cannot send again, such as another agent's message, and the input stays queued through an abort instead. The next input, `continue()`, or `reset()` runs it first. A kept steer waits for the next input or `continue()`. `abort(operationId)` still withdraws it.
+
+From Agents SDK v0.38.0, an abort with no operation id resolves to `{ withdrawn }` instead of `true`. `withdrawn` lists the queued inputs that the abort withdrew. Use it to give messages back to their senders, for example by putting the text back in the message box, or to submit them again:
+    
+    
+    const { withdrawn } = await this.harness.session().abort();
+    
+    for (const { operationId, input } of withdrawn) {
+    	// returnToSender() is your code.
+    	await returnToSender(operationId, input);
+    }
+
+Each item in `withdrawn` has these fields:
+
+Field | Description  
+---|---  
+`session` | The session the input was queued on: the aborted session, or a subagent session that its run owned.  
+`operationId` | Its operation, which settles `unanswered` with reason `aborted`. Absent when a tool submitted the input without an id.  
+`input` | What the sender submitted, as Pi's `UserInput`.  
+`whenBusy` | `"followUp"` or `"steer"`.  
+`entry` | The input's own entry kind and data. Absent for plain user input.  
+  
+Items from one session are in the order they were submitted. Inputs with `onAbort: "keep"` are not listed. Pi decides the list in the same commit that stops the run, so it includes a message submitted while the abort was on its way.
+
+`abort(operationId)` still resolves to a boolean, which is `false` if the operation had already settled. If the operation had already joined the running work, Pi aborts the whole run. The call resolves to `true` and does not list the other inputs that the abort withdrew.
 
 ### Label input the user did not type
 
@@ -339,7 +369,7 @@ Method | Description
 `prompt(input, options)` | Submit and wait for the answer and the updated transcript.  
 `steer(input)` | Submit with `whenBusy: "steer"`.  
 `wait(operationId, signal)` | Wait for an operation. Aborting `signal` stops the wait, not the work.  
-`abort(operationId)` | Withdraw a queued operation, or abort the run it joined. With no id, abort everything in the session and withdraw its queued inputs, apart from those submitted with `onAbort: "keep"`.  
+`abort(operationId)` | Withdraw a queued operation, or abort the run it joined. With no id, abort the session and return the inputs it withdrew. Refer to Abort a session.  
 `pending()` | Operations Pi has not settled yet: `queued` or `running`.  
 `reset(handoff)` | Start a new context, optionally from a handoff note. Inputs kept behind a failed run or an abort start a run in it.  
 `setModel(model)` | Change this session's model to a Pi AI `Model`, such as `ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")`.  
@@ -633,7 +663,7 @@ cloudflare.config.tsts
       	name: "pi-agent",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-18",
+      	compatibilityDate: "2026-12-23",
       	env: {
       		OTLP: bindings.otlp(),
       	},

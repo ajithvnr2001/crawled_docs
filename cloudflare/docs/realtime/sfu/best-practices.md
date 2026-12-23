@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/best-practices/
 title: Best practices \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.769990+00:00
+fetched_at: 2026-12-23T08:30:52.095439+00:00
 ---
 
 # Best practices · Cloudflare Realtime docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-14T08:45:55.769990+00:00
 
 # Best practices
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewKeep credentials on the backendAuthorize resource operationsCoordinate negotiationDefine recovery explicitlyClose unused resourcesApply application limitsLearn with an example
+OverviewKeep credentials on the backendAuthorize resource operationsCoordinate negotiationDefine recovery explicitly Maintain ICE consent freshnessClose unused resourcesApply application limitsLearn with an example
 
 Your application owns identity, state, and lifecycle around the SFU's media transport. Preserve these boundaries when adapting an example.
 
@@ -50,6 +50,14 @@ Make reconnect visible to the user, bound retries, and provide a recovery action
 
 For WebSocket adapters, implement recreation after terminal closure and respect the different ingest and stream reconnect behavior.
 
+### Maintain ICE consent freshness
+
+For native and server-side WebRTC clients, verify that your library performs [Interactive Connectivity Establishment (ICE) consent checks ↗︎](https://datatracker.ietf.org/doc/html/rfc7675#section-5.1) even while media flows. These checks help the SFU recognize your session after a routing change.
+
+Inspect a packet capture for the selected ICE candidate pair. Look for periodic Session Traversal Utilities for NAT (STUN) Binding Requests to the SFU and matching responses.
+
+If your library sends these requests only when idle, upgrade to a version that also checks active connections.
+
 ## Close unused resources
 
 Remove unavailable or unauthorized publications from discovery. To stop forwarding on a live session, close the affected tracks or DataChannels and check [individual close results](https://developers.cloudflare.com/realtime/sfu/observability/error-codes/#interpret-close-results).
@@ -66,7 +74,7 @@ Use [observability](https://developers.cloudflare.com/realtime/sfu/observability
 
 The [video-room production guide ↗︎](https://github.com/cloudflare/realtime-examples/blob/main/video-room/PRODUCTION.md) explains identity and room authorization. The [cloud-gaming architecture ↗︎](https://github.com/cloudflare/realtime-examples/blob/main/cloud-gaming/ARCHITECTURE.md) shows controller generations and input release. [Pocket Radio's architecture ↗︎](https://github.com/cloudflare/realtime-examples/blob/main/esp32-radio/ARCHITECTURE.md) explains device credentials, listener membership, and controller leases.
 
-[PreviousError codes](https://developers.cloudflare.com/realtime/sfu/observability/error-codes/)[NextOverview](https://developers.cloudflare.com/realtime/sfu/platform/)
+[PreviousSIP dial-in](https://developers.cloudflare.com/realtime/sfu/observability/sip/)[NextOverview](https://developers.cloudflare.com/realtime/sfu/platform/)
 
 Was this helpful?
 

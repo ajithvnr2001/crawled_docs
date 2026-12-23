@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/troubleshooting/investigating-uncached-responses/
 title: Investigate uncached responses \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:24.966320+00:00
+fetched_at: 2026-12-23T08:30:49.892680+00:00
 ---
 
 # Investigate uncached responses · Cloudflare Cache (CDN) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-31T08:10:24.966320+00:00
 
 # Investigate uncached responses
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startDYNAMIC — request not eligible for cacheBYPASS — origin response is not cacheableRepeated MISS — cacheable but not in cache Cache key variance Eviction and low-traffic assetsConfirm the response reaches cacheRelated resourcesRelated resources
 
@@ -57,7 +57,7 @@ Once the request is eligible, subsequent responses reflect the response-time dec
 
 The request was eligible for cache, but the origin response or configuration prevented Cloudflare from storing it. Common causes:
 
-  * **The response exceeds the[cacheable size limit](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits) for your plan.** Split the object into smaller assets, or move to a plan with a higher limit. [R2](https://developers.cloudflare.com/r2/) is an origin storage alternative — it does not raise the CDN cacheable size limit.
+  * **The response exceeds the[cacheable size limit](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits) for your plan.** Split the object into smaller assets, or move to a plan with a higher limit. On an Enterprise plan, turn on [Origin Range Requests](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#origin-range-requests) for the file. Requests that use it have a 200 GB limit, unless your zone has a custom limit. [R2](https://developers.cloudflare.com/r2/) is an origin storage alternative — it does not raise the CDN cacheable size limit.
 
   * **The origin returned`no-store` or bare `private` in a `Cloudflare-CDN-Cache-Control` or `CDN-Cache-Control` header.** Cloudflare evaluates these headers ahead of `Cache-Control`, in the precedence `Cloudflare-CDN-Cache-Control` > `CDN-Cache-Control` > `Cache-Control`. An origin returning `Cache-Control: public, max-age=3600` together with `CDN-Cache-Control: no-store` produces `BYPASS`. Cloudflare does not forward `Cloudflare-CDN-Cache-Control` to the client, so it is not visible in the response — if you see `BYPASS` without a `CDN-Cache-Control` header, check what the origin actually sent, or have the origin drop the header and retest. A [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/) with an [Edge Cache TTL](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#edge-ttl) setting that ignores origin cache-control overrides both directives. Refer to [CDN-Cache-Control](https://developers.cloudflare.com/cache/concepts/cdn-cache-control/) for the precedence rules.
 

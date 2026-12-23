@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/observability/data-studio/
 title: Data Studio \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:09.286674+00:00
+fetched_at: 2026-12-23T08:30:49.164236+00:00
 ---
 
 # Data Studio · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:09.286674+00:00
 
 # Data Studio
 
-Last updated Sep 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/durable-objects/observability/data-studio/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView Data StudioAudit logging
 
@@ -48,6 +48,7 @@ You need at least `Editor` access to the Worker that implements the Durable Obje
 
   * Queries executed by Data Studio send requests to your remote, deployed objects and incur [usage billing](https://developers.cloudflare.com/durable-objects/platform/pricing/) for requests, duration, rows read, and rows written. You should use Data Studio as you would handle your production, running objects.
   * In the **Query** tab when running all statements, each SQL statement is sent as a separate Durable Object request.
+  * To inspect a SQLite-backed Durable Object's database locally without waking the object or sending live requests to it, refer to [Export SQLite database](https://developers.cloudflare.com/durable-objects/observability/export-database/).
 
 
 
@@ -59,7 +60,7 @@ All queries issued by the Data Studio are logged with [audit logging v1](https:/
 
 
 
-[PreviousMetrics and analytics](https://developers.cloudflare.com/durable-objects/observability/metrics-and-analytics/)[NextBuild a counter](https://developers.cloudflare.com/durable-objects/examples/build-a-counter/)
+[PreviousMetrics and analytics](https://developers.cloudflare.com/durable-objects/observability/metrics-and-analytics/)[NextExport a SQLite database for debugging](https://developers.cloudflare.com/durable-objects/observability/export-database/)
 
 Was this helpful?
 

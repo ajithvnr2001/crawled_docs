@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/configuration/pi-ai/
 title: Pi AI \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:38.323307+00:00
+fetched_at: 2026-12-23T08:30:50.845405+00:00
 ---
 
 # Pi AI · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:38.323307+00:00
 
 # Pi AI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupGenerate textStream textSet model detailsGenerate imagesUse AI GatewayRelated resources
 
@@ -26,7 +26,7 @@ To use Workers AI with [Pi AI ↗︎](https://github.com/earendil-works/pi/tree/
 
 ## Setup
 
-Install the Agents SDK and Pi AI. `createAI` needs `@earendil-works/pi-ai@~1.8.0`:
+Install the Agents SDK and Pi AI. `createAI` needs `@earendil-works/pi-ai@~1.11.0`:
 
 npmyarnpnpmbun
     
@@ -59,7 +59,7 @@ cloudflare.config.tsts
     	name: "my-worker",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-09",
+    	compatibilityDate: "2026-12-23",
     	env: {
     		AI: bindings.ai({ dev: { remote: true } }),
     	},

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/limits/
 title: Limits \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T08:38:16.288632+00:00
+fetched_at: 2026-12-23T08:30:49.795321+00:00
 ---
 
 # Limits · Cloudflare Workers docs
@@ -82,7 +82,7 @@ Enterprise customers can adjust the maximum request body size up to 5 GB themsel
 
 Cloudflare limits each HTTP request body sent to an external service by a [Durable Object](https://developers.cloudflare.com/durable-objects/platform/limits/#outbound-http-request-body-size) or through a [Container outbound handler](https://developers.cloudflare.com/containers/platform/limits/#outbound-http-request-body-size) to **100 MiB by default**. Increasing **Maximum Upload Size** for your domain does not increase this limit. Refer to the product limits for upload guidance and how to request an increase.
 
-Cloudflare does not enforce response body size limits. [CDN cache limits](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) apply: 512 MB for Free, Pro, and Business plans, and 5 GB for Enterprise.
+Cloudflare does not enforce response body size limits. [CDN cache limits](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) apply: 512 MB for Free, Pro, and Business plans, and 5 GB for Enterprise. On Enterprise, requests that use [Origin Range Requests](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#origin-range-requests) have a default limit of 200 GB. To turn on Origin Range Requests for a `fetch()` request, set [`cf.originRangeRequests`](https://developers.cloudflare.com/workers/runtime-apis/request/#the-cf-property-requestinitcfproperties) to `"on"` or use a Cache Rule.
 
 * * *
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/connect-to-cloudflare-mesh/
 title: Connect Workers to Cloudflare Mesh \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T08:38:23.746704+00:00
+fetched_at: 2026-12-23T08:30:50.079873+00:00
 ---
 
 # Connect Workers to Cloudflare Mesh · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-22T08:38:23.746704+00:00
 
 # Connect Workers to Cloudflare Mesh
 
-Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Configure your Worker2\. Implement the Worker TCP connections3\. Deploy and testNext steps
 
@@ -53,7 +53,7 @@ cloudflare.config.tsts
     	name: "mesh-gateway",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-22",
+    	compatibilityDate: "2026-12-23",
     	env: {
     		MESH: bindings.vpcNetwork({
     			networkId: "cf1:network",
@@ -72,7 +72,7 @@ Wrangler
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-22",
+    	"compatibility_date": "2026-12-23",
     	"vpc_networks": [
     		{
     			"binding": "MESH",
@@ -88,7 +88,7 @@ Wrangler
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-22"
+    compatibility_date = "2026-12-23"
     
     [[vpc_networks]]
     binding = "MESH"
@@ -140,7 +140,10 @@ index.jsjs
     export default {
     	async fetch(request, env, ctx) {
     		try {
-    			const socket = await env.MESH.connect(`${REDIS_IP}:${REDIS_PORT}`);
+    			const socket = env.MESH.connect(`${REDIS_IP}:${REDIS_PORT}`);
+    
+    			// Rejects if the VPC Network cannot connect to the target
+    			await socket.opened;
     
     			const writer = socket.writable.getWriter();
     			await writer.write(new TextEncoder().encode("PING\r\n"));
@@ -148,7 +151,7 @@ index.jsjs
     
     			return new Response(socket.readable);
     		} catch (error) {
-    			// connect() throws if the VPC Network cannot connect to the target
+    			// The VPC Network could not connect to the target
     			return new Response("Service unavailable", { status: 503 });
     		}
     	},

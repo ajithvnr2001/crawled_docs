@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/angular/
 title: Angular \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:27.740625+00:00
+fetched_at: 2026-12-23T08:30:52.284500+00:00
 ---
 
 # Angular · Cloudflare Workers docs
@@ -22,98 +22,56 @@ Framework guidesWeb applications
 
 # Angular
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/angular/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Set up a new project2\. Develop locally3\. Deploy your ProjectStatic assets
+Overview1\. Set up a new project2\. Develop locally3\. Build and deploy your projectStatic assets
 
-In this guide, you will create a new [Angular ↗︎](https://angular.dev/) application and deploy to Cloudflare Workers (with the new [Workers Assets](https://developers.cloudflare.com/workers/static-assets/)).
-
-Automatic configuration
-
-Run `wrangler deploy` in a project without a Wrangler configuration file and Wrangler will automatically detect Angular, generate the necessary configuration, and deploy your project.
-
-npmyarnpnpm
-    
-    
-    npx wrangler deploy
-    
-    
-    yarn wrangler deploy
-    
-    
-    pnpm wrangler deploy
-
-Learn more about [automatic project configuration](https://developers.cloudflare.com/workers/framework-guides/automatic-configuration/).
-
-AngularDetected
-
-Generated configuration
-
-wrangler.jsonc
-
-assets:directory: dist/browser
-
-wrangler.jsonc
-
-observability:enabled: true
-
-WorkersDeployed
-
-Wrangler handles configuration automatically
+This guide shows you how to build an [Angular ↗︎](https://angular.dev/) single-page application and deploy it to Cloudflare Workers as [static assets](https://developers.cloudflare.com/workers/static-assets/) with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/).
 
 ## 1\. Set up a new project
 
-Use the [`create-cloudflare` ↗︎](https://www.npmjs.com/package/create-cloudflare) CLI (C3) to set up a new project. C3 will create a new project directory, initiate Angular's official setup tool, and provide the option to deploy instantly.
-
-To use `create-cloudflare` to create a new Angular project with Workers Assets, run the following command:
+[Install `cf`](https://developers.cloudflare.com/cf/get-started/), then use the Angular CLI to create a project without server-side rendering (SSR):
 
 npmyarnpnpm
     
     
-    npm create cloudflare@latest -- my-angular-app --framework=angular
+    npx @angular/cli@latest new my-angular-app --no-ssr
     
     
-    yarn create cloudflare my-angular-app --framework=angular
+    yarn dlx @angular/cli@latest new my-angular-app --no-ssr
     
     
-    pnpm create cloudflare@latest my-angular-app --framework=angular
+    pnpx @angular/cli@latest new my-angular-app --no-ssr
 
-After setting up your project, change your directory by running the following command:
+Change to the project directory and configure it for Workers:
     
     
     cd my-angular-app
+    cf init .
+
+Review and confirm the detected settings. `cf` reads the browser output directory from `angular.json` and creates `cloudflare.config.ts` with [single-page application routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/) enabled. It leaves `angular.json` unchanged.
+
+For an existing project, run `cf init .` from the workspace root. Automatic setup supports a single client-rendered Angular application with a root `index.html` and no localized builds. For server-rendered applications, use [Wrangler](https://developers.cloudflare.com/workers/wrangler/) instead.
 
 ## 2\. Develop locally
 
-After you have created your project, run the following command in the project directory to start a local server. This will allow you to preview your project locally during development.
+Start the Angular development server (`ng serve`) through `cf`:
+    
+    
+    cf dev
 
-npmyarnpnpm
-    
-    
-    npm run start
-    
-    
-    yarn run start
-    
-    
-    pnpm run start
+Open the local URL printed in your terminal. Stop the server with **Ctrl+C** before building the application.
 
-## 3\. Deploy your Project
+## 3\. Build and deploy your project
 
-Your project can be deployed to a `*.workers.dev` subdomain or a [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), from your own machine or from any CI/CD system, including [Cloudflare's own](https://developers.cloudflare.com/workers/ci-cd/builds/).
+Run the following command to build and deploy your application:
+    
+    
+    cf deploy
 
-The following command will build and deploy your project. If you're using CI, ensure you update your ["deploy command"](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#build-settings) configuration appropriately.
+`cf deploy` runs `ng build` and uploads only the browser assets (`dist/my-angular-app/browser` in this example). To build without deploying, run `cf build`.
 
-npmyarnpnpm
-    
-    
-    npm run deploy
-    
-    
-    yarn run deploy
-    
-    
-    pnpm run deploy
+Follow the prompts to sign in if needed, then open the `workers.dev` URL that `cf` prints.
 
 * * *
 

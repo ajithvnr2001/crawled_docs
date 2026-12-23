@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/query-d1/
 title: Query a database \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:58.683800+00:00
+fetched_at: 2026-12-23T08:30:51.722315+00:00
 ---
 
 # Query a database · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:58.683800+00:00
 
 # Query a database
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse SQL to query D1 Use foreign key relationships Query JSONQuery D1 with Workers Binding APIQuery D1 with REST APIQuery D1 with CLI commandsConditional atomic updates (UPDATE ... WHERE ... RETURNING)
 
@@ -27,7 +27,7 @@ D1 is compatible with most SQLite's SQL convention since it leverages SQLite's q
 There are a number of ways you can interact with a D1 database:
 
   1. Using [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) in your code.
-  2. Using [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/).
+  2. Using [D1 REST API ↗︎](https://developers.cloudflare.com/api/d1/methods/create).
   3. Using [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) (`cf` or Wrangler).
 
 
@@ -119,8 +119,48 @@ Refer to [Workers Binding API](https://developers.cloudflare.com/d1/worker-api/)
 ## Query D1 with REST API
 
 REST API primarily interacts with the control plane, and allows you to create/manage your D1 database.
+    
+    
+    curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/d1/database/$DATABASE_ID/query \
+        -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+        -H 'Content-Type: application/json' \
+        -d '{"sql":"SELECT * FROM myTable WHERE field = ? OR field = ?;"}'
 
-Refer to [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/) for D1 REST API documentation.
+200 response
+    
+    
+    {
+      "errors": [],
+      "messages": [],
+      "success": true,
+      "result": [
+        {
+          "meta": {
+            "changed_db": true,
+            "changes": 0,
+            "duration": 0,
+            "last_row_id": 0,
+            "rows_read": 0,
+            "rows_written": 0,
+            "served_by_colo": "LHR",
+            "served_by_primary": true,
+            "served_by_region": "EEUR",
+            "size_after": 0,
+            "timings": {
+              "sql_duration_ms": 0
+            }
+          },
+          "results": [
+            {}
+          ],
+          "success": true
+        }
+      ]
+    }
+
+Show all 28 linesShow less
+
+Refer to [D1 REST API ↗︎](https://developers.cloudflare.com/api/d1/methods/query) for D1 REST API documentation.
 
 ## Query D1 with CLI commands
 

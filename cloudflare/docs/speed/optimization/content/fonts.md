@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/speed/optimization/content/fonts/
 title: Cloudflare Fonts \u00b7 Cloudflare Speed docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:34.426571+00:00
+fetched_at: 2026-12-23T08:30:52.130590+00:00
 ---
 
 # Cloudflare Fonts · Cloudflare Speed docs
@@ -22,7 +22,7 @@ Settings
 
 # Cloudflare Fonts
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/speed/optimization/content/fonts/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow Cloudflare Fonts works Browser supportGet startedLimitations
 
@@ -64,6 +64,10 @@ To enable Cloudflare Fonts for your entire domain:
 Note
 
 To use this feature on specific hostnames - instead of across your entire zone - use a [configuration rule](https://developers.cloudflare.com/rules/configuration-rules/).
+
+Note
+
+If you use a configuration rule to turn on Cloudflare Fonts for only some paths, the rule must also match the `/cf-fonts/` path prefix. Refer to [Configuration Rules settings](https://developers.cloudflare.com/rules/configuration-rules/settings/#fonts) for details.
 
 ## Limitations
 

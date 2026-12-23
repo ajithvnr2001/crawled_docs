@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/response/
 title: Response \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:21.433428+00:00
+fetched_at: 2026-12-23T08:30:49.062072+00:00
 ---
 
 # Response · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-18T09:55:21.433428+00:00
 
 # Response
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConstructor ParametersPropertiesMethods Instance methods Additional instance methods Set the Content-Length headerDifferences The cf property The webSocket property The encodeBody option The headers propertyRelated resources
+OverviewConstructor ParametersPropertiesMethods Instance methods Additional instance methods Set the Content-Length headerModify a fetched Response Immutable headers WebSocket upgrades (101 Switching Protocols)
 
 The `Response` interface represents an HTTP response and is part of the Fetch API.
 
@@ -140,6 +140,58 @@ A `FixedLengthStream` is an identity `TransformStream` that permits only a fixed
       return new Response(readable);
 
 Using any other type of `ReadableStream` as the body of a response will result in chunked encoding being used.
+
+* * *
+
+## Modify a fetched `Response`
+
+### Immutable headers
+
+HTTP responses from `fetch()`, including `fetch()` calls on service bindings and Durable Object stubs, have immutable headers. Calling `response.headers.set()`, `response.headers.append()`, or `response.headers.delete()` on them throws a `TypeError`.
+
+To edit the headers, create a new response with `new Response(response.body, response)` before you consume the body. The constructor reuses the body stream and copies the status, status text, and headers. Passing the original response as the initializer also preserves its `cf` properties, body encoding setting, and any attached `webSocket`. A plain `ResponseInit` object such as `{ status, headers }` does not inherit options you omit.
+
+### WebSocket upgrades (`101 Switching Protocols`)
+
+If an upstream response has an attached `webSocket` and you do not need to change its headers, return it directly. If you need to change the headers, use `new Response(response.body, response)` to keep the socket. Constructing a response with status `101` without a `webSocket` throws a `RangeError`. Calling `response.clone()` on a WebSocket upgrade response throws a `TypeError`.
+
+This example adds a header to HTTP responses and passes WebSocket upgrades through unchanged:
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(request) {
+    		const response = await fetch(request);
+    
+    		if (response.webSocket) {
+    			return response;
+    		}
+    
+    		const mutableResponse = new Response(response.body, response);
+    		mutableResponse.headers.set("X-Frame-Options", "DENY");
+    
+    		return mutableResponse;
+    	},
+    };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(request): Promise<Response> {
+    		const response = await fetch(request);
+    
+    		if (response.webSocket) {
+    			return response;
+    		}
+    
+    		const mutableResponse = new Response(response.body, response);
+    		mutableResponse.headers.set("X-Frame-Options", "DENY");
+    
+    		return mutableResponse;
+    	},
+    } satisfies ExportedHandler;
 
 * * *
 

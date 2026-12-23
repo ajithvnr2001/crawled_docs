@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/
 title: VPC Services \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:52.287656+00:00
+fetched_at: 2026-12-23T08:30:50.365816+00:00
 ---
 
 # VPC Services · Cloudflare Workers VPC
@@ -18,13 +18,13 @@ fetched_at: 2026-12-17T08:12:52.287656+00:00
 
 # VPC Services
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewVPC Service configuration HTTP services TCP services Supported TLS certificates TLS certificate verification modeCustom CA and client certificates Upload certificates Attach certificates to a VPC Service Rotate or remove certificatesAuthenticate Worker requestsConfiguration examples HTTP service with IP addresses HTTP service with hostname TCP service (for example, PostgreSQL) Service with TLS certificate verification Service with a custom CA and client certificateManage VPC Services with the Cloudflare CLIWorkers binding configurationRequired rolesNext steps
 
 VPC Services are the core building block of Workers VPC. They represent specific resources in your private network that Workers can access through Cloudflare Tunnel.
 
-You can use bindings to connect to VPC Services from Workers. Every request made to a VPC Service using its `fetch` function will be securely routed to the configured service in the private network.
+You can use bindings to connect to VPC Services from Workers. Every request made to a VPC Service using its `fetch()` method, and every socket opened with its `connect()` method, will be securely routed to the configured service in the private network.
 
 VPC Services enforce that requests are routed to their intended service without exposing the entire network, securing your workloads and preventing server-side request forgery (SSRF).
 
@@ -62,11 +62,71 @@ When Workers VPC is unable to establish a connection to your service, `fetch()` 
 
 ### TCP services
 
-TCP VPC Services allow connections to TCP-based services such as PostgreSQL and MySQL databases. Use the `tcp` service type with a `--tcp-port` to expose a TCP service.
+TCP VPC Services allow connections to TCP-based services such as PostgreSQL and MySQL databases, Redis, Valkey, MQTT brokers, or custom protocols. Use the `tcp` service type with a `--tcp-port` to expose a TCP service.
 
 You can optionally specify an `--app-protocol` of `postgresql` or `mysql` to indicate the application-layer protocol. This metadata is used by other Cloudflare products, such as [Hyperdrive](https://developers.cloudflare.com/hyperdrive/), to locate TCP services using a supported wire protocol.
 
-TCP VPC Services are used with [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) to connect Workers to private databases. Refer to [Connect to a private database using Workers VPC](https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/) for a complete guide.
+For PostgreSQL and MySQL databases, use TCP VPC Services with [Hyperdrive](https://developers.cloudflare.com/hyperdrive/), which adds connection pooling and query caching. Refer to [Connect to a private database using Workers VPC](https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/) for a complete guide. For other TCP services, open a socket from your Worker with `connect()`.
+
+#### Connect to TCP services with `connect()`
+
+Call `connect()` on a TCP VPC Service binding to open a [TCP socket](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/) to the service. Pass `secureTransport: "on"` to connect over TLS:
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(_request, env) {
+    		// The VPC Service configuration determines the destination host and port
+    		const socket = env.PRIVATE_REDIS.connect("redis.internal.example:6380", {
+    			secureTransport: "on",
+    		});
+    
+    		// Resolves after the TLS handshake with the service succeeds
+    		await socket.opened;
+    
+    		const writer = socket.writable.getWriter();
+    		await writer.write(new TextEncoder().encode("PING\r\n"));
+    		await writer.close();
+    
+    		return new Response(socket.readable);
+    	},
+    };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(_request: Request, env: Env): Promise<Response> {
+    		// The VPC Service configuration determines the destination host and port
+    		const socket = env.PRIVATE_REDIS.connect("redis.internal.example:6380", {
+    			secureTransport: "on",
+    		});
+    
+    		// Resolves after the TLS handshake with the service succeeds
+    		await socket.opened;
+    
+    		const writer = socket.writable.getWriter();
+    		await writer.write(new TextEncoder().encode("PING\r\n"));
+    		await writer.close();
+    
+    		return new Response(socket.readable);
+    	},
+    } satisfies ExportedHandler<Env>;
+
+When you connect to a TCP VPC Service:
+
+  * The socket always connects to the host and TCP port in the VPC Service configuration. The address you pass to `connect()` is not used for routing.
+  * With `secureTransport: "on"`, Workers VPC establishes TLS using the TLS settings of the VPC Service, including any custom CA and client certificate. With `verify_full`, the certificate must match the hostname in the VPC Service configuration.
+  * Workers VPC completes the TLS handshake before `socket.opened` resolves. Data you write before then is held and sent only after the handshake succeeds. If the handshake fails, `socket.opened` rejects, and Workers VPC does not fall back to plaintext.
+  * Without `secureTransport: "on"`, the socket is plaintext TCP, even if the VPC Service has TLS settings.
+  * Opportunistic TLS (`secureTransport: "starttls"` with `socket.startTls()`) is not supported.
+
+
+
+Note
+
+With TLS 1.3, the service checks the client certificate after the TLS handshake completes from the client's side. If your service requires a client certificate and the VPC Service does not have one, `socket.opened` resolves, and the service then closes the connection.
 
 Note
 
@@ -86,7 +146,7 @@ When using the `https` scheme, the tunnel verifies the TLS certificate presented
 
 
 
-If your origin service presents a certificate that is not issued by one of these CAs, the TLS handshake will fail and `fetch()` will throw an exception.
+If your origin service presents a certificate that is not issued by one of these CAs, the TLS handshake will fail. `fetch()` will throw an exception, and for `connect()` with `secureTransport: "on"`, `socket.opened` rejects.
 
 ### TLS certificate verification mode
 
@@ -523,7 +583,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-16",
+      	compatibilityDate: "2026-12-23",
       	env: {
       		PRIVATE_API: bindings.vpcService({
       			id: "e6a0817c-79c5-40ca-9776-a1c019defe70",
@@ -542,7 +602,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-16",
+    	"compatibility_date": "2026-12-23",
     	"vpc_services": [
     		{
     			"binding": "PRIVATE_API",
@@ -558,7 +618,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-16"
+    compatibility_date = "2026-12-23"
     
     [[vpc_services]]
     binding = "PRIVATE_API"
@@ -582,7 +642,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-16",
+      	compatibilityDate: "2026-12-23",
       	env: {
       		PRIVATE_API: bindings.vpcService({
       			id: "daf43e8c-a81a-4242-9912-4a2ebe4fdd79",
@@ -645,7 +705,7 @@ Workers VPC uses the following account roles:
 
   * `Connectivity Directory Read` to view Workers VPC Services and Tunnels.
   * `Connectivity Directory Bind` to list, read, and bind VPC Services in Workers.
-  * `Connectivity Directory Admin` to create, update, and delete VPC Services, and bind directly to tunnels through a VPC Network binding.
+  * `Connectivity Directory Admin` to create, update, and delete VPC Services, and to use [VPC Network bindings](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#required-roles).
 
 
 
@@ -669,7 +729,7 @@ If your roles were recently updated and commands are still failing, refresh Wran
     npx wrangler logout
     npx wrangler login
 
-If you authenticate with an API token (`CLOUDFLARE_API_TOKEN`), ensure the token belongs to a user with the required roles.
+If you authenticate with an API token (`CLOUDFLARE_API_TOKEN`), include the required permission for the account in the token.
 
 ## Next steps
 

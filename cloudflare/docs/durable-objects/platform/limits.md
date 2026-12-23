@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/platform/limits/
 title: Limits \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:56.674348+00:00
+fetched_at: 2026-12-23T08:30:49.323633+00:00
 ---
 
 # Limits · Cloudflare Durable Objects docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-14T08:45:56.674348+00:00
 
 # Limits
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSpending limitsSQLite-backed Durable Objects general limits SQL storage limitsKey-value backed Durable Objects general limitsOutbound HTTP request body sizeFrequently Asked Questions How much work can a single Durable Object do? How many Durable Objects can I create? Can I increase Durable Objects' CPU limit? What happens when a Durable Object exceeds its storage limit?Wall time limits by invocation type
+OverviewSpending limitsSQLite-backed Durable Objects general limits SQL storage limits Database export limitsKey-value backed Durable Objects general limitsOutbound HTTP request body sizeFrequently Asked Questions How much work can a single Durable Object do? How many Durable Objects can I create? Can I increase Durable Objects' CPU limit? What happens when a Durable Object exceeds its storage limit?Wall time limits by invocation type
 
 Durable Objects are a special kind of Worker, so [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) also apply. Limits that depend on your Workers plan are identified on that page. This page also covers Durable Object storage, CPU, and outbound HTTP request body size limits.
 
@@ -57,6 +57,17 @@ Maximum bound parameters per query | 100
 Maximum arguments per SQL function | 32  
 Maximum characters (bytes) in a `LIKE` or `GLOB` pattern | 50 bytes  
   
+### Database export limits
+
+[Database exports](https://developers.cloudflare.com/durable-objects/observability/export-database/) share these limits across all namespaces and objects in an account:
+
+Feature | Limit per account  
+---|---  
+Concurrent database exports | 2  
+Database export starts | 10 in any rolling 60-second window  
+  
+Requests exceeding either limit return HTTP `429` with a `Retry-After` header. Failed requests can also count toward the start-rate limit. Refer to [export limits and retry guidance](https://developers.cloudflare.com/durable-objects/observability/export-database/#operational-limits-and-timeouts) when scheduling exports.
+
 ## Key-value backed Durable Objects general limits
 
 Note
@@ -83,9 +94,13 @@ WebSocket message size | 32 MiB (only for received messages)
 CPU per request | 30s (including WebSocket messages) 7  
 Simultaneous outgoing connections/request | 6 (same as [Workers](https://developers.cloudflare.com/workers/platform/limits/#simultaneous-open-connections))  
   
-Need a higher limit?
+Request a limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 ## Outbound HTTP request body size
 

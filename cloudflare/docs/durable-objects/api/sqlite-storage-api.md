@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
 title: SQLite-backed Durable Object Storage \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:58.090716+00:00
+fetched_at: 2026-12-23T08:30:50.025802+00:00
 ---
 
 # SQLite-backed Durable Object Storage · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-18T07:53:58.090716+00:00
 
 # SQLite-backed Durable Object Storage
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccess storageSQL API exec databaseSizePITR (Point In Time Recovery) API getCurrentBookmark getBookmarkForTime onNextSessionRestoreBookmarkExport a SQLite databaseSynchronous KV API get put delete listAsynchronous KV API get put delete listAlarms getAlarm setAlarm deleteAlarmOther deleteAll transactionSync transaction syncStorage properties sqlRelated resources
 
@@ -111,6 +111,8 @@ The following code snippet shows you how to store and retrieve data using the Du
 JavaScript is a single-threaded and event-driven programming language. This means that JavaScript runtimes, by default, allow requests to interleave with each other which can lead to concurrency bugs. The Durable Objects runtime uses a combination of input gates and output gates to avoid this type of concurrency bug when performing storage operations. Learn more in our [blog post ↗︎](https://blog.cloudflare.com/durable-objects-easy-fast-correct-choose-three/).
 
 ## SQL API
+
+`PRAGMA user_version` is not supported. Track your schema version in a SQL table or synchronous key-value storage instead. Refer to [schema initialization and migrations](https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/#initialize-storage-and-run-migrations-in-the-constructor) before changing stored schemas.
 
 The `SqlStorage` interface encapsulates methods that modify the SQLite database embedded within a Durable Object. The `SqlStorage` interface is accessible via the [`sql` property](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#sql) of `DurableObjectStorage` class.
 
@@ -393,6 +395,10 @@ For [SQLite-backed Durable Objects](https://developers.cloudflare.com/durable-ob
 
 The PITR API represents points in time using 'bookmarks'. A bookmark is a mostly alphanumeric string like `0000007b-0000b26e-00001538-0c3e87bb37b3db5cc52eedb93cd3b96b`. Bookmarks are designed to be lexically comparable: a bookmark representing an earlier point in time compares less than one representing a later point, using regular string comparison.
 
+Recovery changes the live object
+
+The bookmark API restores the same Durable Object in place. It does not export a backup or restore another object. Restoring a bookmark replaces the stored state, so changes made after that bookmark are absent from the restored state.
+
 ### `getCurrentBookmark`
 
 `ctx.storage.getCurrentBookmark()`: `Promise<string>`
@@ -420,18 +426,25 @@ The PITR API represents points in time using 'bookmarks'. A bookmark is a mostly
 This method returns a special bookmark representing the point in time immediately before the recovery takes place (even though that point in time is still technically in the future). Thus, after the recovery completes, it can be undone by performing a second recovery to this bookmark.
     
     
-    const DAY_MS = 24*60*60*1000;
-    // restore to 2 days ago
-    let bookmark = ctx.storage.getBookmarkForTime(Date.now() - 2 * DAYS_MS);
-    ctx.storage.onNextSessionRestoreBookmark(bookmark);
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    // Schedule a restore to two days ago on the next restart.
+    const bookmark = await ctx.storage.getBookmarkForTime(Date.now() - 2 * DAY_MS);
+    await ctx.storage.onNextSessionRestoreBookmark(bookmark);
     
     
-    from datetime import datetime, timedelta
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    // Schedule a restore to two days ago on the next restart.
+    const bookmark = await ctx.storage.getBookmarkForTime(Date.now() - 2 * DAY_MS);
+    await ctx.storage.onNextSessionRestoreBookmark(bookmark);
     
-    now = datetime.now()
-    # restore to 2 days ago
-    bookmark = ctx.storage.getBookmarkForTime(now - timedelta(days=2))
-    ctx.storage.onNextSessionRestoreBookmark(bookmark)
+    
+    import time
+    
+    DAY_MS = 24 * 60 * 60 * 1000
+    now_ms = int(time.time() * 1000)
+    # Schedule a restore to two days ago on the next restart.
+    bookmark = await ctx.storage.getBookmarkForTime(now_ms - 2 * DAY_MS)
+    await ctx.storage.onNextSessionRestoreBookmark(bookmark)
 
 ## Export a SQLite database
 

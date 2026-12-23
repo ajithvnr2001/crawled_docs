@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/configuration-rules/settings/
 title: Configuration Rules settings \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:51.826865+00:00
+fetched_at: 2026-12-23T08:30:52.022606+00:00
 ---
 
 # Configuration Rules settings · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-19T07:36:51.826865+00:00
 
 # Configuration Rules settings
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAutomatic HTTPS RewritesBrowser Integrity CheckDisable Google tag gatewayDisable Real User Monitoring (RUM)Disable ZarazEmail ObfuscationFontsHotlink ProtectionI'm Under AttackMarkdown for AgentsOpportunistic EncryptionPolishRequest Body BufferingResponse Body BufferingRocket LoaderSSL
 
@@ -152,6 +152,17 @@ Refer to [Create a configuration rule via API](https://developers.cloudflare.com
 
 Use this setting to turn on or off Cloudflare Fonts for matching requests.
 
+Include the `/cf-fonts/` path
+
+Cloudflare Fonts rewrites font links in your HTML so that browsers request font files from your own domain under the `/cf-fonts/` path prefix. Cloudflare only serves these requests when Cloudflare Fonts is turned on for that path. Otherwise, the requests go to your origin server and the fonts fail to load.
+
+If your rule turns on Cloudflare Fonts for only some paths (for example, `/blog`), make sure the rule expression also matches the `/cf-fonts/` path prefix. For example:
+    
+    
+    starts_with(http.request.uri.path, "/blog") or starts_with(http.request.uri.path, "/cf-fonts/")
+
+To turn on Cloudflare Fonts for all requests, use the [zone setting](https://developers.cloudflare.com/speed/optimization/content/fonts/#get-started) instead of a configuration rule.
+
 API information
 
 API configuration property name: `"fonts"` (boolean).
@@ -229,6 +240,17 @@ Refer to [Create a configuration rule via API](https://developers.cloudflare.com
 [Opportunistic Encryption](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/) allows browsers to access HTTP URIs over an encrypted TLS channel.
 
 Use this setting to turn on or off Opportunistic Encryption for matching requests.
+
+Include the `/.well-known/http-opportunistic` path
+
+Opportunistic Encryption relies on a follow-up request. After receiving the `Alt-Svc` header, the browser requests `/.well-known/http-opportunistic` to confirm that the origin supports Opportunistic Encryption, as defined in [RFC 8164 ↗︎](https://www.rfc-editor.org/rfc/rfc8164#section-2.1). Cloudflare only responds to this request when Opportunistic Encryption is turned on for that path. Otherwise, the request goes to your origin server, which usually returns a `404` error.
+
+If your rule turns on Opportunistic Encryption for only some paths (for example, `/abc`), make sure the rule expression also matches `/.well-known/http-opportunistic`. Otherwise, Opportunistic Encryption will not work. For example:
+    
+    
+    http.request.uri.path eq "/abc" or http.request.uri.path eq "/.well-known/http-opportunistic"
+
+To turn on Opportunistic Encryption for all requests, use the [zone setting](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/#enable-opportunistic-encryption) instead of a configuration rule.
 
 API information
 

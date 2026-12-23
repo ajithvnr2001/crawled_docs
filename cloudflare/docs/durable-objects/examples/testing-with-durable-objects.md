@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/examples/testing-with-durable-objects/
 title: Testing Durable Objects \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:32.058051+00:00
+fetched_at: 2026-12-23T08:30:49.674650+00:00
 ---
 
 # Testing Durable Objects · Cloudflare Durable Objects docs
@@ -20,7 +20,7 @@ fetched_at: 2026-10-13T08:48:32.058051+00:00
 
 Write tests for Durable Objects using the Workers Vitest integration.
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesExample Durable ObjectDefine types for testsWriting tests Unit tests with direct Durable Object access Direct access to Durable Object internals Testing alarms Testing evictionRunning testsRelated resources
 
@@ -221,7 +221,7 @@ Make sure your Wrangler configuration includes the Durable Object binding and SQ
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-23",
       "durable_objects": {
         "bindings": [
           { "name": "COUNTER", "class_name": "Counter" }
@@ -237,7 +237,7 @@ Make sure your Wrangler configuration includes the Durable Object binding and SQ
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-23"
     
     [[durable_objects.bindings]]
     name = "COUNTER"
@@ -276,7 +276,9 @@ test/env.d.tsts
 
 ### Unit tests with direct Durable Object access
 
-You can get a stub to a Durable Object directly from the `env` object provided by `cloudflare:workers`:
+Import `env` from `cloudflare:workers` and use your binding to get a Durable Object stub. Call methods on the stub to check [RPC method visibility](https://developers.cloudflare.com/workers/runtime-apis/rpc/visibility/) and whether the arguments and return values in your test can cross the RPC boundary.
+
+Use `runInDurableObject()` to inspect or seed storage. Calling a method on the instance inside its callback tests the method directly, without going through RPC.
 
 test/counter.test.jsjs
     

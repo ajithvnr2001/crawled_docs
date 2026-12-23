@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-22",
-  "at": "2026-12-22T08:38:15.135321+00:00",
+  "date": "2026-12-23",
+  "at": "2026-12-23T08:30:46.680654+00:00",
   "new": {
-    "developers": 13,
+    "developers": 19,
     "blog": 0,
     "www": 0
   },
-  "refreshed": 81,
-  "stale_total": 81,
-  "total_index": 23158
+  "refreshed": 51,
+  "stale_total": 51,
+  "total_index": 23171
 }

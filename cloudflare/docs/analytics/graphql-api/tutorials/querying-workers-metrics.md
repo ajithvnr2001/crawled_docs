@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/
 title: Querying Workers Metrics with GraphQL \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:15.371112+00:00
+fetched_at: 2026-12-23T08:30:47.945631+00:00
 ---
 
 # Querying Workers Metrics with GraphQL · Cloudflare Analytics docs
@@ -22,11 +22,11 @@ fetched_at: 2026-10-08T07:05:15.371112+00:00
 
 # Querying Workers Metrics with GraphQL
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAPI Call
 
-In this example, we are going to use the GraphQL Analytics API to query for Workers Metrics over a specified time period. We can query up to one month of data for dates up to three months ago.
+In this example, we are going to use the GraphQL Analytics API to query for Workers Metrics over a specified time period.
 
 The following API call will request a Worker script's metrics over a one day period, and output the requested fields. Be sure to replace `<CLOUDFLARE_ACCOUNT_TAG>` and `<API_TOKEN>`1 with your API credentials, and adjust the `datetimeStart`, `datetimeEnd`, and `scriptName` variables as needed.
 

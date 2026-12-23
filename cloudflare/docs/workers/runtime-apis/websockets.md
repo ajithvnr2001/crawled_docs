@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/websockets/
 title: WebSockets \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:09.346521+00:00
+fetched_at: 2026-12-23T08:30:48.180141+00:00
 ---
 
 # WebSockets · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-19T10:02:09.346521+00:00
 
 # WebSockets
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBackgroundConstructorMethods accept addEventListener close sendProperties readyState binaryTypeEventsTypes MessageConnection lifetimeClose behavior State and error behavior Half-open mode for proxying Prior behaviorBinary messages Reading binary payloads When the value takes effect Worker-wide opt-outRelated resources
+OverviewBackgroundConstructorMethods accept addEventListener close sendProperties readyState binaryTypeEventsTypes MessageConnection lifetime Close code 1006 Reconnect and restore state Runtime updatesClose behavior State and error behavior Half-open mode for proxying Prior behaviorBinary messages Reading binary payloads When the value takes effect Worker-wide opt-outRelated resources
 
 ## Background
 
@@ -182,9 +182,21 @@ WebSocket messages received by a Worker have a size limit of 32 MiB (33,554,432 
 
 ## Connection lifetime
 
-During routine Workers runtime updates, existing WebSocket connections to Workers can remain open until the process running the previous version of the Workers runtime exits. Connections still open when the [grace period for runtime updates](https://developers.cloudflare.com/workers/platform/limits/#runtime-updates) ends are disconnected. Crashes and shutdowns can disconnect clients earlier.
+WebSocket connections can end when a client disconnects or loses network connectivity. A disconnect does not necessarily mean the server shut down.
 
-Design clients to reconnect after a disconnection and restore application state.
+### Close code 1006
+
+A client reports close code `1006` when the connection ends without receiving a Close frame. The client reports this code itself; the server does not send it ([RFC 6455, section 7.4.1 ↗︎](https://www.rfc-editor.org/rfc/rfc6455#section-7.4.1)).
+
+The code alone does not identify the cause of the disconnection.
+
+### Reconnect and restore state
+
+After an unexpected disconnect, [reconnect with backoff and jitter ↗︎](https://www.rfc-editor.org/rfc/rfc6455#section-7.2.3). Restore the application session when the new connection is established.
+
+### Runtime updates
+
+During routine Workers runtime updates, existing WebSocket connections to Workers can remain open until the process running the previous version of the Workers runtime exits. Connections still open when the [grace period for runtime updates](https://developers.cloudflare.com/workers/platform/limits/#runtime-updates) ends are disconnected. Crashes and shutdowns can disconnect clients earlier.
 
 ## Close behavior
 
@@ -314,7 +326,7 @@ This flag has no effect on the Durable Object hibernatable WebSocket [`webSocket
 
 
 
-[PreviousWeb standards](https://developers.cloudflare.com/workers/runtime-apis/web-standards/)[NextOverview](https://developers.cloudflare.com/workers/static-assets/)
+[PreviousWeb standards](https://developers.cloudflare.com/workers/runtime-apis/web-standards/)[NextOverview](https://developers.cloudflare.com/workers/previews/)
 
 Was this helpful?
 

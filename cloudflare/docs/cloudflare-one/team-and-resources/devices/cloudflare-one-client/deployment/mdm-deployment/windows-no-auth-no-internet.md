@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/windows-no-auth-no-internet/
 title: Block internet access until user authenticates \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:37.771776+00:00
+fetched_at: 2026-12-23T08:30:48.294328+00:00
 ---
 
 # Block internet access until user authenticates · Cloudflare One docs
@@ -22,9 +22,9 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Block internet access until user authenticates
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAvailability PrerequisitesEnable no-auth-no-internetBlock access to RFC 1918 ranges in lockdown stateLimitations
+OverviewAvailability Prerequisites Windows macOSEnable no-auth-no-internetBlock access to RFC 1918 ranges in lockdown stateLimitations Windows macOS
 
 ## Availability Beta
 
@@ -37,7 +37,7 @@ All modes | All plans
 System | Availability | Minimum WARP version  
 ---|---|---  
 Windows | ✅ | 2026.5.0  
-macOS | ❌ |   
+macOS | ✅ | 2026.10.2792.1  
 Linux | ❌ |   
 iOS | ❌ |   
 Android | ❌ |   
@@ -45,20 +45,101 @@ ChromeOS | ❌ |
   
 When **no-auth-no-internet** is enabled, the Cloudflare One Client locks down general internet traffic on the device whenever the device is in an unauthenticated state (i.e., without a valid device registration). During this lockdown, the client allows only the traffic required for the device to remain on the network and for the user to complete IdP authentication. Once the user signs in, normal connectivity resumes and your configured Gateway, Access, RBI, and DLP policies take effect.
 
-When this feature is enabled, the authentication is done via in-app WebView2 browser instead of the default browser on the system.
+When this feature is enabled, the authentication is done via an in-app browser (WebView2 on Windows, WebKit on macOS) instead of the default browser on the system.
 
 The lockdown re-engages automatically any time the device transitions back to an unauthenticated state — for example, if the registration is deleted/revoked, another OS user that has never authenticated with the Cloudflare One Client logs in while in [multi-user mode](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/windows-multiuser/), or the user switches into a new organization.
 
 ## Prerequisites
+
+### Windows
 
   * The Cloudflare One Client must be [deployed via MDM](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/#windows).
   * The device must have [WebView2](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/#authenticate-in-embedded-browser) available. By default, the WebView2 runtime should be present on all Windows versions that Cloudflare One Client supports.
 
 
 
+### macOS
+
+On macOS, the lockdown is enforced by a content filter in the Cloudflare One Client system extension. The lockdown works with either [tunnel provider](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/).
+
+  * The Cloudflare One Client must be [deployed via MDM](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/#macos).
+
+  * Deploy a System Extensions payload (`com.apple.system-extension-policy`) that allows team identifier `68WVV388M8` and bundle identifier `com.cloudflare.warp.PacketTunnel`, as described in [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/#turn-on-the-network-extension-tunnel-provider). Without this payload, the client asks the user to allow the system extension when it first opens, and the device is not locked down until the user allows it.
+
+  * Deploy a Web Content Filter payload (`com.apple.webcontent-filter`) for the Cloudflare One Client. The client does not create the content filter configuration itself, so without this payload the device is not locked down.
+
+Field | Value  
+---|---  
+`FilterType` | `Plugin`  
+`PluginBundleID` | `com.cloudflare.1dot1dot1dot1.macos`  
+`FilterDataProviderBundleIdentifier` | `com.cloudflare.warp.PacketTunnel`  
+`FilterDataProviderDesignatedRequirement` | Refer to the example profile.  
+`FilterSockets` | `true`  
+`FilterPackets` | `false`  
+`FilterGrade` | `firewall`  
+`UserDefinedName` | Any value, for example `Cloudflare WARP`.  
+  
+
+
+
+#### Example content filter profile
+
+The following `.mobileconfig` contains the Web Content Filter payload. Before you deploy it, run `uuidgen` in Terminal to replace each `PayloadUUID` value.
+    
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <plist version="1.0">
+    <dict>
+      <key>PayloadDisplayName</key>
+      <string>Cloudflare One Client content filter</string>
+      <key>PayloadIdentifier</key>
+      <string>com.example.cloudflare-one-client.content-filter</string>
+      <key>PayloadScope</key>
+      <string>System</string>
+      <key>PayloadType</key>
+      <string>Configuration</string>
+      <key>PayloadUUID</key>
+      <string>00000000-0000-0000-0000-000000000001</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadContent</key>
+      <array>
+        <dict>
+          <key>PayloadDisplayName</key>
+          <string>Web Content Filter</string>
+          <key>PayloadIdentifier</key>
+          <string>com.example.cloudflare-one-client.webcontent-filter</string>
+          <key>PayloadType</key>
+          <string>com.apple.webcontent-filter</string>
+          <key>PayloadUUID</key>
+          <string>00000000-0000-0000-0000-000000000002</string>
+          <key>PayloadVersion</key>
+          <integer>1</integer>
+          <key>UserDefinedName</key>
+          <string>Cloudflare WARP</string>
+          <key>FilterType</key>
+          <string>Plugin</string>
+          <key>PluginBundleID</key>
+          <string>com.cloudflare.1dot1dot1dot1.macos</string>
+          <key>FilterDataProviderBundleIdentifier</key>
+          <string>com.cloudflare.warp.PacketTunnel</string>
+          <key>FilterDataProviderDesignatedRequirement</key>
+          <string>anchor apple generic and identifier "com.cloudflare.warp.PacketTunnel" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "68WVV388M8")</string>
+          <key>FilterSockets</key>
+          <true/>
+          <key>FilterPackets</key>
+          <false/>
+          <key>FilterGrade</key>
+          <string>firewall</string>
+        </dict>
+      </array>
+    </dict>
+    </plist>
+
 ## Enable no-auth-no-internet
 
-To enable the feature, [deploy an MDM file](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/#windows) with the `no_auth_no_internet` top-level key set to `true`:
+To enable the feature, deploy an MDM file ([Windows](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/#windows), [macOS](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/#macos)) with the `no_auth_no_internet` top-level key set to `true`:
     
     
     <dict>
@@ -75,7 +156,7 @@ To enable the feature, [deploy an MDM file](https://developers.cloudflare.com/cl
       </array>
     </dict>
 
-When the Cloudflare One Client reads this configuration and detects that no user is authenticated, it applies the firewall lockdown and prompts the user to authenticate. After successful authentication, the lockdown is completely lifted.
+When the Cloudflare One Client reads this configuration and detects that no user is authenticated, it applies the lockdown and prompts the user to authenticate. After successful authentication, the lockdown is completely lifted.
 
 ## Block access to RFC 1918 ranges in lockdown state
 
@@ -102,10 +183,22 @@ To block RFC 1918 traffic during lockdown, set `no_auth_no_internet_block_rfc_19
 
 ## Limitations
 
+  * Since authentication now occurs in an embedded browser window, IdP flows that depend on the user's default browser (for example, browser-specific extensions or password managers) may not work.
+
+
+
+### Windows
+
   * The lockdown is enforced only when there is an active interactive user session (for example, a user is logged in and the device is not locked).
   * A [pre-login](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/windows-prelogin/) registration is also considered a valid registration, and the lockdown will not be enforced when a pre-login registration is in use.
-  * Since authentication now occurs in an embedded WebView2 window, IdP flows that depend on the user's default browser (for example, browser-specific extensions or password managers) may not work.
   * Some Windows applications, including Copilot and Teams (personal), may retain internet access while the Cloudflare One Client authentication window is open.
+
+
+
+### macOS
+
+  * If the user turns off the Cloudflare One Client content filter in **System Settings** while the device is locked down, the client turns it back on.
+  * Removing the Web Content Filter payload from the device removes the lockdown.
 
 
 

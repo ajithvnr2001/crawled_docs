@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/rate-limiting-rules/parameters/
 title: Rate limiting parameters \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:36.739039+00:00
+fetched_at: 2026-12-23T08:30:51.659785+00:00
 ---
 
 # Rate limiting parameters · Cloudflare Web Application Firewall (WAF) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:36.739039+00:00
 
 # Rate limiting parameters
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewParameter reference When incoming requests match Also apply rate limiting to cached assets With the same characteristics Increment counter when When rate exceeds When rate exceeds > Requests When rate exceeds > Period When rate exceeds > Score per period When rate exceeds > Response header name Then take action For duration With the following behaviorNotes about rate limiting characteristics Use cases of IP with NAT support Incompatible characteristics Do not use cf.colo.id as a field in expressions Use a lowercased header name (for API users) Missing field versus empty value Recommended configurations when using Cookie value of Requirements for using claims inside a JSON Web Token (JWT)Configuration restrictions
 
@@ -178,6 +178,7 @@ If you select the _Block_ action, you can define a custom response using the fol
   * With response type
   * With response code
   * Response body
+  * Response headers (API only)
 
 
 
@@ -213,6 +214,41 @@ You must enter a value between `400` and `499`. The default value is `429` (`Too
 Defines the body of the returned HTTP response when the request is blocked due to rate limiting. Only available when you set the rule action to _Block_.
 
 The maximum field size is 30 KB.
+
+#### Response headers (for _Block_ action)
+
+  * Data type: `Array<Object>`
+  * Field name in the API: `response` > `headers` (optional)
+
+
+
+Defines HTTP headers to add to the returned response, in order, when the request is blocked due to rate limiting. Only available in the API, when you set the rule action to _Block_.
+
+Each header object has a `name` and exactly one of the following:
+
+  * `value`: A literal header value, up to 4,096 characters.
+  * `expression`: An expression that returns a string, such as `http.request.uri.path`. Expressions support the functions available in [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/), and the fields available in rate limiting rules for your plan.
+
+
+
+You can configure up to 30 headers. If you use the same name more than once, Cloudflare adds one header for each entry.
+
+You cannot set `Content-Type` (use `content_type` instead), `Cache-Control`, `Expires`, `Referrer-Policy`, `X-Frame-Options`, `Content-Encoding`, or `Retry-After`. Headers that [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/#important-remarks) cannot modify, including names that start with `cf-` or `x-cf-`, are also rejected.
+
+For example:
+    
+    
+    "action_parameters": {
+      "response": {
+        "status_code": 429,
+        "content": "{\"error\": \"Too many requests\"}",
+        "content_type": "application/json",
+        "headers": [
+          { "name": "X-RateLimit-Policy", "value": "login-10-per-minute" },
+          { "name": "X-Request-Path", "expression": "http.request.uri.path" }
+        ]
+      }
+    }
 
 ### For duration
 

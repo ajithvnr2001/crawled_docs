@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/reference/evaluation-api/
 title: Evaluation API \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:39.319226+00:00
+fetched_at: 2026-12-23T08:30:47.744138+00:00
 ---
 
 # Evaluation API · Cloudflare Flagship docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-20T06:56:39.319226+00:00
 
 # Evaluation API
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSend scalar query contextSend structured JSON context
+OverviewSend scalar query contextSend structured JSON contextUse OFREP endpoints
 
 Use the evaluation API when you cannot use the [Workers binding](https://developers.cloudflare.com/flagship/binding/). The API accepts query parameters or a JSON request body.
 
@@ -75,7 +75,11 @@ The `POST` response contains the same fields as `GET`:
 
 Invalid context returns a `400` response. Refer to [Limits](https://developers.cloudflare.com/flagship/reference/limits/) and [evaluation error codes](https://developers.cloudflare.com/flagship/reference/evaluation-reasons/#error-codes) for details.
 
-[PreviousEvaluation reasons and error codes](https://developers.cloudflare.com/flagship/reference/evaluation-reasons/)[NextWrangler commands](https://developers.cloudflare.com/flagship/reference/wrangler-commands/)
+## Use OFREP endpoints
+
+Flagship also supports the [OpenFeature Remote Evaluation Protocol (OFREP) ↗︎](https://openfeature.dev/specification/appendix-c) evaluation endpoints. Use them with an OpenFeature OFREP provider for languages without an official SDK, such as .NET. For more information, refer to [OFREP providers](https://developers.cloudflare.com/flagship/sdk/ofrep/).
+
+[PreviousEvaluation reasons and error codes](https://developers.cloudflare.com/flagship/reference/evaluation-reasons/)[NextCLI commands](https://developers.cloudflare.com/flagship/reference/cli-commands/)
 
 Was this helpful?
 

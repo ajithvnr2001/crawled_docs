@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/pi/extensions/
 title: Extensions \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:34.458319+00:00
+fetched_at: 2026-12-23T08:30:51.088755+00:00
 ---
 
 # Extensions · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-21T09:24:34.458319+00:00
 
 # Extensions
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewInstall an extensionWrite a toolMark tools replay-safeWrite a prompt sectionAdd skillsUse more of Pi Durable
+OverviewInstall an extensionWrite a toolMark tools replay-safeWrite a prompt sectionAdd skillsRead what a code mode script calledUse more of Pi Durable
 
 Both tools and system prompt sections are provided to the Pi `Harness` via extensions. An extension is Pi Durable's own: a plain object with a `name`, `tools`, and `sections`, installed on the registry you pass to `Harness.open()`. [`PiHarness`](https://developers.cloudflare.com/agents/harnesses/pi/) does not wrap them, so every Pi Durable extension feature works.
 
@@ -221,7 +221,39 @@ A section's `render` runs before each model request. It receives the conversatio
     	},
     });
 
-The tools match the ones [Think](https://developers.cloudflare.com/agents/harnesses/think/) offers, so a skill written for one works in the other. The sources are read once, when the factory builds the extension. The model can read a skill's instructions and resources. To run skill scripts, give the model a shell or Workspace tool. Refer to [Execution](https://developers.cloudflare.com/agents/skills/execution/).
+The tools match the ones [Think](https://developers.cloudflare.com/agents/harnesses/think/) offers, so a skill written for one works in the other. In code mode, a script's calls to them record the skill and file they read. The sources are read once, when the factory builds the extension. The model can read a skill's instructions and resources. To run skill scripts, give the model a shell or Workspace tool. Refer to [Execution](https://developers.cloudflare.com/agents/skills/execution/).
+
+## Read what a code mode script called
+
+In [Pi's code mode](https://developers.cloudflare.com/agents/tools/browser/#use-it-in-pis-code-mode), the model calls the `codemode` tool with a script, and the script calls your tools. The result of the `codemode` tool lists those calls in `details.calls`. Each call has a `name`, a `status`, and its `args` as JSON, cut to 200 characters.
+
+From Agents SDK v0.38.0, calls to some of the SDK's tools also have a `subject`, which says what the call acted on and is not cut. A UI can use it to show which page each call of a script fetched.
+
+Tool | `subject`  
+---|---  
+[`web_fetch`](https://developers.cloudflare.com/agents/tools/web-fetch/) | `{ url }`, plus `finalUrl` when a completed fetch was redirected  
+[`web_search`](https://developers.cloudflare.com/agents/tools/web-search/) | `{ query }`  
+`activate_skill` | `{ name }`  
+`read_skill_resource` | `{ name?, path }`  
+  
+Read it from the tool result in the session's transcript:
+    
+    
+    import type { CodemodeToolDetails } from "@earendil-works/pi-durable/codemode";
+    
+    for (const entry of await this.harness.session().messages()) {
+    	for (const message of entry.model ?? []) {
+    		if (message.role !== "toolResult" || message.toolName !== "codemode") {
+    			continue;
+    		}
+    		const details = message.details as CodemodeToolDetails | undefined;
+    		for (const call of details?.calls ?? []) {
+    			console.log(call.name, call.subject);
+    		}
+    	}
+    }
+
+Pi keeps a `subject` of up to 1,024 characters of JSON. A longer one is dropped, so a `web_fetch` call with a URL of more than about 1,000 characters has none. `finalUrl` is left out if it would exceed the limit. A cancelled call has no `subject`. The `browser` tool has none, because its only argument is the whole script.
 
 ## Use more of Pi Durable
 

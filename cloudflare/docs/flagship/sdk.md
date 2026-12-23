@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/sdk/
 title: OpenFeature SDK \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:44.190428+00:00
+fetched_at: 2026-12-23T08:30:47.792821+00:00
 ---
 
 # OpenFeature SDK · Cloudflare Flagship docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-08T12:57:44.190428+00:00
 
 # OpenFeature SDK
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSDKsContext supportInstallationNext steps
 
@@ -34,6 +34,8 @@ Python | [`cloudflare-flagship` ↗︎](https://pypi.org/project/cloudflare-flag
 Go | [`github.com/cloudflare/flagship/sdks/go` ↗︎](https://pkg.go.dev/github.com/cloudflare/flagship/sdks/go) | Go server applications | HTTP, local evaluation  
 Rust | [`cloudflare-flagship` ↗︎](https://crates.io/crates/cloudflare-flagship) | Async Rust server applications | HTTP, local evaluation  
   
+For languages without an official SDK, such as .NET, use an [OpenFeature Remote Evaluation Protocol (OFREP) provider](https://developers.cloudflare.com/flagship/sdk/ofrep/). OFREP providers evaluate flags over HTTP and do not support local evaluation or the Workers binding.
+
 ## SDKs
 
 Flagship SDKs are organized by language. The TypeScript SDK has separate setup guides for server-side and browser usage because they use different OpenFeature packages and runtime behavior.
@@ -43,6 +45,7 @@ Flagship SDKs are organized by language. The TypeScript SDK has separate setup g
   * [Python SDK](https://developers.cloudflare.com/flagship/sdk/python/) — For Python server applications.
   * [Go SDK](https://developers.cloudflare.com/flagship/sdk/go/) — For Go server applications.
   * [Rust SDK](https://developers.cloudflare.com/flagship/sdk/rust/) — For async Rust server applications.
+  * [OFREP providers](https://developers.cloudflare.com/flagship/sdk/ofrep/) — For .NET and other languages without an official SDK.
 
 
 
@@ -62,6 +65,7 @@ TypeScript client provider | Recursive JSON values and `Date`
 Python provider | Recursive JSON values and `datetime`  
 Go provider | Recursive JSON values and `time.Time`  
 Rust provider | Recursive JSON values and OpenFeature date-time values  
+OFREP providers | Recursive JSON values  
 Cloudflare CLI (`cf`) | Recursive JSON with `flags evaluate --context` (`POST`); `evaluate get` (`GET`) accepts only `--targeting-key` as context.  
 Wrangler | String values from each `--context` argument  
 Evaluation API `POST` | Recursive JSON values  
@@ -126,6 +130,7 @@ For Rust:
   * Set up the [Python SDK](https://developers.cloudflare.com/flagship/sdk/python/) for Python server applications.
   * Set up the [Go SDK](https://developers.cloudflare.com/flagship/sdk/go/) for Go server applications.
   * Set up the [Rust SDK](https://developers.cloudflare.com/flagship/sdk/rust/) for async Rust server applications.
+  * Use an [OFREP provider](https://developers.cloudflare.com/flagship/sdk/ofrep/) for .NET and other languages.
 
 
 

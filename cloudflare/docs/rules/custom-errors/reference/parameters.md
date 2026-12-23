@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/custom-errors/reference/parameters/
 title: Custom Errors parameters \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:48.914401+00:00
+fetched_at: 2026-12-23T08:30:52.221108+00:00
 ---
 
 # Custom Errors parameters · Cloudflare Rules docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:14:48.914401+00:00
 
 # Custom Errors parameters
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/custom-errors/reference/parameters/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCustom error rules Response type Response code Asset JSON response / HTML response / Text response / XML responseCustom error assets Asset name Description Asset address
+OverviewCustom error rules Response type Response code Asset JSON response / HTML response / Text response / XML response Response headersCustom error assets Asset name Description Asset address
 
 ## Custom error rules
 
@@ -83,6 +83,47 @@ If you create an HTML error response, make sure the `referrer` meta tag is not p
     
     
     <meta name="referrer" (...) />
+
+### Response headers
+
+API name: **`headers`** `Array<Object>` Optional
+
+A list of HTTP headers to add to the error response, in order. This parameter is only available in the API.
+
+Each header object has a `name` and exactly one of the following:
+
+  * **`value`** `String`: A literal header value, up to 4,096 characters.
+  * **`expression`** `String`: An expression that returns a string, such as `http.request.uri.path`. Expressions support the functions available in [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) and the fields available in custom error rules.
+
+
+
+You can configure up to 30 headers. If you use the same name more than once, Cloudflare adds one header for each entry.
+
+The following headers are reserved and cannot be set:
+
+  * `Content-Type` (use the `content_type` parameter instead)
+  * `Cache-Control`
+  * `Expires`
+  * `Referrer-Policy`
+  * `X-Frame-Options`
+  * `Content-Encoding`
+
+
+
+Headers whose names start with `cf-` or `x-cf-`, and other headers that [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/#important-remarks) cannot modify, are also rejected.
+
+For example:
+    
+    
+    "action_parameters": {
+      "content": "{\"error\": \"Service unavailable\"}",
+      "content_type": "application/json",
+      "status_code": 503,
+      "headers": [
+        { "name": "X-Error-Source", "value": "custom-error-rule" },
+        { "name": "X-Request-Path", "expression": "http.request.uri.path" }
+      ]
+    }
 
 ## Custom error assets
 
