@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/v2/assets/create-or-reuse-an-asset-over-existing-bytes/
 title: Create or reuse an asset over existing bytes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:48:21.295433+00:00
+fetched_at: 2026-12-23T14:43:33.748309+00:00
 ---
 
 # Create or reuse an asset over existing bytes - ComfyUI
@@ -951,7 +951,7 @@ expires_at
 
 string<date-time> | null
 
-Retention deadline for the asset itself (distinct from `url_expires_at`, the signed URL's validity). Null or absent means the asset is non-expiring. On a dedup-hit create response the deadline may be later than now + the requested/default retention: re-referencing content extends its retention, never shortens it.
+When the asset's content may stop being served (distinct from `url_expires_at`, the signed URL's validity). On Comfy Cloud the record stays past it; where a serverless deployment sweeps expired assets, the record is deleted with the content. Null or absent means the asset is non-expiring. On a dedup-hit create response the deadline may be later than now + the requested/default retention: re-referencing content extends its retention, never shortens it.
 
 job_id
 

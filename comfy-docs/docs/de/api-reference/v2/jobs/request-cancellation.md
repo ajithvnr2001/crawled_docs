@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/jobs/request-cancellation/
 title: Request cancellation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:50.921526+00:00
+fetched_at: 2026-12-23T14:43:33.845961+00:00
 ---
 
 # Request cancellation - ComfyUI
@@ -749,7 +749,7 @@ application/json
 
 Current job state.
 
-One execution of a workflow. Durable from creation until `expires_at`; `outputs` populates incrementally during execution.
+One execution of a workflow. The record is durable from creation; output content may stop being served at `expires_at`. `outputs` populates incrementally during execution.
 
 id
 
@@ -767,7 +767,7 @@ enum<string>
 
 erforderlich
 
-Lifecycle: queued → running → succeeded | failed | expired; a cancel request, or the deletion of the deployment the job is running on, moves running → canceling → canceled. Terminal states: succeeded, canceled, failed, expired.
+Lifecycle: queued → running → succeeded | failed | expired; a job sent to a deployment stays queued until a worker has it; a cancel request, or the deletion of the deployment the job is running on, moves running → canceling → canceled. Terminal states: succeeded, canceled, failed, expired.
 
 Verfügbare Optionen: 
 
@@ -809,13 +809,15 @@ string<date-time>
 
 erforderlich
 
-Retention deadline — a platform property, not an API constant.
+When the job's output content may stop being served — a platform property, not an API constant. The job record stays past it.
 
 queue_position
 
 integer | null
 
 erforderlich
+
+On a deployment, the job's place among the jobs waiting for one of its workers, oldest first; 1 is next. Null once a worker has the job, and where the serving surface does not report it.
 
 progress
 
@@ -867,7 +869,6 @@ Beispiel:
     
     
     { "queue_ms": 9000, "execution_ms": 42000 }
-    
 
 deployment_id
 
@@ -913,7 +914,6 @@ Beispiel:
     
     
     { "client": "acme" }
-    
 
 War diese Seite hilfreich?
 

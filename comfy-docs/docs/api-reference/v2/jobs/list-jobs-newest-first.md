@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/jobs/list-jobs-newest-first/
 title: List jobs, newest first - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:13.789668+00:00
+fetched_at: 2026-12-23T14:43:37.116361+00:00
 ---
 
 # List jobs, newest first - ComfyUI
@@ -841,4 +841,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/api-reference/v2/jobs/list-jobs-newest-first.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/v2/jobs/list-jobs-newest-first)
 
-[Asset bytes](https://docs.comfy.org/api-reference/v2/assets/asset-bytes)[Submit a workflow for execution](https://docs.comfy.org/api-reference/v2/jobs/submit-a-workflow-for-execution)
+[More possible sources for one input slot](https://docs.comfy.org/api-reference/v2/assets/more-possible-sources-for-one-input-slot)[Submit a workflow for execution](https://docs.comfy.org/api-reference/v2/jobs/submit-a-workflow-for-execution)

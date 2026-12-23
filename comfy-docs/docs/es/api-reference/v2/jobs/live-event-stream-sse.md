@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/jobs/live-event-stream-sse/
 title: Live event stream (SSE) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:12.035159+00:00
+fetched_at: 2026-12-23T14:43:35.296500+00:00
 ---
 
 # Live event stream (SSE) - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/jobs/the-workflow-behind-a-job-—-authoring-version-if-verified-executed-graph-otherwise/
 title: The workflow behind a job \u2014 authoring version if verified, executed graph otherwise - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:51:53.541648+00:00
+fetched_at: 2026-12-23T14:43:34.105972+00:00
 ---
 
 # The workflow behind a job — authoring version if verified, executed graph otherwise - ComfyUI
@@ -129,7 +129,14 @@ cURL
     
     {
       "workflow": {},
-      "format": "save"
+      "format": "save",
+      "cloud_workflow_id": "<string>",
+      "workflow_version_id": "<string>",
+      "pin": "<string>",
+      "forked_from_workflow_id": "<string>",
+      "forked_from_version_id": "<string>",
+      "stored_graph": "<string>",
+      "run_canvas": {}
     }
     
     
@@ -455,7 +462,14 @@ cURL
     
     {
       "workflow": {},
-      "format": "save"
+      "format": "save",
+      "cloud_workflow_id": "<string>",
+      "workflow_version_id": "<string>",
+      "pin": "<string>",
+      "forked_from_workflow_id": "<string>",
+      "forked_from_version_id": "<string>",
+      "stored_graph": "<string>",
+      "run_canvas": {}
     }
     
     
@@ -660,10 +674,52 @@ Verfügbare Optionen:
 
 `api`
 
+cloud_workflow_id
+
+string | null
+
+Comfy Cloud only. The saved workflow the job ran from, as checked at submit. Null when lineage is not enabled for the workspace, when not captured, or when the caller cannot read that workflow; then `workflow_version_id`, `pin`, `forked_from_workflow_id` and `forked_from_version_id` are null too. `stored_graph` and `run_canvas` do not follow this rule. Comfy Cloud always sends all seven of these fields; other surfaces may send them as null or leave them out, so treat a missing field as null.
+
+workflow_version_id
+
+string | null
+
+The saved version the job ran from, as checked at submit.
+
+pin
+
+string | null
+
+Whether the submitted canvas matched `workflow_version_id`: `verified`, `mismatch` or `none`. Open: clients tolerate unknown values.
+
+forked_from_workflow_id
+
+string | null
+
+The workflow the job's workflow was copied from, if the caller can read it.
+
+forked_from_version_id
+
+string | null
+
+The version the job's workflow was copied from, if the caller can read it.
+
+stored_graph
+
+string | null
+
+Whether the stored executed graph is the one that ran: `intact` or `removed`. Follows the job's capture, not the caller's access to the saved workflow: the same value as the job's inputs read. Not yet computed on this route: always null for now. Open: clients tolerate unknown values.
+
+run_canvas
+
+object | null
+
+Set when the canvas was checked (`pin` is not null) and the response is `format: api`; null otherwise, and when no canvas was submitted. It is the editor canvas submitted with the job, what ran, not a saved version: `extra_data.extra_pnginfo.workflow` only, the one part of `extra_data` this route ever returns; the rest can carry credentials.
+
 War diese Seite hilfreich?
 
 JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/api-reference/v2/jobs/the-workflow-behind-a-job-%E2%80%94-authoring-version-if-verified-executed-graph-otherwise.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/api-reference/v2/jobs/the-workflow-behind-a-job-%E2%80%94-authoring-version-if-verified-executed-graph-otherwise)
 
-[Job status (the polling workhorse)](https://docs.comfy.org/de/api-reference/v2/jobs/job-status-the-polling-workhorse)[What the run printed](https://docs.comfy.org/de/api-reference/v2/jobs/what-the-run-printed)
+[Job status (the polling workhorse)](https://docs.comfy.org/de/api-reference/v2/jobs/job-status-the-polling-workhorse)[A job's recorded inputs and where each came from](https://docs.comfy.org/de/api-reference/v2/jobs/a-jobs-recorded-inputs-and-where-each-came-from)

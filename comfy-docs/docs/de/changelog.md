@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/de/changelog/
-title: Changelog - ComfyUI
+title: ComfyUI-Changelog - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:51.642794+00:00
+fetched_at: 2026-12-23T14:43:31.805415+00:00
 ---
 
-# Changelog - ComfyUI
+# ComfyUI-Changelog - ComfyUI
 
 > Source: https://docs.comfy.org/de/changelog/
 
@@ -13,6 +13,18 @@ fetched_at: 2026-12-04T15:44:51.642794+00:00
 
 Nach oben
 
+  * v0.50.0
+  * v0.49.3
+  * v0.49.2
+  * v0.49.1
+  * v0.49.0
+  * v0.48.2
+  * v0.48.1
+  * v0.48.0
+  * v0.47.5
+  * v0.47.4
+  * v0.47.3
+  * v0.47.2
   * v0.47.1
   * v0.47.0
   * v0.46.4
@@ -175,13 +187,289 @@ Nach oben
 
 
 
-# Changelog
+Neuigkeiten
+
+# ComfyUI-Changelog
 
 Seite kopierenSeite kopieren
 
 ComfyUI-Changelog: neue Funktionen, Verbesserungen und Bugfixes jeder Version, laufend aktualisiert.
 
 Seite kopierenSeite kopieren
+
+v0.50.0
+
+22\. Dezember 2026
+
+**Support für neue Open-Source-Modelle**
+
+  * [**Muse-Glimmer-1.5-30B**](https://github.com/Comfy-Org/ComfyUI/pull/18589): Offenes 30B-Textmodell für Chat und Textgenerierung, mit DFlash Speculative Decoding
+  * [**Kandinsky ImageSR 2.0**](https://github.com/Comfy-Org/ComfyUI/pull/18511): Ein-Schritt-Diffusions-Upscaler bis 4x, ohne Text-Prompt
+
+**Comfy Agent**
+
+  * **Agent Skills** : Die @-Schaltfläche im Composer ist jetzt eine Skills-Schaltfläche, und Skills können aus dem Agenten heraus erstellt werden
+  * **Antworten** : Breite Tabellen erhalten Kopieren und Erweitern, und ein Tool-Aufruf wird angezeigt, während das Modell ihn noch schreibt
+  * **Verlauf** : Chats werden nach Workflow gruppiert
+  * **Kontingent** : Warnt, bevor das kostenlose Kontingent aufgebraucht ist; ein Paid-Badge auf der Karte „Lernen Sie Comfy Agent kennen”
+  * **Startbildschirm** : Ein neuer leerer Tab öffnet den Agenten, Schnellaktionen, die Vorlagensuche und die neuesten Arbeiten
+
+**Updates für Partner-Nodes**
+
+  * [**Seedance 2.6 Flash**](https://github.com/Comfy-Org/ComfyUI/pull/18641): Günstigere Seedance 2.6-Option bei 720p und 1080p
+  * [**Ideogram Layerize**](https://github.com/Comfy-Org/ComfyUI/pull/18642): Teilt ein flaches Bild in einen Hintergrund und transparente Ebenen auf
+  * [**Anthropic Claude Opus 5.6 und Sonnet 5.6**](https://github.com/Comfy-Org/ComfyUI/pull/18630): Neue Modelloptionen am Anthropic Claude Node
+  * [**Topaz Starlight 2.7 und Starlight Fast 3**](https://github.com/Comfy-Org/ComfyUI/pull/18574): Neue Upscaler am neu aufgebauten Topaz Video Enhance Node
+  * [**Topaz Hyperion 3**](https://github.com/Comfy-Org/ComfyUI/pull/18574): Wandelt SDR-Video in HDR um oder 8-Bit in 10-Bit
+  * [**Google Gemini Helium**](https://github.com/Comfy-Org/ComfyUI/pull/18573): Neue Gemini-Textmodelloption mit einem automatischen Videomodus
+  * [**MOSS Image**](https://github.com/Comfy-Org/ComfyUI/pull/18564): Text zu Bild mit optionalen Begrenzungsrahmen
+  * [**Meta Muse Video 2 und Muse Image 2.0**](https://github.com/Comfy-Org/ComfyUI/pull/18553): Text, Bild und Referenzmedien zu Video, Video Edit und Video Extend, dazu Muse Image 2.0
+  * [**OpenAI auf Comfy Router**](https://github.com/Comfy-Org/ComfyUI/pull/18552): GPT Image Nodes auf das Router-Backend verschoben, mit einem Limit von 32.000 Zeichen pro Prompt
+
+**Neue Nodes**
+
+  * [**Forecast Cache**](https://github.com/Comfy-Org/ComfyUI/pull/18626): Überspringt Sampling-Schritte, indem es sie aus den zuletzt berechneten vorhersagt
+  * [**YuE2 Encode ACE Music Flash Audio Codes**](https://github.com/Comfy-Org/ComfyUI/pull/18535): Kodiert ACE Music V1 Flash Audio Codes für YuE2
+
+**Verbesserungen**
+
+  * [**Qwen Textmodelle**](https://github.com/Comfy-Org/ComfyUI/pull/18078): dflash8, dflash16 und dflash auto verwenden den mitgelieferten DFlash Drafter
+  * [**Image Scale to Total Pixels**](https://github.com/Comfy-Org/ComfyUI/pull/18629): Die Standardmethode zum Skalieren ist jetzt area
+  * [**cuDNN Attention**](https://github.com/Comfy-Org/ComfyUI/pull/18527): Windows NVIDIA GPUs auf SM90 und SM100 bevorzugen cuDNN Attention
+  * [**Mesh-Decimierung auf AMD**](https://github.com/Comfy-Org/ComfyUI/pull/17581): comfy-kitchen Mesh-Ops auf HIP ebenso wie auf CUDA
+  * [**Quantisierte Gewichte**](https://github.com/Comfy-Org/ComfyUI/pull/17861): GEMM-Layout, wenn die GEMV-Optimierung ausgeschaltet ist
+  * [**Einzelbild-kausale Faltungen**](https://github.com/Comfy-Org/ComfyUI/pull/18594): Rückfall auf conv2d, schneller auf AMD und einigen NVIDIA GPUs
+  * [**MiniMax H3 Standbilder**](https://github.com/Comfy-Org/ComfyUI/pull/18572): Die Einzelbild-Dekodierung fasst eine ganze Tile-Reihe pro Decoder-Aufruf zusammen
+  * [**Solid Remesh**](https://github.com/Comfy-Org/ComfyUI/pull/18506): Geringerer VRAM-Spitzenverbrauch
+  * [**API-Routen**](https://github.com/Comfy-Org/ComfyUI/pull/18465): Routen, die ohne das Präfix /api aufgerufen werden, protokollieren einmalig eine Veraltungswarnung
+  * [**Chat und Chat Input**](https://github.com/Comfy-Org/ComfyUI/pull/18631): Als experimentell markiert
+
+**Workflow-Vorlagen**
+
+  * [**Comfy Tatami: Text to Material**](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_tatami_t2mat.json): PBR-Material-Maps aus einem Text-Prompt
+  * [**Comfy Tatami: Image to Material**](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_tatami_i2mat.json): PBR-Material-Maps aus einem Texturbild
+  * [**Wan 2.1 ID-V2V: Video Restyling**](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan_idv2v.json): Gestaltet einen Clip anhand eines bearbeiteten ersten Frames neu und behält die Bewegung bei
+  * [**ACE Music V1 Flash + YuE2: Text to Music**](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/audio_ace_music_flash_yue2.json): ACE Music schreibt die Partitur, YuE2 rendert das Audio
+  * [**ACE Music V1 Flash + YuE2: Music Cover**](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/audio_ace_music_flash_cover.json): Transkribiert einen Referenzsong in eine Partitur und rendert ein neues Arrangement
+  * [**Direct3D-V3: Mesh Refinement**](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/3d_direct3d_v3_refine.json): Verfeinert ein grobes Mesh anhand von Vorder- und Draufsicht
+  * [**MiniMax H3: Video Character Swap**](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_character_swap.json): Tauscht die dargestellte Person gegen eine Figur aus einer Porträt-Referenz mit dem V1.5 LoRA
+
+**Fehlerbehebungen**
+
+  * [**LoRA-Training**](https://github.com/Comfy-Org/ComfyUI/pull/18576): Training schlägt bei einigen Modellen nicht mehr fehl
+
+
+
+v0.49.3
+
+18\. Dezember 2026
+
+**Aktualisierungen der Partner-Nodes**
+
+  * [**Seedance 2.6**](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6): Natives 4K-Video bis 30 Sekunden mit synchronisiertem Audio
+  * [**Quiver Arrow 2.5 and Icon Set**](https://github.com/Comfy-Org/ComfyUI/pull/18526): Arrow 2.5-Modelle auf den SVG-Nodes sowie ein neuer Node, der ein aufeinander abgestimmtes Set aus Symbol-SVGs zeichnet
+  * [**Rodin 3D Rigging and Smart Low-Poly**](https://github.com/Comfy-Org/ComfyUI/pull/18544): Fügt ein Skelett und Skin-Weights mit optionaler Stock-Animation hinzu; erstellt ein Modell mit geringer Polygonzahl neu
+  * [**HappyWan Prime 4K and 4K HDR**](https://github.com/Comfy-Org/ComfyUI/pull/18545): Neue Auflösungsoptionen für die HappyWan Prime-Nodes
+  * [**Google Gemini Decision 2**](https://github.com/Comfy-Org/ComfyUI/pull/18515): Neue Modelloption für die Decision-Nodes
+
+
+
+v0.49.2
+
+16\. Dezember 2026
+
+**Aktualisierungen für Partner-Nodes**
+
+  * [**ByteDance Seed3D 3.0**](https://github.com/Comfy-Org/ComfyUI/pull/18504): Fotos zu einem texturierten 3D-Modell oder einem Mesh
+  * [**Hi3D 3.0**](https://github.com/Comfy-Org/ComfyUI/pull/18373): Bild und Mehrfachansichten zu 3D, Texturierung, Relief- und Druckvorbereitungs-Nodes
+  * [**VEED Fabric 2.0**](https://docs.comfy.org/tutorials/partner-nodes/veed/veed-fabric-2): Talking Photo aus einem Standbild und Sprache, bis zu 300 Sekunden bei bis zu 2k
+  * [**Recast Pro**](https://docs.comfy.org/tutorials/partner-nodes/fal/recast-pro): Ersetzt Personen oder Tiere in einem Video anhand von Fotos
+  * [**LTX Layout to Render and AlphaGen masks**](https://docs.comfy.org/tutorials/partner-nodes/lightricks/ltx-video-vfx): 3D-Layout zu fertigem Shot; AlphaGen verarbeitet bis zu fünf Motiv-Masken
+  * [**Nano Banana 3 mask edits and Upscale**](https://docs.comfy.org/tutorials/partner-nodes/google/nano-banana-3): Maskierungs-Eingabe am Edit-Node; Upscale-Node für 2K, 4K oder 8K
+
+**Fehlerbehebungen**
+
+  * [**Tripo and Tencent 3D**](https://github.com/Comfy-Org/ComfyUI/pull/18507): GLB- und FBX-Ausgaben kommen nicht mehr leer zurück
+
+
+
+v0.49.1
+
+15\. Dezember 2026
+
+**Aktualisierungen für Partner-Nodes**
+
+  * [**PixVerse V7**](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v7): Text to Video, Image to Video und Reference to Video bis zu 60 Sekunden lang in bis zu 2K, mit nativem Audio
+
+
+
+v0.49.0
+
+15\. Dezember 2026
+
+**Unterstützung neuer Open-Source-Modelle**
+
+  * [**ACE Music V1 Flash**](https://docs.comfy.org/tutorials/audio/ace-music/ace-music-v1-flash): Musikmodell mit offenen Gewichten, das zuerst die Partitur schreibt und dann bis zu 10 Minuten 48-kHz-Stereo in 30 Sprachen singt
+  * [**Direct3D-V3-1.1**](https://github.com/Comfy-Org/ComfyUI/pull/18397): Der 1.1-Checkpoint von Direct3D-V3, mit einem 22-Block-Netzwerk
+
+**Comfy Agent**
+
+  * **Update für den lokalen Agenten** : Wenn Sie bei einem fehlgeschlagenen Lauf auf „Agent fragen” klicken, erhält der Agent den vollständigen Fehlerbericht
+  * **Agent-Panel** : Öffnet sich nicht mehr von selbst, nachdem Sie es geschlossen oder abgelehnt haben
+  * **Agent-Composer** : Stopp bleibt beim Tippen neben Senden, und eine Nachricht, die während eines Neustarts von ComfyUI gesendet wird, wartet bis zu einer Minute
+
+**Aktualisierungen der Partner-Nodes**
+
+  * [**Kling 4.5 Preview**](https://docs.comfy.org/tutorials/partner-nodes/kling/kling-4-5-preview): Text to Video- und Image to Video-Nodes mit Audio, 3 bis 45 Sekunden, plus Draft to Final, das einen 480p-Entwurf in 1080p umwandelt
+  * [**GPT-6.3 Astra**](https://github.com/Comfy-Org/ComfyUI/pull/18442): Option `gpt-6.3-astra` am OpenAI ChatGPT-Node, mit fünf Stufen des Reasoning-Aufwands
+  * [**Meshy T3 Preview**](https://github.com/Comfy-Org/ComfyUI/pull/18423): Option `meshy-t3-preview` mit Quad- oder Dreiecks-Topologie in den Smart Topology-Nodes
+  * [**Meshy Video to Motion**](https://github.com/Comfy-Org/ComfyUI/pull/18372): Verwandelt ein Video einer Person in einen Motion-Clip für Animate Model, 2 bis 60 Sekunden
+  * [**Meshy on Comfy Router**](https://github.com/Comfy-Org/ComfyUI/pull/18372): Meshy-Nodes auf API v2 und das Router-Backend umgestellt
+
+**Neue Nodes**
+
+  * [**Chat und Chat Input**](https://github.com/Comfy-Org/ComfyUI/pull/18150): Ein Chat-Ausgabeknoten, dessen Konversation sich über Workflow-Läufe erstreckt, wobei Chat Input jede Nachricht samt ihrem gespeicherten Modellzustand lädt
+  * [**Seamless Tiling**](https://github.com/Comfy-Org/ComfyUI/pull/18431): Seamless Tiling, Seamless Tiling (VAE) und Offset Image für Bilder, die sich über ihre Kanten hinweg kacheln lassen
+
+**Verbesserungen**
+
+  * [**Direct3D-V3 Conditioning**](https://github.com/Comfy-Org/ComfyUI/pull/18444): Optionale Ansichten von oben und unten zusätzlich zu den Seitenansichten
+  * [**Kameraorbit erstellen**](https://github.com/Comfy-Org/ComfyUI/pull/18452): Nutzt ein Mesh statt einer Kamera sowie ein geneigtes Pol-Paar aus oberem und unterem Pol
+  * [**CUDA-Graphen**](https://github.com/Comfy-Org/ComfyUI/pull/17964): Diffusionsgraphen für LTXAV, Qwen Image 2.1 und Krea 2 hinter `--fast diffusion_graphs`, erfordert den cudaMallocAsync-Allocator
+  * [**AMD gfx1102**](https://github.com/Comfy-Org/ComfyUI/pull/18446): PyTorch-Attention standardmäßig aktiviert
+  * [**ACE Music**](https://github.com/Comfy-Org/ComfyUI/pull/18386): `loop_depth` bis 20
+  * [**SaveLoRA**](https://github.com/Comfy-Org/ComfyUI/pull/18341): Meldet die gespeicherte Datei, mit einem Dateizähler über alle Schrittanzahlen hinweg und einer Ausgabe, die als Modell und LoRA gekennzeichnet ist
+  * [**k-diffusion-Sampler**](https://github.com/Comfy-Org/ComfyUI/pull/18354): Tensoren des vorherigen Schritts werden vor dem nächsten Modellaufruf freigegeben
+  * [**Quantisierte Linearschichten**](https://github.com/Comfy-Org/ComfyUI/pull/18415): Keine redundante Dequantisierung, wenn der Activation-dtype abweicht
+
+**Fehlerbehebungen**
+
+  * [**Krea 2**](https://github.com/Comfy-Org/ComfyUI/pull/18459): KV-Cache-Patches und Training schlagen nicht mehr fehl
+  * [**Sparse Attention**](https://github.com/Comfy-Org/ComfyUI/pull/18460): Turing-GPUs werden nicht mehr nach bf16 gecastet
+  * [**P-H3-Image**](https://github.com/Comfy-Org/ComfyUI/pull/18368): Der Text-Encoder-Connector übergibt wieder die normalisierte letzte Schicht
+  * [**SAM3 Detect**](https://github.com/Comfy-Org/ComfyUI/pull/18394): Die Gesichtserkennung verwendet die korrekte Reihenfolge der Query-Positionen und einen exakten GELU-Text-Encoder
+  * [**SAM3**](https://github.com/Comfy-Org/ComfyUI/pull/18453): Eingabebereich, Positionsraster und SAM3.1-Objektzeiger stimmen mit der Referenzimplementierung überein, und das SAM3-Video-Tracking stürzt nicht mehr ab
+
+
+
+v0.48.2
+
+10\. Dezember 2026
+
+**Aktualisierungen der Partner-Nodes**
+
+  * [**FLUX 3.1 Video**](https://docs.comfy.org/tutorials/partner-nodes/black-forest-labs/flux-3-1-video): Text to Video, Image to Video und Reference to Video mit synchronisiertem Audio, 5 bis 20 Sekunden und bis zu acht Referenzen
+  * [**Meshy Edit Model and Rigging Check**](https://github.com/Comfy-Org/ComfyUI/pull/18312): Formt ein untexturiertes Modell anhand eines Prompts in einem Satz um und meldet, ob es mit einem Rig versehen werden kann und welcher Animationstyp dazu passt
+
+
+
+v0.48.1
+
+10\. Dezember 2026
+
+**Fehlerbehebungen**
+
+  * [**Ideogram 4**](https://github.com/Comfy-Org/ComfyUI/pull/18347): Attention fällt auf Turing-GPUs auf den Standardpfad zurück, wodurch diese nicht mehr abstürzen
+
+
+
+v0.48.0
+
+9\. Dezember 2026
+
+**Unterstützung für neue Open-Source-Modelle**
+
+  * [**Ideogram 4.6**](https://docs.comfy.org/tutorials/image/ideogram/ideogram-4-6): Text zu Bild und Image Edit, mit Typografie, die Wörter korrekt schreibt, Beschriftung per Magic Prompt und Snapback, das unberührte Pixel beibehält
+  * [**FastPAN2**](https://docs.comfy.org/tutorials/video/pan2/fastpan2): Weltmodell, das simuliert, wie sich eine Szene durch die Aktionen im Prompt verändert, und diese als eine durchgehende Einstellung rendert, bis zu 20 Sekunden lang
+  * [**Direct3D-V3**](https://github.com/Comfy-Org/ComfyUI/pull/18144): Mesh-Generierung aus einem Vorne-Bild und Seitenansichten, verfeinert über die Stufen 512, 1024 und 1536
+  * [**BiRefNet v2**](https://docs.comfy.org/tutorials/utility/remove-background-birefnet-v2): Die zweite Generation von BiRefNet, die Haare, Drähte und dünne Kanten beibehält und den Freisteller samt seiner Matte zurückgibt
+
+**Comfy Agent**
+
+  * **Update für den lokalen Agenten** : Wählen Sie das Modell des Agenten, behalten Sie einen Chat pro Workflow-Tab, und lassen Sie ihn Custom Nodes schreiben, nachdem Sie seinen Plan genehmigt haben. Das Chatten verbraucht Credits; das Ausführen von Workflows auf Ihrem Computer verbraucht keine Credits, es sei denn, sie verwenden Partnermodelle oder Comfy Cloud Nodes
+
+**Updates für Partner-Nodes**
+
+  * [**ByteDance Seed TTS 3.0**](https://github.com/Comfy-Org/ComfyUI/pull/18292): 538 Stimmen in 119 Sprachen und Dialekten, mit Audio-Tags wie [laughs] und SRT-Untertiteln
+
+**Neue Nodes**
+
+  * [**Model State**](https://github.com/Comfy-Org/ComfyUI/pull/17360): Load or Create Model State und Save Model State, die einen Chat mit Qwen über mehrere Turns hinweg mitführen
+
+**Verbesserungen**
+
+  * [**MiniMax H3 Kontextfenster**](https://github.com/Comfy-Org/ComfyUI/pull/17993): Sequenzielles Sampling über Fenster hält lange Einstellungen durchgehend, und das Referenzvideo wird pro Fenster aufgeteilt
+  * [**Mathematischer Ausdruck**](https://github.com/Comfy-Org/ComfyUI/pull/16661): Value-Eingänge sind optional
+  * [**Blur and Sharpen**](https://github.com/Comfy-Org/ComfyUI/pull/18152): Beide Nodes akzeptieren ein Bild oder eine Maske
+  * [**Hintergrund entfernen**](https://github.com/Comfy-Org/ComfyUI/pull/16605): Entspricht der Trainings-Normalisierung und Auflösung von BiRefNet
+  * [**Textur aus Ansichten backen**](https://github.com/Comfy-Org/ComfyUI/pull/18113): Der Ausgang base_color wurde in image umbenannt
+  * [**—max-concurrent-workflows**](https://github.com/Comfy-Org/ComfyUI/pull/17488): Mehr als ein Workflow gleichzeitig in Bearbeitung, standardmäßig 1
+  * [**Qwen-Unterhaltungen**](https://github.com/Comfy-Org/ComfyUI/pull/18149): Gespeicherte Unterhaltungen behalten ihre Bilder
+
+**Fehlerbehebungen**
+
+  * [**YuE2**](https://github.com/Comfy-Org/ComfyUI/pull/18125): Die Layer-Anzahl wird aus dem Checkpoint gelesen, sodass ein Modell mit 38 Layern nicht mehr als 28 geladen wird
+  * [**SeedVR2**](https://github.com/Comfy-Org/ComfyUI/pull/18315): VAE kodieren stürzt nicht mehr auf CPU und MPS ab
+  * [**EXR-Uploads**](https://github.com/Comfy-Org/ComfyUI/pull/18020): Ein EXR ohne Frame überspringt seine Vorschau
+  * [**Graustufenbilder**](https://github.com/Comfy-Org/ComfyUI/pull/18110): Eine Graustufen-Quelle, die an einen Node übergeben wurde, der RGBA erwartet, wurde korrigiert
+  * [**Lazy Nodes**](https://github.com/Comfy-Org/ComfyUI/pull/18160): Nodes, die auf Eingänge warten, werden nicht mehr als laufend gemeldet
+
+
+
+v0.47.5
+
+8\. Dezember 2026
+
+**Aktualisierungen für Partner-Nodes**
+
+  * [**Nano Banana 3**](https://docs.comfy.org/tutorials/partner-nodes/google/nano-banana-3): Bildgenerierung und -bearbeitung mit bis zu 14 Referenzbildern sowie ein Node, der ein editierbares mehrschichtiges SVG zurückgibt
+  * [**BFL auf Comfy Router**](https://github.com/Comfy-Org/ComfyUI/pull/18276): BFL-Nodes wurden auf das Router-Backend umgestellt
+
+
+
+v0.47.4
+
+7\. Dezember 2026
+
+**Updates der Partner-Nodes**
+
+  * [**Wan HappyWan**](https://github.com/Comfy-Org/ComfyUI/pull/18273): Nodes für Reference to Video, Image to Video, Video Edit und Video Extend, mit happywan und happywan-prime
+  * [**Viggle Remake**](https://github.com/Comfy-Org/ComfyUI/pull/18129): Ersetzt die Personen in einem Video durch bis zu 10 Charakterbilder
+  * [**Meshy 7.5**](https://github.com/Comfy-Org/ComfyUI/pull/18251): Option meshy-7.5 in den Nodes Meshy text, image und multiview to model, mit dem ultra-Durchlauf in 2K oder 4K
+  * [**Bria on Comfy Router**](https://github.com/Comfy-Org/ComfyUI/pull/18236): Bria-Nodes auf das Router-Backend umgestellt
+
+**Fehlerbehebungen**
+
+  * [**Workspace-Budget**](https://github.com/Comfy-Org/ComfyUI/pull/18151): Ein 402 zeigt jetzt die Meldung von comfy-api an
+  * [**Rate Limits**](https://github.com/Comfy-Org/ComfyUI/pull/18163): Eine fehlgeschlagene Verbindung nach 429ern meldet jetzt ein Rate Limit statt eines Ausfalls
+
+
+
+v0.47.3
+
+5\. Dezember 2026
+
+**Aktualisierungen für Partner-Nodes**
+
+  * [**LTX Video Shot Edit**](https://github.com/Comfy-Org/ComfyUI/pull/18175): Bearbeitet einen Shot aus 1-10 gemalten Standbildern, bis zu 241 Frames bei 1080p
+  * [**Google Gemini Text to Speech**](https://github.com/Comfy-Org/ComfyUI/pull/18170): Text to Speech- und Text to Dialog-Nodes mit gemini-3.8-flash-tts und einer Flash-Lite-Variante
+  * [**Seedream 5.5 4K**](https://github.com/Comfy-Org/ComfyUI/pull/18168): (4K)-Größen in acht Seitenverhältnissen zum Seedream 5.5-Node hinzugefügt
+
+
+
+v0.47.2
+
+4\. Dezember 2026
+
+**Updates für Partner-Nodes**
+
+  * [**FLUX 3.1 Image**](https://github.com/Comfy-Org/ComfyUI/pull/18145): Text-zu-Bild- und Bearbeitungs-Node mit bis zu 10 Referenzbildern sowie den Modi fast und quality
+  * [**LTX Video Compositing**](https://github.com/Comfy-Org/ComfyUI/pull/18141): Fügt ein eingefügtes Element in Filmmaterial ein und passt dabei Licht und Farbe an
+  * [**Fish Audio S3 Pro**](https://github.com/Comfy-Org/ComfyUI/pull/18131): s3-pro wurde zu den Text to Speech-Modellen hinzugefügt und transcribe-2-pro zu Speech to Text
+  * [**Pruna and Runway on Comfy Router**](https://github.com/Comfy-Org/ComfyUI/pull/18091): Die Pruna- und Runway-Nodes wurden auf das Router-Backend umgestellt
+  * [**Runway Gen3a und First-Last-Frame entfernt**](https://github.com/Comfy-Org/ComfyUI/pull/18091): Eingestellt; Gen4 Turbo und die Aleph2-Nodes bleiben erhalten
+
+
 
 v0.47.1
 
@@ -4183,10 +4471,12 @@ v0.3.40
 
 
 
+Zuletzt geändert am 23. Dezember 2026
+
 War diese Seite hilfreich?
 
 JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/changelog/index.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/changelog)
 
-[Fehlerbehebung](https://docs.comfy.org/de/manager/troubleshooting)
+[Neu in Comfy](https://docs.comfy.org/de/whats-new)

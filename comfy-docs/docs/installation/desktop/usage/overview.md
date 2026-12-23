@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/overview/
 title: Get around Comfy Desktop: Home, sidebar, and title bar - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:51:58.017482+00:00
+fetched_at: 2026-12-23T14:43:38.112344+00:00
 ---
 
 # Get around Comfy Desktop: Home, sidebar, and title bar - ComfyUI

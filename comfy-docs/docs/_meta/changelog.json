@@ -1,7 +1,7 @@
 {
   "url": "https://docs.comfy.org/changelog/",
   "file": "changelog.md",
-  "title": "Changelog - ComfyUI",
+  "title": "ComfyUI Changelog - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-11-29T16:04:39.861971+00:00"
+  "fetched_at": "2026-12-23T14:43:32.537849+00:00"
 }

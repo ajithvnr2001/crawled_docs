@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/collect-the-result-of-one-submitted-request/
 title: Collect the result of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:11.720543+00:00
+fetched_at: 2026-12-23T14:43:40.037897+00:00
 ---
 
 # Collect the result of one submitted request. - ComfyUI
@@ -148,6 +148,8 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "asset_save_status": "saved",
+      "asset_save_error_type": "invalid_input",
+      "failure_stage": "save",
       "asset_outputs": [
         {
           "output_index": 0,
@@ -718,6 +720,8 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "asset_save_status": "saved",
+      "asset_save_error_type": "invalid_input",
+      "failure_stage": "save",
       "asset_outputs": [
         {
           "output_index": 0,

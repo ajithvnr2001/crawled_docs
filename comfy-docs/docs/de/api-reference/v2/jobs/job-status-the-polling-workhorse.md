@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/jobs/job-status-the-polling-workhorse/
 title: Job status (the polling workhorse) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:50.459938+00:00
+fetched_at: 2026-12-23T14:43:34.414576+00:00
 ---
 
 # Job status (the polling workhorse) - ComfyUI
@@ -745,7 +745,7 @@ application/json
 
 The job.
 
-One execution of a workflow. Durable from creation until `expires_at`; `outputs` populates incrementally during execution.
+One execution of a workflow. The record is durable from creation; output content may stop being served at `expires_at`. `outputs` populates incrementally during execution.
 
 id
 
@@ -763,7 +763,7 @@ enum<string>
 
 erforderlich
 
-Lifecycle: queued → running → succeeded | failed | expired; a cancel request, or the deletion of the deployment the job is running on, moves running → canceling → canceled. Terminal states: succeeded, canceled, failed, expired.
+Lifecycle: queued → running → succeeded | failed | expired; a job sent to a deployment stays queued until a worker has it; a cancel request, or the deletion of the deployment the job is running on, moves running → canceling → canceled. Terminal states: succeeded, canceled, failed, expired.
 
 Verfügbare Optionen: 
 
@@ -805,13 +805,15 @@ string<date-time>
 
 erforderlich
 
-Retention deadline — a platform property, not an API constant.
+When the job's output content may stop being served — a platform property, not an API constant. The job record stays past it.
 
 queue_position
 
 integer | null
 
 erforderlich
+
+On a deployment, the job's place among the jobs waiting for one of its workers, oldest first; 1 is next. Null once a worker has the job, and where the serving surface does not report it.
 
 progress
 
@@ -915,4 +917,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/api-reference/v2/jobs/job-status-the-polling-workhorse.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/api-reference/v2/jobs/job-status-the-polling-workhorse)
 
-[Submit a workflow for execution](https://docs.comfy.org/de/api-reference/v2/jobs/submit-a-workflow-for-execution)[The workflow behind a job — authoring version if pinned, executed graph otherwise](https://docs.comfy.org/de/api-reference/v2/jobs/the-workflow-behind-a-job-%E2%80%94-authoring-version-if-pinned-executed-graph-otherwise)
+[Submit a workflow for execution](https://docs.comfy.org/de/api-reference/v2/jobs/submit-a-workflow-for-execution)[The workflow behind a job — authoring version if verified, executed graph otherwise](https://docs.comfy.org/de/api-reference/v2/jobs/the-workflow-behind-a-job-%E2%80%94-authoring-version-if-verified-executed-graph-otherwise)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/run-a-partner-model-synchronously-by-canonical-model-id/
 title: Run a partner model synchronously by canonical model ID. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:12.002601+00:00
+fetched_at: 2026-12-23T14:43:41.372376+00:00
 ---
 
 # Run a partner model synchronously by canonical model ID. - ComfyUI
@@ -1453,7 +1453,7 @@ boolean
 
 по умолчанию:false
 
-Not supported on synchronous calls; to save outputs to your Comfy Cloud workspace assets, send `persist_outputs=true` on the queued submit, `POST /v2/models/{provider}/{model}/requests`. `persist_outputs=true` here is refused `400` with `error_type: invalid_input`, and nothing is run. Omitted, or `false`: no effect. Any value other than `true` or `false` is refused `400` with `error_type: invalid_input`.
+Asks Comfy to save this run's outputs to your Comfy Cloud workspace assets in the background, where saving on synchronous calls is turned on; where it is not, send `persist_outputs=true` on the queued submit, `POST /v2/models/{provider}/{model}/requests`, instead. Omitted, or `false` (the default): nothing is saved. Any value other than `true` or `false` is refused `400` with `error_type: invalid_input`. `true` is checked before the model runs, so a refusal runs nothing and charges nothing. While saving on synchronous calls is not turned on for this environment it is refused `400` with `error_type: invalid_input`, and so is a model whose output cannot be saved. A credential with no Comfy workspace is refused `403` with `error_type: not_enabled`. A workspace that has zero data retention enabled is refused `403` with `error_type: persist_outputs_forbidden`. If the workspace's retention setting cannot be confirmed yet, the request is refused `503` with `error_type: service_unavailable`; retry with backoff. Otherwise the model runs and its `200` is unchanged, plus two headers: `X-Comfy-Router-Request-Id`, the id the save is tracked under and the `request_id` to read its outcome with on `GET /v2/models/{provider}/{model}/requests/{request_id}/status`, and `X-Comfy-Router-Asset-Save-Status`. The save starts after the run has succeeded. If it fails, the response, its status and the charge stay as they are, and the model is never run again. A retry with the same `Idempotency-Key` must send the same `persist_outputs` value, and returns the same `X-Comfy-Router-Request-Id`. A run handed to the queue with `Prefer: respond-async` follows the queued submit's rules for `persist_outputs` instead.
 
 #### Тело
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/assets/asset-bytes/
 title: Asset bytes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:13.707931+00:00
+fetched_at: 2026-12-23T14:43:37.270462+00:00
 ---
 
 # Asset bytes - ComfyUI
@@ -693,4 +693,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/api-reference/v2/assets/asset-bytes.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/v2/assets/asset-bytes)
 
-[Delete an asset record](https://docs.comfy.org/api-reference/v2/assets/delete-an-asset-record)[List jobs, newest first](https://docs.comfy.org/api-reference/v2/jobs/list-jobs-newest-first)
+[Delete an asset record](https://docs.comfy.org/api-reference/v2/assets/delete-an-asset-record)[Where an asset came from, one step back](https://docs.comfy.org/api-reference/v2/assets/where-an-asset-came-from-one-step-back)

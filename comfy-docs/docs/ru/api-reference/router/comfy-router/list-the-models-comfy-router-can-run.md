@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/list-the-models-comfy-router-can-run/
 title: List the models Comfy Router can run. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:12.999605+00:00
+fetched_at: 2026-12-23T14:43:40.304379+00:00
 ---
 
 # List the models Comfy Router can run. - ComfyUI
@@ -853,4 +853,4 @@ Pattern: `^[A-Za-z0-9._~+/=-]+$`
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/api-reference/router/comfy-router/list-the-models-comfy-router-can-run.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/api-reference/router/comfy-router/list-the-models-comfy-router-can-run)
 
-[Возможности и ограничения](https://docs.comfy.org/ru/development/comfy-router/limitations)[List your queued requests that asked to save their outputs.](https://docs.comfy.org/ru/api-reference/router/comfy-router/list-your-queued-requests-that-asked-to-save-their-outputs)
+[Возможности и ограничения](https://docs.comfy.org/ru/development/comfy-router/limitations)[List your requests.](https://docs.comfy.org/ru/api-reference/router/comfy-router/list-your-requests)

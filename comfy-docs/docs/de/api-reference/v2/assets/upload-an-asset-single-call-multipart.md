@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/assets/upload-an-asset-single-call-multipart/
 title: Upload an asset (single-call multipart) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:50.608848+00:00
+fetched_at: 2026-12-23T14:43:34.842955+00:00
 ---
 
 # Upload an asset (single-call multipart) - ComfyUI
@@ -949,7 +949,7 @@ expires_at
 
 string<date-time> | null
 
-Retention deadline for the asset itself (distinct from `url_expires_at`, the signed URL's validity). Null or absent means the asset is non-expiring. On a dedup-hit create response the deadline may be later than now + the requested/default retention: re-referencing content extends its retention, never shortens it.
+When the asset's content may stop being served (distinct from `url_expires_at`, the signed URL's validity). On Comfy Cloud the record stays past it; where a serverless deployment sweeps expired assets, the record is deleted with the content. Null or absent means the asset is non-expiring. On a dedup-hit create response the deadline may be later than now + the requested/default retention: re-referencing content extends its retention, never shortens it.
 
 job_id
 

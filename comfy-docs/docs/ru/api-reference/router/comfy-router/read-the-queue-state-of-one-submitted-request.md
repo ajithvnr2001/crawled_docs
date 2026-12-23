@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request/
 title: Read the queue state of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:11.205974+00:00
+fetched_at: 2026-12-23T14:43:39.345897+00:00
 ---
 
 # Read the queue state of one submitted request. - ComfyUI
@@ -139,6 +139,8 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "asset_save_status": "saved",
+      "asset_save_error_type": "invalid_input",
+      "failure_stage": "save",
       "asset_outputs": [
         {
           "output_index": 0,
@@ -620,6 +622,8 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "asset_save_status": "saved",
+      "asset_save_error_type": "invalid_input",
+      "failure_stage": "save",
       "asset_outputs": [
         {
           "output_index": 0,
@@ -999,7 +1003,7 @@ Pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`
 
 application/json
 
-OK - the request's current queue state. `status` is one of the three states; `queue_position` is present while the request is still `IN_QUEUE`; `error_type` is present only on a `COMPLETED` request that failed or was cancelled. `X-Comfy-Credits-Used` is present on a request that completed successfully once its cost is known, with the value the result collect carries. `asset_save_status`, `asset_outputs` and `assets` are present only for a request admitted with `persist_outputs: true`; they report the output save and are independent of `status`/`error_type` \- a save that is `failed` or `partial` never changes whether the request itself succeeded - and this is the one read where they stay readable once the collect route has aged the stored result out to `410 result_expired`.
+OK - the request's current queue state. `status` is one of the three states; `queue_position` is present while the request is still `IN_QUEUE`; `error_type` is present only on a `COMPLETED` request that failed or was cancelled. `X-Comfy-Credits-Used` is present on a request that completed successfully once its cost is known, with the value the result collect carries. `asset_save_status`, `asset_outputs` and `assets` are present only for a request admitted with `persist_outputs: true`; `asset_save_error_type` and `failure_stage` are added when a synchronous run's save is `failed` or `partial`. They report the output save and are independent of `status`/`error_type` \- a save that is `failed` or `partial` never changes whether the request itself succeeded - and this is the one read where they stay readable once the collect route has aged the stored result out to `410 result_expired`.
 
 One queued request's current state, composed with the same three URLs the submission returned.
 
@@ -1107,7 +1111,7 @@ asset_save_status
 
 enum<string>
 
-Present only on a request admitted with `persist_outputs: true`; absent, not null, on every other request, which asked for no save and has nothing to report here. It and `asset_outputs`/`assets` stay readable for a request whose stored result has since aged out - including one the collect route now answers `410 result_expired` \- so a save's outcome remains visible here after the generated output itself is gone from Comfy. A caller that no longer holds the `request_id` rediscovers it from the history list, `GET /v2/models/requests`, which lists every request submitted with `persist_outputs: true` with these same three fields. A save that is `failed` or `partial` never changes this request's own `status` or `error_type`, the charge, or the stored result.
+Present only on a request admitted with `persist_outputs: true`; absent, not null, on every other request, which asked for no save and has nothing to report here. It and `asset_outputs`/`assets` stay readable for a request whose stored result has since aged out - including one the collect route now answers `410 result_expired` \- so a save's outcome remains visible here after the generated output itself is gone from Comfy. A caller that no longer holds the `request_id` rediscovers it from the history list, `GET /v2/models/requests`, which lists every request sent with `persist_outputs: true` with these same fields. A save that is `failed` or `partial` never changes this request's own `status` or `error_type`, the charge, or the stored result.
 
 Доступные опции: 
 
@@ -1126,6 +1130,26 @@ Present only on a request admitted with `persist_outputs: true`; absent, not nul
 Пример:
 
 `"saved"`
+
+asset_save_error_type
+
+string
+
+Present only on a synchronous run whose `asset_save_status` is `failed` or `partial`, and then `persist_outputs_save_failed`. It is the save's failure and never the run's: `status` stays `COMPLETED` and `error_type` stays absent. Do not run the request again to retry the save, because that starts and charges a new generation. A queued request reports a failed save through `asset_save_status` and `asset_outputs` alone.
+
+Пример:
+
+`"invalid_input"`
+
+failure_stage
+
+string
+
+Where the failure `asset_save_error_type` names happened. Present only alongside it, and `save` today. A client must tolerate a value it does not recognise.
+
+Пример:
+
+`"save"`
 
 asset_outputs
 
@@ -1149,4 +1173,4 @@ Show child attributes
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request)
 
-[Ask for one submitted request to be cancelled.](https://docs.comfy.org/ru/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled)[Submit a Kling 4.0 image-to-video task in Kling's native shape.](https://docs.comfy.org/ru/api-reference/router/comfy-router/submit-a-kling-40-image-to-video-task-in-klings-native-shape)
+[Find where a finished request's result can be fetched now.](https://docs.comfy.org/ru/api-reference/router/comfy-router/find-where-a-finished-requests-result-can-be-fetched-now)[Submit a Kling 4.0 image-to-video task in Kling's native shape.](https://docs.comfy.org/ru/api-reference/router/comfy-router/submit-a-kling-40-image-to-video-task-in-klings-native-shape)

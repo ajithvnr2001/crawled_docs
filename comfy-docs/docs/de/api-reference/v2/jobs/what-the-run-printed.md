@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/jobs/what-the-run-printed/
 title: What the run printed - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:51.241229+00:00
+fetched_at: 2026-12-23T14:43:33.647841+00:00
 ---
 
 # What the run printed - ComfyUI
@@ -307,7 +307,7 @@ The header is absent on a surface that captures no logs, and on a build that doe
 
 **Only jobs run on the serverless platform** (a `{deployment}.run.comfy.app` host) have one today. An implementation that captures no logs must still serve this operation, answering `204` for every job it can read, so that the two answers stay distinct — Comfy Cloud does. A self-hosted deployment on a build predating this operation has not implemented it yet and will answer a routing `404` instead, which is the case `job.urls.logs` exists to keep a client out of: its absence says the surface has no logs at all, without a request.
 
-Tied to the job’s own retention: this `404`s under the same conditions `GET /api/v2/jobs/{id}` does (unknown, not-yours, or past its retention deadline). Nothing ages a log out ahead of the job’s own `expires_at`. Account deletion is an exception: it clears the workflow, caller labels and log in a personal workspace the account occupies alone. A scrubbed job answers `200` with empty `text`, `truncated: false`, `complete: true` and `captured_at` set to the scrub time, even if it never captured a worker log.
+Tied to the job record: this `404`s under the same conditions `GET /api/v2/jobs/{id}` does (unknown or not yours). The job record stays past `expires_at`; nothing ages a log out on its own. Account deletion is an exception: it clears the workflow, caller labels and log in a personal workspace the account occupies alone. A scrubbed job answers `200` with empty `text`, `truncated: false`, `complete: true` and `captured_at` set to the scrub time, even if it never captured a worker log.
 
 Live tailing is not offered here yet. When it is, it arrives on this same path under `Accept: text/event-stream`, leaving this JSON snapshot the default; its resume semantics will be defined then, against a capture that is incremental. Until then the SSE `log` event on `GET /api/v2/jobs/{id}/events` is the reserved live rail, and this is the authoritative snapshot it reconciles against.
 
@@ -682,4 +682,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/api-reference/v2/jobs/what-the-run-printed.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/api-reference/v2/jobs/what-the-run-printed)
 
-[The workflow behind a job — authoring version if pinned, executed graph otherwise](https://docs.comfy.org/de/api-reference/v2/jobs/the-workflow-behind-a-job-%E2%80%94-authoring-version-if-pinned-executed-graph-otherwise)[Live event stream (SSE)](https://docs.comfy.org/de/api-reference/v2/jobs/live-event-stream-sse)
+[A job's recorded inputs and where each came from](https://docs.comfy.org/de/api-reference/v2/jobs/a-jobs-recorded-inputs-and-where-each-came-from)[Live event stream (SSE)](https://docs.comfy.org/de/api-reference/v2/jobs/live-event-stream-sse)

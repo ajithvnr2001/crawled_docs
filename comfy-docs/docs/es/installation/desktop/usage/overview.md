@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/usage/overview/
 title: C\u00f3mo usar Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:07.998205+00:00
+fetched_at: 2026-12-23T14:43:37.699215+00:00
 ---
 
 # Cómo usar Comfy Desktop - ComfyUI
@@ -32,7 +32,7 @@ Guía de uso
 
 Copiar páginaCopiar página
 
-Descripción general de Comfy Desktop: crear instalaciones nuevas, administrar instancias y más
+Conoce Comfy Desktop tras el primer inicio: Home, la barra lateral, el tour guiado, el menú de la barra de título, tu espacio de trabajo y Credits.
 
 Copiar páginaCopiar página
 
@@ -185,7 +185,7 @@ Comfy Desktop no puede leer tu saldo. Mantén el puntero sobre **Créditos** par
 
 Reporta un problema con Comfy Desktop en [GitHub](https://github.com/Comfy-Org/Comfy-Desktop/issues). Reporta un problema con esta documentación en el [repositorio de documentación](https://github.com/Comfy-Org/docs/issues).
 
-Última modificación el 21 de diciembre de 2026
+Última modificación el 23 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

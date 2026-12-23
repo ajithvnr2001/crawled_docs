@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/read-one-partner-models-catalog-entry-by-canonical-model-id/
 title: Read one partner model's catalog entry by canonical model ID. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:12.295055+00:00
+fetched_at: 2026-12-23T14:43:40.483138+00:00
 ---
 
 # Read one partner model's catalog entry by canonical model ID. - ComfyUI
@@ -897,4 +897,4 @@ Pattern: `^https://`
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/api-reference/router/comfy-router/read-one-partner-models-catalog-entry-by-canonical-model-id.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/api-reference/router/comfy-router/read-one-partner-models-catalog-entry-by-canonical-model-id)
 
-[List your queued requests that asked to save their outputs.](https://docs.comfy.org/ru/api-reference/router/comfy-router/list-your-queued-requests-that-asked-to-save-their-outputs)[Run a partner model synchronously by canonical model ID.](https://docs.comfy.org/ru/api-reference/router/comfy-router/run-a-partner-model-synchronously-by-canonical-model-id)
+[List your requests.](https://docs.comfy.org/ru/api-reference/router/comfy-router/list-your-requests)[Run a partner model synchronously by canonical model ID.](https://docs.comfy.org/ru/api-reference/router/comfy-router/run-a-partner-model-synchronously-by-canonical-model-id)

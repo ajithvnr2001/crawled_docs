@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled/
 title: Ask for one submitted request to be cancelled. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:14.027451+00:00
+fetched_at: 2026-12-23T14:43:41.460017+00:00
 ---
 
 # Ask for one submitted request to be cancelled. - ComfyUI
@@ -123,6 +123,8 @@ cURL
 404
 
 409
+
+422
 
 429
 
@@ -312,6 +314,13 @@ default
     
     
     {
+      "request_id": "6f1a1a6e-6a53-4a5f-9d3a-2b3b0a1f9c21",
+      "status": "IN_FLIGHT",
+      "detail": "<string>"
+    }
+    
+    
+    {
       "detail": "<string>",
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
@@ -442,7 +451,7 @@ Comfy Router
 
 Seite kopierenSeite kopieren
 
-Asks Comfy to stop a request that has not finished. It is a request, not a guarantee, and the `202` says exactly that: `CANCELLATION_REQUESTED` means the ask was accepted, not that the run has stopped. A run already on the wire at a partner may complete anyway - and a partner generation that completes is charged, whether or not anyone collected it - so a caller who needs to know what actually happened reads the status endpoint afterwards, where a cancellation that took effect is `COMPLETED` carrying an `error_type` like every other terminal outcome.
+Asks Comfy to stop a submitted request. A `202 CANCELLATION_REQUESTED` acknowledges the ask. Poll the request status to learn whether it stopped.
 
 Seite kopierenSeite kopieren
 
@@ -593,6 +602,8 @@ cURL
 
 409
 
+422
+
 429
 
 503
@@ -777,6 +788,13 @@ default
     {
       "request_id": "6f1a1a6e-6a53-4a5f-9d3a-2b3b0a1f9c21",
       "status": "CANCELLATION_REQUESTED"
+    }
+    
+    
+    {
+      "request_id": "6f1a1a6e-6a53-4a5f-9d3a-2b3b0a1f9c21",
+      "status": "IN_FLIGHT",
+      "detail": "<string>"
     }
     
     
@@ -1001,7 +1019,7 @@ enum<string>
 
 erforderlich
 
-What a cancellation ask found, for the two outcomes that describe a request this route actually resolved. Both are mirrored by the HTTP status, so a client may branch on either.
+The state reported by a cancellation response. `CANCELLATION_REQUESTED` acknowledges the cancellation request. `ALREADY_COMPLETED` reports a terminal request.
 
 Verfügbare Optionen: 
 
@@ -1019,4 +1037,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled)
 
-[Collect the result of one submitted request.](https://docs.comfy.org/de/api-reference/router/comfy-router/collect-the-result-of-one-submitted-request)[Read the queue state of one submitted request.](https://docs.comfy.org/de/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request)
+[Collect the result of one submitted request.](https://docs.comfy.org/de/api-reference/router/comfy-router/collect-the-result-of-one-submitted-request)[Find where a finished request's result can be fetched now.](https://docs.comfy.org/de/api-reference/router/comfy-router/find-where-a-finished-requests-result-can-be-fetched-now)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/submit-a-kling-40-image-to-video-task-in-klings-native-shape/
 title: Submit a Kling 4.0 image-to-video task in Kling's native shape. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:13.278846+00:00
+fetched_at: 2026-12-23T14:43:40.987473+00:00
 ---
 
 # Submit a Kling 4.0 image-to-video task in Kling's native shape. - ComfyUI
@@ -1373,7 +1373,7 @@ options
 
 object | null
 
-General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. An explicit null `options` is treated as absent.
+General configuration such as watermark options. `callback_url` and `external_task_id` are not supported: both are removed, at the top level and inside `options`, before the request reaches Kling. Poll by the task id in the submit response. An explicit null `options` is treated as absent.
 
 Show child attributes
 

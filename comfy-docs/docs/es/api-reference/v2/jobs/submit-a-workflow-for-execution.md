@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/jobs/submit-a-workflow-for-execution/
 title: Submit a workflow for execution - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:12.550828+00:00
+fetched_at: 2026-12-23T14:43:35.965678+00:00
 ---
 
 # Submit a workflow for execution - ComfyUI
@@ -1086,7 +1086,7 @@ application/json
 
 Job created and queued.
 
-One execution of a workflow. Durable from creation until `expires_at`; `outputs` populates incrementally during execution.
+One execution of a workflow. The record is durable from creation; output content may stop being served at `expires_at`. `outputs` populates incrementally during execution.
 
 id
 
@@ -1104,7 +1104,7 @@ enum<string>
 
 requerido
 
-Lifecycle: queued → running → succeeded | failed | expired; a cancel request, or the deletion of the deployment the job is running on, moves running → canceling → canceled. Terminal states: succeeded, canceled, failed, expired.
+Lifecycle: queued → running → succeeded | failed | expired; a job sent to a deployment stays queued until a worker has it; a cancel request, or the deletion of the deployment the job is running on, moves running → canceling → canceled. Terminal states: succeeded, canceled, failed, expired.
 
 Opciones disponibles: 
 
@@ -1146,13 +1146,15 @@ string<date-time>
 
 requerido
 
-Retention deadline — a platform property, not an API constant.
+When the job's output content may stop being served — a platform property, not an API constant. The job record stays past it.
 
 queue_position
 
 integer | null
 
 requerido
+
+On a deployment, the job's place among the jobs waiting for one of its workers, oldest first; 1 is next. Null once a worker has the job, and where the serving surface does not report it.
 
 progress
 
