@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/human-in-the-loop/useInterrupt/
 title: Pausing the Agent for Input
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.282128+00:00
+fetched_at: 2026-12-23T09:47:30.401016+00:00
 ---
 
 # Pausing the Agent for Input

@@ -1,133 +1,137 @@
 ---
 url: https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/slots/
-title: Slots
+title: Slots (Subcomponents)
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:14:38.391795+00:00
+fetched_at: 2026-12-23T09:47:56.100721+00:00
 ---
 
-# Slots
+# Slots (Subcomponents)
 
 > Source: https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/slots/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+Chat/Custom Look and Feel
 
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLlamaIndex
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/llamaindex)[Quickstart](https://docs.copilotkit.ai/llamaindex/quickstart)[Build with agents](https://docs.copilotkit.ai/llamaindex/build-with-agents)[Intelligence](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Basics
-
-Chat
-
-[Prebuilt Components](https://docs.copilotkit.ai/llamaindex/prebuilt-components)
-
-Custom Look and Feel
-
-[Slots](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/slots)[Headless UI](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/headless-ui)
-
-[Programmatic Control](https://docs.copilotkit.ai/llamaindex/programmatic-control)
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/llamaindex/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/llamaindex/webmcp)
-
-Agent capabilities
-
-LlamaIndex
-
-[Sub-agents](https://docs.copilotkit.ai/llamaindex/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/llamaindex/learning)
-
-[User Memories](https://docs.copilotkit.ai/llamaindex/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/llamaindex/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/llamaindex/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/llamaindex/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/llamaindex/intelligence/analytics)[Channels](https://docs.copilotkit.ai/llamaindex/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/llamaindex/telemetry)[Community frameworks](https://docs.copilotkit.ai/llamaindex/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Slots
-
-BasicsChatCustom Look and Feel
-
-# Slots
+# Slots (Subcomponents)
 
 Customize any part of the chat UI by overriding individual sub-components via slots.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Chat Customization (Slots)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+DemoCode
 
-## What is this?#
+[](https://showcase-llamaindex-production.up.railway.app/demos/chat-slots "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/llamaindex/src/app/demos/chat-slots "View the code on GitHub")
 
-Every CopilotKit chat component is built from composable **slots** — named sub-components that you can override individually. The slot system gives you three levels of customization without needing to rebuild the entire UI:
+Waking up the demo
 
-  1. **Tailwind classes** — pass a string to add/override CSS classes
-  2. **Props override** — pass an object to override specific props on the default component
-  3. **Custom component** — pass your own React component to fully replace a slot
+## What is this?Copy Anchor Link
+
+Every CopilotKit chat component is built from composable **slots** , named sub-components you can override individually. The slot system gives you three levels of customization without needing to rebuild the entire UI:
+
+  1. **Tailwind classes** : pass a string to add/override CSS classes
+  2. **Props override** : pass an object to override specific props on the default component
+  3. **Custom component** : pass your own React component to fully replace a slot
 
 
 
-Slots are recursive — you can drill into nested sub-components at any depth.
+Slots are recursive: you can drill into nested sub-components at any depth.
 
-## Tailwind Classes#
+## What it looks like in codeCopy Anchor Link
 
-The simplest way to customize a slot. Pass a Tailwind class string and it will be merged with the default component's classes.
+The demo above overrides many slots on `<CopilotChat>` and outlines each one. The three examples below show the welcome screen, the assistant message, and the input disclaimer. Each slot is just a prop; the demo extracts them into locals so the override points are easy to see.
+
+### Welcome screen slotCopy Anchor Link
+
+The `welcomeScreen` prop replaces the empty-state view shown before the first message is sent. The demo swaps in a gradient card that still renders the default input and suggestions:
+
+slot-overrides.tsx
+
+Copy Text
+    
+    
+    import type {
+      CopilotChatAssistantMessage,
+      CopilotChatInput,
+      CopilotChatView,
+    } from "@copilotkit/react-core/v2";
+    
+    declare const CustomWelcomeScreen: React.ComponentType;
+    declare const CustomAssistantMessage: React.ComponentType;
+    declare const CustomDisclaimer: React.ComponentType;
+    
+    export function ChatSlotsTeachingExtracts() {
+      const welcomeScreen =
+        CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;
+
+### Assistant message slotCopy Anchor Link
+
+Drill into `messageView={{ assistantMessage: ... }}` to wrap every assistant response. The demo wraps the default component with a tinted card and a small "slot" badge so you can see the override is active during the message flow:
+
+slot-overrides.tsx
+
+Copy Text
+    
+    
+    import type {
+      CopilotChatAssistantMessage,
+      CopilotChatInput,
+      CopilotChatView,
+    } from "@copilotkit/react-core/v2";
+    
+    declare const CustomWelcomeScreen: React.ComponentType;
+    declare const CustomAssistantMessage: React.ComponentType;
+    declare const CustomDisclaimer: React.ComponentType;
+    
+    export function ChatSlotsTeachingExtracts() {
+      const welcomeScreen =
+        CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;
+    
+      const messageView = {
+        assistantMessage:
+          CustomAssistantMessage as unknown as typeof CopilotChatAssistantMessage,
+      };
+
+### Disclaimer slotCopy Anchor Link
+
+The `input={{ disclaimer: ... }}` sub-slot lets you replace the small text shown below the input. The demo tags its disclaimer, so you can see that the override stays after the first message:
+
+slot-overrides.tsx
+
+Copy Text
+    
+    
+    import type {
+      CopilotChatAssistantMessage,
+      CopilotChatInput,
+      CopilotChatView,
+    } from "@copilotkit/react-core/v2";
+    
+    declare const CustomWelcomeScreen: React.ComponentType;
+    declare const CustomAssistantMessage: React.ComponentType;
+    declare const CustomDisclaimer: React.ComponentType;
+    
+    export function ChatSlotsTeachingExtracts() {
+      const welcomeScreen =
+        CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;
+    
+      const messageView = {
+        assistantMessage:
+          CustomAssistantMessage as unknown as typeof CopilotChatAssistantMessage,
+      };
+    
+      const input = {
+        disclaimer:
+          CustomDisclaimer as unknown as typeof CopilotChatInput.Disclaimer,
+      };
+
+## Tailwind ClassesCopy Anchor Link
+
+Pass a Tailwind class string. CopilotKit merges it with the classes of the default component.
 
 page.tsx
+
+Copy Text
     
     
     import { CopilotChat } from "@copilotkit/react-core/v2";
@@ -141,11 +145,15 @@ page.tsx
       );
     }
 
-## Props Override#
+Reload the page. The message list has a gray background and the input has a blue border.
+
+## Props OverrideCopy Anchor Link
 
 Pass an object to override specific props on the default component. This is useful for adding `className`, event handlers, data attributes, or any other prop the default component accepts.
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
@@ -156,23 +164,26 @@ page.tsx
       input={{ autoFocus: true }}
     />
 
-## Custom Components#
+## Custom ComponentsCopy Anchor Link
 
-For full control, pass your own React component. It receives all the same props as the default component.
+For full control, pass your own React component. It receives all the same props as the default component. The slot type is the default component, so cast your component to that type.
 
 page.tsx
+
+Copy Text
     
     
-    import { CopilotChat } from "@copilotkit/react-core/v2";
+    import {
+      CopilotChat,
+      CopilotChatMessageView,
+      type CopilotChatMessageViewProps,
+    } from "@copilotkit/react-core/v2";
     
-    const CustomMessageView = ({ messages, isRunning }) => (
+    const CustomMessageView = ({ messages, isRunning }: CopilotChatMessageViewProps) => (
       <div className="space-y-4 p-6">
         {messages?.map((msg) => (
-          <div
-            key={msg.id}
-            className={msg.role === "user" ? "text-right" : "text-left"}
-          >
-            {msg.content}
+          <div key={msg.id} className={msg.role === "user" ? "text-right" : "text-left"}>
+            {typeof msg.content === "string" ? msg.content : null}
           </div>
         ))}
         {isRunning && <div className="animate-pulse">Thinking...</div>}
@@ -180,20 +191,20 @@ page.tsx
     );
     
     export function Chat() {
-      return (
-        <CopilotChat messageView={CustomMessageView} />
-      );
+      return <CopilotChat messageView={CustomMessageView as typeof CopilotChatMessageView} />;
     }
 
-## Nested Slots (Drill-Down)#
+## Nested Slots (Drill-Down)Copy Anchor Link
 
 Slots are recursive. You can customize sub-components at any depth by nesting objects.
 
-### Two levels deep#
+### Two levels deepCopy Anchor Link
 
 Override the assistant message's toolbar within the message view:
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
@@ -206,190 +217,69 @@ page.tsx
       }}
     />
 
-### Three levels deep#
+### One toolbar buttonCopy Anchor Link
 
 Override a specific button inside the assistant message toolbar:
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
       messageView={{
         assistantMessage: {
-          copyButton: ({ onClick }) => <button onClick={onClick}>Copy</button>,
+          copyButton: ({ onClick }) => (
+            <button onClick={onClick}>Copy</button>
+          ),
         },
       }}
     />
 
-### Input sub-slots#
+### Tool callsCopy Anchor Link
+
+The `assistantMessage` slot holds `toolCallsView`, which renders the tool calls of one assistant message. Wrap the default `CopilotChatToolCallsView` to change the container while keeping your registered tool renderers:
 
 page.tsx
+
+Copy Text
     
     
-    <CopilotChat
-      input={{
-        textArea: CustomTextArea,
-        sendButton: CustomSendButton,
-      }}
-    />
-
-### Scroll view sub-slots#
-
-page.tsx
-    
-    
-    <CopilotChat
-      scrollView={{
-        feather: CustomFeather,
-        scrollToBottomButton: CustomScrollButton,
-      }}
-    />
-
-### Suggestion view sub-slots#
-
-page.tsx
-    
-    
-    <CopilotChat
-      suggestionView={{
-        suggestion: CustomSuggestionPill,
-        container: CustomSuggestionContainer,
-      }}
-    />
-
-## Children Render Function#
-
-For complete layout control, use the `children` render function pattern. This gives you pre-built slot elements that you can arrange however you want.
-
-page.tsx
-    
-    
-    import { CopilotChat } from "@copilotkit/react-core/v2";
-    
-    export function Chat() {
-      return (
-        <CopilotChat>
-          {({ messageView, input, scrollView, suggestionView }) => (
-            <div className="flex flex-col h-full">
-              <header className="p-4 border-b font-semibold">My Agent</header>
-              {scrollView}
-              <div className="border-t p-4">{input}</div>
-            </div>
-          )}
-        </CopilotChat>
-      );
-    }
-
-## Reshaping the Message List#
-
-Slots change how each message renders. To change _which_ messages render — hide some, replace them, reorder them — pass `transformMessages` to the message view. It receives the whole list and returns the list to render.
-
-page.tsx
-    
-    
-    import { useCallback } from "react";
-    import { CopilotChat, type Message } from "@copilotkit/react-core/v2";
-    
-    export function Chat() {
-      const transformMessages = useCallback(
-        (messages: Message[]) => messages.filter((m) => m.role !== "tool"),
-        [],
-      );
-    
-      return <CopilotChat messageView={{ transformMessages }} />;
-    }
-
-A few things to know:
-
-  * **Long threads stay virtualized.** Once a thread passes 50 messages the chat only mounts the rows on screen. It counts the messages `transformMessages` returns, so hidden messages take no row.
-  * **Tool cards keep their results.** Tool-call renderers look up results in the full list, so hiding tool-result messages, as above, does not empty the cards that display them.
-  * **Keep ids unique and stable.** Return each message id at most once. A message you build yourself, such as one that stands in for several, needs its own id, and that id must stay the same while the thread streams. Derive it from something fixed, like the id of the first message it replaces. The chat uses the last message you return to decide which one is still streaming.
-  * **Pass a stable function.** The transform reruns whenever the messages or the function change. An inline function works, but reruns on every render.
-
-
-
-### Grouping messages into one row#
-
-To render several messages together — a run of tool calls collapsed into one block, say — pass `groupMessages`. It receives the list (after `transformMessages`, if you use both) and returns rows: `messageRow(message)` for a message on its own, `messageGroup({ key, messages, wrapper })` for messages rendered together inside your `wrapper`.
-
-page.tsx
-    
-    
-    import { useCallback } from "react";
     import {
       CopilotChat,
-      messageGroup,
-      messageRow,
-      type Message,
-      type MessageGroupWrapperProps,
-      type MessageRow,
+      CopilotChatToolCallsView,
+      type CopilotChatToolCallsViewProps,
     } from "@copilotkit/react-core/v2";
     
-    // Define wrappers at module level. One created inside groupMessages is a new
-    // component on every call, so React would remount it each time.
-    function ToolActivity({
-      messages,
-      children,
-      state,
-      setState,
-    }: MessageGroupWrapperProps<boolean>) {
-      const open = state ?? false;
-      return (
-        <div className="rounded-lg border">
-          <button onClick={() => setState(!open)}>
-            {messages.length} tool steps {open ? "▾" : "▸"}
-          </button>
-          {open && children}
-        </div>
-      );
-    }
-    
-    // An assistant message that also carries text stays on its own row, so the
-    // text (or a card waiting on the user) is never folded into a closed group.
-    const isToolStep = (m: Message) =>
-      m.role === "tool" ||
-      (m.role === "assistant" && !!m.toolCalls?.length && !m.content);
+    const CustomToolCallsView = (props: CopilotChatToolCallsViewProps) => (
+      <div className="rounded-lg border border-dashed p-2">
+        <CopilotChatToolCallsView {...props} />
+      </div>
+    );
     
     export function Chat() {
-      const groupMessages = useCallback((messages: Message[]): MessageRow[] => {
-        const rows: MessageRow[] = [];
-        let run: Message[] = [];
-        const flush = () => {
-          if (run.length > 0) {
-            rows.push(
-              messageGroup({ key: run[0].id, messages: run, wrapper: ToolActivity }),
-            );
-          }
-          run = [];
-        };
-        for (const message of messages) {
-          if (isToolStep(message)) run.push(message);
-          else {
-            flush();
-            rows.push(messageRow(message));
-          }
-        }
-        flush();
-        return rows;
-      }, []);
-    
-      return <CopilotChat messageView={{ groupMessages }} />;
+      return (
+        <CopilotChat
+          messageView={{
+            assistantMessage: { toolCallsView: CustomToolCallsView },
+          }}
+        />
+      );
     }
 
-  * **A group is one row.** Virtualization windows and measures it as a whole, and expanding it is just that row growing. The 50-message threshold still counts messages, so a long thread folded into a few groups stays virtualized.
-  * **The wrapper's state outlives the row.** `state` and `setState` are kept by the chat under the group's `key`, so a block someone expanded is still expanded when they scroll back to it. They are dropped once the key no longer appears, and cleared when the thread changes. Key a group by the id of its first message: if the backend renames that message mid-stream (some LangChain providers swap a temporary `lc_run--…` id for the final one), the chat carries the group over the same way it does a single message, so it neither remounts nor loses its state. Any other key must stay the same while the thread streams.
-  * **`children` is the default rendering** of the group's messages. Wrap it, hide it, or render the messages yourself from `messages`.
-  * **Each message goes in at most one row.** In development the chat warns when a message renders twice or two groups share a key.
+To see `CopilotChatToolCallsView` in progress, complete, expanded, and failed states, open the [`CopilotChatToolCallsView` stories](https://github.com/CopilotKit/CopilotKit/blob/main/examples/v2/react/storybook/stories/CopilotChatToolCallsView.stories.tsx) in the React Storybook.
 
+To change how calls are grouped (a card, a line of text, a stack, or one summary per turn) without writing a component, set `toolCallDisplay` on the message view. See [Grouping tool calls](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering#grouping-tool-calls).
 
+The `assistantMessage` slot also holds `markdownRenderer`, which controls how assistant markdown is rendered. It has its own guide: [Markdown Rendering](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/markdown).
 
-If you pass the message view a `children` render function to lay out the rendered messages yourself, virtualization turns off and every message is mounted. Prefer `transformMessages` and `groupMessages` for list-level changes; in development the chat warns when `children` is what turned virtualization off.
+## LabelsCopy Anchor Link
 
-## Labels#
-
-Customize any text string in the UI via the `labels` prop. This does not use the slot system — it's a separate convenience prop on `CopilotChat`, `CopilotSidebar`, and `CopilotPopup`.
+Customize any text string in the UI via the `labels` prop. This is a separate convenience prop on `CopilotChat`, `CopilotSidebar`, and `CopilotPopup`, not part of the slot system.
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
@@ -400,9 +290,9 @@ page.tsx
       }}
     />
 
-## Available Slots#
+## Available SlotsCopy Anchor Link
 
-### `CopilotChat` / `CopilotSidebar` / `CopilotPopup`#
+### `CopilotChat` / `CopilotSidebar` / `CopilotPopup`Copy Anchor Link
 
 These are the root-level slot props available on all chat components:
 
@@ -421,113 +311,8 @@ Slot| Description
 `header`| The modal header bar.  
 `toggleButton`| The open/close toggle button.  
   
-### `messageView` sub-slots#
+How is this guide?
 
-Available via `messageView={{ ... }}`:
+GoodBad
 
-Slot| Description  
----|---  
-`assistantMessage`| Renders assistant responses. Has its own sub-slots (see below).  
-`userMessage`| Renders user messages. Has its own sub-slots (see below).  
-`reasoningMessage`| Renders model reasoning/thinking steps. Has its own sub-slots (see below).  
-`cursor`| The streaming cursor indicator shown while the agent is responding.  
-  
-### `assistantMessage` sub-slots#
-
-Available via `messageView={{ assistantMessage: { ... } }}`:
-
-Slot| Description  
----|---  
-`markdownRenderer`| The markdown rendering component. See [Markdown Rendering](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/markdown).  
-`toolbar`| The action toolbar below messages.  
-`copyButton`| Copy message button.  
-`thumbsUpButton`| Thumbs up feedback button.  
-`thumbsDownButton`| Thumbs down feedback button.  
-`readAloudButton`| Read aloud button.  
-`regenerateButton`| Regenerate response button.  
-`toolCallsView`| Tool call visualization.  
-  
-### `userMessage` sub-slots#
-
-Available via `messageView={{ userMessage: { ... } }}`:
-
-Slot| Description  
----|---  
-`messageRenderer`| The text rendering component for user messages.  
-`toolbar`| The action toolbar on hover.  
-`copyButton`| Copy message button.  
-`editButton`| Edit message button.  
-`branchNavigation`| Navigation between message branches (after editing).  
-  
-### `reasoningMessage` sub-slots#
-
-Available via `messageView={{ reasoningMessage: { ... } }}`:
-
-Slot| Description  
----|---  
-`header`| The collapsible header (click to expand/collapse).  
-`contentView`| The reasoning content area.  
-`toggle`| The expand/collapse toggle wrapper.  
-  
-### `input` sub-slots#
-
-Available via `input={{ ... }}`:
-
-Slot| Description  
----|---  
-`textArea`| The text input element.  
-`sendButton`| The send/submit button.  
-`addMenuButton`| The attachment/tools menu button.  
-`startTranscribeButton`| Button to start voice transcription.  
-`cancelTranscribeButton`| Button to cancel transcription.  
-`finishTranscribeButton`| Button to finish transcription.  
-`audioRecorder`| The audio recorder component.  
-`disclaimer`| The disclaimer text below the input.  
-  
-### `scrollView` sub-slots#
-
-Available via `scrollView={{ ... }}`:
-
-Slot| Description  
----|---  
-`feather`| The gradient overlay at the bottom of the scroll area.  
-`scrollToBottomButton`| The button that appears when scrolled up.  
-  
-### `suggestionView` sub-slots#
-
-Available via `suggestionView={{ ... }}`:
-
-Slot| Description  
----|---  
-`suggestion`| Individual suggestion pill/button.  
-`container`| The container wrapping all suggestion pills.  
-  
-### `welcomeScreen` sub-slots#
-
-Available via `welcomeScreen={{ ... }}`:
-
-Slot| Description  
----|---  
-`welcomeMessage`| The welcome text shown on the empty state.  
-  
-### `header` sub-slots (Sidebar/Popup only)#
-
-Available via `header={{ ... }}`:
-
-Slot| Description  
----|---  
-`titleContent`| The title text in the header.  
-`closeButton`| The close/minimize button.  
-  
-### `toggleButton` sub-slots (Sidebar/Popup only)#
-
-Available via `toggleButton={{ ... }}`:
-
-Slot| Description  
----|---  
-`openIcon`| Icon shown when the chat is closed.  
-`closeIcon`| Icon shown when the chat is open.  
-  
-### On this page
-
-What is this?Tailwind ClassesProps OverrideCustom ComponentsNested Slots (Drill-Down)Two levels deepThree levels deepInput sub-slotsScroll view sub-slotsSuggestion view sub-slotsChildren Render FunctionReshaping the Message ListGrouping messages into one rowLabelsAvailable SlotsCopilotChat / CopilotSidebar / CopilotPopupmessageView sub-slotsassistantMessage sub-slotsuserMessage sub-slotsreasoningMessage sub-slotsinput sub-slotsscrollView sub-slotssuggestionView sub-slotswelcomeScreen sub-slotsheader sub-slots (Sidebar/Popup only)toggleButton sub-slots (Sidebar/Popup only)
+[Previous PageCSS Customization](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/css)[Next PageMarkdown Rendering](https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/markdown)

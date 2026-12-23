@@ -331,7 +331,7 @@
 {"url": "https://docs.copilotkit.ai/agno/whats-new/mcp-apps-support/", "file": "agno/whats-new/mcp-apps-support.md", "title": "Full MCP Apps Support", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/angular/ag2/", "file": "angular/ag2.md", "title": "Introduction", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/whats-new/v1-50/", "file": "agno/whats-new/v1-50.md", "title": "CopilotKit v1.50", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/angular/", "file": "angular.md", "title": "Angular quickstart", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/angular/", "file": "angular.md", "title": "Angular", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/angular/advanced-configuration/", "file": "angular/advanced-configuration.md", "title": "Advanced Configuration", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/angular/agentic-protocols/", "file": "angular/agentic-protocols.md", "title": "Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/angular/agentic-protocols/ag-ui-middleware/", "file": "angular/agentic-protocols/ag-ui-middleware.md", "title": "AG-UI Middleware", "method": "scrapling+scrapegraph"}
@@ -850,7 +850,7 @@
 {"url": "https://docs.copilotkit.ai/crewai-crews/custom-look-and-feel/headless-ui/", "file": "crewai-crews/custom-look-and-feel/headless-ui.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/custom-look-and-feel/reasoning-messages/", "file": "crewai-crews/custom-look-and-feel/reasoning-messages.md", "title": "Reasoning Messages", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/deepagents/", "file": "crewai-crews/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/crewai-crews/custom-look-and-feel/slots/", "file": "crewai-crews/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/crewai-crews/custom-look-and-feel/slots/", "file": "crewai-crews/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/examples/", "file": "crewai-crews/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/faq/", "file": "crewai-crews/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/frontend-tools/", "file": "crewai-crews/frontend-tools.md", "title": "Frontend Tools", "method": "scrapling+scrapegraph"}
@@ -975,7 +975,7 @@
 {"url": "https://docs.copilotkit.ai/deepagents/agent-spec/", "file": "deepagents/agent-spec.md", "title": "Open Agent Spec", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/agent-spec/human-in-the-loop/", "file": "deepagents/agent-spec/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/agent-spec/langgraph/", "file": "deepagents/agent-spec/langgraph.md", "title": "Agent Spec LangGraph Integration with AG-UI", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/custom-look-and-feel/slots/", "file": "custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/custom-look-and-feel/slots/", "file": "custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/agent-spec/wayflow/", "file": "deepagents/agent-spec/wayflow.md", "title": "Agent Spec WayFlow Integration with AG-UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/agentic-protocols/", "file": "deepagents/agentic-protocols.md", "title": "Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deepagents/agentic-chat-ui/", "file": "deepagents/agentic-chat-ui.md", "title": "Prebuilt Components", "method": "scrapling+scrapegraph"}
@@ -1996,7 +1996,7 @@
 {"url": "https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/css/", "file": "llamaindex/custom-look-and-feel/css.md", "title": "CSS Customization", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/copilot-runtime/", "file": "llamaindex/copilot-runtime.md", "title": "Copilot Runtime", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/reasoning-messages/", "file": "llamaindex/custom-look-and-feel/reasoning-messages.md", "title": "Reasoning Messages", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/slots/", "file": "llamaindex/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/llamaindex/custom-look-and-feel/slots/", "file": "llamaindex/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/faq/", "file": "llamaindex/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/examples/", "file": "llamaindex/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/deploy/agentcore/", "file": "llamaindex/deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
@@ -2162,7 +2162,7 @@
 {"url": "https://docs.copilotkit.ai/mastra/custom-look-and-feel/headless-ui/", "file": "mastra/custom-look-and-feel/headless-ui.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/deploy/agentcore/", "file": "mastra/deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/custom-look-and-feel/reasoning-messages/", "file": "mastra/custom-look-and-feel/reasoning-messages.md", "title": "Reasoning Messages", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/mastra/custom-look-and-feel/slots/", "file": "mastra/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/mastra/custom-look-and-feel/slots/", "file": "mastra/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/deepagents/", "file": "mastra/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/generative-ui/", "file": "mastra/generative-ui.md", "title": "Generative UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/faq/", "file": "mastra/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}
@@ -2333,7 +2333,7 @@
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/examples/", "file": "ms-agent-dotnet/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/deepagents/", "file": "ms-agent-dotnet/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/deploy/agentcore/", "file": "ms-agent-dotnet/deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ms-agent-dotnet/custom-look-and-feel/slots/", "file": "ms-agent-dotnet/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ms-agent-dotnet/custom-look-and-feel/slots/", "file": "ms-agent-dotnet/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/deploy/aws-lambda/", "file": "ms-agent-dotnet/deploy/aws-lambda.md", "title": "AWS Lambda", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/deploy/langsmith/", "file": "ms-agent-dotnet/deploy/langsmith.md", "title": "LangSmith Platform", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/faq/", "file": "ms-agent-dotnet/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}
@@ -2657,7 +2657,7 @@
 {"url": "https://docs.copilotkit.ai/ms-agent-python/copilot-runtime/", "file": "ms-agent-python/copilot-runtime.md", "title": "Copilot Runtime", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/deepagents/", "file": "ms-agent-python/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/examples/", "file": "ms-agent-python/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ms-agent-python/custom-look-and-feel/slots/", "file": "ms-agent-python/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ms-agent-python/custom-look-and-feel/slots/", "file": "ms-agent-python/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/deploy/agentcore/", "file": "ms-agent-python/deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/deploy/aws-lambda/", "file": "ms-agent-python/deploy/aws-lambda.md", "title": "AWS Lambda", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/faq/", "file": "ms-agent-python/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}
@@ -2827,7 +2827,7 @@
 {"url": "https://docs.copilotkit.ai/pydantic-ai/cookbook/manufact/", "file": "pydantic-ai/cookbook/manufact.md", "title": "Manufact", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/custom-look-and-feel/markdown/", "file": "pydantic-ai/custom-look-and-feel/markdown.md", "title": "Markdown Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/custom-look-and-feel/reasoning-messages/", "file": "pydantic-ai/custom-look-and-feel/reasoning-messages.md", "title": "Reasoning Messages", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/pydantic-ai/custom-look-and-feel/slots/", "file": "pydantic-ai/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/pydantic-ai/custom-look-and-feel/slots/", "file": "pydantic-ai/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/deepagents/", "file": "pydantic-ai/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/examples/", "file": "pydantic-ai/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/faq/", "file": "pydantic-ai/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}

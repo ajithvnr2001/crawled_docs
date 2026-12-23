@@ -2,104 +2,22 @@
 url: https://docs.copilotkit.ai/angular/auth/
 title: Authentication
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:48:21.906899+00:00
+fetched_at: 2026-12-23T09:47:31.583896+00:00
 ---
 
 # Authentication
 
 > Source: https://docs.copilotkit.ai/angular/auth/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendAngularAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/angular)[Build with agents](https://docs.copilotkit.ai/angular/build-with-agents)[Intelligence](https://docs.copilotkit.ai/angular/intelligence/overview)
-
-Basics
-
-Generative UI
-
-Interactivity
-
-[WebMCP](https://docs.copilotkit.ai/angular/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/angular/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/angular/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/angular/learning)
-
-[User Memories](https://docs.copilotkit.ai/angular/intelligence/memories)[Standalone collector](https://docs.copilotkit.ai/angular/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/angular/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/angular/intelligence/analytics)[Channels](https://docs.copilotkit.ai/angular/intelligence/channels)
-
-Hosting
-
-Backend
-
 Runtime
-
-Runtime
-
-[Copilot Runtime](https://docs.copilotkit.ai/angular/backend/copilot-runtime)[Runtime HTTP endpoints](https://docs.copilotkit.ai/angular/backend/runtime-endpoints)[Use any model router](https://docs.copilotkit.ai/angular/backend/custom-agent)[Write your own AG-UI agent](https://docs.copilotkit.ai/angular/backend/custom-ag-ui-agent)[AgentRunner and persistence](https://docs.copilotkit.ai/angular/backend/agent-runner)[Message history](https://docs.copilotkit.ai/angular/backend/message-history)[Self-managed agents](https://docs.copilotkit.ai/angular/backend/self-managed-agents)[Connect AG-UI agents](https://docs.copilotkit.ai/angular/backend/ag-ui)[Deploy to any runtime](https://docs.copilotkit.ai/angular/runtime-server-adapter)[Authentication](https://docs.copilotkit.ai/angular/auth)
-
-Deployment
-
-Debugging
-
-Debugging
-
-Learn
-
-Concepts
-
-Angular guides
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/angular/telemetry)[Community frameworks](https://docs.copilotkit.ai/angular/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Authentication
-
-BackendRuntimeRuntime
 
 # Authentication
 
 Authenticate Angular requests at Copilot Runtime and forward only the identity context your agent needs.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What authentication protects#
+## What authentication protectsCopy Anchor Link
 
 CopilotKit authentication covers two boundaries:
 
@@ -110,11 +28,13 @@ CopilotKit authentication covers two boundaries:
 
 Keep model credentials and service-to-service agent tokens on the server. Browser headers prove the end user's session; they are not a safe place for backend secrets.
 
-## Send the current session#
+## Send the current sessionCopy Anchor Link
 
 Set initial headers in `provideCopilotKit`:
 
 src/app/app.config.ts
+
+Copy Text
     
     
     import { ApplicationConfig } from "@angular/core";
@@ -132,6 +52,8 @@ src/app/app.config.ts
     };
 
 When sign-in state changes after bootstrap, update the runtime connection through the `CopilotKit` service:
+
+Copy Text
     
     
     import { inject } from "@angular/core";
@@ -148,15 +70,21 @@ When sign-in state changes after bootstrap, update the runtime connection throug
 The runnable Angular Showcase uses the same header shape:
 
 app-settings-feature.component.ts
-    
-    
-    const DEMO_AUTH_HEADERS: Readonly<Record<string, string>> = {  Authorization: "Bearer demo-token-123",};
 
-## Send cookies to a cross-origin runtime#
+Copy Text
+    
+    
+    const DEMO_AUTH_HEADERS: Readonly<Record<string, string>> = {
+      Authorization: "Bearer demo-token-123",
+    };
+
+## Send cookies to a cross-origin runtimeCopy Anchor Link
 
 To enable HTTP-only cookie authentication, set `credentials: "include"` and configure CORS on your runtime endpoint:
 
 src/app/app.config.ts
+
+Copy Text
     
     
     import { ApplicationConfig } from "@angular/core";
@@ -173,16 +101,21 @@ src/app/app.config.ts
 
 Configure the runtime with `credentials: true` and the Angular app's exact origin. Credentialed CORS requests cannot use `*` as the allowed origin.
 
-## Validate every runtime request#
+## Validate every runtime requestCopy Anchor Link
 
 Use the runtime adapter's request hook to reject missing, expired, or unauthorized sessions before CopilotKit discovers or runs an agent:
 
 server.ts
+
+Copy Text
     
     
-    const handler = createCopilotExpressHandler({
+    import { createCopilotNodeListener } from "@copilotkit/runtime/v2/node";
+    
+    const listener = createCopilotNodeListener({
       runtime,
       basePath: "/api/copilotkit",
+      cors: true,
       hooks: {
         onRequest: async ({ request }) => {
           const token = request.headers
@@ -199,9 +132,20 @@ server.ts
 
 Apply authorization as well as authentication. A valid user token does not automatically grant access to every agent, tenant, or thread.
 
-## Forward identity deliberately#
+To test the hook, start the runtime and send a request with no token:
+
+Copy Text
+    
+    
+    curl -i http://localhost:8200/api/copilotkit/info
+
+The runtime returns `401 Unauthorized`. Send the same request with `-H "Authorization: Bearer <token>"` and a valid token, and it returns the agent list.
+
+## Forward identity deliberatelyCopy Anchor Link
 
 Copilot Runtime forwards `authorization` and eligible `x-*` headers to a self-hosted agent, subject to its denylist. Prefer a small allowlist when your agent needs only specific context:
+
+Copy Text
     
     
     const runtime = new CopilotRuntime({
@@ -213,18 +157,25 @@ Copilot Runtime forwards `authorization` and eligible `x-*` headers to a self-ho
 
 Server-configured agent headers win over forwarded browser headers. Use that separation for service credentials, and never allow a browser-supplied header to override a backend token.
 
-## Production checklist#
+## Production checklistCopy Anchor Link
 
-  * Validate `/info`, run, connect, stop, thread, and memory requests—not just chat sends.
+Before launch:
+
+  * Validate `/info`, run, connect, stop, thread, and memory requests, not just chat sends.
   * Derive user and tenant identifiers from the verified session instead of trusting arbitrary browser values.
   * Scope thread operations to the authenticated user and project.
+
+
+
+Also:
+
   * Clear frontend headers on sign-out with `updateRuntime({ headers: {} })`.
   * Configure CORS for the deployed Angular origin.
   * Log authorization failures without logging bearer tokens.
 
 
 
-## Next steps#
+## Next stepsCopy Anchor Link
 
   * [Copilot Runtime](https://docs.copilotkit.ai/angular/backend/copilot-runtime)
   * [Runtime HTTP endpoints](https://docs.copilotkit.ai/angular/backend/runtime-endpoints)
@@ -233,6 +184,8 @@ Server-configured agent headers win over forwarded browser headers. Use that sep
 
 
 
-### On this page
+How is this guide?
 
-What authentication protectsSend the current sessionSend cookies to a cross-origin runtimeValidate every runtime requestForward identity deliberatelyProduction checklistNext steps
+GoodBad
+
+[Previous PageDeploy to any runtime](https://docs.copilotkit.ai/angular/runtime-server-adapter)[Next PageAWS AgentCore](https://docs.copilotkit.ai/angular/deploy/agentcore)

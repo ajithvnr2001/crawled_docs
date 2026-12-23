@@ -2,253 +2,101 @@
 url: https://docs.copilotkit.ai/deepagents/frontend-tools/
 title: Frontend Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:59:56.997281+00:00
+fetched_at: 2026-12-23T09:48:00.852518+00:00
 ---
 
 # Frontend Tools
 
 > Source: https://docs.copilotkit.ai/deepagents/frontend-tools/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendDeep Agents
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/deepagents)[Quickstart](https://docs.copilotkit.ai/deepagents/quickstart)[Build with agents](https://docs.copilotkit.ai/deepagents/build-with-agents)[Intelligence](https://docs.copilotkit.ai/deepagents/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/deepagents/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/deepagents/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/deepagents/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/deepagents/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/deepagents/learning)
-
-[User Memories](https://docs.copilotkit.ai/deepagents/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/deepagents/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/deepagents/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/deepagents/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/deepagents/intelligence/analytics)[Channels](https://docs.copilotkit.ai/deepagents/intelligence/channels)
-
-Hosting
-
-Backend
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-[Open-source telemetry](https://docs.copilotkit.ai/deepagents/telemetry)[Community frameworks](https://docs.copilotkit.ai/deepagents/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Basics
-
 # Frontend Tools
 
-Create frontend tools and use them within your Deep Agents agent.
+Let your agent interact with and update your application's UI.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Not available for Langchain DeepAgents yet
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+The code on this page comes from the showcase's `frontend-tools` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/frontend-tools), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/frontend-tools), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/frontend-tools).
 
-DemoCode
+See this in Inspector
 
-## What is this?#
+Open Inspector on localhost. Go to **Inspect** , then **Frontend Tools**. Your tool and its schema are listed.
 
-Frontend tools enable you to define client-side functions that your Deep Agents agent can invoke, with execution happening entirely in the user's browser. When your agent calls a frontend tool, the logic runs on the client side, giving you direct access to the frontend environment.
+More detail: [Inspector](https://docs.copilotkit.ai/deepagents/inspector).
 
-This can be utilized to let your agent control the UI, for generative UI, or for Human-in-the-loop interactions.
+## What is this?Copy Anchor Link
 
-In this guide, we cover the use of frontend tools driving and interacting with the UI.
+A frontend tool is a function that you register in the browser. Your agent can call it, and the function runs in the user's browser. Because the handler runs in the browser, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update React state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
 
-## When should I use this?#
+This page covers the "agent drives the UI" shape of frontend tools. To render a component for a tool call, see [Generative UI](https://docs.copilotkit.ai/deepagents/generative-ui). To ask the user before a tool runs, see [Human-in-the-loop](https://docs.copilotkit.ai/deepagents/human-in-the-loop).
 
-Use frontend tools when you need your agent to interact with client-side primitives such as:
+## When should I use this?Copy Anchor Link
 
-  * Reading or modifying React component state
-  * Accessing browser APIs like localStorage, sessionStorage, or cookies
-  * Triggering UI updates or animations
-  * Interacting with third-party frontend libraries
-  * Performing actions that require the user's immediate browser context
+Use frontend tools when your agent needs to:
+
+  * Read or modify React component state
+  * Access browser APIs like `localStorage`, `sessionStorage`, or cookies
+  * Trigger UI updates, animations, or transitions
+  * Show alerts, toasts, or notifications
+  * Interact with third-party frontend libraries
 
 
 
-## Implementation#
+## How it works in codeCopy Anchor Link
 
-### Run and connect your agent#
+### Wire CopilotKit middleware into your agentCopy Anchor Link
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
-
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
-
-### Create a frontend tool#
-
-First, you'll need to create a frontend tool using the [useFrontendTool](https://docs.copilotkit.ai/reference/v2/hooks/useFrontendTool) hook. Here's a simple one to get you started that says hello to the user.
-
-page.tsx
-    
-    
-    import { z } from "zod";
-    import { useFrontendTool } from "@copilotkit/react-core/v2"
-    
-    export function Page() {
-      // ...
-    
-      useFrontendTool({
-        name: "sayHello",
-        description: "Say hello to the user",
-        parameters: z.object({
-          name: z.string().describe("The name of the user to say hello to"),
-        }),
-        handler: async ({ name }) => {
-          alert(`Hello, ${name}!`);
-          return `Said hello to ${name}!`;
-        },
-      });
-    
-      // ...
-    }
-
-### Install the CopilotKit SDK#
-
-Now, we'll need to modify the agent to access these frontend tools. In your terminal, navigate to your agent's folder and continue from there!
-
-Any LangGraph agent can be used with CopilotKit. However, creating deep agentic experiences with CopilotKit requires our LangGraph SDK.
+Deep Agents compile to LangGraph graphs, and `CopilotKitMiddleware` is the bridge. It reads the frontend tools from the request. It adds them to the tool list that the model sees. Without the middleware, a tool that you register with `useFrontendTool` or `useComponent` never reaches the model.
 
 PythonTypeScript
-
-uvpoetrypipconda
-    
-    
-    uv add copilotkit
-    
-    
-    poetry add copilotkit
-    
-    
-    pip install copilotkit --extra-index-url https://copilotkit.gateway.scarf.sh/simple/
-    
-    
-    conda install copilotkit -c copilotkit-channel
-
-`npm npm install @copilotkit/sdk-js `
-
-### Wire CopilotKit state into your agent#
-
-To access the frontend tools provided by CopilotKit, register the CopilotKit state alongside any custom state your agent needs.
-
-PythonTypeScript
-
-In Python, inherit from `CopilotKitState` in your agent's state definition:
 
 agent.py
+
+Copy Text
     
     
-    from copilotkit import CopilotKitState 
+    from deepagents import create_deep_agent
+    from copilotkit import CopilotKitMiddleware
     
-    class YourAgentState(CopilotKitState): 
-        your_additional_properties: str
+    agent = create_deep_agent(
+        model="openai:gpt-6-luna",
+        tools=[],  # Backend tools go here
+        middleware=[CopilotKitMiddleware()],
+        system_prompt=SYSTEM_PROMPT,
+    )
 
-In TypeScript, define your custom state as a middleware via `createMiddleware` and compose it with `copilotkitMiddleware`:
+Without the middleware the run still completes, and the tool is never called, because the model was never told the tool exists. You do not write code to call a frontend tool: the middleware adds it to every model call, and the agent calls it like any other tool.
 
-agent.ts
+### Tell the model when to call itCopy Anchor Link
+
+The forwarded tool arrives on every run, but a model with no instruction about it will answer in prose and never call it. Name the tool in `system_prompt` and say what it is for.
+
+agent.py
+
+Copy Text
     
     
-    import { createMiddleware } from "langchain";
-    import { copilotkitMiddleware } from "@copilotkit/sdk-js/langgraph"; 
-    import { z } from "zod";
+    SYSTEM_PROMPT = """
+    You are a data visualization assistant.
     
-    export const yourStateMiddleware = createMiddleware({
-        name: "YourAgentState",
-        stateSchema: z.object({
-            yourAdditionalProperty: z.string().optional(),
-        }),
-    });
+    When the user asks for a chart, call `render_bar_chart` with a concise
+    title and a `data` array of `{label, value}` items.
     
-    // Pass both middlewares when constructing the agent:
-    // createDeepAgent({ middleware: [yourStateMiddleware, copilotkitMiddleware], ... })
+    Keep chat responses brief and let the chart do the talking.
+    """
 
-By doing this, your agent's state will include the `copilotkit` property, which contains the frontend tools that can be accessed and invoked.
+### Register a tool in the browserCopy Anchor Link
 
-### Accessing Frontend Tools#
-
-Once your agent's state includes the `copilotkit` property, you can access the frontend tools and utilize them within your agent's logic.
-
-Here's how you can call a frontend tool from your agent:
-
-DemoCode
-
-## What is this?#
-
-Frontend tools enable you to define client-side functions that your agent can invoke, with execution happening entirely in the user's browser. When your agent calls a frontend tool, the logic runs on the client side, giving you direct access to the frontend environment.
-
-This can be utilized to let your agent control the UI, for generative UI, or for Human-in-the-loop interactions. In this guide, we cover the use of frontend tools driving and interacting with the UI.
-
-## When should I use this?#
-
-Use frontend tools when you need your agent to interact with client-side primitives such as:
-
-  * Reading or modifying React component state
-  * Accessing browser APIs like localStorage, sessionStorage, or cookies
-  * Triggering UI updates or animations
-  * Interacting with third-party frontend libraries
-  * Performing actions that require the user's immediate browser context
-
-
-
-## Create a frontend tool#
-
-Use the `useFrontendTool` hook to create a tool that your agent can call from the client side:
+Deep Agents has no live demo on these pages yet, so the demo code below does not show for it. Here is a minimal frontend tool to start from. It says hello to the user:
 
 page.tsx
+
+Copy Text
     
     
     import { z } from "zod";
-    import { useFrontendTool } from "@copilotkit/react-core/v2"; 
+    import { useFrontendTool } from "@copilotkit/react-core/v2";
     
     export function Page() {
       // ...
@@ -268,8 +116,42 @@ page.tsx
       // ...
     }
 
-These tools are automatically populated by CopilotKit and are compatible with LangChain's tool call definitions, making it straightforward to integrate them into your agent's workflow.
+Ask the agent: `Say hello to Ada.` The browser shows an alert with `Hello, Ada!`, and the agent replies after it gets the result.
 
-### Give it a try!#
+Register a frontend tool with `useFrontendTool`. Give it a name, a Zod schema for parameters, and a handler. The agent can then call it like any other tool and your frontend runs it in the browser.
 
-You've now given your agent the ability to directly call any frontend tools you've defined. These tools will be available to the agent where they can be used as needed.
+The handler receives the parsed, type-safe parameters and can do anything the browser can: update state, call an API, touch the DOM. Its return value is sent back to the agent as the tool result so the model can reason about what happened.
+
+Ask the agent to change the background to a blue gradient. The page background changes, and the agent gets `{ status: "success" }` as the tool result.
+
+## Registering a list of toolsCopy Anchor Link
+
+`useFrontendTool` registers one tool per call, so it cannot be called in a loop over a list whose length changes between renders. When the set of tools comes from state, from props, or from a backend response, use [`useFrontendTools`](https://docs.copilotkit.ai/reference/hooks/useFrontendTools) instead. It takes an array and runs a single effect over it, so the array can be empty on one render and hold twenty entries on the next.
+
+Copy Text
+    
+    
+    useFrontendTools(
+      reports.map((report) => ({
+        name: `open_${report.id}`,
+        description: `Open the ${report.title} report`,
+        handler: async () => navigate(`/reports/${report.id}`),
+      })),
+      [navigate],
+    );
+
+On each render:
+
+  * A tool that leaves the array is unregistered.
+  * A tool that joins the array is registered.
+  * A re-render that produces an equal list does not re-register anything.
+
+
+
+A description built from your data stays current on its own. The second argument is for values a handler closes over, such as `navigate` above.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageHeadless Threads](https://docs.copilotkit.ai/deepagents/headless-threads)[Next PageComponents as Tools](https://docs.copilotkit.ai/deepagents/generative-ui/tool-based)

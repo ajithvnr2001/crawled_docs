@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/custom-look-and-feel/slots/
 title: Slots (Subcomponents)
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:52.672481+00:00
+fetched_at: 2026-12-23T09:47:31.633716+00:00
 ---
 
 # Slots (Subcomponents)

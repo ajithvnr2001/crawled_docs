@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/prebuilt-components/
 title: Prebuilt Components
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.713182+00:00
+fetched_at: 2026-12-23T09:47:30.772989+00:00
 ---
 
 # Prebuilt Components

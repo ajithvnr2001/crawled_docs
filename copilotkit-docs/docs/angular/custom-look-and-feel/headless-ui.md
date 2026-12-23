@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/custom-look-and-feel/headless-ui/
 title: Headless UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:52.636226+00:00
+fetched_at: 2026-12-23T09:47:31.472466+00:00
 ---
 
 # Headless UI

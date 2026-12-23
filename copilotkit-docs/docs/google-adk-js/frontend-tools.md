@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/frontend-tools/
 title: Frontend Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:03.505336+00:00
+fetched_at: 2026-12-23T09:48:00.233117+00:00
 ---
 
 # Frontend Tools

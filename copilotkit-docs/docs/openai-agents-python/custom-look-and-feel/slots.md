@@ -2,182 +2,136 @@
 url: https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/slots/
 title: Slots (Subcomponents)
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:53:38.261101+00:00
+fetched_at: 2026-12-23T09:47:37.350372+00:00
 ---
 
 # Slots (Subcomponents)
 
 > Source: https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/slots/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendOpenAI Agents SDK (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/openai-agents-python)[Quickstart](https://docs.copilotkit.ai/openai-agents-python/quickstart)[Build with agents](https://docs.copilotkit.ai/openai-agents-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/openai-agents-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Prebuilt Components
-
-Custom Look and Feel
-
-[CSS Customization](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/css)[Slots (Subcomponents)](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/slots)[Markdown Rendering](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/markdown)[Headless UI](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/headless-ui)[Reasoning Messages](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/reasoning-messages)
-
-[Multimodal Attachments](https://docs.copilotkit.ai/openai-agents-python/multimodal-attachments)[Voice](https://docs.copilotkit.ai/openai-agents-python/voice)[Reasoning](https://docs.copilotkit.ai/openai-agents-python/generative-ui/reasoning)
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/openai-agents-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/openai-agents-python/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/openai-agents-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/openai-agents-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/openai-agents-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/openai-agents-python/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/openai-agents-python/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/openai-agents-python/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/openai-agents-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/openai-agents-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/openai-agents-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/openai-agents-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Slots (Subcomponents)
-
-BasicsChatCustom Look and Feel
+Chat/Custom Look and Feel
 
 # Slots (Subcomponents)
 
 Customize any part of the chat UI by overriding individual sub-components via slots.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Chat Customization: Slots
 
 DemoCode
 
-chat.py
+[](https://showcase-openai-agents-python-production.up.railway.app/demos/chat-slots "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/openai-agents-python/src/app/demos/chat-slots "View the code on GitHub")
 
-page.tsx
+Waking up the demo
 
-slot-wrappers.tsx
-
-route.ts
-    
-    
-    """Neutral assistant shared by every chat-UI and frontend-tool demo.The page's tools (``useFrontendTool``, ``useHumanInTheLoop``, ...) arrive witheach run; the adapter turns them into ``FunctionTool`` proxies that end therun and hand the call to the browser, so this agent declares none itself."""from agents import Agentfrom demo_agents._common import MODEL, chat_settingsSYSTEM_PROMPT = "You are a helpful, concise assistant."neutral_agent = Agent(    name="assistant",    instructions=SYSTEM_PROMPT,    model=MODEL,    model_settings=chat_settings(),)
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Every CopilotKit chat component is built from composable **slots** , named sub-components you can override individually. The slot system gives you three levels of customization without needing to rebuild the entire UI:
 
-  1. **Tailwind classes** — pass a string to add/override CSS classes
-  2. **Props override** — pass an object to override specific props on the default component
-  3. **Custom component** — pass your own React component to fully replace a slot
+  1. **Tailwind classes** : pass a string to add/override CSS classes
+  2. **Props override** : pass an object to override specific props on the default component
+  3. **Custom component** : pass your own React component to fully replace a slot
 
 
 
 Slots are recursive: you can drill into nested sub-components at any depth.
 
-## What it looks like in code#
+## What it looks like in codeCopy Anchor Link
 
-The `chat-slots` cell above overrides three slots on a single `<CopilotChat>` — the welcome screen, the assistant message card, and the input's disclaimer. Each slot is just a prop; the demo extracts them into locals so the override points are easy to see.
+The demo above overrides many slots on `<CopilotChat>` and outlines each one. The three examples below show the welcome screen, the assistant message, and the input disclaimer. Each slot is just a prop; the demo extracts them into locals so the override points are easy to see.
 
-### Welcome screen slot#
+### Welcome screen slotCopy Anchor Link
 
 The `welcomeScreen` prop replaces the empty-state view shown before the first message is sent. The demo swaps in a gradient card that still renders the default input and suggestions:
 
 slot-overrides.tsx
+
+Copy Text
     
     
-    import type {  CopilotChatAssistantMessage,  CopilotChatInput,  CopilotChatView,} from "@copilotkit/react-core/v2";declare const CustomWelcomeScreen: React.ComponentType;declare const CustomAssistantMessage: React.ComponentType;declare const CustomDisclaimer: React.ComponentType;export function ChatSlotsTeachingExtracts() {  const welcomeScreen =    CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;
+    import type {
+      CopilotChatAssistantMessage,
+      CopilotChatInput,
+      CopilotChatView,
+    } from "@copilotkit/react-core/v2";
+    
+    declare const CustomWelcomeScreen: React.ComponentType;
+    declare const CustomAssistantMessage: React.ComponentType;
+    declare const CustomDisclaimer: React.ComponentType;
+    
+    export function ChatSlotsTeachingExtracts() {
+      const welcomeScreen =
+        CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;
 
-### Assistant message slot#
+### Assistant message slotCopy Anchor Link
 
-Drill into `messageView={{ assistantMessage: ... }}` to wrap every assistant response. The cell wraps the default component with a tinted card and a small "slot" badge so you can see the override is active during the message flow:
+Drill into `messageView={{ assistantMessage: ... }}` to wrap every assistant response. The demo wraps the default component with a tinted card and a small "slot" badge so you can see the override is active during the message flow:
 
 slot-overrides.tsx
+
+Copy Text
     
     
-    import type {  CopilotChatAssistantMessage,  CopilotChatInput,  CopilotChatView,} from "@copilotkit/react-core/v2";declare const CustomWelcomeScreen: React.ComponentType;declare const CustomAssistantMessage: React.ComponentType;declare const CustomDisclaimer: React.ComponentType;export function ChatSlotsTeachingExtracts() {  const welcomeScreen =    CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;  const messageView = {    assistantMessage:      CustomAssistantMessage as unknown as typeof CopilotChatAssistantMessage,  };
+    import type {
+      CopilotChatAssistantMessage,
+      CopilotChatInput,
+      CopilotChatView,
+    } from "@copilotkit/react-core/v2";
+    
+    declare const CustomWelcomeScreen: React.ComponentType;
+    declare const CustomAssistantMessage: React.ComponentType;
+    declare const CustomDisclaimer: React.ComponentType;
+    
+    export function ChatSlotsTeachingExtracts() {
+      const welcomeScreen =
+        CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;
+    
+      const messageView = {
+        assistantMessage:
+          CustomAssistantMessage as unknown as typeof CopilotChatAssistantMessage,
+      };
 
-### Disclaimer slot#
+### Disclaimer slotCopy Anchor Link
 
-The `input={{ disclaimer: ... }}` sub-slot lets you replace the small text shown below the input. The demo uses it to display a visibly tagged disclaimer so reviewers can tell the override is still in effect once the welcome screen is gone:
+The `input={{ disclaimer: ... }}` sub-slot lets you replace the small text shown below the input. The demo tags its disclaimer, so you can see that the override stays after the first message:
 
 slot-overrides.tsx
+
+Copy Text
     
     
-    import type {  CopilotChatAssistantMessage,  CopilotChatInput,  CopilotChatView,} from "@copilotkit/react-core/v2";declare const CustomWelcomeScreen: React.ComponentType;declare const CustomAssistantMessage: React.ComponentType;declare const CustomDisclaimer: React.ComponentType;export function ChatSlotsTeachingExtracts() {  const welcomeScreen =    CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;  const messageView = {    assistantMessage:      CustomAssistantMessage as unknown as typeof CopilotChatAssistantMessage,  };  const input = {    disclaimer:      CustomDisclaimer as unknown as typeof CopilotChatInput.Disclaimer,  };
+    import type {
+      CopilotChatAssistantMessage,
+      CopilotChatInput,
+      CopilotChatView,
+    } from "@copilotkit/react-core/v2";
+    
+    declare const CustomWelcomeScreen: React.ComponentType;
+    declare const CustomAssistantMessage: React.ComponentType;
+    declare const CustomDisclaimer: React.ComponentType;
+    
+    export function ChatSlotsTeachingExtracts() {
+      const welcomeScreen =
+        CustomWelcomeScreen as unknown as typeof CopilotChatView.WelcomeScreen;
+    
+      const messageView = {
+        assistantMessage:
+          CustomAssistantMessage as unknown as typeof CopilotChatAssistantMessage,
+      };
+    
+      const input = {
+        disclaimer:
+          CustomDisclaimer as unknown as typeof CopilotChatInput.Disclaimer,
+      };
 
-## Tailwind Classes#
+## Tailwind ClassesCopy Anchor Link
 
-The simplest way to customize a slot. Pass a Tailwind class string and it will be merged with the default component's classes.
+Pass a Tailwind class string. CopilotKit merges it with the classes of the default component.
 
 page.tsx
+
+Copy Text
     
     
     import { CopilotChat } from "@copilotkit/react-core/v2";
@@ -191,11 +145,15 @@ page.tsx
       );
     }
 
-## Props Override#
+Reload the page. The message list has a gray background and the input has a blue border.
+
+## Props OverrideCopy Anchor Link
 
 Pass an object to override specific props on the default component. This is useful for adding `className`, event handlers, data attributes, or any other prop the default component accepts.
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
@@ -206,20 +164,26 @@ page.tsx
       input={{ autoFocus: true }}
     />
 
-## Custom Components#
+## Custom ComponentsCopy Anchor Link
 
-For full control, pass your own React component. It receives all the same props as the default component.
+For full control, pass your own React component. It receives all the same props as the default component. The slot type is the default component, so cast your component to that type.
 
 page.tsx
+
+Copy Text
     
     
-    import { CopilotChat } from "@copilotkit/react-core/v2";
+    import {
+      CopilotChat,
+      CopilotChatMessageView,
+      type CopilotChatMessageViewProps,
+    } from "@copilotkit/react-core/v2";
     
-    const CustomMessageView = ({ messages, isRunning }) => (
+    const CustomMessageView = ({ messages, isRunning }: CopilotChatMessageViewProps) => (
       <div className="space-y-4 p-6">
         {messages?.map((msg) => (
           <div key={msg.id} className={msg.role === "user" ? "text-right" : "text-left"}>
-            {msg.content}
+            {typeof msg.content === "string" ? msg.content : null}
           </div>
         ))}
         {isRunning && <div className="animate-pulse">Thinking...</div>}
@@ -227,18 +191,20 @@ page.tsx
     );
     
     export function Chat() {
-      return <CopilotChat messageView={CustomMessageView} />;
+      return <CopilotChat messageView={CustomMessageView as typeof CopilotChatMessageView} />;
     }
 
-## Nested Slots (Drill-Down)#
+## Nested Slots (Drill-Down)Copy Anchor Link
 
 Slots are recursive. You can customize sub-components at any depth by nesting objects.
 
-### Two levels deep#
+### Two levels deepCopy Anchor Link
 
 Override the assistant message's toolbar within the message view:
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
@@ -251,11 +217,13 @@ page.tsx
       }}
     />
 
-### Three levels deep#
+### One toolbar buttonCopy Anchor Link
 
 Override a specific button inside the assistant message toolbar:
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
@@ -268,11 +236,13 @@ page.tsx
       }}
     />
 
-### Tool calls#
+### Tool callsCopy Anchor Link
 
 The `assistantMessage` slot holds `toolCallsView`, which renders the tool calls of one assistant message. Wrap the default `CopilotChatToolCallsView` to change the container while keeping your registered tool renderers:
 
 page.tsx
+
+Copy Text
     
     
     import {
@@ -303,11 +273,13 @@ To change how calls are grouped (a card, a line of text, a stack, or one summary
 
 The `assistantMessage` slot also holds `markdownRenderer`, which controls how assistant markdown is rendered. It has its own guide: [Markdown Rendering](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/markdown).
 
-## Labels#
+## LabelsCopy Anchor Link
 
 Customize any text string in the UI via the `labels` prop. This is a separate convenience prop on `CopilotChat`, `CopilotSidebar`, and `CopilotPopup`, not part of the slot system.
 
 page.tsx
+
+Copy Text
     
     
     <CopilotChat
@@ -318,9 +290,9 @@ page.tsx
       }}
     />
 
-## Available Slots#
+## Available SlotsCopy Anchor Link
 
-### `CopilotChat` / `CopilotSidebar` / `CopilotPopup`#
+### `CopilotChat` / `CopilotSidebar` / `CopilotPopup`Copy Anchor Link
 
 These are the root-level slot props available on all chat components:
 
@@ -339,6 +311,8 @@ Slot| Description
 `header`| The modal header bar.  
 `toggleButton`| The open/close toggle button.  
   
-### On this page
+How is this guide?
 
-What is this?What it looks like in codeWelcome screen slotAssistant message slotDisclaimer slotTailwind ClassesProps OverrideCustom ComponentsNested Slots (Drill-Down)Two levels deepThree levels deepTool callsLabelsAvailable SlotsCopilotChat / CopilotSidebar / CopilotPopup
+GoodBad
+
+[Previous PageCSS Customization](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/css)[Next PageMarkdown Rendering](https://docs.copilotkit.ai/openai-agents-python/custom-look-and-feel/markdown)

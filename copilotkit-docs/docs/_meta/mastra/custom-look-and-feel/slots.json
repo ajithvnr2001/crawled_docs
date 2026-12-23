@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/mastra/custom-look-and-feel/slots/",
   "file": "mastra/custom-look-and-feel/slots.md",
-  "title": "Slots",
+  "title": "Slots (Subcomponents)",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:16:21.814926+00:00",
-  "html_len": 425471,
-  "md_len": 17385,
-  "depth": 0
+  "fetched_at": "2026-12-23T09:47:52.198592+00:00"
 }

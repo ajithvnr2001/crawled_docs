@@ -2,155 +2,167 @@
 url: https://docs.copilotkit.ai/llamaindex/frontend-tools/
 title: Frontend Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:14:45.468411+00:00
+fetched_at: 2026-12-23T09:47:55.184098+00:00
 ---
 
 # Frontend Tools
 
 > Source: https://docs.copilotkit.ai/llamaindex/frontend-tools/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLlamaIndex
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/llamaindex)[Quickstart](https://docs.copilotkit.ai/llamaindex/quickstart)[Build with agents](https://docs.copilotkit.ai/llamaindex/build-with-agents)[Intelligence](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/llamaindex/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/llamaindex/webmcp)
-
-Agent capabilities
-
-LlamaIndex
-
-[Sub-agents](https://docs.copilotkit.ai/llamaindex/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/llamaindex/learning)
-
-[User Memories](https://docs.copilotkit.ai/llamaindex/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/llamaindex/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/llamaindex/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/llamaindex/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/llamaindex/intelligence/analytics)[Channels](https://docs.copilotkit.ai/llamaindex/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/llamaindex/telemetry)[Community frameworks](https://docs.copilotkit.ai/llamaindex/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Frontend-tools
-
-Basics
-
 # Frontend Tools
 
-Create frontend tools and use them within your LlamaIndex agent.
+Let your agent interact with and update your application's UI.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Frontend Tools (In-App Actions)
 
 DemoCode
 
-## What is this?#
+[](https://showcase-llamaindex-production.up.railway.app/demos/frontend-tools "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/llamaindex/src/app/demos/frontend-tools "View the code on GitHub")
 
-Frontend tools enable you to define client-side functions that your agent can invoke, with execution happening entirely in the user's browser. When your agent calls a frontend tool, the logic runs on the client side, giving you direct access to the frontend environment.
+Waking up the demo
 
-This can be utilized to let your agent control the UI, for generative UI, or for Human-in-the-loop interactions. In this guide, we cover the use of frontend tools driving and interacting with the UI.
+See this in Inspector
 
-## When should I use this?#
+Open Inspector on localhost. Go to **Inspect** , then **Frontend Tools**. Your tool and its schema are listed.
 
-Use frontend tools when you need your agent to interact with client-side primitives such as:
+More detail: [Inspector](https://docs.copilotkit.ai/llamaindex/inspector).
 
-  * Reading or modifying React component state
-  * Accessing browser APIs like localStorage, sessionStorage, or cookies
-  * Triggering UI updates or animations
-  * Interacting with third-party frontend libraries
-  * Performing actions that require the user's immediate browser context
+## What is this?Copy Anchor Link
+
+A frontend tool is a function that you register in the browser. Your agent can call it, and the function runs in the user's browser. Because the handler runs in the browser, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update React state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
+
+This page covers the "agent drives the UI" shape of frontend tools. To render a component for a tool call, see [Generative UI](https://docs.copilotkit.ai/llamaindex/generative-ui). To ask the user before a tool runs, see [Human-in-the-loop](https://docs.copilotkit.ai/llamaindex/human-in-the-loop).
+
+## When should I use this?Copy Anchor Link
+
+Use frontend tools when your agent needs to:
+
+  * Read or modify React component state
+  * Access browser APIs like `localStorage`, `sessionStorage`, or cookies
+  * Trigger UI updates, animations, or transitions
+  * Show alerts, toasts, or notifications
+  * Interact with third-party frontend libraries
 
 
 
-## Create a frontend tool#
+## How it works in codeCopy Anchor Link
 
-Use the `useFrontendTool` hook to create a tool that your agent can call from the client side:
+### Add a stub for each frontend toolCopy Anchor Link
+
+The LlamaIndex AG-UI router (`llama_index.protocols.ag_ui`) gives the model only the tools you pass to `get_ag_ui_workflow_router`. It does not read the tool list CopilotKit sends with each run. So a tool registered with `useFrontendTool`, `useComponent`, or `useHumanInTheLoop` reaches the model only when `frontend_tools` holds a stub with the same name and arguments.
+
+agent.py
+
+Copy Text
+    
+    
+    from typing import Annotated
+    
+    from llama_index.llms.openai import OpenAI
+    from llama_index.protocols.ag_ui.router import get_ag_ui_workflow_router
+    
+    
+    def change_background(
+        background: Annotated[str, "CSS background value. Prefer gradients."],
+    ) -> str:
+        """Change the background color/gradient of the chat area."""
+        return f"Background changed to {background}"
+    
+    
+    agentic_chat_router = get_ag_ui_workflow_router(
+        llm=OpenAI(model="gpt-6-luna"),
+        frontend_tools=[change_background],
+        system_prompt=(
+            "You are a helpful assistant. "
+            "Change the UI background when asked (via frontend tool)."
+        ),
+    )
+
+The browser runs the tool, so the stub body is never called. A missing stub fails quietly: the model never sees the tool and answers in prose.
+
+### Tell the model when to call itCopy Anchor Link
+
+Even with the stub in place, a model with no instruction about the tool tends to answer in prose. Name the tool in `system_prompt` and say what it is for.
+
+Register a frontend tool with `useFrontendTool`. Give it a name, a Zod schema for parameters, and a handler. The agent can then call it like any other tool and your frontend runs it in the browser.
 
 page.tsx
+
+Copy Text
     
     
+    import React, { useState } from "react";
+    import {
+      CopilotKit,
+      CopilotSidebar,
+      useFrontendTool,
+    } from "@copilotkit/react-core/v2";
     import { z } from "zod";
-    import { useFrontendTool } from "@copilotkit/react-core/v2"; 
+    import { Background, DEFAULT_BACKGROUND } from "./background";
+    import { useFrontendToolsSuggestions } from "./suggestions";
     
-    export function Page() {
-      // ...
+    function Chat() {
+      const [background, setBackground] = useState<string>(DEFAULT_BACKGROUND);
     
       useFrontendTool({
-        name: "sayHello",
-        description: "Say hello to the user",
+        name: "change_background",
+        description:
+          "Change the page background. Accepts any valid CSS background value — colors, linear or radial gradients, etc.",
         parameters: z.object({
-          name: z.string().describe("The name of the user to say hello to"),
+          background: z
+            .string()
+            .describe("The CSS background value. Prefer gradients."),
         }),
-        handler: async ({ name }) => {
-          alert(`Hello, ${name}!`);
-          return `Said hello to ${name}!`;
+        handler: async ({ background }) => {
+          setBackground(background);
+          return { status: "success" };
         },
       });
+
+The handler receives the parsed, type-safe parameters and can do anything the browser can: update state, call an API, touch the DOM. Its return value is sent back to the agent as the tool result so the model can reason about what happened.
+
+page.tsx
+
+Copy Text
     
-      // ...
-    }
+    
+        handler: async ({ background }) => {
+          setBackground(background);
+          return { status: "success" };
+        },
 
-### On this page
+Ask the agent to change the background to a blue gradient. The page background changes, and the agent gets `{ status: "success" }` as the tool result.
 
-What is this?When should I use this?Create a frontend tool
+## Registering a list of toolsCopy Anchor Link
+
+`useFrontendTool` registers one tool per call, so it cannot be called in a loop over a list whose length changes between renders. When the set of tools comes from state, from props, or from a backend response, use [`useFrontendTools`](https://docs.copilotkit.ai/reference/hooks/useFrontendTools) instead. It takes an array and runs a single effect over it, so the array can be empty on one render and hold twenty entries on the next.
+
+Copy Text
+    
+    
+    useFrontendTools(
+      reports.map((report) => ({
+        name: `open_${report.id}`,
+        description: `Open the ${report.title} report`,
+        handler: async () => navigate(`/reports/${report.id}`),
+      })),
+      [navigate],
+    );
+
+On each render:
+
+  * A tool that leaves the array is unregistered.
+  * A tool that joins the array is registered.
+  * A re-render that produces an equal list does not re-register anything.
+
+
+
+A description built from your data stays current on its own. The second argument is for values a handler closes over, such as `navigate` above.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageHeadless Threads](https://docs.copilotkit.ai/llamaindex/headless-threads)[Next PageComponents as Tools](https://docs.copilotkit.ai/llamaindex/generative-ui/tool-based)

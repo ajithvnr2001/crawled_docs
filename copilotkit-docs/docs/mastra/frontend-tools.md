@@ -2,175 +2,168 @@
 url: https://docs.copilotkit.ai/mastra/frontend-tools/
 title: Frontend Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:16:24.760367+00:00
+fetched_at: 2026-12-23T09:47:52.113029+00:00
 ---
 
 # Frontend Tools
 
 > Source: https://docs.copilotkit.ai/mastra/frontend-tools/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMastra
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/mastra)[Quickstart](https://docs.copilotkit.ai/mastra/quickstart)[Build with agents](https://docs.copilotkit.ai/mastra/build-with-agents)[Intelligence](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/mastra/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/mastra/webmcp)
-
-Agent capabilities
-
-Mastra
-
-[Sub-agents](https://docs.copilotkit.ai/mastra/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/mastra/learning)
-
-[User Memories](https://docs.copilotkit.ai/mastra/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/mastra/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/mastra/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/mastra/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/mastra/intelligence/analytics)[Channels](https://docs.copilotkit.ai/mastra/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/mastra/telemetry)[Community frameworks](https://docs.copilotkit.ai/mastra/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Frontend-tools
-
-Basics
-
 # Frontend Tools
 
-Create frontend tools and use them within your Mastra agent.
+Let your agent interact with and update your application's UI.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Frontend Tools (In-App Actions)
 
 DemoCode
 
-## What is this?#
+[](https://showcase-mastra-production.up.railway.app/demos/frontend-tools "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/mastra/src/app/demos/frontend-tools "View the code on GitHub")
 
-Frontend tools enable you to define client-side functions that your Mastra agent can invoke, with execution happening entirely in the user's browser. When your agent calls a frontend tool, the logic runs on the client side, giving you direct access to the frontend environment.
+Waking up the demo
 
-This can be utilized to let [your agent control the UI](https://docs.copilotkit.ai/mastra/frontend-tools), [generative UI](https://docs.copilotkit.ai/mastra/frontend-tools), or for Human-in-the-loop interactions.
+See this in Inspector
 
-In this guide, we cover the use of frontend tools driving and interacting with the UI.
+Open Inspector on localhost. Go to **Inspect** , then **Frontend Tools**. Your tool and its schema are listed.
 
-## When should I use this?#
+More detail: [Inspector](https://docs.copilotkit.ai/mastra/inspector).
 
-Use frontend tools when you need your agent to interact with client-side primitives such as:
+## What is this?Copy Anchor Link
 
-  * Reading or modifying React component state
-  * Accessing browser APIs like localStorage, sessionStorage, or cookies
-  * Triggering UI updates or animations
-  * Interacting with third-party frontend libraries
-  * Performing actions that require the user's immediate browser context
+A frontend tool is a function that you register in the browser. Your agent can call it, and the function runs in the user's browser. Because the handler runs in the browser, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update React state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
+
+This page covers the "agent drives the UI" shape of frontend tools. To render a component for a tool call, see [Generative UI](https://docs.copilotkit.ai/mastra/generative-ui). To ask the user before a tool runs, see [Human-in-the-loop](https://docs.copilotkit.ai/mastra/human-in-the-loop).
+
+## When should I use this?Copy Anchor Link
+
+Use frontend tools when your agent needs to:
+
+  * Read or modify React component state
+  * Access browser APIs like `localStorage`, `sessionStorage`, or cookies
+  * Trigger UI updates, animations, or transitions
+  * Show alerts, toasts, or notifications
+  * Interact with third-party frontend libraries
 
 
 
-## Implementation#
+## How it works in codeCopy Anchor Link
 
-Check out the [Frontend Tools overview](https://docs.copilotkit.ai/mastra/frontend-tools) to understand what they are and when to use them.
+### Nothing to wire on the agentCopy Anchor Link
 
-### Run and connect your agent#
+The AG-UI Mastra adapter turns the request's tool definitions into Mastra client tools and passes them to `agent.stream()` on every run, so the agent declares none of its own. Register the component with `useComponent` and leave `tools` to your real backend tools.
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
+src/mastra/agents/chart-agent.ts
 
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
+Copy Text
+    
+    
+    import { Agent } from "@mastra/core/agent";
+    import { openai } from "@ai-sdk/openai";
+    
+    // `render_bar_chart` is intentionally NOT declared here. It is a
+    // frontend-only tool registered via `useComponent`, and the adapter
+    // forwards it as a client tool on every run.
+    export const chartAgent = new Agent({
+      id: "chart-agent",
+      name: "Chart Agent",
+      model: openai("gpt-6-luna"),
+      instructions: SYSTEM_PROMPT,
+    });
 
-### Create a frontend tool#
+### Tell the model when to call itCopy Anchor Link
 
-First, you'll need to create a frontend tool using the [useFrontendTool](https://docs.copilotkit.ai/reference/v1/hooks/useFrontendTool) hook. Here's a simple one to get you started that says hello to the user.
+This is the part that is easy to miss. The tool arrives on every run, but a model with no instruction about it will answer in prose and never call it. Name the tool in `instructions` and say what it is for.
+
+src/mastra/agents/chart-agent.ts
+
+Copy Text
+    
+    
+    const SYSTEM_PROMPT = `You are a data visualization assistant.
+    
+    When the user asks for a chart, call the frontend \`render_bar_chart\` tool
+    with a concise title and a \`data\` array of \`{label, value}\` items.
+    
+    Keep chat responses brief and let the chart do the talking.`;
+
+Register a frontend tool with `useFrontendTool`. Give it a name, a Zod schema for parameters, and a handler. The agent can then call it like any other tool and your frontend runs it in the browser.
 
 page.tsx
+
+Copy Text
     
     
+    import React, { useState } from "react";
+    import {
+      CopilotKit,
+      CopilotSidebar,
+      useFrontendTool,
+    } from "@copilotkit/react-core/v2";
     import { z } from "zod";
-    import { useFrontendTool } from "@copilotkit/react-core/v2"
+    import { Background, DEFAULT_BACKGROUND } from "./background";
+    import { useFrontendToolsSuggestions } from "./suggestions";
     
-    export function Page() {
-      // ...
+    function Chat() {
+      const [background, setBackground] = useState<string>(DEFAULT_BACKGROUND);
     
       useFrontendTool({
-        name: "sayHello",
-        description: "Say hello to the user",
+        name: "change_background",
+        description:
+          "Change the page background. Accepts any valid CSS background value — colors, linear or radial gradients, etc.",
         parameters: z.object({
-          name: z.string().describe("The name of the user to say hello to"),
+          background: z
+            .string()
+            .describe("The CSS background value. Prefer gradients."),
         }),
-        handler: async ({ name }) => {
-          alert(`Hello, ${name}!`);
-          return `Said hello to ${name}!`;
+        handler: async ({ background }) => {
+          setBackground(background);
+          return { status: "success" };
         },
       });
+
+The handler receives the parsed, type-safe parameters and can do anything the browser can: update state, call an API, touch the DOM. Its return value is sent back to the agent as the tool result so the model can reason about what happened.
+
+page.tsx
+
+Copy Text
     
-      // ...
-    }
+    
+        handler: async ({ background }) => {
+          setBackground(background);
+          return { status: "success" };
+        },
 
-### Accessing Frontend Tools#
+Ask the agent to change the background to a blue gradient. The page background changes, and the agent gets `{ status: "success" }` as the tool result.
 
-Since Mastra includes native support for the AG-UI protocol, frontend tools are automatically available to the agent as tools.
+## Registering a list of toolsCopy Anchor Link
 
-### Give it a try!#
+`useFrontendTool` registers one tool per call, so it cannot be called in a loop over a list whose length changes between renders. When the set of tools comes from state, from props, or from a backend response, use [`useFrontendTools`](https://docs.copilotkit.ai/reference/hooks/useFrontendTools) instead. It takes an array and runs a single effect over it, so the array can be empty on one render and hold twenty entries on the next.
 
-You've now given your agent the ability to directly call any frontend tools you've defined. These tools will be available to the agent where they can be used as needed.
+Copy Text
+    
+    
+    useFrontendTools(
+      reports.map((report) => ({
+        name: `open_${report.id}`,
+        description: `Open the ${report.title} report`,
+        handler: async () => navigate(`/reports/${report.id}`),
+      })),
+      [navigate],
+    );
 
-### On this page
+On each render:
 
-What is this?When should I use this?Implementation
+  * A tool that leaves the array is unregistered.
+  * A tool that joins the array is registered.
+  * A re-render that produces an equal list does not re-register anything.
+
+
+
+A description built from your data stays current on its own. The second argument is for values a handler closes over, such as `navigate` above.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageHeadless Threads](https://docs.copilotkit.ai/mastra/headless-threads)[Next PageComponents as Tools](https://docs.copilotkit.ai/mastra/generative-ui/tool-based)

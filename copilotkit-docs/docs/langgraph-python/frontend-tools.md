@@ -2,135 +2,40 @@
 url: https://docs.copilotkit.ai/langgraph-python/frontend-tools/
 title: Frontend Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:07:52.051032+00:00
+fetched_at: 2026-12-23T09:47:57.089323+00:00
 ---
 
 # Frontend Tools
 
 > Source: https://docs.copilotkit.ai/langgraph-python/frontend-tools/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-python)[Quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-python/webmcp)
-
-Agent capabilities
-
-LangGraph (Python)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Frontend-tools
-
-Basics
-
 # Frontend Tools
 
 Let your agent interact with and update your application's UI.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Frontend Tools: In-app Actions
 
 DemoCode
 
-frontend_tools.py
+[](https://showcase-langgraph-python-production.up.railway.app/demos/frontend-tools "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/langgraph-python/src/app/demos/frontend-tools "View the code on GitHub")
 
-page.tsx
-
-route.ts
-    
-    
-    """LangGraph agent backing the Frontend Tools demo.This cell demonstrates `useFrontendTool` with a synchronous handler.The backend graph registers no tools of its own — CopilotKit forwardsthe frontend tool schema(s) to the agent at runtime, and the handlerexecutes in the browser. CopilotKitMiddleware is attached so frontendtools, shared state, and agent context flow into every turn.Like the sibling `frontend_tools_async` cell, the agent has no custombehavior beyond a permissive system prompt — the demo's value is inshowing the wiring contract, not the agent logic."""# region: middlewarefrom langchain.agents import create_agentfrom langchain_openai import ChatOpenAIfrom copilotkit import CopilotKitMiddlewaregraph = create_agent(    model=ChatOpenAI(model="gpt-5.4"),    tools=[],    middleware=[CopilotKitMiddleware()],    system_prompt="You are a helpful, concise assistant.",)# endregion
+Waking up the demo
 
 See this in Inspector
 
-Open Inspector on localhost. Go to **Agents** , then **Frontend Tools**. Your tool and its schema are listed.
+Open Inspector on localhost. Go to **Inspect** , then **Frontend Tools**. Your tool and its schema are listed.
 
 More detail: [Inspector](https://docs.copilotkit.ai/langgraph-python/inspector).
 
-## What is this?#
+## What is this?Copy Anchor Link
 
-Frontend tools let your agent define and invoke client-side functions that run entirely in the user's browser. Because the handler executes on the frontend, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update React state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
+A frontend tool is a function that you register in the browser. Your agent can call it, and the function runs in the user's browser. Because the handler runs in the browser, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update React state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
 
-This page covers the "agent drives the UI" shape of frontend tools. The same primitive also powers Generative UI and Human-in-the-loop; see those pages for interaction patterns.
+This page covers the "agent drives the UI" shape of frontend tools. To render a component for a tool call, see [Generative UI](https://docs.copilotkit.ai/langgraph-python/generative-ui). To ask the user before a tool runs, see [Human-in-the-loop](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop).
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use frontend tools when your agent needs to:
 
@@ -139,33 +44,27 @@ Use frontend tools when your agent needs to:
   * Trigger UI updates, animations, or transitions
   * Show alerts, toasts, or notifications
   * Interact with third-party frontend libraries
-  * Perform anything that requires the user's immediate browser context
 
 
 
-## How it works in code#
+## How it works in codeCopy Anchor Link
 
-### Install the LangGraph Python SDK
+### Install the LangGraph Python SDKCopy Anchor Link
 
 uvpoetrypipconda
+
+Copy Text
     
     
     uv add copilotkit
-    
-    
-    poetry add copilotkit
-    
-    
-    pip install copilotkit --extra-index-url https://copilotkit.gateway.scarf.sh/simple/
-    
-    
-    conda install copilotkit -c copilotkit-channel
 
-### Wire CopilotKit middleware into your graph
+### Wire CopilotKit middleware into your graphCopy Anchor Link
 
 Frontend tools registered with `useFrontendTool` are forwarded to your agent at runtime. `CopilotKitMiddleware` is the bridge — drop it into `create_agent`'s `middleware` list and the LLM sees the forwarded tool definitions on every turn.
 
 frontend_tools.py
+
+Copy Text
     
     
     from langchain.agents import create_agent
@@ -173,29 +72,97 @@ frontend_tools.py
     from copilotkit import CopilotKitMiddleware
     
     graph = create_agent(
-        model=ChatOpenAI(model="gpt-5.4"),
+        model=ChatOpenAI(reasoning_effort="none", model="gpt-6-luna"),
         tools=[],
         middleware=[CopilotKitMiddleware()],
         system_prompt="You are a helpful, concise assistant.",
     )
 
+### Using a custom graph instead of `create_agent`Copy Anchor Link
+
+`CopilotKitMiddleware` only works with `create_agent`. In a graph where you define the nodes and edges yourself, the forwarded tools sit in `state["copilotkit"]["actions"]`, and the model can call them only after you bind them. Inherit your state from `CopilotKitState`:
+
+agent.py
+
+Copy Text
+    
+    
+    from copilotkit import CopilotKitState
+    
+    class AgentState(CopilotKitState):
+        pass
+
+Then bind the actions to the model in your agent node:
+
+agent.py
+
+Copy Text
+    
+    
+    from langchain_core.runnables import RunnableConfig
+    from langchain_openai import ChatOpenAI
+    
+    async def agent_node(state: AgentState, config: RunnableConfig):
+        # Access the tools from the copilotkit property
+        tools = state.get("copilotkit", {}).get("actions", [])
+        model = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none").bind_tools(tools)
+    
+        # ...
+
 Register a frontend tool with `useFrontendTool`. Give it a name, a Zod schema for parameters, and a handler. The agent can then call it like any other tool and your frontend runs it in the browser.
 
 page.tsx
+
+Copy Text
     
     
-    import React, { useState } from "react";import {  CopilotKit,  CopilotSidebar,  useFrontendTool,} from "@copilotkit/react-core/v2";import { z } from "zod";import { Background, DEFAULT_BACKGROUND } from "./background";import { useFrontendToolsSuggestions } from "./suggestions";function Chat() {  const [background, setBackground] = useState<string>(DEFAULT_BACKGROUND);  useFrontendTool({    name: "change_background",    description:      "Change the page background. Accepts any valid CSS background value — colors, linear or radial gradients, etc.",    parameters: z.object({      background: z        .string()        .describe("The CSS background value. Prefer gradients."),    }),    handler: async ({ background }) => {      setBackground(background);      return { status: "success" };    },  });
+    import React, { useState } from "react";
+    import {
+      CopilotKit,
+      CopilotSidebar,
+      useFrontendTool,
+    } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+    import { Background, DEFAULT_BACKGROUND } from "./background";
+    import { useFrontendToolsSuggestions } from "./suggestions";
+    
+    function Chat() {
+      const [background, setBackground] = useState<string>(DEFAULT_BACKGROUND);
+    
+      useFrontendTool({
+        name: "change_background",
+        description:
+          "Change the page background. Accepts any valid CSS background value — colors, linear or radial gradients, etc.",
+        parameters: z.object({
+          background: z
+            .string()
+            .describe("The CSS background value. Prefer gradients."),
+        }),
+        handler: async ({ background }) => {
+          setBackground(background);
+          return { status: "success" };
+        },
+      });
 
 The handler receives the parsed, type-safe parameters and can do anything the browser can: update state, call an API, touch the DOM. Its return value is sent back to the agent as the tool result so the model can reason about what happened.
 
 page.tsx
-    
-    
-        handler: async ({ background }) => {      setBackground(background);      return { status: "success" };    },
 
-## Registering a list of tools#
+Copy Text
+    
+    
+        handler: async ({ background }) => {
+          setBackground(background);
+          return { status: "success" };
+        },
+
+Ask the agent to change the background to a blue gradient. The page background changes, and the agent gets `{ status: "success" }` as the tool result.
+
+## Registering a list of toolsCopy Anchor Link
 
 `useFrontendTool` registers one tool per call, so it cannot be called in a loop over a list whose length changes between renders. When the set of tools comes from state, from props, or from a backend response, use [`useFrontendTools`](https://docs.copilotkit.ai/reference/hooks/useFrontendTools) instead. It takes an array and runs a single effect over it, so the array can be empty on one render and hold twenty entries on the next.
+
+Copy Text
     
     
     useFrontendTools(
@@ -207,8 +174,18 @@ page.tsx
       [navigate],
     );
 
-Tools that leave the array are unregistered, tools that join it are registered, and a re-render that produces an equal list does not re-register anything. A description built from your data stays current on its own. The second argument is for values a handler closes over, such as `navigate` above.
+On each render:
 
-### On this page
+  * A tool that leaves the array is unregistered.
+  * A tool that joins the array is registered.
+  * A re-render that produces an equal list does not re-register anything.
 
-What is this?When should I use this?How it works in codeRegistering a list of tools
+
+
+A description built from your data stays current on its own. The second argument is for values a handler closes over, such as `navigate` above.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageHeadless Threads](https://docs.copilotkit.ai/langgraph-python/headless-threads)[Next PageComponents as Tools](https://docs.copilotkit.ai/langgraph-python/generative-ui/tool-based)

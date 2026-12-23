@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/generative-ui/mcp-apps/
 title: MCP Apps
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.087666+00:00
+fetched_at: 2026-12-23T09:47:31.349470+00:00
 ---
 
 # MCP Apps

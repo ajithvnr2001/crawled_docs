@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/angular/generative-ui/a2ui/
 title: A2UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.020603+00:00
+fetched_at: 2026-12-23T09:47:31.307746+00:00
 ---
 
 # A2UI
@@ -89,7 +89,7 @@ Copy Text
 
 CopilotKit registers the element, renders it in place of the node, and assigns the node's A2UI `ComponentContext` to its `context` property on every update. The element reads its props and writes to the data model through that context, for example with web_core's `GenericBinder`. Elements render in the browser only, not during server rendering.
 
-By default, CopilotKit includes the catalog schema in agent context. Set `includeSchema: false` only when the server already supplies equivalent schema and generation instructions. Otherwise the agent cannot reliably know which components and props are valid. With `includeSchema: false`, the agent context lists only the catalog ID and the custom component names. A LangGraph A2UI subagent then gets only the component names. To give it more, pass a composition guide through the A2UI guidelines of the CopilotKit middleware.
+By default, CopilotKit includes the catalog schema in agent context. Set `includeSchema: false` only when the server already supplies equivalent schema and generation instructions. Otherwise the agent cannot reliably know which components and props are valid. With `includeSchema: false`, the agent context lists only the catalog ID and the custom component names. A LangChain A2UI subagent then gets only the component names. To give it more, pass a composition guide through the A2UI guidelines of the CopilotKit middleware.
 
 ## Style rendered componentsCopy Anchor Link
 
