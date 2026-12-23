@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/canva-cli/
 title: Canva CLI - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T19:38:45.221364+00:00
+fetched_at: 2026-12-23T16:54:23.085260+00:00
 ---
 
 # Canva CLI - Canva Developers SDK Documentation
@@ -39,7 +39,7 @@ Canva CLI
 
 Policies
 
-[Deprecation policy](https://www.canva.dev/docs/apps/deprecation-policy/)[Restricted uses](https://www.canva.dev/docs/apps/restricted-uses/)
+[Deprecation policy](https://www.canva.dev/docs/apps/deprecation-policy/)[Restricted uses](https://www.canva.dev/docs/apps/restricted-uses/)[Cross-border data transfers](https://www.canva.dev/docs/apps/cross-border-data-transfers/)
 
 # Canva CLI
 

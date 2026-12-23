@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/app-templates/
 title: App templates - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:55:20.062735+00:00
+fetched_at: 2026-12-23T16:54:26.837351+00:00
 ---
 
 # App templates - Canva Developers SDK Documentation
@@ -69,12 +69,23 @@ Testing
 
 # App templates
 
+Choose a template for building your app inside Canva.
+
 Copy page
 
-App templates are pre-built starter projects that demonstrate common use cases and best practices for building apps inside Canva. Each template provides a ready-to-use foundation with example code, UI components, and integration patterns to help you get started quickly.
+App templates provide a foundation for building apps inside Canva, helping you get started quickly. Each template demonstrates common use cases and best practices, with example code, UI components, and configuration files you can customize.
 
-Compared to our [example apps](https://www.canva.dev/docs/apps/feature-examples/) (which are focused on demonstrating specific features or APIs), templates are designed to be comprehensive starting points for building production-ready apps.
+To learn how to use a specific API, see the [feature examples](https://www.canva.dev/docs/apps/feature-examples/).
 
-You can create a new app from any of these templates using the [Canva CLI](https://www.canva.dev/docs/apps/canva-cli/)'s `canva apps create` command, which scaffolds the template's code and configuration files in your local environment.
+Choose a template based on the type of app you want to build:
 
-We provide the following templates for creating new apps inside Canva:
+  * **[Hello World](https://www.canva.dev/docs/apps/app-templates/hello-world/)** : A minimal app to build on for any use case.
+  * **[Data Connector](https://www.canva.dev/docs/apps/app-templates/data-connector/)** : An app that imports data from an external source into Canva.
+  * **[Content Publisher](https://www.canva.dev/docs/apps/app-templates/content-publisher/)** : An app that publishes designs to an external platform. The template includes a mock publishing flow that you can replace with your platform's APIs.
+  * **[Digital Asset Management](https://www.canva.dev/docs/apps/app-templates/digital-asset-management/)** : An app that lets users browse assets from your content library and add them to their designs.
+  * **[Generative AI](https://www.canva.dev/docs/apps/app-templates/generative-ai/)** : An app that lets users generate images with AI. The template simulates image generation until you connect an AI service.
+  * **[Multiple Listing Service](https://www.canva.dev/docs/apps/app-templates/multiple-listing-service/)** : An app that lets users browse real estate listings and add them to their designs.
+
+
+
+To create an app from a template, run `canva apps create` with the [Canva CLI](https://www.canva.dev/docs/apps/canva-cli/) and follow the prompts.

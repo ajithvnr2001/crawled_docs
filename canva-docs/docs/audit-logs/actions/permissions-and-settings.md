@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/audit-logs/actions/permissions-and-settings/
 title: Permissions & Settings - Canva Audit Logs Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:53.070509+00:00
+fetched_at: 2026-12-23T16:54:26.718891+00:00
 ---
 
 # Permissions & Settings - Canva Audit Logs Documentation
@@ -84,6 +84,10 @@ The feature which the permission controls access too.
   * `CREATE_PERSONAL_BRAND_KIT`: Create a personal Brand Kit.
   * `AI_CHART_GENERATION`: Use AI to generate charts.
   * `PUBLISH_TO_WEBSITE_DOMAIN`: Publish to a website domain.
+  * `SCREEN_RECORDER`: Use Screen Recorder.
+  * `AI_MEMORY`: Use memory in Canva AI.
+  * `PUBLISH_TEAM_AI_MEMORIES`: Publish team-wide memories in Canva AI.
+  * `AI_VIDEO_EFFECTS`: Use AI video effects.
   * `AI_AUDIO_GENERATION`: Use AI to generate audio.
   * `AI_3D_ELEMENT_GENERATION`: Use AI to generate 3D elements.
   * `MAGIC_DECORATIONS`: Use Magic Decorations.
@@ -96,6 +100,15 @@ The feature which the permission controls access too.
   * `VIEW_EXTERNAL_DESIGNS`: Access designs shared from outside this team.
   * `PUBLISH_ADS`: Publish ads and edit ad budgets on platforms.
   * `AFFINITY_CANVA_AI`: Use Canva AI in Affinity.
+  * `AFFINITY`: Use Affinity.
+  * `CAVALRY_CANVA_AI`: Use Canva AI in Cavalry.
+  * `CAVALRY`: Use Cavalry.
+  * `AI_WEB_SEARCH`: Use web search in Canva AI.
+  * `TRANSLATE_DESIGNS`: Translate designs into other languages.
+  * `GRAB_TEXT`: Turn text in photos and images into editable text.
+  * `BRAND_SCAN`: Use Brand Scan to check the team’s social posts against its Brand Kit and view all team scan results.
+  * `ULTRA_AI`: Use the Ultra AI usage tier.
+  * `PREMIUM_AI`: Use the Premium AI usage tier.
 
 
 
@@ -283,6 +296,10 @@ The feature which the permission controls access too.
   * `CREATE_PERSONAL_BRAND_KIT`: Create a personal Brand Kit.
   * `AI_CHART_GENERATION`: Use AI to generate charts.
   * `PUBLISH_TO_WEBSITE_DOMAIN`: Publish to a website domain.
+  * `SCREEN_RECORDER`: Use Screen Recorder.
+  * `AI_MEMORY`: Use memory in Canva AI.
+  * `PUBLISH_TEAM_AI_MEMORIES`: Publish team-wide memories in Canva AI.
+  * `AI_VIDEO_EFFECTS`: Use AI video effects.
   * `AI_AUDIO_GENERATION`: Use AI to generate audio.
   * `AI_3D_ELEMENT_GENERATION`: Use AI to generate 3D elements.
   * `MAGIC_DECORATIONS`: Use Magic Decorations.
@@ -295,6 +312,15 @@ The feature which the permission controls access too.
   * `VIEW_EXTERNAL_DESIGNS`: Access designs shared from outside this team.
   * `PUBLISH_ADS`: Publish ads and edit ad budgets on platforms.
   * `AFFINITY_CANVA_AI`: Use Canva AI in Affinity.
+  * `AFFINITY`: Use Affinity.
+  * `CAVALRY_CANVA_AI`: Use Canva AI in Cavalry.
+  * `CAVALRY`: Use Cavalry.
+  * `AI_WEB_SEARCH`: Use web search in Canva AI.
+  * `TRANSLATE_DESIGNS`: Translate designs into other languages.
+  * `GRAB_TEXT`: Turn text in photos and images into editable text.
+  * `BRAND_SCAN`: Use Brand Scan to check the team’s social posts against its Brand Kit and view all team scan results.
+  * `ULTRA_AI`: Use the Ultra AI usage tier.
+  * `PREMIUM_AI`: Use the Premium AI usage tier.
 
 
 
@@ -381,7 +407,7 @@ Copy
 
 ## Update an Organization's settings
 
-An `actor` triggers this event when they update an organization setting.
+An `actor` triggers this event when they update an organization setting. When the `outcome` is `DENIED`, `new_value` is the value the actor tried to set, and `old_value` is not included.
 
 `type``string`
 
@@ -400,6 +426,7 @@ The name of the setting that was updated.
   * `INVESTIGATIONS_ENABLED`: Allows organisation admins to access private content that hasn’t been shared with them. This access is for security and compliance investigations only and is always audit logged.
   * `DESIGN_ACTIVITY_REPORT_ENABLED`: When turned on, admins can access the design activity report which shows insights about team designs.
   * `TEAM_ARCHIVAL_ENABLED`: When turned on, affiliated users will have brands they own archived. See [Archive personal teams in Canva⁠(opens in a new tab or window)](https://www.canva.com/help/enable-content-consolidation-enterprise/) for more details.
+  * `EXTERNAL_TEAM_REMOVAL_ENABLED`: When turned on, users from external teams will be automatically removed after the configured grace period.
 
 
 

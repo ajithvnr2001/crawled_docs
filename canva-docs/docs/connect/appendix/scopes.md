@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/connect/appendix/scopes/
 title: Scopes - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T20:24:09.284188+00:00
+fetched_at: 2026-12-23T16:54:38.379590+00:00
 ---
 
 # Scopes - Canva Developers SDK Documentation
@@ -39,7 +39,7 @@ Canva CLI
 
 Policies
 
-[Deprecation policy](https://www.canva.dev/docs/apps/deprecation-policy/)[Restricted uses](https://www.canva.dev/docs/apps/restricted-uses/)
+[Deprecation policy](https://www.canva.dev/docs/apps/deprecation-policy/)[Restricted uses](https://www.canva.dev/docs/apps/restricted-uses/)[Cross-border data transfers](https://www.canva.dev/docs/apps/cross-border-data-transfers/)
 
 # Scopes
 
@@ -91,7 +91,7 @@ Use these scopes when your app accesses resources on its own behalf, without act
 Scope| Description  
 ---|---  
 `service:asset:read`| View the metadata for the app's assets, such as uploaded images.  
-`service:asset:write`| Upload assets on the app's behalf.  
+`service:asset:write`| Upload, update, or delete assets on the app's behalf.  
 `service:brandtemplate:content:read`| Read the content of the brand templates associated with the developer's brand.  
 `service:brandtemplate:meta:read`| View the metadata of the brand templates associated with the developer's brand.  
 `service:design:content:read`| View the contents of the app's designs.  
