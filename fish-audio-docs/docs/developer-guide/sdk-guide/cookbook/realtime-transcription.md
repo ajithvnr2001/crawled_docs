@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription/
 title: Transcribe a live audio stream in realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.425428+00:00
+fetched_at: 2026-12-23T15:01:44.385237+00:00
 ---
 
 # Transcribe a live audio stream in realtime - Fish Audio
@@ -374,7 +374,7 @@ Argument| Default| What it does
 `terms`| none| Names, products and jargon to recognize, for example `["Main Street"]`.  
 `config`| | Python only: an `ASRRealtimeConfig` with every other option, such as word timestamps, sound tags and history. In TypeScript, pass `results` and `context` next to the fields above.  
   
-By default, each transcript starts with a speaker tag, as in the output above. For plain text, turn `diarize` off:
+By default, each transcript starts with a speaker tag, as in the output above. For plain text, turn `diarize` off in the call of the script above:
 
 Python
 
@@ -382,7 +382,10 @@ TypeScript
     
     
     for event in client.asr.stream_websocket(
-        audio_chunks, model="transcribe-stream-2", sample_rate=16000, diarize=False
+        microphone(wav, rate),
+        model="transcribe-stream-2",
+        sample_rate=rate,
+        diarize=False,
     ):
         if event.type == "committed":
             print(event.text)  # Can you tell me what time the pharmacy on Main Street closes tonight?
@@ -390,8 +393,8 @@ TypeScript
     
     
     const stream = client.speechToText.convertRealtime(
-      { model: "transcribe-stream-2", sample_rate: 16000, diarize: false },
-      audioChunks
+      { model: "transcribe-stream-2", sample_rate: rate as RealtimeSTTSampleRate, diarize: false },
+      microphone(data, rate)
     );
     for await (const event of stream) {
       if (event.type === "committed") console.log(event.text);

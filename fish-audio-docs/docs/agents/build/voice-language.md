@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/voice-language/
 title: Agent Voice & Language - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.684807+00:00
+fetched_at: 2026-12-23T15:01:49.857690+00:00
 ---
 
 # Agent Voice & Language - Fish Audio
@@ -152,7 +152,7 @@ Code| Language| Code| Language
   
 The voice model and the speaking language are independent settings: picking a voice does not change the language, and vice versa. Choose a voice that sounds natural in the language you configure.
 
-Both settings can also be replaced for a single session: send `overrides.voice_id` or `overrides.language` on the session request. See [Overrides](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides).
+Both settings can also be replaced for a single session: send `overrides.voice.voice_id` or `overrides.voice.speaking_language` on the session request. See [Overrides](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides).
 
 ## Text-to-speech model
 

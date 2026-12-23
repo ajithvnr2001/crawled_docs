@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/emotion-control/
 title: Emotion & Expression Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:04.013645+00:00
+fetched_at: 2026-12-23T15:01:42.529773+00:00
 ---
 
 # Emotion & Expression Control - Fish Audio

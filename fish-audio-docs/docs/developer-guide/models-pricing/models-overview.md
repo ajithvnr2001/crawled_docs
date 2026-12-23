@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:12.994561+00:00
+fetched_at: 2026-12-23T15:01:40.881079+00:00
 ---
 
 # Models Overview - Fish Audio

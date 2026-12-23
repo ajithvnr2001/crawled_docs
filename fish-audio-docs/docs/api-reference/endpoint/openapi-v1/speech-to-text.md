@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
 title: Speech to Text API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:07.015280+00:00
+fetched_at: 2026-12-23T15:01:47.402608+00:00
 ---
 
 # Speech to Text API - Fish Audio
@@ -43,6 +43,7 @@ Go
     
     
     
+    // Save as transcribe.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile } from "node:fs/promises";
     
@@ -68,7 +69,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -216,6 +217,7 @@ Go
     
     
     
+    // Save as transcribe.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile } from "node:fs/promises";
     
@@ -241,7 +243,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -650,6 +652,7 @@ Go
     
     
     
+    // Save as transcribe.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile } from "node:fs/promises";
     
@@ -675,7 +678,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

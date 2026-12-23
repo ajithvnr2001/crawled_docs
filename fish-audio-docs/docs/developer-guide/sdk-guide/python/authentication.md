@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/authentication/
 title: Authentication - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.161533+00:00
+fetched_at: 2026-12-23T15:01:41.064844+00:00
 ---
 
 # Authentication - Fish Audio
@@ -88,7 +88,7 @@ Or create a `.env` file in your project root:
     FISH_API_KEY=your_api_key_here
     
 
-Then load it using `python-dotenv`:
+Then load it using `python-dotenv` (`pip install python-dotenv`):
     
     
     from dotenv import load_dotenv
@@ -146,11 +146,11 @@ Test your authentication by making a simple API call to check your account credi
         credits = client.account.get_credits()
         print(f"Authentication successful! Credits: {credits.credit}")
     
-    except AuthenticationError:
-        print("Authentication failed. Check your API key.")
+    except (AuthenticationError, ValueError):
+        print("Authentication failed: set FISH_API_KEY or check the key.")
     
 
-Handle [`AuthenticationError`](https://docs.fish.audio/api-reference/sdk/python/exceptions#authenticationerror-objects) when verifying authentication. The example uses [`get_credits()`](https://docs.fish.audio/api-reference/sdk/python/resources#get_credits) to verify the authentication works.
+Handle [`AuthenticationError`](https://docs.fish.audio/api-reference/sdk/python/exceptions#authenticationerror-objects) (a wrong key) and `ValueError` (no key set: `FishAudio()` raises it) when verifying authentication. The example uses [`get_credits()`](https://docs.fish.audio/api-reference/sdk/python/resources#get_credits) to verify the authentication works.
 
 ## Next Steps
 

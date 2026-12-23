@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/realtime/
 title: Streaming Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.572307+00:00
+fetched_at: 2026-12-23T15:01:43.455157+00:00
 ---
 
 # Streaming Text to Speech - Fish Audio
@@ -73,7 +73,7 @@ Anywhere a few hundred milliseconds of latency is noticeable.
 
 ## Stream text you already have
 
-When you have the full string, stream the audio chunks as they generate and write or play them immediately. Install the Python SDK first: `pip install fish-audio-sdk`.
+When you have the full string, stream the audio chunks as they generate and write or play them immediately. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Python
 
@@ -105,6 +105,7 @@ JavaScript
     
     
     
+    // Save as stream.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { createWriteStream } from "fs";
     
@@ -159,6 +160,7 @@ API (WebSocket)
     
     
     
+    // Save as realtime.mjs: top-level await needs an ES module
     import { FishAudioClient, FishAudioError, RealtimeEvents, RealtimeTTSError } from "fish-audio";
     import { createWriteStream } from "fs";
     
@@ -257,6 +259,7 @@ Go
     
     
     
+    // Save as reply.mjs: top-level await needs an ES module
     import { FishAudioClient, FlushEvent } from "fish-audio";
     
     const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
@@ -358,6 +361,7 @@ Token-level streaming runs over the WebSocket endpoint. The SDK’s `stream_webs
         },
         content=ormsgpack.packb(payload),
     ) as r:
+        r.raise_for_status()  # an error body is JSON, not audio
         for chunk in r.iter_bytes():
             ...  # write each chunk as it arrives
     

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill/
 title: Audio Infill API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.320573+00:00
+fetched_at: 2026-12-23T15:01:48.984809+00:00
 ---
 
 # Audio Infill API - Fish Audio
@@ -95,7 +95,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -278,7 +278,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -523,7 +523,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

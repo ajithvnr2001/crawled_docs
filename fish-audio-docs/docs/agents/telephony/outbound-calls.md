@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/outbound-calls/
 title: Outbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:13.719491+00:00
+fetched_at: 2026-12-23T15:01:50.179384+00:00
 ---
 
 # Outbound Calls with Voice Agents - Fish Audio
@@ -97,7 +97,7 @@ Field| Description
 `phone_number_id`| Required: the workspace number to dial from.  
 `to_number`| Required: the destination in E.164, for example `+14155550123`.  
 `dynamic_variables`| Optional: per-call values for `{{placeholders}}` in the agent’s configured text, same rules as [session creation](https://docs.fish.audio/agents/build/dynamic-variables). Up to 500 entries.  
-`overrides`| Optional: replace whole configuration fields for this call, subject to the agent’s [override allowlist](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides).  
+`overrides`| Optional: configuration changes for this call. See [Overrides](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides).  
 `metadata`| Optional: your own JSON object, returned verbatim on session reads and in webhook payloads. Never interpreted.  
 `llm_extra_body`| Optional: JSON object (at most 16 KB) forwarded to a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) endpoint on every request as `fishaudio_extra_body`. Ignored on platform-model agents.  
 `sip_headers`| Optional, [imported SIP numbers](https://docs.fish.audio/agents/telephony/byo-sip) only: custom headers for this call’s INVITE. See Per-call SIP headers.  

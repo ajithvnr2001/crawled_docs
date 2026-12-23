@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/delete-dictionary/
 title: Delete Dictionary - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:01.633356+00:00
+fetched_at: 2026-12-23T15:01:45.950190+00:00
 ---
 
 # Delete Dictionary - Fish Audio
@@ -67,7 +67,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -185,7 +185,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -279,7 +279,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

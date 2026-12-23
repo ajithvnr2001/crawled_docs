@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/create-version/
 title: Publish Version - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:02.312807+00:00
+fetched_at: 2026-12-23T15:01:47.123217+00:00
 ---
 
 # Publish Version - Fish Audio
@@ -108,7 +108,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -329,7 +329,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -522,7 +522,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

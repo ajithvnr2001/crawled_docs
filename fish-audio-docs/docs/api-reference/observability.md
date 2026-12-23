@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/observability/
 title: Tracing & Performance Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.693883+00:00
+fetched_at: 2026-12-23T15:01:49.416093+00:00
 ---
 
 # Tracing & Performance Analysis - Fish Audio
@@ -216,7 +216,7 @@ The official SDKs send `traceparent` in two ways: OpenTelemetry instruments the 
         )
     
 
-`tts.stream_websocket` and `asr.stream_websocket` do not take `request_options`. To add the header there without auto-instrumentation, pass your own `httpx` client with a request hook. A client you pass in does not get the SDK’s `base_url` or `timeout`, so set both on it.
+`tts.stream_websocket` and `asr.stream_websocket` do not take `request_options`. To add the header there without auto-instrumentation, pass your own `httpx` client with a request hook. A client you pass in does not get the SDK’s `timeout`, so set it on that client. Before `fish-audio-sdk` 1.13.0 it did not get the `base_url` either.
     
     
     import httpx

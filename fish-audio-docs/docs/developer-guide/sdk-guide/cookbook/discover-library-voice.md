@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice/
 title: Discover and reuse a Voice Library voice - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:15.416675+00:00
+fetched_at: 2026-12-23T15:01:45.268421+00:00
 ---
 
 # Discover and reuse a Voice Library voice - Fish Audio
@@ -55,7 +55,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-Set `self_only=False` on [`voices.list()`](https://docs.fish.audio/api-reference/sdk/python/resources#list) to search the public [Voice Library](https://docs.fish.audio/features/manage-voices) instead of only your own models. The response carries `total` (matches across all pages) and `items` (this page). Pick a result’s `id` and pass it straight to [`tts.convert()`](https://docs.fish.audio/api-reference/sdk/python/resources#convert) as `reference_id`. Install the Python SDK first: `pip install fish-audio-sdk`.
+Set `self_only=False` on [`voices.list()`](https://docs.fish.audio/api-reference/sdk/python/resources#list) to search the public [Voice Library](https://docs.fish.audio/features/manage-voices) instead of only your own models. The response carries `total` (matches across all pages) and `items` (this page). Pick a result’s `id` and pass it straight to [`tts.convert()`](https://docs.fish.audio/api-reference/sdk/python/resources#convert) as `reference_id`. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Python
 
@@ -87,6 +87,7 @@ JavaScript
     
     
     
+    // Save as discover.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { writeFile } from "fs/promises";
     
@@ -143,4 +144,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/sdk-guide/cookbook/discover-library-voice.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/sdk-guide/cookbook/discover-library-voice)
 
-[Build a realtime voice agent: streaming speech in, reply, speech out](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent)[Voice Cloning Best Practices](https://docs.fish.audio/developer-guide/best-practices/voice-cloning)
+[Build a realtime voice agent: streaming speech in, reply, speech out](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent)[Overview](https://docs.fish.audio/api-reference/sdk/python/overview)

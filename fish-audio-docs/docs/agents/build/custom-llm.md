@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/custom-llm/
 title: Custom LLM for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:09.555977+00:00
+fetched_at: 2026-12-23T15:01:51.021871+00:00
 ---
 
 # Custom LLM for Voice Agents - Fish Audio
@@ -23,7 +23,7 @@ Back to top
 
 
 
-Build
+Models & LLM
 
 # Custom LLM for Voice Agents
 
@@ -45,6 +45,8 @@ Field| Content
 `user_id`| The `end_user_id` you passed when [creating the session](https://docs.fish.audio/agents/deploy/authenticated-sessions). Omitted when the session has none.  
 `fishaudio_extra_body`| The `llm_extra_body` object you passed when creating the session, forwarded verbatim on every request. Use it to carry your own identifiers, such as which chat or thread the user is in. Omitted when the session has none.  
   
+On inbound phone calls, return `end_user_id` and `llm_extra_body` from the [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#response).
+
 If your server proxies requests to an upstream provider such as OpenAI, consider removing `session_id`, `user_id`, and `fishaudio_extra_body` from the body first. Some upstream APIs reject parameters they don’t recognize.
 
 ### Example request
@@ -242,4 +244,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/custom-llm.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/custom-llm)
 
-[Dynamic Variables](https://docs.fish.audio/agents/build/dynamic-variables)[LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback)
+[Realtime Mode](https://docs.fish.audio/agents/build/realtime-mode)[LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback)

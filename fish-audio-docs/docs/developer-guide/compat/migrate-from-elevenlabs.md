@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
 title: Migrate from ElevenLabs to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:28.939000+00:00
+fetched_at: 2026-12-23T15:01:49.625713+00:00
 ---
 
 # Migrate from ElevenLabs to Fish Audio - Fish Audio
@@ -292,7 +292,7 @@ curl
       -H "xi-api-key: $FISH_API_KEY"
     
 
-Errors on this protocol use the ElevenLabs envelope: `{"detail": {"status": "...", "message": "..."}}`. The statuses you can see are `invalid_request`, `unauthorized`, `voice_not_found`, `model_not_found`, `not_found`, `payload_too_large`, `rate_limit_error`, `upstream_error`, and `provider_error`. `provider_error` is the one that tells you where the failure happened: the request reached the Fish Audio API and its message is passed through verbatim. An _invalid_ key surfaces this way too, as a 401 `provider_error` carrying “No permission”, while `unauthorized` is reserved for requests that sent no key at all. Every other status is raised by the compatibility layer itself.
+Errors on this protocol use the ElevenLabs envelope: `{"detail": {"status": "...", "message": "..."}}`. The statuses you can see are `invalid_request`, `unauthorized`, `voice_not_found`, `model_not_found`, `not_found`, `payload_too_large`, `rate_limit_error`, `upstream_error`, and `provider_error`. `provider_error` is the one that tells you where the failure happened: the request reached the Fish Audio API and its message is passed through verbatim. An _invalid_ key surfaces this way too, as a 401 `provider_error` carrying “Invalid Token” (text to speech) or “Unauthorized” (`GET /v1/voices`), while `unauthorized` is reserved for requests that sent no key at all. Every other status is raised by the compatibility layer itself.
 
 Telling the two failure kinds apart: examples worth logging differently
 

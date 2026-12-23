@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:58.029018+00:00
+fetched_at: 2026-12-23T15:01:51.314531+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -956,7 +956,7 @@ Concurrency limits shared by all your API requests.
 
 ## LiveKit Agents
 
-Run Realtime1-Mini as the model of a LiveKit agent (Node.js).
+Run Realtime1-Mini as the model of a LiveKit agent (Node.js or Python).
 
 Was this page helpful?
 

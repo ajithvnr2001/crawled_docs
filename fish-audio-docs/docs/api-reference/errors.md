@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:13.493552+00:00
+fetched_at: 2026-12-23T15:01:43.029402+00:00
 ---
 
 # Errors - Fish Audio
@@ -36,7 +36,7 @@ Every Fish Audio API error in one place: status codes, machine codes, WebSocket 
 
 Copy pageCopy page
 
-Fish Audio errors come back as JSON with a `message` and a `status`:
+Most Fish Audio errors come back as JSON with a `message` and a `status` (other shapes):
     
     
     { "message": "Invalid Token", "status": 401 }
@@ -76,7 +76,15 @@ Status| Meaning| What to do
   
 ## Response shapes
 
-On `POST /v1/tts` and the voice model endpoints, a body that can’t be parsed, such as malformed JSON or MessagePack, returns `400` in the shape above, with a `message` that says what failed to parse. Other endpoints can answer a body they can’t parse with `422`. Some endpoints add fields. For example, `transcribe-1-pro` and `transcribe-2-pro` speech-to-text errors also include `code` and `request_id`; see [Speech to Text errors](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors). Some errors are not JSON: responses from the network edge in front of the API, such as some `413` or `5xx`. Check the response’s `Content-Type` before you decode the body as JSON. When the edge gateway in front of the API refuses a request, the body keeps `status` and `message`, and the reason is in the `x-fish-error-code` header, with `x-fish-error-source: gateway`. Platform endpoints such as `/model`, `/v1/auth/tokens` and `/v1/agent/*` put a machine code in the body instead, as `code` or `reason`; some of those bodies have no `status`. Both kinds are listed below.
+On `POST /v1/tts` and the voice model endpoints, a body that can’t be parsed, such as malformed JSON or MessagePack, returns `400` in the shape above, with a `message` that says what failed to parse. Other endpoints can answer a body they can’t parse with `422`. Some endpoints add fields. For example, `transcribe-1-pro` and `transcribe-2-pro` speech-to-text errors also include `code` and `request_id`; see [Speech to Text errors](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors). Some errors are not JSON: responses from the network edge in front of the API, such as some `413` or `5xx`. Check the response’s `Content-Type` before you decode the body as JSON. The endpoints in this table answer their own errors in another shape:
+
+Where| Error body  
+---|---  
+`POST /v1/voice-design`, a missing or invalid field (`422`)| `{"detail": [{"type": "...", "loc": [...], "msg": "...", "input": ...}]}`  
+[`POST /v1/chat/completions`](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions) and the [OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai#error-handling), [OpenRouter](https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter#error-handling) and [Groq](https://docs.fish.audio/developer-guide/compat/migrate-from-groq#error-handling) compatible endpoints| `{"error": {"message": "...", "type": "...", "code": ...}}`  
+The [ElevenLabs](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs) compatible endpoints over HTTP| `{"detail": {"status": "...", "message": "..."}}`  
+  
+When the edge gateway in front of the API refuses a request, the body keeps `status` and `message`, and the reason is in the `x-fish-error-code` header, with `x-fish-error-source: gateway`. Platform endpoints such as `/model`, `/v1/auth/tokens` and `/v1/agent/*` put a machine code in the body instead, as `code` or `reason`; some of those bodies have no `status`. Both kinds are listed below.
 
 ## Machine codes
 
@@ -249,7 +257,7 @@ JavaScript
     try:
         audio = client.tts.convert(text="Hello!")
     except AuthenticationError:
-        ...  # invalid or missing key
+        ...  # invalid key (a missing key raises ValueError when the client is made)
     except RateLimitError:
         ...  # back off and retry
     except NotFoundError:
@@ -259,6 +267,7 @@ JavaScript
     
     
     
+    // Save as errors.mjs: top-level await needs an ES module
     import {
       FishAudioClient,
       FishAudioConnectionError,
@@ -284,9 +293,10 @@ JavaScript
         // A missing status alone does not tell you why the request failed.
         console.error(err.statusCode, err.message);
         if (err.statusCode === 401) {
-          console.error("Invalid or missing API key.");
-        } else if (err.statusCode === 429 && err.retryAfter !== undefined) {
-          console.error("Rate limited. Retry delay in seconds:", err.retryAfter);
+          console.error("Invalid API key.");
+        } else if (err.statusCode === 429) {
+          const wait = err.retryAfter ?? "a few";
+          console.error(`Rate limited. Retry in ${wait} seconds.`);
         }
       } else {
         throw err;

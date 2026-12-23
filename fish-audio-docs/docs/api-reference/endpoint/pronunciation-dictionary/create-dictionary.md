@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/create-dictionary/
 title: Create Dictionary - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:02.195880+00:00
+fetched_at: 2026-12-23T15:01:46.720376+00:00
 ---
 
 # Create Dictionary - Fish Audio
@@ -73,7 +73,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -219,7 +219,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -345,7 +345,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

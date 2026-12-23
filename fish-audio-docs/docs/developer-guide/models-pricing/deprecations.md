@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/deprecations/
 title: Model Deprecations - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.502011+00:00
+fetched_at: 2026-12-23T15:01:41.661183+00:00
 ---
 
 # Model Deprecations - Fish Audio

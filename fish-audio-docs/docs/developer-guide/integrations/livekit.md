@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/
 title: LiveKit - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.856734+00:00
+fetched_at: 2026-12-23T15:01:42.145373+00:00
 ---
 
 # LiveKit - Fish Audio
@@ -19,7 +19,7 @@ Back to top
   * Basic usage
     * Key parameters
     * Streaming modes
-  * Realtime model (Node.js)
+  * Realtime model
   * Resources
 
 
@@ -34,7 +34,7 @@ Build real-time voice AI agents with Fish Audio and LiveKit
 
 Copy pageCopy page
 
-[LiveKit Agents](https://github.com/livekit/agents) is an open source framework for building real-time voice and multimodal AI agents. It handles streaming audio pipelines, turn detection, interruptions, and LLM orchestration so you can focus on your agent’s behavior. Fish Audio integrates with LiveKit through the `fishaudio` plugin, providing text-to-speech synthesis with support for both chunked and real-time WebSocket streaming modes.
+[LiveKit Agents](https://github.com/livekit/agents) is an open source framework for building real-time voice and multimodal AI agents. It handles streaming audio pipelines, turn detection, interruptions, and LLM orchestration so you can focus on your agent’s behavior. Fish Audio integrates with LiveKit through the `fishaudio` plugin, providing text-to-speech synthesis with support for both chunked and real-time WebSocket streaming modes. The Python plugin also has speech to text: `STT()` in `AgentSession(stt=...)`, on `transcribe-stream-2` by default (`transcribe-stream-1` in 1.9.0 and earlier).
 
 ## Prerequisites
 
@@ -85,7 +85,7 @@ Parameter| Description
 `sample_rate`| Audio sample rate in Hz (default: `24000` for `wav` and `pcm`, `32000` for `mp3`, `48000` for `opus`)  
 `num_channels`| Number of audio channels (default: `1`)  
 `base_url`| Custom API endpoint (default: `https://api.fish.audio`)  
-`latency_mode`| `normal` or `balanced` (default)  
+`latency_mode`| `normal`, `balanced` (default) or `low`  
   
 ### Streaming modes
 
@@ -99,7 +99,7 @@ The plugin supports two synthesis modes:
     stream = tts.stream()
     
 
-## Realtime model (Node.js)
+## Realtime model
 
 [LiveKit Agents for Node.js](https://github.com/livekit/agents-js) also runs [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (Realtime1-Mini) as a speech-to-speech model, from `@livekit/agents-plugin-fishaudio` 1.12.1. The model hears the caller, decides when to speak, and answers in a Fish Audio voice, so the session needs no separate STT, TTS, VAD, or turn detector. The plugin needs Node.js 22 or later:
     
@@ -116,7 +116,18 @@ The plugin supports two synthesis modes:
     });
     
 
-It reads `FISH_API_KEY`, or takes `apiKey`. Leave out `voice` for the default voice; `language` takes a tag such as `en` or `ja`, and when you leave it out the language of each sentence is detected. See the [plugin README](https://github.com/livekit/agents-js/tree/main/plugins/fishaudio) for the other options.
+It reads `FISH_API_KEY`, or takes `apiKey`. Leave out `voice` for the default voice; `language` takes a tag such as `en` or `ja`, and when you leave it out the language of each sentence is detected. See the [plugin README](https://github.com/livekit/agents-js/tree/main/plugins/fishaudio) for the other options. In Python, `realtime.RealtimeModel` needs `livekit-plugins-fishaudio` 1.9.3 or later. It takes the same options, with the key as `api_key`:
+    
+    
+    from livekit.agents import AgentSession
+    from livekit.plugins.fishaudio import realtime
+    
+    session = AgentSession(
+        llm=realtime.RealtimeModel(voice="your_voice_model_id"),
+    )
+    
+
+To have your own LLM write the replies, pass `llm=realtime.ConverseModel(llm=...)` to `AgentSession` instead (`livekit-plugins-fishaudio` 1.9.2 or later). It uses the [Duplex API](https://docs.fish.audio/features/duplex-api): Fish Audio listens, takes turns and speaks. `llm` is a LiveKit LLM, or the name of a LiveKit Inference model such as `"google/gemma-4-31b-it"`.
 
 ## Resources
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/real-time-streaming/
 title: Real-time Voice Streaming - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.704955+00:00
+fetched_at: 2026-12-23T15:01:42.061251+00:00
 ---
 
 # Real-time Voice Streaming - Fish Audio
@@ -90,7 +90,7 @@ Try real-time streaming instantly:
 
 ### Using the SDK
 
-Stream text as it’s being written: Install the Python SDK first: `pip install fish-audio-sdk`.
+Stream text as it’s being written: Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
   * Python
 
@@ -124,10 +124,12 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     
     
     
+    // Save as stream.mjs: import needs an ES module
     import { FishAudioClient, RealtimeEvents } from "fish-audio";
     import { writeFile } from "fs/promises";
     import path from "path";
     
+    const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
     
     async function* makeTextStream() {
       const chunks = [
@@ -142,8 +144,6 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     }
     
     async function main() {
-      const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
-    
       // For realtime, set text to "" and stream content via makeTextStream.
       // Add reference_id to speak in a voice from the Voice Library or your clone.
       const request = {
@@ -259,26 +259,32 @@ Stream responses as they’re generated:
     
     
     def chatbot_response(user_input):
-        # Get AI response (streaming)
+        # Get AI response (streaming): your function, yielding text chunks
         ai_text = get_ai_response(user_input)
     
-        # Convert to speech in real-time
+        # Convert to speech in real-time: one stream for the whole reply
         audio_stream = client.tts.stream_websocket(ai_text)
         for audio_chunk in audio_stream:
-            play_audio(audio_chunk)
+            play_audio(audio_chunk)  # your player
     
     
     
+    // client: a FishAudioClient, as in the first example
     async function chatbotResponse(userInput) {
-      // Get AI response (streaming)
-      const aiTextStream = getAiResponse(userInput); // async iterable of strings
+      // Get AI response (streaming): your function, an async iterable of strings
+      const aiTextStream = getAiResponse(userInput);
     
-      // Convert to speech in real-time
-      for await (const textChunk of aiTextStream) {
-        for await (const audioChunk of ttsStream(textChunk)) {
-          playAudio(audioChunk);
-        }
-      }
+      // Convert to speech in real-time: one stream for the whole reply
+      const connection = await client.textToSpeech.convertRealtime(
+        { text: "" },
+        aiTextStream
+      );
+      connection.on(RealtimeEvents.AUDIO_CHUNK, (audioChunk) => {
+        playAudio(audioChunk); // your player
+      });
+      connection.on(RealtimeEvents.ERROR, (err) => console.error(err));
+      // Wait until the whole reply has arrived
+      await new Promise((done) => connection.on(RealtimeEvents.CLOSE, done));
     }
     
 
@@ -294,7 +300,8 @@ Translate and speak simultaneously:
 
     
     
-    def live_translate(source_audio):
+    def live_translate(source_audio, target_language):
+        # transcribe, translate and play_audio are your functions
         # Transcribe source audio
         text = transcribe(source_audio)
         
@@ -302,12 +309,14 @@ Translate and speak simultaneously:
         translated = translate(text, target_language)
         
         # Stream translated speech
-        for chunk in stream_text(translated):
-            generate_speech(chunk)
+        for chunk in client.tts.stream(text=translated):
+            play_audio(chunk)
     
     
     
-    async function liveTranslate(sourceAudio) {
+    // client: a FishAudioClient, as in the first example
+    async function liveTranslate(sourceAudio, targetLanguage) {
+      // transcribe, translate and playAudio are your functions
       // Transcribe source audio
       const text = await transcribe(sourceAudio);
     
@@ -315,8 +324,9 @@ Translate and speak simultaneously:
       const translated = await translate(text, targetLanguage);
     
       // Stream translated speech
-      for await (const chunk of streamText(translated)) {
-        generateSpeech(chunk);
+      const audio = await client.textToSpeech.convert({ text: translated });
+      for await (const chunk of audio) {
+        playAudio(chunk);
       }
     }
     
@@ -624,4 +634,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/best-practices/real-time-streaming.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/best-practices/real-time-streaming)
 
-[Emotion & Expression Control](https://docs.fish.audio/developer-guide/best-practices/emotion-control)[Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat)
+[Emotion & Expression Control](https://docs.fish.audio/developer-guide/best-practices/emotion-control)[Going to Production](https://docs.fish.audio/developer-guide/best-practices/going-to-production)

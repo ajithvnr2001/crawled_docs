@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.732989+00:00
+fetched_at: 2026-12-23T15:01:43.244700+00:00
 ---
 
 # Manage Voices - Fish Audio
@@ -67,7 +67,7 @@ Delete models you no longer use.
 
 ## List your voices
 
-Page through your library. The response carries the `total` count and the `items` for the current page. Install the Python SDK first: `pip install fish-audio-sdk`.
+Page through your library. The response carries the `total` count and the `items` for the current page. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Python
 
@@ -95,6 +95,7 @@ JavaScript
     
     
     
+    // Save as voices.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     
     const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });

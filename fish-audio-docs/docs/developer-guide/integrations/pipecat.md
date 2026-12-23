@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/pipecat/
 title: Pipecat - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.606634+00:00
+fetched_at: 2026-12-23T15:01:41.784021+00:00
 ---
 
 # Pipecat - Fish Audio
@@ -78,14 +78,12 @@ Add `FishAudioTTSService` to your Pipecat pipeline:
     )
     
 
-Pipecat sends `s2.1-pro` unless you set `model`, so set it to use S3 Pro.
-
 ### Key parameters
 
 Parameter| Description  
 ---|---  
 `api_key`| Your Fish Audio API key  
-`settings.model`| TTS model, for example `s3-pro` (Pipecat’s default is `s2.1-pro`)  
+`settings.model`| TTS model, for example `s3-pro` (the default since Pipecat 1.19.0; 1.18.0 defaults to `s2.1-pro`)  
 `settings.voice`| Voice model ID from the [Fish Audio library](https://fish.audio/discovery/) (the API calls it `reference_id`)  
 `output_format`| Audio format: `pcm`, `mp3`, `wav`, or `opus` (default: `pcm`)  
   
@@ -97,7 +95,7 @@ Customize speech characteristics with `Settings`:
     
     
     settings=FishAudioTTSService.Settings(
-        latency="balanced",      # "normal" or "balanced"
+        latency="balanced",      # "normal", "balanced" or "low"
         prosody_speed=1.2,       # 0.5 to 2.0
         prosody_volume=0,        # Volume adjustment in dB
         normalize=True,          # Audio normalization
@@ -118,4 +116,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/pipecat.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/pipecat)
 
-[Real-time Voice Streaming](https://docs.fish.audio/developer-guide/best-practices/real-time-streaming)[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)
+[Going to Production](https://docs.fish.audio/developer-guide/best-practices/going-to-production)[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)

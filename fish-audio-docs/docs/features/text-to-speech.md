@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:58.162665+00:00
+fetched_at: 2026-12-23T15:01:41.579841+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -211,7 +211,7 @@ API (curl)
   * **`s2-pro`** : previous-generation S2 model with multi-speaker and natural-language expression control.
   * **`s1`** : previous generation, `(parenthesis)` emotion tags. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
-In the API, select with the `model` request header; requests without it use `s3-pro`. The current Python SDK client (`fishaudio`), JavaScript SDK and Go SDK default to `s3-pro`; the legacy Python `fish_audio_sdk.Session` sends `speech-1.5`, and earlier SDK versions default to other models, see [Default model by SDK version](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1#default-model-by-sdk-version). See [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview).
+In the API, select with the `model` request header; requests without it use `s3-pro`. The current Python SDK client (`fishaudio`), JavaScript SDK and Go SDK default to `s3-pro`; the legacy Python `fish_audio_sdk.Session` sends `speech-1.5`, and earlier SDK versions default to other models, see [Default model by SDK version](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1#default-model-by-sdk-version). See [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview). An unknown model name, such as a typo (`s3-pro-fre`), is not an error: the request is served and billed as `s3-pro`. Check the spelling, above all for `s3-pro-free`.
 
 ### Output formats
 
@@ -411,14 +411,15 @@ API (curl)
 
 ### Direct API (MessagePack)
 
-`POST /v1/tts` also accepts a MessagePack body (`Content-Type: application/msgpack`), the path the [API reference](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) is built around. Use it to send binary reference audio in the request without base64 overhead, or when you don’t want the SDK.
+`POST /v1/tts` also accepts a MessagePack body (`Content-Type: application/msgpack`), the path the [API reference](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) is built around. Use it to send reference audio (`references`), or when you don’t want the SDK.
     
     
+    # pip install httpx ormsgpack
     import os
     import httpx
     import ormsgpack
     
-    payload = {"text": "Hello from the direct API.", "reference_id": "YOUR_VOICE_ID", "format": "mp3"}
+    payload = {"text": "Hello from the direct API.", "format": "mp3"}
     
     resp = httpx.post(
         "https://api.fish.audio/v1/tts",
@@ -429,11 +430,12 @@ API (curl)
             "model": "s3-pro",
         },
     )
+    resp.raise_for_status()  # an error body is JSON, not audio
     with open("out.mp3", "wb") as f:
         f.write(resp.content)
     
 
-If the `model` header is omitted or set to an unrecognized value, the request falls back to `s3-pro`. JSON and MessagePack accept the same fields.
+JSON and MessagePack accept the same fields, with one difference: the audio in `references` is raw bytes, so send it with MessagePack, as the SDKs do. A base64 string in JSON is refused with `400`.
 
 ### Advanced generation tuning
 
@@ -490,6 +492,7 @@ Go
     
     
     
+    // Save as tts.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { writeFile } from "node:fs/promises";
     

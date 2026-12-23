@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:53.428524+00:00
+fetched_at: 2026-12-23T15:01:43.765856+00:00
 ---
 
 # Streaming Speech to Text - Fish Audio
@@ -142,6 +142,7 @@ TypeScript
     
     
     
+    // Save as realtime.mjs: top-level await needs an ES module
     import { createReadStream } from "node:fs";
     import { FishAudioClient } from "fish-audio";
     
@@ -172,7 +173,7 @@ TypeScript
     }
     
 
-The examples read a file in place of a microphone; to transcribe a recording you already have, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) instead. The Python example reads a WAV file and the TypeScript example reads raw PCM; to make `speech.pcm`, run `ffmpeg -i input.mp3 -ac 1 -ar 16000 -f s16le speech.pcm`. Transcripts start with a speaker tag such as `<|speaker:0|>` by default; `diarize=False` (`diarize: false` in TypeScript) gives plain text. With `AsyncFishAudio`, pass an async iterator and read the events with `async for`.
+The examples read a file in place of a microphone; to transcribe a recording you already have, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) instead. The Python example reads a WAV file and the TypeScript example reads raw PCM; to make `speech.wav`, run `ffmpeg -i input.mp3 -ac 1 -ar 16000 speech.wav`, and to make `speech.pcm`, run `ffmpeg -i input.mp3 -ac 1 -ar 16000 -f s16le speech.pcm`. Transcripts start with a speaker tag such as `<|speaker:0|>` by default; `diarize=False` (`diarize: false` in TypeScript) gives plain text. With `AsyncFishAudio`, pass an async iterator and read the events with `async for`.
 
 `client.asr.stream_websocket()` requires `fish-audio-sdk` 1.5.0 or later. [`client.speechToText.convertRealtime()`](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#speech-to-text) requires `fish-audio` 0.2.0 or later and runs in Node.js only. Without a `model`, `fish-audio-sdk` 1.12.0 and `fish-audio` 0.9.0 or later use `transcribe-stream-2`, and earlier versions `transcribe-stream-1`, so name the model as the examples do. For the control methods and errors of both SDKs, see [Choose what you receive](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#choose-what-you-receive) in the recipe.
 
@@ -196,7 +197,7 @@ Send a `config` message with your audio format and options, and wait for `sessio
 
 Stream audio
 
-Send `audio` messages with 16-bit mono PCM, 20–40 ms each, as you capture it.
+Send `audio` messages, `{"type": "audio", "data": <PCM bytes>}`, with 16-bit mono PCM, 20–40 ms each, as you capture it. `data` is MessagePack `bin`: raw bytes, not base64 or a string.
 
 4
 
@@ -208,7 +209,7 @@ Each turn ends with one `committed` message holding its final text. Answer it if
 
 Finish
 
-Send `audio_done`. The server commits the last turn, sends `session_done` and closes the connection.
+Send `{"type": "audio_done"}`. The server commits the last turn, sends `session_done` and closes the connection.
     
     
     {

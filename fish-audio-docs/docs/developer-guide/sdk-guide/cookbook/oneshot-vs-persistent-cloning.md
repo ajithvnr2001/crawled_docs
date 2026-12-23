@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/oneshot-vs-persistent-cloning/
 title: One-shot vs persistent cloning: pick the right approach - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.726958+00:00
+fetched_at: 2026-12-23T15:01:44.071595+00:00
 ---
 
 # One-shot vs persistent cloning: pick the right approach - Fish Audio
@@ -62,7 +62,7 @@ There are two ways to clone a voice. Pick by how often you’ll reuse it:
   * **One-shot (instant)** : pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw bytes + exact transcript) on each `convert` call. Nothing is stored server-side; the clone lives only for that request.
   * **Persistent** : call `voices.create` once to train a model, then reuse its id as `reference_id` on every request. No reference upload per call, and the same voice is shared across processes.
 
-Start with one-shot. Below, a single reference clip is cloned inline: Install the Python SDK first: `pip install fish-audio-sdk`.
+Start with one-shot. Below, a single reference clip is cloned inline: Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Synchronous
 
@@ -113,6 +113,7 @@ JavaScript
     
     
     
+    // Save as clone.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile, writeFile } from "fs/promises";
     

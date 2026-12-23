@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design/
 title: Voice Design API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:02.514580+00:00
+fetched_at: 2026-12-23T15:01:46.300097+00:00
 ---
 
 # Voice Design API - Fish Audio
@@ -97,7 +97,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -324,7 +324,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -564,7 +564,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -817,4 +817,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/openapi-v1/voice-design.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/openapi-v1/voice-design)
 
-[Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime)[List Models](https://docs.fish.audio/api-reference/endpoint/model/list-models)
+[Chat Completions (Realtime1-Mini)](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions)[List Models](https://docs.fish.audio/api-reference/endpoint/model/list-models)

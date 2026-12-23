@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech/
 title: Text to Speech API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:58.438234+00:00
+fetched_at: 2026-12-23T15:01:48.028208+00:00
 ---
 
 # Text to Speech API - Fish Audio
@@ -78,7 +78,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -229,7 +229,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -289,7 +289,7 @@ Go
     }
     
 
-This endpoint only accepts `application/json` and `application/msgpack`.For best results, upload reference audio using the [create model](https://docs.fish.audio/api-reference/endpoint/model/create-model) before using this one. This improves speech quality and reduces latency.To upload audio clips directly, without pre-uploading, serialize the request body with MessagePack as per the [instructions](https://docs.fish.audio/features/text-to-speech#direct-api-messagepack).
+This endpoint accepts `application/json` and `application/msgpack`.An unknown model name in the `model` header, such as a typo (`s3-pro-fre`), is not an error: the request is served and billed as `s3-pro`. Check the spelling, above all for `s3-pro-free`.For best results, upload reference audio using the [create model](https://docs.fish.audio/api-reference/endpoint/model/create-model) before using this one. This improves speech quality and reduces latency.To upload audio clips directly, without pre-uploading, serialize the request body with MessagePack as per the [instructions](https://docs.fish.audio/features/text-to-speech#direct-api-messagepack).
 
 Audio formats supported:
 
@@ -306,7 +306,7 @@ Audio formats supported:
     * Sample Rate: 48kHz
     * Default Sample Rate: 48kHz
     * mono
-    * Bitrate: -1000 (auto), 24kbps, 32kbps (default), 48kbps, 64kbps
+    * Bitrate: -1000 (auto, default), 24kbps, 32kbps, 48kbps, 64kbps
 
 
 
@@ -379,7 +379,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

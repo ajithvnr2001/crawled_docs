@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/get-model/
 title: Get Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:10.602867+00:00
+fetched_at: 2026-12-23T15:01:48.290216+00:00
 ---
 
 # Get Model - Fish Audio
@@ -55,7 +55,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -211,7 +211,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -345,7 +345,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

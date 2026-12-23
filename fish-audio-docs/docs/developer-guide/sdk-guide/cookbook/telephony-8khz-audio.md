@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/telephony-8khz-audio/
 title: Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.274053+00:00
+fetched_at: 2026-12-23T15:01:43.531907+00:00
 ---
 
 # Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio
@@ -55,7 +55,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-Phone networks carry narrowband audio at 8 kHz. Generating at a higher rate just forces the carrier to downsample on the way through, wasting bandwidth and often softening the result. Synthesize at 8 kHz directly and the bytes are ready to hand to your IVR or SIP stack. Set the sample rate on [`TTSConfig`](https://docs.fish.audio/api-reference/sdk/python/types#ttsconfig-objects) (it is not a top-level argument) and write the WAV to disk. Install the Python SDK first: `pip install fish-audio-sdk`.
+Phone networks carry narrowband audio at 8 kHz. Generating at a higher rate just forces the carrier to downsample on the way through, wasting bandwidth and often softening the result. Synthesize at 8 kHz directly and the bytes are ready to hand to your IVR or SIP stack. Set the sample rate on [`TTSConfig`](https://docs.fish.audio/api-reference/sdk/python/types#ttsconfig-objects) (it is not a top-level argument) and write the WAV to disk. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Synchronous
 
@@ -98,6 +98,7 @@ JavaScript
     
     
     
+    // Save as telephony.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { writeFile } from "fs/promises";
     

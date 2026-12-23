@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/quickstart/
 title: SDK Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.547159+00:00
+fetched_at: 2026-12-23T15:01:41.387212+00:00
 ---
 
 # SDK Quickstart - Fish Audio
@@ -192,15 +192,23 @@ Stream LLM tokens to speech as they arrive
 
 ## Errors & Retries
 
-Exception types, retries, and timeouts
+Error types and retries in Python, JavaScript, and Go
 
 ## Cookbook
 
 Task-focused recipes
 
-## API Reference
+## Python SDK Reference
 
 Full Python SDK reference
+
+## JavaScript SDK Reference
+
+Full JavaScript SDK reference
+
+## Go SDK Reference
+
+Full Go SDK reference
 
 Was this page helpful?
 

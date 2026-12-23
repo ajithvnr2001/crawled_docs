@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.382400+00:00
+fetched_at: 2026-12-23T15:01:50.453376+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio
@@ -38,6 +38,7 @@ Back to top
   * Inbound call webhook
     * Request
     * Response
+    * Invalid fields
     * Failure behavior
   * Auto-ticket unresolved calls
   * Going further
@@ -460,7 +461,7 @@ Every event carries the same `session` object. It is a snapshot from when the ev
 
 Field| Webhook-specific behavior  
 ---|---  
-`end_user_id`, `metadata`| Echoed as set when you created the session.  
+`end_user_id`, `metadata`| Echoed as set when you created the session, or as returned by the inbound call webhook.  
 `direction`, `dial_*`, `answered_by`| `direction` is `inbound` or `outbound`. The four dial fields are `null` on inbound sessions.  
 `caller_number`, `dialed_number`| Empty strings (`""`) on web sessions (where the sessions API returns `null`). On outbound calls, `caller_number` is the dialed party. `caller_number` is `""` when withheld.  
 `caller_id_withheld`| `true` when hidden, `false` on shown phone/WhatsApp, outbound, and older calls, `null` on web and non-call sessions. Sent on `call.ended`, `call.analyzed`, and `phone_call.dial_finished`.  
@@ -753,7 +754,7 @@ Parse payloads without rejecting unknown fields. A receiver that validates again
 
 ## Inbound call webhook
 
-`webhooks.conversation_init` is a single endpoint called while an [inbound phone call](https://docs.fish.audio/agents/telephony/inbound-calls) is being set up, before the agent answers. It receives the caller’s number and returns `dynamic_variables` that fill the `{{placeholders}}` in the agent’s published prompt and first message, so the agent can greet a known customer by name or pick up an open order. In the console it is the **Inbound call webhook** on the agent’s Webhooks page. Only inbound phone calls use it. Web sessions and outbound calls carry their [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) on the request that creates them, and [preview calls](https://docs.fish.audio/agents/test/preview-calls) never call it.
+`webhooks.conversation_init` is a single endpoint called while an [inbound phone call](https://docs.fish.audio/agents/telephony/inbound-calls) is being set up, before the agent answers. It receives the caller’s number and returns `dynamic_variables` that fill the `{{placeholders}}` in the agent’s published prompt and first message, so the agent can greet a known customer by name or pick up an open order. It can also return overrides for the call. In the console it is the **Inbound call webhook** on the agent’s Webhooks page. Only inbound phone calls use it. Web sessions and outbound calls carry their [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) on the request that creates them, and [preview calls](https://docs.fish.audio/agents/test/preview-calls) never call it.
 
 Configure
     
@@ -777,7 +778,7 @@ Field| Rules
 `url`| Required. Same rules as a `post_call` URL: up to 4000 characters, public address only  
 `secret`| Optional signing key, up to 256 characters. Write-only: reads return `has_secret`. When set, requests carry the same signature header as post-call events  
 `keep_previous_secret_for_seconds`| Optional. Same as on a `post_call` entry: see Rotate the secret  
-`timeout_seconds`| How long the platform waits for your response before connecting the call without variables. `1` to `8`, default `5`  
+`timeout_seconds`| How long the platform waits for your response before connecting the call without it. `1` to `8`, default `5`  
   
 Send `"conversation_init": null` to remove the endpoint. Like the rest of the configuration, the change applies to phone calls after the next [publish](https://docs.fish.audio/agents/deploy/versions-publishing).
 
@@ -812,8 +813,16 @@ For calls through a Twilio number, `call_sid` works too: `GET /v1/agent/sessions
 
 ### Response
 
-Respond with a `2xx` status and a JSON object whose `dynamic_variables` follow the same rules as on session creation: names match `[A-Za-z][A-Za-z0-9_]*`, values are strings (up to 100,000 characters), numbers, or booleans, and at most 500 entries totaling 1 MiB are read.
+Respond with a `2xx` status and a JSON object. Every field is optional.
 
+Field| What it sets for this call  
+---|---  
+`dynamic_variables`| Values for the `{{placeholders}}`. Names match `[A-Za-z][A-Za-z0-9_]*`. Values are strings (up to 100,000 characters), numbers, or booleans. At most 500 entries totaling 1 MiB are read.  
+`overrides`| Configuration changes for this call. Same shape as [`overrides`](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides) on session creation.  
+`end_user_id`| Your identifier for the caller, up to 256 characters.  
+`metadata`| Your own key-value object, up to 16 KB.  
+`llm_extra_body`| JSON object, up to 16 KB, forwarded to your [custom LLM](https://docs.fish.audio/agents/build/custom-llm) endpoint.  
+  
 Response
     
     
@@ -822,11 +831,15 @@ Response
         "customer_name": "Ada",
         "plan": "Pro",
         "open_orders": 2
-      }
+      },
+      "overrides": {
+        "prompt": { "first_message": "Welcome back, {{customer_name}}." }
+      },
+      "end_user_id": "customer-42"
     }
     
 
-An entry that breaks a rule is dropped on its own; the call still connects with the rest. Other fields in the response are ignored, so the contract can grow without breaking deployed endpoints. A placeholder that receives no value takes the agent’s configured [default value](https://docs.fish.audio/agents/build/dynamic-variables#default-values), and follows the agent’s **If a variable has no value** setting (`on_missing` in the API) when there is none.
+A placeholder that receives no value takes the agent’s configured [default value](https://docs.fish.audio/agents/build/dynamic-variables#default-values), and follows the agent’s **If a variable has no value** setting (`on_missing` in the API) when there is none.
 
 A variable in a [transfer destination’s phone number](https://docs.fish.audio/agents/telephony/transfers#choosing-the-number-per-call) is the exception: that setting does not apply there, and only that destination is skipped for the call.
 
@@ -837,9 +850,19 @@ System prompt
     with {{open_orders}} open orders. Greet them by name.
     
 
+### Invalid fields
+
+An invalid field never blocks the call. The call connects with the rest of the response.
+
+  * **What is ignored** : Only the invalid part. That is one variable, one section of `overrides` (for example `voice`), or one of `end_user_id`, `metadata`, and `llm_extra_body`.
+  * **Where to see it** : `init_webhook_ignored` on the session lists each ignored part and the reason. See [Session overrides](https://docs.fish.audio/agents/monitor/conversation-history#session-overrides).
+  * **Unknown fields** : Ignored, so new fields can be added without breaking your endpoint.
+
+
+
 ### Failure behavior
 
-The endpoint can personalize a call but never block one. The caller is waiting while the request runs, so keep the handler fast and the timeout short. Whenever the call connects without your variables, every placeholder falls back to its configured [default value](https://docs.fish.audio/agents/build/dynamic-variables#default-values), so give each one a default that reads well on its own.
+The endpoint can personalize a call but never block one. The caller is waiting while the request runs, so keep the handler fast and the timeout short. Whenever the call connects without your response, the agent uses its published configuration and every placeholder falls back to its configured [default value](https://docs.fish.audio/agents/build/dynamic-variables#default-values), so give each one a default that reads well on its own.
 
 Outcome| Effect  
 ---|---  
@@ -847,6 +870,7 @@ Response within the timeout| Variables are rendered into the prompt, first messa
 Timeout| The call connects on the defaults; the request is not retried  
 Connection error or non-`2xx` response| One immediate retry, then the call connects on the defaults  
 Body is not a JSON object| The call connects on the defaults  
+A field in the body is invalid| Only that part is ignored. See Invalid fields  
   
 ## Auto-ticket unresolved calls
 

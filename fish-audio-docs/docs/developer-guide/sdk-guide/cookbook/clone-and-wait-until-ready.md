@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/clone-and-wait-until-ready/
 title: Clone a voice and wait until it is ready - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:19.416050+00:00
+fetched_at: 2026-12-23T15:01:44.742028+00:00
 ---
 
 # Clone a voice and wait until it is ready - Fish Audio
@@ -57,7 +57,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-Poll `voices.get(voice.id).state` on an interval, stopping when it reaches `trained` (or raising if it `failed` or the timeout elapses). Then pass the voice id as `reference_id` on `convert()`. Install the Python SDK first: `pip install fish-audio-sdk`.
+Poll `voices.get(voice.id).state` on an interval, stopping when it reaches `trained` (or raising if it `failed` or the timeout elapses). Then pass the voice id as `reference_id` on `convert()`. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Synchronous
 
@@ -130,6 +130,7 @@ JavaScript
     
     
     
+    // Save as clone.mjs: top-level await needs an ES module
     import { readFile, writeFile } from "fs/promises";
     
     import { FishAudioClient } from "fish-audio";

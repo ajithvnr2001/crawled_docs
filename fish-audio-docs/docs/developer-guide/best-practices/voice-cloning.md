@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/voice-cloning/
 title: Voice Cloning Best Practices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.953797+00:00
+fetched_at: 2026-12-23T15:01:42.438600+00:00
 ---
 
 # Voice Cloning Best Practices - Fish Audio

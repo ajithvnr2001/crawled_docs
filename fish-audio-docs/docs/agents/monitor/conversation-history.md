@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:15.960570+00:00
+fetched_at: 2026-12-23T15:01:50.790517+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -24,6 +24,7 @@ Back to top
     * Interrupted replies
     * Message times
     * Turn latency
+    * Session overrides
     * LLM endpoint errors
     * LLM fallbacks
     * Transfer items
@@ -329,6 +330,34 @@ Field| What it measures
 `llm_ms`| LLM time to first token  
 `tts_ms`| Speech synthesis time to first audio byte  
 `voice_to_voice_ms`| From the caller finishing speaking to the first agent audio  
+  
+### Session overrides
+
+A session carries the [overrides](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides) it ran with.
+    
+    
+    {
+      "overrides": {
+        "prompt": { "first_message": "Welcome back, Ada." }
+      },
+      "init_webhook_ignored": [
+        { "path": "metadata", "reason": "too_large", "message": "over 16 KiB" }
+      ]
+    }
+    
+
+  * `overrides` has the same shape as on the request. It is `{}` when the session overrode nothing. API keys and other credentials are not returned.
+  * `init_webhook_ignored` lists what the [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#invalid-fields) returned and the call ignored. It is `null` when the webhook was not called.
+  * `path` is the ignored part, for example `overrides.voice`, `dynamic_variables.plan`, or `metadata`.
+
+
+
+`reason`| Why the part was ignored  
+---|---  
+`invalid`| Wrong type, or a value that session creation rejects  
+`not_supported`| A section that a session cannot override  
+`conflict`| The same setting sent in two places  
+`too_large`| Over the size limit  
   
 ### LLM endpoint errors
 

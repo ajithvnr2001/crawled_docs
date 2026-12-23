@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/n8n/
 title: n8n - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.561105+00:00
+fetched_at: 2026-12-23T15:01:41.885134+00:00
 ---
 
 # n8n - Fish Audio

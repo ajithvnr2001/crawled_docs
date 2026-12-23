@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps/
 title: Text to Speech Stream with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:02.714937+00:00
+fetched_at: 2026-12-23T15:01:47.850765+00:00
 ---
 
 # Text to Speech Stream with Timestamps - Fish Audio
@@ -128,7 +128,7 @@ Go
     	"os"
     	"strings"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     type streamEvent struct {
@@ -395,7 +395,7 @@ Go
     	"os"
     	"strings"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     type streamEvent struct {
@@ -875,7 +875,7 @@ Go
     	"os"
     	"strings"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     type streamEvent struct {

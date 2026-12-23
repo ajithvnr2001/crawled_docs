@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:04.992654+00:00
+fetched_at: 2026-12-23T15:01:49.243712+00:00
 ---
 
 # Introduction - Fish Audio
@@ -48,7 +48,7 @@ See our [Quick Start](https://docs.fish.audio/developer-guide/getting-started/qu
 
 ## Errors
 
-Errors return a JSON body with a `message` and a `status`; some endpoints add fields. Errors from the network edge in front of the API, such as some `413` or `5xx` responses, may not have a JSON body. See [Errors](https://docs.fish.audio/api-reference/errors) for the full status-code table, retry guidance, and SDK exception handling.
+Most errors return a JSON body with a `message` and a `status`; some endpoints add fields or use [another shape](https://docs.fish.audio/api-reference/errors#response-shapes). Errors from the network edge in front of the API, such as some `413` or `5xx` responses, may not have a JSON body. See [Errors](https://docs.fish.audio/api-reference/errors) for the full status-code table, retry guidance, and SDK exception handling.
 
 ## Timestamps
 

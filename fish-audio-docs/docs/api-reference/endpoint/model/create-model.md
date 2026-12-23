@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/create-model/
 title: Create Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:10.740113+00:00
+fetched_at: 2026-12-23T15:01:48.488323+00:00
 ---
 
 # Create Model - Fish Audio
@@ -73,7 +73,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -226,7 +226,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -363,7 +363,7 @@ Go
     	"log"
     	"os"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

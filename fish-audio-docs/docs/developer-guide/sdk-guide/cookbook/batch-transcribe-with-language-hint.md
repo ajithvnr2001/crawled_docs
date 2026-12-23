@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/batch-transcribe-with-language-hint/
 title: Batch-transcribe files with a language hint - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.210442+00:00
+fetched_at: 2026-12-23T15:01:45.189593+00:00
 ---
 
 # Batch-transcribe files with a language hint - Fish Audio
@@ -55,7 +55,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-This recipe uses `transcribe-2-pro`, the recommended model, which handles recordings up to 60 minutes long. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Read each file’s bytes from disk and pass them to [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) with `language` set to the language spoken in the files, such as `en`, `zh`, or `ja`. `transcribe-2-pro` passes the hint to the model, which uses it to transcribe; it also takes ISO 639-3 codes, English names such as `English`, and locales such as `en-US`. Pass `language` only when you know the source language: a wrong hint can change the transcript. A hint the model does not recognize is ignored, not refused. See [Language hints with transcribe-2-pro](https://docs.fish.audio/features/speech-to-text#language-hints-with-transcribe-2-pro) for the languages it recognizes. Collect one result row per file as you go. If a file cannot be read, its request fails with a network error such as a timeout, or the API returns an error for it, record the error in that file’s row and move on to the next file. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
+This recipe uses `transcribe-2-pro`, the recommended model, which handles recordings up to 60 minutes long. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Read each file’s bytes from disk and pass them to [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) with `language` set to the language spoken in the files, such as `en`, `zh`, or `ja`. `transcribe-2-pro` passes the hint to the model, which uses it to transcribe; it also takes ISO 639-3 codes, English names such as `English`, and locales such as `en-US`. Pass `language` only when you know the source language: a wrong hint can change the transcript. A hint the model does not recognize is ignored, not refused. See [Language hints with transcribe-2-pro](https://docs.fish.audio/features/speech-to-text#language-hints-with-transcribe-2-pro) for the languages it recognizes. Collect one result row per file as you go. If a file cannot be read, its request fails with a network error such as a timeout, or the API returns an error for it, record the error in that file’s row and move on to the next file. Install the SDK first: `pip install --upgrade fish-audio-sdk` or `npm install fish-audio`.
 
 The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later. The Python examples catch `FishAudioError`, which covers timeouts and network errors since 1.10.0. On 1.5.0 to 1.9.x, a timeout raises httpx’s own error: add `import httpx` and `from fishaudio.exceptions import APIError`, and catch `(OSError, httpx.HTTPError, APIError)` instead.
 
@@ -160,6 +160,7 @@ JavaScript
     
     
     
+    // Save as batch.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile } from "fs/promises";
     

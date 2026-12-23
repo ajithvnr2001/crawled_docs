@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/inbound-calls/
 title: Inbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.073355+00:00
+fetched_at: 2026-12-23T15:01:49.968210+00:00
 ---
 
 # Inbound Calls with Voice Agents - Fish Audio
@@ -146,7 +146,7 @@ First message
     Hi {{customer_name}}, thanks for calling Acme. Are you calling about order {{last_order}}?
     
 
-Set it on the agent’s **Webhooks** page in the console (**Inbound call webhook**) or through `webhooks.conversation_init` in the config API, then publish. A slow or failing endpoint never blocks the call: after the configured timeout (up to 8 seconds, default 5) the call connects and every placeholder takes its configured [default value](https://docs.fish.audio/agents/build/dynamic-variables#default-values) (`Hi there, thanks for calling Acme.`). Set a default for each placeholder the first message depends on, or set the agent’s `on_missing` to `reject` if the call must not connect without them. To have callers pick an option before the agent answers, the way a phone menu does, add a [keypad menu](https://docs.fish.audio/agents/telephony/keypad). The choice fills a variable the same way.
+The same response can also set `overrides`, `end_user_id`, `metadata`, and `llm_extra_body` for the call. See [Response](https://docs.fish.audio/agents/monitor/webhooks#response). Set it on the agent’s **Webhooks** page in the console (**Inbound call webhook**) or through `webhooks.conversation_init` in the config API, then publish. A slow or failing endpoint never blocks the call: after the configured timeout (up to 8 seconds, default 5) the call connects and every placeholder takes its configured [default value](https://docs.fish.audio/agents/build/dynamic-variables#default-values) (`Hi there, thanks for calling Acme.`). Set a default for each placeholder the first message depends on, or set the agent’s `on_missing` to `reject` if the call must not connect without them. To have callers pick an option before the agent answers, the way a phone menu does, add a [keypad menu](https://docs.fish.audio/agents/telephony/keypad). The choice fills a variable the same way.
 
 ## Phone sessions behave like any session
 

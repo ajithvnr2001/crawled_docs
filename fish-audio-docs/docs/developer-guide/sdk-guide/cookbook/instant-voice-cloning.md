@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning/
 title: Instant voice cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.520873+00:00
+fetched_at: 2026-12-23T15:01:44.476969+00:00
 ---
 
 # Instant voice cloning - Fish Audio
@@ -56,7 +56,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-Pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw audio bytes + an exact transcript) on the `convert` call. Nothing is saved server-side; the clone applies to that request only. Install the Python SDK first: `pip install fish-audio-sdk`. Download an 18-second sample clip to run the examples as written, or use your own recording and its transcript:
+Pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw audio bytes + an exact transcript) on the `convert` call. Nothing is saved server-side; the clone applies to that request only. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`. Download an 18-second sample clip to run the examples as written, or use your own recording and its transcript:
     
     
     curl -fO https://docs.fish.audio/samples/sample-voice.mp3
@@ -125,6 +125,7 @@ JavaScript
     
     
     
+    // Save as clone.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile, writeFile } from "fs/promises";
     

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:28.110523+00:00
+fetched_at: 2026-12-23T15:01:43.642120+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -75,7 +75,7 @@ Keep a speaker’s identity across languages.
 
 ## Quick start
 
-Send one or more audio samples, get back a voice model. Choose your implementation: Install the Python SDK first: `pip install fish-audio-sdk`. Download an 18-second sample clip to run the examples as written, or use your own recording:
+Send one or more audio samples, get back a voice model. Choose your implementation: Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`. Download an 18-second sample clip to run the examples as written, or use your own recording:
     
     
     curl -fO https://docs.fish.audio/samples/sample-voice.mp3
@@ -121,6 +121,7 @@ JavaScript
     
     
     
+    // Save as clone.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile } from "fs/promises";
     
@@ -191,7 +192,9 @@ API (curl)
       --form title="My Voice" \
       --form train_mode=fast \
       --form voices=@a.wav \
-      --form voices=@b.wav
+      --form voices=@b.wav \
+      --form-string "texts=Transcript of clip A." \
+      --form-string "texts=Transcript of clip B."
     
 
 ### Visibility

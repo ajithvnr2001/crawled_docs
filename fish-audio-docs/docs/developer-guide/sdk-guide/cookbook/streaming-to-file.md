@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file/
 title: Stream TTS to a file - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.207916+00:00
+fetched_at: 2026-12-23T15:01:43.979594+00:00
 ---
 
 # Stream TTS to a file - Fish Audio
@@ -56,7 +56,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-For long text, use [`stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) and write each chunk as it arrives instead of holding the whole file in memory. Install the Python SDK first: `pip install fish-audio-sdk`.
+For long text, use [`stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) and write each chunk as it arrives instead of holding the whole file in memory. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Synchronous
 
@@ -89,6 +89,7 @@ JavaScript
     
     
     
+    // Save as stream.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { createWriteStream } from "fs";
     

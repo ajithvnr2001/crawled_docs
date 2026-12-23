@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.459584+00:00
+fetched_at: 2026-12-23T15:01:42.367299+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -266,11 +266,11 @@ See [Errors](https://docs.fish.audio/api-reference/errors) for the full table an
 
 ## Customizing Your Voice
 
-The examples above use the default voice. To use a different voice, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio). You can find the model ID in the URL or use the copy button when viewing any voice. A voice you created or cloned is used the same way: pass its ID as `reference_id` with an API key from the account that owns it. To find the ID, open [My Voices](https://fish.audio/app/my-voices/), open the voice’s menu, and choose **Copy Model Id**. To list your own voices from code, call `GET /model?self=true` (Python: `client.voices.list(self_only=True)`; JavaScript: `client.voices.search({ self: true })`); see [Manage Voices](https://docs.fish.audio/features/manage-voices). Choose a voice to try:
+The examples above use the default voice. To use a different voice, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio). You can find the model ID in the URL or use the copy button when viewing any voice. A voice you created or cloned is used the same way: pass its ID as `reference_id`. To find the ID, open [My Voices](https://fish.audio/app/my-voices/), open the voice’s menu, and choose **Copy Model Id**. To list your own voices from code, call `GET /model?self=true` (Python: `client.voices.list(self_only=True)`; JavaScript: `client.voices.search({ self: true })`; Go: `client.Voices.List(ctx, &fishaudio.ListVoicesParams{SelfOnly: true})`); see [Manage Voices](https://docs.fish.audio/features/manage-voices). Choose a voice to try:
 
   * E-Girl Voice
 
-  * Energetic Male
+  * Hannah
 
 
 
@@ -322,7 +322,7 @@ Then generate speech with your chosen voice:
     # Generate speech with custom voice
     audio = client.tts.convert(
         text="This is a custom voice from Fish Audio! You can explore hundreds of different voices on the platform, or even create your own.",
-        reference_id=os.environ.get("REFERENCE_ID"),
+        reference_id=os.environ["REFERENCE_ID"],
         model="s3-pro",
     )
     save(audio, "custom_voice.mp3")
@@ -333,6 +333,7 @@ Then generate speech with your chosen voice:
     import { writeFile } from "fs/promises";
     
     const fishAudio = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
+    if (!process.env.REFERENCE_ID) throw new Error("Set REFERENCE_ID first");
     
     const audio = await fishAudio.textToSpeech.convert(
       {

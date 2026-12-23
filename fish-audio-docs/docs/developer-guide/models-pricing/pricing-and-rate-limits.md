@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:13.602242+00:00
+fetched_at: 2026-12-23T15:01:41.182984+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio

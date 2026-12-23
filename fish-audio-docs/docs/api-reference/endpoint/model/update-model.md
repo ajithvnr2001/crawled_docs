@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/update-model/
 title: Update Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:03.146051+00:00
+fetched_at: 2026-12-23T15:01:48.790146+00:00
 ---
 
 # Update Model - Fish Audio
@@ -67,7 +67,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -199,7 +199,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -311,7 +311,7 @@ Go
     	"fmt"
     	"log"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -417,9 +417,9 @@ string[]stringstring[]string
 
 #### Response
 
-200
+204
 
-Request fulfilled, document follows
+Request fulfilled, nothing follows
 
 Was this page helpful?
 

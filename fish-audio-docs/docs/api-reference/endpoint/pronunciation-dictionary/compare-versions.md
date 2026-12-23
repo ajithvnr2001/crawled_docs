@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/compare-versions/
 title: Compare Versions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:02.841969+00:00
+fetched_at: 2026-12-23T15:01:46.929377+00:00
 ---
 
 # Compare Versions - Fish Audio
@@ -98,7 +98,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -345,7 +345,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
@@ -556,7 +556,7 @@ Go
     	"log"
     	"net/url"
     
-    	"github.com/fishaudio/fish-audio-go"
+    	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
     func main() {

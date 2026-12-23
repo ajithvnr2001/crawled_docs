@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop: speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:16.343526+00:00
+fetched_at: 2026-12-23T15:01:43.134533+00:00
 ---
 
 # Build a voice agent loop: speech in, reply, speech out - Fish Audio
@@ -56,7 +56,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-2-pro`, the recommended model. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
+A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-2-pro`, the recommended model. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Install the SDK first: `pip install --upgrade fish-audio-sdk` or `npm install fish-audio`.
 
 The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later.
 
@@ -92,7 +92,7 @@ JavaScript
         said = re.sub(r"\s*<\|speaker:\d+\|>\s*", " ", heard.text).strip()
         reply = reply_from_llm(said)
     
-        audio_stream = client.tts.stream(text=reply, reference_id="<voice-id>")
+        audio_stream = client.tts.stream(text=reply)
         save(audio_stream, out_path)  # writes chunks as they arrive
         return reply
     
@@ -125,7 +125,7 @@ JavaScript
             said = re.sub(r"\s*<\|speaker:\d+\|>\s*", " ", heard.text).strip()
             reply = reply_from_llm(said)
     
-            audio_stream = await client.tts.stream(text=reply, reference_id="<voice-id>")
+            audio_stream = await client.tts.stream(text=reply)
             with open("reply.mp3", "wb") as out:
                 async for chunk in audio_stream:
                     out.write(chunk)
@@ -135,6 +135,7 @@ JavaScript
     
     
     
+    // Save as agent.mjs: top-level await needs an ES module
     import { FishAudioClient } from "fish-audio";
     import { readFile, writeFile } from "fs/promises";
     
@@ -159,7 +160,7 @@ JavaScript
       const reply = replyFromLlm(said);
     
       const stream = await client.textToSpeech.convert(
-        { text: reply, reference_id: "<voice-id>", format: "mp3" },
+        { text: reply, format: "mp3" },
         "s3-pro"
       );
       const chunks = [];
@@ -178,7 +179,7 @@ For the lowest latency, feed your LLM’s token stream straight into [`stream_we
 
 ## Reply in the caller’s voice
 
-`reference_id` points the reply at a saved voice. Drop it to use the default voice, or clone the caller’s voice from the same clip you just transcribed by passing `references` instead. See [Instant voice cloning](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning).
+The reply uses the default voice. To use a saved voice, pass its ID as `reference_id`, or clone the caller’s voice from the same clip you just transcribed by passing `references` instead. See [Instant voice cloning](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning).
 
 This recipe handles one recorded utterance at a time. To listen to a live conversation, with turn detection, interruptions and backchannels, see [Build a realtime voice agent](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent).
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/contributing/
 title: Contributing - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:04.059775+00:00
+fetched_at: 2026-12-23T15:01:42.828447+00:00
 ---
 
 # Contributing - Fish Audio
