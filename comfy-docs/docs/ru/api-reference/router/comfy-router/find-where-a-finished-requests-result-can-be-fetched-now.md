@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/find-where-a-finished-requests-result-can-be-fetched-now/
 title: Find where a finished request's result can be fetched now. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:30.049532+00:00
+fetched_at: 2026-12-24T14:43:53.547341+00:00
 ---
 
 # Find where a finished request's result can be fetched now. - ComfyUI
@@ -957,7 +957,7 @@ enum<string>
 
 обязательно
 
-What can be recovered for the request now. `in_progress` \- it has not finished; keep polling its status. `available` \- fetch it from `result`, `assets` or both. `awaiting_late_result` \- the request ran out of time less than 24 hours ago, no late result has arrived yet and the provider may still deliver, so check again later; submitting the request again can be charged a second time. `failed` \- it ended without a result to fetch, and `error_type` says why; a late result that arrived but can no longer be fetched also reads `failed`. `expired` \- it succeeded, but its result is no longer held and no output was saved.
+What can be recovered for the request now. `in_progress` \- it has not finished; keep polling its status. `available` \- fetch it from `result`, `assets` or both. `awaiting_late_result` \- the request ran out of time less than 24 hours ago, no late result has arrived yet and the provider may still deliver, so check again later; submitting the request again can be charged a second time. `failed` \- it ended without a result to fetch, and `error_type` says why; a late result that arrived but can no longer be fetched also reads `failed`. In rare cases a request that was charged receives its result shortly after it ended, and then reads `available`. If the request may have been charged, check again before submitting it again: a new submission can be charged a second time. `expired` \- it succeeded, but its result is no longer held and no output was saved.
 
 Доступные опции: 
 

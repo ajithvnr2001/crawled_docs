@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/list-the-models-comfy-router-can-run/
 title: List the models Comfy Router can run. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:15.323099+00:00
+fetched_at: 2026-12-24T14:44:03.029875+00:00
 ---
 
 # List the models Comfy Router can run. - ComfyUI
@@ -161,6 +161,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -202,6 +203,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -243,6 +245,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -284,6 +287,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -325,6 +329,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -534,6 +539,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -575,6 +581,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -616,6 +623,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -657,6 +665,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -698,6 +707,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -843,4 +853,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/api-reference/router/comfy-router/list-the-models-comfy-router-can-run.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/router/comfy-router/list-the-models-comfy-router-can-run)
 
-[Capabilities and limits](https://docs.comfy.org/development/comfy-router/limitations)[Read one partner model's catalog entry by canonical model ID.](https://docs.comfy.org/api-reference/router/comfy-router/read-one-partner-models-catalog-entry-by-canonical-model-id)
+[Capabilities and limits](https://docs.comfy.org/development/comfy-router/limitations)[List your requests.](https://docs.comfy.org/api-reference/router/comfy-router/list-your-requests)

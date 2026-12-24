@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/interface/assets/
 title: Assets - ComfyUI Media Asset Library - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:50.822348+00:00
+fetched_at: 2026-12-24T14:44:02.786489+00:00
 ---
 
 # Assets - ComfyUI Media Asset Library - ComfyUI
@@ -15,6 +15,7 @@ Back to top
 
   * Opening the Assets panel
   * Generated and imported assets
+  * Upload a reference image in Comfy Cloud
   * Finding an asset
   * Previewing an asset
   * Previewing HDR and EXR images
@@ -56,6 +57,16 @@ The panel splits your files into two tabs:
   * **Imported** : files you uploaded into workflows, such as reference images for an image-to-image graph, or assets you imported into your Comfy Cloud workspace.
 
 Models are not part of this panel. Local model files live in the **Models** panel, and uploading your own models to Comfy Cloud is covered in [Import models](https://docs.comfy.org/cloud/import-models).
+
+## Upload a reference image in Comfy Cloud
+
+The **Imported** tab lists your uploads. To add an image from your computer, use a **Load Image** node on the canvas.
+
+  1. Add a **Load Image** node or use one already in your workflow.
+  2. Click **choose file to upload** on the node and select the image.
+  3. Once the preview appears, open **Assets** > **Imported** to find the image for reuse in other workflows.
+
+
 
 ## Finding an asset
 
@@ -113,7 +124,7 @@ Open the right-click menu on one or more cards and choose **Download** , or use 
 
 ## Working with several assets at once
 
-Drag a marquee across the grid to select a block of assets, then use the selection bar at the bottom of the panel. It shows how many assets are selected and offers **Deselect all** , **Download** , and **Delete**. Right-clicking a selected card opens the bulk menu with **Insert all assets as nodes** , **Open all workflows** , **Export all workflows** , **Download all** , and **Delete all**.
+Drag a marquee across the grid to select a block of assets, or hold `Ctrl` or `Cmd` while clicking cards to select them one by one (`Shift`-click selects a range). Then use the selection bar at the bottom of the panel. It shows how many assets are selected and offers **Deselect all** , **Download** , and **Delete**. Right-clicking a selected card opens the bulk menu with **Insert all assets as nodes** , **Open all workflows** , **Export all workflows** , **Download all** , and **Delete all**.
 
 ## Grouped outputs
 
@@ -137,6 +148,8 @@ Deleting an asset also clears it from the loader nodes that referenced it, which
   * [Startup flags](https://docs.comfy.org/development/comfyui-server/startup-flags): `--enable-assets` and `--enable-asset-hashing`.
 
 
+
+Last modified on December 24, 2026
 
 Was this page helpful?
 

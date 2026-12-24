@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/errors/
 title: Errores y reintentos de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:12.456431+00:00
+fetched_at: 2026-12-24T14:44:06.057876+00:00
 ---
 
 # Errores y reintentos de Comfy Router - ComfyUI
@@ -105,6 +105,7 @@ Categoría| Estado| ¿Reintentar?| Qué hacer
 `forbidden`| `403`| No| Es posible que tu cuenta o espacio de trabajo no puedan usar este modelo o proveedor.  
 `not_enabled`| `403`| No| Lee `detail` para ver la causa.  
 `persist_outputs_forbidden`| `403`| No| Envía de nuevo sin `persist_outputs`.  
+`persist_outputs_save_failed`| Ninguno: solo en una consulta| No| Descarga la salida de la respuesta original. No vuelvas a ejecutar la solicitud.  
 `model_not_found`| `404`| No| Corrige el ID del modelo. `detail` sugiere hasta tres modelos o nombra el sucesor de un modelo retirado.  
 `request_not_found`| `404`| No| Revisa el `request_id` y el modelo en la URL.  
 `cancelled`| `409`| No| Envía una nueva solicitud.  
@@ -149,11 +150,11 @@ Estado| Categoría| Qué significa| Qué hacer
 `401`| `byok_credential_rejected`| El proveedor rechazó tu propia clave de proveedor.| Corrige la clave almacenada para ese proveedor.  
 `403`| `forbidden`| Tu credencial no tiene permiso para usar este modelo o proveedor.| No reintentes. Elige otro modelo o proveedor.  
 `403`| `not_enabled`| Router, el modelo o la opción no están habilitados para esta llamada.| No reintentes. Lee `detail`.  
-`409`| `concurrency_limit_exceeded`| La llamada original para esta clave aún se está ejecutando.| Espera `Retry-After` y luego envía la misma clave.  
-`409`| `invalid_input`| La clave no puede atender esta solicitud.| Usa una nueva clave o lee `detail`.  
-`429`| `concurrency_limit_exceeded`| Estás usando toda la capacidad en curso que tienes permitida.| Reintenta cuando finalice una de tus llamadas.  
+`409`| `concurrency_limit_exceeded`| La llamada original para esta clave sigue en ejecución.| Espera `Retry-After` y luego envía la misma clave.  
+`409`| `invalid_input`| La clave no puede atender esta solicitud.| Usa una clave nueva o lee `detail`.  
+`429`| `rate_limited`| Agotaste tu cuota de solicitudes o el proveedor limitó la llamada.| Espera `Retry-After`.  
 `502`| `provider_error`| La respuesta del proveedor no se pudo leer como un resultado.| Con `Retry-After`, envía la misma clave después de la espera.  
-`502`| `no_output`| El modelo terminó sin producir una imagen.| Reintenta. `detail` indica qué clave usar.  
+`502`| `no_output`| El modelo finalizó sin producir una imagen.| Reintenta. `detail` indica qué clave usar.  
 `504`| `deadline_exceeded`| Router dejó de esperar al alcanzar su propio límite de tiempo.| Envía la misma solicitud y clave.  
 `504`| `provider_timeout`| El proveedor se quedó sin tiempo.| Reintenta con la misma clave.  
 `504`| `queue_timeout`| Una solicitud en cola esperó demasiado para comenzar.| Envía una nueva solicitud.  
@@ -180,7 +181,7 @@ Un `403` significa que Router sabe quién eres, pero no ejecutará esta llamada.
     * “Partner node access is disabled for this account.” significa que la cuenta está bloqueada para llamadas a socios.
     * “This workspace’s partner-provider policy does not allow this provider.” significa que el espacio de trabajo bloquea a ese proveedor.
   * **`not_enabled`** : Router o este modelo no está habilitado para esta llamada. En la ruta síncrona, `detail` indica cuál de las causas aplica: Router está deshabilitado, el proveedor que indicaste en `model_provider` no está habilitado para ti, el modelo se ejecuta solo mediante [entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue), o Router aún no puede ejecutar el modelo. No reintentes y no lo consideres una caída del servicio.
-  * **`persist_outputs_forbidden`** : un envío en cola solicitó guardar las salidas de un espacio de trabajo con retención de datos cero. Consulta [guardar salidas](https://docs.comfy.org/es/development/comfy-router/save-outputs).
+  * **`persist_outputs_forbidden`** : una solicitud pidió guardar las salidas de un espacio de trabajo con retención de datos cero. Consulta [guardar salidas](https://docs.comfy.org/es/development/comfy-router/save-outputs).
 
 
 
@@ -313,7 +314,7 @@ Para ir más allá, consulta cómo Router factura las llamadas fallidas, entrega
 
 
 
-Última modificación el 19 de diciembre de 2026
+Última modificación el 24 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

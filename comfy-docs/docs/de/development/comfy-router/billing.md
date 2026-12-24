@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/billing/
 title: Abrechnung bei Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:05.987853+00:00
+fetched_at: 2026-12-24T14:44:07.049853+00:00
 ---
 
 # Abrechnung bei Comfy Router - ComfyUI
@@ -15,10 +15,11 @@ Nach oben
 
   * Prüfen, wie Router einen Lauf bepreist
   * Prüfen, ob ein fehlgeschlagener Aufruf abgerechnet wurde
-  * Prüfen, ob eine Ablehnung aus Richtlinengründen abgerechnet wird
+  * Prüfen, ob eine Ablehnung aus Richtliniengründen abgerechnet wird
   * Den Workspace mit ausreichend Credits versorgen
   * Kosten eines Laufs vor dem Senden schätzen
   * Ablesen, was ein Lauf gekostet hat
+  * Ausgaben nach Modell aufschlüsseln
   * Mit Ihrem eigenen Anbieter-Schlüssel ausführen
   * Abrechnungsplan für Realtime-Sitzungen
   * Verwandte Seiten
@@ -35,7 +36,7 @@ Comfy Router Ausgaben planen: wann ein Lauf berechnet wird, welche Fehler nicht,
 
 Seite kopierenSeite kopieren
 
-Sie können die Kosten eines Router-Aufrufs ermitteln, bevor Sie ihn senden, Ihren Workspace mit Guthaben ausstatten und nachlesen, was jeder Lauf gekostet hat. Das gilt unabhängig davon, ob der Aufruf ein Bild, ein Video oder eine Live-Sprachsitzung erzeugt. Router rechnet diese Aufrufe mit den Comfy Credits Ihres Workspace ab, und ob ein abgelehnter oder fehlgeschlagener Aufruf berechnet wird, hängt vom Modell und davon ab, wie der Aufruf beendet wurde. Diese Seite behandelt, wann Router in Rechnung stellt, wie Sie einen fehlgeschlagenen Aufruf prüfen, wie Sie den Workspace mit Guthaben ausstatten, wie Sie einen Lauf schätzen und wie Sie nachlesen, was ein Lauf gekostet hat.
+Sie können die Kosten eines Router-Aufrufs ermitteln, bevor Sie ihn senden, Ihren Workspace mit Guthaben ausstatten und nachlesen, was jeder Lauf gekostet hat. Das gilt unabhängig davon, ob der Aufruf ein Bild, ein Video oder eine Live-Sprachsitzung erzeugt. Router rechnet diese Aufrufe mit den Comfy Credits Ihres Workspace ab, und ob ein abgelehnter oder fehlgeschlagener Aufruf berechnet wird, hängt vom Modell und davon ab, wie der Aufruf beendet wurde. Diese Seite behandelt, wann Router in Rechnung stellt, wie Sie einen fehlgeschlagenen Aufruf prüfen, wie Sie den Workspace mit Guthaben ausstatten, wie Sie einen Lauf schätzen, wie Sie nachlesen, was ein Lauf gekostet hat, und wie Sie die Ausgaben nach Modell aufschlüsseln.
 
 ## Prüfen, wie Router einen Lauf bepreist
 
@@ -69,17 +70,17 @@ In der Warteschlange befindliche Anfrage, abgebrochen nach der Annahme| Ja, wenn
   
 Ein `422` ohne `X-Comfy-Upstream-Status` bedeutet, dass Router den Body gegen das Schema des Modells abgelehnt hat, bevor er den Anbieter aufgerufen hat. Ein `422` mit `X-Comfy-Upstream-Status` stammt vom Anbieter selbst. Korrigieren Sie daher den Body und senden Sie ihn mit einem neuen `Idempotency-Key`. Um zu sehen, wie sich jeder Status auf Ihren Schlüssel auswirkt, lesen Sie die [Ergebnisse erneuter Versuche](https://docs.comfy.org/de/development/comfy-router/errors#antwort-auf-einen-wiederholungsversuch-mit-demselben-schl%C3%BCssel-lesen) auf der Fehlerseite.
 
-## Prüfen, ob eine Ablehnung aus Richtlinengründen abgerechnet wird
+## Prüfen, ob eine Ablehnung aus Richtliniengründen abgerechnet wird
 
-Einige Anbieter berechnen eine Generierung, die sie aus Gründen der Inhaltsrichtlinie ablehnen, andere nicht. Router gibt dies pro Modell an, sodass Sie es vor dem Aufruf prüfen können: `GET /v2/models` und die Antwort mit den Modelldetails enthalten `billing.charges_on_policy_rejection`. Das Feld beschreibt ausschließlich eine Ablehnung aus Richtlinengründen, nicht jeden Fehler, und es enthält keinen Preis.
+Einige Anbieter berechnen eine Generierung, die sie aus Gründen der Inhaltsrichtlinie ablehnen, andere nicht. Router gibt dies pro Modell an, sodass Sie es vor dem Aufruf prüfen können: `GET /v2/models` und die Antwort mit den Modelldetails enthalten `billing.charges_on_policy_rejection`. Das Feld beschreibt ausschließlich eine Ablehnung aus Richtliniengründen, nicht jeden Fehler, und es enthält keinen Preis.
 
 Wert| Bedeutung  
 ---|---  
-`yes`| Eine Ablehnung aus Richtlinienründen wird abgerechnet.  
-`no`| Eine Ablehnung aus Richtlinienründen wird nicht abgerechnet.  
+`yes`| Eine Ablehnung aus Richtliniengründen wird abgerechnet.  
+`no`| Eine Ablehnung aus Richtliniengründen wird nicht abgerechnet.  
 `unknown`| Router hat für dieses Modell keine aufgezeichnete Antwort. Behandeln Sie die Ablehnung als möglicherweise abgerechnet.  
   
-Vergleichen Sie den Wert als Zeichenkette und behandeln Sie jeden Wert, der nicht `yes` oder `no` ist, als `unknown`. Wenn der Wert `yes` ist und der Anbieter die generierte Ausgabe des Modells abgelehnt hat, enthält der synchrone Fehler `content_policy_violation` den Header `X-Comfy-Credits-Used` mit dem Betrag, den Comfy aufgezeichnet hat. Eine Ablehnung Ihrer Eingabe, eine Wiederholung mit demselben Schlüssel und eine Abbuchung, die zu klein ist, um in den zwei Dezimalstellen des Headers zu erscheinen, enthalten ihn nicht. Eine Ablehnung ohne den Header ist kein Beweis dafür, dass sie kostenlos war.
+Vergleichen Sie den Wert als Zeichenkette und behandeln Sie jeden Wert, der nicht `yes` oder `no` ist, als `unknown`. Wenn der Wert `yes` ist und der Anbieter die generierte Ausgabe des Modells abgelehnt hat, enthält der synchrone Fehler `content_policy_violation` den Header `X-Comfy-Credits-Used` mit dem Betrag, den Comfy aufgezeichnet hat. Eine Wiederholung dieser Ablehnung mit demselben Schlüssel nennt denselben Betrag erneut, mit `Idempotent-Replayed: true`. Eine Ablehnung Ihrer Eingabe enthält den Header nicht. Eine Ablehnung ohne den Header ist kein Beweis dafür, dass sie kostenlos war.
 
 ## Den Workspace mit ausreichend Credits versorgen
 
@@ -123,13 +124,40 @@ Eine [Anfrage in der Warteschlange](https://docs.comfy.org/de/development/comfy-
 
 ## Ablesen, was ein Lauf gekostet hat
 
-Nach einem Lauf gibt `X-Comfy-Credits-Used` an, was er in Comfy Credits gekostet hat, auf zwei Dezimalstellen gerundet. Bei einem Lauf, der den Anbieter über mehr als einen abgerechneten Aufruf erreicht hat, enthält der Header deren Summe. Bei einer Anfrage in der Warteschlange tragen die Statusabfrage und das Ergebnis den Header, sobald die Kosten eines erfolgreichen Laufs bekannt sind. Behandeln Sie den Header als Bericht, nicht als Quittung:
+Nach einem Lauf gibt `X-Comfy-Credits-Used` an, was er in Comfy Credits gekostet hat, mit höchstens zwei Dezimalstellen, oder bis zu sechs bei einer Abbuchung von weniger als 0,005 Credits. Lesen Sie den Wert als Dezimalzahl. Bei einem Lauf, der den Anbieter über mehr als einen abgerechneten Aufruf erreicht hat, enthält der Header deren Summe. Bei einer Anfrage in der Warteschlange tragen die Statusabfrage und das Ergebnis den Header, sobald die Kosten eines erfolgreichen Laufs bekannt sind. Behandeln Sie den Header als Bericht, nicht als Quittung:
 
   * **Ein fehlender Header bedeutet nicht, dass der Lauf kostenlos war.** Der Header fehlt bei einem Lauf, der über Ihren eigenen Anbieter-Schlüssel abgerechnet wird, bei einem Modell, dessen Kosten Router nicht meldet, und bei einer Abbuchung, die nicht bis zur Abrechnung gelangt ist. Er fehlt außerdem bei Fehlerantworten, mit Ausnahme der kostenpflichtigen Richtlinienablehnung. Verzweigen Sie danach, ob der Header vorhanden ist, nicht danach, ob er ungleich null ist: Ein tarifierter Lauf, der nichts gekostet hat, liefert `0`.
   * **Eine Wiederholung gibt die ursprünglichen Kosten erneut an.** Eine Antwort mit `Idempotent-Replayed: true` gibt den Wert des ursprünglichen Laufs erneut an. Addieren Sie den Header nicht über Wiederholungen eines `Idempotency-Key` hinweg.
   * **Ein Preis kann eintreffen, bevor die Abbuchung abgeschlossen ist.** Bei einigen Modellen zeigt der Header den Preis an, den Router abrechnen wird, bevor die Abbuchung abgeschlossen ist.
 
-Die verbuchte Abbuchung in den Nutzungs- und Abrechnungsaufzeichnungen Ihres Workspace ist der Betrag, den Sie zahlen. Klicken Sie zum Abgleich auf **Nutzung anzeigen** auf der Seite [**Abrechnung**](https://platform.comfy.org/settings/billing) Ihres Workspace. Anbieter-Payloads können eigene Kosten- oder Nutzungsfelder enthalten, und diese sind nicht die Comfy-Abbuchung. Jede Router-Antwort enthält eine Anfrage-ID in `X-Comfy-Request-Id`. Nennen Sie sie, wenn Sie den Support zu einer Abbuchung kontaktieren.
+Die verbuchte Abbuchung in den Nutzungs- und Abrechnungsaufzeichnungen Ihres Workspace ist der Betrag, den Sie zahlen. Klicken Sie zum Abgleich auf **Nutzung anzeigen** auf der Seite [**Abrechnung**](https://platform.comfy.org/settings/billing) Ihres Workspace, oder schlüsseln Sie die Ausgaben nach Modell auf mit Ihrem API-Schlüssel. Anbieter-Payloads können eigene Kosten- oder Nutzungsfelder enthalten, und diese sind nicht die Comfy-Abbuchung. Jede Router-Antwort enthält eine Anfrage-ID in `X-Comfy-Request-Id`. Nennen Sie sie, wenn Sie den Support zu einer Abbuchung kontaktieren.
+
+## Ausgaben nach Modell aufschlüsseln
+
+Um zu sehen, wie viel Ihr Workspace für jedes Modell ausgegeben hat, lesen Sie die abgerechnete Nutzung aus der Comfy Cloud API mit demselben API-Schlüssel, den Sie für Router verwenden. Dieses Beispiel gruppiert November 2026 nach Modell, mit einem Zeitfenster pro Tag:
+    
+    
+    curl "https://cloud.comfy.org/api/billing/usage/timeseries?group_by=model&granularity=day&starting_on=2026-11-01T00:00:00Z&ending_before=2026-12-01T00:00:00Z" \
+      -H "X-API-Key: $COMFY_API_KEY"
+    
+
+`starting_on` ist inklusiv und `ending_before` ist exklusiv. Beide sind RFC 3339-Zeitstempel. In der Antwort:
+
+  * **`breakdown[]`** enthält eine Zeile pro Modell für den gesamten Zeitraum: `group_key` ist das Modell, `cost_micros` sind die Ausgaben und `share` ist der Anteil am Gesamtwert, zwischen 0 und 1.
+  * **`buckets[]`** enthält dieselben Ausgaben pro Zeitraum: Jede Zeile hat einen `group_key`, einen `cost_micros` sowie `period_start` und `period_end` für den abgedeckten Zeitraum. Ein Modell ohne Ausgaben in einem Zeitraum hat dafür keine Zeile.
+  * **`summary.spend_micros`** ist der Gesamtbetrag für den Zeitraum.
+
+Diese Ausgabenbeträge sind Millionstel eines US-Dollars. Um einen davon in Comfy Credits umzurechnen, verwenden Sie credits = `cost_micros / 1000000 * 211`. `summary.balance.amount_micros` ist das verbleibende Guthaben des Workspace; trotz seines Namens ist der Wert in US-Cent angegeben, dividieren Sie ihn also durch 100, um US-Dollar zu erhalten. Er wird weggelassen, wenn das Guthaben nicht gelesen werden kann oder Sie es nicht sehen dürfen. Behalten Sie diese Grenzwerte im Hinterkopf, wenn Sie die Zahlen lesen:
+
+  * **Geben Sie`starting_on` an.** Ohne diese Angabe umfasst der Zeitraum die sechs Monate vor `ending_before`.
+  * **Neueste Nutzung kann fehlen.** Sehr neue Nutzung wird möglicherweise noch nicht angezeigt, verwenden Sie dies daher nicht als Echtzeit-Messinstrument.
+  * **Jede Granularität hat einen maximalen Zeitraum.** Der Grenzwert beträgt 400 Stunden für `hour`, 400 Tage für `day` und 731 Tage für `month`. Bei einem größeren Zeitraum wird der Beginn auf einen späteren Zeitpunkt verschoben; prüfen Sie daher `starting_on` in der Antwort für den Zeitraum, den Sie erhalten haben.
+  * **Die Antwort deckt den gesamten Workspace ab.** Sie enthält Partner-Nodes und die Nutzung von Comfy Cloud, nicht nur Router.
+  * **Modellnamen können abweichen.** Ein `group_key` stimmt möglicherweise nicht genau mit der Modell-ID von Router überein.
+  * **Mitglieder können weniger sehen.** In einem Team-Workspace, in dem Projects aktiviert ist, sieht ein Mitglied, das weder Inhaber noch Workspace-Administrator ist, nur die eigene Nutzung und kein Guthaben. Lässt sich die eigene Nutzung nicht separat ausweisen, ist die Antwort leer; das bedeutet nicht, dass nichts ausgegeben wurde.
+  * **Ausgehandelte Preise werden möglicherweise nicht angezeigt.** Ein Workspace mit ausgehandelten Preisen kann hier Listenpreise sehen. Seine Rechnung ist verbindlich.
+
+
 
 ## Mit Ihrem eigenen Anbieter-Schlüssel ausführen
 
@@ -153,7 +181,7 @@ Wenn Sie wissen, was ein Lauf kostet, zeigen Ihnen diese Seiten, wie Sie sicher 
 
 
 
-Zuletzt geändert am 19. Dezember 2026
+Zuletzt geändert am 24. Dezember 2026
 
 War diese Seite hilfreich?
 

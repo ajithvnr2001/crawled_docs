@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/run-a-partner-model-synchronously-by-canonical-model-id/
 title: Run a partner model synchronously by canonical model ID. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:41.886032+00:00
+fetched_at: 2026-12-24T14:43:56.868600+00:00
 ---
 
 # Run a partner model synchronously by canonical model ID. - ComfyUI
@@ -186,8 +186,22 @@ cURL
         "min_amount_cents": 123,
         "max_amount_cents": 123,
         "credits": 123,
-        "reason": "<string>"
-      }
+        "reason": "<string>",
+        "warnings": [
+          {
+            "code": "<string>",
+            "field": "<string>",
+            "message": "<string>"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -874,8 +888,22 @@ cURL
         "min_amount_cents": 123,
         "max_amount_cents": 123,
         "credits": 123,
-        "reason": "<string>"
-      }
+        "reason": "<string>",
+        "warnings": [
+          {
+            "code": "<string>",
+            "field": "<string>",
+            "message": "<string>"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -1471,7 +1499,7 @@ application/json
 
 OK - without `model_provider`, or with `model_provider` and `strict_mode=false` (the default, translated back into this model's native contract when possible, falling back to the alternate provider's own raw response on a translation failure - logged, never silent), the shape is this model's own native output; with `strict_mode=true` it is the alternate provider's response returned unchanged. For most models that is JSON (`RouterModelOutput`); for a model whose partner answers a generation directly as bytes - the ElevenLabs audio models are the first in the catalog - it is those bytes, and the response carries the partner's own `Content-Type` (`audio/mpeg`, `audio/wav`, ...) rather than `application/json`. A client must branch on the response `Content-Type` and must not assume a JSON document; the per-model contract is published at `GET /v2/models/{provider}/{model}/openapi.json`. This response carries `X-Content-Type-Options: nosniff`, so a partner media type is taken at its word and never sniffed into something else. When this response was replayed from the record held against an `Idempotency-Key` rather than produced by running the model again, it carries `Idempotent-Replayed: true` and is not charged a second time. For a model enrolled in stream-direct, a request with `stream: true` may be answered as `text/event-stream` (the provider's own event stream) while that serving mode is enabled; otherwise `stream` is settled to false and the response is a single document.
 
-A partner model's native JSON output document, returned to the caller as-is. Its concrete shape is owned by the partner rather than by Comfy, so this is an open object: Router does not narrow, rename, or re-envelope the fields. It is a named component (never an inline anonymous object) because ComfyUI's spec-driven codegen needs a class to generate. For the concrete shape one model returns, read that model's own document at `GET /v2/models/{provider}/{model}/openapi.json`, whose `200` carries the per-model output schema when Comfy has described it.
+A partner model's native JSON output document, returned to the caller as-is. Its concrete shape is owned by the partner rather than by Comfy, so this is an open object: Router does not narrow, rename, or re-envelope the fields. When Router has non-blocking notes about the request's inputs it adds one top-level `warnings` array of `RouterWarning` objects, unless the partner's document already has a `warnings` field, which is then left as the partner sent it. It is a named component (never an inline anonymous object) because ComfyUI's spec-driven codegen needs a class to generate. For the concrete shape one model returns, read that model's own document at `GET /v2/models/{provider}/{model}/openapi.json`, whose `200` carries the per-model output schema when Comfy has described it.
 
 War diese Seite hilfreich?
 

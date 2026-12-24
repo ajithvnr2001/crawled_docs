@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/errors/
 title: Comfy Router errors and retries - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:51:57.060526+00:00
+fetched_at: 2026-12-24T14:44:06.164969+00:00
 ---
 
 # Comfy Router errors and retries - ComfyUI
@@ -105,6 +105,7 @@ Bucket| Status| Retry?| What to do
 `forbidden`| `403`| No| Your account or workspace may not use this model or provider.  
 `not_enabled`| `403`| No| Read `detail` for the cause.  
 `persist_outputs_forbidden`| `403`| No| Submit again without `persist_outputs`.  
+`persist_outputs_save_failed`| None: only on a lookup| No| Download the output from the original response. Don’t run the request again.  
 `model_not_found`| `404`| No| Fix the model ID. `detail` suggests up to three models, or names a retired model’s successor.  
 `request_not_found`| `404`| No| Check the `request_id` and the model in the URL.  
 `cancelled`| `409`| No| Submit a new request.  
@@ -181,7 +182,7 @@ A `403` means Router knows who you are but won’t run this call. Read `X-Comfy-
     * “Partner node access is disabled for this account.” means the account is blocked from partner calls.
     * “This workspace’s partner-provider policy does not allow this provider.” means the workspace blocks that provider.
   * **`not_enabled`** : Router or this model isn’t turned on for this call. On the synchronous route, `detail` says which cause applies: Router is switched off, the provider you named in `model_provider` isn’t turned on for you, the model runs only through [queued delivery](https://docs.comfy.org/development/comfy-router/queue), or Router can’t run the model yet. Don’t retry, and don’t treat it as an outage.
-  * **`persist_outputs_forbidden`** : a queued submit asked to save outputs from a workspace with zero data retention. See [save outputs](https://docs.comfy.org/development/comfy-router/save-outputs).
+  * **`persist_outputs_forbidden`** : a request asked to save outputs from a workspace with zero data retention. See [save outputs](https://docs.comfy.org/development/comfy-router/save-outputs).
 
 
 
@@ -314,7 +315,7 @@ To go further, see how Router bills failed calls, delivers long jobs, and names 
 
 
 
-Last modified on December 17, 2026
+Last modified on December 22, 2026
 
 Was this page helpful?
 

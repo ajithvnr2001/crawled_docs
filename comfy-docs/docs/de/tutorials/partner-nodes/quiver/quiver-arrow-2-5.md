@@ -1,0 +1,152 @@
+---
+url: https://docs.comfy.org/de/tutorials/partner-nodes/quiver/quiver-arrow-2-5/
+title: Quiver Arrow 2.5 in ComfyUI: bearbeitbare SVG-Dateien aus Text oder Bild sowie 9-Symbol-Sets - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-24T14:43:43.305266+00:00
+---
+
+# Quiver Arrow 2.5 in ComfyUI: bearbeitbare SVG-Dateien aus Text oder Bild sowie 9-Symbol-Sets - ComfyUI
+
+> Source: https://docs.comfy.org/de/tutorials/partner-nodes/quiver/quiver-arrow-2-5/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Was Arrow 2.5 gut kann
+  * Arrow 2.5: Bild zu SVG
+  * Arrow 2.5: Text zu SVG
+  * Arrow 2.5: Symbolsatz
+  * Gemeinsame Steuerelemente der drei Vorlagen
+
+
+
+Quiver
+
+# Quiver Arrow 2.5 in ComfyUI: bearbeitbare SVG-Dateien aus Text oder Bild sowie 9-Symbol-Sets
+
+Seite kopierenSeite kopieren
+
+Quiver Arrow 2.5 in ComfyUI: SVG aus Text oder Bild generieren und vektorisieren, dazu Symbol-Sets mit bis zu neun Symbolen aus einem Stil-Briefing.
+
+Seite kopierenSeite kopieren
+
+Quiver Arrow 2.5 ist das Modell zur Pfeilgenerierung, das über die Quiver Partner-Nodes in ComfyUI verfügbar ist. Dafür werden drei Vorlagen mitgeliefert: Text zu SVG, Bild zu SVG und ein Symbolsatz, der bis zu neun Symbole aus einer gemeinsamen Stilvorgabe erstellt. Alle drei geben SVG-Dokumente statt Bitmaps zurück, sodass sich die Grafiken mit intakten Pfaden in einem Vektoreditor öffnen lassen. In jeder Vorlage bleibt `model` auf `arrow-2.5`. Vorlagen, die dieselben Nodes auf `arrow-2` ausführen, sowie die übrigen Quiver-Optionen finden Sie unter [Quiver SVG](https://docs.comfy.org/de/tutorials/partner-nodes/quiver/quiver-svg).
+
+## Was Arrow 2.5 gut kann
+
+  * **Text to SVG** : beschreiben Sie eine Grafik in Worten und erhalten Sie ein bearbeitbares SVG-Dokument zurück, für Logos, Badges, Diagramme und Illustrationen
+  * **Image to SVG** : flache Formen werden als native Vektorpfade neu gezeichnet, während Fotografien und weiche Verläufe als eingebettete Bitmaps erhalten bleiben, damit sie die Konvertierung überstehen
+  * **Symbolsets** : listen Sie bis zu neun Motive auf, beschreiben Sie das Aussehen einmal und erhalten Sie ein SVG pro Motiv in der Reihenfolge, in der Sie sie aufgelistet haben
+  * **Ein Stil, den Sie festlegen können** : Referenzbilder, ein Style-Prompt, exakte Hex-Farben, Strichstärke, Linienenden und Füllstil bestimmen das Aussehen, und `save_style` liefert eine Stil-ID, die ein späterer Lauf über `style_ref` wiederverwendet
+  * **Denkaufwand** : `low`, `medium`, `high` (Standard) und `xhigh` tauschen Tokens gegen dichteren Detailgrad ein. `arrow-2.5-telos` denkt stärker über die Struktur nach und hält Details bei komplexen Symbolen besser
+
+
+
+Um die Partner-Nodes zu verwenden, müssen Sie sicherstellen, dass Sie ordnungsgemäß angemeldet sind und sich in einer zulässigen Netzwerkumgebung befinden. Lesen Sie den Abschnitt [Partner Nodes Overview](https://docs.comfy.org/de/tutorials/partner-nodes/overview) der Dokumentation, um die spezifischen Anforderungen für die Verwendung der Partner-Nodes zu verstehen.
+
+  * Lokale Nutzer
+
+  * Cloud-Nutzer
+
+
+
+
+Stellen Sie sicher, dass Ihr ComfyUI aktualisiert ist.
+
+  * [ComfyUI herunterladen](https://www.comfy.org/download)
+  * [Aktualisierungsleitfaden](https://docs.comfy.org/de/installation/update_comfyui)
+
+Die Workflows in dieser Anleitung finden Sie in den [Workflow-Vorlagen](https://docs.comfy.org/de/interface/features/template). Wenn Sie sie nicht in den Vorlagen finden, ist Ihr ComfyUI möglicherweise veraltet.Wenn beim Laden eines Workflows Nodes fehlen, kommen folgende Ursachen infrage:
+
+  1. Sie verwenden nicht die neueste ComfyUI-Version (Nightly-Version)
+  2. Einige Nodes konnten beim Start nicht importiert werden
+
+
+
+  * [Cloud](https://cloud.comfy.org) wird nach der Veröffentlichung der stabilen ComfyUI-Version aktualisiert.
+
+Wenn Sie also in diesem Dokument einen fehlenden Core-Node finden, kann das daran liegen, dass die neuen Core-Nodes noch nicht in der neuesten stabilen Version veröffentlicht wurden. Bitte warten Sie auf die nächste stabile Version.
+
+## Arrow 2.5: Bild zu SVG
+
+Vektorisieren Sie ein Rasterbild mit Arrow 2.5. Die Vorlage konvertiert eine flache Illustration eines Roten Pandas, und das fertige SVG landet in `ComfyUI/output/svg`. ![Arrow 2.5 Bild-zu-SVG-Ausgabe: eine flache Illustration eines Roten Pandas auf einem belaubten Ast, neu gezeichnet als Vektorpfade](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_quiver_arrow25_image_to_svg.png)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Arrow 2.5: Image to SVG“ suchen
+
+**Eingabematerial**
+
+## red_panda_flat_illustration.png
+
+In den Node `Load Image` laden. Die zu vektorisierende Grafik
+
+Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, wird das Bild automatisch geladen. Beim Importieren der heruntergeladenen JSON-Datei ist das nicht der Fall. Laden Sie daher `red_panda_flat_illustration.png` herunter und wählen Sie die Datei im Node `Load Image` aus.
+
+  * `auto_crop` beschneidet das Ergebnis auf das dominante Motiv
+  * `target_size` ist eine quadratische Größenänderung, die vor dem Vektorisieren angewendet wird, von 128 bis 4.096 Pixeln. `0` behält die Quellgröße bei, was sauberer vektorisiert als eine erzwungene Größenänderung, und legt nicht die Ausgabe-Canvas fest
+  * `width` und `height` legen die SVG-viewBox fest. Legen Sie beide fest, um Ausgabegröße und Seitenverhältnis zu steuern, oder belassen Sie sie bei `0` und lassen Sie das Modell wählen, was meist eine quadratische Canvas ergibt
+
+
+
+## Arrow 2.5: Text zu SVG
+
+Generieren Sie ein SVG aus einem Prompt, ohne Eingabedatei. Die Vorlage beschreibt ein kreisförmiges heraldisches Abzeichen mit einem Leuchtturm, Wellen, einem kleinen Segelboot und einer Mondsichel in zwei flachen Farben, und der Node gibt die Vektorgrafik als Dokument zurück. ![Arrow 2.5 Text-zu-SVG-Ausgabe: ein kreisförmiges Abzeichen in Marineblau und Gold mit einem Leuchtturm, der Lichtstrahlen über ein nächtliches Meer wirft](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/api_quiver_arrow25_text_to_svg.png)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Arrow 2.5: Text to SVG“ suchen
+
+`prompt` beschreibt die Grafik. `instructions` ergänzt Stil- oder Formatierungs-Guidance aus den erweiterten Eingaben, und bis zu 14 Referenzbilder können die Zeichnung leiten.
+
+## Arrow 2.5: Symbolsatz
+
+Zeichnen Sie einen aufeinander abgestimmten Satz von Symbolen aus einer einzigen Vorgabe. Die Vorlage listet neun Gartenmotive auf, eines pro Zeile, und beschreibt in `style_prompt` einen kräftigen zweifarbigen Flat-Stil, sodass jedes Symbol im Lauf dieselben Formen, Ecken und Farben teilt. Der Node gibt pro Motiv ein SVG in der Reihenfolge zurück, in der die Motive aufgeführt wurden. ![Vorschau des Arrow 2.5 Symbolset-Workflows: ein aufeinander abgestimmtes Set flacher Vektorsymbole aus einer gemeinsamen Stilvorgabe](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_quiver_icon_set-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Arrow 2.5: Icon Set“ suchen
+
+  * `subjects` nimmt ein Symbol pro Zeile entgegen, bis zu neun, und jede Zeile ist auf 256 Zeichen begrenzt. Leerzeilen werden ignoriert und die Motive müssen sich voneinander unterscheiden
+  * Bis zu 14 Stilreferenzbilder können das Aussehen anstelle eines Style-Prompts bestimmen
+  * `colors` nimmt durch Kommas getrennte Hex-Werte, `stroke_width` legt die Konturstärke in Benutzereinheiten fest, wobei `0` das Modell wählen lässt, `fill_style` wählt `outline` oder `solid`, und `line_cap` deckt `butt`, `round` und `square` ab
+  * `style_ref` nimmt eine gespeicherte Stil-ID aus einem früheren Lauf entgegen und hat Vorrang vor dem Prompt, den Bildern und den Stil-Widgets. So fügen Sie später Symbole zu einem vorhandenen Satz hinzu
+  * Ein Motiv, das Quiver nicht zeichnen kann, wird mit einer Warnung in der Konsole übersprungen, und der Rest des Satzes wird trotzdem zurückgegeben. Wenn überhaupt kein Symbol zurückgegeben wird, bricht der Node mit einem Fehler ab
+
+
+
+## Gemeinsame Steuerelemente der drei Vorlagen
+
+Steuerelement| Werte| Wirkung  
+---|---|---  
+`model`| `arrow-2.5`, `arrow-2.5-telos`, sowie `arrow-2` und `arrow-2-telos` bei den beiden Nodes für einzelne Grafiken| Welches Arrow-Modell das SVG zeichnet. Telos denkt bei komplexen Grafiken stärker über die Struktur nach  
+`reasoning_effort`| `low`, `medium`, `high`, `xhigh`| Wie stark das Modell vor dem Zeichnen nachdenkt. Höhere Stufen liefern mehr Details und kosten mehr Tokens  
+`temperature`, `top_p`, `presence_penalty`| Standardwerte `1`, `1`, `0`| Sampling-Steuerelemente, verfügbar in den Optionen von `arrow-2.5` und nicht in denen von `telos`  
+`width`, `height`| 0 bis 8192| Die SVG-viewBox. Legen Sie beide fest, um Größe und Seitenverhältnis zu fixieren, oder lassen Sie einen der beiden bei 0, damit das Modell wählt  
+`seed`| Standardwert 42| Entscheidet, ob der Node erneut ausgeführt wird. Die Ergebnisse sind nicht deterministisch  
+`style_ref`, `save_style`| nur für das Symbol-Set| Einen gespeicherten Stil wiederverwenden oder Quiver bitten, den Stil dieses Laufs zu speichern und seine ID zurückzugeben  
+  
+Die SVG-Nodes sind Cloud-API-Nodes: Sie benötigen ein Comfy-Konto mit Credits und laden keine Modelldateien lokal herunter. Die drei Vorlagen benötigen ComfyUI 0.49.3 oder später.
+
+Zuletzt geändert am 24. Dezember 2026
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/quiver/quiver-arrow-2-5.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/quiver/quiver-arrow-2-5)
+
+[Quiver AI](https://docs.comfy.org/de/tutorials/partner-nodes/quiver/overview)[Quiver SVG](https://docs.comfy.org/de/tutorials/partner-nodes/quiver/quiver-svg)

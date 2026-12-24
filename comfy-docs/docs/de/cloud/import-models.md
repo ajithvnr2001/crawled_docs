@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/cloud/import-models/
 title: Modelle importieren - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:52.061634+00:00
+fetched_at: 2026-12-24T14:44:04.664347+00:00
 ---
 
 # Modelle importieren - ComfyUI
@@ -19,6 +19,7 @@ Nach oben
     * 1\. Importfunktion aufrufen
     * 2\. Link einfügen
   * So zeigen Sie importierte Modelle an
+  * Importiertes Modell umbenennen
   * So erhalten Sie Links zum Importieren von Modellen
     * 1\. Link von Civitai abrufen
     * 2\. Link von Hugging Face abrufen
@@ -77,6 +78,14 @@ Mit Comfy Cloud können Sie Modelle direkt von Civitai und Hugging Face importie
 ## So zeigen Sie importierte Modelle an
 
 Wählen Sie in der Modellbibliothek im Dropdown-Filter „Meine Modelle“ aus, um die von Ihnen importierten Modelle herauszufiltern. ![Importierte Modelle](https://mintcdn.com/dripart/506FEUHoNW04mqdV/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=506FEUHoNW04mqdV&q=85&s=9e0b5c5f1a200c7337f94aa67d7ffd36)
+
+## Importiertes Modell umbenennen
+
+  1. Bewegen Sie in der Modellbibliothek den Mauszeiger über die Modellkarte und klicken Sie oben rechts auf **Modellinformationen**.
+  2. Doppelklicken Sie unter **Grundlegende Informationen** auf den aktuellen Namen unter **Anzeigename** oder bewegen Sie den Mauszeiger über den Namen und klicken Sie auf den Stift.
+  3. Geben Sie den neuen Namen ein und drücken Sie zum Speichern die **Eingabetaste**.
+
+Nur der Anzeigename ändert sich. Der ursprüngliche Dateiname (**Dateiname**) bleibt gleich. Wenn kein Stift erscheint, ist das Modell schreibgeschützt oder Sie haben keine Bearbeitungsrechte.
 
 ## So erhalten Sie Links zum Importieren von Modellen
 
@@ -201,6 +210,8 @@ Was den Import tatsächlich einschränkt, ist nicht die Modellkategorie, sondern
   * **Blockierter Ordner** : `nlf`-Modelle können nicht importiert werden
 
 
+
+Zuletzt geändert am 24. Dezember 2026
 
 War diese Seite hilfreich?
 

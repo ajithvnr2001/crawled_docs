@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/headers/
 title: Comfy Router headers - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:51:56.465674+00:00
+fetched_at: 2026-12-24T14:44:05.042402+00:00
 ---
 
 # Comfy Router headers - ComfyUI
@@ -86,6 +86,12 @@ boolean
 
 Present and `true` when Router serves a stored result instead of running the model again. It is absent on a fresh run. On the queued submit route, a replayed `201` returns the original request handle rather than queueing a second run.
 
+X-Comfy-Credits-Used
+
+string
+
+What the run cost, in Comfy Credits, as a plain decimal string. It’s optional: an absent header means the cost wasn’t reported, not that the run was free. A rated run that cost nothing reads `0`. A replay restates the original run’s figure, so don’t add the header up across retries of one `Idempotency-Key`. See [Read what a run cost](https://docs.comfy.org/development/comfy-router/billing#read-what-a-run-cost).
+
 Retry-After
 
 integer
@@ -144,7 +150,7 @@ Status| `X-Comfy-Error-Type`| What to do
 
 
 
-Last modified on November 8, 2026
+Last modified on December 22, 2026
 
 Was this page helpful?
 

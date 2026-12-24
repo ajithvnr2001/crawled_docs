@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/price-a-model-call-before-running-it-without-running-it/
 title: Price a model call before running it, without running it. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:17.009394+00:00
+fetched_at: 2026-12-24T14:44:00.326774+00:00
 ---
 
 # Price a model call before running it, without running it. - ComfyUI
@@ -168,7 +168,14 @@ cURL
       "min_amount_cents": 123,
       "max_amount_cents": 123,
       "credits": 123,
-      "reason": "<string>"
+      "reason": "<string>",
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -715,7 +722,14 @@ cURL
       "min_amount_cents": 123,
       "max_amount_cents": 123,
       "credits": 123,
-      "reason": "<string>"
+      "reason": "<string>",
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -1238,6 +1252,14 @@ reason
 string
 
 Present only when `source` is `unknown`: `not_quotable` (Router cannot price this call before it runs - its price depends on what the provider reports back, or the body does not bound a billed quantity), `unpriced_model` (the rate card does not price this request), `byok` (queued submit only: the run uses your own provider key, so Comfy bills nothing for it), or `pricing_unavailable` (queued submit only: the rate card could not be read when the request was admitted; this is transient, and the run is still charged as usual). Read any other value as `not_quotable`.
+
+warnings
+
+object[]
+
+Non-blocking notes about how the inputs of this request combine. Omitted when there are none, or when the check is off. Set on the estimate route's own response only; a queued submit returns them beside its `estimate`.
+
+Show child attributes
 
 ¿Esta página le ayudó?
 

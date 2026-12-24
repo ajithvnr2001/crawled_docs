@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/poll-kling-tasks-submitted-on-the-native-pass-through/
 title: Poll Kling tasks submitted on the native pass-through. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:17.649524+00:00
+fetched_at: 2026-12-24T14:44:00.663994+00:00
 ---
 
 # Poll Kling tasks submitted on the native pass-through. - ComfyUI

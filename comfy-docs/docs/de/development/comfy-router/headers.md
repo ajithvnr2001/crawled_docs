@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/headers/
 title: Header f\u00fcr Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:06.209210+00:00
+fetched_at: 2026-12-24T14:44:06.387039+00:00
 ---
 
 # Header für Comfy Router - ComfyUI
@@ -86,6 +86,12 @@ boolean
 
 Vorhanden und `true`, wenn Router ein gespeichertes Ergebnis liefert, anstatt das Modell erneut auszuführen. Bei einer neuen Ausführung fehlt er. Auf der Route für das Absenden in die Warteschlange gibt ein erneut abgespielter `201` das ursprüngliche Request-Handle zurück, anstatt eine zweite Ausführung in die Warteschlange zu stellen.
 
+X-Comfy-Credits-Used
+
+string
+
+Was die Ausführung gekostet hat, in Comfy Credits, als einfache Dezimalzeichenfolge. Er ist optional: Ein fehlender Header bedeutet, dass die Kosten nicht gemeldet wurden, nicht, dass die Ausführung kostenlos war. Eine abgerechnete Ausführung, die nichts gekostet hat, liest sich `0`. Eine Wiederholung gibt den Wert der ursprünglichen Ausführung erneut an, daher sollten Sie den Header nicht über Wiederholungen eines `Idempotency-Key` hinweg aufsummieren. Siehe [Was eine Ausführung gekostet hat](https://docs.comfy.org/de/development/comfy-router/billing#ablesen-was-ein-lauf-gekostet-hat).
+
 Retry-After
 
 integer
@@ -144,7 +150,7 @@ Status| `X-Comfy-Error-Type`| Was zu tun ist
 
 
 
-Zuletzt geändert am 19. Dezember 2026
+Zuletzt geändert am 24. Dezember 2026
 
 War diese Seite hilfreich?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/assets/
 title: Recursos - Biblioteca de recursos multimedia de ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:51.589001+00:00
+fetched_at: 2026-12-24T14:44:04.066919+00:00
 ---
 
 # Recursos - Biblioteca de recursos multimedia de ComfyUI - ComfyUI
@@ -15,6 +15,7 @@ Volver arriba
 
   * Abrir el panel Recursos
   * Recursos generados e importados
+  * Subir una imagen de referencia a Comfy Cloud
   * Encontrar un recurso
   * Obtener una vista previa de un recurso
   * Previsualización de imágenes HDR y EXR
@@ -56,6 +57,16 @@ El panel divide tus archivos en dos pestañas:
   * **Importados** : archivos que subiste a los flujos de trabajo, como imágenes de referencia para un gráfico de imagen a imagen, o recursos que importaste a tu espacio de trabajo de Comfy Cloud.
 
 Los modelos no forman parte de este panel. Los archivos de modelos locales están en el panel **Modelos** , y cómo subir tus propios modelos a Comfy Cloud se explica en [Importar modelos](https://docs.comfy.org/es/cloud/import-models).
+
+## Subir una imagen de referencia a Comfy Cloud
+
+La pestaña **Importados** muestra los archivos que has subido. Para añadir una imagen de tu equipo, usa un nodo **Load Image** en el lienzo.
+
+  1. Añade un nodo **Load Image** o usa uno que ya esté en el flujo de trabajo.
+  2. Haz clic en **choose file to upload** en el nodo y selecciona la imagen.
+  3. Cuando aparezca la vista previa, abre **Recursos** > **Importados** para encontrar la imagen y reutilizarla en otros flujos de trabajo.
+
+
 
 ## Encontrar un recurso
 
@@ -113,7 +124,7 @@ Abre el menú contextual con clic derecho en una o varias tarjetas y elige **Des
 
 ## Trabajar con varios recursos a la vez
 
-Arrastra un recuadro de selección sobre la cuadrícula para seleccionar un bloque de recursos y luego usa la barra de selección en la parte inferior del panel. Muestra cuántos recursos están seleccionados y ofrece **Deselect all** , **Download** y **Delete**. Si haces clic derecho en una tarjeta seleccionada, se abre el menú de acciones masivas con **Insert all assets as nodes** , **Open all workflows** , **Export all workflows** , **Download all** y **Delete all**.
+Arrastra un recuadro de selección sobre la cuadrícula para seleccionar un bloque de recursos, o mantén pulsado `Ctrl` o `Cmd` mientras haces clic en las tarjetas para seleccionarlas una por una (`Shift` \+ clic selecciona un alcance). Después, usa la barra de selección en la parte inferior del panel. Muestra cuántos recursos están seleccionados y ofrece **Deseleccionar todo** , **Descargar** y **Eliminar**. Al hacer clic derecho en una tarjeta seleccionada se abre el menú de acciones masivas con **Insertar todos los recursos como nodos** , **Abrir todos los flujos de trabajo** , **Exportar todos los flujos de trabajo** , **Descargar todo** y **Eliminar todo**.
 
 ## Salidas agrupadas
 
@@ -137,6 +148,8 @@ Eliminar un recurso también lo borra de los nodos de carga que lo referenciaban
   * [Indicadores de inicio](https://docs.comfy.org/es/development/comfyui-server/startup-flags): `--enable-assets` y `--enable-asset-hashing`.
 
 
+
+Última modificación el 24 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

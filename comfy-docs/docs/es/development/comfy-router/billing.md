@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/billing/
 title: Facturaci\u00f3n de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:53.267051+00:00
+fetched_at: 2026-12-24T14:44:05.952087+00:00
 ---
 
 # Facturación de Comfy Router - ComfyUI
@@ -13,58 +13,175 @@ fetched_at: 2026-10-26T14:02:53.267051+00:00
 
 Volver arriba
 
-  * Datos de facturación de los modelos
-  * Conciliar los cargos
-  * Próximos pasos
+  * Consultar cómo Router cobra una ejecución
+  * Comprobar si se cobró una llamada fallida
+  * Comprobar si se cobra un rechazo por política
+  * Mantener el espacio de trabajo con fondos
+  * Estimar una ejecución antes de enviarla
+  * Leer lo que costó una ejecución
+  * Desglosar el gasto por modelo
+  * Ejecutar con tu propia clave de proveedor
+  * Plan para la facturación de sesiones en tiempo real
+  * Páginas relacionadas
 
 
 
-Router API
+Billing and spend
 
 # Facturación de Comfy Router
 
 Copiar páginaCopiar página
 
-Cómo cobra Comfy Router las llamadas a modelos, qué significa el campo de facturación por rechazo de política y cómo conciliar el uso.
+Plan de gasto de Comfy Router: cuándo se cobra una ejecución, qué fallos no, estimaciones previas, el flujo 402 insufficient_credits y lectura de costos.
 
 Copiar páginaCopiar página
 
-Se te cobra cuando el proveedor factura a Comfy. La misma regla se aplica a las llamadas síncronas y [en cola](https://docs.comfy.org/es/development/comfy-router/queue#idempotencia-y-facturaci%C3%B3n), y un [reintento](https://docs.comfy.org/es/development/comfy-router/errors#resultados-de-reintento) con la misma clave que reproduce un resultado no genera un segundo cargo.
+Puedes calcular el precio de una llamada de Router antes de enviarla, mantener tu espacio de trabajo con fondos suficientes y consultar lo que costó cada ejecución. Esto aplica ya sea que la llamada genere una imagen, un video o una sesión de voz en vivo. Router factura estas llamadas a los Comfy Credits de tu espacio de trabajo, y si se cobra o no una llamada rechazada o fallida depende del modelo y de cómo terminó la llamada. Esta página cubre cuándo cobra Router, cómo revisar una llamada fallida, cómo mantener el espacio de trabajo con fondos suficientes, cómo estimar una ejecución, cómo consultar lo que costó una ejecución y cómo desglosar el gasto por modelo.
 
-## 
+## Consultar cómo Router cobra una ejecución
 
-​
+Antes de planificar tu gasto, revisa qué espacio de trabajo paga, cuándo se cobra una ejecución y qué tarifa selecciona el cuerpo de tu solicitud. Router cobra cada ejecución a los Comfy Credits de tu espacio de trabajo, y 211 créditos = $1 USD. No necesitas una suscripción para usar Router. Si el espacio de trabajo tiene una, sus créditos mensuales también cubren las ejecuciones de Router. Los precios por modelo están en [router.comfy.org/pricing](https://router.comfy.org/pricing/). Router factura al espacio de trabajo al que pertenece tu Clave API: una clave de tu espacio de trabajo personal factura a tu espacio de trabajo personal, incluso si también eres miembro de un espacio de trabajo en equipo con fondos. Router cobra una ejecución cuando el proveedor completa la generación, sin importar si tu cliente seguía conectado para recibir el resultado. Una generación que falla o nunca se completa no genera cargo, salvo las excepciones descritas en Comprobar si se cobró una llamada fallida. El precio es el precio de lista estándar de Comfy, con las tarifas vigentes cuando se tarifica la ejecución. A un espacio de trabajo con precios negociados se le cobra su tarifa contractual en su lugar. Algunos modelos se facturan al costo que su proveedor reporta después de la ejecución, por lo que la cifra final solo se conoce cuando esta se completa. El cuerpo que envías decide qué operación factura Router, y cada operación puede tener su propia tarifa:
 
-Datos de facturación de los modelos
+  * **Modelos de imagen que también editan** : una imagen de entrada cambia la llamada a la operación de imagen a imagen del modelo.
+  * **Modelos de video Seedance** : cuando el propio proveedor del modelo atiende la llamada, la facturación sigue los tipos de medios en `content`, no los roles. Un render final de un elemento `draft_task` se factura como la operación del Draft que renderiza. De lo contrario: 
+    * Cualquier entrada de video se factura como video a video.
+    * Sin video y con alguna imagen, se factura como imagen a video.
+    * Solo texto se factura como texto a video.
 
-`GET /v2/models` y la respuesta de detalle del modelo incluyen `billing.charges_on_policy_rejection`. Este campo describe un rechazo de política, no cualquier fallo ni una estimación de precio.
+Una llamada que Router atiende en otro proveedor, mediante `model_provider` o un reintento de `fallback_provider`, puede facturarse a la tarifa propia de ese proveedor. Cuando un fallback atendió la llamada, el encabezado de respuesta `X-Comfy-Router-Fallback-Provider` nombra al proveedor.
+
+## Comprobar si se cobró una llamada fallida
+
+Un reintento puede pagar dos veces por la misma generación, así que comprueba si se cobró el primer intento antes de reintentar una llamada fallida. Usa esta tabla para decidir.
+
+Una nueva `Idempotency-Key` inicia una nueva llamada facturable. Después de un timeout, una conexión interrumpida o un `502` con `Retry-After`, reintenta con la misma clave para recuperar la generación original.
+
+Resultado| ¿Se cobra?| Qué hacer  
+---|---|---  
+Éxito (`200`)| Sí| Lee el costo en los encabezados de respuesta.  
+Repetición de un reintento con la misma clave (`Idempotent-Replayed: true`)| No. La ejecución original se cobró una vez.| Usa el resultado reproducido.  
+Rechazada antes del despacho: `402`, `403`, `404`, `400` / `invalid_input`, un `422` sin `X-Comfy-Upstream-Status`, o `429` / `rate_limited`| No| Corrige la causa y envía de nuevo la misma `Idempotency-Key`.  
+`content_policy_violation`| Depende del modelo| Consulta si se cobra un rechazo por política.  
+`502` / `provider_error` without `Retry-After`| Puede serlo. Un video fallido de xAI Grok Imagine del que xAI informa uso se cobra, y un éxito del proveedor que Router no puede leer como resultado también se puede cobrar.| Lee `detail` antes de reintentar.  
+`502` / `provider_error` with `Retry-After`| Sí, cuando se completa la generación| Reintenta con la misma `Idempotency-Key` después del intervalo para recuperarla.  
+`504` / `deadline_exceeded`, o una conexión interrumpida| Sí, si el proveedor completa la generación| Reintenta con la misma `Idempotency-Key` para recuperarla.  
+Solicitud en cola cancelada mientras está en `IN_QUEUE`, o `queue_timeout`| No| Envía una nueva solicitud si aún necesitas el resultado.  
+Solicitud en cola cancelada después de ser admitida| Sí, si el proveedor completa la generación| Lee el estado de la solicitud para ver cómo terminó.  
+  
+Un `422` sin `X-Comfy-Upstream-Status` significa que Router rechazó el cuerpo contra el esquema del modelo antes de llamar al proveedor. Un `422` que incluye `X-Comfy-Upstream-Status` provino del propio proveedor, así que corrige el cuerpo y envíalo con una nueva `Idempotency-Key`. Para ver cómo afecta cada estado a tu clave, lee los [resultados de reintento](https://docs.comfy.org/es/development/comfy-router/errors#leer-la-respuesta-a-un-reintento-con-la-misma-clave) en la página de errores.
+
+## Comprobar si se cobra un rechazo por política
+
+Algunos proveedores cobran por una generación que rechazan por motivos de política de contenido, y otros no. Router lo indica por modelo, así que puedes comprobarlo antes de llamar: `GET /v2/models` y la respuesta de detalle del modelo incluyen `billing.charges_on_policy_rejection`. El campo describe únicamente un rechazo por política, no cualquier fallo, y no incluye un precio.
 
 Valor| Significado  
 ---|---  
-`yes`| Un rechazo de política genera cargo.  
-`no`| Un rechazo de política no genera cargo.  
-`unknown`| Nadie ha establecido todavía el comportamiento. Trátalo como si quizá se cobrara.  
+`yes`| Se cobra un rechazo por política.  
+`no`| No se cobra un rechazo por política.  
+`unknown`| Router no tiene una respuesta registrada para este modelo. Trata el rechazo como posiblemente cobrado.  
   
-Compara estas cadenas de forma explícita: `"no"` se evalúa como verdadero en Python y JavaScript. Trata cualquier valor no reconocido como `unknown`. Una solicitud rechazada por falta de créditos reporta `insufficient_credits`.
+Compara el valor como una cadena y trata cualquier valor distinto de `yes` o `no` como `unknown`. Cuando el valor es `yes` y el proveedor rechaza la salida generada del modelo, el error síncrono `content_policy_violation` incluye `X-Comfy-Credits-Used` con la cantidad que registró Comfy. Una repetición con la misma clave de ese rechazo vuelve a indicar la misma cantidad, con `Idempotent-Replayed: true`. Un rechazo de tu entrada no incluye el encabezado. Un rechazo sin el encabezado no es prueba de que haya sido gratis.
 
-## 
+## Mantener el espacio de trabajo con fondos
 
-​
+Router rechaza una ejecución que tu espacio de trabajo no puede financiar, así que agrega créditos antes de ejecutar modelos. En la ruta síncrona, Router comprueba el saldo antes de validar el cuerpo de la solicitud: un espacio de trabajo que no puede financiar la ejecución recibe `402` con `error_type: insufficient_credits`, incluso para un cuerpo que fallaría la validación. Un envío en cola se comprueba cuando lo envías, antes de que se ponga nada en cola. No se despacha ni se cobra nada, y la `Idempotency-Key` se libera. Solo el propietario del espacio de trabajo puede agregar créditos. Si eres miembro, pide al propietario que los agregue. Para agregar créditos:
 
-Conciliar los cargos
+  1. Abre la página [**Billing**](https://platform.comfy.org/settings/billing) del espacio de trabajo.
+  2. En **Add credits** , elige una cantidad y paga en Stripe. Los créditos llegan al espacio de trabajo una vez que se completa el pago.
+  3. Vuelve a enviar la solicitud rechazada con la misma `Idempotency-Key`.
 
-Los datos que devuelve el proveedor pueden incluir sus propias cifras de costo o uso; esas no son el cargo de Comfy. `X-Comfy-Credits-Used` solo está disponible para algunos modelos y en respuestas exitosas. Cuando Router reproduce un resultado para la misma `Idempotency-Key`, repite el encabezado original con `Idempotent-Replayed: true`. La llamada se cobra una sola vez, así que no vuelvas a contar un encabezado reproducido. Que falte el encabezado no significa que la llamada haya sido gratis. Usa el [uso y las facturas del espacio de trabajo](https://platform.comfy.org) para conciliar, y conserva el ID de solicitud cuando investigues un cargo.
 
-## 
 
-​
+## Estimar una ejecución antes de enviarla
 
-Próximos pasos
+Antes de gastar créditos en una ejecución, envía el mismo cuerpo a la ruta `/estimate` del modelo. La estimación no ejecuta nada, no se cobra y no requiere saldo de créditos, así que también confirma que tu clave API y el cuerpo de la solicitud funcionan. La ruta ignora `Idempotency-Key`, así que puedes enviar la misma clave en la ejecución que sigue. Este ejemplo estima la llamada de imagen de Nano Banana 2 del [inicio rápido](https://docs.comfy.org/es/development/comfy-router/quickstart). Lee tu clave desde `COMFY_API_KEY`:
+    
+    
+    curl https://api.comfy.org/v2/models/vertexai/gemini-3.1-flash-image/estimate \
+      -H "X-API-Key: $COMFY_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d "{\"contents\": [{\"role\":\"user\",\"parts\":[{\"text\":\"a single red maple leaf on a plain white background, studio lighting\"}]}], \"generationConfig\": {\"responseModalities\":[\"IMAGE\"],\"imageConfig\":{\"aspectRatio\":\"1:1\"}}}"
+    
 
-  * [Limitaciones](https://docs.comfy.org/es/development/comfy-router/limitations#cargos-y-uso-de-comfy): qué reporta y qué no reporta Router acerca de los cargos.
+Un `200` devuelve una cotización JSON en dólares estadounidenses. Lee `source` antes de leer cualquier cantidad:
+
+`source`| Qué incluye la cotización  
+---|---  
+`exact`| `amount`, y `credits` con la misma cifra en Comfy Credits.  
+`estimated`| `min_amount` y `max_amount`, sin `amount`.  
+`free`| `amount` de `"0"`: la tabla de tarifas fija este precio en cero.  
+`unknown`| Sin cifra y con un `reason`.  
+  
+Lee cualquier otro valor de `source` como `unknown`. Una cotización `unknown` significa que Router no puede calcular el precio de la llamada antes de que se ejecute, por ejemplo porque el precio depende de lo que el proveedor devuelva. No significa que la ejecución sea gratis. Los modelos que no tienen una estimación previa se enumeran en [modelos sin estimación previa](https://docs.comfy.org/es/development/comfy-router/limitations#modelos-sin-estimaci%C3%B3n-previa). Cualquier otro modelo puede responder `unknown` para un cuerpo en particular, así que lee `source` en cada estimación. Ten en cuenta estas limitaciones cuando uses una cotización:
+
+  * **La validación es la misma que en una ejecución.** La estimación valida el cuerpo igual que una ejecución. Un cuerpo que no cumple el esquema del modelo recibe el mismo `422` y no se cobra nada.
+  * **Una cotización no fija el precio.** El cargo final que aparece en los registros de uso y facturación de tu espacio de trabajo es lo que pagas.
+  * **La cotización usa el precio de lista.** La cotización usa el precio de lista estándar de Comfy, incluso para un espacio de trabajo con precios negociados.
+
+
+
+Una [solicitud en cola](https://docs.comfy.org/es/development/comfy-router/queue) incluye un `estimate` con la misma forma en su `201`. Esa cotización llega después de que se admite la ejecución, y la ejecución se cobra a menos que la canceles antes del despacho.
+
+## Leer lo que costó una ejecución
+
+Después de una ejecución, `X-Comfy-Credits-Used` indica cuánto costó en créditos de Comfy, con como máximo dos decimales, o hasta seis para un cargo inferior a 0.005 créditos. Interprétalo como un número decimal. En una ejecución que llegó al proveedor mediante más de una llamada facturada, el encabezado es la suma de ellas. En una solicitud en cola, la lectura de estado y el resultado llevan el encabezado una vez que se conoce el costo de una ejecución exitosa. Trata el encabezado como un reporte, no como un recibo:
+
+  * **Un encabezado ausente no significa gratis.** El encabezado está ausente en una ejecución facturada a tu propia clave del proveedor, en un modelo cuyo costo Router no reporta y en un cargo que no llegó a facturación. También está ausente en las respuestas de error, excepto en el rechazo de política cobrado. Basa tu lógica en si el encabezado está presente, no en si es distinto de cero: una ejecución tarifada que no costó nada lee `0`.
+  * **Una repetición reafirma el costo original.** Una respuesta con `Idempotent-Replayed: true` repite la cifra de la ejecución original. No sumes el encabezado entre reintentos de un mismo `Idempotency-Key`.
+  * **Un precio puede llegar antes de que se liquide el cargo.** En algunos modelos, el encabezado muestra el precio que Router facturará antes de que el cargo se liquide.
+
+El cargo liquidado en los registros de uso y facturación de tu espacio de trabajo es lo que pagas. Para conciliar, haz clic en **View usage** en la página [**Billing**](https://platform.comfy.org/settings/billing) de tu espacio de trabajo, o desglosa el gasto por modelo con tu clave API. Los payloads del proveedor pueden incluir sus propios campos de costo o uso, y esos no son el cargo de Comfy. Cada respuesta de Router lleva un ID de solicitud en `X-Comfy-Request-Id`. Inclúyelo cuando preguntes a soporte sobre un cargo.
+
+## Desglosar el gasto por modelo
+
+Para ver cuánto gastó tu espacio de trabajo en cada modelo, consulta su uso facturado desde la API de Comfy Cloud con la misma clave API que usas para Router. Este ejemplo agrupa noviembre de 2026 por modelo, con un bucket por día:
+    
+    
+    curl "https://cloud.comfy.org/api/billing/usage/timeseries?group_by=model&granularity=day&starting_on=2026-11-01T00:00:00Z&ending_before=2026-12-01T00:00:00Z" \
+      -H "X-API-Key: $COMFY_API_KEY"
+    
+
+`starting_on` es inclusivo y `ending_before` es exclusivo. Ambos son marcas de tiempo RFC 3339. En la respuesta:
+
+  * **`breakdown[]`** tiene una fila por modelo para todo el alcance: `group_key` es el modelo, `cost_micros` es su gasto y `share` es su fracción del total, entre 0 y 1.
+  * **`buckets[]`** tiene el mismo gasto por periodo: cada fila tiene un `group_key`, un `cost_micros` y el `period_start` y `period_end` que cubre. Un modelo sin gasto en un periodo no tiene fila para ese periodo.
+  * **`summary.spend_micros`** es el total del alcance.
+
+Estos importes de gasto están en millonésimas de dólar estadounidense. Para convertir uno a créditos de Comfy, usa créditos = `cost_micros / 1000000 * 211`. `summary.balance.amount_micros` es el saldo restante del espacio de trabajo; a pesar de su nombre, está en centavos de dólar estadounidense, así que divídelo entre 100 para obtener dólares, y se omite cuando el saldo no se puede leer o no tienes permiso para verlo. Ten en cuenta estos límites al leer las cifras:
+
+  * **Pasa`starting_on`.** Sin él, el alcance cubre los seis meses anteriores a `ending_before`.
+  * **Puede faltar el uso reciente.** El uso muy reciente puede que aún no aparezca, así que no lo uses como medidor en tiempo real.
+  * **Cada granularidad tiene un alcance máximo.** El límite es de 400 horas para `hour`, 400 días para `day` y 731 días para `month`. Un alcance más amplio ve su inicio desplazado hacia adelante, así que revisa `starting_on` en la respuesta para ver el alcance que obtuviste.
+  * **La respuesta cubre todo el espacio de trabajo.** Incluye nodos asociados y uso de Comfy Cloud, no solo Router.
+  * **Los nombres de los modelos pueden variar.** Un `group_key` puede no coincidir exactamente con el ID del modelo de Router.
+  * **Los miembros pueden ver menos.** En un espacio de trabajo en equipo con Projects activado, un miembro que no sea propietario ni administrador del espacio de trabajo solo ve su propio uso, y ningún saldo. Si su propio uso no se puede separar, la respuesta queda vacía, lo que no significa que no se haya gastado nada.
+  * **Los precios negociados pueden no aparecer.** Un espacio de trabajo con precios negociados puede ver aquí los precios de lista. Su factura es la definitiva.
+
+
+
+## Ejecutar con tu propia clave de proveedor
+
+Cuando una llamada usa tu propia clave de proveedor (trae tu propia clave, BYOK), el proveedor factura a tu cuenta de proveedor y Comfy no factura nada por la ejecución. Guarda la clave en la página [**Provider Keys**](https://platform.comfy.org/settings/provider-keys) de tu espacio de trabajo. Se aplica a tus propias solicitudes en ese espacio de trabajo, incluidas las solicitudes hechas con tus claves de API, así que cada miembro del equipo guarda la suya. Router omite la verificación de créditos para estas llamadas, por lo que no reciben un `402`. Sus respuestas no llevan `X-Comfy-Credits-Used`. `/estimate` sigue mostrando el precio de Comfy para estas llamadas. El `estimate` de un envío en cola indica `source: unknown` con `reason: byok`.
+
+## Plan para la facturación de sesiones en tiempo real
+
+Una [sesión en tiempo real](https://docs.comfy.org/es/development/comfy-router/realtime) se cobra contra el mismo saldo de créditos del espacio de trabajo. Cuánto pagas de la sesión depende de su transporte:
+
+  * **Sesiones WebSocket** (Genie 4, Grok Voice): se facturan por cada segundo de duración de la sesión, redondeado hacia arriba a segundos completos, con un mínimo de un segundo.
+  * **Sesiones WebRTC** (los modelos de mundo de fal): se facturan por el límite de duración total de la sesión, incluso si la cierras antes de tiempo.
+
+Las tarifas por segundo están en [router.comfy.org/pricing](https://router.comfy.org/pricing/). Cuando el saldo no alcanza para cubrir la sesión, Router se niega a abrirla con `402`, así que mantén el espacio de trabajo con fondos antes de conectarte.
+
+## Páginas relacionadas
+
+Una vez que sepas cuánto cuesta una ejecución, estas páginas explican cómo reintentar de forma segura y cómo recopilar los resultados en cola.
+
   * [Errores y reintentos](https://docs.comfy.org/es/development/comfy-router/errors): reintenta sin crear una segunda llamada facturable.
+  * [Solicitudes en cola](https://docs.comfy.org/es/development/comfy-router/queue): envía, consulta, cancela y recopila una ejecución.
 
 
+
+Última modificación el 24 de diciembre de 2026
 
 ¿Esta página le ayudó?
 
@@ -72,4 +189,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/billing.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/billing)
 
-[Errores y reintentos](https://docs.comfy.org/es/development/comfy-router/errors)[Referencia de la API](https://docs.comfy.org/es/development/comfy-router/reference)
+[Errores y reintentos](https://docs.comfy.org/es/development/comfy-router/errors)[LiteLLM](https://docs.comfy.org/es/development/comfy-router/litellm)

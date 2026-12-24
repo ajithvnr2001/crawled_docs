@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/interface/assets/
 title: Assets - Medienbibliothek f\u00fcr ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:30.769903+00:00
+fetched_at: 2026-12-24T14:44:03.840337+00:00
 ---
 
 # Assets - Medienbibliothek für ComfyUI - ComfyUI
@@ -15,6 +15,7 @@ Nach oben
 
   * Assets-Panel öffnen
   * Generierte und importierte Assets
+  * Referenzbild in Comfy Cloud hochladen
   * Assets finden
   * Asset in der Vorschau anzeigen
   * HDR- und EXR-Bilder in der Vorschau anzeigen
@@ -56,6 +57,16 @@ Das Panel unterteilt Ihre Dateien in zwei Tabs:
   * **Importiert** : Dateien, die Sie in Workflows hochgeladen haben, etwa Referenzbilder für einen Bild-zu-Bild-Graph, oder Assets, die Sie in Ihren Comfy Cloud Workspace importiert haben.
 
 Modelle sind nicht Teil dieses Panels. Lokale Modelldateien liegen im Panel **Models** , und wie Sie eigene Modelle in Comfy Cloud hochladen, erfahren Sie unter [Modelle importieren](https://docs.comfy.org/de/cloud/import-models).
+
+## Referenzbild in Comfy Cloud hochladen
+
+Unter **Importiert** finden Sie Ihre Uploads. Mit einem **Load Image** -Knoten auf der Arbeitsfläche können Sie ein Bild von Ihrem Computer hinzufügen.
+
+  1. Fügen Sie einen **Load Image** -Knoten hinzu oder verwenden Sie einen vorhandenen.
+  2. Klicken Sie im Knoten auf **choose file to upload** und wählen Sie das Bild aus.
+  3. Sobald die Vorschau erscheint, finden Sie das Bild unter **Assets** > **Importiert** und können es in anderen Workflows verwenden.
+
+
 
 ## Assets finden
 
@@ -113,7 +124,7 @@ Mit dem Scrollrad verkleinern Sie bis auf 0.05x oder vergrößern bis auf 64x. D
 
 ## Mit mehreren Assets gleichzeitig arbeiten
 
-Ziehen Sie einen Auswahlrahmen über das Raster, um einen Block von Assets auszuwählen, und verwenden Sie dann die Auswahlleiste am unteren Rand des Panels. Sie zeigt an, wie viele Assets ausgewählt sind, und bietet **Auswahl aufheben** , **Herunterladen** und **Löschen**. Ein Rechtsklick auf eine ausgewählte Karte öffnet das Sammelmenü mit **Alle Assets als Nodes einfügen** , **Alle Workflows öffnen** , **Alle Workflows exportieren** , **Alle herunterladen** und **Alle löschen**.
+Ziehen Sie einen Auswahlrahmen über das Raster, um einen Block von Assets auszuwählen, oder halten Sie `Ctrl` oder `Cmd` gedrückt und klicken Sie auf Karten, um sie einzeln auszuwählen (mit `Shift`-Klick wählen Sie einen Bereich aus). Verwenden Sie dann die Auswahlleiste am unteren Rand des Panels. Sie zeigt an, wie viele Assets ausgewählt sind, und bietet **Auswahl aufheben** , **Herunterladen** und **Löschen**. Ein Rechtsklick auf eine ausgewählte Karte öffnet das Sammelmenü mit **Alle Assets als Nodes einfügen** , **Alle Workflows öffnen** , **Alle Workflows exportieren** , **Alle herunterladen** und **Alle löschen**.
 
 ## Gruppierte Ausgänge
 
@@ -137,6 +148,8 @@ Beim Löschen eines Assets wird es außerdem aus den Loader-Nodes entfernt, die 
   * [Startup-Flags](https://docs.comfy.org/de/development/comfyui-server/startup-flags): `--enable-assets` und `--enable-asset-hashing`.
 
 
+
+Zuletzt geändert am 24. Dezember 2026
 
 War diese Seite hilfreich?
 

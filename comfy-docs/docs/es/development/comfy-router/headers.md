@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/headers/
 title: Encabezados de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:12.662703+00:00
+fetched_at: 2026-12-24T14:44:06.321061+00:00
 ---
 
 # Encabezados de Comfy Router - ComfyUI
@@ -86,6 +86,12 @@ boolean
 
 Presente y `true` cuando Router entrega un resultado almacenado en lugar de ejecutar el modelo otra vez. No está presente en una ejecución nueva. En la ruta de envío en cola, un `201` reproducido devuelve el identificador de la solicitud original en lugar de encolar una segunda ejecución.
 
+X-Comfy-Credits-Used
+
+string
+
+Lo que costó la ejecución, en Comfy Credits, como una cadena decimal simple. Es opcional: si el encabezado falta, significa que el costo no se informó, no que la ejecución fue gratis. Una ejecución tarifada que no costó nada muestra `0`. Una repetición vuelve a indicar la cifra de la ejecución original, así que no sumes el encabezado entre reintentos de una misma `Idempotency-Key`. Consulta [Lee cuánto costó una ejecución](https://docs.comfy.org/es/development/comfy-router/billing#leer-lo-que-cost%C3%B3-una-ejecuci%C3%B3n).
+
 Retry-After
 
 integer
@@ -144,7 +150,7 @@ Estado| `X-Comfy-Error-Type`| Qué hacer
 
 
 
-Última modificación el 19 de diciembre de 2026
+Última modificación el 24 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

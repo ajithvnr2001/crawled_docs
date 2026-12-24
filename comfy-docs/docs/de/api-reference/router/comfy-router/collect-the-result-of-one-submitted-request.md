@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/collect-the-result-of-one-submitted-request/
 title: Collect the result of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:42.855844+00:00
+fetched_at: 2026-12-24T14:43:56.204867+00:00
 ---
 
 # Collect the result of one submitted request. - ComfyUI
@@ -162,7 +162,28 @@ default
         {
           "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7"
         }
-      ]
+      ],
+      "lifecycle": {
+        "accepted_at": "2023-11-07T05:31:56Z",
+        "dispatched_at": "2023-11-07T05:31:56Z",
+        "completed_at": "2023-11-07T05:31:56Z",
+        "completion_outcome": "succeeded",
+        "stored_at": "2023-11-07T05:31:56Z",
+        "delivered_at": "2023-11-07T05:31:56Z",
+        "collected_at": "2023-11-07T05:31:56Z",
+        "charged_at": "2023-11-07T05:31:56Z",
+        "charge_state": "charged"
+      },
+      "answers": {
+        "still_running": true,
+        "retrievable": true,
+        "retry_submit": "same_key_replays",
+        "retry_creates_billable_generation": {
+          "new_idempotency_key": true,
+          "same_idempotency_key": true
+        },
+        "charge": "charged"
+      }
     }
     
     
@@ -734,7 +755,28 @@ default
         {
           "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7"
         }
-      ]
+      ],
+      "lifecycle": {
+        "accepted_at": "2023-11-07T05:31:56Z",
+        "dispatched_at": "2023-11-07T05:31:56Z",
+        "completed_at": "2023-11-07T05:31:56Z",
+        "completion_outcome": "succeeded",
+        "stored_at": "2023-11-07T05:31:56Z",
+        "delivered_at": "2023-11-07T05:31:56Z",
+        "collected_at": "2023-11-07T05:31:56Z",
+        "charged_at": "2023-11-07T05:31:56Z",
+        "charge_state": "charged"
+      },
+      "answers": {
+        "still_running": true,
+        "retrievable": true,
+        "retry_submit": "same_key_replays",
+        "retry_creates_billable_generation": {
+          "new_idempotency_key": true,
+          "same_idempotency_key": true
+        },
+        "charge": "charged"
+      }
     }
     
     
@@ -1187,7 +1229,7 @@ application/json
 
 OK - the result stored for a request that produced one - a request that completed successfully, or a terminal one that carries both a recorded charge and a stored result - returned unchanged under the partner's own media type, exactly as the synchronous route's `200` returns it, and under the same provider-selection contract the submit accepted: without `model_provider`, or with `model_provider` and `strict_mode=false` (the default, translated back into this model's native contract when possible, falling back to the alternate provider's own raw response on a translation failure - logged, never silent), the shape is this model's own native output; with `strict_mode=true` it is the alternate provider's response returned unchanged. For most models that is JSON (`RouterModelOutput`); for a model whose partner answers a generation directly as bytes it is those bytes under the partner's own `Content-Type`. Today no such model can be queued (the submit refuses it), so this branch is declared for the SDK contract ahead of the server serving it. A client must branch on the response `Content-Type` and must not assume a JSON document; the per-model contract is published at `GET /v2/models/{provider}/{model}/openapi.json`. This response carries `X-Content-Type-Options: nosniff`, so a partner media type is taken at its word and never sniffed into something else.
 
-A partner model's native JSON output document, returned to the caller as-is. Its concrete shape is owned by the partner rather than by Comfy, so this is an open object: Router does not narrow, rename, or re-envelope the fields. It is a named component (never an inline anonymous object) because ComfyUI's spec-driven codegen needs a class to generate. For the concrete shape one model returns, read that model's own document at `GET /v2/models/{provider}/{model}/openapi.json`, whose `200` carries the per-model output schema when Comfy has described it.
+A partner model's native JSON output document, returned to the caller as-is. Its concrete shape is owned by the partner rather than by Comfy, so this is an open object: Router does not narrow, rename, or re-envelope the fields. When Router has non-blocking notes about the request's inputs it adds one top-level `warnings` array of `RouterWarning` objects, unless the partner's document already has a `warnings` field, which is then left as the partner sent it. It is a named component (never an inline anonymous object) because ComfyUI's spec-driven codegen needs a class to generate. For the concrete shape one model returns, read that model's own document at `GET /v2/models/{provider}/{model}/openapi.json`, whose `200` carries the per-model output schema when Comfy has described it.
 
 War diese Seite hilfreich?
 

@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/cloud/import-models/
-title: Importar modelos - ComfyUI
+title: Importar modelos de Civitai y Hugging Face en Comfy Cloud - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:48.767026+00:00
+fetched_at: 2026-12-24T14:44:03.951798+00:00
 ---
 
-# Importar modelos - ComfyUI
+# Importar modelos de Civitai y Hugging Face en Comfy Cloud - ComfyUI
 
 > Source: https://docs.comfy.org/es/cloud/import-models/
 
@@ -19,6 +19,7 @@ Volver arriba
     * 1\. Accede a la función de importación
     * 2\. Pega el enlace
   * Cómo ver los modelos importados
+  * Cambiar el nombre de un modelo importado
   * Cómo obtener enlaces de importación de modelos
     * 1\. Obtener el enlace desde Civitai
     * 2\. Obtener el enlace desde Hugging Face
@@ -32,46 +33,30 @@ Volver arriba
 
 Exclusivas de Cloud
 
-# Importar modelos
+# Importar modelos de Civitai y Hugging Face en Comfy Cloud
 
 Copiar páginaCopiar página
 
-Aprende a importar modelos desde Civitai y Hugging Face a Comfy Cloud
+Importa modelos de Civitai o Hugging Face en Comfy Cloud con un plan Creator o superior, incluidos los privados mediante tus claves API.
 
 Copiar páginaCopiar página
 
 Esta es una función de **Comfy Cloud** y solo está disponible en la Versión de la Nube. Para aprender más acerca de Comfy Cloud, consulta [Comfy Cloud](https://docs.comfy.org/es/get_started/cloud).
 
-## 
-
-​
-
-Descripción general
+## Descripción general
 
 Comfy Cloud te permite importar modelos directamente desde Civitai y Hugging Face. Esta función está disponible para usuarios con una suscripción **Creator** o superior.
 
-## 
-
-​
-
-Requisitos
+## Requisitos
 
   * **Suscripción** : plan Creador o superior
   * **Fuentes compatibles** : Civitai y Hugging Face
 
 
 
-## 
+## Cómo importar modelos
 
-​
-
-Cómo importar modelos
-
-### 
-
-​
-
-1\. Accede a la función de importación
+### 1\. Accede a la función de importación
 
 ![Importar](https://mintcdn.com/dripart/-QDp41xfxDglkAeZ/images/cloud/import_model/import_model.png?fit=max&auto=format&n=-QDp41xfxDglkAeZ&q=85&s=0621b50c1cc510ddcdd5bb69f96625b7)
 
@@ -80,11 +65,7 @@ Cómo importar modelos
 
 
 
-### 
-
-​
-
-2\. Pega el enlace
+### 2\. Pega el enlace
 
   1. Pega el enlace del modelo que obtuviste de Hugging Face o Civitai. ![Ventana de importación](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-1.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=077d3bf113f8139db1ce9f94e3c42202)
   2. Si el enlace es válido, verás un indicador de confirmación y podrás hacer clic en el botón `Continue` para continuar. ![Ventana de importación](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=3b35abf880dc14c6d0186e1e6a104f92)
@@ -94,36 +75,28 @@ Cómo importar modelos
 
 
 
-## 
-
-​
-
-Cómo ver los modelos importados
+## Cómo ver los modelos importados
 
 En la Biblioteca de modelos, selecciona “Mis modelos” en el filtro desplegable para filtrar los modelos que importaste. ![Modelos importados](https://mintcdn.com/dripart/506FEUHoNW04mqdV/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=506FEUHoNW04mqdV&q=85&s=9e0b5c5f1a200c7337f94aa67d7ffd36)
 
-## 
+## Cambiar el nombre de un modelo importado
 
-​
+  1. En la biblioteca de modelos, pasa el cursor sobre la tarjeta del modelo y haz clic en el icono **Información del modelo** de la esquina superior derecha.
+  2. En **Información básica** , haz doble clic en el nombre actual debajo de **Nombre para mostrar** o pasa el cursor sobre el nombre y haz clic en el lápiz.
+  3. Escribe el nuevo nombre y pulsa **Enter** para guardarlo.
 
-Cómo obtener enlaces de importación de modelos
+Solo cambia el nombre que se muestra. El nombre del archivo original (**Nombre de archivo**) se conserva. Si al pasar el cursor no aparece el lápiz, el modelo es de solo lectura o no tienes permiso para editarlo.
 
-### 
+## Cómo obtener enlaces de importación de modelos
 
-​
-
-1\. Obtener el enlace desde Civitai
+### 1\. Obtener el enlace desde Civitai
 
   1. Ve a [Civitai](https://civitai.com/) y busca el modelo que quieres importar.
   2. Haz clic derecho en el botón de descarga y selecciona “Copiar dirección del enlace” para obtener el enlace de descarga del modelo.
 
 ![Copiar enlace de Civitai](https://mintcdn.com/dripart/-QDp41xfxDglkAeZ/images/cloud/import_model/copy_civitai_link.png?fit=max&auto=format&n=-QDp41xfxDglkAeZ&q=85&s=48e3791d2dda7a9df235b1b4e73b0942)
 
-### 
-
-​
-
-2\. Obtener el enlace desde Hugging Face
+### 2\. Obtener el enlace desde Hugging Face
 
   1. Ve a [Hugging Face](https://huggingface.co/) y busca el repositorio del modelo que quieres importar.
   2. Ve a la página de archivos del modelo. El formato compatible es “.safetensors”. Haz clic en el nombre del modelo específico para entrar a su página de detalles.
@@ -134,19 +107,11 @@ Cómo obtener enlaces de importación de modelos
 
 ![Copiar enlace del modelo de Huggingface](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/copy_huggingface_link-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=4681f3e56576eb36ad4e26287bebc65b)
 
-## 
-
-​
-
-Importar modelos privados
+## Importar modelos privados
 
 Si quieres importar modelos privados desde Hugging Face o Civitai, primero debes configurar tus claves API.
 
-### 
-
-​
-
-1\. Genera tus claves API
+### 1\. Genera tus claves API
 
 Primero, debes generar claves API desde las plataformas correspondientes:
 
@@ -168,11 +133,7 @@ Primero, debes generar claves API desde las plataformas correspondientes:
 
 
 
-### 
-
-​
-
-2\. Guarda tus claves API
+### 2\. Guarda tus claves API
 
   1. Ve a [Configuraciones de Comfy Cloud](https://cloud.comfy.org) y navega hasta la sección **Credenciales**.
 
@@ -186,11 +147,7 @@ Primero, debes generar claves API desde las plataformas correspondientes:
 
 
 
-### 
-
-​
-
-3\. Importa el modelo privado
+### 3\. Importa el modelo privado
 
 Una vez que tus claves API estén configuradas, puedes importar modelos privados usando el mismo proceso que para los modelos públicos:
 
@@ -202,11 +159,7 @@ Una vez que tus claves API estén configuradas, puedes importar modelos privados
 
 Asegúrate de que tu clave API tenga los permisos necesarios para acceder al modelo privado específico que quieres importar.
 
-## 
-
-​
-
-Preguntas frecuentes
+## Preguntas frecuentes
 
 ¿Hay restricciones sobre los modelos que puedo subir?
 
@@ -257,6 +210,8 @@ Lo que realmente limita la importación no es la categoría del modelo, sino est
   * **Carpeta bloqueada** : los modelos `nlf` no se pueden importar
 
 
+
+Última modificación el 24 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

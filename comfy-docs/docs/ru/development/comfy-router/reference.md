@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/development/comfy-router/reference/
 title: \u0421\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a \u043f\u043e API Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:07.646228+00:00
+fetched_at: 2026-12-24T14:44:07.507765+00:00
 ---
 
 # Справочник по API Comfy Router - ComfyUI
@@ -15,6 +15,7 @@ fetched_at: 2026-12-03T08:49:07.646228+00:00
 
   * Эндпоинты
     * GET /v2/models
+    * GET /v2/models/requests
     * GET /v2/models/{provider}/{model}
     * POST /v2/models/{provider}/{model}
     * POST /v2/models/{provider}/{model}/estimate
@@ -22,7 +23,15 @@ fetched_at: 2026-12-03T08:49:07.646228+00:00
     * POST /v2/models/{provider}/{model}/requests
     * GET /v2/models/{provider}/{model}/requests/{request_id}
     * PUT /v2/models/{provider}/{model}/requests/{request_id}/cancel
+    * GET /v2/models/{provider}/{model}/requests/{request_id}/recovery
     * GET /v2/models/{provider}/{model}/requests/{request_id}/status
+    * POST /v2/native/kling/image-to-video/kling-4.0
+    * POST /v2/native/kling/image-to-video/kling-4.0-flash
+    * POST /v2/native/kling/omni-video/kling-4.0
+    * POST /v2/native/kling/omni-video/kling-4.0-flash
+    * GET /v2/native/kling/tasks
+    * POST /v2/native/kling/text-to-video/kling-4.0
+    * POST /v2/native/kling/text-to-video/kling-4.0-flash
   * Категории ошибок
     * Категории уровня запроса
     * Категории транспортного уровня
@@ -31,11 +40,33 @@ fetched_at: 2026-12-03T08:49:07.646228+00:00
   * Ассеты результатов
   * Схемы входа и выхода для каждой модели
   * Схема
+    * KlingV2CreateTaskResponse
+    * KlingV2Output
+    * KlingV2QueryTaskResponse
+    * KlingV2Task
+    * KlingV4Content
+    * KlingV4FlashImage2VideoRequest
+    * KlingV4FlashOmniVideoRequest
+    * KlingV4FlashText2VideoRequest
+    * KlingV4Image2VideoRequest
+    * KlingV4OmniVideoRequest
+    * KlingV4Text2VideoOptions
+    * KlingV4Text2VideoRequest
+    * RouterAsset
+    * RouterAssetOutput
+    * RouterAssetOutputStatus
+    * RouterAssetSaveStatus
     * RouterBilledWorkspace
     * RouterChargesOnPolicyRejection
     * RouterCostEstimate
     * RouterErrorResponse
     * RouterErrorType
+    * RouterGenerationAnswers
+    * RouterGenerationChargeState
+    * RouterGenerationCompletionOutcome
+    * RouterGenerationLifecycle
+    * RouterGenerationRetryBilling
+    * RouterGenerationRetrySubmit
     * RouterModelBilling
     * RouterModelDetail
     * RouterModelDetailFields
@@ -47,12 +78,24 @@ fetched_at: 2026-12-03T08:49:07.646228+00:00
     * RouterModelOutput
     * RouterModelRealtime
     * RouterModelSegment
+    * RouterNativeErrorResponse
+    * RouterNativeGatewayError
+    * RouterNativeGatewayErrorResponse
+    * RouterNativeKlingErrorResponse
     * RouterPageCursor
     * RouterProviderSegment
+    * RouterQueueCancelInFlightResponse
     * RouterQueueCancelResponse
     * RouterQueueCancelStatus
     * RouterQueuePosition
+    * RouterQueueRecoveryAsset
+    * RouterQueueRecoveryResponse
+    * RouterQueueRecoveryResult
+    * RouterQueueRecoveryState
     * RouterQueueRequestId
+    * RouterQueueRequestList
+    * RouterQueueRequestSummary
+    * RouterQueueRequestSummaryFields
     * RouterQueueStatus
     * RouterQueueStatusFields
     * RouterQueueStatusResponse
@@ -64,6 +107,7 @@ fetched_at: 2026-12-03T08:49:07.646228+00:00
     * RouterValidationErrorDetail
     * RouterValidationErrorInput
     * RouterValidationErrorResponse
+    * RouterWarning
 
 
 
@@ -83,25 +127,25 @@ fetched_at: 2026-12-03T08:49:07.646228+00:00
 
 ### `GET /v2/models`
 
-**Возвращает список моделей, которые может запускать Comfy Router.** Перечисляет доступные ID моделей и сведения о выставлении счетов. Используйте `next_cursor`, пока `has_more` имеет значение `true`. **Параметры**
+**Получить список моделей, которые может запускать Comfy Router.** Перечислить доступные ID моделей и данные для выставления счетов. Используйте `next_cursor`, пока `has_more` истинно. **Параметры**
 
 cursor
 
 RouterPageCursor
 
-Непрозрачный курсор пагинации.Тип: `RouterPageCursor`. Непрозрачный курсор, возвращаемый как `next_cursor`, от 1 до 512 символов
+Непрозрачный курсор пагинации.Тип: `RouterPageCursor` — непрозрачный курсор, возвращаемый как `next_cursor`, 1–512 символов
 
 limit
 
 integer
 
-Количество моделей, возвращаемых на одной странице.До 100, по умолчанию: 20
+Число моделей, возвращаемых на одной странице.До 100, по умолчанию: 20
 
 If-None-Match
 
 string
 
-Значение `ETag`, которое вызывающая сторона получила от предыдущего ответа `200`.
+Значение `ETag`, которое вызывающая сторона получила при более раннем ответе `200`.
 
 **Ответы**
 
@@ -109,47 +153,113 @@ string
 
 RouterModelListResponse
 
-OK. Одна страница каталога моделей.Тело: `RouterModelListResponse`. Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
+OK - одна страница каталога моделей.Тело: `RouterModelListResponse` — Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
 
 304
 
 no body
 
-Not Modified. Страница не изменилась с момента, когда вызывающая сторона отправила `ETag` в `If-None-Match`.Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
+Not Modified - страница не изменилась с момента `ETag`, отправленного вызывающей стороной в `If-None-Match`.Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
 
 400
 
 RouterErrorResponse
 
-Неверный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Некорректный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 401
 
 RouterErrorResponse
 
-Учётные данные отсутствуют или недействительны.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Отсутствуют или недействительны учётные данные.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этой вызывающей стороны или модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этой вызывающей стороны или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 429
 
 RouterErrorResponse
 
-`rate_limited`: лимит запросов для вызывающей стороны исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+`rate_limited`: лимит запросов для вызывающей стороны исчерпан. Дождитесь `Retry-After`, прежде чем отправить следующий запрос.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите с задержкой.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router временно недоступен. Повторите с задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `GET /v2/models/requests`
+
+**Получить список ваших запросов.** Одна страница собственных запросов вызывающей стороны, сначала новые, в рабочем пространстве, в котором действует вызывающая сторона. Какой именно — выбирает `scope`. `saved`, значение по умолчанию, перечисляет запросы, отправленные с `persist_outputs: true`: запросы в очереди и, там где сохранение при синхронных вызовах включено, синхронные запуски. `all` перечисляет все запросы в очереди, независимо от того, были ли они отправлены с `persist_outputs: true`, плюс те же синхронные запуски. Синхронный запуск, отправленный без `persist_outputs: true`, никогда не включается в список. Для синхронного запуска `request_id` — это `X-Comfy-Router-Request-Id` из его ответа `200`; он всегда `COMPLETED`, и для него нет результата, который можно забрать или отменить. Каждая запись содержит идентификатор запроса, его состояние в очереди, три URL-адреса, по которым к нему можно обратиться, и текущее состояние сохранения его выходов, включая идентификаторы сохранённых ассетов. Запрос, сохранение которого всё ещё находится в состоянии `pending` или `saving`, либо сохранение которого завершилось со статусом `failed`, также включается в список. При `scope=all` запрос, отправленный без `persist_outputs: true`, содержит `persist_outputs: false` и `asset_save_status` со значением `not_applicable`. Ни одна запись не содержит входных данных запроса или его сгенерированного выхода. История переживает сохранённый результат: сгенерированный выход запроса хранится 24 часа после его завершения, после чего чтение результата отвечает `410 result_expired`, но запрос остаётся в списке со своими `asset_save_status`, `asset_outputs` и `assets`, поэтому с помощью этого списка вызывающая сторона может снова найти `request_id` сохранённого запроса и идентификаторы ассетов. Пока сохранение выходов не включено на обоих маршрутах, область по умолчанию отвечает `403` с `error_type: not_enabled`. `scope=all` не зависит от сохранения и отвечает тем же `403`, пока перечисление всех запросов не включено. **Параметры**
+
+cursor
+
+RouterPageCursor
+
+Непрозрачный курсор пагинации.Тип: `RouterPageCursor` — Непрозрачный курсор, возвращаемый как `next_cursor`, 1–512 символов
+
+limit
+
+integer
+
+Количество запросов, возвращаемых на одной странице, от 1 до 100; 20, если не указано.1–100, по умолчанию: 20
+
+scope
+
+string
+
+Какие запросы включать в список.По умолчанию: saved
+
+**Ответы**
+
+200
+
+RouterQueueRequestList
+
+OK: одна страница запросов вызывающей стороны в выбранной области `scope`; сначала новые.Тело: `RouterQueueRequestList` — Заголовки: `X-Comfy-Request-Id`
+
+400
+
+RouterErrorResponse
+
+Недопустимый запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterErrorResponse
+
+Учетные данные отсутствуют или недействительны.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterErrorResponse
+
+Запрос не разрешен для этой вызывающей стороны или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterErrorResponse
+
+`rate_limited`: лимит запросов для вызывающей стороны исчерпан. Подождите `Retry-After` перед отправкой следующего запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+
+503
+
+RouterErrorResponse
+
+Router временно недоступен. Повторите с экспоненциальной задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterErrorResponse
+
+Сбой на уровне запроса Router: запрос не достиг модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 ### `GET /v2/models/{provider}/{model}`
 
-**Прочитать запись каталога одной партнёрской модели по каноническому ID модели.** Просмотр деталей одной модели без вывода всего каталога. **Параметры**
+**Прочитать запись каталога партнёрской модели по каноническому ID модели.** Прочитать детали одной модели без перечисления всего каталога. **Параметры**
 
 provider
 
@@ -157,7 +267,7 @@ RouterProviderSegment
 
 обязательно
 
-Часть канонического ID модели `{provider}/{model}`, обозначающая провайдера.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов.
+Часть канонического ID модели `{provider}/{model}`, обозначающая провайдера.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов
 
 model
 
@@ -165,7 +275,7 @@ RouterModelSegment
 
 обязательно
 
-Часть канонического ID модели `{provider}/{model}`, обозначающая модель.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов.
+Часть канонического ID модели `{provider}/{model}`, обозначающая модель.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
 
 If-None-Match
 
@@ -197,7 +307,7 @@ RouterErrorResponse
 
 RouterErrorResponse
 
-Запрос не разрешён для этой вызывающей стороны или модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этой вызывающей стороны или этой модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
@@ -215,11 +325,11 @@ RouterErrorResponse
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите запрос с экспоненциальной задержкой (backoff).Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router временно недоступен. Повторите с задержкой.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 ### `POST /v2/models/{provider}/{model}`
 
-**Синхронно запустить партнёрскую модель по каноническому ID модели.** Запустите модель и получите её готовый результат в том же ответе. **Параметры**
+**Запустите партнёрскую модель синхронно по каноническому ID модели.** Запустите модель и получите её завершённый результат в том же ответе. **Параметры**
 
 provider
 
@@ -227,7 +337,7 @@ RouterProviderSegment
 
 обязательно
 
-Часть канонического ID модели `{provider}/{model}`, обозначающая провайдера.Тип: `RouterProviderSegment`. Буквенно-цифровой slug, например `anthropic`. До 64 символов
+Часть провайдера в каноническом ID модели `{provider}/{model}`.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов.
 
 model
 
@@ -235,19 +345,19 @@ RouterModelSegment
 
 обязательно
 
-Часть канонического ID модели `{provider}/{model}`, обозначающая модель.Тип: `RouterModelSegment`. Буквенно-цифровой slug, например `claude-opus-4-6`. До 128 символов
+Часть модели в каноническом ID модели `{provider}/{model}`.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов.
 
 Idempotency-Key
 
 string
 
-Ключ, создаваемый вызывающей стороной, который делает безопасным повторный вызов одного логического запроса.1–255 символов
+Ключ, созданный вызывающей стороной, который делает безопасным повтор одного логического вызова.1–255 символов.
 
 model_provider
 
 string
 
-Выбирает альтернативного провайдера для обслуживания этой модели вместо текущего провайдера по умолчанию; `fal`, `wavespeed`, `runware` и `higgsfield` являются альтернативными провайдерами, а `GET /v2/models/{provider}/{model}` сообщает, каких из них поддерживает данная модель. Отказы по этому параметру проверяются в фиксированном порядке, и более ранние возвращаются независимо от того, сработали бы более поздние: нераспознанное значение, которое вообще не является зарегистрированным провайдером, отклоняется с `400`; затем запрос с альтернативным провайдером, тело которого выбирает multipart-операцию (редактирование), отклоняется с `409` и `detail`, начинающимся с «this request’s `image` selects the edit operation», но только если транслятор этого провайдера для данной модели не может обслужить операцию: ветка, чей транслятор передаёт медиаданные, обрабатывается как обычно; затем любой запрос с альтернативным провайдером, для которого были определены учётные данные BYOK (bring-your-own-key), отклоняется с `409` и `detail`, начинающимся с `this request resolved a BYOK credential` (см. этот ответ), независимо от того, обслуживает ли этот провайдер данную модель; затем собственная проверка доступа указанного провайдера, которая возвращает отказ `403` с `error_type: not_enabled`, если этот провайдер не включён для вас, и `503` с `error_type: service_unavailable`, если проверку невозможно выполнить; и только после всех четырёх проверок реальный провайдер без ветки для этой модели отклоняется с `400` и `error_type: invalid_input`, тем же ответом, что и нераспознанное значение. Параметр `fallback_provider` неактивен, но не отклоняется, в запросе с учётными данными BYOK, в запросе, тело которого выбирает multipart-операцию, и при `strict_mode=true`.
+Выбирает альтернативного провайдера для обслуживания этой модели вместо текущего провайдера по умолчанию; альтернативами являются `fal`, `wavespeed`, `runware` и `higgsfield`, а `GET /v2/models/{provider}/{model}` сообщает, какие из них поддерживает данная модель. Проверки отказа выполняются в фиксированном порядке, и более ранние срабатывают независимо от того, сработали бы более поздние: нераспознанное значение, то есть вообще не зарегистрированный провайдер, отклоняется с `400`; затем альтернативный провайдер в запросе, тело которого выбирает multipart-операцию (редактирование), отклоняется с `409` и `detail`, начинающимся с «this request’s `image` selects the edit operation», но только если транслятор этого провайдера для данной модели не может обслужить операцию, при этом ветвь, чей транслятор поддерживает работу с медиаданными, проходит обычным образом; затем любой альтернативный провайдер в запросе, для которого были определены учётные данные собственного ключа (BYOK), отклоняется с `409` и `detail`, начинающимся с `this request resolved a BYOK credential` (см. этот ответ), независимо от того, обслуживает ли этот провайдер данную модель; затем собственная проверка указанного провайдера, которая отклоняет с `403` и `error_type: not_enabled`, когда этот провайдер не включён для вас, и с `503` и `error_type: service_unavailable`, когда проверка не может быть оценена; и только после всех четырёх реальный провайдер без ветви для этой модели отклоняется с `400` и `error_type: invalid_input`, то есть с тем же ответом, что и нераспознанное значение. `fallback_provider` не действует, но и не отклоняется в запросе с собственным ключом (BYOK), в запросе, тело которого выбирает multipart-операцию, и при `strict_mode=true`.
 
 strict_mode
 
@@ -259,109 +369,109 @@ fallback_provider
 
 string
 
-Управляет тем, будет ли Router повторять этот вызов у другого зарегистрированного провайдера модели, если первая попытка завершится неудачей по причине, относящейся к Router или к испробованному провайдеру. Если параметр опущен или имеет любое значение, кроме `false`, резервный вариант остаётся включённым; `false` отключает его. Успешный ответ после переключения на резервный вариант содержит `X-Comfy-Router-Fallback-Provider`. В запросе, для которого были определены учётные данные BYOK, резервный вариант недоступен независимо от значения этого параметра: попытка просто не выполняется, и первая ошибка доходит до вас без изменений, то есть это неактивное поведение, а не отказ: `409` здесь не возникает. То же самое по той же причине верно для запроса, тело которого выбирает multipart-операцию, и при `strict_mode=true`: каждый из них привязывает вызов к одному провайдеру, которого нельзя достоверно воспроизвести у другого, поэтому резервный вариант просто пропускается, а не отклоняется. Только явно указанный `model_provider` отклоняется с этим `409`, и, в отличие от этого безусловного пропуска, его multipart-`409` применяется только к ветке, чей транслятор не может обслужить операцию.
+Управляет тем, повторяет ли Router этот вызов у другого зарегистрированного провайдера модели, когда первая попытка не удалась по причине, связанной с Router или с опробованным провайдером. Если параметр опущен или имеет любое значение, кроме `false`, резервный переход остаётся включённым; `false` отключает его. Успешный ответ при резервном переходе содержит заголовок `X-Comfy-Router-Fallback-Provider`. В запросе, для которого были определены учётные данные BYOK, резервный переход недоступен, что бы ни говорил этот параметр: попытка просто не делается, и первая ошибка возвращается к вам без изменений. Это неактивное поведение, а не отказ: `409` здесь не возникает. То же самое по той же причине верно для запроса, тело которого выбирает multipart-операцию, и при `strict_mode=true`: каждый из этих случаев привязывает вызов к одному провайдеру, которого нельзя достоверно воспроизвести у другого, поэтому резервный переход просто пропускается, а не отклоняется. Только явно указанный `model_provider` отклоняется с этим `409`, и, в отличие от этого безусловного пропуска, его `409` для multipart применяется только к ветви, чей транслятор не может обслужить операцию.
 
 reject_unknown_fields
 
 boolean
 
-Включите отклонение поля тела запроса верхнего уровня, которое не объявлено во входной схеме этой модели, вместо его принятия; вложенные поля не проверяются, и ничего не отклоняется для модели, чья схема допускает необъявленные поля или не имеет составленной схемы, а также при отправке в очередь с `strict_mode=true`.По умолчанию: False
+Включите, чтобы отклонять поле тела запроса верхнего уровня, которое не объявлено во входной схеме этой модели, вместо того чтобы принимать его; вложенные поля не проверяются, и ничего не отклоняется для модели, схема которой разрешает необъявленные поля или не имеет заданной схемы, а также при отправке в очередь с `strict_mode=true`.По умолчанию: False
 
 persist_outputs
 
 boolean
 
-Не поддерживается при синхронных вызовах; чтобы сохранить результаты в ресурсы рабочего пространства Comfy Cloud, отправьте `persist_outputs=true` при отправке в очередь, `POST /v2/models/{provider}/{model}/requests`.По умолчанию: False
+Просит Comfy в фоновом режиме сохранить выходы этого запуска в ассеты рабочего пространства Comfy Cloud, там где сохранение при синхронных вызовах включено; там где оно не включено, отправьте `persist_outputs=true` при отправке в очередь `POST /v2/models/{provider}/{model}/requests`.По умолчанию: False
 
-**Тело запроса** `application/json` — `RouterModelInput` (обязательно) Собственный нативный JSON-вход партнёрской модели. Без `model_provider` это тело является собственной нативной схемой модели, и `strict_mode` вызывающего ничего не меняет, когда вызов обслуживает собственный провайдер модели; когда Comfy Router сам направляет такой вызов другому провайдеру, Router переводит тело для этого провайдера, а то, как там применяется `strict_mode`, в этот контракт не входит. Когда `model_provider` выбирает альтернативного провайдера и `strict_mode=false` (значение по умолчанию), тело переводится в реальную схему этого провайдера перед отправкой: любое нативное поле, которое нельзя выразить точно, отбрасывается и раскрывается через заголовок ответа `X-Comfy-Router-Dropped-Params`, но никогда не молча. Когда `model_provider` выбирает альтернативного провайдера и `strict_mode=true`, перевод не выполняется: тело уже должно быть собственной реальной схемой этого альтернативного провайдера, а не нативной схемой этой модели (см. `strict_mode`), и пересылается без изменений. Поля самого тела также выбирают, какую операцию Router выполняет для модели, поддерживающей несколько: для редактируемой модели изображений наличие входного изображения переключает её с операции «текст в изображение» на операцию «изображение в изображение» (редактирование), которая может тарифицироваться по собственному тарифу; для видеомодели Seedance операцию выбирает `content[].role` (изображение первого кадра выбирает «изображение в видео», референсное изображение или клип выбирает reference-to-video). Когда вызов обслуживает собственный провайдер модели, выставление счетов Seedance следует типам медиа в `content`, а не ролям: запрос с любым видео на входе списывается как видео в видео, иначе запрос с любым изображением списывается как изображение в видео, иначе как текст в видео, за исключением того, что финальный рендер из элемента `draft_task` списывается как операция того Draft, который он рендерит; некоторые модели берут одинаковый тариф за текст в видео и изображение в видео. Когда `model_provider` выбирает альтернативного провайдера или когда Comfy Router обслуживает вызов у другого провайдера, каждая операция с условиями может тарифицироваться по собственному тарифу этого провайдера. **Ответы**
+**Тело запроса** `application/json`: `RouterModelInput` (обязательно)The partner model’s native JSON input: “Нативный JSON-вход модели партнёра.” Without `model_provider`… “Без `model_provider` это тело является собственной нативной схемой модели, а `strict_mode` вызывающей стороны ничего не меняет, когда вызов обслуживает собственный провайдер модели; когда сам Comfy Router маршрутизирует такой вызов другому провайдеру, Router переводит тело для этого провайдера, и то, как там применяется `strict_mode`, не входит в этот контракт.” Good. “With `model_provider` selecting an alternate provider and `strict_mode=false` (the default), the body is translated into that provider’s real schema before it is sent - any native field that cannot be expressed exactly is dropped and disclosed via the response’s `X-Comfy-Router-Dropped-Params` header, never silently.” -> “Если `model_provider` выбирает альтернативного провайдера, а `strict_mode=false` (значение по умолчанию), тело переводится в реальную схему этого провайдера перед отправкой: любое нативное поле, которое невозможно выразить точно, удаляется и раскрывается через заголовок ответа `X-Comfy-Router-Dropped-Params`, но никогда не молча.” Need maybe “никогда не удаляется молча”. Better: “удаляется и раскрывается … а не молча.” Use “никогда не происходит молча”. Full: “любое нативное поле, которое невозможно выразить точно, удаляется с раскрытием через заголовок ответа … и никогда не молча.” Awkward. “любое нативное поле, которое невозможно выразить точно, отбрасывается с указанием в заголовке ответа …, а не молча.” Good, “disclosed” disclosed. “отбрасывается и раскрывается через …” okay. “With `model_provider` selecting an alternate provider and `strict_mode=true` no translation runs: the body must already be that alternate provider’s own real schema, not this model’s native one (see `strict_mode`), and is forwarded unchanged.” -> “Если … и `strict_mode=true`, перевод не выполняется: тело уже должно соответствовать собственной реальной схеме этого альтернативного провайдера, а не нативной схеме этой модели (см. `strict_mode`), и пересылается без изменений.” “The body’s own fields also select which operation Router runs on a model that supports more than one: for an editable image model, including an input image switches it from text-to-image to the image-to-image (edit) operation, which may be metered on its own rate; for a Seedance video model, `content[].role` selects the operation (a first-frame image selects image-to-video, a reference image or clip selects reference-to-video).” -> “Поля самого тела также определяют, какую операцию Router выполняет для модели, поддерживающей несколько операций: для редактируемой модели изображений наличие входного изображения переключает её с операции текст в изображение на операцию изображение в изображение (редактирование), которая может тарифицироваться по собственной ставке; для видеомодели Seedance операцию выбирает `content[].role` (изображение первого кадра выбирает изображение в видео, референсное изображение или клип выбирает видео по референсу).” Wait “reference-to-video” preferred maybe “изображение в видео”? They provided reference → Ссылка, but reference-to-video not listed. Keep “референсное видео”? Actually reference-to-video: “видео по референсу” maybe good. Need “reference image or clip selects reference-to-video” -> “референсное изображение или клип выбирает видео по референсу”. Fine. “When the model’s own provider serves the call, Seedance billing follows the media kinds in `content`, not the roles: a request with any video input bills as video-to-video, otherwise one with any image bills as image-to-video, otherwise text-to-video, except that a final render from a `draft_task` item bills as the operation of the Draft it renders; some models charge the same rate for text-to-video and image-to-video.” -> “Когда вызов обслуживает собственный провайдер модели, выставление счетов Seedance следует типам медиа в `content`, а не ролям: запрос с любым видео на входе тарифицируется как видео в видео, иначе запрос с любым изображением тарифицируется как изображение в видео, иначе как текст в видео; исключение составляет финальный рендер из элемента `draft_task`, который тарифицируется как операция Draft, которую он рендерит; некоторые модели списывают средства по одинаковой ставке за текст в видео и изображение в видео.” Good. “With `model_provider` selecting an alternate provider, or when Comfy Router serves the call on another provider, each conditioned operation may be metered on that provider’s own rate.” -> “Если `model_provider` выбирает альтернативного провайдера или Comfy Router обслуживает вызов у другого провайдера, каждая обусловленная операция может тарифицироваться по собственной ставке этого провайдера.” Now ResponseField 200: “OK - without `model_provider`, or with `model_provider` and `strict_mode=false` (the default, translated back into this model’s native contract when possible, falling back to the alternate provider’s own raw response on a translation failure - logged, never silent), the shape is this model’s own native output; with `strict_mode=true` it is the alternate provider’s response returned unchanged. For a model whose partner answers a generation directly as bytes, the body is those bytes under the partner’s own `Content-Type` rather than `application/json`; branch on the response `Content-Type` and do not assume a JSON document.” Need “shape” preferred Форма. “форма является собственным нативным выводом этой модели”. “translated back into this model’s native contract when possible” -> “переводится обратно в нативный контракт этой модели, когда это возможно, с откатом к собственному необработанному ответу альтернативного провайдера при ошибке перевода, которая регистрируется в журнале и никогда не происходит молча” Hmm “a translation failure - logged, never silent” = “сбой перевода: он регистрируется в журнале и никогда не остаётся незаметным”. Good. “For a model whose partner answers a generation directly as bytes, the body is those bytes under the partner’s own `Content-Type` rather than `application/json`; branch on the response `Content-Type` and do not assume a JSON document.” -> “Для модели, чей партнёр возвращает результат генерации напрямую в виде байтов, тело состоит из этих байтов с собственным `Content-Type` партнёра, а не `application/json`; ориентируйтесь на `Content-Type` ответа и не предполагайте, что это JSON-документ.” “ветвитесь по” maybe “ориентируйтесь на”. Fine. Then “Body: … — Headers:” translate “Тело: … — Заголовки: …” Keep links. 202: “Accepted - the run was handed to the queue instead of being run on this connection.” -> “Принято: запуск был передан в очередь вместо выполнения в этом соединении.” “run” maybe запуск. Good. 400: “Invalid request. Check the error type and request body.” -> “Недопустимый запрос. Проверьте тип ошибки и тело запроса.” 401: “Missing or invalid credentials.” -> “Отсутствуют или недействительны учётные данные.” Preferred missing “Отсутствует”; formal. “Учётные данные отсутствуют или недействительны.” 402: “A Router request-level failure - the request never reached the model, or failed for a reason the model itself did not report.” -> “Ошибка уровня запроса Router: запрос не дошёл до модели или завершился с ошибкой по причине, которую не сообщила сама модель.” Good. 403: “The request is not allowed for this caller or model.” -> “Запрос не разрешён для этого вызывающего клиента или модели.” caller could “вызывающей стороны”. Use “для этого вызывающего субъекта или модели.” Fine. 404: “The model ID was not found.” -> “Идентификатор модели не найден.” 409 long: “Inspect `X-Comfy-Error-Type`: `concurrency_limit_exceeded` means the original call is still running, so wait for `Retry-After` and reuse the same key; `invalid_input` requires a new key. Two `invalid_input` conflicts on this route are not about the key at all and no new key clears either: `model_provider` naming an alternate provider is refused when the request body selects a multipart operation (an edit) that provider’s translator for this model cannot serve, whose `detail` begins “this request’s `image` selects the edit operation”; and, checked after that, when the request has already resolved a bring-your-own-key credential for the provider in the path, whose `detail` begins `this request resolved a BYOK credential`. Drop `model_provider`, or send the request without the BYOK credential and (for the multipart case) without the edit.” Translate exact detail strings? They are literals in prose. Keep byte-for-byte? They are English strings in backticks? The quote around “this request’s `image` selects the edit operation” includes inline code image. It is a literal value of detail field, should keep unchanged. Similarly `this request resolved a BYOK credential`. Must keep exactly. The prose quotes maybe use «» but string inside unchanged. Need “begins” = “начинается с”. “whose `detail` begins” refers to refused operation? Need sentence clarity. “Проверьте `X-Comfy-Error-Type`: `concurrency_limit_exceeded` означает, что исходный вызов всё ещё выполняется, поэтому дождитесь `Retry-After` и повторно используйте тот же ключ; `invalid_input` требует нового ключа. Два конфликта `invalid_input` на этом маршруте вообще не связаны с ключом, и ни один новый ключ не устраняет ни один из них: `model_provider`, указывающий альтернативного провайдера, отклоняется, когда тело запроса выбирает multipart-операцию (редактирование), которую транслятор этого провайдера для данной модели не может обслужить; его `detail` начинается с “this request’s `image` selects the edit operation”; а также, после этого, когда запрос уже разрешил учётные данные bring-your-own-key для провайдера в пути; его `detail` начинается с `this request resolved a BYOK credential`. Удалите `model_provider` или отправьте запрос без учётных данных BYOK и (для случая multipart) без редактирования.” Need “checked after that” maybe “и, что проверяется после этого, когда…” But okay. Also “Two conflicts” should translate “Два конфликта …”: preferred conflicts → Конфликты. Sentence case not relevant. “не связаны с ключом вовсе”. “no new key clears either” = “ни один новый ключ не устраняет ни тот, ни другой.” Better. Need “whose detail” refer to refusal? In English “whose `detail`” singular after provider translator cannot serve; then “and … whose detail” after credential. Keep. Could change semicolons to periods? Preserve logical. Use colon. Fine. 413: “The request body is too large.” -> “Тело запроса слишком велико.” Then empty. Close component. Need Translate “Responses” maybe “**Ответы** ”. Need include ResponseField component syntax exactly. Frontmatter none. Need ensure links intact. Good. Potential concern “Body:” maybe “Тело:” and “Headers:” “Заголовки:”. Good. Need preserve inline code in detail string. There is quote “this request’s `image` selects the edit operation” - keep ASCII quotes? Since literal string, keep. Use «»? It is a detail string, must byte-for-byte? The prompt says API literals in prose values keep byte-for-byte. Here detail value quoted, but contains inline code. Better keep exact quotes and text. Same for `this request resolved a BYOK credential`. Need maybe translate “BYOK” unchanged. Need “bring-your-own-key credential” translated “учётные данные bring-your-own-key” maybe “собственного ключа (BYOK)”. It says literal “BYOK credential” later. First occurrence prose: “bring-your-own-key credential” = “учётные данные bring-your-own-key”. Good. “for the provider in the path” = “для провайдера в пути”. Good. Now ensure “router request-level failure” maybe “ошибка уровня запроса Router” not “провала”. Fine. “OK -” use “OK:”. “Accepted -” “Принято:”. “Request ID header” keep. Output only MDX. Ensure no trailing separator. Let’s compose.The partner model’s native JSON input: “Нативный JSON-вход модели партнёра.” Без `model_provider` это тело является собственной нативной схемой модели, а `strict_mode` вызывающей стороны ничего не меняет, когда вызов обслуживает собственный провайдер модели; когда сам Comfy Router маршрутизирует такой вызов другому провайдеру, Router переводит тело для этого провайдера, и то, как там применяется `strict_mode`, не входит в этот контракт. Если `model_provider` выбирает альтернативного провайдера, а `strict_mode=false` (значение по умолчанию), тело переводится в реальную схему этого провайдера перед отправкой: любое нативное поле, которое невозможно выразить точно, отбрасывается с раскрытием через заголовок ответа `X-Comfy-Router-Dropped-Params`, а не молча. Если `model_provider` выбирает альтернативного провайдера и `strict_mode=true`, перевод не выполняется: тело уже должно соответствовать собственной реальной схеме этого альтернативного провайдера, а не нативной схеме этой модели (см. `strict_mode`), и пересылается без изменений. Поля самого тела также определяют, какую операцию Router выполняет для модели, поддерживающей несколько операций: для редактируемой модели изображений наличие входного изображения переключает её с операции текст в изображение на операцию изображение в изображение (редактирование), которая может тарифицироваться по собственной ставке; для видеомодели Seedance операцию выбирает `content[].role` (изображение первого кадра выбирает изображение в видео, референсное изображение или клип выбирает видео по референсу). Когда вызов обслуживает собственный провайдер модели, выставление счетов Seedance следует типам медиа в `content`, а не ролям: запрос с любым видео на входе тарифицируется как видео в видео, иначе запрос с любым изображением тарифицируется как изображение в видео, иначе как текст в видео; исключение составляет финальный рендер из элемента `draft_task`, который тарифицируется как операция Draft, которую он рендерит; некоторые модели списывают средства по одинаковой ставке за текст в видео и изображение в видео. Если `model_provider` выбирает альтернативного провайдера или Comfy Router обслуживает вызов у другого провайдера, каждая обусловленная операция может тарифицироваться по собственной ставке этого провайдера. **Ответы**
 
 200
 
 RouterModelOutput
 
-OK: без `model_provider` или с `model_provider` и `strict_mode=false` (значение по умолчанию; при возможности переводится обратно в нативный контракт этой модели, а при сбое перевода используется собственный сырой ответ альтернативного провайдера, что логируется и никогда не происходит молча) форма является собственным нативным выходом этой модели; при `strict_mode=true` это ответ альтернативного провайдера, возвращённый без изменений. Для модели, чей партнёр отвечает на генерацию напрямую байтами, тело составляют эти байты с собственным `Content-Type` партнёра, а не `application/json`; ориентируйтесь на `Content-Type` ответа и не предполагайте наличие JSON-документа.Тело: `RouterModelOutput` или необработанные байты (`*/*`). Заголовки: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Router-Fallback-Provider`, `X-Comfy-Router-Provider`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`
+OK: без `model_provider` или с `model_provider` и `strict_mode=false` (значение по умолчанию; перевод обратно в нативный контракт этой модели, когда это возможно, с откатом к собственному необработанному ответу альтернативного провайдера при сбое перевода, который регистрируется в журнале и никогда не остаётся незаметным) форма является собственным нативным выводом этой модели; при `strict_mode=true` это ответ альтернативного провайдера, возвращаемый без изменений. Для модели, чей партнёр возвращает результат генерации напрямую в виде байтов, тело состоит из этих байтов с собственным `Content-Type` партнёра, а не `application/json`; ориентируйтесь на `Content-Type` ответа и не предполагайте, что это JSON-документ.Тело: `RouterModelOutput` или необработанные байты (`*/*`) — Заголовки: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Router-Fallback-Provider`, `X-Comfy-Router-Provider`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Asset-Save-Status`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`
 
 202
 
 RouterQueueSubmitResponse
 
-Accepted: запуск передан в очередь вместо выполнения на этом соединении.Тело: `RouterQueueSubmitResponse` — Заголовки: `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Router-Provider`, `Preference-Applied`
+Принято: запуск был передан в очередь вместо выполнения в этом соединении.Тело: `RouterQueueSubmitResponse` — Заголовки: `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Router-Provider`, `Preference-Applied`
 
 400
 
 RouterErrorResponse
 
-Некорректный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `X-Comfy-Upstream-Detail`, `X-Comfy-Refusal-Subject`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`
+Недопустимый запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `X-Comfy-Upstream-Detail`, `X-Comfy-Refusal-Subject`, `X-Comfy-Refusal-Category`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`
 
 401
 
 RouterErrorResponse
 
-Отсутствуют или недействительны учётные данные.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Учётные данные отсутствуют или недействительны.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 402
 
 RouterErrorResponse
 
-Сбой на уровне запроса Router: запрос так и не дошёл до модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Ошибка уровня запроса Router: запрос не дошёл до модели или завершился с ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этого вызывающего или модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этого вызывающего субъекта или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
 RouterErrorResponse
 
-Идентификатор модели не найден.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Идентификатор модели не найден.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 409
 
 RouterErrorResponse
 
-Проверьте `X-Comfy-Error-Type`: `concurrency_limit_exceeded` означает, что исходный вызов всё ещё выполняется, поэтому дождитесь `Retry-After` и используйте тот же ключ; `invalid_input` требует нового ключа. Два конфликта `invalid_input` на этом маршруте вовсе не связаны с ключом, и никакой новый ключ не устраняет ни один из них: `model_provider`, указывающий альтернативного провайдера, отклоняется, когда тело запроса выбирает multipart-операцию (редактирование), которую транслятор этого провайдера для данной модели не может обслужить, причём его `detail` начинается с «this request’s `image` selects the edit operation»; и, проверяемое после этого, когда запрос уже разрешил учётные данные bring-your-own-key для провайдера в пути, причём его `detail` начинается с `this request resolved a BYOK credential`. Уберите `model_provider` или отправьте запрос без учётных данных BYOK и (для случая multipart) без редактирования.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (при `concurrency_limit_exceeded`)
+Проверьте `X-Comfy-Error-Type`: `concurrency_limit_exceeded` означает, что исходный вызов всё ещё выполняется, поэтому дождитесь `Retry-After` и повторно используйте тот же ключ; `invalid_input` требует нового ключа. Два конфликта `invalid_input` на этом маршруте вообще не связаны с ключом, и ни один новый ключ не устраняет ни тот, ни другой: `model_provider`, указывающий альтернативного провайдера, отклоняется, когда тело запроса выбирает multipart-операцию (редактирование), которую транслятор этого провайдера для данной модели не может обслужить, а его `detail` начинается с “this request’s `image` selects the edit operation”; и, что проверяется после этого, когда запрос уже разрешил учётные данные bring-your-own-key для провайдера в пути, а его `detail` начинается с `this request resolved a BYOK credential`. Удалите `model_provider` или отправьте запрос без учётных данных BYOK и (для случая multipart) без редактирования.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (когда `concurrency_limit_exceeded`)
 
 413
 
 RouterErrorResponse
 
-Тело запроса слишком велико.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Тело запроса слишком велико.Body: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 422
 
 RouterValidationErrorResponse
 
-Содержимое запроса отклонено по схеме модели.Тело: `RouterValidationErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
+Содержимое запроса отклонено при проверке по схеме модели.Body: `RouterValidationErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
 
 429
 
 RouterErrorResponse
 
-Проверьте `X-Comfy-Error-Type`: `concurrency_limit_exceeded` означает, что нужно сократить число одновременных вызовов; `rate_limited` означает, что нужно дождаться `Retry-After`, который при лимите провайдера (`X-Comfy-Upstream-Status` равен `429`) представляет собой собственное время ожидания провайдера и передаётся только тогда, когда провайдер его передал.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`, `X-Model-Concurrency-Limit`, `X-Model-Concurrency-Current`, `X-Model-Concurrency-Remaining`, `Retry-After` (при `rate_limited`)
+Проверьте `X-Comfy-Error-Type`: `concurrency_limit_exceeded` означает, что нужно сократить число одновременных запросов; `rate_limited` означает, что следует дождаться `Retry-After`. При ограничении со стороны провайдера (`X-Comfy-Upstream-Status` равен `429`) это собственное время ожидания провайдера, и заголовок отправляется только тогда, когда провайдер его отправил.Body: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`, `X-Model-Concurrency-Limit`, `X-Model-Concurrency-Current`, `X-Model-Concurrency-Remaining`, `Retry-After` (когда `rate_limited`)
 
 502
 
 RouterErrorResponse
 
-Собственный ответ провайдера не удалось преобразовать в результат (`provider_error`).Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (когда на этапе опроса генерация осталась неразрешённой)
+Для `no_output` (модель изображения не вернула изображение) используйте новый `Idempotency-Key`, если только `detail` не указывает, что повторный запрос с тем же ключом запустит её снова; а для `provider_error` с `Retry-After` повторно используйте исходный ключ, чтобы получить результат выполняющейся генерации.Body: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (когда на этапе опроса генерация осталась неразрешённой)
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите попытку с задержкой.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (только при отказах из-за нехватки мощности)
+Router временно недоступен. Повторите попытку с нарастающей задержкой.Body: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (только при отказах из-за нехватки ресурсов)
 
 504
 
 RouterErrorResponse
 
-Запрос превысил предельный срок. Перед повторной попыткой проверьте тип ошибки.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After`
+Запрос превысил предельный срок. Перед повторной попыткой проверьте тип ошибки.Body: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After`
 
 ### `POST /v2/models/{provider}/{model}/estimate`
 
-**Рассчитайте цену вызова модели до его запуска, не запуская его.** Возвращает предварительную оценку в долларах США того, во сколько обойдётся запуск этого тела запроса на этой модели, рассчитанную по стандартному прайс-листу Comfy (для модели, с которой списывается стоимость, указанная её поставщиком, оценка вместо этого строится по опубликованному прайс-листу поставщика). Оценка не отражает договорные или индивидуальные тарифы: рабочему пространству с согласованными ценами выставляется цена по прайс-листу, а списание идёт по его договорному тарифу, и `source: exact` в таком случае означает точность по прайс-листу, а не фактическое списание этого рабочего пространства. Это оценка, а не итоговое списание: платите вы по окончательному списанию в записях использования и выставления счетов вашего рабочего пространства. Сначала тело запроса проверяется по входной схеме модели так же, как его проверяет запуск по умолчанию (без `strict_mode`, без `reject_unknown_fields`), поэтому тело, не проходящее схему модели, даёт здесь тот же `422`, что и при запуске; провайдеру ничего не отправляется, и средства не списываются. Ответ не фиксирует цену: он рассчитан по тарифам, действующим на `pricing_as_of`, а запуск списывается по тарифам, действующим на момент его тарификации. Если оценки отключены для развёртывания, маршрут отвечает `403` с `error_type: not_enabled`; модель, которую Router пока не может запустить, отвечает тем же `403` с собственным `detail` маршрута запуска, поэтому читайте `detail`, чтобы различить эти два случая. Тело запроса оценивается так, как Router его отправил бы: переведённым для указанного в нём плеча `model_provider` и перенацеленным на операцию, в которой оно выполняется, в том же порядке, что и `estimate` в ответе `201` на отправку в очередь. Однако этот `estimate` не является предварительной ценой: он появляется только после того, как запуск принят и поставлен в очередь, и такой запуск списывается, если его не отменить до отправки. **Параметры**
+**Рассчитать стоимость вызова модели до его запуска, без запуска.** Возвращает предварительную оценку в долларах США того, сколько будет стоить запуск этого тела запроса на этой модели, по стандартному прейскуранту Comfy (если модель тарифицируется по стоимости, которую сообщает её вендор, оценка вместо этого рассчитывается по опубликованному вендором прайс-листу). Она не отражает договорные или клиентские тарифы: рабочему пространству с согласованными ценами в оценке указывается цена по прейскуранту, а списывается сумма по его договорному тарифу, и `source: exact` тогда означает точность относительно прейскуранта, а не сумму списания для этого рабочего пространства. Это оценка, а не итоговое списание: вы платите по рассчитанному списанию в записях об использовании и выставлении счетов вашего рабочего пространства. Сначала тело запроса проверяется по входной схеме модели так же, как его проверяет запуск по умолчанию (без `strict_mode`, без `reject_unknown_fields`), поэтому тело, не проходящее схему модели, получает здесь ту же `422`, что и при запуске; провайдеру ничего не отправляется, и средства не списываются. Ответ не фиксирует цену: оценка рассчитана по тарифам, действующим на `pricing_as_of`, а средства за запуск списываются по тарифам, действующим на момент тарификации запуска. Если оценки отключены для развёртывания, маршрут отвечает `403` с `error_type: not_enabled`; модель, которую Router пока не может запустить, возвращает такой же `403` с собственным `detail` маршрута запуска, поэтому смотрите на `detail`, чтобы различить их. Тело тарифицируется так, как Router его отправил бы: переведённым для указанного сегмента `model_provider` и перенацеленным на операцию, которая выполняется для него, в том же порядке, что и `estimate` в ответе `201` на поставленный в очередь запрос на отправку. Однако этот `estimate` не является предварительной ценой: он появляется только после того, как запуск принят и поставлен в очередь, а средства за этот запуск списываются, если его не отменят до отправки. **Параметры**
 
 provider
 
@@ -369,7 +479,7 @@ RouterProviderSegment
 
 обязательно
 
-Сегмент провайдера в нижнем регистре из канонического ID модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment` — буквенно-цифровой слаг, например `anthropic`, до 64 символов
+Сегмент провайдера в нижнем регистре канонического ID модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment` — буквенно-цифровой слаг, например `anthropic`, до 64 символов
 
 model
 
@@ -377,7 +487,7 @@ RouterModelSegment
 
 обязательно
 
-Сегмент модели в нижнем регистре из канонического ID модели `{provider}/{model}`: модель, запускаемая у этого провайдера.Тип: `RouterModelSegment` — буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
+Сегмент модели в нижнем регистре канонического ID модели `{provider}/{model}`: модель, запускаемая в рамках этого провайдера.Тип: `RouterModelSegment` — буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
 
 model_provider
 
@@ -385,31 +495,31 @@ string
 
 Выбирает другого провайдера для обслуживания этой модели вместо текущего провайдера по умолчанию.
 
-**Тело запроса** `application/json` — `RouterModelInput` (обязательно) Собственный JSON-вход партнёрской модели, идентичный телу, которое синхронный маршрут принимает для этой модели. Он проверяется по собственной входной схеме модели так же, как его проверяет запуск по умолчанию (этот маршрут не принимает `strict_mode` и `reject_unknown_fields`), а его собственные поля (количество выходов, операция, которую выбирает входное изображение) определяют, что именно оценивается. **Ответы**
+**Тело запроса** `application/json` — `RouterModelInput` (обязательно) Собственные входные JSON-данные партнёрской модели, идентичные телу, которое синхронный маршрут принимает для этой модели. Они проверяются по собственной входной схеме модели так же, как при запуске по умолчанию (этот маршрут не принимает `strict_mode` или `reject_unknown_fields`), а их собственные поля (количество выходов, операция, которую выбирает входное изображение) определяют, что тарифицируется. **Ответы**
 
 200
 
 RouterCostEstimate
 
-Расчёт цены.Тело: `RouterCostEstimate` — Заголовки: `X-Comfy-Request-Id`
+Расчёт.Тело: `RouterCostEstimate` — Заголовки: `X-Comfy-Request-Id`
 
 400
 
 RouterErrorResponse
 
-Некорректный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Неверный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 401
 
 RouterErrorResponse
 
-Учётные данные отсутствуют или неверны.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Учётные данные отсутствуют или недействительны.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этого вызывающего или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этой вызывающей стороны или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
@@ -427,29 +537,29 @@ RouterErrorResponse
 
 RouterValidationErrorResponse
 
-Тело для оценки не прошло проверку по схеме модели или указывает модель, отличную от указанной в пути.Тело: `RouterValidationErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Тело запроса для оценки отклонено проверкой по схеме модели или указывает модель, отличную от указанной в пути.Тело: `RouterValidationErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 429
 
 RouterErrorResponse
 
-`rate_limited`: лимит запросов для вызывающего исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+`rate_limited`: лимит запросов для вызывающей стороны исчерпан. Дождитесь `Retry-After` перед отправкой следующего запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите с задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (только при отказах из-за нехватки ресурсов)
+Router временно недоступен. Повторите попытку с нарастающей задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (только при отказах из-за нехватки ресурсов)
 
 504
 
 RouterErrorResponse
 
-Запрос превысил предельное время. Проверьте тип ошибки, прежде чем повторять.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос превысил допустимый срок. Перед повтором проверьте тип ошибки.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 ### `GET /v2/models/{provider}/{model}/openapi.json`
 
-**Прочитать входные и выходные схемы одной модели партнёра в виде документа OpenAPI.** Прочитать входные и выходные схемы одной модели в виде отдельного документа OpenAPI. **Параметры**
+**Прочитать входные и выходные схемы одной партнёрской модели как документ OpenAPI.** Читает входные и выходные схемы одной модели как самостоятельный документ OpenAPI. **Параметры**
 
 provider
 
@@ -457,7 +567,7 @@ RouterProviderSegment
 
 обязательно
 
-Часть провайдера в каноническом ID модели `{provider}/{model}`.Тип: `RouterProviderSegment` — буквенно-цифровой слаг, например `anthropic`, до 64 символов
+Часть канонического ID модели `{provider}/{model}`, обозначающая провайдера.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов.
 
 model
 
@@ -465,13 +575,13 @@ RouterModelSegment
 
 обязательно
 
-Часть модели в каноническом ID `{provider}/{model}`.Тип: `RouterModelSegment` — буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
+Часть канонического ID модели `{provider}/{model}`, обозначающая модель.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов.
 
 If-None-Match
 
 string
 
-`ETag`, который клиент получил ранее в ответе `200`.
+Значение `ETag`, которое вызывающий клиент получил в ответе `200` ранее.
 
 **Ответы**
 
@@ -479,53 +589,53 @@ string
 
 RouterModelInputSchemaDocument
 
-OK: схемы входа и выхода модели в виде отдельного документа OpenAPI.Тело: `RouterModelInputSchemaDocument` — Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
+OK: входные и выходные схемы модели в виде самостоятельного документа OpenAPI.Тело: `RouterModelInputSchemaDocument`. Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
 
 304
 
 no body
 
-Not Modified: документ не изменился с момента `ETag`, который клиент отправил в `If-None-Match`.Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
+Not Modified: документ не изменился с момента значения `ETag`, отправленного клиентом в `If-None-Match`.Заголовки: `X-Comfy-Request-Id`, `ETag`, `Cache-Control`
 
 401
 
 RouterErrorResponse
 
-Учётные данные отсутствуют или недействительны.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Отсутствуют или недействительны учётные данные.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этого клиента или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этого клиента или модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
 RouterErrorResponse
 
-ID модели не найден.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+ID модели не найден.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 500
 
 RouterErrorResponse
 
-Router не смог выполнить запрос.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router не смог выполнить запрос.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 429
 
 RouterErrorResponse
 
-`rate_limited`: лимит запросов для клиента исчерпан. Дождитесь истечения `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+`rate_limited`: лимит запросов для клиента исчерпан. Дождитесь `Retry-After` перед отправкой следующего запроса.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите попытку с экспоненциальной задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router временно недоступен. Повторите запрос с задержкой.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 ### `POST /v2/models/{provider}/{model}/requests`
 
-**Отправить запуск партнёрской модели в очередь и сразу вернуть ответ.** Режим доставки через очередь Comfy Router. Тело запроса - тот же партнёрский JSON-вход, который `POST /v2/models/{provider}/{model}` принимает для этой модели: одна форма тела, одна схема на модель, два режима доставки. Но этот маршрут не удерживает соединение до получения результата. Он принимает запуск, отвечает `201` с идентификатором, а вызывающая сторона забирает результат позже через три операции чтения ниже. **Параметры**
+**Отправьте запуск модели партнёра в очередь и сразу получите ответ.** Режим очереди Comfy Router. Тело запроса - тот же нативный JSON-вход партнёра, который `POST /v2/models/{provider}/{model}` принимает для этой модели: одна форма тела, одна схема на модель, два режима доставки, но этот маршрут не удерживает соединение до получения результата. Он принимает запуск, отвечает `201` с дескриптором, а вызывающая сторона забирает результат позже через три операции чтения ниже. **Параметры**
 
 provider
 
@@ -533,7 +643,7 @@ RouterProviderSegment
 
 обязательно
 
-Сегмент провайдера в нижнем регистре из канонического ID модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment`: буквенно-цифровой слаг, например `anthropic`, до 64 символов
+Сегмент провайдера в нижнем регистре в каноническом ID модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment`. Алфавитно-цифровой слаг, например `anthropic`, до 64 символов
 
 model
 
@@ -541,7 +651,7 @@ RouterModelSegment
 
 обязательно
 
-Сегмент модели в нижнем регистре из канонического ID модели `{provider}/{model}`: модель, которую нужно запустить у этого провайдера.Тип: `RouterModelSegment`: буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
+Сегмент модели в нижнем регистре в каноническом ID модели `{provider}/{model}`: модель, запускаемая у этого провайдера.Тип: `RouterModelSegment`. Алфавитно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
 
 model_provider
 
@@ -559,97 +669,97 @@ Idempotency-Key
 
 string
 
-Ключ, сгенерированный вызывающей стороной, который делает безопасным повторный вызов одной логической операции.1–255 символов
+Ключ, создаваемый вызывающей стороной, который делает безопасным повтор одного логического вызова.1–255 символов
 
 reject_unknown_fields
 
 boolean
 
-Включите, чтобы отклонять поле верхнего уровня в теле запроса, не объявленное во входной схеме этой модели, вместо того чтобы принимать его; вложенные поля не проверяются, и ничего не отклоняется для модели, чья схема допускает необъявленные поля или не имеет созданной схемы, а также при отправке в очередь с `strict_mode=true`.По умолчанию: False
+Включите, чтобы отклонять поле верхнего уровня в теле запроса, которое не объявлено во входной схеме этой модели, вместо того чтобы принимать его; вложенные поля не проверяются, и ничего не отклоняется для модели, чья схема допускает необъявленные поля или не имеет составленной схемы, а также при отправке в очередь с `strict_mode=true`.По умолчанию: False
 
 persist_outputs
 
 boolean
 
-Просит Comfy сохранить готовый результат этого запроса в ваше рабочее пространство Comfy Cloud, где он хранится как любой другой ресурс рабочего пространства, а не истекает вместе со ссылками результата.По умолчанию: False
+Просит Comfy сохранить завершённый результат этого запроса в ваше рабочее пространство Comfy Cloud, где он хранится как любой другой ресурс рабочего пространства, а не истекает вместе со ссылками на результат.По умолчанию: False
 
-**Тело запроса** `application/json` — `RouterModelInput` (обязательно) Нативный JSON-вход партнёрской модели, идентичный телу, которое синхронный маршрут принимает для этой модели; он же выбирает операцию и тарифицируется так же: поля самого тела определяют, какую операцию Router выполняет для модели, поддерживающей несколько операций (входное изображение переключает редактируемую модель изображения в режим «изображение в изображение», что может тарифицироваться по отдельному тарифу; первое изображение-кадр Seedance выбирает «изображение в видео», а референсное изображение или клип выбирают «референс в видео»). Когда вызов обслуживает собственный провайдер модели, запрос Seedance тарифицируется по типам медиа в `content`, а не по ролям: любой видео-вход тарифицируется как «видео в видео», иначе любое изображение тарифицируется как «изображение в видео», иначе как «текст в видео», за исключением того, что финальный рендер из элемента `draft_task` тарифицируется как операция черновика Draft, который он рендерит, причём некоторые модели берут одинаковый тариф за «текст в видео» и «изображение в видео»; если `model_provider` выбирает альтернативного провайдера или Comfy Router обслуживает вызов у другого провайдера, каждая обусловленная операция может тарифицироваться по собственному тарифу этого провайдера. Тот же контракт выбора провайдера действует при диспетчеризации: без `model_provider` или с `model_provider` и `strict_mode=false` (по умолчанию) тело является нативным документом модели и валидируется по собственной входной схеме модели до того, как запуск будет принят, поэтому тело, которое модель отклонила бы, здесь даёт `422`, а не запрос в очереди, который упадёт через несколько минут; тело для альтернативного провайдера в нестрогом режиме дополнительно переводится в реальную схему этого провайдера при диспетчеризации. При `strict_mode=true` тело уже должно соответствовать собственной схеме альтернативного провайдера и передаётся без изменений: валидация по нативной схеме пропускается, точно как на синхронном маршруте (см. `model_provider` и `strict_mode`). **Ответы**
+**Тело запроса** `application/json` — `RouterModelInput` (обязательно) Нативный JSON-вход модели партнёра, идентичный телу, которое синхронный маршрут принимает для этой модели; он же выбирает операцию и тарифицируется тем же образом: собственные поля тела определяют, какую операцию Router выполнит для модели, поддерживающей несколько операций (входное изображение переключает редактируемую модель изображений в режим «изображение в изображение», который может тарифицироваться по собственному тарифу; изображение первого кадра Seedance выбирает «изображение в видео», а референсное изображение или клип выбирает «референс в видео»). Когда вызов обслуживает собственный провайдер модели, запрос Seedance тарифицируется по видам медиа в `content`, а не по ролям: любой видео-вход тарифицируется как «видео в видео», иначе любое изображение как «изображение в видео», иначе как «текст в видео», за исключением того, что финальный рендер из элемента `draft_task` тарифицируется как операция черновика (Draft), который он рендерит, причём некоторые модели взимают одинаковый тариф за «текст в видео» и «изображение в видео»; если `model_provider` выбирает альтернативного провайдера или Comfy Router обслуживает вызов у другого провайдера, каждая обусловленная операция может тарифицироваться по собственному тарифу этого провайдера. Тот же договор выбора провайдера действует при диспетчеризации: без `model_provider` либо с `model_provider` и `strict_mode=false` (значение по умолчанию) тело является нативным документом модели и проверяется по собственной входной схеме модели до приёма запуска в очередь, поэтому тело, которое модель отклонила бы, здесь даст `422`, а не запрос в очереди, который откажет через несколько минут; тело для альтернативного провайдера в нестрогом режиме дополнительно переводится в реальную схему этого провайдера при диспетчеризации. При `strict_mode=true` тело уже должно соответствовать собственной схеме альтернативного провайдера и передаётся без изменений: валидация по нативной схеме пропускается, точно как на синхронном маршруте (см. `model_provider` и `strict_mode`). **Ответы**
 
 201
 
 RouterQueueSubmitResponse
 
-Создано: запуск принят в очередь.Тело: `RouterQueueSubmitResponse` — Заголовки: `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Dropped-Params`
+Создано: запуск принят в очередь.Тело: `RouterQueueSubmitResponse`. Заголовки: `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Dropped-Params`
 
 401
 
 RouterErrorResponse
 
-Учётные данные отсутствуют или неверны.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Отсутствующие или недействительные учётные данные.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 400
 
 RouterErrorResponse
 
-Неверный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Недействительный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 413
 
 RouterErrorResponse
 
-Тело запроса слишком велико.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Тело запроса слишком велико.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 402
 
 RouterErrorResponse
 
-Сбой на уровне запроса Router: запрос не дошёл до модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Ошибка уровня запроса Router: запрос не дошёл до модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этой вызывающей стороны или модели. Модель, партнёр которой отвечает на генерацию напрямую в виде байтов, пока нельзя поставить в очередь, и она отклоняется с `not_enabled`; вместо этого запускайте её на синхронном маршруте.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этого вызывающего или модели. Модель, партнёр которой отвечает на генерацию сразу байтами, пока не может быть поставлена в очередь и отклоняется с `not_enabled`; запустите её на синхронном маршруте.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
 RouterErrorResponse
 
-ID модели не найден.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+ID модели не найден.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 409
 
 RouterErrorResponse
 
-Проверьте `X-Comfy-Error-Type`: `concurrency_limit_exceeded` означает, что исходный вызов всё ещё выполняется, поэтому дождитесь `Retry-After` и используйте тот же ключ; `invalid_input` требует нового ключа. Два конфликта `invalid_input` на этом маршруте вовсе не связаны с ключом, и никакой новый ключ не устраняет ни один из них: `model_provider`, указывающий альтернативного провайдера, отклоняется, когда тело запроса выбирает multipart-операцию (редактирование), которую транслятор этого провайдера для данной модели обслужить не может, и тогда `detail` начинается с «this request’s `image` selects the edit operation»; а также, проверяемый после этого, случай, когда запрос уже получил учётные данные bring-your-own-key для провайдера из пути, и `detail` начинается с `this request resolved a BYOK credential`. Уберите `model_provider` или отправьте запрос без учётных данных BYOK и (для multipart-случая) без редактирования.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (когда `concurrency_limit_exceeded`)
+Проверьте `X-Comfy-Error-Type`: `concurrency_limit_exceeded` означает, что исходный вызов всё ещё выполняется, поэтому дождитесь `Retry-After` и снова используйте тот же ключ; `invalid_input` требует нового ключа. Два конфликта `invalid_input` на этом маршруте вообще не связаны с ключом, и никакой новый ключ не устраняет ни один из них: `model_provider`, указывающий альтернативного провайдера, отклоняется, когда тело запроса выбирает multipart-операцию (редактирование), которую транслятор этого провайдера для данной модели не может обслужить; при этом `detail` начинается с “this request’s `image` selects the edit operation”. Аналогично, проверяется после этого и конфликт, возникающий, когда запрос уже разрешил учётные данные bring-your-own-key для провайдера в пути; его `detail` начинается с `this request resolved a BYOK credential`. Удалите `model_provider` или отправьте запрос без учётных данных BYOK и (для случая multipart) без редактирования.Тело: `RouterErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (при `concurrency_limit_exceeded`)
 
 422
 
 RouterValidationErrorResponse
 
-Содержимое запроса отклонено по схеме модели.Тело: `RouterValidationErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
+Содержимое запроса отклонено при проверке по схеме модели.Тело: `RouterValidationErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
 
 429
 
 RouterErrorResponse
 
-Проверьте `X-Comfy-Error-Type`: `queue_backlog_full` означает, что у вас уже столько незавершённых запросов в очереди, сколько разрешено, поэтому отправьте запрос снова, как только один из них завершится; `rate_limited` означает, что нужно подождать количество секунд, указанное в `Retry-After`.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (когда `rate_limited`)
+Проверьте `X-Comfy-Error-Type`: `queue_backlog_full` означает, что у вас уже столько незавершённых запросов в очереди, сколько разрешено, поэтому отправьте запрос снова, когда один из них завершится; `rate_limited` означает, что нужно подождать число секунд, указанное в `Retry-After`.Тело: `RouterErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (при `rate_limited`)
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите попытку с задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (только при отказах по ёмкости)
+Router временно недоступен. Повторите попытку с экспоненциальной задержкой.Тело: `RouterErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (только при отказах по ёмкости)
 
 504
 
 RouterErrorResponse
 
-Запрос превысил предельный срок. Перед повторной попыткой проверьте тип ошибки.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос превысил предельный срок. Перед повтором проверьте тип ошибки.Тело: `RouterErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 ### `GET /v2/models/{provider}/{model}/requests/{request_id}`
 
-**Получить результат одного отправленного запроса.** Эндпоинт получения результата. Для запроса, который завершился успешно, он возвращает собственный нативный вывод модели партнёра, байт в байт то же, что несёт `200` синхронного маршрута для той же модели и того же входа, поэтому оба режима доставки дают одну форму результата, и вызывающая сторона может переключаться между ними без второго парсера. **Параметры**
+**Получить результат одного отправленного запроса.** Эндпоинт сбора. Для запроса, успешно завершённого, он возвращает собственный нативный выход модели партнёра, байт в байт то, что `200` синхронного маршрута несёт для той же модели и того же входа. Таким образом, два режима доставки дают одну форму результата, и вызывающая сторона может переключаться между ними без второго парсера. Для запроса, принятого с `persist_outputs: true`, этот `200` не содержит поля Router для сохранения выходных данных по той же причине: тело никогда не оборачивается заново, даже чтобы сообщить об этом. Результат сохранения читайте из `X-Comfy-Asset-Save-Status`/`X-Comfy-Asset-Outputs`/`X-Comfy-Assets` в этом же `200` или из `asset_save_status`/`asset_outputs`/`assets` при чтении статуса, которое передаёт их в собственном теле и остаётся доступным для чтения, когда этот маршрут на завершённый запрос отвечает `410 result_expired`. **Параметры**
 
 provider
 
@@ -657,7 +767,7 @@ RouterProviderSegment
 
 обязательно
 
-Сегмент провайдера в нижнем регистре из канонического ID модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment` — буквенно-цифровой слаг, например `anthropic`, до 64 символов
+Сегмент провайдера в нижнем регистре из канонического ID модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment`; буквенно-цифровой слаг, например `anthropic`, до 64 символов
 
 model
 
@@ -665,7 +775,7 @@ RouterModelSegment
 
 обязательно
 
-Сегмент модели в нижнем регистре из канонического ID модели `{provider}/{model}`: модель, которую нужно запустить у этого провайдера.Тип: `RouterModelSegment` — буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
+Сегмент модели в нижнем регистре из канонического ID модели `{provider}/{model}`: модель для запуска у этого провайдера.Тип: `RouterModelSegment`; буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
 
 request_id
 
@@ -673,7 +783,7 @@ RouterQueueRequestId
 
 обязательно
 
-Запрос в очереди, к которому нужно обратиться: `request_id`, который отправка вернула в своём теле.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+Запрос в очереди, к которому обращаемся: `request_id`, который отправка вернула в своём теле.Тип: `RouterQueueRequestId`; `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
 
 **Ответы**
 
@@ -681,71 +791,71 @@ RouterQueueRequestId
 
 RouterModelOutput
 
-OK: результат, сохранённый для запроса, который его произвёл, то есть для запроса, успешно завершённого, либо для терминального запроса, несущего и зафиксированное списание средств, и сохранённый результат. Возвращается без изменений под собственным типом медиа партнёра, ровно так, как его возвращает `200` синхронного маршрута, и по тому же контракту выбора провайдера, который приняла отправка: без `model_provider` либо с `model_provider` и `strict_mode=false` (значение по умолчанию; при возможности переводится обратно в нативный контракт этой модели, а при ошибке перевода используется собственный сырой ответ альтернативного провайдера, с записью в журнал, никогда молча) форма представляет собой собственный нативный вывод этой модели; при `strict_mode=true` это ответ альтернативного провайдера, возвращённый без изменений. Для модели, партнёр которой отвечает на генерацию напрямую байтами, тело представляет собой эти байты под собственным `Content-Type` партнёра, а не `application/json`; проверяйте `Content-Type` ответа и не предполагайте, что перед вами JSON-документ.Тело: `RouterModelOutput` или сырые байты (`*/*`) — Заголовки: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Credits-Used`
+OK: сохранённый результат для запроса, который его сформировал. Это может быть успешно завершённый запрос или терминальный запрос, содержащий и зафиксированное списание средств, и сохранённый результат. Результат возвращается без изменений с собственным типом медиа партнёра, точно так же, как его возвращает `200` синхронного маршрута, и в рамках того же контракта выбора провайдера, который был принят при отправке: без `model_provider` или с `model_provider` и `strict_mode=false` (значение по умолчанию, при возможности переводится обратно в нативный контракт этой модели, а при ошибке перевода выполняется откат к собственному ответу альтернативного провайдера в исходном виде; ошибка логируется и никогда не остаётся неявной) форма представляет собой собственный нативный выход этой модели; при `strict_mode=true` это ответ альтернативного провайдера, возвращённый без изменений. Для модели, партнёр которой отвечает на генерацию напрямую байтами, тело представляет собой эти байты с собственным `Content-Type` партнёра, а не `application/json`; различайте ответы по `Content-Type` и не предполагайте, что это JSON-документ.Тело: `RouterModelOutput` или необработанные байты (`*/*`); Заголовки: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Credits-Used`, `X-Comfy-Asset-Save-Status`, `X-Comfy-Asset-Outputs`, `X-Comfy-Assets`
 
 202
 
 RouterQueueStatusResponse
 
-Accepted: запрос ещё не завершён.Тело: `RouterQueueStatusResponse` — Заголовки: `X-Comfy-Request-Id`, `Retry-After`
+Принято: запрос ещё не завершён.Тело: `RouterQueueStatusResponse`; Заголовки: `X-Comfy-Request-Id`, `Retry-After`
 
 401
 
 RouterErrorResponse
 
-Отсутствуют или недействительны учётные данные.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Отсутствуют или недействительны учётные данные.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этой вызывающей стороны или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этой вызывающей стороны или модели.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
 RouterErrorResponse
 
-ID модели не найден.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+ID модели не найден.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 410
 
 RouterErrorResponse
 
-Ошибка на уровне запроса Router: запрос так и не дошёл до модели либо завершился с ошибкой по причине, которую сама модель не сообщила.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Ошибка на уровне запроса Router: запрос так и не дошёл до модели или завершился с ошибкой по причине, которую сама модель не сообщила.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 429
 
 RouterErrorResponse
 
-`rate_limited`: лимит запросов для вызывающей стороны исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+`rate_limited`: лимит запросов для вызывающей стороны исчерпан. Подождите `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите с экспоненциальной задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router временно недоступен. Повторите с задержкой.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (только отказы чтения из-за занятости)
 
 409
 
 RouterErrorResponse
 
-Запрос находится в состоянии, конфликтующем с операцией. Проверьте тип ошибки.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос находится в состоянии, которое конфликтует с операцией. Проверьте тип ошибки.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 504
 
 RouterErrorResponse
 
-Запрос превысил предельный срок. Перед повтором проверьте тип ошибки.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос превысил предельный срок. Проверьте тип ошибки, прежде чем повторить.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 default
 
 RouterErrorResponse
 
-Ошибка на уровне запроса Router либо сохранённый терминальный сбой запроса, поставленного в очередь.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Refusal-Subject`
+Ошибка на уровне запроса Router или сохранённая терминальная ошибка запроса в очереди.Тело: `RouterErrorResponse`; Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Refusal-Subject`
 
 ### `PUT /v2/models/{provider}/{model}/requests/{request_id}/cancel`
 
-**Запросить отмену одного отправленного запроса.** Просит Comfy остановить запрос, который ещё не завершён. Это просьба, а не гарантия, и `202` говорит именно об этом: `CANCELLATION_REQUESTED` означает, что просьба принята, а не что выполнение остановлено. Запуск, который уже выполняется у партнёра, может всё равно завершиться, а завершённая генерация у партнёра оплачивается независимо от того, забрал ли её кто-нибудь. Поэтому вызывающей стороне, которой нужно знать, что произошло на самом деле, следует после этого прочитать эндпоинт статуса: там отмена, вступившая в силу, выглядит как `COMPLETED` с `error_type`, как и любой другой терминальный исход. **Параметры**
+**Запросить отмену одного отправленного запроса.** Просит Comfy остановить отправленный запрос. Ответ `202 CANCELLATION_REQUESTED` подтверждает запрос. Опрашивайте статус запроса, чтобы узнать, был ли он остановлен. **Параметры**
 
 provider
 
@@ -753,7 +863,7 @@ RouterProviderSegment
 
 обязательно
 
-Сегмент провайдера в нижнем регистре из канонического ID модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment` — буквенно-цифровой slug, например `anthropic`, до 64 символов
+Строчный сегмент провайдера канонического идентификатора модели `{provider}/{model}`: партнёр, чья модель запускается.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов
 
 model
 
@@ -761,7 +871,7 @@ RouterModelSegment
 
 обязательно
 
-Сегмент модели в нижнем регистре из канонического ID модели `{provider}/{model}`: модель, запускаемая у этого провайдера.Тип: `RouterModelSegment` — буквенно-цифровой slug, например `claude-opus-4-6`, до 128 символов
+Строчный сегмент модели канонического идентификатора модели `{provider}/{model}`: модель для запуска у этого провайдера.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
 
 request_id
 
@@ -769,7 +879,7 @@ RouterQueueRequestId
 
 обязательно
 
-Запрос в очереди, к которому нужно обратиться: `request_id`, который отправка вернула в своём теле.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+Запрос в очереди, который нужно указать: `request_id`, возвращённый в теле ответа при отправке.Тип: `RouterQueueRequestId`. `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
 
 **Ответы**
 
@@ -777,59 +887,65 @@ RouterQueueRequestId
 
 RouterQueueCancelResponse
 
-Принято: `CANCELLATION_REQUESTED`.Тело: `RouterQueueCancelResponse` — Заголовки: `X-Comfy-Request-Id`
+Принято: `CANCELLATION_REQUESTED`.Тело: `RouterQueueCancelResponse`. Заголовки: `X-Comfy-Request-Id`
 
 409
 
 RouterQueueCancelResponse
 
-Конфликт: `ALREADY_COMPLETED`.Тело: `RouterQueueCancelResponse` — Заголовки: `X-Comfy-Request-Id`
+Конфликт.Тело: `RouterQueueCancelResponse`. Заголовки: `X-Comfy-Request-Id`
+
+422
+
+RouterQueueCancelInFlightResponse
+
+`IN_FLIGHT`.Тело: `RouterQueueCancelInFlightResponse`. Заголовки: `X-Comfy-Request-Id`
 
 400
 
 RouterErrorResponse
 
-Некорректный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Неверный запрос. Проверьте тип ошибки и тело запроса.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 401
 
 RouterErrorResponse
 
-Отсутствуют или недействительны учётные данные.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Учётные данные отсутствуют или неверны.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этого вызывающего или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этой вызывающей стороны или модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
 RouterErrorResponse
 
-ID модели не найден.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Идентификатор модели не найден.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 429
 
 RouterErrorResponse
 
-`rate_limited`: лимит запросов для вызывающего исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+`rate_limited`: лимит запросов для вызывающей стороны исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите попытку с backoff.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router временно недоступен. Повторите с экспоненциальной задержкой.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 default
 
 RouterErrorResponse
 
-Ошибка уровня запроса Router: запрос так и не дошёл до модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Ошибка уровня запроса Router: запрос так и не дошёл до модели или завершился ошибкой по причине, о которой не сообщила сама модель.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
-### `GET /v2/models/{provider}/{model}/requests/{request_id}/status`
+### `GET /v2/models/{provider}/{model}/requests/{request_id}/recovery`
 
-**Прочитать состояние очереди одного отправленного запроса.** Эндпоинт опроса. Он возвращает текущее состояние запроса и никогда не возвращает результат, поэтому клиент может наблюдать за длительной генерацией, не передавая её вывод при каждом опросе: результат забирается один раз, из чтения ниже, когда здесь указано `COMPLETED`. **Параметры**
+**Найти, откуда теперь можно получить результат завершённого запроса.** Сообщает, можно ли ещё получить результат запроса, который вы уже отправили, и откуда. Этот маршрут только читает: он никогда не запускает модель заново, не списывает средства и ничего не перезапускает. `recovery` — это ответ, `result` указывает на сохранённый результат, пока его можно забрать, а `assets` перечисляет выходы, сохранённые в вашем рабочем пространстве, которые остаются доступными и после того, как сохранённый результат исчезнет. **Параметры**
 
 provider
 
@@ -837,7 +953,7 @@ RouterProviderSegment
 
 обязательно
 
-Сегмент провайдера в нижнем регистре канонического ID модели `{provider}/{model}`: партнёр, чья модель выполняется.Тип: `RouterProviderSegment` — буквенно-цифровой слаг, например `anthropic`, до 64 символов
+Сегмент провайдера в нижнем регистре из канонического ID модели `{provider}/{model}`: партнёр, чья модель выполняется.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов.
 
 model
 
@@ -845,7 +961,7 @@ RouterModelSegment
 
 обязательно
 
-Сегмент модели в нижнем регистре канонического ID модели `{provider}/{model}`: модель, которую нужно запустить у этого провайдера.Тип: `RouterModelSegment` — буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
+Сегмент модели в нижнем регистре из канонического ID модели `{provider}/{model}`: модель, которую нужно выполнить у этого провайдера.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов.
 
 request_id
 
@@ -853,7 +969,79 @@ RouterQueueRequestId
 
 обязательно
 
-Запрос в очереди, к которому нужно обратиться: `request_id`, который вернула отправка в теле ответа.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+Запрос в очереди, к которому нужно обратиться: `request_id`, который был возвращён в теле ответа при отправке.Тип: `RouterQueueRequestId`. `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов.
+
+**Ответы**
+
+200
+
+RouterQueueRecoveryResponse
+
+OK: что можно получить для запроса прямо сейчас.Тело: `RouterQueueRecoveryResponse`. Заголовки: `X-Comfy-Request-Id`
+
+401
+
+RouterErrorResponse
+
+Учётные данные отсутствуют или недействительны.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterErrorResponse
+
+Запрос не разрешён для этого вызывающего клиента или модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterErrorResponse
+
+ID модели не найден.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterErrorResponse
+
+`rate_limited`: лимит запросов для вызывающего клиента исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+
+503
+
+RouterErrorResponse
+
+Router временно недоступен. Повторите попытку с увеличивающейся задержкой.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterErrorResponse
+
+Ошибка уровня запроса Router: запрос не достиг модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `GET /v2/models/{provider}/{model}/requests/{request_id}/status`
+
+**Прочитать состояние очереди одного отправленного запроса.** Это эндпоинт опроса. Он отвечает текущим состоянием запроса и никогда не возвращает результат, поэтому клиент может отслеживать длительную генерацию, не передавая её вывод при каждом опросе: результат запрашивается один раз, с помощью операции чтения ниже, когда этот эндпоинт сообщает `COMPLETED`. **Параметры**
+
+provider
+
+RouterProviderSegment
+
+обязательно
+
+Сегмент провайдера в нижнем регистре из канонического ID модели `{provider}/{model}`: партнёр, чья модель выполняется.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов.
+
+model
+
+RouterModelSegment
+
+обязательно
+
+Сегмент модели в нижнем регистре из канонического ID модели `{provider}/{model}`: модель, которую нужно выполнить у этого провайдера.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов.
+
+request_id
+
+RouterQueueRequestId
+
+обязательно
+
+Запрос в очереди, к которому нужно обратиться: `request_id`, который был возвращён в теле ответа при отправке.Тип: `RouterQueueRequestId`. `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов.
 
 **Ответы**
 
@@ -861,51 +1049,539 @@ RouterQueueRequestId
 
 RouterQueueStatusResponse
 
-OK: текущее состояние запроса в очереди.Тело: `RouterQueueStatusResponse` — Заголовки: `X-Comfy-Request-Id`, `Retry-After`, `X-Comfy-Credits-Used`, `X-Comfy-Estimated-Duration-Seconds`, `X-Comfy-Estimated-Duration-P90-Seconds`, `X-Comfy-Estimate-Source`
+OK: текущее состояние запроса в очереди.Тело: `RouterQueueStatusResponse`. Заголовки: `X-Comfy-Request-Id`, `Retry-After`, `X-Comfy-Credits-Used`, `X-Comfy-Estimated-Duration-Seconds`, `X-Comfy-Estimated-Duration-P90-Seconds`, `X-Comfy-Estimate-Source`
 
 401
 
 RouterErrorResponse
 
-Учётные данные отсутствуют или недействительны.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Учётные данные отсутствуют или недействительны.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 403
 
 RouterErrorResponse
 
-Запрос не разрешён для этого вызывающего или модели.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Запрос не разрешён для этого вызывающего клиента или модели.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 404
 
 RouterErrorResponse
 
-ID модели не найден.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+ID модели не найден.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 410
 
 RouterErrorResponse
 
-Сбой на уровне запроса Router: запрос не достиг модели или завершился с ошибкой по причине, о которой сама модель не сообщила.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Ошибка уровня запроса Router: запрос не достиг модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 429
 
 RouterErrorResponse
 
-`rate_limited`: лимит запросов для вызывающего исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
+`rate_limited`: лимит запросов для вызывающего клиента исчерпан. Дождитесь `Retry-After`, прежде чем отправлять следующий запрос.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After`
 
 503
 
 RouterErrorResponse
 
-Router временно недоступен. Повторите с задержкой.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Router временно недоступен. Повторите попытку с увеличивающейся задержкой.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
 default
 
 RouterErrorResponse
 
-Сбой на уровне запроса Router: запрос не достиг модели или завершился с ошибкой по причине, о которой сама модель не сообщила.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Ошибка уровня запроса Router: запрос не достиг модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
-Описания здесь краткие. О выборе модели, валидации, повторных попытках и выставлении счетов читайте в разделе [Использование Comfy Router API](https://docs.comfy.org/ru/development/comfy-router/api), а о поведении заголовков: в разделе [Заголовки](https://docs.comfy.org/ru/development/comfy-router/headers).
+### `POST /v2/native/kling/image-to-video/kling-4.0`
+
+**Отправить задачу Kling 4.0 «изображение в видео» в нативном формате Kling.** Необязательная альтернатива `/v2/models/kling/kling-4.0` в нативном формате провайдера: тело запроса представляет собой собственный запрос Kling для изображения в видео, а ответ имеет собственную форму ответа задачи Kling. Опрашивайте задачу через `GET /v2/native/kling/tasks`. Допуск, лимиты и выставление счетов такие же, как при отправке задачи «текст в видео», по прейскуранту Kling 4.0 в Router. `callback_url` и `external_task_id` никогда не передаются в Kling, поэтому опрашивайте задачу по идентификатору, который возвращает отправка (`data.id`). Принимаются только тела `application/json`. Этот сквозной проход включается для каждого рабочего пространства отдельно; если он не включён, маршрут отвечает `404`. **Тело запроса** `application/json` — объект (обязательно) Собственный запрос Kling 4.0 для изображения в видео. **Ответы**
+
+200
+
+object
+
+OK — ответ на создание задачи в собственной форме Kling.Заголовки: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Неверный запрос. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Отсутствуют или недействительны учётные данные. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+Запрос не разрешён для этого вызывающего объекта или модели. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+Операция не обслуживается, сквозной проход не включён для этого рабочего пространства или опрашиваемая задача была отправлена не этим аккаунтом. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+Тело запроса слишком велико.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+Сбой на уровне запроса Router: запрос так и не дошёл до модели или завершился ошибкой по причине, которую сама модель не сообщила.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Слишком много запросов: лимит вызывающего объекта или собственный лимит частоты Kling. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+Запрос не удалось выполнить. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Временно недоступно. Повторите с задержкой. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+Ошибка. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `POST /v2/native/kling/image-to-video/kling-4.0-flash`
+
+**Отправьте задачу Kling 4.0 Flash «изображение в видео» в нативном формате Kling.** Необязательная нативная альтернатива от провайдера для `/v2/models/kling/kling-4.0-flash`: тело запроса представляет собой собственный запрос Kling на преобразование изображения в видео, а ответ имеет собственную форму ответа на задачу Kling. Опрашивайте задачу через `GET /v2/native/kling/tasks`. Условия допуска, лимиты и выставление счетов такие же, как при отправке задачи «текст в видео», по цене из прайс-листа Router для Kling 4.0 Flash. `callback_url` и `external_task_id` никогда не передаются в Kling, поэтому опрашивайте по идентификатору задачи, который возвращает отправка (`data.id`). Принимаются только тела `application/json`. Эта сквозная передача включается отдельно для каждого рабочего пространства; там, где она не включена, маршрут отвечает `404`. **Тело запроса** `application/json` — объект (обязательно) Нативный запрос Kling 4.0 Flash на преобразование изображения в видео. **Ответы**
+
+200
+
+object
+
+OK: ответ на создание задачи в собственной форме Kling.Заголовки: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Некорректный запрос. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Отсутствуют или недействительны учётные данные. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+Запрос не разрешён для этой вызывающей стороны или модели. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+Операция не обслуживается, сквозная передача не включена для этого рабочего пространства, или опрашиваемая задача была отправлена не этой учётной записью. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+Тело запроса слишком велико.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+Ошибка на уровне запроса Router: запрос не дошёл до модели или завершился ошибкой по причине, о которой сама модель не сообщила.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Слишком много запросов: ограничение вызывающей стороны или собственный лимит частоты запросов Kling. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+Не удалось завершить запрос. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Временно недоступно. Повторите с увеличивающейся задержкой. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+Ошибка. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или ответ получен от Kling, и тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `POST /v2/native/kling/omni-video/kling-4.0`
+
+**Отправить задачу omni-video Kling 4.0 в нативной форме Kling.** Необязательная нативная альтернатива провайдера для `/v2/models/kling/kling-4.0`: тело запроса представляет собой собственный запрос omni-video Kling, а ответ имеет собственную форму ответа Kling на задачу. Опрашивайте задачу через `GET /v2/native/kling/tasks`. Допуск, лимиты и выставление счетов такие же, как при отправке задачи текст в видео, по прейскурантной цене Kling 4.0 Router. `callback_url` и `external_task_id` никогда не передаются в Kling, поэтому опрашивайте задачу по идентификатору задачи, который возвращает отправка (`data.id`). Принимаются только тела `application/json`. Эта сквозная передача включается отдельно для каждого рабочего пространства; если она не включена, маршрут отвечает `404`. **Тело запроса** `application/json` — объект (обязательно) Собственный запрос Kling для omni-video Kling 4.0. **Ответы**
+
+200
+
+object
+
+OK: ответ на создание задачи в собственной форме Kling.Заголовки: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Неверный запрос. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Отсутствуют или неверны учётные данные. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+Запрос не разрешён для этой вызывающей стороны или модели. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+Операция не обслуживается, сквозная передача не включена для этого рабочего пространства или опрашиваемая задача была отправлена не этим аккаунтом. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+Тело запроса слишком велико.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+Ошибка на уровне запроса Router: запрос не дошёл до модели или завершился ошибкой по причине, которую сама модель не сообщила.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Слишком много запросов: ограничение вызывающей стороны или собственный лимит частоты Kling. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+Не удалось выполнить запрос. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Временно недоступно. Повторите попытку с задержкой. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+Ошибка. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой стандартную форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `POST /v2/native/kling/omni-video/kling-4.0-flash`
+
+**Отправьте задачу omni-video Kling 4.0 Flash в нативной форме Kling.** Необязательная нативная альтернатива провайдера для `/v2/models/kling/kling-4.0-flash`: тело запроса представляет собой собственный запрос omni-video Kling, а ответ имеет собственную форму ответа задачи Kling. Опрашивайте задачу через `GET /v2/native/kling/tasks`. Допуск, лимиты и выставление счетов такие же, как при отправке запроса «текст в видео», по прейскурантной цене Router для Kling 4.0 Flash. `callback_url` и `external_task_id` никогда не пересылаются в Kling, поэтому опрашивайте задачу по идентификатору, который возвращает отправка (`data.id`). Принимаются только тела `application/json`. Этот сквозной проброс включается отдельно для каждого рабочего пространства; там, где он не включён, маршрут отвечает `404`. **Тело запроса** `application/json`: объект (обязательно) Собственный запрос omni-video Kling 4.0 Flash. **Ответы**
+
+200
+
+object
+
+OK: ответ на создание задачи в собственной форме Kling.Заголовки: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Некорректный запрос. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Учётные данные отсутствуют или недействительны. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+Запрос не разрешён для данного вызывающего объекта или модели. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+Операция не обслуживается, сквозной проброс не включён для этого рабочего пространства или опрашиваемая задача была отправлена не этим аккаунтом. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+Тело запроса слишком велико.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+Ошибка уровня запроса Router: запрос не дошёл до модели или завершился ошибкой по причине, которую не сообщила сама модель.Тело: `RouterErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Слишком много запросов: лимит вызывающего объекта или собственный лимит частоты запросов Kling. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+Не удалось завершить запрос. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Временно недоступно. Повторите с задержкой. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+Ошибка. Без `X-Comfy-Error-Type` запрос отклонила общая проверка шлюза либо на него ответил Kling, а тело ответа имеет общую форму шлюза или собственную форму ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `GET /v2/native/kling/tasks`
+
+**Опрашивает задачи Kling, отправленные через нативный сквозной режим.** Опрашивает задачи, отправленные по пути `/v2/native/kling/...`, и отвечает в собственной форме ответа на запрос Kling. Передайте идентификаторы задач, которые вернули отправки (`data.id`), в `task_ids`; задачу может опрашивать только отправившая её учётная запись и только здесь. `external_task_ids` отклоняется, поскольку `external_task_id` никогда не пересылается при отправке. Когда опрос возвращает завершённую задачу, `X-Comfy-Credits-Used` содержит кредиты, которые Comfy списывает за неё по прейскуранту Router для отправленной модели: задача Kling 4.0 по прейскуранту Router для Kling 4.0, а задача Kling 4.0 Flash по прейскуранту Router для Kling 4.0 Flash. Заголовок отсутствует, когда стоимость не сообщается (например, для незавершённой задачи), а отсутствие означает «не сообщается», а не «бесплатно». Собственные сведения Kling о `billing` (стоимость Kling, а не цена Comfy) никогда не возвращаются. Завершённый опрос задачи Kling 4.0 или Kling 4.0 Flash, который содержит этот заголовок, также содержит одну запись в массиве `billing` завершённой задачи (`data[0].billing`): `{"charge_type": "cash", "cash_type": "balance", "currency": "USD", "list_price": "<n.nn>", "comfy_credits": "<n.nn>"}`. `comfy_credits` — то же значение, что и `X-Comfy-Credits-Used` в этом ответе, записанное с двумя знаками после запятой. `list_price` — это общая стоимость задачи по опубликованному тарифу Kling в долларах США, только для отображения; она равна `""`, когда эту общую стоимость невозможно вычислить только по запросу. Полей `amount` и `package_type` нет. Запись опускается, когда значение кредитов недоступно. `X-Comfy-Credits-Used` остаётся источником истины для списания. У опроса без этого заголовка нет массива `billing`. Этот сквозной режим включается для каждого рабочего пространства; там, где он не включён, маршрут возвращает `404`. **Параметры**
+
+task_ids
+
+string
+
+обязательно
+
+Идентификаторы задач (`data.id`), возвращённые при нативной отправке, разделённые запятыми.
+
+**Ответы**
+
+200
+
+object
+
+OK: ответ на запрос задачи в собственной форме Kling.Заголовки: `X-Comfy-Request-Id`, `X-Comfy-Credits-Used`
+
+400
+
+RouterNativeErrorResponse
+
+Неверный запрос. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Отсутствуют учётные данные или они недействительны. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+Запрос не разрешён для данного вызывающего объекта или модели. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+Операция не обслуживается, сквозной режим не включён для этого рабочего пространства, или опрашиваемая задача была отправлена не этой учётной записью. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Слишком много запросов: ограничение вызывающей стороны или собственное ограничение частоты запросов Kling. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+Не удалось выполнить запрос. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Временно недоступно. Повторите попытку с задержкой. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+Ошибка. Без `X-Comfy-Error-Type` общая проверка шлюза отклонила запрос либо на него ответил Kling, и тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse` — Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `POST /v2/native/kling/text-to-video/kling-4.0`
+
+**Отправьте задачу Kling 4.0 для преобразования текста в видео в нативной форме Kling.** Необязательная альтернатива, нативная для провайдера, к `/v2/models/kling/kling-4.0`: в теле передаётся собственный запрос Kling для преобразования текста в видео, а ответ имеет собственную форму ответа Kling на задачу. Опрашивайте задачу через `GET /v2/native/kling/tasks`. Вызов аутентифицируется, проверяется на соответствие тем же лимитам вызывающей стороны и слотам параллельных запросов и тарифицируется как вызов Router к той же модели по прайс-листовой цене Router для Kling 4.0. `callback_url` и `external_task_id` никогда не пересылаются в Kling, поэтому обратный вызов никогда не отправляется: опрашивайте задачу по идентификатору, который возвращает отправка (`data.id`). Принимаются только тела с типом `application/json`. Сквозная передача включается для каждого рабочего пространства отдельно; там, где она не включена, маршрут возвращает `404`. **Тело запроса** `application/json`: объект (обязательно) Нативный запрос Kling 4.0 для преобразования текста в видео. **Ответы**
+
+200
+
+object
+
+OK: ответ на создание задачи в собственной форме Kling.Заголовки: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Неверный запрос. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Отсутствуют учётные данные или они недействительны. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+Запрос не разрешён для этой вызывающей стороны или модели. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+Операция не обслуживается, сквозная передача не включена для этого рабочего пространства или опрашиваемая задача была отправлена не этим аккаунтом. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+Тело запроса слишком велико.Тело: `RouterErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+Ошибка уровня запроса Router: запрос не дошёл до модели или завершился ошибкой по причине, которую сама модель не сообщила.Тело: `RouterErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Слишком много запросов: лимит вызывающей стороны или собственный лимит частоты запросов Kling. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+Не удалось выполнить запрос. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Временно недоступно. Повторите попытку с задержкой. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+Ошибка. Если `X-Comfy-Error-Type` отсутствует, запрос отклонила общая проверка шлюза или на него ответил Kling, а тело представляет собой общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`; заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `POST /v2/native/kling/text-to-video/kling-4.0-flash`
+
+**Отправьте задачу Kling 4.0 Flash для преобразования текста в видео в нативной форме Kling.** Необязательная нативная альтернатива провайдера для `/v2/models/kling/kling-4.0-flash`: тело представляет собой собственный запрос Kling для преобразования текста в видео, а ответ имеет собственную форму ответа Kling на задачу. Опрашивайте задачу через `GET /v2/native/kling/tasks`. Вызов проходит аутентификацию, проверяется на соответствие тем же лимитам вызывающей стороны и слотам параллелизма и тарифицируется как вызов Router к той же модели по каталожной цене Router для Kling 4.0 Flash. `callback_url` и `external_task_id` никогда не пересылаются в Kling, поэтому обратный вызов никогда не отправляется: опрашивайте задачу по идентификатору, который возвращает отправка (`data.id`). Принимаются только тела `application/json`. Эта сквозная передача включается отдельно для каждого рабочего пространства; там, где она не включена, маршрут отвечает `404`. **Тело запроса** `application/json`: объект (обязательно) Собственный запрос Kling 4.0 Flash для преобразования текста в видео. **Ответы**
+
+200
+
+object
+
+OK: ответ на создание задачи в собственной форме Kling.Заголовки: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Недопустимый запрос. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Учётные данные отсутствуют или недействительны. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+Запрос не разрешён для этой вызывающей стороны или модели. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+Операция не обслуживается, сквозная передача не включена для этого рабочего пространства или опрашиваемая задача не была отправлена этим аккаунтом. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+Тело запроса слишком велико.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+Ошибка на уровне запроса Router: запрос так и не дошёл до модели или завершился ошибкой по причине, которую сама модель не сообщила.Тело: `RouterErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Слишком много запросов: лимит вызывающей стороны или собственный лимит частоты запросов Kling. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+Не удалось выполнить запрос. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Временно недоступно. Повторите с задержкой. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+Ошибка. Без `X-Comfy-Error-Type`: запрос отклонила общая проверка шлюза или на него ответил Kling, а тело имеет общую форму шлюза или собственное тело ошибки Kling.Тело: `RouterNativeErrorResponse`. Заголовки: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+Описания здесь краткие. См. [Использование Comfy Router API](https://docs.comfy.org/ru/development/comfy-router/api) для выбора модели, валидации, повторов и выставления счетов и [Заголовки](https://docs.comfy.org/ru/development/comfy-router/headers) для сведений о поведении заголовков.
 
 ## Категории ошибок
 
@@ -926,7 +1602,8 @@ RouterErrorResponse
 `model_not_found`| Идентификатор `{provider}/{model}` не указывает ни на одну модель, которую может запустить Router: неизвестный провайдер, незарегистрированный id, id, выведенный из каталога после даты окончания поддержки, или id из каталога, который провайдер сейчас не обслуживает для Comfy.  
 `byok_credential_rejected`| Провайдер отклонил ключ, переданный для этого вызова.  
 `no_output`| Модель завершилась, не создав запрошенное изображение, и не указала для него политику содержимого, поэтому запрос можно повторить, а `detail` сообщает, будет ли повтор с тем же `Idempotency-Key` запускать его заново.  
-`persist_outputs_forbidden`| Отправка в очередь запросила `persist_outputs=true` из рабочего пространства, для которого включено нулевое хранение данных.  
+`persist_outputs_forbidden`| Запрос запросил `persist_outputs=true` из рабочего пространства, для которого включено нулевое хранение данных.  
+`persist_outputs_save_failed`| Синхронный запуск, отправленный с `persist_outputs=true`, завершился успешно, но сохранение его выходов в рабочее пространство не завершилось.  
   
 ### Категории транспортного уровня
 
@@ -1004,7 +1681,31 @@ Retry-After
 
 integer
 
+Сколько секунд подождать перед повторным чтением этого результата.Отправляется при: `503`
+
+Retry-After
+
+integer
+
 Сколько секунд подождать перед повторной попыткой того же запроса с тем же `Idempotency-Key`.Отправляется при: `409`, `502`, `504`
+
+X-Comfy-Asset-Outputs
+
+string
+
+Одна строка в кодировке JSON, содержащая массив `RouterAssetOutput`: декодируйте её парсером JSON, а не разбивайте, как декодируется `X-Comfy-Router-Dropped-Params`.
+
+X-Comfy-Asset-Save-Status
+
+RouterAssetSaveStatus
+
+Отражает `asset_save_status` при чтении статуса запроса в очереди, для единственного ответа, который не может передать его в собственном теле: `200` маршрута collect, тело которого представляет собой собственный нативный выход партнёрской модели и никогда не оборачивается заново в собственные поля Router, даже для запроса с `persist_outputs`.Тип: `RouterAssetSaveStatus`
+
+X-Comfy-Assets
+
+string
+
+Одна строка в кодировке JSON, содержащая массив `RouterAsset`; отражает `assets` при чтении статуса запроса в очереди по той же причине, по которой существует `X-Comfy-Asset-Outputs`.
 
 X-Comfy-Credits-Used
 
@@ -1036,6 +1737,12 @@ integer
 
 Отправляется только при чтении статуса, пока `status` равен `IN_PROGRESS`: оценка Router в целых секундах для всего запуска генерации после того, как провайдер её принял (не оставшееся время и никогда не время, проведённое в `IN_QUEUE`).
 
+X-Comfy-Refusal-Category
+
+string
+
+Причина отказа по политике содержимого, в виде закрытого словаря уровня Router: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`.
+
 X-Comfy-Refusal-Subject
 
 string
@@ -1048,23 +1755,35 @@ string
 
 Сгенерированный сервером идентификатор этого вызова, присутствует в каждом ответе Router, включая успешные ответы, 4xx и 5xx, потому что ответ с ошибкой это как раз тот случай, когда пользователю нужен id, чтобы указать его в запросе в поддержку.
 
+X-Comfy-Router-Asset-Save-Status
+
+string
+
+Был ли запущен фоновый процесс сохранения выходов синхронного запуска.
+
 X-Comfy-Router-Dropped-Params
 
 string
 
-Одна строка в кодировке JSON, содержащая массив строк: декодируйте её парсером JSON, а не разбивайте по запятым, потому что по сети это одна строка, а не массив OpenAPI через запятую, и каждая запись это предложение со своими запятыми. Присутствует всегда, когда перевод сформировал тело запроса этого вызова и не смог точно выразить одно или несколько нативных полей на провайдере, который его обслуживал, с указанием каждого отброшенного поля и причины; независимо от того, запросил ли вызывающий этот перевод через `model_provider` (`strict_mode=false`, значение по умолчанию) или его выполнила автоматическая повторная попытка `fallback_provider`.
+Одна строка в кодировке JSON, содержащая массив строк: декодируйте её парсером JSON, а не разбивайте по запятым, потому что в передаваемых данных это одна строка, а не массив OpenAPI через запятую, и каждая запись представляет собой предложение со своими запятыми. Присутствует всякий раз, когда перевод сформировал тело запроса этого вызова и не смог точно выразить одно или несколько нативных полей у провайдера, который его обслуживал, с указанием каждого отброшенного поля и причины, когда вызывающая сторона запросила этот перевод с помощью `model_provider` (`strict_mode=false`, значение по умолчанию); автоматический повтор через `fallback_provider` выполняется только у провайдера, чей перевод ничего не отбрасывает, поэтому он никогда не добавляет запись.
 
 X-Comfy-Router-Fallback-Provider
 
 string
 
-Присутствует с именем провайдера только тогда, когда `fallback_provider` действительно повторил этот вызов у второго провайдера и эта повторная попытка завершилась успешно: провайдер, который в итоге обслужил вызов, а не тот, который был опробован и тоже завершился ошибкой.
+Присутствует с именем провайдера только тогда, когда `fallback_provider` действительно повторил этот вызов у второго провайдера и эта повторная попытка завершилась успешно (указывается провайдер, который в итоге обслужил вызов, а не тот, который был опробован и тоже завершился ошибкой), или когда собственный каскад провайдера на уровне прокси (цепочка Gemini `vertexai`) обслужил его с резервной ступени; в этом случае указывается имя этой ступени (например, `secondary-gcp`).
 
 X-Comfy-Router-Provider
 
 string
 
-Провайдер звена Router, обслужившего этот вызов, присутствует в каждом ответе об успешном запуске: провайдер, которого Comfy Router выбрал для обслуживания вызова, где не указан `model_provider` (собственный провайдер модели или другой, на который Comfy его направил), альтернативный провайдер, указанный в `model_provider`, или провайдер, к которому пришла повторная попытка `fallback_provider` (в этом случае его также называет `X-Comfy-Router-Fallback-Provider`). Это звено, на которое Router отправил вызов, и не обязательно поставщик, создавший выходные данные, поскольку каскад на уровне прокси внутри нативного звена (например, цепочка изображений Gemini `vertexai`) может передать вызов другому поставщику, которого не называет ни один заголовок.
+Провайдер звена Router, обслужившего этот вызов, присутствует в каждом ответе об успешном запуске: провайдер, которого Comfy Router выбрал для обслуживания вызова, где не указан `model_provider` (собственный провайдер модели или другой, на который Comfy его направил), альтернативный провайдер, указанный в `model_provider`, или провайдер, к которому пришла повторная попытка `fallback_provider` (его также называет `X-Comfy-Router-Fallback-Provider`, но только в этом случае). Этот провайдер является звеном, на которое Router отправил вызов, и не обязательно поставщиком, создавшим выходные данные, поскольку каскад на уровне прокси внутри нативного звена (например, цепочка изображений Gemini `vertexai`) может передать вызов другому поставщику, которого затем называет `X-Comfy-Router-Fallback-Provider`.
+
+X-Comfy-Router-Request-Id
+
+string
+
+Идентификатор, под которым отслеживается фоновое сохранение выходов синхронного запуска.
 
 X-Comfy-Upstream-Detail
 
@@ -1150,7 +1869,7 @@ integer
   * `pricing_as_of` обозначает момент, когда была получена тарифная карточка. Оценка `estimated`, взятая из опубликованного прайс-листа вендора, несёт дату, когда этот список был прочитан. Оценка `exact` или `estimated`, чьё тарифицируемое количество предсказано по опубликованному графику вендора, несёт дату чтения этого графика, если она старше карточки. Когда не читались ни карточка, ни график, это момент, когда была выдана оценка. Это не фиксация цены: списание выполняется по ставкам, действующим на момент тарификации.
   * `/estimate` оценивает плечо, указанное `model_provider`, или нативного провайдера. Он не принимает параметр `fallback_provider` или `strict_mode`. Синхронный запуск, повтор с резервным провайдером которого попадает на другого провайдера, тарифицируется по ставке этого провайдера, которую оценка не указала; `X-Comfy-Router-Fallback-Provider` в ответе запуска сообщает, что это произошло. У поставленной в очередь отправки нет резервного провайдера, поэтому её `estimate` оценивает то плечо, которое выполняется.
   * `/estimate` всегда указывает сумму списания платформы. Запуск с вашим собственным ключом провайдера не тарифицируется Comfy, но `/estimate` этого не определяет и всё равно возвращает значение; только отправка, поставленная в очередь, отвечает `reason: byok`.
-  * Доллары отображаются из неокруглённых центов с точностью до 8 знаков после запятой, а подлежащая списанию сумма `amount` меньше цента никогда не отображается как `0`. `credits` рассчитывается как `round(amount × 211, 2)`, та же конверсия, которую `X-Comfy-Credits-Used` применяет при списании, поэтому `credits` может округлиться до `0` при очень маленькой ненулевой цене; если это важно, рассчитывайте бюджет по `amount` или `amount_cents`, а не по `credits`. Этот заголовок остаётся фактическим значением после запуска; балансы находятся на платформе Comfy.
+  * Доллары отображаются из неокруглённых центов с точностью до 8 знаков после запятой, а подлежащая списанию сумма `amount` меньше цента никогда не отображается как `0`. `credits` рассчитывается как `round(amount × 211, 2)`, поэтому `credits` может округлиться до `0` при очень маленькой ненулевой цене, тогда как `X-Comfy-Credits-Used` сохраняет до 6 знаков после запятой для списания меньше 0.005 кредита и никогда не показывает списанный запуск как `0`; если это важно, рассчитывайте бюджет по `amount` или `amount_cents`, а не по `credits`. Этот заголовок остаётся фактическим значением после запуска; балансы находятся на платформе Comfy.
 
 
 
@@ -1163,7 +1882,9 @@ integer
 `bfl/*`| готовый ассет, а также ассет чернового кэша, если результат его содержит| 24 часа  
 `byteplus/*` видео-модели (`seedance`, `dreamina-seedance`)| готовое видео, а также изображение последнего кадра, если результат его содержит| 24 часа  
 `fal/h3-max`, `fal/h3-max-turbo`| готовое видео| 24 часа  
+`meta/muse-video-2.0`| готовое видео| 12 часов  
 `minimax/*`| готовое видео| 12 часов  
+`mio/*`| готовое видео| 24 часа  
 `xai/*`| каждое сгенерированное изображение и готовое видео| 24 часа  
   
 Эти сроки отсчитываются с момента подписания URL-адреса, а не с момента его открытия. У кэшированных или воспроизведённых URL-адресов может оставаться меньше времени; воспроизведение их не продлевает. Запись `Idempotency-Key` может существовать дольше, чем хранящиеся в ней URL-адреса, поэтому за час до истечения такого URL-адреса повторная попытка с тем же ключом получает ответ `409 invalid_input` вместо записанного ответа; ответ, который уже был настолько близок к истечению в момент выдачи, остаётся воспроизводимым в течение 5 минут. Скачивайте ассет сразу. Копируются только ассеты, указанные в каждой строке: изображения `byteplus/seedream-*` и `byteplus/seededit-*` не покрываются строкой про видео BytePlus, а модели `fal/fal-*` не покрываются строкой про fal. Копирование выполняет только нативный провайдер модели. Запуск, обслуженный альтернативным провайдером, возвращает собственные URL-адреса этого провайдера, которые подчиняются срокам истечения провайдера и не копируются. К таким запускам относятся: запуск с `model_provider`, указывающим на альтернативного провайдера; запуск без указания `model_provider`, который Comfy Router обслужил на другом провайдере (это сообщается в `X-Comfy-Router-Provider` на синхронном маршруте запуска); нативный запуск, повторная попытка с фолбэком которого попала на такого провайдера (раскрывается в `X-Comfy-Router-Fallback-Provider`). Значения `model_provider` `default`, `comfy` и `comfyui` не указывают альтернативного провайдера, поэтому такие запуски являются нативными и копируются, как описано выше, как и запуск с `model_provider`, повторная попытка с фолбэком которого вернулась к нативному провайдеру. **У Veo (`veo/*`) отдельный путь хранения.** В `response.videos[]` читайте тот элемент, который присутствует: `bytesBase64Encoded` содержит клип встроенно, а `gcsUri` содержит подписанную Comfy HTTPS-ссылку, когда окружение настроено на прямую запись провайдером в хранилище Comfy. Эта ссылка действительна 24 часа с момента ответа. В последнем случае ассет записывается напрямую, а не копируется, поэтому Veo отсутствует в таблице переразмещения. Другие модели возвращают ссылки на ассеты провайдера или встроенные байты. URL-адреса провайдера подчиняются срокам истечения провайдера, которые могут быть намного короче указанных выше сроков и не определяются контрактом Router. **Оригинальные URL-адреса BytePlus (Seedance 2.x, при включении).** Для рабочего пространства, в котором Comfy включил эту возможность на стороне сервера, результат Seedance 2.x также содержит собственные URL-адреса BytePlus в `content.upstream_video_url` и `content.upstream_last_frame_url` рядом со скопированными, а также `content.upstream_expires_at`. Ни параметра запроса, ни рабочего пространства, включённого по умолчанию, нет. Эти URL-адреса истекают через 24 часа после генерации и отсутствуют, как только BytePlus их очистит; в Seedance 2.5 BytePlus ограничивает каждый из них 100 загрузками, и собственная копия Router использует одну из них. Каждый из них является bearer-учётными данными для своего объекта: любой, у кого он есть, может скачать ассет до истечения срока. **Рабочие пространства с нулевым хранением данных.** Для рабочего пространства, которое Comfy настроил на нулевое хранение данных, результаты BytePlus не копируются в хранилище Comfy: строка про видео `byteplus/*` выше не применяется, а `content.video_url` и `content.last_frame_url` являются собственными URL-адресами провайдера BytePlus, возвращёнными в том виде, в каком их отправил BytePlus. Они действительны 24 часа, а в Seedance 2.5 BytePlus ограничивает каждый из них 100 загрузками, поэтому скачивайте ассет сразу. Такой результат не воспроизводится из его записи `Idempotency-Key`. Копирование выполняется по мере возможности для каждого ассета. Если копирование одного из них не удалось, эта запись сохраняет ссылку на провайдера; ответ может содержать как URL-адреса Comfy, так и URL-адреса провайдера, без явного поля статуса копирования для каждого ассета. Генерация при этом завершается успешно и тарифицируется. Не выводите срок жизни всех URL-адресов из одного успешно переразмещённого ассета. От того, размещён ли результат в Comfy, также зависит, можно ли позже воспроизвести завершённый вызов из его записи `Idempotency-Key`; параметр `Idempotency-Key` выше описывает, что возвращается при повторной попытке, когда это невозможно.
@@ -1174,15 +1895,197 @@ integer
 
 ## Схема
 
-### RouterBilledWorkspace
+### KlingV2CreateTaskResponse
 
-Кошелёк, с которого был бы списан платёж при отказе в вызове, в `RouterErrorResponse.billed_workspace`. Отвечает на вопрос «какой кошелёк пуст?»: это не обязательно то рабочее пространство, которое сейчас выбрано в интерфейсе вызывающей стороны, а личные учётные данные участника команды указывают здесь на его личный кошелёк, даже если открыта команда с балансом. Присутствует только вместе с `denied_reason`. **Поля**
+Ответ, возвращаемый при создании задачи Kling 3.0 Turbo. **Поля**
+
+code
+
+integer
+
+Код ошибки. 0 означает успех.
+
+message
+
+string
+
+Сообщение об ошибке.
+
+request_id
+
+string
+
+ID запроса, сгенерированный системой.
+
+data
+
+object
+
+### KlingV2Output
+
+Сгенерированный результат. Набор присутствующих полей зависит от `type` (video, image, audio, voice или element). **Поля**
+
+type
+
+string
+
+Тип содержимого результата. Одно из значений: “video”, “image”, “audio”, “voice” или “element”.
 
 id
 
 string
 
-Идентификатор рабочего пространства Cloud. Отсутствует в классическом варианте.
+Идентификатор результата, сгенерированный системой.
+
+url
+
+string
+
+URL сгенерированного результата (защита от горячих ссылок). Очищается через 30 дней.
+
+watermark_url
+
+string
+
+URL результата с водяным знаком (защита от горячих ссылок).
+
+duration
+
+string
+
+Длительность сгенерированного видео в секундах.
+
+group_id
+
+string
+
+Маркер группировки, присутствует только для сгруппированных изображений.
+
+mp3_url
+
+string
+
+URL MP3 сгенерированного аудио (защита от горячих ссылок).
+
+wav_url
+
+string
+
+URL WAV сгенерированного аудио (защита от горячих ссылок).
+
+mp3_duration
+
+string
+
+Длительность сгенерированного аудио MP3 в секундах.
+
+wav_duration
+
+string
+
+Длительность сгенерированного аудио WAV в секундах.
+
+name
+
+string
+
+Название сгенерированного материала.
+
+owned_by
+
+string
+
+Источник материала. “kling” обозначает официальную библиотеку; числа являются идентификаторами создателей.
+
+status
+
+string
+
+Статус материала. Одно из значений: “succeeded” или “deleted”.
+
+### KlingV2QueryTaskResponse
+
+Ответ, возвращаемый при запросе задач Kling v2 по ID. **Поля**
+
+code
+
+integer
+
+Код ошибки. 0 означает успех.
+
+message
+
+string
+
+Сообщение об ошибке.
+
+request_id
+
+string
+
+ID запроса, сгенерированный системой.
+
+data
+
+array of object
+
+Задачи, соответствующие запросу.
+
+### KlingV2Task
+
+Отдельная запись задачи Kling v2. **Поля**
+
+id
+
+string
+
+ID задачи.
+
+status
+
+string
+
+Статус задачи. Одно из значений: «submitted», «processing», «succeeded» или «failed».
+
+message
+
+string
+
+Информация о статусе задачи; при ошибке отображает причину сбоя.
+
+create_time
+
+integer
+
+Время создания задачи. Unix-временная метка в миллисекундах.int64
+
+update_time
+
+integer
+
+Время обновления задачи. Unix-временная метка в миллисекундах.int64
+
+external_id
+
+string
+
+Пользовательский ID задачи, если он указан.
+
+outputs
+
+array of object
+
+Сгенерированные выходы задачи.
+
+billing
+
+array of object
+
+Детали выставления счетов для задачи.
+
+### KlingV4Content
+
+Один элемент массива `contents` Kling 4.0. Набор полей зависит от `type`: элемент «prompt» содержит `text`; элемент кадра, «refer_image», «feature_video» или «base_video» содержит `url`; элемент «element» содержит `element_id`, а элемент «voice» содержит `voice_id`, и у каждого есть собственный `id`, чтобы промпт мог на него ссылаться. **Поля**
 
 type
 
@@ -1190,21 +2093,287 @@ string
 
 обязательно
 
-`personal` или `team`. Строка открытого типа: любое другое значение трактуйте как личное.
+Тип входных данных. Режим «изображение в видео» принимает только «prompt», «first_frame», «middle_frame» и «last_frame» и отклоняет любой другой тип. Omni-видео также принимает «refer_image», «feature_video» (референсное видео), «base_video» (видео для редактирования, не более одного), «element» (субъект, задаваемый через `element_id`) и «voice» (голос, задаваемый через `voice_id`). Kling 4.0 Flash как на своих маршрутах /proxy для изображения в видео и omni-видео, так и под идентификатором Comfy Router kling/kling-4.0-flash принимает более узкий набор, чем Kling 4.0: «prompt» и «first_frame» для изображения в видео, а для omni-видео «prompt», «first_frame», «refer_image», «feature_video», «base_video» и «element», без «voice».
+
+text
+
+string
+
+Текстовый промпт, когда `type` равен «prompt». До 26,000 английских символов или 11,000 символов не на английском языке; comfy-api обеспечивает диапазон от 1 до 26,000 символов, а сам Kling отклоняет более длинный текст не на английском языке. Чтобы сослаться на другой элемент, напишите @, а затем `id` этого элемента: например, при элементе element с `id` «hero» и элементе voice с `id` «narrator» напишите «@hero walks into the room and @narrator says hello».
+
+url
+
+string
+
+URL изображения или видео, когда `type` является кадром, «refer_image», «feature_video» или «base_video». Изображения также могут быть в формате Base64. Изображения: .jpg, .jpeg или .png размером до 30MB, не менее 300px по каждой стороне, с соотношением сторон от 2:5 до 5:2. Видео: .mp4 или .mov размером до 300MB длительностью от 3 до 30 секунд.
+
+id
+
+string
+
+Идентификатор ссылки для этого входа, выбираемый вызывающей стороной, который промпт использует как @id. Должен быть уникальным в пределах задачи. Обязателен для «element» и «voice».
+
+element_id
+
+string
+
+Идентификатор элемента Kling, когда `type` равен «element». Элемент представляет собой субъект (персонаж или объект), который уже существует в Kling; этот элемент его называет и не загружает. Kling привязывает идентификаторы элементов к аккаунту Kling, создавшему их, поэтому идентификатор, созданный в другом аккаунте Kling, не разрешается. До 7 элементов на запрос omni-видео. Видео-элемент персонажа тарифицируется по ставке за видео-вход; при оценке используется сохранённый reference_type собственного элемента вызывающей стороны, чтобы различать эти два случая, поэтому тело запроса, указывающее любой другой `id`, не получает оценки. Kling 4.0 Flash (его маршруты /proxy и идентификатор Router kling/kling-4.0-flash) не разрешает элементы для оценки, поэтому тело запроса Flash, указывающее любой элемент, не получает оценки.
+
+voice_id
+
+string
+
+Идентификатор голоса Kling, когда `type` равен «voice»: предустановленный голос Kling или пользовательский голос. Kling привязывает идентификаторы пользовательских голосов к аккаунту Kling, создавшему их. До 3 голосов на запрос omni-видео. Kling 4.0 Flash (его маршруты /proxy и идентификатор Router kling/kling-4.0-flash) не принимает элементы типа «voice».
+
+### KlingV4FlashImage2VideoRequest
+
+Тело запроса для генерации изображение в видео в Kling 4.0 Flash по изображению первого кадра. Соотношение сторон берётся из изображения. `settings.duration` и `settings.resolution` обязательны, чтобы запрос никогда не откатывался к собственным значениям Kling по умолчанию. **Поля**
+
+contents
+
+array of object
+
+обязательно
+
+Промпт и одно изображение первого кадра. Тип каждого элемента: “prompt” или “first_frame”.
+
+settings
+
+object
+
+обязательно
+
+Настройки вывода, такие как разрешение и длительность.
+
+options
+
+object
+
+Общие настройки, такие как параметры водяного знака. `callback_url` и `external_task_id` не поддерживаются: оба удаляются, на верхнем уровне и внутри `options`, до того как запрос дойдёт до Kling. Опрашивайте статус по id задачи из ответа на отправку. Явное значение null для `options` считается отсутствующим.
+
+### KlingV4FlashOmniVideoRequest
+
+Тело запроса для генерации видео Kling 4.0 Flash omni. Всего до 15 входов, при этом не более 10 изображений, 5 видео (не более 1 “base_video”) и 7 элементов. Запрос с “feature_video”, “base_video” или видеоэлементом персонажа тарифицируется по ставке видео-входа. `settings.resolution` обязателен, как и `settings.duration`, если только `contents` не содержит “base_video”, поэтому запрос никогда не откатывается к собственным значениям по умолчанию Kling. **Поля**
+
+contents
+
+array of object
+
+обязательно
+
+Промпт и входы-ссылки, всего до 15. Тип каждого элемента: один из “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” или “element”.
+
+settings
+
+object
+
+обязательно
+
+Конфигурация выходных данных, например разрешение, соотношение сторон и длительность.
+
+options
+
+object
+
+Общая конфигурация, например параметры водяного знака. `callback_url` и `external_task_id` не поддерживаются: оба удаляются на верхнем уровне и внутри `options`, до того как запрос достигнет Kling. Опрашивайте по id задачи из ответа на отправку. Явное значение null в `options` считается отсутствующим.
+
+### KlingV4FlashText2VideoRequest
+
+Тело запроса для генерации Kling 4.0 Flash по схеме текст в видео. `settings.duration` и `settings.resolution` обязательны, чтобы запрос никогда не откатывался к собственным значениям по умолчанию Kling. Kling 4.0 Flash выдаёт видео только в 720p длительностью от 3 до 20 секунд. **Поля**
+
+prompt
+
+string
+
+обязательно
+
+Промпт, который может содержать позитивные и негативные описания. До 26,000 символов на английском языке или 11,000 символов на других языках; comfy-api допускает от 1 до 26,000 символов, а сам Kling отклоняет более длинный текст не на английском языке.1–26000 символов
+
+settings
+
+object
+
+обязательно
+
+Конфигурация выходных данных, такая как разрешение, соотношение сторон и длительность.
+
+options
+
+object
+
+Общая конфигурация, например параметры водяного знака. `callback_url` и `external_task_id` не поддерживаются: оба удаляются на верхнем уровне и внутри `options`, прежде чем запрос достигнет Kling. Опрашивайте задачу по её id из ответа на отправку. Явное значение null в `options` рассматривается как отсутствующее.
+
+### KlingV4Image2VideoRequest
+
+Тело запроса для генерации «изображение в видео» Kling 4.0 на основе изображений первого, среднего и последнего кадров. Соотношение сторон определяется изображениями. Промпт указывается элементом `contents` с типом “prompt”; `prompt` верхнего уровня отклоняется, а не игнорируется. `settings.duration` и `settings.resolution` обязательны, чтобы запрос никогда не откатывался к собственным значениям по умолчанию Kling, которые являются самой дорогой конфигурацией. **Поля**
+
+contents
+
+array of object
+
+обязательно
+
+Промпт и до 10 изображений кадров. Тип каждого элемента: “prompt”, “first_frame”, “middle_frame” или “last_frame”.
+
+settings
+
+object
+
+обязательно
+
+Конфигурация выходных данных, например разрешение и длительность.
+
+options
+
+object
+
+Общая конфигурация, например параметры водяного знака. `callback_url` и `external_task_id` не поддерживаются: оба удаляются как на верхнем уровне, так и внутри `options`, прежде чем запрос достигнет Kling. Опрашивайте статус по идентификатору задачи из ответа на отправку. Явно указанное значение null в `options` считается отсутствующим.
+
+### KlingV4OmniVideoRequest
+
+Тело запроса для генерации видео Kling 4.0 omni. Промпт передаётся элементом `contents` с типом “prompt”; `prompt` верхнего уровня отклоняется, а не игнорируется. Всего до 15 входов, при этом не более 10 изображений, 5 видео, 7 элементов и 3 голосов. Запрос с “feature_video”, “base_video” или видеоэлементом персонажа тарифицируется по ставке для видео на входе. `settings.resolution` обязателен, как и `settings.duration`, если только `contents` не содержит “base_video”, чтобы запрос никогда не откатывался к собственным значениям по умолчанию Kling, которые являются самой дорогой конфигурацией. **Поля**
+
+contents
+
+array of object
+
+обязательно
+
+Промпт и референсные входы, всего до 15.
+
+settings
+
+object
+
+обязательно
+
+Конфигурация выходных данных, например разрешение, соотношение сторон и длительность.
+
+options
+
+object
+
+Общие настройки, например параметры водяного знака. `callback_url` и `external_task_id` не поддерживаются: оба удаляются, на верхнем уровне и внутри `options`, прежде чем запрос дойдёт до Kling. Отслеживайте выполнение по идентификатору задачи из ответа на отправку. Явно указанное значение null в `options` считается отсутствующим.
+
+### KlingV4Text2VideoOptions
+
+Общие настройки, например параметры водяного знака. `callback_url` и `external_task_id` не поддерживаются. `/v2/models` отклоняет запрос, в котором любой из них задан внутри `options`; `/v2/native` и `/proxy` удаляют оба до того, как запрос достигнет Kling. **Поля**
+
+watermark_info
+
+object
+
+Генерировать ли результаты с водяным знаком одновременно. Пользовательские водяные знаки не поддерживаются. Явно заданный null считается отсутствующим, как и в проверке Kling 4.0 для /proxy и в самом Kling.
+
+### KlingV4Text2VideoRequest
+
+Тело запроса для генерации текста в видео с помощью Kling 4.0. `settings.duration` и `settings.resolution` обязательны, чтобы запрос никогда не откатывался к собственным значениям Kling по умолчанию, которые являются самой дорогой конфигурацией. **Поля**
+
+prompt
+
+string
+
+обязательно
+
+Промпт, который может содержать позитивные и негативные описания. До 26 000 английских символов или 11 000 неанглийских символов; comfy-api допускает от 1 до 26 000 символов, а сам Kling отклоняет более длинный неанглийский текст.1–26000 символов
+
+settings
+
+object
+
+обязательно
+
+Настройки вывода, такие как разрешение, соотношение сторон и длительность.
+
+options
+
+object
+
+Общие настройки, например параметры водяного знака. `callback_url` и `external_task_id` не поддерживаются: оба удаляются, на верхнем уровне и внутри `options`, до того как запрос достигнет Kling. Отслеживайте выполнение по идентификатору задачи из ответа на отправку. Явно заданное значение null для `options` рассматривается как отсутствующее, как и в проверке /proxy для Kling 4.0 и в самом Kling.
+
+### RouterAsset
+
+Один сохранённый вывод, именованный по id ассета, под которым он был импортирован, в `RouterQueueStatusFields.assets`. Удобная обёртка над `asset_outputs`, содержащая по одной записи для каждого вывода, у которого `RouterAssetOutput.status` равен `saved`, в том же порядке. **Поля**
+
+asset_id
+
+string
+
+обязательно
+
+Идентификатор ассета в библиотеке ассетов Cloud.
+
+### RouterAssetOutput
+
+Собственный результат сохранения одного сгенерированного выхода, в `RouterQueueStatusFields.asset_outputs`. Создаётся только Router: `reason` никогда не содержит текст партнёра, содержимое выхода или URL. **Поля**
+
+output_index
+
+integer
+
+обязательно
+
+Положение выхода в собственном документе вывода запроса; тот же индекс, по которому этот выход адресуется в остальной части этого документа.
+
+status
+
+RouterAssetOutputStatus
+
+обязательно
+
+Был ли сохранён один сгенерированный выход, в `RouterAssetOutput.status`. Всегда окончательный ответ именно для этого одного выхода: никогда `pending` или `saving`, которые описывают сохранение целиком (`RouterAssetSaveStatus`), а не результат отдельного выхода.Тип: `RouterAssetOutputStatus`
+
+asset_id
+
+string
+
+Идентификатор ассета, под которым этот выход был сохранён, в библиотеке ассетов Cloud. Присутствует только когда `status` равен `saved`.
+
+reason
+
+string
+
+Причина, указанная Router, по которой этот выход не был сохранён. Присутствует только когда `status` не равен `saved`.
+
+### RouterAssetOutputStatus
+
+Был ли сохранён один сгенерированный вывод, на `RouterAssetOutput.status`. Всегда окончательный ответ для одного вывода: никогда `pending` или `saving`, которые описывают сохранение в целом (`RouterAssetSaveStatus`), а не результат отдельного вывода. Тип: `string`
+
+### RouterAssetSaveStatus
+
+Показывает, на каком этапе находится сохранение сгенерированного выхода запроса `persist_outputs`, в поле `RouterQueueStatusFields.asset_save_status`. `pending` \- запрос принят, сохранение ещё не началось. `saving` \- сохранение началось, но не завершено. `saved` \- все выходы сохранены. `failed` \- ни один выход не сохранён. `partial` \- часть выходов сохранена, а часть нет; какие именно и почему, см. в `asset_outputs`. `not_applicable` \- сохранять было нечего: запуск завершился ошибкой или был отменён, в рабочем пространстве действует нулевое хранение данных, или, в записи `GET /v2/models/requests`, запрос был отправлен без `persist_outputs: true`. Сохранение со статусом `failed` или `partial` никогда не изменяет собственные `status` или `error_type` запроса, списание средств или сохранённый результат: запрос, который успешно сгенерировал результат, остаётся `COMPLETED` без `error_type`, независимо от того, чем закончилось сохранение. Тип: `string`
+
+### RouterBilledWorkspace
+
+Кошелёк, с которого был бы списан платёж за отклонённый вызов; поле `RouterErrorResponse.billed_workspace`. Отвечает на вопрос «какой кошелёк пуст?»: это не обязательно рабочее пространство, выбранное в данный момент в интерфейсе вызывающей стороны, а личные учётные данные участника команды указывают здесь его личный кошелёк, даже если открыта команда с положительным балансом. Присутствует только вместе с `denied_reason`. **Поля**
+
+id
+
+string
+
+Идентификатор рабочего пространства Cloud. Отсутствует в классическом режиме.
+
+type
+
+string
+
+обязательно
+
+`personal` или `team`. Открытая строка: любое другое значение следует считать личным.
 
 rail
 
 string
 
-`legacy`, если вызов выставляется клиенту Metronome, существовавшему до появления рабочих пространств, а не рабочему пространству Cloud; у такого клиента нет идентификатора рабочего пространства. Отсутствует для рабочего пространства Cloud.
+`legacy`, если вызов выставляет счёт классическому клиенту Metronome, существовавшему до появления рабочих пространств, а не рабочему пространству Cloud; у такого клиента нет идентификатора рабочего пространства. Отсутствует для рабочего пространства Cloud.
 
 ### RouterChargesOnPolicyRejection
 
-Указывает, взимается ли плата за отказ по политике содержимого для этой модели. Неизвестное значение считайте потенциально оплачиваемым. Тип: `string`
+Взимается ли плата за отказ по политике содержимого для этой модели. Неизвестное значение считайте потенциально оплачиваемым. Тип: `string`
 
 ### RouterCostEstimate
 
-Предварительная оценка того, во сколько обойдётся этот вызов, в долларах США, рассчитанная до отправки по стандартному прайс-листу Comfy, или, для модели, оплачиваемой по стоимости, которую сообщает её поставщик, по опубликованному прайс-листу поставщика. В этом случае с ценой от поставщика `source: exact` возвращается только для небольшого набора моделей, подключённых к этой опции, и только когда опубликованный прайс-лист полностью определяет величину (каждое поле, влияющее на цену, было указано или оставлено со значением по умолчанию, которое не может её изменить); любая другая цена от поставщика помечается как `estimated`, включая некоторые случаи, которые список мог бы полностью определить. В любом случае с запуска всё равно списывается сумма, которую сообщает поставщик после его завершения, а не указанная в котировке величина дословно. Оценка не отражает договорные или индивидуальные тарифы: рабочему пространству с согласованными ценами выставляется прайсовая цена, а списывается его договорной тариф, и тогда `source: exact` означает точность по прайс-листу, а не фактическое списание этого рабочего пространства. Это не итоговое списание: вы платите то, что зафиксировано в записях об использовании и выставлении счетов вашего рабочего пространства. `X-Comfy-Credits-Used`, возвращаемый после запуска, это округлённая величина, рассчитанная постфактум, а не квитанция. `source` показывает, насколько можно доверять числу: `exact` содержит `amount`; `free` содержит `amount` “0” (тарифная карточка оценивает этот запрос в ноль); `estimated` содержит `min_amount` и `max_amount` и не содержит `amount`; `unknown` не содержит ни того, ни другого, но содержит `reason`. Никогда не считайте отсутствующий `amount` признаком бесплатности. Это не фиксация цены: см. `pricing_as_of`. **Поля**
+Предварительная оценка стоимости этого вызова в долларах США, рассчитанная до отправки по стандартному прайс-листу Comfy или, для модели, тарифицируемой по стоимости, которую сообщает её провайдер, по опубликованному прайс-листу провайдера. В этом случае, когда стоимость сообщает провайдер, `source: exact` возвращается только для небольшого набора моделей, участвующих по согласию, и только когда опубликованный прайс-лист полностью определяет сумму (все поля, влияющие на цену, были указаны или оставлены со значением по умолчанию, которое не может её изменить); все остальные оценки по данным провайдера имеют значение `estimated`, включая некоторые из тех, которые прайс-лист полностью определял бы. В любом случае за запуск всё равно списывается сумма, которую провайдер сообщает после его завершения, а не указанная в оценке цифра в точности. Оценка не отражает договорные или индивидуальные ставки: для рабочего пространства с согласованными ценами в оценке указывается цена из прайс-листа, а списывается сумма по его договорной ставке, поэтому `source: exact` означает точность по прайс-листу, а не точную сумму списания для этого рабочего пространства. Это не окончательная сумма списания: вы платите ту сумму, которая зафиксирована в записях об использовании и выставлении счетов вашего рабочего пространства. `X-Comfy-Credits-Used`, возвращаемый после запуска, это округлённая сумма, рассчитанная постфактум, а не чек. `source` показывает, насколько можно доверять числу: `exact` содержит `amount`; `free` содержит `amount` “0” (карточка тарифов оценивает этот запрос в ноль); `estimated` содержит `min_amount` и `max_amount`, но не содержит `amount`; `unknown` не содержит ни того, ни другого, но содержит `reason`. Никогда не считайте отсутствие `amount` признаком бесплатности. Это не фиксация цены: см. `pricing_as_of`. **Поля**
 
 source
 
@@ -1212,7 +2381,7 @@ string
 
 обязательно
 
-`exact` | `estimated` | `free` | `unknown`; любое другое значение считайте `unknown`. `exact` и `estimated` оба обозначают оценку; ни то, ни другое не является итоговым списанием. `free` означает, что тарифная карточка оценивает этот запрос в ноль, поэтому `amount` равно “0”. `unknown` не содержит числовой величины.
+`exact` | `estimated` | `free` | `unknown`; любое другое значение считайте как `unknown`. `exact` и `estimated` оба обозначают оценку; ни одно из них не является окончательной суммой списания. `free` означает, что карточка тарифов оценивает этот запрос в ноль, поэтому `amount` равен “0”. `unknown` не содержит числового значения.
 
 currency
 
@@ -1226,25 +2395,25 @@ amount
 
 string
 
-Оценочная стоимость в долларах в виде десятичной строки, например “0.04”, с точностью до 8 знаков после запятой и без экспоненты. Списываемая цена меньше цента никогда не отображается как “0”; только у котировки `free` значение равно “0”. Присутствует, только когда `source` имеет значение `exact` или `free`. Это не итоговое списание: итоговым является списание, зафиксированное в записях вашего рабочего пространства.
+Оценочная стоимость в долларах в виде десятичной строки, например “0.04”, с точностью до 8 знаков после запятой и без экспоненты. Тарифицируемая цена меньше цента никогда не отображается как “0”; только оценка `free` содержит “0”. Присутствует только когда `source` имеет значение `exact` или `free`. Это не окончательная сумма списания: окончательной является сумма, зафиксированная в записях об использовании и выставлении счетов вашего рабочего пространства.
 
 min_amount
 
 string
 
-Нижняя граница оценки в долларах в виде десятичной строки. Это оценка, а не гарантированный минимум: с вызова может быть списано меньше, например когда провайдер вернул меньше, чем запрашивалось (например, ни одного изображения), когда оценка является типичной ценой, полученной из прошлых вызовов, или когда цена не растёт монотонно с запрошенным объёмом. Присутствует, только когда `source` имеет значение `estimated`.
+Нижняя граница оценки в долларах в виде десятичной строки. Это оценка, а не гарантированный минимум: за вызов может быть списано меньше, например если провайдер вернул меньше, чем запрашивалось (например, ни одного изображения), если оценка представляет собой типичную цену, полученную по прошлым вызовам, или если цена растёт неравномерно с запрошенным объёмом. Присутствует только когда `source` имеет значение `estimated`.
 
 max_amount
 
 string
 
-Верхняя граница оценки в долларах в виде десятичной строки. Это оценка, а не гарантированный потолок: с вызова может быть списано больше, например когда провайдер вернул больше, чем запрашивалось (например, больше изображений, чем было запрошено), когда оценка получена из прошлых вызовов, или когда цена не растёт монотонно с запрошенным объёмом. Присутствует, только когда `source` имеет значение `estimated`.
+Верхняя граница оценки в долларах в виде десятичной строки. Это оценка, а не гарантированный максимум: за вызов может быть списано больше, например если провайдер вернул больше, чем запрашивалось (например, больше изображений, чем запрошено), если оценка получена по прошлым вызовам или если цена растёт неравномерно с запрошенным объёмом. Присутствует только когда `source` имеет значение `estimated`.
 
 amount_cents
 
 number
 
-Та же величина в центах США, без округления, для арифметических операций. Присутствует вместе с `amount`.double
+Та же сумма в центах США, без округления, для арифметических расчётов. Присутствует вместе с `amount`.double
 
 min_amount_cents
 
@@ -1262,7 +2431,7 @@ credits
 
 number
 
-`amount` в кредитах Comfy по платформенному курсу ($1 = 211 кредитов), округлённое до 2 знаков: именно эту величину ожидается увидеть в `X-Comfy-Credits-Used` для котировки `exact`. Этот заголовок является округлённой величиной, рассчитанной постфактум, а не квитанцией; окончательным является списание, зафиксированное в записях об использовании и выставлении счетов вашего рабочего пространства.double
+`amount` в кредитах Comfy по платформенному курсу ($1 = 211 кредитов), округлённое до 2 знаков после запятой: это то значение, которое, как ожидается, будет в заголовке `X-Comfy-Credits-Used` для оценки `exact` размером не менее 0.005 кредита (ниже этого заголовок сохраняет до 6 знаков после запятой, поэтому он может содержать ненулевое значение там, где здесь указано `0`). Этот заголовок является округлённой суммой, рассчитанной постфактум, а не чеком; окончательной является сумма списания, зафиксированная в записях об использовании и выставлении счетов вашего рабочего пространства.double
 
 provider
 
@@ -1270,7 +2439,7 @@ string
 
 обязательно
 
-Провайдерская часть, к которой относится эта котировка. При постановке в очередь это та часть, которая будет выполнена. Если вызывающая сторона не указала `model_provider`, Comfy Router выбирает обслуживающего провайдера, и это значение может быть `comfy`, что означает, что Comfy Router выбрал эту часть, а не конкретное имя провайдера.
+Провайдерский маршрут, для которого сделана эта оценка. При отправке в очередь это тот маршрут, который будет выполнен. Если вызывающая сторона не указала `model_provider`, Comfy Router выбирает провайдера для обслуживания, и это значение может быть `comfy` (означает, что Comfy Router выбрал маршрут), а не конкретным именем провайдера.
 
 model
 
@@ -1278,7 +2447,7 @@ RouterModelId
 
 обязательно
 
-Канонический ID модели Comfy Router, `{provider}/{model}`, ровно то значение, которое адресует модель в `POST /v2/models/{provider}/{model}`, поэтому вызывающая сторона может подставить его в этот путь, не выводя его заново из чего-либо. Его `pattern` это `RouterProviderSegment` и `RouterModelSegment`, соединённые одним `/`, а `maxLength` равна их сумме плюс этот разделитель.Тип: `RouterModelId` — ID модели, например `anthropic/claude-opus-4-6`, до 193 символов
+Канонический ID модели Comfy Router, `{provider}/{model}`: ровно то значение, которое адресует модель в `POST /v2/models/{provider}/{model}`, поэтому вызывающая сторона может подставить его в этот путь, не выводя заново из чего-либо ещё. Его `pattern` это `RouterProviderSegment` и `RouterModelSegment`, соединённые одним `/`, а `maxLength` равен их сумме плюс этот разделитель.Тип: `RouterModelId` — ID модели, например `anthropic/claude-opus-4-6`, до 193 символов
 
 pricing_as_of
 
@@ -1286,17 +2455,23 @@ string
 
 обязательно
 
-Момент, когда была получена тарифная карточка, по которой рассчитана эта котировка. Оценка не является фиксацией цены: с запуска списывается по тарифам, действующим в момент расчёта, а не в этот момент. Котировка `estimated`, взятая из опубликованного прайс-листа поставщика (модель, оплачиваемая по стоимости, которую сообщает поставщик), вместо этого содержит дату, когда этот список был прочитан. Котировка, у которой оплачиваемый объём предсказан по опубликованному графику поставщика, а затем оценён по тарифной карточке, содержит более раннюю из двух дат: дату чтения этого графика и время получения карточки, одинаково для ответа `exact` и для `estimated` (модель, оплачиваемая по кредитам, которые сообщает поставщик, относится к случаю `estimated`). Если тарифная карточка не читалась (`reason: pricing_unavailable`, `byok` или вызов `not_quotable`, который нельзя оценить ни по одной карточке), здесь указывается момент, когда был дан ответ на котировку.date-time
+Когда была получена карточка тарифов, по которой рассчитана эта оценка. Оценка не фиксирует цену: за запуск списывается по ставкам, действующим на момент тарификации, а не на этот момент. Оценка `estimated`, взятая из опубликованного прайс-листа провайдера (модель, тарифицируемая по стоимости, которую сообщает провайдер), вместо этого содержит дату, когда этот прайс-лист был прочитан. Оценка, у которой тарифицируемое количество предсказано по опубликованному графику провайдера, а затем цена рассчитана по карточке тарифов, содержит более раннюю из двух дат: дату чтения этого графика и время получения карточки, причём одинаково для ответа `exact` и для `estimated` (модель, тарифицируемая по кредитам, которые сообщает провайдер, относится к случаю `estimated`). Если карточка тарифов не читалась (`reason: pricing_unavailable`, `byok` или вызов `not_quotable`, который нельзя оценить ни по одной карточке), это момент, когда был получен ответ с оценкой.date-time
 
 reason
 
 string
 
-Присутствует, только если `source` имеет значение `unknown`: `not_quotable` (Router не может оценить стоимость этого вызова до его запуска: его цена зависит от того, что сообщит провайдер, или тело запроса не ограничивает оплачиваемый объём), `unpriced_model` (карточка тарифов не содержит цены для этого запроса), `byok` (только при отправке в очереди: запуск использует ваш собственный ключ провайдера, поэтому Comfy не выставляет за него счёт) или `pricing_unavailable` (только при отправке в очереди: карточку тарифов не удалось прочитать при приёме запроса; это временное явление, и запуск по-прежнему оплачивается как обычно). Любое другое значение следует интерпретировать как `not_quotable`.
+Присутствует, только когда `source` равно `unknown`: `not_quotable` (Router не может рассчитать цену этого вызова до его выполнения: цена зависит от того, что сообщит провайдер, или тело запроса не ограничивает оплачиваемое количество), `unpriced_model` (карточка тарифов не оценивает этот запрос), `byok` (только для отправки в очередь: запуск использует ваш собственный ключ провайдера, поэтому Comfy ничего за него не списывает) или `pricing_unavailable` (только для отправки в очередь: карточку тарифов не удалось прочитать при приёме запроса; это временное состояние, и за запуск всё равно списывается плата как обычно). Любое другое значение следует читать как `not_quotable`.
+
+warnings
+
+array of RouterWarning
+
+Неблокирующие примечания о том, как объединяются входы этого запроса. Отсутствует, если их нет или проверка отключена. Задаётся только в собственном ответе маршрута оценки; при отправке в очередь они возвращаются рядом с `estimate`.Тип: массив `RouterWarning`
 
 ### RouterErrorResponse
 
-Тело ошибки при сбоях аутентификации, доступа, поиска модели, квоты и транспорта провайдера. **Поля**
+Тело ошибки для сбоев аутентификации, доступа, поиска модели, квоты и транспорта провайдера. **Поля**
 
 detail
 
@@ -1304,7 +2479,7 @@ string
 
 обязательно
 
-Понятное человеку описание сбоя, которое безопасно показывать конечному пользователю. Не предназначено для машинного разбора: вместо этого ветвитесь по `error_type`. Для `model_not_found` на выведенной из эксплуатации модели `detail` содержит `<id> was retired on <YYYY-MM-DD>; use <successor>`, когда преемник записан и виден вызывающей стороне, или просто `<id> was retired on <YYYY-MM-DD>`, когда он не виден, вместо обычного списка предложений. Названный здесь преемник всегда является действующим ID каталога, на который можно перенаправить вызов. Модель, дата вывода которой ещё в будущем, не считается выведенной: она остаётся в списке `GET /v2/models` и остаётся работоспособной до этой даты. Как и остальная часть `detail`, эта формулировка о выводе предназначена для отображения и не даёт гарантий совместимости. Два документированных исключения из правила о машинном разборе: на `POST /v2/models/{provider}/{model}` ответ `409` возвращается для трёх несвязанных условий, которые попадают в одну категорию `invalid_input`, и только `detail` их различает: если `detail` начинается с «this request’s `image` selects the edit operation», это отказ multipart `model_provider`, а если `detail` начинается с «this request resolved a BYOK credential», это отказ BYOK `model_provider`; ни один из них не снимается новым `Idempotency-Key`. Любой другой `invalid_input` `409` на этом маршруте это конфликт ключей. Оба префикса являются стабильными условиями контракта, и по ним можно сопоставлять. Больше нигде ветвление по `detail` не даёт гарантии совместимости.
+Удобочитаемое описание сбоя, которое можно безопасно показать конечному пользователю. Оно не предназначено для машинного разбора: вместо этого ориентируйтесь на `error_type`. Для `model_not_found` у выведенной из эксплуатации модели `detail` содержит `<id> was retired on <YYYY-MM-DD>; use <successor>`, когда преемник записан и виден вызывающей стороне, или только `<id> was retired on <YYYY-MM-DD>`, когда он не виден, вместо обычного списка рекомендаций. Указанный здесь преемник всегда является действующим идентификатором каталога, на который можно перенаправить вызов. Модель, дата окончания поддержки которой ещё не наступила, не считается выведенной из эксплуатации: она остаётся в списке `GET /v2/models` и доступна для запуска до этой даты. Как и остальная часть `detail`, эта формулировка о выводе из эксплуатации предназначена для отображения и не даёт гарантий совместимости. Два документированных исключения из правила о недопустимости машинного разбора: на `POST /v2/models/{provider}/{model}` ответ `409` возвращается для трёх несвязанных условий, которые относятся к одной категории `invalid_input`, и только `detail` различает их. `detail`, начинающийся с “this request’s `image` selects the edit operation”, означает отказ в `model_provider` для multipart-запроса, а `detail`, начинающийся с `this request resolved a BYOK credential`, означает отказ в `model_provider` для BYOK; ни один из них не устраняется новым `Idempotency-Key`. Любой другой `invalid_input` `409` на этом маршруте означает конфликт ключа. Оба префикса являются стабильными условиями контракта, и их можно сопоставлять. В остальных случаях ветвление по `detail` не даёт гарантий совместимости.
 
 error_type
 
@@ -1312,57 +2487,195 @@ RouterErrorType
 
 обязательно
 
-Грубая, машиночитаемая категория сбоя Router, дублируемая в заголовке ответа `X-Comfy-Error-Type`, чтобы вызывающая сторона могла ветвиться без разбора тела. Набор закрыт и содержит двадцать пять значений: семь категорий уровня запроса `invalid_input`, `content_policy_violation`, `provider_error`, `provider_timeout`, `insufficient_credits`, `budget_exceeded` и `model_not_found`, а также транспортные `unauthorized`, `forbidden`, `concurrency_limit_exceeded`, `client_disconnected`, `internal_error`, `deadline_exceeded`, `not_enabled`, `service_unavailable`, `budget_check_unavailable`, `rate_limited`, `cancelled`, `queue_timeout`, `request_not_found`, `queue_backlog_full` и `result_expired`, плюс категории уровня запроса `byok_credential_rejected`, `no_output` и `persist_outputs_forbidden`. Закрытость описывает набор в том виде, в каком он документирован сегодня, а не предел, действующий вечно: ожидается, что набор будет расти, поэтому здесь намеренно используется обычная строка, а не `enum`, так что клиент должен трактовать нераспознанное значение как `internal_error`, а не перебирать исчерпывающе список выше и ломаться при следующем добавлении.Тип: `RouterErrorType`
+Грубая машиночитаемая категория сбоя Router, которая дублируется в заголовке ответа `X-Comfy-Error-Type`, чтобы вызывающий код мог выполнять ветвление без разбора тела. Набор ограничен двадцатью шестью значениями: семь категорий уровня запроса `invalid_input`, `content_policy_violation`, `provider_error`, `provider_timeout`, `insufficient_credits`, `budget_exceeded` и `model_not_found`, а также категории транспортного уровня `unauthorized`, `forbidden`, `concurrency_limit_exceeded`, `client_disconnected`, `internal_error`, `deadline_exceeded`, `not_enabled`, `service_unavailable`, `budget_check_unavailable`, `rate_limited`, `cancelled`, `queue_timeout`, `request_not_found`, `queue_backlog_full` и `result_expired`, а также категории уровня запроса `byok_credential_rejected`, `no_output`, `persist_outputs_forbidden` и `persist_outputs_save_failed`. Последнее значение возвращается только при чтении запроса, как `asset_save_error_type`, и никогда в ответе на сам запуск. Слово «закрыт» описывает набор в том виде, как он задокументирован сегодня, а не границу, действующую вечно: ожидается, что набор будет расти, поэтому это намеренно обычная строка, а не `enum`; таким образом, клиент должен обрабатывать нераспознанное значение как `internal_error`, а не исчерпывающе перебирать приведённый выше список и ломаться при следующем добавлении.Тип: `RouterErrorType`
 
 upstream_detail
 
 string
 
-Ограниченная и очищенная причина отказа `invalid_input` либо модерационное предложение провайдера для `content_policy_violation`. На синхронном маршруте это причина, которую указал провайдер модели, и она присутствует только тогда, когда `X-Comfy-Upstream-Status` провайдера равен `4xx` или `2xx` и выполняется одно из двух условий. Либо `error_type` равен `invalid_input`, то есть провайдер отклонил запрос как некорректный и объяснил причину, либо `error_type` равен `content_policy_violation`, а отказ провайдера входит в фиксированный набор модерационных предложений, которые Router распознаёт, например `Azure MAI blocked this request through content moderation.`; произвольный текст отказа Router не пересылает. Обычно этот статус `4xx`; он `2xx` у провайдера, который сообщает об отклонённой генерации внутри успешного ответа (опрос неудачной задачи BytePlus это HTTP `200` с причиной в теле). Router читает причину только у некоторых провайдеров, поэтому опирайтесь на её наличие. Она отсутствует при любых других сбоях, включая `5xx` провайдера, транспортные сбои, другие отказы по политике контента и любой отказ, который Router выставил самому себе, и повторяет заголовок `X-Comfy-Upstream-Detail`. Очередной сбор (`GET /v2/models/{provider}/{model}/requests/{request_id}`) запуска, завершившегося `invalid_input` или `content_policy_violation`, несёт ту же причину в этом поле при первом сборе, после чего удаляет её из запроса: последующий сбор обычно отвечает тем же `error_type` и `detail` без неё, поэтому читайте её из первого сбора. Этот запрос не отправляет ни одного из заголовков. Очередной сбор также использует это поле для собственной причины Router, когда Router отклонил запрос до отправки провайдеру и может изложить причину одним предложением, что синхронный маршрут отвечает в `detail`; отказ, называющий отдельные поля, её не несёт.
+Ограниченная по длине и очищенная причина отказа `invalid_input` либо предложение модерации провайдера для `content_policy_violation`. В синхронном маршруте это причина, указанная провайдером модели, и поле присутствует только тогда, когда `X-Comfy-Upstream-Status` содержит статус провайдера `4xx` или `2xx` и выполняется одно из двух условий. Либо `error_type` равен `invalid_input` (то есть провайдер отклонил запрос как некорректный и пояснил причину), либо `error_type` равен `content_policy_violation`, а отказ провайдера представляет собой одно из фиксированного набора предложений модерации, распознаваемых Router, например `Azure MAI blocked this request through content moderation.`. Для Gemini, когда текст отказа Google не входит в распознаваемые Router, это метка, называющая причину Google, например `Google finish reason: IMAGE_SAFETY.` или `Google block reason: PROHIBITED_CONTENT.`. Router никогда не пересылает свободный текст отказа. Обычно этот статус равен `4xx`; он равен `2xx` у провайдера, который сообщает об отклонённой генерации внутри успешного ответа (опрос неудачной задачи BytePlus возвращает HTTP `200` с причиной в теле). Router считывает причину только у некоторых провайдеров, поэтому ориентируйтесь на её наличие. Поле отсутствует при любом другом сбое, включая `5xx` провайдера, транспортные сбои, другие отказы по политике содержимого и любой отказ, который Router сформировал самостоятельно; оно дублирует содержимое заголовка `X-Comfy-Upstream-Detail`. При получении результата (`GET /v2/models/{provider}/{model}/requests/{request_id}`) запуска, поставленного в очередь и завершившегося с `invalid_input` или `content_policy_violation`, та же причина содержится в этом поле при каждом получении, пока запрос хранится, а при чтении статуса она возвращается как `RouterQueueStatusFields.upstream_detail`. Запрос из рабочего пространства с нулевым хранением данных является исключением: первое получение удаляет причину, поэтому последующее получение или чтение статуса возвращает тот же `error_type` (а при получении также `detail`) без неё. Эти чтения не возвращают ни тот, ни другой заголовок. При получении результата поставленного в очередь запроса это поле также используется для собственной причины Router, когда Router отклонил запрос до отправки провайдеру и может изложить причину одним предложением; в синхронном маршруте она возвращается в `detail`. Отказ, в котором указаны отдельные поля, не содержит этого поля.
 
 refusal_subject
 
 string
 
-О каком входе или выходе шла речь в отказе по политике содержимого, в виде закрытого словаря уровня Router: `input`, `output`, `input_text`, `input_image`, `input_video`, `input_audio`, `output_text`, `output_image`, `output_video`, `output_audio`. Значения `input` / `output` без уточнения называют сторону, когда провайдер не назвал модальность. Присутствует только когда `error_type` равен `content_policy_violation` и провайдер назвал отклонённый субъект машиночитаемым кодом; в остальных случаях отсутствует. Никогда не текст провайдера. Сегодня именуется для отказов BytePlus, Runway, BFL, Gemini, Veo, Vertex, xAI и Wan, а также для отказов Gemini на сегментах Nano Banana MiniMax Router; провайдер, чей отказ не говорит, о какой стороне шла речь, оставляет поле отсутствующим. Чтение результата запроса, поставленного в очередь, тоже его называет, кроме BytePlus, у которого отказы в очереди оставляют его отсутствующим. Оно дублирует заголовок `X-Comfy-Refusal-Subject`.
+К какому входу или выходу относился отказ по политике содержимого, в виде закрытого словаря уровня Router: `input`, `output`, `input_text`, `input_image`, `input_video`, `input_audio`, `output_text`, `output_image`, `output_video`, `output_audio`. Значения `input` / `output` без уточнения называют сторону, когда провайдер не указал модальность. Присутствует только тогда, когда `error_type` равен `content_policy_violation` и провайдер назвал отклонённый объект с помощью машиночитаемого кода; в остальных случаях отсутствует. Никогда не текст провайдера. Сегодня заполняется для отказов BytePlus, Runway, BFL, Gemini, Veo, Vertex, xAI и Wan, а также для отказов Gemini в ветках Nano Banana продукта MiniMax Router; если в отказе провайдера не сказано, к какой стороне он относится, поле остаётся отсутствующим. При чтении результата запроса, поставленного в очередь, оно также указывается, кроме BytePlus, у которого отказы поставленных в очередь запросов оставляют его отсутствующим. Оно дублирует заголовок `X-Comfy-Refusal-Subject`.
+
+refusal_category
+
+string
+
+Причина отказа по контентной политике в виде закрытого словаря уровня Router: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Присутствует только тогда, когда `error_type` равен `content_policy_violation` и провайдер назвал причину машиночитаемым кодом; в остальных случаях отсутствует, включая общий отказ, не называющий причину. Никогда не текст провайдера. Сегодня значения определены для отказов BytePlus (`.PrivacyInformation` соответствует `real_person`, `.PolicyViolation` соответствует `copyright`) и Wan (`FaceDetectionSuspect` соответствует `real_person`, `IPInfringementSuspect` соответствует `copyright`); `sexual`, `violence` и `minor_safety` зарезервированы для провайдеров, чьи коды их называют. Передаётся только на синхронном маршруте и только там, где это включено в развёртывании; чтение результата поставленного в очередь запроса пока его не содержит. Когда поле присутствует, `detail` обычно заканчивается одним предложением с указанием причины, но более конкретное предложение Router может его заменить, поэтому читайте причину из этого поля, а не из `detail`. Оно повторяет заголовок `X-Comfy-Refusal-Category`.
 
 budget
 
 RouterSpendBudgetDetail
 
-Исчерпанный бюджет. Идентификаторы, режим и суммы видны владельцам рабочего пространства.Тип: `RouterSpendBudgetDetail`
+Исчерпанный бюджет. Идентификаторы, режим и суммы видны Владельцам рабочего пространства.Тип: `RouterSpendBudgetDetail`
 
 blocking_budgets
 
 array of RouterSpendBudgetDetail
 
-Все исчерпанные жёсткие бюджеты, видимые владельцу рабочего пространства.Тип: массив `RouterSpendBudgetDetail`
+Все исчерпанные жёсткие бюджеты, видимые Владельцу рабочего пространства.Тип: массив `RouterSpendBudgetDetail`
 
 denied_reason
 
 string
 
-Ветвь политики выставления счетов для отказа в тратах партнёрского узла: `no_funds`, когда оплачиваемый кошелёк пуст, `unspecified`, когда в вызове отказано без указания на это в показаниях средств. Присутствует только когда `error_type` равен `insufficient_credits` и развёртывание сообщает сведения о кошельке; в остальных случаях отсутствует. Машиночитаемый код, а не текст для отображения: показывайте `detail`, ветвитесь по этому полю.
+Ветвь политики выставления счетов для отказа в списании за партнёрский узел: `no_funds`, когда списываемый кошелёк пуст, `unspecified`, когда вызов отклонён без указания на это при чтении средств. Присутствует только тогда, когда `error_type` равен `insufficient_credits` и развёртывание сообщает факты о кошельке; в остальных случаях отсутствует. Машиночитаемый код, а не текст для отображения: показывайте `detail`, а ветвление выполняйте по этому полю.
 
 billed_workspace
 
 RouterBilledWorkspace
 
-Кошелёк, с которого был бы списан отклонённый вызов, в `RouterErrorResponse.billed_workspace`. Отвечает на вопрос «какой кошелёк пуст?»: это не обязательно то рабочее пространство, которое сейчас выбрано в интерфейсе вызывающей стороны, и личные учётные данные участника команды указывают здесь его личный кошелёк, даже когда открыта команда с достаточными средствами. Присутствует только вместе с `denied_reason`.Тип: `RouterBilledWorkspace`
+Кошелёк, который был бы списан при отклонённом вызове, в `RouterErrorResponse.billed_workspace`. Отвечает на вопрос «какой кошелёк пуст?»: это не обязательно рабочее пространство, выбранное в интерфейсе вызывающей стороны, и личные учётные данные участника команды указывают здесь свой личный кошелёк даже тогда, когда открыта команда с положительным балансом. Присутствует только вместе с `denied_reason`.Тип: `RouterBilledWorkspace`
 
 credential_kind
 
 string
 
-Способ аутентификации отклонённого запроса: `personal_api_key`, `team_api_key`, `personal_session` или `team_session`. Отвечает на вопрос, какие учётные данные переключить, чтобы счёт выставлялся на другой кошелёк. Это не разрешение и ничего не даёт. Присутствует только вместе с `denied_reason`.
+Способ аутентификации отклонённого запроса: `personal_api_key`, `team_api_key`, `personal_session` или `team_session`. Отвечает на вопрос «на какие учётные данные переключиться, чтобы списать с другого кошелька?». Это не разрешение и ничего не предоставляет. Присутствует только вместе с `denied_reason`.
 
 ### RouterErrorType
 
-Машиночитаемая категория ошибок Router, которая также передаётся в заголовке `X-Comfy-Error-Type`. Тип: `string`
+Машиночитаемая категория ошибок Router, также передаваемая в заголовке `X-Comfy-Error-Type`. Тип: `string`
+
+### RouterGenerationAnswers
+
+Вопросы, которые вызывающая сторона задаёт об одной генерации, с ответами на момент этого чтения. **Поля**
+
+still_running
+
+boolean
+
+обязательно
+
+Отвечает на вопрос «она всё ещё выполняется?». Значение — истина, пока `status` не станет `COMPLETED`. После отмены — ложь, даже если провайдер уже запустил генерацию и всё равно списывает средства.
+
+retrievable
+
+boolean
+
+обязательно
+
+Отвечает на вопрос «можно ли теперь получить результат?». Истина, когда результат сохранён и `response_url` вернул бы его. Ложь, пока запрос выполняется, после сбоя, не оставившего результата, после истечения срока хранения или удаления результата (`response_url` тогда отвечает `410`), а также при синхронном запуске, результат которого был его собственным ответом. Это значение считывается из записи запроса, поэтому в редком случае потери сохранённого файла `response_url` всё ещё может ответить `410`, когда здесь указана истина.
+
+retry_submit
+
+RouterGenerationRetrySubmit
+
+обязательно
+
+Отвечает на вопрос «что произойдёт, если отправить снова?». `same_key_replays`: повторная отправка того же запроса с исходным `Idempotency-Key` возвращает эту генерацию; другой ключ или его отсутствие запускает новую. `always_new_generation`: у Comfy нет ключа для этого запроса, потому что ключ не был отправлен или был освобождён после окна хранения, поэтому любая отправка запускает новую генерацию. `not_recorded`: синхронный запуск, запись которого не сообщает, был ли он отправлен с ключом.Тип: `RouterGenerationRetrySubmit`
+
+retry_creates_billable_generation
+
+RouterGenerationRetryBilling
+
+обязательно
+
+Отвечает на вопрос «обойдётся ли повторная отправка ещё в одну генерацию?» для каждого способа. Истина означает, что запускается новая генерация и за неё выставляется счёт, как за любую другую.Тип: `RouterGenerationRetryBilling`
+
+charge
+
+RouterGenerationChargeState
+
+обязательно
+
+Отвечает на вопрос «списали ли с меня средства?». Присутствует всегда. `pending` у любого запроса, который всё ещё выполняется и ещё не получил `charged` или `unknown`; `unknown` у завершённого запроса без записи о выставлении счетов.Тип: `RouterGenerationChargeState`
+
+### RouterGenerationChargeState
+
+Было ли выполнено списание средств за генерацию. `charged`: выставление счетов приняло списание средств; оно окончательное. `not_charged`: Comfy ничего не списал, включая запуск на собственном ключе провайдера вызывающей стороны. `pending`: ещё не урегулировано; повторите чтение позже. `unknown`: списание средств не удалось подтвердить; оно всё ещё может стать `charged`, поэтому не считайте его бесплатным. Тип: `string`
+
+### RouterGenerationCompletionOutcome
+
+Отвечает на вопрос «как это закончилось?». `timed_out` означает, что запрос прождал в очереди дольше установленного лимита; любая другая ошибка, включая слишком долгий ответ провайдера, обозначается как `failed`. Конкретная причина указана в `error_type`. Тип: `string`
+
+### RouterGenerationLifecycle
+
+Одна независимая запись на каждый шаг генерации. Каждое поле записывается, когда происходит соответствующий шаг, и никогда не вычисляется из другого, поэтому отсутствующее поле означает «не записано», а не «не произошло»: у запросов, сделанных до появления этих записей, часть полей отсутствует, хотя запросы завершились. **Поля**
+
+accepted_at
+
+string
+
+Отвечает на вопрос «принял ли Comfy мой запрос и когда?»: когда запрос был принят.date-time
+
+dispatched_at
+
+string
+
+Отвечает на вопрос «был ли он отправлен провайдеру модели?»: когда Comfy в последний раз принял обязательство вызвать провайдера. Отсутствует, пока запрос ожидает в очереди, а также у запроса, который завершился до вызова какого-либо провайдера.date-time
+
+completed_at
+
+string
+
+Отвечает на вопрос «когда он завершился?»: когда запрос завершился, успешно или нет.date-time
+
+completion_outcome
+
+RouterGenerationCompletionOutcome
+
+Отвечает на вопрос «как он завершился?» `timed_out` означает, что запрос прождал в очереди дольше своего лимита; любой другой сбой, включая слишком долгую работу провайдера, обозначается `failed`. Конкретная причина указана в `error_type`.Тип: `RouterGenerationCompletionOutcome`
+
+stored_at
+
+string
+
+Отвечает на вопрос «сохранил ли Comfy результат?»: когда результат был впервые сохранён. Это не означает, что результат всё ещё хранится; об этом говорит `answers.retrievable`.date-time
+
+delivered_at
+
+string
+
+Отвечает на вопрос «был ли результат отправлен мне?»: когда Comfy впервые успешно записал результат вызывающей стороне. Он не может подтвердить, что вызывающая сторона его получила.date-time
+
+collected_at
+
+string
+
+Отвечает на вопрос «забрал ли кто-нибудь результат?»: когда результат был впервые получен по `response_url` этого запроса. Всегда отсутствует при синхронном запуске.date-time
+
+charged_at
+
+string
+
+Отвечает на вопрос «когда с меня списали средства?»: когда выставление счетов приняло списание. Присутствует только тогда, когда `charge_state` имеет значение `charged`.date-time
+
+charge_state
+
+RouterGenerationChargeState
+
+Что выставление счетов уже успело записать. Отсутствует, когда ещё ничего не записано; `answers.charge` превращает его в ответ, который присутствует всегда.Тип: `RouterGenerationChargeState`
+
+### RouterGenerationRetryBilling
+
+Отвечает на вопрос «приведёт ли повторная отправка к оплате ещё одной генерации?» для каждого способа это сделать. Значение «истина» означает, что запускается новая генерация и она оплачивается как любая другая. **Поля**
+
+same_idempotency_key
+
+boolean
+
+Для того же запроса, повторно отправленного с его исходным `Idempotency-Key`. Отсутствует, когда `retry_submit` имеет значение `not_recorded`.
+
+new_idempotency_key
+
+boolean
+
+обязательно
+
+Для отправки с другим `Idempotency-Key` или без него. Всегда «истина».
+
+### RouterGenerationRetrySubmit
+
+Отвечает на вопрос «что произойдёт, если отправить запрос ещё раз?». `same_key_replays`: повторная отправка того же запроса с его исходным `Idempotency-Key` возвращает эту генерацию; другой ключ или его отсутствие запускает новую. `always_new_generation`: Comfy не хранит ключ для этого запроса, поскольку он не был отправлен или был удалён после окна хранения, поэтому любая отправка запускает новую генерацию. `not_recorded`: синхронный запуск, запись о котором не содержит сведений о том, отправлялся ли он с ключом. Тип: `string`
 
 ### RouterModelBilling
 
-Поведение при выставлении счетов, которое нужно проверить перед вызовом модели. Цены и данные об использовании здесь не приводятся. **Поля**
+Поведение при выставлении счетов, которое нужно проверить перед вызовом модели. Оно не включает цены и использование. **Поля**
 
 charges_on_policy_rejection
 
@@ -1370,11 +2683,11 @@ RouterChargesOnPolicyRejection
 
 обязательно
 
-Списываются ли средства с вызывающей стороны за вызов, который эта модель отклонила по причинам, связанным с политикой содержимого. Провайдеры различаются, эта разница не видна в момент вызова, и пользователь, который видит ошибку и списание средств за один и тот же вызов, никак не мог об этом знать, поэтому это указывается для каждой модели, до вызова, а не остаётся на откуп «фольклору» отдельных провайдеров. Если указано `yes`, ошибка `content_policy_violation` на синхронном маршруте может содержать `X-Comfy-Credits-Used`: заголовок присутствует, когда провайдер отклонил сгенерированный моделью вывод и Comfy зафиксировала использование для этой отклонённой генерации, и содержит это количество. Отказ на стороне входа, повтор с тем же ключом (`Idempotent-Replayed: true`) и списание средств, слишком маленькое, чтобы отобразиться в двух десятичных знаках заголовка, этот заголовок не содержат; отказ без заголовка не фиксируется в отчётности, и это не доказывает, что он был бесплатным.Тип: `RouterChargesOnPolicyRejection`
+Списываются ли средства с вызывающего за вызов, который эта модель отклоняет по причине политики содержимого. Провайдеры различаются, эта разница не видна во время вызова, и пользователь, который видит ошибку и списание средств за один и тот же вызов, никак не мог об этом узнать, поэтому это указывается для каждой модели до вызова, а не оставляется на усмотрение отдельных провайдеров. Когда указано `yes`, ошибка `content_policy_violation` на синхронном маршруте может содержать `X-Comfy-Credits-Used`: он присутствует, когда провайдер отклонил сгенерированный моделью вывод, а Comfy зафиксировала использование для этой отклонённой генерации, и содержит это количество. Повтор того же отказа с тем же ключом (`Idempotent-Replayed: true`) сообщает то же количество и не списывает средства повторно. Отказ на стороне входа его не содержит; отказ без этого заголовка не передаётся, но это не доказывает, что он был бесплатным.Тип: `RouterChargesOnPolicyRejection`
 
 ### RouterModelDetail
 
-Детальная информация по одной модели Comfy Router: всё, что сообщает о ней список каталога, плюс поля уровня модели, которые присутствуют только в маршруте для одной модели. Объединяет `RouterModelListEntry` и `RouterModelDetailFields`. Тип: `object`
+Подробные сведения по одной модели Comfy Router: всё, что сообщает список каталога для неё, а также поля отдельной модели, которые содержатся только в маршруте для одной модели. Объединяет `RouterModelListEntry`, `RouterModelDetailFields`. Тип: `object`
 
 ### RouterModelDetailFields
 
@@ -1384,23 +2697,23 @@ input_schema_url
 
 string
 
-URL документа OpenAPI этой модели, включая схемы входов и выходов.HTTPS URL, например `https://api.comfy.org/v2/models/bfl/flux-2-pro/openapi.json`, до 2048 символов
+URL-адрес документа OpenAPI этой модели, включая схемы входов и выходов.URL-адрес HTTPS, например `https://api.comfy.org/v2/models/bfl/flux-2-pro/openapi.json`, до 2048 символов
 
 ### RouterModelId
 
-Идентификатор модели, используемый в `POST /v2/models/{provider}/{model}`. Тип: `string`. Идентификатор модели, например `anthropic/claude-opus-4-6`, до 193 символов
+ID модели, используемый в `POST /v2/models/{provider}/{model}`. Тип: `string`. ID модели, например `anthropic/claude-opus-4-6`, до 193 символов.
 
 ### RouterModelInput
 
-Объект входных данных модели. Поля и валидация описаны в документе OpenAPI выбранной модели. Тип: `object`
+Объект входных данных модели. Для получения полей и правил валидации обратитесь к документу OpenAPI выбранной модели. Тип: `object`
 
 ### RouterModelInputSchemaDocument
 
-Отдельный документ OpenAPI для входов и выходов одной модели. Тип: `object`
+Отдельный документ OpenAPI для входных и выходных данных одной модели. Тип: `object`
 
 ### RouterModelListEntry
 
-Идентификатор модели и факты о выставлении счетов. **Поля**
+ID модели и данные о выставлении счетов. **Поля**
 
 id
 
@@ -1408,7 +2721,7 @@ RouterModelId
 
 обязательно
 
-Канонический идентификатор модели Comfy Router, `{provider}/{model}` \- ровно то значение, которое адресует модель в `POST /v2/models/{provider}/{model}`, поэтому вызывающая сторона может подставить его в этот путь, не выводя заново из чего-либо ещё. Его `pattern` \- это `RouterProviderSegment` и `RouterModelSegment`, соединённые одним `/`, а `maxLength` равен их сумме плюс этот разделитель.Тип: `RouterModelId` — идентификатор модели, например `anthropic/claude-opus-4-6`, до 193 символов
+Канонический ID модели Comfy Router, `{provider}/{model}`: именно то значение, которое адресует модель в `POST /v2/models/{provider}/{model}`, поэтому вызывающая сторона может подставить его в этот путь, не выводя заново из чего-либо ещё. Его `pattern` представляет собой `RouterProviderSegment` и `RouterModelSegment`, соединённые одним `/`, а `maxLength` равен их сумме плюс этот разделитель.Тип: `RouterModelId`. ID модели, например `anthropic/claude-opus-4-6`, до 193 символов
 
 provider
 
@@ -1416,7 +2729,7 @@ RouterProviderSegment
 
 обязательно
 
-Сегмент `provider` в нижнем регистре из канонического идентификатора модели `{provider}/{model}` \- партнёр, чья модель адресуется. Параметр пути `provider` маршрута вызова и поле `provider` записи каталога ссылаются на одну и ту же схему, и именно благодаря этому перечисленные идентификаторы и принимаемые идентификаторы не расходятся.Тип: `RouterProviderSegment` — буквенно-цифровой слаг, например `anthropic`, до 64 символов
+Сегмент `provider` в нижнем регистре канонического ID модели `{provider}/{model}`: партнёр, чья модель адресуется. Параметр пути `provider` маршрута вызова и поле `provider` записи каталога оба ссылаются на одну и ту же схему, благодаря чему перечисленные ID и принимаемые ID не расходятся.Тип: `RouterProviderSegment`. Буквенно-цифровой слаг, например `anthropic`, до 64 символов
 
 model
 
@@ -1424,7 +2737,7 @@ RouterModelSegment
 
 обязательно
 
-Сегмент `model` в нижнем регистре из канонического идентификатора модели `{provider}/{model}` \- модель, которую нужно запустить у этого провайдера. Используется совместно параметром пути `model` маршрута вызова и полем `model` записи каталога по той же причине отсутствия расхождений, что и `RouterProviderSegment`.Тип: `RouterModelSegment` — буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
+Сегмент `model` в нижнем регистре канонического ID модели `{provider}/{model}`: модель, которую нужно запустить у этого провайдера. Используется и параметром пути `model` маршрута вызова, и полем `model` записи каталога по той же причине, что и `RouterProviderSegment`: чтобы избежать расхождений.Тип: `RouterModelSegment`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов
 
 billing
 
@@ -1432,19 +2745,19 @@ RouterModelBilling
 
 обязательно
 
-Факты о выставлении счетов для конкретной модели, которые нужны вызывающей стороне до вызова, а не цены. Данные об использовании и стоимости здесь никогда не появляются.Тип: `RouterModelBilling`
+Данные о выставлении счетов по модели, которые нужны вызывающей стороне до вызова, а не цены. Данные об использовании и стоимости здесь никогда не приводятся.Тип: `RouterModelBilling`
 
 schema_etag
 
 string
 
-Текущий строгий `ETag` документа `GET /v2/models/{provider}/{model}/openapi.json` этой модели. Отправьте его как `If-None-Match` при этом чтении, чтобы получить `304`, пока схема не изменилась, или сравните его со значением, полученным в прошлый раз, чтобы узнать, у каких моделей изменились схемы, не загружая каждый документ. Отсутствует, когда такое чтение не вернуло бы `200` этой вызывающей стороне в данный момент: служба схем недоступна, документ модели не удаётся сформировать, или модель перестала быть доступной этой вызывающей стороне, пока формировался ответ. Отсутствие тега не означает изменение схемы; перечитайте документ модели, чтобы узнать его текущий тег.
+Текущий сильный `ETag` документа `GET /v2/models/{provider}/{model}/openapi.json` этой модели. Отправьте его как `If-None-Match` при этом чтении, чтобы получить `304`, если схема не изменилась, или сравните его со значением, которое вы видели в прошлый раз, чтобы узнать, у каких моделей изменились схемы, не загружая каждый документ. Отсутствует, когда это чтение не вернуло бы `200` этому вызывающему в этот момент: служба схем недоступна, документ модели не может быть отрендерен или модель перестала быть доступной этому вызывающему, пока формировался ответ. Отсутствие тега не означает изменение схемы; перечитайте документ модели, чтобы узнать её текущий тег.
 
 realtime
 
 RouterModelRealtime
 
-Как открыть сеанс с realtime-моделью. Присутствует только у realtime-моделей и отсутствует у всех моделей, которые выполняются через `POST /v2/models/{provider}/{model}`: realtime-модель не выполняется через этот маршрут, который отклоняет её id с `model_not_found`. Читайте детали подключения отсюда, а не собирайте их из таблицы обслуживающих провайдеров или форматов передачи в клиенте.Тип: `RouterModelRealtime`
+Как открыть сеанс с моделью реального времени. Присутствует только у моделей реального времени и отсутствует у всех моделей, которые запускаются через `POST /v2/models/{provider}/{model}`: модель реального времени не запускается через этот маршрут, который отклоняет её ID с `model_not_found`. Читайте детали подключения отсюда, а не собирайте их из таблицы обслуживающих провайдеров или форматов передачи данных в клиенте.Тип: `RouterModelRealtime`
 
 ### RouterModelListResponse
 
@@ -1456,7 +2769,7 @@ array of RouterModelListEntry
 
 обязательно
 
-Модели на этой странице, не более `limit` штук.Тип: массив из `RouterModelListEntry`
+Модели на этой странице, не более `limit` из них.Тип: массив из `RouterModelListEntry`
 
 has_more
 
@@ -1464,13 +2777,13 @@ boolean
 
 обязательно
 
-Есть ли страница после этой. Продолжайте перебор, пока это значение истинно; не делайте вывод о конце каталога по короткому или пустому `data`.
+Есть ли страница после этой. Продолжайте обход, пока это значение истинно; не делайте вывод об окончании каталога по короткому или пустому `data`.
 
 next_cursor
 
 RouterPageCursor
 
-Непрозрачный курсор в список Router. Он создаётся сервером и используется только для передачи туда и обратно: это не смещение, не ID модели, он не упорядочен и не стабилен между перестроениями каталога, поэтому разбор курсора, его инкрементирование или сохранение за пределами перебора, в котором он получен, выходят за рамки контракта. Курсор, а не смещение, потому что каталог является движущимся списком: перебор по смещению незаметно пропускает или повторяет записи, когда записи добавляются или удаляются в середине перебора, и вызывающая сторона не может узнать, что это произошло.Тип: `RouterPageCursor`: непрозрачный курсор, возвращаемый как `next_cursor`, 1–512 символов
+Непрозрачный курсор в список Router. Его формирует сервер, и он предназначен только для передачи туда и обратно: это не смещение, не ID модели, он не упорядочен и не стабилен между перестроениями каталога, поэтому разбор курсора, его инкремент или сохранение за пределами обхода, из которого он получен, выходят за рамки контракта. Используется курсор, а не смещение, потому что каталог представляет собой меняющийся список: при обходе по смещению записи незаметно пропускаются или повторяются, если их добавляют или удаляют в ходе обхода, и вызывающая сторона не может распознать, что это произошло.Тип: `RouterPageCursor`. Непрозрачный курсор, возвращаемый как `next_cursor`, 1–512 символов
 
 limit
 
@@ -1478,15 +2791,15 @@ integer
 
 обязательно
 
-Фактически выданный размер страницы. Запрошенный `limit` больше максимума ограничивается максимумом, а не отклоняется, поэтому это значение может быть меньше запрошенного: выполняйте пагинацию с этим числом, а не с тем, что вы отправили, иначе вы будете исходить из наличия записей, которые так и не получили.1–100
+Фактический размер страницы. Запрошенный `limit` выше максимума не отклоняется, а ограничивается максимумом, поэтому это значение может быть меньше запрошенного: используйте для пагинации это число, а не то, которое вы отправили, иначе вы будете рассчитывать на строки, которых не получили.1–100
 
 ### RouterModelOutput
 
-Объект результата модели. Точную форму смотрите в схеме выходов выбранной модели. Тип: `object`
+Объект результата модели. Чтобы узнать его точную форму, обратитесь к схеме выходных данных выбранной модели. Тип: `object`
 
 ### RouterModelRealtime
 
-Как открыть сессию с моделью реального времени. Присутствует только у моделей реального времени и отсутствует у всех моделей, которые работают через `POST /v2/models/{provider}/{model}`: модель реального времени не запускается через этот маршрут, который отклоняет её id с `model_not_found`. Читайте детали подключения отсюда, а не собирайте их из таблицы провайдеров обслуживания или форматов передачи в клиенте. **Поля**
+Как открыть сеанс с моделью реального времени. Присутствует только у моделей реального времени и отсутствует у всех моделей, которые работают через `POST /v2/models/{provider}/{model}`: модель реального времени не запускается через этот маршрут, который отклоняет её id с `model_not_found`. Читайте детали подключения отсюда, а не собирайте их из таблицы провайдеров обслуживания или форматов передачи данных в клиенте. **Поля**
 
 connect_url
 
@@ -1494,7 +2807,7 @@ string
 
 обязательно
 
-Путь на том же хосте, который отдал этот каталог, открывающий сессию с этой моделью. Это путь, а не полный URL: возьмите схему и хост из базового URL, использованного для чтения `GET /v2/models`, применяя `wss` (или `ws`) для обновления `GET` до WebSocket и сохраняя `https` для `POST`. Используйте его как есть: он уже указывает маршрут обслуживания, который Comfy выбрал для модели, и клиенту не предлагается выбирать его.
+Путь на том же хосте, который обслуживал этот каталог, открывающий сеанс с этой моделью. Это путь, а не полный URL: возьмите схему и хост из базового URL, использованного для чтения `GET /v2/models`, используя `wss` (или `ws`) для обновления соединения WebSocket по `GET` и сохраняя `https` для `POST`. Используйте его как есть: он уже называет маршрут обслуживания, выбранный Comfy для модели, и клиента не просят выбирать его.
 
 method
 
@@ -1502,7 +2815,7 @@ string
 
 обязательно
 
-HTTP-метод, с которым вызывается `connect_url`: `GET` для обновления до WebSocket, `POST` для маршрута, который создаёт сессию или передаёт сигналинг WebRTC по HTTP.
+HTTP-метод, с которым вызывается `connect_url`: `GET` для обновления соединения WebSocket, `POST` для маршрута, который создаёт сеанс или передаёт сигнализацию WebRTC через HTTP.
 
 transport
 
@@ -1510,7 +2823,7 @@ string
 
 обязательно
 
-Как проходит сессия. `websocket`: WebSocket, который передаёт сообщения сессии. `websocket_media_frames`: WebSocket, сообщения которого также несут кадры изображения или видео. `webrtc`: медиа передаётся по WebRTC, согласованному либо через WebSocket по `connect_url` (`GET`), либо HTTP-вызовами сигналинга к нему (`POST`). `session_post`: `POST`, который создаёт сессию и отвечает деталями для подключения к ней.
+Как работает сеанс. `websocket`: WebSocket, передающий сообщения сеанса. `websocket_media_frames`: WebSocket, сообщения которого также несут кадры изображения или видео. `webrtc`: медиа передаётся через WebRTC, согласование идёт либо через WebSocket по адресу `connect_url` (`GET`), либо HTTP-вызовами сигнализации к нему (`POST`). `session_post`: `POST`, который создаёт сеанс и отвечает деталями для подключения к нему.
 
 wire_format
 
@@ -1526,7 +2839,7 @@ array of string
 
 обязательно
 
-Способы, которыми `connect_url` принимает учётные данные вызывающей стороны. `x-api-key`: Comfy API-ключ в заголовке `X-API-Key`. `comfy-realtime.v1`: значение `Sec-WebSocket-Protocol`, которое предлагает клиент и которое выбирается при обновлении. `comfy-bearer`: Firebase ID-токен, предлагаемый как элемент `Sec-WebSocket-Protocol` `comfy-bearer.<token>` рядом с `comfy-realtime.v1`, для браузера, который не может задавать заголовки на WebSocket. Метод, который маршрут не принимает, не указывается.
+Способы, которыми `connect_url` принимает учётные данные вызывающей стороны. `x-api-key`: Comfy API-ключ в заголовке `X-API-Key`. `comfy-realtime.v1`: значение `Sec-WebSocket-Protocol`, предлагаемое клиентом, которое выбирается при обновлении соединения. `comfy-bearer`: Firebase ID-токен, предлагаемый как запись `Sec-WebSocket-Protocol` `comfy-bearer.<token>` рядом с `comfy-realtime.v1`, для браузера, который не может устанавливать заголовки в WebSocket. Метод, который маршрут не принимает, в списке не указан.
 
 billing_unit
 
@@ -1534,7 +2847,7 @@ string
 
 обязательно
 
-В чём измеряется сессия. `per_second`: секунды реального времени открытой сессии.
+В чём измеряется сеанс. `per_second`: секунды реального времени, в течение которых сеанс открыт.
 
 max_session_seconds
 
@@ -1542,11 +2855,81 @@ integer
 
 обязательно
 
-Максимальная длительность одной сессии в секундах. Сессия также завершается раньше, когда у вызывающей стороны заканчивается баланс.Не менее 1
+Максимальная длительность одного сеанса в секундах. Сеанс также завершается раньше, если у вызывающей стороны заканчивается баланс.Не менее 1
 
 ### RouterModelSegment
 
-Часть идентификатора модели `{provider}/{model}`, которая задаёт модель. Тип: `string` — буквенно-цифровой slug, например `claude-opus-4-6`, до 128 символов.
+Часть идентификатора модели `{provider}/{model}`, обозначающая модель. Тип: `string`. Буквенно-цифровой слаг, например `claude-opus-4-6`, до 128 символов.
+
+### RouterNativeErrorResponse
+
+Тело ошибки нативного режима сквозной передачи: `RouterErrorResponse`, если отказ инициирован сквозной передачей (установлен `X-Comfy-Error-Type`), `RouterNativeKlingErrorResponse`, если возвращается собственная ошибка Kling, иначе `RouterNativeGatewayErrorResponse`.
+
+### RouterNativeGatewayError
+
+Отказ, о котором проверка шлюза сообщает как об объекте. **Поля**
+
+message
+
+string
+
+Человекочитаемое описание отказа.
+
+code
+
+string
+
+Машиночитаемый код отказа, если проверка его задаёт.
+
+type
+
+string
+
+Машиночитаемый тип отказа, если проверка его задаёт.
+
+provider
+
+string
+
+Провайдер, к которому относится отказ, если проверка его указывает.
+
+### RouterNativeGatewayErrorResponse
+
+Универсальное тело ошибки, которым общая проверка шлюза отвечает при нативном сквозном проходе до того, как запрос дойдёт до неё, а также тело ответа `404` при опросе задачи, которую вызывающая сторона не отправляла. Оно содержит либо `message` верхнего уровня, либо объект `error`; в нём нет `error_type`, и `X-Comfy-Error-Type` не отправляется. **Поля**
+
+message
+
+string
+
+Понятное человеку описание отказа.
+
+error
+
+RouterNativeGatewayError
+
+Отказ, когда проверка шлюза сообщает о нём как об объекте.Тип: `RouterNativeGatewayError`
+
+### RouterNativeKlingErrorResponse
+
+Собственное тело ошибки Kling, возвращаемое в том виде, в каком его отправил Kling, после того как native-вызов дошёл до Kling. `X-Comfy-Error-Type` не отправляется. **Поля**
+
+code
+
+integer
+
+Код ошибки Kling.
+
+message
+
+string
+
+Понятное человеку сообщение об ошибке от Kling.
+
+request_id
+
+string
+
+Идентификатор запроса Kling для вызова, завершившегося ошибкой.
 
 ### RouterPageCursor
 
@@ -1554,11 +2937,11 @@ integer
 
 ### RouterProviderSegment
 
-Часть идентификатора модели `{provider}/{model}`, относящаяся к провайдеру. Тип: `string`. Буквенно-цифровой slug, например `anthropic`, до 64 символов.
+Часть идентификатора модели `{provider}/{model}`, обозначающая провайдера. Тип: `string` — буквенно-цифровой слаг, например `anthropic`, до 64 символов.
 
-### RouterQueueCancelResponse
+### RouterQueueCancelInFlightResponse
 
-Ответ на запрос отмены для двух статусов, описывающих запрос, который разрешил этот маршрут: `202` и `409`. Одна форма тела для обоих вместо конверта успеха и конверта ошибки, потому что оба выражают одно и то же утверждение, а именно что обнаружила отмена, и клиент, которому пришлось бы разбирать отдельный тип для каждого кода статуса, ничего не выигрывает от такого разделения. **Поля**
+**Поля**
 
 request_id
 
@@ -1566,7 +2949,31 @@ RouterQueueRequestId
 
 обязательно
 
-Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающий опрашивает, отменяет и получает результат.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+Идентификатор одного запроса Router, поставленного в очередь: дескриптор, по которому вызывающая сторона опрашивает состояние, отменяет запрос и получает результат.Тип: `RouterQueueRequestId`, `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+
+status
+
+string
+
+обязательно
+
+detail
+
+string
+
+Причина отказа в отмене.
+
+### RouterQueueCancelResponse
+
+Ответ на запрос на отмену для двух статусов, описывающих запрос, который обработал этот маршрут: `202` и `409`. Единая форма тела для обоих статусов вместо конверта успеха и конверта ошибки, потому что оба сообщают одно и то же: что обнаружила отмена. Клиент, которому пришлось бы разбирать отдельный тип для каждого кода статуса, ничего не выигрывает от такого разделения. **Поля**
+
+request_id
+
+RouterQueueRequestId
+
+обязательно
+
+Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающая сторона опрашивает, отменяет и получает результат.Тип: `RouterQueueRequestId`, `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, До 36 символов
 
 status
 
@@ -1574,27 +2981,47 @@ RouterQueueCancelStatus
 
 обязательно
 
-Что обнаружил запрос отмены, для двух исходов, описывающих запрос, который этот маршрут действительно разрешил. Оба отражаются в HTTP-статусе, поэтому клиент может ветвиться по любому из них.Тип: `RouterQueueCancelStatus`
+Состояние, которое сообщает ответ на отмену. `CANCELLATION_REQUESTED` подтверждает запрос на отмену. `ALREADY_COMPLETED` сообщает о запросе в терминальном состоянии.Тип: `RouterQueueCancelStatus`
 
 ### RouterQueueCancelStatus
 
-Что обнаружил запрос на отмену, для двух исходов, описывающих запрос, который этот маршрут действительно обработал. Оба отражаются в HTTP-статусе, поэтому клиент может выбрать ветвь по любому из них. Тип: `string`
+Состояние, сообщаемое в ответе на отмену. `CANCELLATION_REQUESTED` подтверждает запрос на отмену. `ALREADY_COMPLETED` сообщает о запросе в терминальном состоянии. Тип: `string`
 
 ### RouterQueuePosition
 
-Сколько запросов находится перед этим запросом в очереди на момент формирования ответа. Ноль означает, что этот запрос первый в очереди. Тип: `integer`. Не менее 0.
+Сколько запросов стоит в очереди впереди этого в момент формирования ответа. Ноль означает, что этот запрос находится в начале очереди. Тип: `integer`. Не менее 0
 
-### RouterQueueRequestId
+### RouterQueueRecoveryAsset
 
-Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающая сторона опрашивает статус, отменяет запрос и получает результат. Тип: `string` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, До 36 символов
+Один выход запроса, который был сохранён в вашем рабочем пространстве. **Поля**
 
-### RouterQueueStatus
+asset_id
 
-Состояние поставленного в очередь запроса Router. Оно имеет ровно три значения, и в отличие от `RouterErrorType` это закрытый `enum`, потому что две схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует ошибки, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, который жёстко отклонял бы нераспознанную категорию, давал бы самый серьёзный сбой именно тогда, когда что-то уже пошло не так. А здесь речь о жизненном цикле, и добавление четвёртого состояния в жизненный цикл позже станет ломающим изменением для каждого цикла опроса, написанного под него, независимо от того, объявлен он как enum или нет. Поэтому он объявлен как enum, а ограничение указано там, где его может увидеть клиент. Type: `string`
+string
 
-### RouterQueueStatusFields
+обязательно
 
-Та половина `RouterQueueStatusResponse`, которая не является блоком URL: идентификатор одного запроса в очереди, его текущее состояние и, когда это состояние терминальное и запуск не завершился успехом, укрупнённая категория, объясняющая причину. **Поля**
+Идентификатор ассета в библиотеке ассетов Cloud.
+
+output_index
+
+integer
+
+обязательно
+
+Какому сгенерированному выводу это соответствует, как в `asset_outputs` при чтении статуса.
+
+content_url
+
+string
+
+обязательно
+
+Где скачать ассет. Отправьте тот же API-ключ, который вы используете здесь; URL проверит доступ и перенаправит на кратковременную ссылку для скачивания.
+
+### RouterQueueRecoveryResponse
+
+Что можно получить для одного отправленного запроса прямо сейчас и откуда. **Поля**
 
 request_id
 
@@ -1602,7 +3029,7 @@ RouterQueueRequestId
 
 обязательно
 
-Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающая сторона опрашивает состояние, отменяет запрос и забирает результат.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающая сторона опрашивает запрос, отменяет его и получает результат.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
 
 status
 
@@ -1610,23 +3037,305 @@ RouterQueueStatus
 
 обязательно
 
-Состояние запроса Router в очереди. У него ровно три значения, и, в отличие от `RouterErrorType`, это закрытый `enum`, потому что две схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует сбои, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, жёстко отвергающий нераспознанную категорию, ломался бы сильнее всего именно тогда, когда что-то уже пошло не так. А это жизненный цикл, и добавление в жизненный цикл четвёртого состояния позже станет ломающим изменением для любого цикла опроса, написанного под него, объявлен ли он как enum или нет. Поэтому он объявлен как enum, а ограничение сформулировано там, где клиент может его увидеть.Тип: `RouterQueueStatus`
+Состояние запроса Router, находящегося в очереди. Оно принимает ровно три значения, и в отличие от `RouterErrorType` это закрытый `enum`, потому что эти две схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует сбои, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, жёстко отклоняющий нераспознанную категорию, потерпит неудачу сильнее всего именно тогда, когда что-то уже пошло не так. А это состояние жизненного цикла, и добавление в жизненный цикл четвёртого состояния позже станет ломающим изменением для любого цикла опроса, написанного под него, независимо от того, объявлено оно как enum или нет, поэтому оно и объявлено как enum, а ограничение указано там, где клиент может его увидеть.Тип: `RouterQueueStatus`
 
-queue_position
+status_url
 
-RouterQueuePosition
+string
 
-Сколько запросов стоит перед этим в очереди на момент формирования ответа. Ноль означает, что этот запрос находится в начале очереди.Тип: `RouterQueuePosition` — не менее 0
+обязательно
+
+URL статуса запроса, тот же, что вернула его отправка.
+
+recovery
+
+RouterQueueRecoveryState
+
+обязательно
+
+Что можно получить для запроса прямо сейчас. `in_progress` \- запрос ещё не завершён, продолжайте опрашивать его статус. `available` \- получите результат из `result`, `assets` или из обоих. `awaiting_late_result` \- запрос исчерпал отведённое время менее 24 часов назад, поздний результат ещё не поступил и провайдер может его доставить, поэтому проверьте позже; повторная отправка запроса может быть списана второй раз. `failed` \- запрос завершился без результата, который можно получить, и `error_type` объясняет причину; поздний результат, который поступил, но больше не может быть получен, тоже читается как `failed`. `expired` \- запрос завершился успешно, но его результат больше не хранится и ни один выход не был сохранён.Тип: `RouterQueueRecoveryState`
 
 error_type
 
 RouterErrorType
 
-Присутствует только у запроса в состоянии `COMPLETED`, который не завершился успехом, и несёт ту же укрупнённую категорию, которую чтение результата помещает в `X-Comfy-Error-Type`, когда возвращает этот сбой. Именно оно отличает успешно завершённый запрос от запроса, который завершился ошибкой или был отменён: отдельного терминального статуса для них нет. При успехе поле отсутствует, а не равно null, поэтому ориентируйтесь на его наличие.Тип: `RouterErrorType`
+Присутствует только у запроса `COMPLETED`, который не завершился успешно, с тем же смыслом, что и при чтении статуса. Может присутствовать рядом с `recovery: available`: запрос, отменённый после того, как провайдер уже его выполнил и списал за него средства, сохраняет свой результат.Тип: `RouterErrorType`
+
+result
+
+RouterQueueRecoveryResult
+
+Откуда можно получить сохранённый результат. Присутствует только пока collect может его отдать. Сам сохранённый файл здесь не проверяется: если его нет, collect отвечает `410` с `error_type: result_expired`.Тип: `RouterQueueRecoveryResult`
+
+assets
+
+array of RouterQueueRecoveryAsset
+
+Выходы этого запроса, сохранённые в вашем рабочем пространстве, в порядке вывода. Отсутствует, если таких нет. Они остаются доступными и после того, как сохранённый результат исчез.Тип: массив `RouterQueueRecoveryAsset`
+
+### RouterQueueRecoveryResult
+
+Откуда можно получить сохранённый результат. Присутствует только пока collect может его отдать. Сам сохранённый файл здесь не проверяется: если его нет, collect отвечает `410` с `error_type: result_expired`. **Поля**
+
+url
+
+string
+
+обязательно
+
+URL сбора результата запроса, тот же, что его `response_url`.
+
+expires_at
+
+string
+
+Результат хранится как минимум до этого времени; он может оставаться доступным для получения и дольше. Отсутствует, когда такое время не может быть обещано, в том числе когда оно уже прошло, поэтому отсутствие значения не означает, что результат хранится бессрочно.date-time
+
+### RouterQueueRecoveryState
+
+Что можно получить для запроса прямо сейчас. `in_progress` \- запрос ещё не завершён, продолжайте опрашивать его статус. `available` \- получите результат из `result`, `assets` или из обоих. `awaiting_late_result` \- запрос исчерпал отведённое время менее 24 часов назад, поздний результат ещё не поступил и провайдер может его доставить, поэтому проверьте позже; повторная отправка запроса может быть списана второй раз. `failed` \- запрос завершился без результата, который можно получить, и `error_type` объясняет причину; поздний результат, который поступил, но больше не может быть получен, тоже читается как `failed`. `expired` \- запрос завершился успешно, но его результат больше не хранится и ни один выход не был сохранён. Тип: `string`
+
+### RouterQueueRequestId
+
+Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающая сторона опрашивает запрос, отменяет его и получает результат. Тип: `string` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+
+### RouterQueueRequestList
+
+Одна страница запросов вызывающей стороны в выбранной области `scope`, сначала новые. `next_cursor` присутствует ровно тогда, когда существует ещё одна страница, и является единственным условием остановки обхода. **Поля**
+
+requests
+
+array of RouterQueueRequestSummary
+
+обязательно
+
+Запросы на этой странице, сначала новые. Пусто, если запросов нет.Тип: массив `RouterQueueRequestSummary`
+
+next_cursor
+
+RouterPageCursor
+
+Непрозрачный курсор в список Router. Его формирует сервер, и он предназначен только для возврата обратно: это не смещение, не идентификатор модели, он не упорядочен и не стабилен между пересборками каталога, поэтому разбор курсора, его увеличение или сохранение за пределами обхода, из которого он получен, находятся вне контракта. Курсор, а не смещение, потому что каталог представляет собой подвижный список: обход по смещению молча пропускает или повторяет записи, когда записи добавляются или удаляются во время обхода, и вызывающая сторона не может этого заметить.Тип: `RouterPageCursor` — непрозрачный курсор, возвращаемый как `next_cursor`, от 1 до 512 символов
+
+### RouterQueueRequestSummary
+
+Одна запись истории запросов: идентификатор и состояние запроса, три URL-адреса, которые на него указывают, и статус сохранения его выходов. Составляется из `RouterQueueUrls`, `RouterQueueRequestSummaryFields`. Тип: `object`
+
+### RouterQueueRequestSummaryFields
+
+Та половина `RouterQueueRequestSummary`, которая не является блоком URL. Она не содержит `queue_position` (для этого читайте URL статуса запроса) и никогда не содержит вход запроса или его сгенерированный выход. **Поля**
+
+request_id
+
+RouterQueueRequestId
+
+обязательно
+
+Идентификатор одного поставленного в очередь запроса Router: дескриптор, по которому вызывающая сторона опрашивает состояние, отменяет запрос и получает результат.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+
+model_id
+
+RouterModelId
+
+обязательно
+
+Канонический идентификатор модели Comfy Router в формате `{provider}/{model}`: ровно то значение, которым модель адресуется на `POST /v2/models/{provider}/{model}`, поэтому вызывающая сторона может подставить его в этот путь, не выводя заново ни из чего другого. Его `pattern` — это `RouterProviderSegment` и `RouterModelSegment`, соединённые одним `/`, а `maxLength` — сумма их длин плюс этот разделитель.Тип: `RouterModelId` — идентификатор модели, например `anthropic/claude-opus-4-6`, до 193 символов
+
+provider
+
+RouterProviderSegment
+
+обязательно
+
+Сегмент `provider` в нижнем регистре канонического идентификатора модели `{provider}/{model}`: партнёр, чья модель адресуется. Параметр пути `provider` маршрута вызова и поле `provider` записи каталога ссылаются на одну и ту же схему, поэтому перечисленные и принимаемые идентификаторы не расходятся.Тип: `RouterProviderSegment` — буквенно-цифровой slug, например `anthropic`, до 64 символов
+
+model
+
+RouterModelSegment
+
+обязательно
+
+Сегмент `model` в нижнем регистре канонического идентификатора модели `{provider}/{model}`: модель для запуска у этого провайдера. Используется параметром пути `model` маршрута вызова и полем `model` записи каталога по той же причине отсутствия расхождения, что и `RouterProviderSegment`.Тип: `RouterModelSegment` — буквенно-цифровой slug, например `claude-opus-4-6`, до 128 символов
+
+status
+
+RouterQueueStatus
+
+обязательно
+
+Состояние поставленного в очередь запроса Router. У него ровно три значения, и, в отличие от `RouterErrorType`, это закрытый `enum`, потому что обе схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует ошибки, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, который жёстко отвергал бы нераспознанную категорию, потерпел бы самую сильную неудачу именно тогда, когда что-то уже пошло не так. Это жизненный цикл, и жизненный цикл с четвёртым состоянием, добавленным позже, является ломающим изменением для каждого цикла опроса, написанного под него, объявлен enum или нет. Поэтому он объявлен как enum, и ограничение указано там, где его видит клиент.Тип: `RouterQueueStatus`
+
+error_type
+
+RouterErrorType
+
+Присутствует только у запроса `COMPLETED`, который не завершился успешно, с тем же смыслом, что и при чтении статуса.Тип: `RouterErrorType`
+
+enqueued_at
+
+string
+
+обязательно
+
+Когда запрос был принят в очередь, или когда начался синхронный запуск. Список упорядочен по этому полю, сначала новые.date-time
+
+started_at
+
+string
+
+Когда запрос покинул очередь и начался. Отсутствует, пока этого не произошло, и у запроса, завершившегося до начала.date-time
+
+completed_at
+
+string
+
+Когда запрос достиг `COMPLETED`. Отсутствует, пока этого не произошло.date-time
+
+recovery_url
+
+string
+
+Где узнать, что ещё можно получить для этого запроса, ничего не запуская и не списывая средства. Отсутствует, пока восстановление результатов не включено, и у синхронного запуска.
+
+asset_save_status
+
+RouterAssetSaveStatus
+
+обязательно
+
+На каком этапе находится сохранение выходов этого запроса. Здесь всегда присутствует: `not_applicable` у запроса, отправленного без `persist_outputs: true`. Остаётся читаемым после того, как сохранённый результат устарел.Тип: `RouterAssetSaveStatus`
+
+persist_outputs
+
+boolean
+
+обязательно
+
+Был ли запрос отправлен с `persist_outputs: true`. Всегда `true`, когда `scope` равен `saved`.
+
+submit_request_id
+
+string
+
+`X-Comfy-Request-Id` вызова, создавшего этот запрос. Это не `request_id`, который используют URL-адреса запроса. Отсутствует, если не был записан.
+
+credits_used
+
+string
+
+Сколько стоил этот запрос в кредитах Comfy: та же цифра и в том же формате, что и в заголовке `X-Comfy-Credits-Used` при чтении его статуса. Это цена, а не зафиксированная запись в реестре. Присутствует только у запроса, который завершился успешно и чья стоимость известна. Если поле отсутствует, стоимость неизвестна; отсутствие никогда не означает, что запрос не был списан.
+
+asset_save_error_type
+
+RouterErrorType
+
+Почему сохранение синхронного запуска находится в состоянии `failed` или `partial`, с тем же смыслом, что и при чтении статуса.Тип: `RouterErrorType`
+
+failure_stage
+
+string
+
+Где произошёл сбой, названный в `asset_save_error_type`, с тем же смыслом, что и при чтении статуса.
+
+asset_outputs
+
+array of RouterAssetOutput
+
+По одной записи на каждый сгенерированный выход, с тем же смыслом, что и при чтении статуса: отсутствует или пусто, пока `asset_save_status` равен `pending`.Тип: массив `RouterAssetOutput`
+
+assets
+
+array of RouterAsset
+
+Идентификаторы ассетов, которые сохранил этот запрос, с тем же смыслом, что и при чтении статуса.Тип: массив `RouterAsset`
+
+### RouterQueueStatus
+
+Состояние запроса Router, находящегося в очереди. Оно принимает ровно три значения, и в отличие от `RouterErrorType` это закрытый `enum`, потому что эти две схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует сбои, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, жёстко отклоняющий нераспознанную категорию, потерпит неудачу сильнее всего именно тогда, когда что-то уже пошло не так. А это состояние жизненного цикла, и добавление в жизненный цикл четвёртого состояния позже станет ломающим изменением для любого цикла опроса, написанного под него, независимо от того, объявлено оно как enum или нет, поэтому оно и объявлено как enum, а ограничение указано там, где клиент может его увидеть. Тип: `string`
+
+### RouterQueueStatusFields
+
+Та половина `RouterQueueStatusResponse`, которая не является блоком URL: идентификатор одного поставленного в очередь запроса, его текущее состояние и, если это состояние терминальное, а запуск не завершился успешно, грубая категория с указанием причины, а для ошибки `invalid_input` или `content_policy_violation` также очищенную причину, если она есть. **Поля**
+
+request_id
+
+RouterQueueRequestId
+
+обязательно
+
+Идентификатор одного поставленного в очередь запроса Router: дескриптор, по которому вызывающая сторона опрашивает состояние, отменяет запрос и получает результат.Тип: `RouterQueueRequestId`. `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+
+status
+
+RouterQueueStatus
+
+обязательно
+
+Состояние поставленного в очередь запроса Router. У него ровно три значения, и, в отличие от `RouterErrorType`, это закрытый `enum`, потому что обе схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует ошибки, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, который жёстко отвергал бы нераспознанную категорию, потерпел бы самую сильную неудачу именно тогда, когда что-то уже пошло не так. Здесь же речь о жизненном цикле, а добавление четвёртого состояния в жизненный цикл позже станет ломающим изменением для каждого цикла опроса, написанного под него, независимо от того, объявлен тот как enum или нет. Поэтому он объявлен как enum, и ограничение сформулировано там, где клиент может его увидеть.Тип: `RouterQueueStatus`
+
+queue_position
+
+RouterQueuePosition
+
+Сколько запросов стоит перед этим в очереди на момент формирования ответа. Ноль означает, что этот запрос находится в начале очереди.Тип: `RouterQueuePosition`. Не менее 0
+
+error_type
+
+RouterErrorType
+
+Присутствует только у запроса в состоянии `COMPLETED`, который не завершился успешно, и несёт ту же грубую категорию, которую чтение результата помещает в `X-Comfy-Error-Type` при возврате этой ошибки. Именно это поле отличает терминальный запрос, завершившийся успешно, от запроса, который завершился с ошибкой или был отменён: отдельного терминального статуса для них нет. При успехе поле отсутствует, а не равно null, поэтому ориентируйтесь на его наличие.Тип: `RouterErrorType`
+
+upstream_detail
+
+string
+
+Присутствует только у запроса в состоянии `COMPLETED`, у которого `error_type` равен `invalid_input` или `content_policy_violation` и который сохранил причину: та же ограниченная по длине, очищенная причина, которую чтение результата возвращает в `RouterErrorResponse.upstream_detail`, и та же, которую синхронный маршрут возвращает для той же ошибки. Она возвращается при каждом чтении, пока запрос хранится, за исключением запроса из рабочего пространства с нулевым хранением данных: он теряет причину после первого получения результата. Во всех остальных запросах, включая успех, любую другую категорию и отказ, который не сохранил причину, поле отсутствует, а не равно null, поэтому ориентируйтесь на его наличие. Составлено провайдером (или собственная причина Router в одно предложение, если Router отклонил запрос до отправки провайдеру), ограничено 200 символами и очищено от URL, имён хостов, адресов электронной почты, токенов и значений, похожих на идентификаторы; никогда не является необработанным телом ответа провайдера и представляет собой понятную человеку подсказку, а не значение для машинного разбора, поэтому ориентируйтесь на `error_type`.
+
+asset_save_status
+
+RouterAssetSaveStatus
+
+Присутствует только у запроса, принятого с `persist_outputs: true`; у всех остальных запросов отсутствует, а не равно null, поскольку они не запрашивали сохранение и здесь нечего сообщать. Оно, а также `asset_outputs`/`assets`, остаются читаемыми для запроса, сохранённый результат которого уже истёк по сроку, включая тот, на который маршрут collect теперь отвечает `410 result_expired`, поэтому именно это чтение статуса позволяет увидеть исход сохранения после того, как сам сгенерированный выход исчез из Comfy. Вызывающая сторона, которая больше не хранит `request_id`, находит его заново в списке истории `GET /v2/models/requests`, где перечислены все запросы, отправленные с `persist_outputs: true`, с этими же полями. Сохранение в состоянии `failed` или `partial` никогда не меняет собственные `status` или `error_type` этого запроса, списание средств или сохранённый результат.Тип: `RouterAssetSaveStatus`
+
+asset_save_error_type
+
+RouterErrorType
+
+Присутствует только у синхронного запуска, чей `asset_save_status` равен `failed` или `partial`, и тогда равен `persist_outputs_save_failed`. Это сбой сохранения, а никогда не сбой самого запуска: `status` остаётся `COMPLETED`, а `error_type` остаётся отсутствующим. Не запускайте запрос снова, чтобы повторить сохранение, потому что это запускает и тарифицирует новую генерацию. Запрос в очереди сообщает о неудавшемся сохранении только через `asset_save_status` и `asset_outputs`.Тип: `RouterErrorType`
+
+failure_stage
+
+string
+
+Где произошёл сбой, названный в `asset_save_error_type`. Присутствует только вместе с ним, и сегодня это `save`. Клиент должен допускать значение, которое он не распознаёт.
+
+asset_outputs
+
+array of RouterAssetOutput
+
+Присутствует только вместе с `asset_save_status` и только после того, как сохранение просмотрело документ выходов: отсутствует или пусто, пока `asset_save_status` равен `pending`. Одна запись на каждый сгенерированный выход, указывающая, был ли этот выход сохранён и, если нет, причину, сформулированную Router. Содержит те же выходы, что и `assets`, плюс эту причину.Тип: array of `RouterAssetOutput`
+
+assets
+
+array of RouterAsset
+
+Присутствует только вместе с `asset_save_status`. Одна запись для каждого выхода, который `asset_outputs` помечает как `saved`, в том же порядке, с указанием только id ассета: удобство для вызывающей стороны, которой нужны лишь идентификаторы сохранённого. Если вызывающей стороне нужно также узнать о выходе, который не был сохранён, она вместо этого читает `asset_outputs`.Тип: array of `RouterAsset`
+
+lifecycle
+
+RouterGenerationLifecycle
+
+Когда был записан каждый шаг этой генерации. Присутствует только при чтении статуса и только там, где это включено для рабочего пространства вызывающей стороны; в остальных случаях отсутствует, а не имеет значение null.Тип: `RouterGenerationLifecycle`
+
+answers
+
+RouterGenerationAnswers
+
+Прямые ответы на вопросы вызывающей стороны о генерации: всё ли ещё она выполняется, можно ли получить результат, безопасно ли отправить повторно и была ли за неё списана плата. Присутствует ровно тогда, когда присутствует `lifecycle`.Тип: `RouterGenerationAnswers`
 
 ### RouterQueueStatusResponse
 
-Текущее состояние одного запроса в очереди, дополненное теми же тремя URL, которые были возвращены при отправке. Составлен из `RouterQueueUrls`, `RouterQueueStatusFields`. Тип: `object`
+Текущее состояние одного запроса в очереди, дополненное теми же тремя URL, которые вернула отправка. Объединяет `RouterQueueUrls` и `RouterQueueStatusFields`. Тип: `object`
 
 ### RouterQueueSubmitFields
 
@@ -1638,7 +3347,7 @@ RouterQueueRequestId
 
 обязательно
 
-Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающая сторона опрашивает состояние, отменяет запрос и получает результат.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, до 36 символов
+Идентификатор одного запроса Router в очереди: дескриптор, по которому вызывающая сторона опрашивает, отменяет и получает результат.Тип: `RouterQueueRequestId` — `pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`, uuid, не более 36 символов
 
 status
 
@@ -1646,27 +3355,33 @@ RouterQueueStatus
 
 обязательно
 
-Состояние запроса Router в очереди. У него ровно три значения, и, в отличие от `RouterErrorType`, это закрытый `enum`, потому что эти две схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует сбои, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, который жёстко отклонял бы нераспознанную категорию, потерпел бы самый сильный сбой именно тогда, когда что-то уже пошло не так. А здесь речь о жизненном цикле, и добавленное позже четвёртое состояние стало бы обратно несовместимым изменением для каждого цикла опроса, написанного под него, независимо от того, объявлен ли он как enum или нет. Поэтому он объявлен как enum, а ограничение сформулировано там, где клиент может его увидеть.Тип: `RouterQueueStatus`
+Состояние запроса Router, находящегося в очереди. У него ровно три значения, и, в отличие от `RouterErrorType`, это закрытый `enum`, потому что две схемы намеренно закрыты в противоположных направлениях. `RouterErrorType` классифицирует ошибки, и предполагается, что его набор будет расти, поэтому сгенерированный клиент, жёстко отклоняющий нераспознанную категорию, потерпит неудачу сильнее всего именно тогда, когда что-то уже пошло не так. А здесь описан жизненный цикл, и добавление четвёртого состояния позже станет ломающим изменением для любого цикла опроса, написанного под него, независимо от того, объявлен он как enum или нет. Поэтому он и объявлен как enum, а ограничение сформулировано там, где клиент может его увидеть.Тип: `RouterQueueStatus`
 
 queue_position
 
 RouterQueuePosition
 
-Сколько запросов стоит перед этим в очереди на момент формирования ответа. Ноль означает, что этот запрос находится в начале очереди.Тип: `RouterQueuePosition` — не менее 0
+Сколько запросов стоит перед этим в очереди в момент формирования ответа. Ноль означает, что этот запрос первый в очереди.Тип: `RouterQueuePosition` — не менее 0
 
 estimate
 
 RouterCostEstimate
 
-Предварительная оценка стоимости для этого запроса; присутствует при новом приёме, когда оценка стоимости включена для вызывающей стороны. В ней указывается плечо провайдера, к которому был закреплён этот запрос (в очереди нет цикла резервных вариантов, поэтому `fallback_provider` никогда не меняет выполняемое плечо). Когда цифру привести невозможно, поле всё равно присутствует, со значением `source: unknown`; отправка никогда не завершается ошибкой из-за оценки. Отсутствует при идемпотентном повторе (`Idempotent-Replayed: true`), потому что исходная котировка не сохраняется. Это оценка, а не итоговое списание и не фиксация цены: выполнение оплачивается по тарифам, действующим на момент расчёта, а окончательное списание в записях об использовании и выставлении счетов вашего рабочего пространства является окончательным.Тип: `RouterCostEstimate`
+Предварительная оценка стоимости для этого запроса; присутствует при новом приёме, когда оценка стоимости включена для вызывающей стороны. Она содержит расчёт для того сегмента провайдера, к которому был закреплён этот запрос (в очереди нет цикла резервных вариантов, поэтому `fallback_provider` никогда не меняет выполняемый сегмент). Если цифру указать невозможно, поле всё равно присутствует, со значением `source: unknown`; отправка никогда не завершается ошибкой из-за оценки. Отсутствует при идемпотентном повторе (`Idempotent-Replayed: true`), поскольку исходный расчёт не сохраняется. Это оценка, а не итоговое списание и не фиксация цены: запуск списывается по тарифам, действующим на момент расчёта, а окончательным является списание, зафиксированное в записях об использовании и выставлении счетов вашего рабочего пространства.Тип: `RouterCostEstimate`
+
+warnings
+
+array of RouterWarning
+
+Неблокирующие примечания о том, как объединяются входы этого запроса. Пропускаются, если их нет или если проверка отключена. Запрос в любом случае ставится в очередь.Тип: массив `RouterWarning`
 
 ### RouterQueueSubmitResponse
 
-Дескриптор, возвращаемый при постановке запуска в очередь: идентификатор и состояние запроса вместе с тремя URL, которые адресуют остальную часть его жизненного цикла. Объединяет `RouterQueueUrls` и `RouterQueueSubmitFields`. Тип: `object`
+Дескриптор, возвращаемый при приёме запуска в очередь: идентификатор и состояние запроса в сочетании с тремя URL, которые адресуют оставшуюся часть его жизненного цикла. Объединяет `RouterQueueUrls`, `RouterQueueSubmitFields`. Тип: `object`
 
 ### RouterQueueUrls
 
-Три URL-адреса, которые адресуют оставшуюся часть времени жизни одного запроса в очереди. Они возвращаются в каждом ответе, содержащем действующий дескриптор, чтобы клиент никогда не составлял URL-адрес очереди самостоятельно. **Поля**
+Три URL-адреса, которые обеспечивают оставшуюся часть времени жизни одного запроса в очереди. Возвращаются в каждом ответе, содержащем активный дескриптор, чтобы клиент никогда не составлял URL-адрес очереди самостоятельно. **Поля**
 
 status_url
 
@@ -1682,7 +3397,7 @@ string
 
 обязательно
 
-Абсолютный URL-адрес, по которому собирается результат этого запроса.URI
+Абсолютный URL-адрес, с которого забирается результат этого запроса.URI
 
 cancel_url
 
@@ -1754,7 +3469,7 @@ int64
 
 ### RouterValidationErrorContext
 
-Детали, предоставленные провайдером, о правиле валидации, которое не прошло проверку. Тип: `object`
+Детали, предоставленные провайдером, о правиле валидации, которое завершилось ошибкой. Тип: `object`
 
 ### RouterValidationErrorDetail
 
@@ -1766,7 +3481,7 @@ array of any
 
 обязательно
 
-Путь к некорректному полю, начиная с самого внешнего сегмента. Например, `["body", "image_url"]` или `["body", "images", 0]`, где целое число задаёт индекс в массиве.
+Путь к проблемному полю, начиная с самого внешнего сегмента. Например, `["body", "image_url"]` или `["body", "images", 0]`, где целое число задаёт индекс в массиве.
 
 msg
 
@@ -1782,27 +3497,27 @@ string
 
 обязательно
 
-Конкретная машиночитаемая причина этой ошибки, передаваемая от провайдера без изменений. Именно по этому значению ветвится иерархия типизированных исключений SDK, а `error_type` в заголовке ответа является лишь его укрупнённой категорией.
+Конкретная машиночитаемая причина этой ошибки, передаваемая от провайдера без изменений. Именно по этому значению ветвится иерархия исключений типизированного SDK; `error_type` в заголовке ответа это лишь его обобщённая категория.
 
 ctx
 
 RouterValidationErrorContext
 
-Нарушенная граница для одного `RouterValidationErrorDetail`, перенесённая от провайдера дословно. Например, `{"limit_value": 8}` вместе с `greater_than`, `{"min_width": 512}` вместе с `image_too_small` или `{"max_size_bytes": 10485760}` вместе с `file_too_large`. Набор ключей зависит от провайдера и типа ошибки, поэтому это намеренно открытый объект: сузить его до фиксированного списка полей или вложить в строку `msg` означает, что портированная интеграция скомпилируется и затем молча потеряет ветвь, которая читала эту границу. Отсутствует, если тип ошибки не несёт границы.Type: `RouterValidationErrorContext`
+Нарушенное ограничение для одного `RouterValidationErrorDetail`, передаваемое от провайдера дословно. Например, `{"limit_value": 8}` вместе с `greater_than`, `{"min_width": 512}` вместе с `image_too_small` или `{"max_size_bytes": 10485760}` вместе с `file_too_large`. Набор ключей зависит от провайдера и типа ошибки, поэтому это намеренно открытый объект: сужение до фиксированного списка полей или сворачивание в строку `msg` это ровно тот способ, которым портированная интеграция компилируется и затем молча теряет ветвь, читавшую ограничение. Отсутствует, когда тип ошибки не несёт ограничения.Тип: `RouterValidationErrorContext`
 
 input
 
 RouterValidationErrorInput
 
-Некорректное значение входа, возвращаемое дословно, чтобы вызывающий код видел, что было отклонено, не выводя это заново из `loc`. Любой тип JSON: строка, число, булево значение, массив, объект или null, поэтому эта схема намеренно оставлена без типа, а не сужена до объекта. Отсутствует, если провайдер не возвращает вход обратно.Type: `RouterValidationErrorInput`
+Проблемное входное значение, возвращаемое дословно, чтобы вызывающая сторона могла увидеть, что было отклонено, не выводя это заново из `loc`. Любой тип JSON: строка, число, булево значение, массив, объект или null, поэтому эта схема намеренно оставлена нетипизированной, а не сужена до объекта. Отсутствует, когда провайдер не возвращает вход обратно.Тип: `RouterValidationErrorInput`
 
 ### RouterValidationErrorInput
 
-Отклонённое значение входа, если провайдер его включает.
+Отклонённое значение входа, если провайдер его передаёт.
 
 ### RouterValidationErrorResponse
 
-Тело ошибки валидации `422`. Категория указана в заголовке `X-Comfy-Error-Type`. **Поля**
+Тело ошибки валидации `422`. Категория указана в `X-Comfy-Error-Type`. **Поля**
 
 detail
 
@@ -1810,7 +3525,37 @@ array of RouterValidationErrorDetail
 
 обязательно
 
-Все ошибки валидации, обнаруженные в запросе, по одной записи на каждое проблемное поле.Тип: массив `RouterValidationErrorDetail`
+Все ошибки валидации, обнаруженные в запросе: по одной записи на каждое проблемное поле.Тип: массив из `RouterValidationErrorDetail`
+
+### RouterWarning
+
+Неблокирующее примечание о принятом запросе. Оно никогда не изменяет статус ответа и никогда не повторяет значение, отправленное в запросе. **Поля**
+
+code
+
+string
+
+обязательно
+
+Стабильный код причины, например `setting_conflict`, `inputs_conflict` или `too_few_items`. Новые коды могут добавляться, поэтому неизвестный код следует считать общим предупреждением.
+
+field
+
+string
+
+обязательно
+
+Поле запроса, к которому относится примечание, в виде пути, например `body.duration`.
+
+message
+
+string
+
+обязательно
+
+Понятное человеку пояснение. Не разбирайте его.
+
+Последнее изменение 24 декабря 2026 г.
 
 Была ли эта страница полезной?
 
@@ -1818,4 +3563,4 @@ array of RouterValidationErrorDetail
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/development/comfy-router/reference.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/development/comfy-router/reference)
 
-[Перейти со Stability API](https://docs.comfy.org/ru/development/comfy-router/stability-migration)[Заголовки](https://docs.comfy.org/ru/development/comfy-router/headers)
+[Grok Imagine Video](https://docs.comfy.org/ru/development/comfy-router/models/xai/grok-imagine-video/code)[Заголовки](https://docs.comfy.org/ru/development/comfy-router/headers)

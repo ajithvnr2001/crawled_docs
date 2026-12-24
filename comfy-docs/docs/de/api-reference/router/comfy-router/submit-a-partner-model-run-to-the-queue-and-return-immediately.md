@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/submit-a-partner-model-run-to-the-queue-and-return-immediately/
 title: Submit a partner model run to the queue and return immediately. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:42.492230+00:00
+fetched_at: 2026-12-24T14:43:56.478023+00:00
 ---
 
 # Submit a partner model run to the queue and return immediately. - ComfyUI
@@ -179,8 +179,22 @@ cURL
         "min_amount_cents": 123,
         "max_amount_cents": 123,
         "credits": 123,
-        "reason": "<string>"
-      }
+        "reason": "<string>",
+        "warnings": [
+          {
+            "code": "<string>",
+            "field": "<string>",
+            "message": "<string>"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -822,8 +836,22 @@ cURL
         "min_amount_cents": 123,
         "max_amount_cents": 123,
         "credits": 123,
-        "reason": "<string>"
-      }
+        "reason": "<string>",
+        "warnings": [
+          {
+            "code": "<string>",
+            "field": "<string>",
+            "message": "<string>"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -1462,6 +1490,14 @@ estimate
 object
 
 The pre-flight cost estimate for this request, present on a fresh admission when the cost estimate is enabled for the caller. It quotes the provider leg this request was pinned to (the queue has no fallback loop, so `fallback_provider` never changes the leg that runs). When no figure can be given it is still present, with `source: unknown`; the submission never fails because of the estimate. Omitted on an idempotent replay (`Idempotent-Replayed: true`), because the original quote is not stored. It is an estimate, not the final charge, and not a price lock: the run is charged at the rates in force when it is rated, and the settled charge in your workspace's usage and billing records is final.
+
+Show child attributes
+
+warnings
+
+object[]
+
+Non-blocking notes about how the inputs of this request combine. Omitted when there are none, or when the check is off. The request is queued either way.
 
 Show child attributes
 

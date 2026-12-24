@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/submit-a-partner-model-run-to-the-queue-and-return-immediately/
 title: Submit a partner model run to the queue and return immediately. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:16.608229+00:00
+fetched_at: 2026-12-24T14:43:58.360957+00:00
 ---
 
 # Submit a partner model run to the queue and return immediately. - ComfyUI
@@ -179,8 +179,22 @@ cURL
         "min_amount_cents": 123,
         "max_amount_cents": 123,
         "credits": 123,
-        "reason": "<string>"
-      }
+        "reason": "<string>",
+        "warnings": [
+          {
+            "code": "<string>",
+            "field": "<string>",
+            "message": "<string>"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -822,8 +836,22 @@ cURL
         "min_amount_cents": 123,
         "max_amount_cents": 123,
         "credits": 123,
-        "reason": "<string>"
-      }
+        "reason": "<string>",
+        "warnings": [
+          {
+            "code": "<string>",
+            "field": "<string>",
+            "message": "<string>"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "code": "<string>",
+          "field": "<string>",
+          "message": "<string>"
+        }
+      ]
     }
     
     
@@ -1353,7 +1381,7 @@ boolean
 
 predeterminado:false
 
-Asks Comfy to save this request's finished output into your Comfy Cloud workspace, where it is kept like any other workspace asset instead of expiring with the result's links. Only `true` and `false` are accepted; any other value is refused `400` with `error_type: invalid_input`. Omitted, or `false` (the default): nothing is saved, exactly as before. `true` is checked before the request is queued, in this order. While saving is not turned on for this environment it is refused `403` with `error_type: not_enabled`. A workspace that has zero data retention enabled can never save outputs, and is refused `403` with `error_type: persist_outputs_forbidden`; submit again without `persist_outputs` to run the request without saving. If the workspace's retention setting cannot be confirmed yet, the request is refused `503` with `error_type: service_unavailable`; retry with backoff. Otherwise the request is queued as usual and the save is recorded on it. A resubmit with the same `Idempotency-Key` must send the same `persist_outputs` value as the original, or it is refused `409`. Only the queued submit accepts it; the synchronous `POST /v2/models/{provider}/{model}` refuses `persist_outputs=true`.
+Asks Comfy to save this request's finished output into your Comfy Cloud workspace, where it is kept like any other workspace asset instead of expiring with the result's links. Only `true` and `false` are accepted; any other value is refused `400` with `error_type: invalid_input`. Omitted, or `false` (the default): nothing is saved, exactly as before. `true` is checked before the request is queued, in this order. While saving is not turned on for this environment it is refused `403` with `error_type: not_enabled`. A workspace that has zero data retention enabled can never save outputs, and is refused `403` with `error_type: persist_outputs_forbidden`; submit again without `persist_outputs` to run the request without saving. If the workspace's retention setting cannot be confirmed yet, the request is refused `503` with `error_type: service_unavailable`; retry with backoff. Otherwise the request is queued as usual and the save is recorded on it. A resubmit with the same `Idempotency-Key` must send the same `persist_outputs` value as the original, or it is refused `409`. The synchronous `POST /v2/models/{provider}/{model}` has its own rules for `persist_outputs=true`, and refuses it where saving on synchronous calls is not turned on.
 
 #### Cuerpo
 
@@ -1462,6 +1490,14 @@ estimate
 object
 
 The pre-flight cost estimate for this request, present on a fresh admission when the cost estimate is enabled for the caller. It quotes the provider leg this request was pinned to (the queue has no fallback loop, so `fallback_provider` never changes the leg that runs). When no figure can be given it is still present, with `source: unknown`; the submission never fails because of the estimate. Omitted on an idempotent replay (`Idempotent-Replayed: true`), because the original quote is not stored. It is an estimate, not the final charge, and not a price lock: the run is charged at the rates in force when it is rated, and the settled charge in your workspace's usage and billing records is final.
+
+Show child attributes
+
+warnings
+
+object[]
+
+Non-blocking notes about how the inputs of this request combine. Omitted when there are none, or when the check is off. The request is queued either way.
 
 Show child attributes
 

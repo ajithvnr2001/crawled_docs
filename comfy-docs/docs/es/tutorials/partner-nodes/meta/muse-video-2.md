@@ -1,0 +1,162 @@
+---
+url: https://docs.comfy.org/es/tutorials/partner-nodes/meta/muse-video-2/
+title: Muse Video 2.0 en ComfyUI: generaci\u00f3n de video de 30 segundos con audio - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-24T14:43:45.923625+00:00
+---
+
+# Muse Video 2.0 en ComfyUI: generación de video de 30 segundos con audio - ComfyUI
+
+> Source: https://docs.comfy.org/es/tutorials/partner-nodes/meta/muse-video-2/
+
+## En esta página
+
+Volver arriba
+
+  * En qué destaca Muse Video 2.0
+  * Usarlo
+  * Flujos de trabajo
+    * Muse Video 2.0: Texto a video
+    * Muse Video 2.0: Imagen a video
+    * Muse Video 2.0: Edición de video
+    * Muse Video 2.0: Extensión de video
+
+
+
+Meta
+
+# Muse Video 2.0 en ComfyUI: generación de video de 30 segundos con audio
+
+Copiar páginaCopiar página
+
+Ejecuta Muse Video 2.0 de Meta en ComfyUI: texto a video e imagen a video con audio generado de 4 a 30 segundos, edición y extensión de video.
+
+Copiar páginaCopiar página
+
+Meta Muse Video 2.0 es el modelo de video de Meta, disponible en ComfyUI a través de tres Nodos asociados: `Meta Muse Video` para texto a video e imagen a video, `Meta Muse Video Edit` para editar o cambiar el estilo de material existente, y `Meta Muse Video Extend` para continuar un clip. Cada nodo incluye un selector `model` configurado en `muse-video-2.0`. El modelo genera video con audio, y el prompt también dirige el sonido.
+
+## En qué destaca Muse Video 2.0
+
+  * **Video con sonido a partir de un solo prompt** : describe el sujeto, el movimiento, el ángulo de cámara y el audio que quieres en un solo prompt
+  * **De 4 a 30 segundos por ejecución** : `duration` acepta de 4 a 30 segundos y el nodo usa 10 por defecto
+  * **Texto a video e imagen a video en el mismo nodo** : conecta una imagen de referencia y se convierte en el fotograma inicial. Una imagen establece el primer fotograma y las demás actúan como referencias, hasta 20 en total
+  * **Seis relaciones de aspecto** : 16:9, 9:16, 4:3, 3:4, 1:1 y 21:9
+  * **Editar material existente** : nombra un clip como `@Video1` y describe el cambio; el modelo conserva el movimiento, el movimiento de cámara y el audio que le pides conservar
+  * **Audio de referencia** : hasta 5 clips de audio de referencia en los nodos de generación y edición, a los que haces referencia en el prompt como `@Audio1`, `@Audio2`, etc.
+
+
+
+## Usarlo
+
+Las plantillas son plantillas de API en la nube: necesitan una cuenta de Comfy con créditos, no descargan archivos de modelo y requieren ComfyUI 0.49.4 o posterior. El video se factura por segundo de video generado, y los nodos de edición y extensión se facturan también por segundo de video de entrada. Consulta [Créditos de Nodos de Socio](https://docs.comfy.org/es/tutorials/partner-nodes/pricing) para ver las tarifas por modelo y [Límites de concurrencia](https://docs.comfy.org/es/tutorials/partner-nodes/concurrency-limits) para saber cuántas solicitudes puedes tener en curso al mismo tiempo.
+
+Para usar los Nodos asociados, debes asegurarte de haber iniciado sesión correctamente y de estar utilizando un entorno de red permitido. Consulta la sección [Descripción general de los Nodos asociados](https://docs.comfy.org/es/tutorials/partner-nodes/overview) de la documentación para conocer los requisitos específicos de uso de los Nodos asociados.
+
+  * Usuarios locales
+
+  * Usuarios de Cloud
+
+
+
+
+Asegúrate de que tu ComfyUI esté actualizado.
+
+  * [Descargar ComfyUI](https://www.comfy.org/download)
+  * [Guía de actualización](https://docs.comfy.org/es/installation/update_comfyui)
+
+Los flujos de trabajo de esta guía se encuentran en las [Plantillas de flujos de trabajo](https://docs.comfy.org/es/interface/features/template). Si no los encuentras en las plantillas, es posible que tu ComfyUI esté desactualizado.Si faltan nodos al cargar un flujo de trabajo, estas son las posibles razones:
+
+  1. No estás usando la última versión de ComfyUI (versión nocturna)
+  2. Algunos nodos fallaron al importarse durante el inicio
+
+
+
+  * [Cloud](https://cloud.comfy.org) se actualizará después del lanzamiento estable de ComfyUI.
+
+Por lo tanto, si notas que falta algún nodo central en este documento, puede deberse a que los nuevos nodos centrales aún no se han publicado en la última versión estable. Espera al próximo lanzamiento estable.
+
+## Flujos de trabajo
+
+### Muse Video 2.0: Texto a video
+
+Genera una toma con sonido a partir de un prompt de texto. El prompt de ejemplo pide una toma continua de seguimiento de un hidroavión rojo despegando de un lago alpino, con el zumbido del motor y el chapoteo del agua descritos en el prompt.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Muse Video 2.0: Text to Video” en la Biblioteca de plantillas
+
+No se necesitan archivos de entrada. Escribe el prompt, configura `duration` y `ratio`, luego ejecuta el flujo de trabajo.
+
+### Muse Video 2.0: Imagen a video
+
+Anima una imagen fija. La primera imagen se convierte en el fotograma inicial y el prompt describe qué se mueve mientras el modelo continúa la toma; aquí, una ballena que pasa por encima de la cámara a través de una ciudad sumergida. **Materiales de entrada**
+
+## Imagen de entrada: pelagic_avenue.png
+
+Una ballena jorobada que asciende por una avenida de una ciudad sumergida con rascacielos resplandecientes, vista desde abajo
+
+Al abrir la plantilla desde la Biblioteca de plantillas, la imagen se carga automáticamente; si importas el JSON descargado, descarga `pelagic_avenue.png` y selecciónala en el nodo `LoadImage`.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Muse Video 2.0: Image to Video” en la Biblioteca de plantillas
+
+Configura `ratio` para que coincida con la imagen de partida. Las imágenes adicionales conectadas en el mismo nodo funcionan como referencias solicitadas en el prompt, y el prompt de ejemplo nombra su imagen como `@Image1`.
+
+### Muse Video 2.0: Edición de video
+
+Edita un video existente con una instrucción mientras conservas el movimiento. El ejemplo reemplaza al gato naranja por un tigre blanco y pide que la colocación de las patas, la velocidad de caminata, el encuadre, el movimiento de la cámara y el audio se mantengan igual. **Materiales de entrada**
+
+## Video de entrada: muse_ginger_cat.mp4
+
+Un gato naranja que camina por un callejón azul cobalto iluminado por el sol
+
+Al abrir la plantilla desde la Biblioteca de plantillas, el clip se carga automáticamente; si importas el JSON descargado, descarga `muse_ginger_cat.mp4` y selecciónalo en el nodo `LoadVideo`.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Muse Video 2.0: Video Editing” en la Biblioteca de plantillas
+
+Puedes conectar hasta 5 clips, llamados `@Video1`, `@Video2` y así sucesivamente. Cada clip de entrada debe estar a 24 fps en 1280x720, 720x1280, 960x720, 720x960, 720x720 o 1680x720, durar al menos 4 segundos y tener como máximo 50 MB, y la suma de todas las entradas no puede superar los 30 segundos.
+
+### Muse Video 2.0: Extensión de video
+
+Continúa un clip desde su último fotograma. El ejemplo extiende un time lapse de peonías de cinco segundos para que la flor se abra por completo y una abeja melífera se pose en los estambres. **Materiales de entrada**
+
+## Video de entrada: muse_peony_bud.mp4
+
+Una peonía rosa coral en capullo sobre un fondo verde oscuro
+
+Al abrir la plantilla desde la Biblioteca de plantillas, el clip se carga automáticamente; si importas el JSON descargado, descarga `muse_peony_bud.mp4` y selecciónalo en el nodo `LoadVideo`.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Muse Video 2.0: Video Extend” en la Biblioteca de plantillas
+
+`duration` es la duración de la sección añadida, no la duración del clip finalizado, y el nodo devuelve solo la continuación. Únela al clip original si quieres un solo archivo continuo. El clip de entrada sigue los mismos límites de 24 fps, tamaño, 4 segundos y 50 MB que el flujo de trabajo de edición.
+
+Última modificación el 24 de diciembre de 2026
+
+¿Esta página le ayudó?
+
+SíNo
+
+[Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/tutorials/partner-nodes/meta/muse-video-2.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/tutorials/partner-nodes/meta/muse-video-2)
+
+[Luma imagen a video](https://docs.comfy.org/es/tutorials/partner-nodes/luma/luma-image-to-video)[MiniMax (Hailuo)](https://docs.comfy.org/es/tutorials/partner-nodes/minimax/overview)

@@ -1,15 +1,17 @@
 ---
 url: https://docs.comfy.org/cloud/import-models/
-title: Import models - ComfyUI
+title: Import Civitai and Hugging Face models into Comfy Cloud - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:49:34.185923+00:00
+fetched_at: 2026-12-24T14:44:04.164046+00:00
 ---
 
-# Import models - ComfyUI
+# Import Civitai and Hugging Face models into Comfy Cloud - ComfyUI
 
 > Source: https://docs.comfy.org/cloud/import-models/
 
 ## On this page
+
+Back to top
 
   * Overview
   * Requirements
@@ -17,6 +19,7 @@ fetched_at: 2026-10-17T10:49:34.185923+00:00
     * 1\. Access the import feature
     * 2\. Paste the link
   * How to view imported models
+  * Rename an imported model
   * How to get model import links
     * 1\. Get link from Civitai
     * 2\. Get link from Hugging Face
@@ -30,46 +33,30 @@ fetched_at: 2026-10-17T10:49:34.185923+00:00
 
 Cloud Exclusive
 
-# Import models
+# Import Civitai and Hugging Face models into Comfy Cloud
 
 Copy pageCopy page
 
-Learn how to import models from Civitai and Hugging Face to Comfy Cloud
+Import models from Civitai or Hugging Face into Comfy Cloud with a Creator plan or higher, including private models through your platform API keys.
 
 Copy pageCopy page
 
 This is a **Comfy Cloud** feature and is only available in the cloud version. To learn more about Comfy Cloud, see [Comfy Cloud](https://docs.comfy.org/get_started/cloud).
 
-## 
-
-​
-
-Overview
+## Overview
 
 Comfy Cloud allows you to import models directly from Civitai and Hugging Face. This feature is available for users with a **Creator** subscription or higher.
 
-## 
-
-​
-
-Requirements
+## Requirements
 
   * **Subscription** : Creator tier or above
   * **Supported sources** : Civitai and Hugging Face
 
 
 
-## 
+## How to import models
 
-​
-
-How to import models
-
-### 
-
-​
-
-1\. Access the import feature
+### 1\. Access the import feature
 
 ![Import](https://mintcdn.com/dripart/-QDp41xfxDglkAeZ/images/cloud/import_model/import_model.png?fit=max&auto=format&n=-QDp41xfxDglkAeZ&q=85&s=0621b50c1cc510ddcdd5bb69f96625b7)
 
@@ -78,11 +65,7 @@ How to import models
 
 
 
-### 
-
-​
-
-2\. Paste the link
+### 2\. Paste the link
 
   1. Paste the model link you obtained from Hugging Face or Civitai. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-1.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=077d3bf113f8139db1ce9f94e3c42202)
   2. If the link is valid, you will see a confirmation indicator and can click the `Continue` button to proceed. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=3b35abf880dc14c6d0186e1e6a104f92)
@@ -92,39 +75,31 @@ How to import models
 
 
 
-## 
-
-​
-
-How to view imported models
+## How to view imported models
 
 In the Model Library, select “My Models” in the dropdown filter to filter out the models you imported. ![Imported Models](https://mintcdn.com/dripart/506FEUHoNW04mqdV/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=506FEUHoNW04mqdV&q=85&s=9e0b5c5f1a200c7337f94aa67d7ffd36)
 
-## 
+## Rename an imported model
 
-​
+  1. In the Model Library, hover over the model card and click the **Model Info** icon in the upper right.
+  2. Under **Basic Info** , double-click the current name below **Display Name** , or hover over the name and click the pencil.
+  3. Type a new name and press **Enter** to save it.
 
-How to get model import links
+This changes the display name. The original **File Name** stays the same. If the pencil does not appear when you hover, the model is read-only or you don’t have permission to edit it.
 
-### 
+## How to get model import links
 
-​
-
-1\. Get link from Civitai
+### 1\. Get link from Civitai
 
   1. Go to [Civitai](https://civitai.com/) and find the model you want to import.
   2. Right-click the download button and select “Copy link address” to get the model download link.
 
 ![Copy Civitai Link](https://mintcdn.com/dripart/-QDp41xfxDglkAeZ/images/cloud/import_model/copy_civitai_link.png?fit=max&auto=format&n=-QDp41xfxDglkAeZ&q=85&s=48e3791d2dda7a9df235b1b4e73b0942)
 
-### 
-
-​
-
-2\. Get link from Hugging Face
+### 2\. Get link from Hugging Face
 
   1. Go to [Hugging Face](https://huggingface.co/) and find the model repository you want to import.
-  2. Navigate to the model files page. Supported formats are typically “.safetensor” or “.sft” files. Click on the specific model name to enter its detail page.
+  2. Navigate to the model files page. The supported format is “.safetensors”. Click on the specific model name to enter its detail page.
 
 ![Copy Huggingface model link](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/copy_huggingface_link-1.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=786214df669fd53613b295e6bd6e8cef)
 
@@ -132,19 +107,11 @@ How to get model import links
 
 ![Copy Huggingface model link](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/copy_huggingface_link-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=4681f3e56576eb36ad4e26287bebc65b)
 
-## 
-
-​
-
-Import private models
+## Import private models
 
 If you want to import private models from Hugging Face or Civitai, you need to configure your API keys first.
 
-### 
-
-​
-
-1\. Generate your API keys
+### 1\. Generate your API keys
 
 First, you need to generate API keys from the respective platforms:
 
@@ -166,11 +133,7 @@ First, you need to generate API keys from the respective platforms:
 
 
 
-### 
-
-​
-
-2\. Save your API keys
+### 2\. Save your API keys
 
   1. Go to [Comfy Cloud Settings](https://cloud.comfy.org) and navigate to the **Secrets** section.
 
@@ -184,11 +147,7 @@ First, you need to generate API keys from the respective platforms:
 
 
 
-### 
-
-​
-
-3\. Import the private model
+### 3\. Import the private model
 
 Once your API keys are configured, you can import private models using the same process as public models:
 
@@ -200,15 +159,11 @@ Once your API keys are configured, you can import private models using the same 
 
 Make sure your API key has the necessary permissions to access the specific private model you want to import.
 
-## 
-
-​
-
-FAQ
+## FAQ
 
 Are there restrictions on what models I can upload?
 
-Yes. Only **safetensor** file types are supported. There is effectively no file size limit (up to 100GB).
+Yes. Only **safetensors** files are supported. There is effectively no file size limit (up to 100GB).
 
 Are the models I upload private or shared with everyone?
 
@@ -256,32 +211,12 @@ What actually limits import is not the model category, but these rules:
 
 
 
+Last modified on December 24, 2026
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/cloud/import-models.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/cloud/import-models)
 
-[Share workflowsPrevious](https://docs.comfy.org/cloud/share-workflow)[ComfyUI Text to Image WorkflowNext](https://docs.comfy.org/tutorials/basic/text-to-image)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Publish workflows](https://docs.comfy.org/cloud/publish-workflow)[Text to Image](https://docs.comfy.org/tutorials/basic/text-to-image)
