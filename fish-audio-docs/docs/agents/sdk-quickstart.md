@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/sdk-quickstart/
 title: Voice Agents Quickstart with the SDKs - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:30.825068+00:00
+fetched_at: 2026-12-24T14:59:30.390612+00:00
 ---
 
 # Voice Agents Quickstart with the SDKs - Fish Audio
@@ -53,10 +53,11 @@ Go
     
     
     
-    go get github.com/fishaudio/fish-audio-go@v1.8.0
+    go mod init first-agent
+    go get github.com/fishaudio/fish-audio-go
     
 
-The SDKs read the key from `FISH_API_KEY`:
+In an existing Go module, skip `go mod init`. In Go, agents need v1.8.0 or later. The SDKs read the key from `FISH_API_KEY`:
     
     
     export FISH_API_KEY="your_api_key"

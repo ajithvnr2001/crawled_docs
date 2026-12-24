@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:42.367299+00:00
+fetched_at: 2026-12-24T14:59:29.801555+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -295,6 +295,8 @@ Then generate speech with your chosen voice:
 
   * JavaScript
 
+  * Go
+
 
 
     
@@ -347,6 +349,46 @@ Then generate speech with your chosen voice:
     await writeFile("custom_voice.mp3", buffer);
     
     console.log("✓ Audio saved to custom_voice.mp3");
+    
+
+Replace `main.go` with:
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	referenceID := os.Getenv("REFERENCE_ID")
+    	if referenceID == "" {
+    		log.Fatal("Set REFERENCE_ID first")
+    	}
+    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	defer client.Close()
+    
+    	ctx := context.Background()
+    	audio, err := client.TTS.Convert(ctx, &fishaudio.ConvertParams{
+    		Text:        "This is a custom voice from Fish Audio! You can explore hundreds of different voices on the platform, or even create your own.",
+    		ReferenceID: referenceID,
+    		Model:       "s3-pro",
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    
+    	if err := os.WriteFile("custom_voice.mp3", audio, 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Saved custom_voice.mp3")
+    }
     
 
 ## Support

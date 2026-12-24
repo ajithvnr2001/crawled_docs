@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:20.141589+00:00
+fetched_at: 2026-12-24T14:59:25.674980+00:00
 ---
 
 # Client - Fish Audio
@@ -177,7 +177,7 @@ Call an endpoint of the API that this version of the SDK has no method for. It i
   * `path` \- Path of the endpoint, such as `/v1/agent/agents`
   * `query` \- Query parameters
   * `body` \- JSON body. Not together with a form or files
-  * `form` \- Form fields
+  * `form` \- Form fields, sent as multipart/form-data
   * `files` \- Files to upload, by form field: a `Path`, an open binary file with a file name, or a tuple of file name, content and optionally content type, such as `("faq.md", stream)`. The API needs the file’s name: content without one raises TypeError
   * `request_options` \- Request-level overrides. A GET is sent again up to `max_retries` times, anything else is sent once
 
@@ -327,7 +327,7 @@ Call an endpoint of the API that this version of the SDK has no method for. It i
   * `path` \- Path of the endpoint, such as `/v1/agent/agents`
   * `query` \- Query parameters
   * `body` \- JSON body. Not together with a form or files
-  * `form` \- Form fields
+  * `form` \- Form fields, sent as multipart/form-data
   * `files` \- Files to upload, by form field: a `Path`, an open binary file with a file name, or a tuple of file name, content and optionally content type, such as `("faq.md", stream)`. The API needs the file’s name: content without one raises TypeError
   * `request_options` \- Request-level overrides. A GET is sent again up to `max_retries` times, anything else is sent once
 

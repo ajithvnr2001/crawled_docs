@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/errors/
 title: Errors & Retries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:41.292395+00:00
+fetched_at: 2026-12-24T14:59:27.631763+00:00
 ---
 
 # Errors & Retries - Fish Audio
@@ -81,11 +81,11 @@ Exception| Raised when| Notes
 `ASRRealtimeError`| a realtime speech-to-text session ended with an error| Subclass of `WebSocketError`; carries `.error_type`, `.code`, `.request_id`, and `.close_code`, each `None` when not sent. A recoverable error does not raise: it arrives as an `error` event and the session goes on  
 `DependencyError`| a required system tool is missing (e.g. ffmpeg for `play()`)| Carries `.dependency` and `.install_command`  
   
-Every `FishAudioError` has `e.trace_id` and `e.error_code` (either can be `None`) since 1.10.0. An error inside a realtime session carries the trace id of that session.
+Every `FishAudioError` has `e.trace_id` and `e.error_code` (either can be `None`) since 1.10.0. An error inside a realtime session carries the trace id of that session. `e.error_code` is the `x-fish-error-code` header, and since 1.22.0 else the body’s `reason`, else its `code`, so unreadable audio gives `invalid_audio`.
 
 Before 1.10.0, `400`, `402` and `422` raised a plain `APIError`; a connection failure or timeout raised httpx’s own error (`httpx.ConnectError`, `httpx.ReadTimeout`, …); a refused `tts.stream_websocket` handshake raised `httpx_ws.WebSocketUpgradeError`; and a lost realtime connection raised `httpx_ws.WebSocketNetworkError` on text to speech (in 1.9.1 also a `WebSocketError`) and a plain `WebSocketError` on speech to text. Code that catches those classes keeps working on 1.10.0, because the new errors are also instances of them, but catching the httpx and httpx-ws classes is deprecated. The [release notes](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.10.0) list every change.
 
-Invalid input fails in one of two places. Values the SDK checks itself, such as `TTSConfig(format="bad")` or `TTSConfig(chunk_length=99)`, raise pydantic’s `ValidationError` before any request is sent; it is not a `FishAudioError`. Values the SDK passes on, such as `format="bad"` given straight to `tts.convert()`, are checked by the API and come back as an `APIError`: `400` from text to speech (also for a `reference_id` that doesn’t exist), `422` for an invalid query parameter such as `voices.list(page_size=0)`. Catch `APIError`, not `fishaudio.exceptions.ValidationError` (none is raised at runtime).A few errors are not a `FishAudioError` on purpose: an exception from your own `stream_websocket` text or audio source reaches you unchanged, a text source of the wrong kind raises `TypeError` before connecting, and a WebSocket message the SDK cannot decode raises the decoder’s error (on text to speech, a text frame where audio was expected raises httpx-ws’s `WebSocketInvalidTypeReceived`). `tts.stream_with_timestamps()` is not one of these: an event it cannot read raises `FishAudioError`.
+Invalid input fails in one of two places. Values the SDK checks itself, such as `TTSConfig(format="bad")` or `TTSConfig(chunk_length=99)`, raise pydantic’s `ValidationError` before any request is sent; it is not a `FishAudioError`. A `speed=` outside 0.5 to 2.0 raises a plain `ValueError` since 1.22.0; `except ValueError` catches both. Values the SDK passes on, such as `format="bad"` given straight to `tts.convert()`, are checked by the API and come back as an `APIError`: `400` from text to speech (also for a `reference_id` that doesn’t exist), `422` for an invalid query parameter such as `voices.list(page_size=0)`. Catch `APIError`, not `fishaudio.exceptions.ValidationError` (none is raised at runtime).A few errors are not a `FishAudioError` on purpose: an exception from your own `stream_websocket` text or audio source reaches you unchanged, a text source of the wrong kind raises `TypeError` before connecting, and a WebSocket message the SDK cannot decode raises the decoder’s error (on text to speech, a text frame where audio was expected raises httpx-ws’s `WebSocketInvalidTypeReceived`). `tts.stream_with_timestamps()` is not one of these: an event it cannot read raises `FishAudioError`.
 
 ## Handling errors
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/quickstart/
 title: Voice Agents Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:30.508578+00:00
+fetched_at: 2026-12-24T14:59:27.138454+00:00
 ---
 
 # Voice Agents Quickstart - Fish Audio
@@ -81,7 +81,7 @@ Go to [Agents](https://fish.ai/app/agents) and click **New agent**. Give it a na
 
 Write the system prompt
 
-On the **Configuration** page, write the system prompt that defines who your agent is and how it should behave (up to 64,000 tokens, 32,000 on gemma-4-26b-a4b-it). Optionally set a **First message** so the agent opens the conversation.Edits save automatically as a draft.
+On the **Configuration** page, write the system prompt that defines who your agent is and how it should behave (up to 64,000 tokens, 32,000 on realtime-1-mini). Optionally set a **First message** so the agent opens the conversation.Edits save automatically as a draft.
 
 3
 
@@ -165,7 +165,7 @@ Save the agent ID
     export AGENT_ID="the agent_id from the response"
     
 
-`system_prompt` is limited to 64,000 tokens (32,000 on `google/gemma-4-26b-a4b-it`), and longer prompts return `422`. Keeping it under 2,000 tokens is recommended for latency and cost.
+`system_prompt` is limited to 64,000 tokens (32,000 on `fishaudio/realtime-1-mini`), and longer prompts return `422`. Keeping it under 2,000 tokens is recommended for latency and cost.
 
 3
 

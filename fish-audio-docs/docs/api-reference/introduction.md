@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:49.243712+00:00
+fetched_at: 2026-12-24T14:59:28.007740+00:00
 ---
 
 # Introduction - Fish Audio
@@ -56,7 +56,7 @@ The Voice Agents API (`/v1/agent`) and its webhooks write every time as RFC 3339
 
 ## OpenAPI Schema
 
-Fish Audio publishes a canonical OpenAPI schema at <https://api.fish.audio/openapi.json>. When working with AI coding agents or IDE assistants, mention this schema URL as part of your prompt or project context so the agent can understand Fish Audio’s endpoints, request and response models, authentication requirements, and supported parameters directly from the machine-readable API contract.
+Fish Audio publishes a canonical OpenAPI schema at <https://api.fish.audio/openapi.json>. It covers the HTTP API, except [Chat Completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions) and the [OpenAI- and ElevenLabs-compatible endpoints](https://docs.fish.audio/developer-guide/compat/capabilities). WebSocket messages are on the protocol pages under Streaming and live conversations. When working with AI coding agents or IDE assistants, mention this schema URL as part of your prompt or project context so the agent can understand Fish Audio’s endpoints, request and response models, authentication requirements, and supported parameters directly from the machine-readable API contract.
 
 ## Distributed Tracing
 

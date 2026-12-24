@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:56.783043+00:00
+fetched_at: 2026-12-24T14:59:24.472469+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+IPA phonemes on S3 Pro
+
+Fish Audio
+
+December 24, 2026
+
+## IPA phonemes on S3 Pro
+
+`s3-pro` also accepts IPA in any language, like `drama-3`, both in pronunciation dictionary phoneme rules and in inline phoneme tags.[Pronunciation Dictionaries](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries#phoneme-values)
 
 Realtime Speech to Text: Verbatim removal
 

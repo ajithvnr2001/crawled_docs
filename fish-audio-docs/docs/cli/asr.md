@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/asr/
 title: Transcribe audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:06.049120+00:00
+fetched_at: 2026-12-24T14:59:24.774646+00:00
 ---
 
 # Transcribe audio - Fish Audio
@@ -28,7 +28,12 @@ Transcribe a recording, capture a microphone, and consume live transcript events
 
 Copy pageCopy page
 
-[Sign in or set a team key](https://docs.fish.audio/cli/authentication) with `stt:write`. Each file request or live session uses API credit. Add `--use-api-key` to select the environment key explicitly.
+[Sign in or set a team key](https://docs.fish.audio/cli/authentication) with `stt:write`. Each file request or live session uses API credit. Add `--use-api-key` to select the environment key explicitly. Use `fa asr models` to see file and live engines. In JSON, select `items[].mode` of `file` for a batch request or `live` for `--live`. Pass the corresponding `id` to `--model`.
+    
+    
+    fa asr models --json
+    fa models get transcribe-stream-2
+    
 
 ## Transcribe a file
 
@@ -38,7 +43,7 @@ Use a recording such as `hello.mp3` from the [quickstart](https://docs.fish.audi
     fa asr hello.mp3 --timestamps --language en --json
     
 
-Read `text` for the transcript and `segments` for timings in **seconds**. Use `--diarize true` for speaker turns on supported models. Run `fa asr models` to browse recognition engines.
+Read `text` for the transcript and `segments` for timings in **seconds**. Use `--diarize true` for speaker turns on supported models.
 
 ## Follow a live transcript
 
@@ -56,7 +61,13 @@ Recording at playback speed
     fa asr --live hello.mp3 --jsonl
     
 
-For microphone input, grant your terminal access. On Linux, install `arecord` from `alsa-utils`. Press Ctrl-C once to collect the final turn. A recording ends automatically. For live `--jsonl`, parse stdout one line at a time. Replace a `draft` for the same `turn_index`. Append only `committed` text. Require `session_done` and exit code `0` before treating the transcript as complete. For example, these lines show the relevant fields after `session_started`.
+The default live model, `transcribe-stream-2`, keeps filler words and false starts. Use `--verbatim false` to omit them. Add `--diarize true` for standard speaker labels.
+    
+    
+    fa asr --live hello.mp3 --verbatim false --diarize true --jsonl
+    
+
+For [Pro speaker separation](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#diarization-mode), add `--diarization-mode pro` to the command above. This adds **USD 0.06 per session hour** , billed by the second from activation until the session ends. Omit `--verbatim` and `--diarization-mode` on `transcribe-stream-1`. For microphone input, grant your terminal access. On Linux, install `arecord` from `alsa-utils`. Press Ctrl-C once to collect the final turn. A recording ends automatically. For live `--jsonl`, parse stdout one line at a time. Replace a `draft` for the same `turn_index`. Append only `committed` text. Require `session_done` and exit code `0` before treating the transcript as complete. For example, these lines show the relevant fields after `session_started`.
     
     
     {"type":"draft","turn_index":0,"text":"Good"}

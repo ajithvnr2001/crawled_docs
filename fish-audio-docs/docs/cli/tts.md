@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/tts/
 title: Generate and play speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:31.207376+00:00
+fetched_at: 2026-12-24T14:59:24.356749+00:00
 ---
 
 # Generate and play speech - Fish Audio
@@ -37,14 +37,15 @@ To synthesize speech, [sign in or set a team key](https://docs.fish.audio/cli/au
 
 ## Choose a model and a voice
 
-`--model` selects the synthesis engine (default `s3-pro`). `--voice` selects the speaker. Omit it to use the service default.
+`--model` selects the synthesis engine (default `s3-pro`). `--voice` selects the speaker. Omit it to use the service default. Use `fa models` to compare TTS and ASR engines, or narrow the list by task. Inspect a model with `get` to see its parameters and usage.
     
     
     fa tts models
+    fa models get s3-pro --json
     fa voice list --language en --page-size 5 --json
     
 
-Pick a speaker ID from `items[].id` and replace `VOICE_ID` below. With no output path the CLI plays the audio as it arrives and keeps no file.
+For automation, read `fa models --json`. Pick an entry with `task: "tts"` and `supported_by_cli: true`. Prefer `is_default: true` and avoid entries marked `deprecated` for new work. Pass its `id` to `--model`. See `metadata` for the original catalog entry. Pick a speaker ID from `items[].id` **in the voice list** and replace `VOICE_ID` below. With no output path the CLI plays the audio as it arrives and keeps no file.
     
     
     fa tts "The next train leaves at noon." --model s3-pro --voice VOICE_ID

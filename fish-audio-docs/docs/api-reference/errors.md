@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.029402+00:00
+fetched_at: 2026-12-24T14:59:25.764382+00:00
 ---
 
 # Errors - Fish Audio
@@ -150,9 +150,9 @@ The SDKs put the close code on the error a realtime speech-to-text or Duplex ses
 
 Before you retry a write, check whether it already took effect. For example, a second text-to-speech request may cost you twice. An `Idempotency-Key` header makes a retry safe only on endpoints that document it, such as [outbound calls](https://docs.fish.audio/agents/telephony/outbound-calls#retry-safely-with-an-idempotency-key). Other endpoints, for example text to speech, speech to text and creating a voice or an agent, ignore the header and run the request again. All three SDKs allow two retries by default for Agents reads, outbound calls (`calls.create`), campaign creation (`campaigns.create`, since `fish-audio-sdk` 1.18.0, `fish-audio` 0.17.0 and `fish-audio-go` 1.12.0) and raw `GET` requests. They retry a failed connection (not a timeout), `408`, `429` or `5xx`. They wait as long as `Retry-After`, or else `retry_after` in the body, says; a wait over 60 seconds stops retries at once, and the error carries it (`retry_after` in Python, `retryAfter` in JavaScript, `RetryAfter` in Go). An outbound call or a campaign creation reuses its `Idempotency-Key` and can also retry `409` with `idempotency_key_conflict`. Other Agents writes, token mints and other raw requests get no SDK retries.
 
-  * **JavaScript** also retries voice and User reads on the same failures. Both HTTP `convert()` methods and voice creation, updates and deletes retry only on `408`, `429` or `5xx`, and wait only as the `Retry-After` or `X-RateLimit-Reset` header says; over 60 seconds stops retries at once. Since `fish-audio` 0.17.1, a request made with a one-time `ek-fish-` token is sent once, whatever `maxRetries` says. See [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options).
-  * **Python** also retries `client.voices.list()`, `client.voices.get()`, `client.account.get_credits()` and `client.account.get_package()`, with the same 60-second limit. It sends HTTP speech requests and voice writes once.
-  * **Go** limits SDK retries to reads under `client.Agents`, `client.Agents.Calls.Create`, `client.Agents.Campaigns.Create` and `client.Request` with `GET`, with the same 60-second limit.
+  * **JavaScript** also retries voice and User reads on the same failures. Both HTTP `convert()` methods, the two timestamp methods (`convertWithTimestamps()`, `streamWithTimestamps()`) and voice creation, updates and deletes retry only on `408`, `429` or `5xx`, and wait only as the `Retry-After` or `X-RateLimit-Reset` header says; over 60 seconds stops retries at once. Since `fish-audio` 0.17.1, a request made with a one-time `ek-fish-` token is sent once, whatever `maxRetries` says. See [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options).
+  * **Python** also retries `client.voices.list()`, `client.voices.get()`, `client.account.get_credits()`, `client.account.get_package()` and `client.account.get_billing_usage()`, with the same 60-second limit. It sends HTTP speech requests and voice writes once.
+  * **Go** also retries `client.Voices.List`, `client.Voices.Get`, `client.Account.GetCredits`, `client.Account.GetPackage` and `client.Account.GetBillingUsage` since `fish-audio-go` v1.17.0, with the same 60-second limit. It sends HTTP speech requests and voice writes once.
 
 This Python example retries text to speech on `429` and `5xx`. Use it only if you accept the risk of a second charge. Install the Python SDK first: `pip install fish-audio-sdk`.
     
@@ -177,7 +177,7 @@ This Python example retries text to speech on `429` and `5xx`. Use it only if yo
 
 ## Handling errors in the SDKs
 
-The tables show the errors from `fish-audio-sdk` 1.18.0 (Python), `fish-audio` 0.17.0 (JavaScript) and `fish-audio-go` v1.12.0 (Go).
+The tables show the errors from `fish-audio-sdk` 1.22.0 (Python), `fish-audio` 0.21.0 (JavaScript) and `fish-audio-go` v1.16.0 (Go).
 
   * Python
 
@@ -215,8 +215,8 @@ Status| Class
 `422`| `UnprocessableEntityError`  
 `429`| `TooManyRequestsError`  
 `5xx`| `ServerError`  
-Any other status| `FishAudioError` (`425`: `TooEarlyError`)  
-Base of the classes above| `FishAudioError`  
+Any other status, also a redirect the SDK does not follow| `APIError` (`425`: `TooEarlyError`)  
+Base of the classes above| `APIError`, a `FishAudioError`  
 Connection failure on any HTTP method| `FishAudioConnectionError`, a `FishAudioError` with no `statusCode`  
 Timeout before headers or while reading a successful, buffered response| `FishAudioTimeoutError`, a `FishAudioError` with no `statusCode`  
 Timeout while reading an HTTP error body| The status error with `FishAudioTimeoutError` as `cause`  
@@ -234,12 +234,12 @@ Status| Type
 `422`| `*ValidationError`  
 `429`| `*RateLimitError`  
 `5xx`| `*ServerError`  
-Any other status| `*APIError`  
+Any other status; on HTTP calls also a redirect `net/http` did not follow| `*APIError`  
 Base of the types above| `*APIError`, found with `errors.As`  
 Network failure| `*APIConnectionError`, found with `errors.As`; not an `*APIError`  
 Timeout| `*APIConnectionError` with `Timeout()` true. When your `ctx` ends the call, you get the context’s error (`context.Canceled` or `context.DeadlineExceeded`), not an `*APIConnectionError`: check `ctx.Err()` first  
   
-The classes for `400`, `402` and `422` and the connection errors are in Python since `fish-audio-sdk` 1.10.0; before, those statuses raised `APIError` and a connection failure raised httpx’s own error. `ConflictError` (`409`) is in Python since 1.13.0 and in JavaScript since `fish-audio` 0.11.0. JavaScript has a class per status since `fish-audio` 0.6.0, and Go has `*BadRequestError` and `*PaymentRequiredError` since `fish-audio-go` v1.7.0 (before, `400` and `402` returned `*APIError`), and `*APIConnectionError` since v1.9.0 (before, a connection failure returned the `net/http` error, wrapped). The base class carries the status and the response body: in Python, `e.status` and `e.body`, the raw text; in Go, `StatusCode` and `Body`, the raw text; in JavaScript, `err.statusCode` and `err.body`, the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
+The classes for `400`, `402` and `422` and the connection errors are in Python since `fish-audio-sdk` 1.10.0; before, those statuses raised `APIError` and a connection failure raised httpx’s own error. `ConflictError` (`409`) is in Python since 1.13.0 and in JavaScript since `fish-audio` 0.11.0. JavaScript has a class per status since `fish-audio` 0.6.0, and `APIError` since 0.21.0 (before, the status classes extended `FishAudioError` directly, and any other status gave a plain `FishAudioError`). Go has `*BadRequestError` and `*PaymentRequiredError` since `fish-audio-go` v1.7.0 (before, `400` and `402` returned `*APIError`), `*APIConnectionError` since v1.9.0 (before, a connection failure returned the `net/http` error, wrapped), and since v1.16.0 an `*APIError` for a redirect `net/http` did not follow (before, text to speech could return its body as audio). The base class carries the status and the response body: in Python, `e.status` and `e.body`, the raw text; in Go, `StatusCode` and `Body`, the raw text; in JavaScript, `err.statusCode` and `err.body`, the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
 
 Python
 
@@ -306,7 +306,7 @@ JavaScript
 
 ### Read the machine code
 
-Every status error carries what the API sent besides the status. For a refused WebSocket upgrade, Python keeps no body and Go at most 1,024 bytes of it, so read the status and headers there:
+Every status error carries what the API sent besides the status. The machine code is the `x-fish-error-code` header, else the body’s `reason`, else its `code`, such as `invalid_audio`. It and the trace ID are set only when the value is a short plain token; the headers and `reason` keep the values as sent. For a refused WebSocket upgrade, Python keeps no body and Go at most 1,024 bytes of it, so read the status and headers there:
 
   * Python
 
@@ -320,7 +320,8 @@ Every status error carries what the API sent besides the status. For a refused W
 What| Attribute  
 ---|---  
 Response headers| `e.headers`  
-`x-fish-error-code`| `e.error_code`  
+Machine code| `e.error_code`; the body is read since 1.22.0, before only the header  
+Trace ID (`x-fish-trace-id`)| `e.trace_id`  
 Body `reason`, else `code`| `e.reason`  
 Wait asked for, in seconds| `e.retry_after`  
 Request ID| `e.request_id`  
@@ -329,7 +330,8 @@ Field errors of a `422`| `e.errors`
 What| Property  
 ---|---  
 Response headers| `err.rawResponse?.headers`  
-`x-fish-error-code`| `headers.get("x-fish-error-code")`  
+Machine code| `err.errorCode`, since 0.21.0  
+Trace ID (`x-fish-trace-id`)| `err.traceId`, since 0.21.0  
 Body `reason`, else `code`| `err.reason`  
 Wait asked for, in seconds| `err.retryAfter`  
 Request ID| `err.requestId`  
@@ -338,7 +340,8 @@ Field errors of a `422`| `err.errors`
 What| Field of `*APIError`  
 ---|---  
 Response headers| `Header`  
-`x-fish-error-code`| `Header.Get("x-fish-error-code")`  
+Machine code| `ErrorCode`, since v1.16.0  
+Trace ID (`x-fish-trace-id`)| `TraceID`, since v1.16.0  
 Body `reason`, else `code`| `Reason`  
 Wait asked for| `RetryAfter.Get()`, a `time.Duration`  
 Request ID| `RequestID`  
@@ -365,17 +368,16 @@ Go
     
     
     
-    import { FishAudioClient, FishAudioError } from "fish-audio";
+    import { APIError, FishAudioClient } from "fish-audio";
     
     const client = new FishAudioClient({ apiKey: "not-a-valid-key" });
     
     try {
       await client.textToSpeech.convert({ text: "Hello!" });
     } catch (err) {
-      if (!(err instanceof FishAudioError)) throw err;
-      const headers = err.rawResponse?.headers;
+      if (!(err instanceof APIError)) throw err;
       // 401 invalid_api_key 4bf92f35...
-      console.log(err.statusCode, headers?.get("x-fish-error-code"), headers?.get("x-fish-trace-id"));
+      console.log(err.statusCode, err.errorCode, err.traceId);
     }
     
     
@@ -400,7 +402,7 @@ Go
     		log.Fatal(err)
     	}
     	// 401 invalid_api_key 4bf92f35...
-    	fmt.Println(apiErr.StatusCode, apiErr.Header.Get("x-fish-error-code"), apiErr.Header.Get("x-fish-trace-id"))
+    	fmt.Println(apiErr.StatusCode, apiErr.ErrorCode, apiErr.TraceID)
     }
     
 

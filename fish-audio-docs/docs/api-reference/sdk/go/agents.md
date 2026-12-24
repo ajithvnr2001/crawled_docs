@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agents/
 title: Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:50.803066+00:00
+fetched_at: 2026-12-24T14:59:26.944861+00:00
 ---
 
 # Agents - Fish Audio
@@ -1552,7 +1552,7 @@ Timeout reports true.
 
 ## type Opt
 
-Opt is a field of the Agent API that may be absent, null or a value. The zero value is absent: in a request the field is not sent, so the API keeps what it has. Value sends a value, and Null sends null, which on an update resets a setting to its default. In a response, Get tells a value from an absent or null field, and IsNull and IsSet tell those two apart; the SDK never fills in a value the API did not send. The SDK leaves an absent Opt, or a nil *Opt, out of every request it builds. In RequestOptions.AdditionalBodyParams and in a map Body or Form of Client.Request, this holds for the top-level entries of the map only: a map or struct inside them is encoded by encoding/json, which writes an absent Opt as null. There, and in a struct of your own that you marshal with encoding/json, tag the field omitzero (Go 1.24 or later) to leave it out when absent: IsZero reports absent.
+Opt is a field that may be absent, null or a value. The zero value is absent: in a request the field is not sent, and an update normally keeps what the API has. Value sends a value. Null sends null in a JSON body, and the API decides for each field what that does; a null query parameter is not sent. In a response, Get tells a value from an absent or null field, and IsNull and IsSet tell those two apart; the SDK never fills in a value the API did not send. The SDK leaves an absent Opt, or a nil *Opt, out of every request it builds. In RequestOptions.AdditionalBodyParams and in a map Body or Form of Client.Request, this holds for the top-level entries of the map only: a map or struct inside them is encoded by encoding/json, which writes an absent Opt as null. There, and in a struct of your own that you marshal with encoding/json, tag the field omitzero (Go 1.24 or later) to leave it out when absent: IsZero reports absent.
     
     
     type Opt[T any] struct {

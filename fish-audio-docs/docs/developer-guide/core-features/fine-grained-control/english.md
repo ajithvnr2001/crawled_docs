@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/english/
 title: English Phoneme Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T15:40:34.057663+00:00
+fetched_at: 2026-12-24T14:59:24.699379+00:00
 ---
 
 # English Phoneme Control - Fish Audio
@@ -31,11 +31,7 @@ Control English pronunciation with CMU Arpabet
 
 Copy pageCopy page
 
-## 
-
-​
-
-Overview
+## Overview
 
 English phoneme control uses CMU Arpabet, the pronunciation format used by CMUdict. Wrap the pronunciation for one word in `<|phoneme_start|>` and `<|phoneme_end|>`, and keep surrounding punctuation outside the tag.
     
@@ -43,13 +39,9 @@ English phoneme control uses CMU Arpabet, the pronunciation format used by CMUdi
     I am an <|phoneme_start|>EH1 N JH AH0 N IH1 R<|phoneme_end|>.
     
 
-drama-3 models also accept IPA inside phoneme tags, for example `<|phoneme_start|>ˈɛndʒəˈnɪr<|phoneme_end|>`. Other models do not support IPA; convert IPA pronunciations to CMU Arpabet before using phoneme control with them.
+s3-pro and drama-3 models also accept IPA inside phoneme tags, for example `<|phoneme_start|>ˈɛndʒəˈnɪr<|phoneme_end|>`. Other models do not support IPA; convert IPA pronunciations to CMU Arpabet before using phoneme control with them.
 
-## 
-
-​
-
-CMU Arpabet
+## CMU Arpabet
 
 CMU Arpabet is written as space-separated uppercase symbols. Vowels can include stress digits:
 
@@ -66,11 +58,7 @@ For the full symbol inventory, see the CMUdict [`cmudict.symbols`](https://githu
 
 You can omit stress digits when you only need a rough pronunciation, but CMUdict-style output with stress digits usually gives the model the clearest signal.
 
-## 
-
-​
-
-Common Examples
+## Common Examples
 
 Use phoneme control when spelling alone is ambiguous:
     
@@ -96,11 +84,7 @@ Use it for product names, acronyms, and technical terms:
     The query uses <|phoneme_start|>EH1 S K Y UW1 EH1 L<|phoneme_end|>.
     
 
-## 
-
-​
-
-Generate CMU Arpabet
+## Generate CMU Arpabet
 
 The training pipeline uses CMUdict-style pronunciations. You can generate the same format with the `cmudict` package:
     
@@ -128,11 +112,7 @@ The training pipeline uses CMUdict-style pronunciations. You can generate the sa
 
 CMUdict may contain multiple pronunciations for the same word. Listen to the result and choose the variant that matches your intended accent or context.
 
-## 
-
-​
-
-Practical Tips
+## Practical Tips
 
   * Replace only the word whose pronunciation needs control.
   * Strip punctuation before dictionary lookup, then place punctuation after the tag.

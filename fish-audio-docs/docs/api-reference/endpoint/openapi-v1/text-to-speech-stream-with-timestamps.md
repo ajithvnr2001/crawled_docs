@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps/
 title: Text to Speech Stream with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:47.850765+00:00
+fetched_at: 2026-12-24T14:59:30.321873+00:00
 ---
 
 # Text to Speech Stream with Timestamps - Fish Audio
@@ -59,59 +59,19 @@ Go
     // Reads FISH_API_KEY from the environment.
     const client = new FishAudioClient();
     
-    type Alignment = {
-      segments: { text: string; start: number; end: number }[];
-    };
-    type StreamEvent = {
-      audio_base64: string;
-      alignment: Alignment | null;
-      chunk_seq: number;
-      chunk_audio_offset_sec: number;
-    };
-    
-    // The SDK has no method for this endpoint yet; client.request() sends it
-    // and returns the whole event stream once it has ended.
     // Sarah is a public voice from the Voice Library.
-    const { body } = await client
-      .request(
-        "POST",
-        "/v1/tts/stream/with-timestamp",
-        {
-          body: {
-            text: "Hello! Welcome to Fish Audio.",
-            reference_id: "933563129e564b19a115bedd57b7406a",
-            format: "opus",
-          },
-        },
-        { headers: { model: "s3-pro" } }
-      )
-      .withRawResponse();
-    
-    const audio: Buffer[] = [];
-    // The latest alignment of each text chunk replaces the one before.
-    const latest = new Map<number, StreamEvent>();
-    const text = new TextDecoder().decode(body).replace(/\r\n/g, "\n");
-    for (const frame of text.split("\n\n")) {
-      let name = "message";
-      let data = "";
-      for (const line of frame.split("\n")) {
-        if (line.startsWith("event:")) name = line.slice(6).trim();
-        if (line.startsWith("data:")) data += line.slice(5).trimStart();
-      }
-      if (name === "error") throw new Error(`Stream failed: ${data}`);
-      if (name !== "message" || data === "") continue;
-      const event: StreamEvent = JSON.parse(data);
-      audio.push(Buffer.from(event.audio_base64, "base64"));
-      if (event.alignment !== null) latest.set(event.chunk_seq, event);
-    }
-    await writeFile("speech.opus", Buffer.concat(audio));
-    for (const event of latest.values()) {
-      const offset = event.chunk_audio_offset_sec;
-      for (const s of event.alignment!.segments) {
-        const start = (s.start + offset).toFixed(2);
-        const end = (s.end + offset).toFixed(2);
-        console.log(`${start}-${end} s  ${s.text}`);
-      }
+    const result = await client.textToSpeech.convertWithTimestamps(
+      {
+        text: "Hello! Welcome to Fish Audio.",
+        reference_id: "933563129e564b19a115bedd57b7406a",
+        format: "opus",
+      },
+      "s3-pro"
+    );
+    await writeFile("speech.opus", result.audio);
+    // Times are on the complete audio's timeline.
+    for (const { start, end, text } of result.segments) {
+      console.log(`${start.toFixed(2)}-${end.toFixed(2)} s  ${text}`);
     }
     
     
@@ -119,95 +79,35 @@ Go
     package main
     
     import (
-    	"bytes"
     	"context"
-    	"encoding/base64"
-    	"encoding/json"
     	"fmt"
     	"log"
     	"os"
-    	"strings"
     
     	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
-    type streamEvent struct {
-    	AudioBase64 string `json:"audio_base64"`
-    	Alignment   *struct {
-    		Segments []struct {
-    			Text  string  `json:"text"`
-    			Start float64 `json:"start"`
-    			End   float64 `json:"end"`
-    		} `json:"segments"`
-    	} `json:"alignment"`
-    	ChunkSeq            int     `json:"chunk_seq"`
-    	ChunkAudioOffsetSec float64 `json:"chunk_audio_offset_sec"`
-    }
-    
     func main() {
     	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	defer client.Close()
+    
     	ctx := context.Background()
-    	// The SDK has no method for this endpoint yet; client.Request sends it
-    	// and returns the whole event stream once it has ended.
     	// Sarah is a public voice from the Voice Library.
-    	resp, err := client.Request(ctx, "POST", "/v1/tts/stream/with-timestamp", &fishaudio.RequestParams{
-    		Body: map[string]any{
-    			"text":         "Hello! Welcome to Fish Audio.",
-    			"reference_id": "933563129e564b19a115bedd57b7406a",
-    			"format":       "opus",
-    		},
-    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "s3-pro"}})
+    	result, err := client.TTS.ConvertWithTimestamps(ctx, &fishaudio.ConvertParams{
+    		Text:        "Hello! Welcome to Fish Audio.",
+    		ReferenceID: "933563129e564b19a115bedd57b7406a",
+    		Model:       "s3-pro",
+    		Format:      fishaudio.AudioFormatOpus,
+    	})
     	if err != nil {
     		log.Fatal(err)
     	}
-    
-    	var audio bytes.Buffer
-    	// The latest alignment of each text chunk replaces the one before.
-    	latest := map[int]streamEvent{}
-    	order := []int{}
-    	text := strings.ReplaceAll(string(resp.Body), "\r\n", "\n")
-    	for _, frame := range strings.Split(text, "\n\n") {
-    		name, data := "message", ""
-    		for _, line := range strings.Split(frame, "\n") {
-    			if v, ok := strings.CutPrefix(line, "event:"); ok {
-    				name = strings.TrimSpace(v)
-    			}
-    			if v, ok := strings.CutPrefix(line, "data:"); ok {
-    				data += strings.TrimLeft(v, " ")
-    			}
-    		}
-    		if name == "error" {
-    			log.Fatalf("stream failed: %s", data)
-    		}
-    		if name != "message" || data == "" {
-    			continue
-    		}
-    		var event streamEvent
-    		if err := json.Unmarshal([]byte(data), &event); err != nil {
-    			log.Fatal(err)
-    		}
-    		chunk, err := base64.StdEncoding.DecodeString(event.AudioBase64)
-    		if err != nil {
-    			log.Fatal(err)
-    		}
-    		audio.Write(chunk)
-    		if event.Alignment != nil {
-    			if _, seen := latest[event.ChunkSeq]; !seen {
-    				order = append(order, event.ChunkSeq)
-    			}
-    			latest[event.ChunkSeq] = event
-    		}
-    	}
-    	if err := os.WriteFile("speech.opus", audio.Bytes(), 0o644); err != nil {
+    	if err := os.WriteFile("speech.opus", result.Audio, 0o644); err != nil {
     		log.Fatal(err)
     	}
-    	for _, seq := range order {
-    		event := latest[seq]
-    		for _, s := range event.Alignment.Segments {
-    			start := s.Start + event.ChunkAudioOffsetSec
-    			end := s.End + event.ChunkAudioOffsetSec
-    			fmt.Printf("%.2f-%.2f s  %s\n", start, end, s.Text)
-    		}
+    	// Times are on the complete audio's timeline.
+    	for _, s := range result.Segments {
+    		fmt.Printf("%.2f-%.2f s  %s\n", s.Start, s.End, s.Text)
     	}
     }
     
@@ -326,59 +226,19 @@ Go
     // Reads FISH_API_KEY from the environment.
     const client = new FishAudioClient();
     
-    type Alignment = {
-      segments: { text: string; start: number; end: number }[];
-    };
-    type StreamEvent = {
-      audio_base64: string;
-      alignment: Alignment | null;
-      chunk_seq: number;
-      chunk_audio_offset_sec: number;
-    };
-    
-    // The SDK has no method for this endpoint yet; client.request() sends it
-    // and returns the whole event stream once it has ended.
     // Sarah is a public voice from the Voice Library.
-    const { body } = await client
-      .request(
-        "POST",
-        "/v1/tts/stream/with-timestamp",
-        {
-          body: {
-            text: "Hello! Welcome to Fish Audio.",
-            reference_id: "933563129e564b19a115bedd57b7406a",
-            format: "opus",
-          },
-        },
-        { headers: { model: "s3-pro" } }
-      )
-      .withRawResponse();
-    
-    const audio: Buffer[] = [];
-    // The latest alignment of each text chunk replaces the one before.
-    const latest = new Map<number, StreamEvent>();
-    const text = new TextDecoder().decode(body).replace(/\r\n/g, "\n");
-    for (const frame of text.split("\n\n")) {
-      let name = "message";
-      let data = "";
-      for (const line of frame.split("\n")) {
-        if (line.startsWith("event:")) name = line.slice(6).trim();
-        if (line.startsWith("data:")) data += line.slice(5).trimStart();
-      }
-      if (name === "error") throw new Error(`Stream failed: ${data}`);
-      if (name !== "message" || data === "") continue;
-      const event: StreamEvent = JSON.parse(data);
-      audio.push(Buffer.from(event.audio_base64, "base64"));
-      if (event.alignment !== null) latest.set(event.chunk_seq, event);
-    }
-    await writeFile("speech.opus", Buffer.concat(audio));
-    for (const event of latest.values()) {
-      const offset = event.chunk_audio_offset_sec;
-      for (const s of event.alignment!.segments) {
-        const start = (s.start + offset).toFixed(2);
-        const end = (s.end + offset).toFixed(2);
-        console.log(`${start}-${end} s  ${s.text}`);
-      }
+    const result = await client.textToSpeech.convertWithTimestamps(
+      {
+        text: "Hello! Welcome to Fish Audio.",
+        reference_id: "933563129e564b19a115bedd57b7406a",
+        format: "opus",
+      },
+      "s3-pro"
+    );
+    await writeFile("speech.opus", result.audio);
+    // Times are on the complete audio's timeline.
+    for (const { start, end, text } of result.segments) {
+      console.log(`${start.toFixed(2)}-${end.toFixed(2)} s  ${text}`);
     }
     
     
@@ -386,95 +246,35 @@ Go
     package main
     
     import (
-    	"bytes"
     	"context"
-    	"encoding/base64"
-    	"encoding/json"
     	"fmt"
     	"log"
     	"os"
-    	"strings"
     
     	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
-    type streamEvent struct {
-    	AudioBase64 string `json:"audio_base64"`
-    	Alignment   *struct {
-    		Segments []struct {
-    			Text  string  `json:"text"`
-    			Start float64 `json:"start"`
-    			End   float64 `json:"end"`
-    		} `json:"segments"`
-    	} `json:"alignment"`
-    	ChunkSeq            int     `json:"chunk_seq"`
-    	ChunkAudioOffsetSec float64 `json:"chunk_audio_offset_sec"`
-    }
-    
     func main() {
     	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	defer client.Close()
+    
     	ctx := context.Background()
-    	// The SDK has no method for this endpoint yet; client.Request sends it
-    	// and returns the whole event stream once it has ended.
     	// Sarah is a public voice from the Voice Library.
-    	resp, err := client.Request(ctx, "POST", "/v1/tts/stream/with-timestamp", &fishaudio.RequestParams{
-    		Body: map[string]any{
-    			"text":         "Hello! Welcome to Fish Audio.",
-    			"reference_id": "933563129e564b19a115bedd57b7406a",
-    			"format":       "opus",
-    		},
-    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "s3-pro"}})
+    	result, err := client.TTS.ConvertWithTimestamps(ctx, &fishaudio.ConvertParams{
+    		Text:        "Hello! Welcome to Fish Audio.",
+    		ReferenceID: "933563129e564b19a115bedd57b7406a",
+    		Model:       "s3-pro",
+    		Format:      fishaudio.AudioFormatOpus,
+    	})
     	if err != nil {
     		log.Fatal(err)
     	}
-    
-    	var audio bytes.Buffer
-    	// The latest alignment of each text chunk replaces the one before.
-    	latest := map[int]streamEvent{}
-    	order := []int{}
-    	text := strings.ReplaceAll(string(resp.Body), "\r\n", "\n")
-    	for _, frame := range strings.Split(text, "\n\n") {
-    		name, data := "message", ""
-    		for _, line := range strings.Split(frame, "\n") {
-    			if v, ok := strings.CutPrefix(line, "event:"); ok {
-    				name = strings.TrimSpace(v)
-    			}
-    			if v, ok := strings.CutPrefix(line, "data:"); ok {
-    				data += strings.TrimLeft(v, " ")
-    			}
-    		}
-    		if name == "error" {
-    			log.Fatalf("stream failed: %s", data)
-    		}
-    		if name != "message" || data == "" {
-    			continue
-    		}
-    		var event streamEvent
-    		if err := json.Unmarshal([]byte(data), &event); err != nil {
-    			log.Fatal(err)
-    		}
-    		chunk, err := base64.StdEncoding.DecodeString(event.AudioBase64)
-    		if err != nil {
-    			log.Fatal(err)
-    		}
-    		audio.Write(chunk)
-    		if event.Alignment != nil {
-    			if _, seen := latest[event.ChunkSeq]; !seen {
-    				order = append(order, event.ChunkSeq)
-    			}
-    			latest[event.ChunkSeq] = event
-    		}
-    	}
-    	if err := os.WriteFile("speech.opus", audio.Bytes(), 0o644); err != nil {
+    	if err := os.WriteFile("speech.opus", result.Audio, 0o644); err != nil {
     		log.Fatal(err)
     	}
-    	for _, seq := range order {
-    		event := latest[seq]
-    		for _, s := range event.Alignment.Segments {
-    			start := s.Start + event.ChunkAudioOffsetSec
-    			end := s.End + event.ChunkAudioOffsetSec
-    			fmt.Printf("%.2f-%.2f s  %s\n", start, end, s.Text)
-    		}
+    	// Times are on the complete audio's timeline.
+    	for _, s := range result.Segments {
+    		fmt.Printf("%.2f-%.2f s  %s\n", s.Start, s.End, s.Text)
     	}
     }
     
@@ -517,7 +317,13 @@ This endpoint returns `text/event-stream`. Each SSE `message` event contains one
 
 Use this endpoint when you need both progressive audio delivery and text-to-audio alignment data, such as karaoke-style highlighting, word or phrase progress indicators, captions synchronized to generated speech, or timeline editing.
 
-The Python SDK (`fish-audio-sdk` 1.6.0 or later) parses this stream for you: `client.tts.convert_with_timestamps()` and `client.tts.stream_with_timestamps()` return the audio with every segment already on the complete audio timeline. See [Word timestamps](https://docs.fish.audio/features/text-to-speech#word-timestamps).
+The SDKs parse this stream for you. The `segments` of the result or stream (`Segments` in Go) are on the complete audio timeline; the raw alignment of a single event is not.
+
+  * Python (`fish-audio-sdk` 1.6.0 or later): `client.tts.convert_with_timestamps()` and `client.tts.stream_with_timestamps()`. See [Word timestamps](https://docs.fish.audio/features/text-to-speech#word-timestamps).
+  * JavaScript (`fish-audio` 0.20.0 or later): `client.textToSpeech.convertWithTimestamps()` and `client.textToSpeech.streamWithTimestamps()`.
+  * Go (`fish-audio-go` v1.15.0 or later): `client.TTS.ConvertWithTimestamps()` and `client.TTS.StreamWithTimestamps()`.
+
+
 
 ## How the Stream Works
 
@@ -614,6 +420,7 @@ The stream payload uses standard SSE framing. Parse each `data:` line as JSON, a
         },
         stream=True,
     )
+    response.raise_for_status()
     
     audio_chunks = []
     alignment_by_chunk = {}
@@ -653,6 +460,9 @@ The stream payload uses standard SSE framing. Parse each `data:` line as JSON, a
         }),
       }
     );
+    if (!response.ok) {
+      throw new Error(`${response.status}: ${await response.text()}`);
+    }
     
     const audioChunks = [];
     const alignmentByChunk = new Map();
@@ -806,59 +616,19 @@ Go
     // Reads FISH_API_KEY from the environment.
     const client = new FishAudioClient();
     
-    type Alignment = {
-      segments: { text: string; start: number; end: number }[];
-    };
-    type StreamEvent = {
-      audio_base64: string;
-      alignment: Alignment | null;
-      chunk_seq: number;
-      chunk_audio_offset_sec: number;
-    };
-    
-    // The SDK has no method for this endpoint yet; client.request() sends it
-    // and returns the whole event stream once it has ended.
     // Sarah is a public voice from the Voice Library.
-    const { body } = await client
-      .request(
-        "POST",
-        "/v1/tts/stream/with-timestamp",
-        {
-          body: {
-            text: "Hello! Welcome to Fish Audio.",
-            reference_id: "933563129e564b19a115bedd57b7406a",
-            format: "opus",
-          },
-        },
-        { headers: { model: "s3-pro" } }
-      )
-      .withRawResponse();
-    
-    const audio: Buffer[] = [];
-    // The latest alignment of each text chunk replaces the one before.
-    const latest = new Map<number, StreamEvent>();
-    const text = new TextDecoder().decode(body).replace(/\r\n/g, "\n");
-    for (const frame of text.split("\n\n")) {
-      let name = "message";
-      let data = "";
-      for (const line of frame.split("\n")) {
-        if (line.startsWith("event:")) name = line.slice(6).trim();
-        if (line.startsWith("data:")) data += line.slice(5).trimStart();
-      }
-      if (name === "error") throw new Error(`Stream failed: ${data}`);
-      if (name !== "message" || data === "") continue;
-      const event: StreamEvent = JSON.parse(data);
-      audio.push(Buffer.from(event.audio_base64, "base64"));
-      if (event.alignment !== null) latest.set(event.chunk_seq, event);
-    }
-    await writeFile("speech.opus", Buffer.concat(audio));
-    for (const event of latest.values()) {
-      const offset = event.chunk_audio_offset_sec;
-      for (const s of event.alignment!.segments) {
-        const start = (s.start + offset).toFixed(2);
-        const end = (s.end + offset).toFixed(2);
-        console.log(`${start}-${end} s  ${s.text}`);
-      }
+    const result = await client.textToSpeech.convertWithTimestamps(
+      {
+        text: "Hello! Welcome to Fish Audio.",
+        reference_id: "933563129e564b19a115bedd57b7406a",
+        format: "opus",
+      },
+      "s3-pro"
+    );
+    await writeFile("speech.opus", result.audio);
+    // Times are on the complete audio's timeline.
+    for (const { start, end, text } of result.segments) {
+      console.log(`${start.toFixed(2)}-${end.toFixed(2)} s  ${text}`);
     }
     
     
@@ -866,95 +636,35 @@ Go
     package main
     
     import (
-    	"bytes"
     	"context"
-    	"encoding/base64"
-    	"encoding/json"
     	"fmt"
     	"log"
     	"os"
-    	"strings"
     
     	fishaudio "github.com/fishaudio/fish-audio-go"
     )
     
-    type streamEvent struct {
-    	AudioBase64 string `json:"audio_base64"`
-    	Alignment   *struct {
-    		Segments []struct {
-    			Text  string  `json:"text"`
-    			Start float64 `json:"start"`
-    			End   float64 `json:"end"`
-    		} `json:"segments"`
-    	} `json:"alignment"`
-    	ChunkSeq            int     `json:"chunk_seq"`
-    	ChunkAudioOffsetSec float64 `json:"chunk_audio_offset_sec"`
-    }
-    
     func main() {
     	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	defer client.Close()
+    
     	ctx := context.Background()
-    	// The SDK has no method for this endpoint yet; client.Request sends it
-    	// and returns the whole event stream once it has ended.
     	// Sarah is a public voice from the Voice Library.
-    	resp, err := client.Request(ctx, "POST", "/v1/tts/stream/with-timestamp", &fishaudio.RequestParams{
-    		Body: map[string]any{
-    			"text":         "Hello! Welcome to Fish Audio.",
-    			"reference_id": "933563129e564b19a115bedd57b7406a",
-    			"format":       "opus",
-    		},
-    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "s3-pro"}})
+    	result, err := client.TTS.ConvertWithTimestamps(ctx, &fishaudio.ConvertParams{
+    		Text:        "Hello! Welcome to Fish Audio.",
+    		ReferenceID: "933563129e564b19a115bedd57b7406a",
+    		Model:       "s3-pro",
+    		Format:      fishaudio.AudioFormatOpus,
+    	})
     	if err != nil {
     		log.Fatal(err)
     	}
-    
-    	var audio bytes.Buffer
-    	// The latest alignment of each text chunk replaces the one before.
-    	latest := map[int]streamEvent{}
-    	order := []int{}
-    	text := strings.ReplaceAll(string(resp.Body), "\r\n", "\n")
-    	for _, frame := range strings.Split(text, "\n\n") {
-    		name, data := "message", ""
-    		for _, line := range strings.Split(frame, "\n") {
-    			if v, ok := strings.CutPrefix(line, "event:"); ok {
-    				name = strings.TrimSpace(v)
-    			}
-    			if v, ok := strings.CutPrefix(line, "data:"); ok {
-    				data += strings.TrimLeft(v, " ")
-    			}
-    		}
-    		if name == "error" {
-    			log.Fatalf("stream failed: %s", data)
-    		}
-    		if name != "message" || data == "" {
-    			continue
-    		}
-    		var event streamEvent
-    		if err := json.Unmarshal([]byte(data), &event); err != nil {
-    			log.Fatal(err)
-    		}
-    		chunk, err := base64.StdEncoding.DecodeString(event.AudioBase64)
-    		if err != nil {
-    			log.Fatal(err)
-    		}
-    		audio.Write(chunk)
-    		if event.Alignment != nil {
-    			if _, seen := latest[event.ChunkSeq]; !seen {
-    				order = append(order, event.ChunkSeq)
-    			}
-    			latest[event.ChunkSeq] = event
-    		}
-    	}
-    	if err := os.WriteFile("speech.opus", audio.Bytes(), 0o644); err != nil {
+    	if err := os.WriteFile("speech.opus", result.Audio, 0o644); err != nil {
     		log.Fatal(err)
     	}
-    	for _, seq := range order {
-    		event := latest[seq]
-    		for _, s := range event.Alignment.Segments {
-    			start := s.Start + event.ChunkAudioOffsetSec
-    			end := s.End + event.ChunkAudioOffsetSec
-    			fmt.Printf("%.2f-%.2f s  %s\n", start, end, s.Text)
-    		}
+    	// Times are on the complete audio's timeline.
+    	for _, s := range result.Segments {
+    		fmt.Printf("%.2f-%.2f s  %s\n", s.Start, s.End, s.Text)
     	}
     }
     

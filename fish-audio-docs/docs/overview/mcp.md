@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:48.121182+00:00
+fetched_at: 2026-12-24T14:59:25.494826+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -144,7 +144,7 @@ The [tools reference](https://docs.fish.audio/overview/mcp/tools) lists what eac
   * [Images and video](https://docs.fish.audio/overview/mcp/tools#images-and-video): [model IDs and reference prices](https://docs.fish.audio/overview/mcp/models), estimates, and generation
   * [Audiobooks](https://docs.fish.audio/overview/mcp/tools#audiobooks): long-form, multi-speaker audio projects
   * [Asset library](https://docs.fish.audio/overview/mcp/tools#asset-library): saved files, folders, and avatars
-  * [Account and feedback](https://docs.fish.audio/overview/mcp/tools#account-and-feedback): credits, workspaces, and feedback to Fish Audio
+  * [Account and feedback](https://docs.fish.audio/overview/mcp/tools#account-and-feedback) covers credits, daily API usage and costs, workspaces, and feedback to Fish Audio.
 
 
 

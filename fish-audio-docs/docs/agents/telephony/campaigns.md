@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/campaigns/
 title: Outbound Campaigns with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:15.743408+00:00
+fetched_at: 2026-12-24T14:59:29.905201+00:00
 ---
 
 # Outbound Campaigns with Voice Agents - Fish Audio
@@ -23,6 +23,13 @@ Back to top
     * People who ask not to be called
     * Lines and dial rate
   * Follow a campaign
+    * Export and retention
+  * Outcomes
+    * Write the outcomes
+    * How a call is sorted
+    * Read the results
+    * Change the outcomes
+    * Sort earlier calls again
 
 
 
@@ -171,7 +178,101 @@ The session of a campaign’s call carries a `campaign` object on session reads 
     }
     
 
-**Export CSV** on the campaign’s page, or `GET /v1/agent/campaigns/{campaign_id}/export`, gives one row per contact with its status, its calls, its variables and the [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) of its last answered call. A contact’s number, status and call record stay until you delete the campaign, whatever the agent’s [data retention](https://docs.fish.audio/agents/monitor/conversation-history#what-gets-stored) is. Its variables and `metadata` follow the agent’s retention once the contact has ended.
+### Export and retention
+
+**Export CSV** on the campaign’s page, or `GET /v1/agent/campaigns/{campaign_id}/export`, gives one row per contact with its status, its calls, its outcome, its variables and the [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) of its last call a person answered, or of its last answered call when nobody did. With a status or an outcome filter set, it exports the filtered contacts. A contact’s number, status and call record stay until you delete the campaign, whatever the agent’s [data retention](https://docs.fish.audio/agents/monitor/conversation-history#what-gets-stored) is. Its variables and `metadata` follow the agent’s retention once the contact has ended. A contact’s outcome is kept as long as the call it was read from. How many contacts had each outcome stays with the campaign.
+
+## Outcomes
+
+Write what a call of the campaign can end with, and each call a person answers is sorted into one of those outcomes.
+
+### Write the outcomes
+
+  * Console
+
+  * API
+
+
+
+
+Open the campaign’s **Outcomes** tab and choose **Add outcomes**.
+
+Set `outcomes` on the campaign.
+    
+    
+    "outcomes": {
+      "funnels": [
+        {
+          "steps": [
+            { "name": "Interested", "prompt": "Asked a question about the offer." },
+            { "name": "Booked", "prompt": "Agreed to a day and time." }
+          ]
+        }
+      ],
+      "others": [{ "name": "Not interested", "prompt": "Said no to the offer." }]
+    }
+    
+
+Kind| What it is| Limit  
+---|---|---  
+Funnel| Up to three steps in order, such as Interested and then Booked. A contact at a later step counts for the earlier ones too.| Three funnels, the most important first  
+Other outcome| A result that is no step of a funnel, such as Not interested.| Ten  
+  
+Each outcome has a name and, if you like, a prompt that says when a call counts for it.
+
+### How a call is sorted
+
+A contact’s outcome is the one its last call a person answered was sorted into.
+
+The call| Outcome  
+---|---  
+A person answered, and the call fits one of your outcomes| That outcome  
+A person answered, and the call fits none of them| `other`  
+The person asked not to be called again| `do_not_call`  
+A voicemail answered, or nobody did| Not sorted  
+  
+When you write outcomes on a campaign that has already made calls, those calls are sorted as well.
+
+### Read the results
+
+Tab| What it shows  
+---|---  
+**Outcomes**|  The campaign as a funnel of the contacts called so far: how many a person answered, how many reached each step, and where the rest stand.  
+**Contacts**|  Each contact’s outcome, with a filter by it. **Columns** adds up to two fields of the agent’s [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) to the list (`contact_fields`).  
+**Reach**|  What the calls reached, by call and by hour on the contact’s clock.  
+  
+`GET /v1/agent/campaigns/{campaign_id}/report` returns the same numbers. `GET /v1/agent/campaigns/{campaign_id}/contacts?outcome=` lists the contacts with one outcome, and `?funnel_step=` the contacts at a funnel step or a later one.
+
+### Change the outcomes
+
+Outcomes can change at any time, also after the campaign has ended.
+
+  * Each outcome has an `id`. Send it back when you rename or move an outcome, and the contacts counted under it stay.
+  * Calls sorted before a change keep their outcome.
+
+
+
+### Sort earlier calls again
+
+Sorting the calls from before a change again, under the outcomes as they are now, is [charged by the call](https://docs.fish.audio/agents/pricing#campaign-outcomes).
+
+  * Console
+
+  * API
+
+
+
+
+On the **Outcomes** tab, choose **Sort again**. The campaign shows the number of calls and the total before you confirm.
+
+Call `POST /v1/agent/campaigns/{campaign_id}/outcomes/rejudge`. The report’s `outcomes.outdated` says how many calls it would sort and what that costs.
+
+Two kinds of calls are not counted and are not sorted again.
+
+  * A call whose content is no longer kept.
+  * A call sorted under outcomes exactly as the campaign has them now. When you put the outcomes back as they were, there is nothing to sort again.
+
+
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:16.885945+00:00
+fetched_at: 2026-12-24T14:59:26.521475+00:00
 ---
 
 # Client - Fish Audio
@@ -314,7 +314,7 @@ The default model, s3-pro, is billed. With no API credit, set Model: fishaudio.M
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.15.0" // x-release-please-version
+        Version = "1.17.0" // x-release-please-version
     )
     
 
@@ -342,7 +342,7 @@ Strings returns a pointer to a slice of the given strings, for optional list set
 
 ## type APIConnectionError
 
-APIConnectionError is returned when a call got no answer from the API because the connection failed: it could not be opened (refused, host not found, TLS handshake, proxy), it was lost before the response arrived, or it timed out. It is returned by every service: text to speech and speech to text over HTTP and the opening of their WebSocket streams, voices, account, client.Agents and Client.Request. client.Agents and Client.Request also return it when the connection is lost while they read a 2xx response body, as they read the whole body before they return. It is not returned when the call’s context was canceled or its deadline passed. errors.Is then finds ctx.Err() for client.Agents and Client.Request, and both ctx.Err() and context.Cause(ctx) for the opening of a WebSocket stream. The other HTTP calls return what net/http returns: from Go 1.23 context.Cause(ctx) only, so for a context canceled with a cause (context.WithCancelCause) errors.Is finds the cause and not context.Canceled; before Go 1.23, ctx.Err(). Nor is it returned for an HTTP error status (an *APIError), or for a failure on a WebSocket stream that has opened. Find it with errors.As. It may be inside an error of another type, which keeps the type it had before this error existed: the *url.Error that Voices.Create and Voices.Update return, and the *WebSocketError of ASR.StreamWebSocket. Unwrap gives the underlying error, so errors.Is and errors.As still find the transport’s error, such as syscall.ECONNREFUSED, a *net.OpError or a *url.Error. A failed connection does not tell whether the API received the request: a connection lost after the request went out may have been processed, and the message then says so for a write. client.Agents and Client.Request already send a read again on a failed connection (see WithMaxRetries); send a write again only if doing it twice is safe.
+APIConnectionError is returned when a call got no answer from the API because the connection failed: it could not be opened (refused, host not found, TLS handshake, proxy), it was lost before the response arrived, or it timed out. It is returned by every service: text to speech and speech to text over HTTP and the opening of their WebSocket streams, voices, account, client.Agents, client.Auth and Client.Request. The last three also return it when the connection is lost while they read a 2xx response body, as they read the whole body before they return. It is not returned when the call’s context was canceled or its deadline passed. errors.Is then finds ctx.Err() for client.Agents, client.Auth and Client.Request, and both ctx.Err() and context.Cause(ctx) for the opening of a WebSocket stream. In the other HTTP calls, canceled before the response arrives, it finds ctx.Err() or, from Go 1.23 and for a context canceled with a cause (context.WithCancelCause), sometimes only that cause, depending on the HTTP version and on the moment; canceled while the response is read, it may find neither. So ask the context, not the error: ctx.Err() tells that it was canceled, context.Cause(ctx) why. Nor is it returned for an HTTP error status (an *APIError), or for a failure on a WebSocket stream that has opened. Find it with errors.As. It may be inside an error of another type, which keeps the type it had before this error existed: the *url.Error that Voices.Create and Voices.Update return, and the *WebSocketError of ASR.StreamWebSocket. Unwrap gives the underlying error, so errors.Is and errors.As still find the transport’s error, such as syscall.ECONNREFUSED, a *net.OpError or a *url.Error. A failed connection does not tell whether the API received the request: a connection lost after the request went out may have been processed, and the message then says so for a write. The voice and account reads, the reads of client.Agents and a GET with Client.Request are already sent again on a failed connection that is not a timeout (see WithMaxRetries); send a write again only if doing it twice is safe.
     
     
     type APIConnectionError struct {
@@ -1161,24 +1161,34 @@ Transcripts start with a speaker tag such as ”<|speaker:0|>” unless params.R
 Transcribe converts audio to text. Example:
     
     
-    audio, _ := os.ReadFile("audio.mp3")
+    audio, err := os.ReadFile("audio.mp3")
+    if err != nil {
+        return err
+    }
     result, err := client.ASR.Transcribe(ctx, audio, &fishaudio.TranscribeParams{
         Model:    fishaudio.ASRModelTranscribe2Pro,
         Language: "en",
     })
+    if err != nil {
+        return err
+    }
     fmt.Println(result.Text)
     
 
 A plain transcript on transcribe-2-pro, without speaker markers or sound tags:
     
     
-    result, err := client.ASR.Transcribe(ctx, audio, &fishaudio.TranscribeParams{
+    plain, err := client.ASR.Transcribe(ctx, audio, &fishaudio.TranscribeParams{
         Model: fishaudio.ASRModelTranscribe2Pro,
         Pro: &fishaudio.ASRProOptions{
             Diarize:        fishaudio.Bool(false),
             TagAudioEvents: fishaudio.Bool(false),
         },
     })
+    if err != nil {
+        return err
+    }
+    fmt.Println(plain.Text)
     
 
 ## type ASRSessionDoneEvent
@@ -1459,6 +1469,9 @@ GetCredits returns the API credit balance. Example:
     
     
     credits, err := client.Account.GetCredits(ctx, nil)
+    if err != nil {
+        return err
+    }
     fmt.Printf("Available credits: %s\n", credits.Credit)
     
 
@@ -1472,6 +1485,9 @@ GetPackage returns the user’s package information. Example:
     
     
     pkg, err := client.Account.GetPackage(ctx)
+    if err != nil {
+        return err
+    }
     fmt.Printf("Balance: %d/%d\n", pkg.Balance, pkg.Total)
     
 
@@ -1502,20 +1518,32 @@ AudioStream wraps an HTTP response for streaming audio data. It provides two way
 A stream is read by one goroutine at a time. Example:
     
     
-    // Stream chunks
-    stream, _ := client.TTS.Stream(ctx, params)
+    stream, err := client.TTS.Stream(ctx, params)
+    if err != nil {
+        return err
+    }
     defer stream.Close()
     for stream.Next() {
         chunk := stream.Bytes()
-        // process chunk
+        fmt.Println(len(chunk), "bytes") // process chunk
     }
     if err := stream.Err(); err != nil {
-        // handle error
+        return err
     }
     
-    // Or collect all at once
-    stream, _ := client.TTS.Stream(ctx, params)
+
+Or collect all at once:
+    
+    
+    stream, err := client.TTS.Stream(ctx, params)
+    if err != nil {
+        return err
+    }
     audio, err := stream.Collect()
+    if err != nil {
+        return err
+    }
+    fmt.Println(len(audio), "bytes")
     
     
     
@@ -1877,7 +1905,7 @@ WithHTTPClient sets the HTTP client the SDK uses for HTTP requests; the SDK neve
     func WithMaxRetries(n int) ClientOption
     
 
-WithMaxRetries sets how many times a call of client.Agents, or a GET sent with Client.Request, that may be sent again is sent again, at most: a read, on an *APIConnectionError that is not a timeout (no answer, or one lost while it was read), 408, 429 or 5xx, and the two writes that carry an Idempotency-Key (Agents.Calls.Create, Agents.Campaigns.Create) also on a 409 whose reason is idempotency_key_conflict. The default is 2; 0 turns it off. Other writes, and Client.Request with another method, are always sent once. Text to speech, speech to text, voices and account calls are not affected.
+WithMaxRetries sets how many times a call that may be sent again is sent again, at most. A read may: Voices.List, Voices.Get, Account.GetCredits, Account.GetPackage, Account.GetBillingUsage, a read of client.Agents, or a GET sent with Client.Request, on an *APIConnectionError that is not a timeout, 408, 429 or 5xx. The two writes that carry an Idempotency-Key (Agents.Calls.Create, Agents.Campaigns.Create) may on the same, and also on a 409 whose reason is idempotency_key_conflict. Before a retry the SDK waits as the API asks (Retry-After, up to 60 seconds; a longer wait is returned as APIError.RetryAfter) or a short backoff, and a context that ends during the wait ends the call with ctx.Err(); a voice or account read whose deadline comes before the end of the wait returns the API’s error at once instead. Otherwise the error is that of the last attempt. The default is 2; 0 turns it off. Other writes (such as Voices.Create, Voices.Update and Voices.Delete), Client.Request with another method, text to speech and speech to text are always sent once.
 
 ### func WithTimeout
     
@@ -3351,7 +3379,7 @@ A plain Close there would end the stream with Err() == nil, so audio cut short w
     func (s *TTSService) StreamWithTimestamps(ctx context.Context, params *StreamParams) (*TTSTimestampStream, error)
     
 
-StreamWithTimestamps generates speech from text and streams the audio together with the time each word is spoken, from POST /v1/tts/stream/with-timestamp. It takes the same params as Stream and sends the request as Stream does; params must not be nil. It returns when the response headers arrive. An HTTP error status is returned here as for Stream, as an *APIError (such as *BadRequestError for an unknown ReferenceID); so is a success status without an event stream, with its StatusCode and Header (its body is closed unread). Iterate the stream with Next and Event, and read the timings so far with Segments; or call Collect for the whole result. Like Stream, it is sent once: the SDK does not send it again on 408, 429, 5xx or a lost connection, whatever WithMaxRetries says. net/http itself follows a 307 or 308 redirect with the same body; to stop that, pass WithHTTPClient a client whose CheckRedirect returns http.ErrUseLastResponse. Sending it again after the synthesis began can bill it twice. Close the stream when you stop reading it; cancelling ctx stops it too. Either frees the connection, and no more events arrive after it. Example:
+StreamWithTimestamps generates speech from text and streams the audio together with the time each word is spoken, from POST /v1/tts/stream/with-timestamp. It takes the same params as Stream and sends the request as Stream does; params must not be nil. It returns when the response headers arrive. An HTTP error status is returned here as for Stream, as an *APIError (such as *BadRequestError for an unknown ReferenceID); so is a success status without an event stream, with its StatusCode, TraceID, ErrorCode and Header (its body is closed unread). Iterate the stream with Next and Event, and read the timings so far with Segments; or call Collect for the whole result. Like Stream, it is sent once: the SDK does not send it again on 408, 429, 5xx or a lost connection, whatever WithMaxRetries says. net/http itself follows a 307 or 308 redirect with the same body; to stop that, pass WithHTTPClient a client whose CheckRedirect returns http.ErrUseLastResponse, and the redirect is returned as an *APIError. Sending it again after the synthesis began can bill it twice. Close the stream when you stop reading it; cancelling ctx stops it too. Either frees the connection, and no more events arrive after it. Example:
     
     
     func speak(ctx context.Context, client *fishaudio.Client) ([]byte, error) {
@@ -3386,6 +3414,9 @@ TTSStreamError is returned by a TTSTimestampStream that failed after the respons
         // read error of a broken stream (such as io.ErrUnexpectedEOF), or ctx's
         // error. errors.Is and errors.As find it.
         Err error
+        // TraceID is the x-fish-trace-id in Header, by the rule of
+        // APIError.TraceID. Include it when you contact support.
+        TraceID string `json:"-"`
     }
     
 
@@ -3496,7 +3527,7 @@ TTSTimestampSegment is the timing of one piece of text, usually a word without p
 
 ## type TTSTimestampStream
 
-TTSTimestampStream is text-to-speech audio with word timings, as the API produces them, from TTSService.StreamWithTimestamps. Next advances to the next event and Event returns it. When Next returns false, Err tells why: nil after the end of the stream or Close; otherwise a *TTSStreamError with the response Header, whose Kind says what happened (see TTSStreamErrorKind). A lost connection is TTSStreamIncomplete and a cancelled ctx TTSStreamClosed; both wrap the cause, so errors.Is(err, io.ErrUnexpectedEOF) or errors.Is(err, context.Canceled) still hold. A stream is read by one goroutine at a time. Close may be called from another goroutine: a waiting Next then returns false. Once Close has returned or ctx is done, Next never returns true again, also for events already received, and Err does not change after Close.
+TTSTimestampStream is text-to-speech audio with word timings, as the API produces them, from TTSService.StreamWithTimestamps. Next advances to the next event and Event returns it. When Next returns false, Err tells why: nil after the end of the stream or Close; otherwise a *TTSStreamError with the response’s TraceID and Header, whose Kind says what happened (see TTSStreamErrorKind). A lost connection is TTSStreamIncomplete and a cancelled ctx TTSStreamClosed; both wrap the cause, so errors.Is(err, io.ErrUnexpectedEOF) or errors.Is(err, context.Canceled) still hold. A stream is read by one goroutine at a time. Close may be called from another goroutine: a waiting Next then returns false. Once Close has returned or ctx is done, Next never returns true again, also for events already received, and Err does not change after Close.
     
     
     type TTSTimestampStream struct {
@@ -3817,12 +3848,18 @@ WebSocketOptions configures WebSocket connections.
     
     
     type WebSocketOptions struct {
-        // PingTimeout is not used by text to speech in this version.
-        // DefaultWebSocketOptions sets it to 20 seconds.
+        // PingTimeout is not used. DefaultWebSocketOptions sets it to 20
+        // seconds.
         PingTimeout time.Duration
     
-        // PingInterval is not used by text to speech in this version.
-        // DefaultWebSocketOptions sets it to 20 seconds.
+        // PingInterval is how often ASR.StreamWebSocket sends a WebSocket ping,
+        // which the server counts as activity: the session stays open, and
+        // billed, while the audio channel is idle. The first ping goes out after
+        // one interval, so keep it well below 30 seconds. Zero or less sends no
+        // pings, and the server closes a session after 30 idle seconds; that is
+        // also what WebSocketOptions you build yourself get when you leave it
+        // unset. DefaultWebSocketOptions sets it to 20 seconds. Text to speech
+        // and Duplex do not use it.
         PingInterval time.Duration
     
         // MaxMessageSize is the largest message in bytes the SDK reads from the

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/tools/
 title: MCP Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:06.498862+00:00
+fetched_at: 2026-12-24T14:59:25.549942+00:00
 ---
 
 # MCP Tools - Fish Audio
@@ -52,7 +52,7 @@ Tool| What it does| Read-only| Charges credits
 `design_voice`| Design a new voice from a text description and get 2 samples to listen to.| |   
 `save_designed_voice`| Save a sample from `design_voice` as a voice usable with `text_to_speech`.| |   
   
-To narrow a public search, pass `source` to `search_voices`. Use one of `pvc`, `licensed`, `voice_design` or `normal`, or a list such as `["licensed", "voice_design"]` to match either source. Filtering happens before pagination. Your own library (`self: true`) ignores this filter. Omit it for recent voices.
+To narrow a public search, pass `source` to `search_voices`. Use one of `pvc`, `licensed`, `voice_design` or `normal`, or a list such as `["licensed", "voice_design"]` to match either source. Filtering happens before pagination. Your own library (`self: true`) ignores this filter. Omit it for recent voices. To find more voices by one creator, copy the `author.id` from a result and use it as `author_id` with a nonempty `query`. You can combine these with `source` and `language`. Leave out `self` and `recent` for this search.
 
 ## Speech and transcription
 
@@ -140,6 +140,8 @@ Tool| What it does| Read-only| Charges credits
 `generate_image`| Submit an image generation with the same parameters used for estimation.| | Yes  
 `generate_image_edit`| Submit an image edit with the same parameters used for estimation.| | Yes  
 `generate_video`| Submit a video generation with the same parameters used for estimation.| | Yes  
+`extract_video_depth`| Start making a depth video (grayscale, near is bright) of an uploaded video with Depth Anything V2, plus the times of its hard scene cuts.| |   
+`get_video_depth_extraction`| Get the status of an `extract_video_depth` task: processing, succeeded or failed.| Yes|   
 `get_generation_status`| Poll media status and billing; this may reconcile provider state and credits.| Yes|   
 `get_generation_result`| Get terminal media results and billing; this may reconcile provider state.| Yes|   
 `list_media_generations`| List this account’s latest image and video generations in a workspace, newest first.| Yes|   
@@ -192,9 +194,12 @@ Tool| What it does| Read-only| Charges credits
   
 ## Account and feedback
 
+Ask for daily API costs with `get_billing_usage`. Only owners, admins and billing members with access to the connected team can read its usage. Costs are grouped by UTC day across the team’s API keys. Recent days can change as refunds and credits settle. Use `get_credit_balance` to check the remaining balance.
+
 Tool| What it does| Read-only| Charges credits  
 ---|---|---|---  
 `get_credit_balance`| Get the authenticated user’s Fish Audio plan, remaining package credits, and the per-call TTS text budget.| Yes|   
+`get_billing_usage`| Get daily UTC API usage and costs in USD for the authorized team across all API keys (grouped by SKU/model or product).| Yes|   
 `list_my_workspaces`| List the workspaces of the team this connection is authorized for.| Yes|   
 `submit_feedback`| Send feedback about these Fish Audio tools to the team — friction, bugs, missing capabilities, confusing behavior, or things that worked well.| |   
   

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/agent/export-campaign/
 title: Export Voice Agent Campaign - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:15.941905+00:00
+fetched_at: 2026-12-24T14:59:29.852542+00:00
 ---
 
 # Export Voice Agent Campaign - Fish Audio
@@ -150,7 +150,7 @@ Contacts & Export
 
 Copy pageCopy page
 
-Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call.
+A CSV row per contact, every contact or the ones a status and an outcome narrow it to: its number, status, calls, next call and outcome, its own variables as `var.` columns, and the post-call analysis of its last call a person answered.
 
 Copy pageCopy page
 
@@ -332,6 +332,42 @@ campaign_id
 string
 
 required
+
+#### Query Parameters
+
+status
+
+enum<string> | null
+
+Available options: 
+
+`pending`, 
+
+`in_progress`, 
+
+`reached`, 
+
+`not_reached`, 
+
+`do_not_call`, 
+
+`invalid`, 
+
+`removed`, 
+
+`canceled`
+
+outcome
+
+string | null
+
+The id of one of the campaign's outcomes, `other` or `do_not_call`.
+
+funnel_step
+
+string | null
+
+The id of a funnel step: the contacts at that step or at a later one of its funnel.
 
 #### Response
 

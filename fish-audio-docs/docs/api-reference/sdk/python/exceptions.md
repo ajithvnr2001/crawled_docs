@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:15.144945+00:00
+fetched_at: 2026-12-24T14:59:27.875786+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -59,8 +59,8 @@ Custom exceptions for the Fish Audio SDK.
 
 Base exception for all Fish Audio SDK errors. **Attributes** :
 
-  * `trace_id` \- The `x-fish-trace-id` of the response the error belongs to, which is the error response or the handshake of the WebSocket session it happened in. Quote it when you contact support. None when there was no response (the connection failed) or the server sent none.
-  * `error_code` \- A machine-readable code from the server: the `x-fish-error-code` header of an error response, or the `error_type` of a realtime speech-to-text error. None if the server sent none.
+  * `trace_id` \- The `x-fish-trace-id` of the response the error belongs to, which is the error response or the handshake of the WebSocket session it happened in. Quote it when you contact support. None when there was no response (the connection failed) or it has no trace id of at most 128 printable ASCII characters without a space.
+  * `error_code` \- A machine-readable code from the server: the `x-fish-error-code` header of an error response, else its body’s `reason` or `code`; or the `error_type` of a realtime speech-to-text error. None if the server sent no short plain token. `DuplexError` has its code as `code` instead.
 
 
 
@@ -92,8 +92,8 @@ Raised when the API returns an error response. **Attributes** :
   * `message` \- Error message from the response, or the HTTP reason phrase for a refused WebSocket handshake
   * `body` \- Response body, if it was read
   * `headers` \- Headers of the error response (empty if there are none)
-  * `trace_id` \- `headers["x-fish-trace-id"]`, or None
-  * `error_code` \- `headers["x-fish-error-code"]`, or None
+  * `trace_id` \- `headers["x-fish-trace-id"]`, or None when it is not sent or not a trace id (see `FishAudioError`)
+  * `error_code` \- `headers["x-fish-error-code"]`, else the `reason` or `code` of a body that was read, such as `invalid_api_key` or `invalid_audio`, or None. Only a short plain token (at most 64 letters, digits and `_.:-`) counts; `reason` and `headers` have the value as sent
   * `data` \- The body parsed as JSON, or None if it is not JSON
   * `reason` \- Machine-readable reason from the body’s `reason` or `code`, such as `draft_changed` or `concurrency_limit_exceeded`, or None
   * `errors` \- The invalid fields the body names (usually a 422), or an empty list
@@ -227,7 +227,7 @@ Raised when a WebSocket session’s connection is lost. Both a `WebSocketError` 
 Raised when a realtime speech-to-text session ends with an error. **Attributes** :
 
   * `message` \- A short English description, for humans
-  * `error_type` \- Machine-readable error type from the server’s error event (e.g., “invalid_config”, “idle_timeout”). None if the connection closed without one. Also available as `error_code`
+  * `error_type` \- Machine-readable error type from the server’s error event (e.g., “invalid_config”, “idle_timeout”). None if the connection closed without one. Also available as `error_code`, which is None when it is not a short plain token, as on `APIError`
   * `code` \- HTTP-style status from the server’s error event. None if not sent
   * `request_id` \- Identifier of the request; quote it when reporting a problem
   * `close_code` \- WebSocket close code (e.g., 4400, 4408, 1012). None if the error was raised before the connection closed
@@ -259,7 +259,7 @@ Raised when a Duplex session ends with an error, or a sender cannot send. **Attr
 Raised when a text-to-speech stream with timestamps (`tts.stream_with_timestamps()`, `tts.convert_with_timestamps()`) fails after its response headers arrived. Check `kind`, not the message. **Attributes** :
 
   * `kind` \- Why the stream failed; stable, unlike the message. It is `"server_error"` when the API reported an error inside the stream (an `error` event), `"malformed_event"` when the API sent an event the SDK cannot read, `"incomplete"` when the stream ended in the middle of an event, so the audio is incomplete, and `"closed"` when `collect()` cannot return the whole result, because the stream was closed before its end.
-  * `trace_id` \- The `x-fish-trace-id` of the stream’s response, or None
+  * `trace_id` \- The `x-fish-trace-id` of the stream’s response, or None, as on `APIError`
 
 
 

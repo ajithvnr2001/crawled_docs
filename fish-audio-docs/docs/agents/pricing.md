@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/pricing/
 title: Voice Agents Pricing & Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:32.470714+00:00
+fetched_at: 2026-12-24T14:59:27.188476+00:00
 ---
 
 # Voice Agents Pricing & Limits - Fish Audio
@@ -21,6 +21,7 @@ Back to top
     * Phone number rental
     * LLM models
     * Simulation tests
+    * Campaign outcomes
   * Trial balance
   * Plans
   * Limits
@@ -102,7 +103,7 @@ A purchased phone number costs **$1.20 per month** , and a toll-free number **$4
 
 The LLM your agent runs is chosen in the Builder.
 
-  * **Basic models** are Gemini 3.5 Flash Lite, GPT-6 Luna, GPT-5.6 Luna, and Gemma 4 26B. Every model has a per-token cost. For now the conversation rate covers it for the basic models as a promotional offer, so they carry no separate charge.
+  * **Basic models** are Gemini 3.5 Flash Lite, GPT-6 Luna, GPT-5.6 Luna, and Fish Audio’s realtime-1-mini. Every model has a per-token cost. For now the conversation rate covers it for the basic models as a promotional offer, so they carry no separate charge.
   * **Fast mode and Priority** run a model on its provider’s faster tier, which is billed on token usage, on a basic model too.
   * **Every other model** is billed on token usage, in USD per 1 million tokens, with separate rates for input tokens, cached input, and output tokens. These rates are set by the LLM providers and change when a provider changes its pricing. [`GET /v1/agent/llm-models`](https://docs.fish.audio/api-reference/endpoint/agent/list-llm-models) returns the current rates of every model.
   * **A[custom LLM](https://docs.fish.audio/agents/build/custom-llm) endpoint** carries no LLM charge.
@@ -129,6 +130,10 @@ LLM tokens| The agent’s, the simulated user’s, and the judge’s, each at th
   * A run that ends in **Error** or is cancelled before starting is not charged. Every repeat of a test is a run of its own.
 
 With no conversation rate to cover them, the basic models are billed on their tokens in Simulation tests, at rates set by the LLM providers like every other model. The result of each run shows what it was charged, and the [Agents billing page](https://fish.ai/app/billing) lists the platform fee and each participant’s tokens.
+
+### Campaign outcomes
+
+A [campaign](https://docs.fish.audio/agents/telephony/campaigns#outcomes) sorts each call a person answers into the outcomes you wrote. After you change the outcomes, sorting the calls answered before the change again costs **$0.003 per call**. The campaign shows the number of calls and the total before you confirm.
 
 ## Trial balance
 

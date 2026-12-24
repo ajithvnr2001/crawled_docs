@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.642120+00:00
+fetched_at: 2026-12-24T14:59:27.816471+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -199,7 +199,7 @@ API (curl)
 
 ### Visibility
 
-Models are `private` by default. Set `unlist` for a shareable link. The API does not publish voices: a model created with `public` is stored as `private`. To list a voice in the [Voice Library](https://docs.fish.audio/overview/platform), create and publish it in the [Fish Audio web app](https://fish.audio/app/voice-cloning). You can switch between `private` and `unlist` later in [Manage Voices](https://docs.fish.audio/features/manage-voices).
+When you create a model through the API or an SDK, `visibility` defaults to `private`. Set `unlist` for a shareable link. The API does not publish voices: a model created with `public` is stored as `private`. To list a voice in the [Voice Library](https://docs.fish.audio/overview/platform), create and publish it in the [Fish Audio web app](https://fish.audio/app/voice-cloning). You can switch between `private` and `unlist` later in [Manage Voices](https://docs.fish.audio/features/manage-voices).
 
 ## Instant vs. persistent clones
 

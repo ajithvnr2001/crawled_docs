@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps/
 title: WebSocket TTS with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:56.337493+00:00
+fetched_at: 2026-12-24T14:59:27.951875+00:00
 ---
 
 # WebSocket TTS with Timestamps - Fish Audio
@@ -132,8 +132,8 @@ You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-
 Replace `<token>` in the example with your API key and set `reference_id` to your voice model ID. The `start.request` object accepts the same parameters as the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Send text and receive audio concurrently, then keep reading after sending `stop` until the session ends. Only `finish` with `reason: "stop"` means success. The session can also end with:
 
   * `finish` with `reason: "error"`: synthesis failed; show its `message`.
-  * `error`: the session failed, for example with `Reference not found` for an unknown `reference_id`. No `finish` follows. After an error in what you sent, the socket stays open for another `start`; after a concurrency refusal it closes.
-  * The server closes the socket without either event, for example for an unsupported `format`. Treat this as a failed session.
+  * `error`: the session failed, for example with `Reference not found` for an unknown `reference_id`. No `finish` follows. After an error in what you sent, the socket stays open for another `start`. It closes after a `start` that cannot be parsed, for example with an unsupported `format` (the error starts with `Invalid start event:`), and after a concurrency refusal.
+  * The socket closes without either event. Treat this as a failed session.
 
 
 
@@ -254,7 +254,7 @@ model
 
 type:enum
 
-TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s2.1-pro`. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`.
+TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s3-pro`. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`.
 
 Available options: `s1`, `s2-pro`, `s2.1-pro`, `drama-3`, `s3-pro`, `s3-pro-free`
 
@@ -330,7 +330,7 @@ type:object
 
 show 3 properties
 
-Reports a request-level failure. After an invalid StartEvent, a missing voice reference, or another error in what you sent, the session ends but the socket stays open, so you can send another StartEvent. After a concurrency refusal the socket closes, and a server-side failure can close it too.
+Reports a request-level failure. After a StartEvent with a rejected value (such as an out-of-range `chunk_length`), a missing voice reference, or another error in what you sent, the session ends but the socket stays open, so you can send another StartEvent. A StartEvent that cannot be parsed, for example with an unsupported `format` or `latency`, a `request` without `text`, or a field of the wrong type, gets an error that starts with `Invalid start event:` and names the reason, and then the socket closes. After a concurrency refusal the socket closes, and a server-side failure can close it too.
 
 Was this page helpful?
 

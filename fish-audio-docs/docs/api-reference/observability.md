@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/observability/
 title: Tracing & Performance Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:49.416093+00:00
+fetched_at: 2026-12-24T14:59:27.755493+00:00
 ---
 
 # Tracing & Performance Analysis - Fish Audio
@@ -415,7 +415,7 @@ Inference responses include an `x-fish-trace-id` header with the trace ID Fish A
 
 ### Read It with the SDKs
 
-What an SDK call returns carries the response headers, so you can read the trace ID of a request that succeeded, or of a stream that broke after it started. A header the API did not send reads as missing (`None`, `null`, `""`).
+What an SDK call returns carries the response headers, so you can read the trace ID of a request that succeeded, or of a stream that broke after it started. A header the API did not send reads as missing (`None`, `null`, `""`). A failed call carries it on the error: `e.trace_id` in Python (`fish-audio-sdk` 1.10.0 or later), `err.traceId` in TypeScript (`fish-audio` 0.21.0 or later), and `TraceID` on `*APIError` in Go (`fish-audio-go` v1.16.0 or later). See [Read the machine code](https://docs.fish.audio/api-reference/errors#read-the-machine-code).
 
   * Python
 
@@ -455,7 +455,7 @@ HTTP calls work with any version; `stream.rawResponse` requires `fish-audio` 0.4
     const traceId = rawResponse.headers.get("x-fish-trace-id");
     
 
-`speechToText.convert` works the same way. The stream that `speechToText.convertRealtime` returns has the handshake response as `stream.rawResponse` once the first event has arrived. `textToSpeech.convertRealtime` does not expose it yet.
+`speechToText.convert` works the same way. The stream that `speechToText.convertRealtime` returns has the handshake response as `stream.rawResponse` once the first event has arrived. `textToSpeech.convertRealtime` does not expose it on success; its errors carry it as `err.traceId`.
 
 Requires `fish-audio-go` v1.3.0 or later.
     

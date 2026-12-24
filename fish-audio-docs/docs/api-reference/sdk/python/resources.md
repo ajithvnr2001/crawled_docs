@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:18.473562+00:00
+fetched_at: 2026-12-24T14:59:29.732381+00:00
 ---
 
 # Resources - Fish Audio
@@ -6284,7 +6284,7 @@ Create/clone a new voice. The SDK never sends it again itself, also not after a 
   * `texts` \- Transcripts for voice samples
   * `tags` \- Tags for categorization
   * `cover_image` \- Cover image bytes
-  * `visibility` \- Visibility setting (public, unlist, private)
+  * `visibility` \- “private” (default) or “unlist” (anyone with the link). The API does not publish voices: “public” is stored as “private”, and a voice created here cannot be made public later. To publish one, create it in the Fish Audio web app.
   * `train_mode` \- Training mode (currently only “fast” supported)
   * `enhance_audio_quality` \- Whether to enhance audio quality
   * `request_options` \- Request-level overrides
@@ -6323,7 +6323,7 @@ Update voice metadata. The SDK never sends it again itself, also not after a los
   * `title` \- New title
   * `description` \- New description
   * `cover_image` \- New cover image bytes
-  * `visibility` \- New visibility setting
+  * `visibility` \- “private” or “unlist”. The API refuses to make a voice “public”, with a 400: create and publish it in the Fish Audio web app.
   * `tags` \- New tags
   * `request_options` \- Request-level overrides
 
@@ -6334,7 +6334,7 @@ Update voice metadata. The SDK never sends it again itself, also not after a los
     client.voices.update(
         "voice_id_here",
         title="Updated Title",
-        visibility="public"
+        visibility="unlist"
     )
     
 

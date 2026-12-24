@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries/
 title: Pronunciation Dictionaries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:30.187276+00:00
+fetched_at: 2026-12-24T14:59:24.258192+00:00
 ---
 
 # Pronunciation Dictionaries - Fish Audio
@@ -160,7 +160,7 @@ Language| Value format| Example
 [English](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/english)| CMU Arpabet| `K UW2 B ER0 N EH1 T IY0 Z`  
 [Chinese](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/chinese)| Tone-number pinyin| `chong2`  
 [Japanese](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/japanese)| OpenJTalk-style romaji with pitch digits| `ha0shi1ga0`  
-Any language, on drama-3 models| IPA| `kuːbərˈnɛtiːz`  
+Any language, on s3-pro and drama-3 models| IPA| `kuːbərˈnɛtiːz`  
   
 ## Use a Published Dictionary
 

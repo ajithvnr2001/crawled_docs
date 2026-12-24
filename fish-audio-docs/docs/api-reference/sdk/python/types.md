@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:15.040766+00:00
+fetched_at: 2026-12-24T14:59:28.729466+00:00
 ---
 
 # Types - Fish Audio
@@ -6198,7 +6198,11 @@ Create Prosody with speed override, preserving the rest of base. **Arguments** :
   * `speed` \- Speed value to use
   * `base` \- Base prosody to preserve volume and normalize_loudness from (if any)
 
-**Returns** : New Prosody instance with overridden speed
+**Returns** : New Prosody instance with overridden speed **Raises** :
+
+  * `ValueError` \- speed is not a number from 0.5 to 2.0.
+
+
 
 ## TTSConfig Objects
     

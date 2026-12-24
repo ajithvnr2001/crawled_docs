@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:31.722734+00:00
+fetched_at: 2026-12-24T14:59:25.832610+00:00
 ---
 
 # Errors - Fish Audio
@@ -88,6 +88,24 @@ APIError is raised when the API returns an error response.
         // RequestID identifies the request to Fish Audio support: the
         // x-request-id header, else the body's "request_id".
         RequestID string `json:"-"`
+        // TraceID is the x-fish-trace-id header, which speech and transcription
+        // requests have. Include it when you contact support. Empty when the
+        // response has none of at most 128 printable ASCII characters without a
+        // space; Header has what was sent. For an error status or a redirect of
+        // client.Agents, Auth.Tokens.Create and Client.Request it is also empty
+        // when it contains the API key.
+        TraceID string `json:"-"`
+        // ErrorCode is the API's machine-readable code, such as
+        // "invalid_api_key" or "invalid_audio": the x-fish-error-code header,
+        // else the body's "reason", else its "code". Empty when the response has
+        // none of them. Only a short plain token (at most 64 letters, digits and
+        // "_.:-") counts; Reason and Header have what was sent. The body is
+        // searched up to 64 KiB, and in a refused WebSocket handshake only when it
+        // is under 1,024 bytes and its Content-Length shows that it was received
+        // whole. An error without a Body has the header's code only. For an error
+        // status or a redirect of client.Agents, Auth.Tokens.Create and
+        // Client.Request it is also empty when it contains the API key.
+        ErrorCode string `json:"-"`
     }
     
 

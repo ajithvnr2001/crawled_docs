@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/n8n/
 title: n8n - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:41.885134+00:00
+fetched_at: 2026-12-24T14:59:25.593967+00:00
 ---
 
 # n8n - Fish Audio
@@ -63,7 +63,7 @@ The node supports:
   * **Voice Models** : List, get, create, and delete custom voices
   * **Account** : Check credit balance
 
-The node is also available as an AI tool for use with n8n’s AI Agent nodes. When a request fails and stops the workflow, the error’s description shows the Fish Audio trace ID and error code if the API returned them. Include them when you contact support. With **Continue On Fail** , the output item carries only the error message, and older n8n versions that drop the API response from the error do not show these details. The `drama-3` and `s2.1-pro` model choices, the **Language** option, and the trace ID in errors require version 0.5.0 or later of the node; `s3-pro`, `s3-pro-free` and `transcribe-2-pro` require 0.6.0; the **Low** latency mode requires 0.7.0.
+The node is also available as an AI tool for use with n8n’s AI Agent nodes. When a request fails and stops the workflow, the error’s description shows the Fish Audio trace ID and error code if the API returned them. Include them when you contact support. With **Continue On Fail** , the `error` field of the output item includes these details from package 0.7.2; before, it carried only the error message. Older n8n versions that drop the API response from the error do not show these details. The `drama-3` and `s2.1-pro` model choices, the **Language** option, and the trace ID in errors require version 0.5.0 or later of the node; `s3-pro`, `s3-pro-free` and `transcribe-2-pro` require 0.6.0; the **Low** latency mode requires 0.7.0.
 
 ## Workflow templates
 

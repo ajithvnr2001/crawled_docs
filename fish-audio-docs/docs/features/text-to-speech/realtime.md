@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/realtime/
 title: Streaming Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.455157+00:00
+fetched_at: 2026-12-24T14:59:27.568853+00:00
 ---
 
 # Streaming Text to Speech - Fish Audio
@@ -189,8 +189,7 @@ API (WebSocket)
       if (err instanceof RealtimeTTSError) {
         // The stream failed after connecting: the server reported an error, such as
         // "Reference not found", or the connection closed early (closeCode).
-        const traceId = err.rawResponse?.headers.get("x-fish-trace-id");
-        console.error("Stream failed:", err.message, err.closeCode ?? "", traceId ?? "");
+        console.error("Stream failed:", err.message, err.closeCode ?? "", err.traceId ?? "");
       } else if (err instanceof FishAudioError) {
         // The server refused the connection, such as 401 for an invalid API key.
         console.error("Connection refused:", err.statusCode, err.message);
@@ -208,7 +207,7 @@ API (WebSocket)
     #   /api-reference/endpoint/websocket/tts-live
     
 
-The JavaScript example needs `fish-audio` 0.7.0 or later (`npm install fish-audio`) and runs in Node.js only. Always attach an `ERROR` listener: when a stream fails, `ERROR` comes before `CLOSE`, and an `error` event with no listener is thrown. `RealtimeTTSError` is new in 0.7.0; earlier versions report a failed stream, and a refused connection, as a plain `Error` without a status. After a stream the server finished, the connection stays open for another `StartEvent` but does not keep Node.js running; after a failure, call `convertRealtime()` again. The samples on this page use the default voice. To speak in another voice, pass its id as `reference_id`, for example `reference_id="9a9cf47702da476aa4629e2506d4a857"` (a public English voice; replace it with any voice from the [Voice Library](https://docs.fish.audio/overview/platform) or your own [clone](https://docs.fish.audio/features/voice-cloning)). The id is the last part of the voice’s page URL (`https://fish.audio/m/<id>`). If no voice has that id, the server answers with an `error` event (`Reference not found`) and sends no audio. Since `fish-audio-sdk` 1.9.0, `stream_websocket` raises `WebSocketError` on that event (with `e.trace_id` since 1.10.0); in the JavaScript SDK, `ERROR` gets a `RealtimeTTSError`. With `fish-audio-sdk` 1.8.1 and earlier, `stream_websocket` does not raise on that event and waits for as long as the connection stays open, which the server does not always close. To catch a wrong id before you stream, look it up first: `client.voices.get(voice_id)` (with `AsyncFishAudio`, `await client.voices.get(voice_id)`) raises `NotFoundError` for an id that doesn’t exist. `fishaudio.utils.play()` is not a streaming player: it collects every chunk it is given before it starts playing, and each call starts a new player. Calling it per chunk plays fragments one after another with a gap, and calling it on the stream waits for the last chunk.
+The JavaScript example needs `fish-audio` 0.7.0 or later (`npm install fish-audio`) and runs in Node.js only; `err.traceId` needs 0.21.0. Always attach an `ERROR` listener: when a stream fails, `ERROR` comes before `CLOSE`, and an `error` event with no listener is thrown. `RealtimeTTSError` is new in 0.7.0; earlier versions report a failed stream, and a refused connection, as a plain `Error` without a status. After a stream the server finished, the connection stays open for another `StartEvent` but does not keep Node.js running; after a failure, call `convertRealtime()` again. The samples on this page use the default voice. To speak in another voice, pass its id as `reference_id`, for example `reference_id="9a9cf47702da476aa4629e2506d4a857"` (a public English voice; replace it with any voice from the [Voice Library](https://docs.fish.audio/overview/platform) or your own [clone](https://docs.fish.audio/features/voice-cloning)). The id is the last part of the voice’s page URL (`https://fish.audio/m/<id>`). If no voice has that id, the server answers with an `error` event (`Reference not found`) and sends no audio. Since `fish-audio-sdk` 1.9.0, `stream_websocket` raises `WebSocketError` on that event (with `e.trace_id` since 1.10.0); in the JavaScript SDK, `ERROR` gets a `RealtimeTTSError`. With `fish-audio-sdk` 1.8.1 and earlier, `stream_websocket` does not raise on that event and waits for as long as the connection stays open, which the server does not always close. To catch a wrong id before you stream, look it up first: `client.voices.get(voice_id)` (with `AsyncFishAudio`, `await client.voices.get(voice_id)`) raises `NotFoundError` for an id that doesn’t exist. `fishaudio.utils.play()` is not a streaming player: it collects every chunk it is given before it starts playing, and each call starts a new player. Calling it per chunk plays fragments one after another with a gap, and calling it on the stream waits for the last chunk.
 
 ## Implementation details
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/reference/
 title: CLI command reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:06.387856+00:00
+fetched_at: 2026-12-24T14:59:24.927261+00:00
 ---
 
 # CLI command reference - Fish Audio
@@ -59,10 +59,10 @@ For scripts, prefer `--json`, check the [exit code](https://docs.fish.audio/cli/
 
   * **Local audio** — Use [`fa doctor audio FILE --json`](https://docs.fish.audio/cli/troubleshooting#check-local-audio) for silent diagnostics. [`fa play A --compare B`](https://docs.fish.audio/cli/tts#compare-two-recordings-offline) requires an interactive terminal.
   * **Agent confirmations** — Without a terminal, `fa agent publish`, `fa agent call start` and `fa agent create-phone-call` require `--yes`. This also applies when reading `--body -`. For [session deletion](https://docs.fish.audio/cli/agents#delete-session-data), preview the IDs with `--dry-run` and confirm with `--yes` in scripts. For `fa agent delete`, use `--confirm-name "EXACT_NAME"`. Missing confirmation exits with `2`.
-  * **Other scripted actions** — Review the target and cost before passing `--yes` to `fa agent phone buy`, `fa agent phone release`, `fa agent call end`, `fa voice delete`, `fa model delete`, `fa dictionary archive`, `fa auth revoke-exposed` or `fa api call DELETE`.
+  * **Other scripted actions** — Review the target and cost before passing `--yes` to `fa agent phone buy`, `fa agent phone release`, `fa agent call end`, `fa voice delete`, `fa dictionary archive`, `fa auth revoke-exposed` or `fa api call DELETE`.
   * **Outbound campaigns** — Use `fa agent campaign` and `fa agent do-not-call`. [Confirmation rules](https://docs.fish.audio/cli/agents#outbound-campaigns) apply to both grouped and flat commands, including in interactive terminals.
   * **Agent shortcuts vs flat operations** — `fa agent phone` and `fa agent call` expose task flags for common telephony actions. Use the flat API subcommands (such as `fa agent purchase-or-import-phone-number --body` or `fa agent create-phone-call --body`) when you need full JSON request body overrides.
-  * **`fa voice` vs `fa model`** — Use [`fa voice`](https://docs.fish.audio/cli/voices) for workspace voices (`--mine`, `--workspace`, `--from-design`) and public search; use `fa model` for direct `/model` CRUD (`--wait`, `--visibility unlist`, `--clear-tags`).
+  * **Models and voices** — `fa models` lists TTS and ASR engines for `--model`. Use `fa models get ID` for details or `fa agent list-llm-models` for Agent language models. [`fa voice`](https://docs.fish.audio/cli/voices) finds and manages speakers for `--voice`.
 
 
 
@@ -119,16 +119,16 @@ fa agent
   * `fa agent delete-knowledge-folder [OPTIONS] <folder_id>` — `--json` `--use-api-key`
   * `fa agent rename-knowledge-folder [OPTIONS] --body <FILE|-> <folder_id>` — `--json` `--use-api-key`
   * `fa agent list-knowledge-sources [OPTIONS]` — `--json` `--search` `--use-api-key` `--folder-id` `--cursor` `--page` `--include-total` `--page-size`
-  * `fa agent create-knowledge-source [OPTIONS] --source <source>` — `--json` `--use-api-key` `--name` `--description` `--folder-id` `--agent-id`
+  * `fa agent create-knowledge-source [OPTIONS] <--source <source>|--url <url>>` — `--json` `--use-api-key` `--refresh-frequency` `--name` `--description` `--folder-id` `--agent-id`
   * `fa agent delete-knowledge-source [OPTIONS] <source_id>` — `--json` `--use-api-key`
   * `fa agent get-knowledge-source [OPTIONS] <source_id>` — `--json` `--use-api-key`
-  * `fa agent update-knowledge-source [OPTIONS] <source_id>` — `--json` `--source` `--use-api-key` `--name` `--description` `--folder-id`
+  * `fa agent update-knowledge-source [OPTIONS] <--source <source>|--name <name>|--description <description>|--refresh-frequency <refresh_frequency>|--folder-id <folder_id>> <source_id>` — `--json` `--use-api-key`
   * `fa agent list-agents-using-knowledge-source [OPTIONS] <source_id>` — `--json` `--use-api-key`
   * `fa agent list-llm-models [OPTIONS]` — `--json` `--use-api-key`
   * `fa agent create-phone-call [OPTIONS] --body <FILE|->` — `--idempotency-key` `--json` `--use-api-key` `--yes`
   * `fa agent list-phone-numbers [OPTIONS]` — `--json` `--phone-number` `--use-api-key` `--agent-id` `--cursor` `--page` `--include-total` `--page-size`
-  * `fa agent purchase-or-import-phone-number [OPTIONS] --body <FILE|->` — `--json` `--use-api-key`
-  * `fa agent release-phone-number [OPTIONS] <phone_number_id>` — `--json` `--use-api-key`
+  * `fa agent purchase-or-import-phone-number [OPTIONS] --body <FILE|->` — `--json` `--use-api-key` `--yes`
+  * `fa agent release-phone-number [OPTIONS] <phone_number_id>` — `--json` `--use-api-key` `--yes`
   * `fa agent get-phone-number [OPTIONS] <phone_number_id>` — `--json` `--use-api-key`
   * `fa agent update-phone-number [OPTIONS] --body <FILE|-> <phone_number_id>` — `--json` `--use-api-key`
   * `fa agent update-sip-number-config [OPTIONS] --body <FILE|-> <phone_number_id>` — `--json` `--use-api-key`
@@ -249,7 +249,7 @@ fa api
 
 fa asr
 
-  * `fa asr [OPTIONS] [INPUT]` — `--json` `--live` `--mic` `--jsonl` `--timestamps` `--language` `--model` `--turn-mode` `--silence-timeout-ms` `--eager` `--primary-speaker` `--fast` `--diarize` `--tag-audio-events` `--num-speakers` `--min-speakers` `--max-speakers` `--text-format` `--verbatim` `--keyterm` `--use-api-key`
+  * `fa asr [OPTIONS] [INPUT]` — `--json` `--live` `--mic` `--jsonl` `--timestamps` `--language` `--model` `--turn-mode` `--silence-timeout-ms` `--eager` `--primary-speaker` `--fast` `--diarize` `--diarization-mode` `--tag-audio-events` `--num-speakers` `--min-speakers` `--max-speakers` `--text-format` `--verbatim` `--keyterm` `--use-api-key`
   * `fa asr models [OPTIONS] [ID]` — `--json` `--use-api-key`
 
 
@@ -329,14 +329,11 @@ fa licenses
 
 
 
-fa model
+fa models
 
-  * `fa model [OPTIONS] <COMMAND>` — `--json` `--use-api-key`
-  * `fa model create [OPTIONS] --title <TITLE> --audio <VOICES>` — `--json` `--use-api-key` `--text` `--signature` `--description` `--cover` `--visibility` `--tag` `--wait` `--timeout`
-  * `fa model get [OPTIONS] <ID>` — `--json` `--use-api-key`
-  * `fa model wait [OPTIONS] <ID>` — `--json` `--timeout` `--use-api-key`
-  * `fa model update [OPTIONS] <ID>` — `--json` `--title` `--use-api-key` `--clear-tags` `--description` `--cover` `--visibility` `--tag`
-  * `fa model delete [OPTIONS] <ID>` — `--json` `--use-api-key` `--yes`
+  * `fa models [OPTIONS] [COMMAND]` — `--json` `--use-api-key`
+  * `fa models list [OPTIONS]` — `--json` `--use-api-key`
+  * `fa models get [OPTIONS] <ID>` — `--json` `--use-api-key`
 
 
 
@@ -371,10 +368,11 @@ fa update
 fa voice
 
   * `fa voice [OPTIONS] <COMMAND>` — `--json`
-  * `fa voice list [OPTIONS]` — `--json` `--mine` `--workspace` `--use-api-key` `--query` `--language` `--source` `--tag` `--sort-by` `--title-language` `--page` `--page-size`
+  * `fa voice list [OPTIONS]` — `--json` `--mine` `--workspace` `--use-api-key` `--query` `--author-id` `--language` `--source` `--tag` `--sort-by` `--title-language` `--page` `--page-size`
   * `fa voice get [OPTIONS] <ID>` — `--json` `--mine` `--workspace` `--use-api-key`
-  * `fa voice create [OPTIONS] --title <TITLE>` — `--json` `--audio` `--from-design` `--candidate` `--text` `--signature` `--description` `--cover` `--tag` `--no-sample` `--workspace` `--use-api-key`
-  * `fa voice update [OPTIONS] <ID>` — `--json` `--title` `--description` `--workspace` `--use-api-key`
+  * `fa voice create [OPTIONS] --title <TITLE>` — `--json` `--audio` `--from-design` `--candidate` `--text` `--signature` `--description` `--cover` `--tag` `--visibility` `--wait` `--timeout` `--no-sample` `--workspace` `--use-api-key`
+  * `fa voice wait [OPTIONS] <ID>` — `--json` `--timeout` `--workspace` `--use-api-key`
+  * `fa voice update [OPTIONS] <ID>` — `--json` `--title` `--description` `--cover` `--visibility` `--tag` `--clear-tags` `--workspace` `--use-api-key`
   * `fa voice delete [OPTIONS] <ID>` — `--json` `--yes` `--workspace` `--use-api-key`
   * `fa voice design [OPTIONS] <INSTRUCTION>` — `--json` `--text` `--language` `--count` `--seed` `--speed` `--num-step` `--guidance-scale` `--instruct-guidance-scale` `--output` `--play` `--use-api-key`
 

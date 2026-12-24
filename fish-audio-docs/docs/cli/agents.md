@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:58.313421+00:00
+fetched_at: 2026-12-24T14:59:27.389336+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -22,6 +22,7 @@ Back to top
   * Review and push the draft
   * Test and publish
   * Roll back a live agent
+  * Use a web page as a knowledge source
   * Connect Google Calendar
   * Calls and recordings
     * Delete session data
@@ -197,6 +198,22 @@ Inspect `fa agent list-agent-versions "$agent_id" --json`. Find the row where `i
     echo '{"expected_live_version":3}' | fa agent rollback "$agent_id" 2 --body - --json
     
 
+## Use a web page as a knowledge source
+
+Replace the example URL with a public page. This creates a shared source in the workspace. To create a private source attached to one draft, add `--agent-id AGENT_ID`.
+    
+    
+    fa agent create-knowledge-source --url https://example.org/help --refresh-frequency weekly --json
+    
+
+Save `knowledge_source_id` from the response. On a duplicate URL (HTTP 409), check `error.knowledge_source_id` in the JSON error on stderr before reusing that source. After a timeout, check `fa agent list-knowledge-sources --json` before trying again. For a shared source, pull the draft and append the ID to `config.knowledge_base.knowledge_source_ids` in `agent.json`. Keep the other IDs you need because this list replaces all attachments. Set `config.knowledge_base.enabled` to `true` to use the sources, then review and push the draft. A private source is already attached to its agent’s draft. Replace `SOURCE_ID` with that ID to change the schedule.
+    
+    
+    fa agent update-knowledge-source SOURCE_ID --refresh-frequency daily --json
+    
+
+Choose `daily`, `weekly` or `off` (default). Publish the draft after attaching the source or turning automatic refresh on or off. When `follows_latest` is true, new sessions pick up refreshed content without another publish. Calls in progress keep their original revision. For a text or Markdown file, use `--source FILE` instead of `--url` and omit the schedule.
+
 ## Connect Google Calendar
 
 If Google Calendar is available in [Integrations](https://fish.ai/app/integrations), authorize it there first. Check the provider tools and select a connection in the agent’s workspace.
@@ -232,7 +249,7 @@ Use an IANA time zone and 24-hour `HH:MM` times with the end later than the star
 
 ## Calls and recordings
 
-Use `fa agent phone search --country-code US` to check inventory and `fa agent phone list` to see your numbers. Add `--number-type toll_free` to search for toll-free numbers. Check the price before buying a number. A purchase starts a recurring rental. Without a terminal, `phone buy`, `phone release` and `call end` require `--yes`. Use `fa agent call start --help` for a single call or `fa agent create-phone-call --help` for JSON overrides. Both place a real, billable call. Check the published agent ID, owned number ID and consenting recipient’s number at the prompt. Press Enter to cancel. Both commands require `--yes` without a terminal. For automation, save a unique `--idempotency-key` with the request before dialing. If the outcome is unknown, check sessions first. To recover within 24 hours, use the same key and identical request. A new key can place another call.
+Use `fa agent phone search --country-code US` to check inventory and `fa agent phone list` to see your numbers. Add `--number-type toll_free` to search for toll-free numbers. Check the price before buying a number. Managed numbers require a full month’s rent up front and renew monthly. Releasing a number stops renewal without refunding prepaid rent. Fish Audio charges no number rental for an imported SIP number. Review the number and cost before passing `--yes`. Scripts need it for `phone buy`, `phone release` and `call end`. The advanced commands `purchase-or-import-phone-number` and `release-phone-number` now require it too when run without a terminal or with `--body -`. For SIP imports, `fa agent phone import --sip-config FILE` works without a confirmation flag. Use `fa agent call start --help` for a single call or `fa agent create-phone-call --help` for JSON overrides. Both place a real, billable call. Check the published agent ID, owned number ID and consenting recipient’s number at the prompt. Press Enter to cancel. Both commands require `--yes` without a terminal. For automation, save a unique `--idempotency-key` with the request before dialing. If the outcome is unknown, check sessions first. To recover within 24 hours, use the same key and identical request. A new key can place another call.
     
     
     fa agent call list --agent-id "$agent_id"
@@ -275,7 +292,7 @@ Inspect the body schemas before preparing your JSON files. Creating a campaign s
     fa agent campaign add-contacts --help
     
 
-Set `calling_hours.excluded_dates` to skip dates (`YYYY-MM-DD`) on the same clock as each contact’s calling hours. By default, `contact_timezone: "infer"` uses the contact’s time zone when available, then the phone number’s possible time zones, then the campaign’s. Set `contact_timezone: "campaign"` to use the campaign’s time zone for everyone. Check the team, caller numbers, published agent, calling hours and recipient consent before confirming any calls.
+Set `calling_hours.excluded_dates` to skip dates (`YYYY-MM-DD`) on the same clock as each contact’s calling hours. By default, `contact_timezone: "infer"` uses the contact’s time zone when available, then the phone number’s possible time zones, then the campaign’s. Set `contact_timezone: "campaign"` to use the campaign’s time zone for everyone. If `next_call` is present, check `next_call.reason` and `next_call.timezone` to see why the campaign is waiting. A contact’s `resolved_timezone` shows which time zones apply to its calling hours. Check the team, caller numbers, published agent, calling hours and recipient consent before confirming any calls.
 
   * `add-contacts` requires `--yes`. An active campaign can call new contacts immediately.
   * `start` and `resume` require `--yes` and can place billable calls. Check `status`. If the platform keeps a campaign paused, `resume` exits with `1` and returns the campaign with its `pause_reason`.

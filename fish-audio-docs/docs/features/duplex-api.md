@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:51.666290+00:00
+fetched_at: 2026-12-24T14:59:25.149927+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -72,8 +72,6 @@ Option| Listen| Think| Speak| Phone and hosting
 **[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included. ListenThinkSpeakPhone and hosting| Fish AudioYour LLMFish Audio| You  
 **Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect. ListenThinkSpeakPhone and hosting| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
   
-No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overview). Already have an LLM app? Start with the [Duplex API](https://docs.fish.audio/features/duplex-api).
-
 ## Architecture
 
 Open one server-to-server connection per call to `wss://api.fish.audio/v1/duplex/converse`. Keep your API key on the backend. Authenticate the WebSocket upgrade with `Authorization: Bearer YOUR_FISH_API_KEY`. This header belongs to the connection request, not to a `session.start` frame. Scoped API keys require the `realtime:write` scope; Classic API keys include it automatically (see [API Key Types, Scopes, and Spend Limits](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes)). Fish handles the voice stream and turn events. Your backend supplies the conversation policy, sends text for speech, runs tools, and updates your application state.
@@ -176,7 +174,11 @@ Go
       }
       // The caller is quiet: the SDK sends silence until
       // you hang up, or 30 s at most if no answer comes
-      await Promise.race([hungUp, sleep(30_000)]);
+      // (ref: false: the timer does not keep Node running)
+      await Promise.race([
+        hungUp,
+        sleep(30_000, undefined, { ref: false }),
+      ]);
     }
     
     const speech = [];
@@ -738,4 +740,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/duplex-api.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/duplex-api)
 
-[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)[Fish Realtime](https://docs.fish.audio/features/fish-realtime)
+[Choose a voice agent](https://docs.fish.audio/features/choose-voice-agent)[Fish Realtime](https://docs.fish.audio/features/fish-realtime)

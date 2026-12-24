@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:58.512270+00:00
+fetched_at: 2026-12-24T14:59:24.829454+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -34,7 +34,7 @@ Copy pageCopy page
 
 Compare| Realtime API Like a phone call: the line stays open, and the caller can talk over the agent| Chat Completions Like trading voice messages: your app sends what the caller said, one reply comes back  
 ---|---|---  
-Use it when| Your app streams the live call to the model| Your voice agent tool already decides turns: LiveKit Agents, Pipecat, Vapi, Retell  
+Use it when| Your app streams the live call to the model; so does the Fish Audio plugin for LiveKit| Your voice agent tool already decides turns: LiveKit Agents, Pipecat or Vapi through their OpenAI-compatible LLM; Retell through your custom LLM server  
 Who decides the caller has finished turn detection| The model (by default); the caller can interrupt| You or your voice agent tool  
 Who remembers the conversation| Fish Audio, during the call| You: resend the conversation each request  
 Audio| Both directions at once| A recording of the caller in; speech or text back  
@@ -158,8 +158,6 @@ Option| Listen| Think| Speak| Phone and hosting
 **[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included. ListenThinkSpeakPhone and hosting| Fish AudioYour LLMFish Audio| You  
 **Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect. ListenThinkSpeakPhone and hosting| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
   
-No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overview). Already have an LLM app? Start with the [Duplex API](https://docs.fish.audio/features/duplex-api).
-
 If you only need OpenAI-compatible text to speech and speech to text without a conversational agent or turn detection, see the [OpenAI-compatible Realtime endpoint](https://docs.fish.audio/developer-guide/compat/realtime-protocol) (`/compat/v1/realtime`).
 
 ## More
