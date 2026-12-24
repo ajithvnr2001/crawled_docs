@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/test-server/integrations/
 title: Integrations \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:55.869931+00:00
+fetched_at: 2026-12-24T08:29:47.775081+00:00
 ---
 
 # Integrations · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-03T00:04:55.869931+00:00
 
 # Integrations
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMock Service WorkerPlaywright
 
@@ -276,7 +276,7 @@ tests/playwright.test.tsts
     
     import { test as base, expect } from "@playwright/test";
     import { http, HttpResponse } from "msw";
-    import { setupServer, type SetupServerApi } from "msw/node";
+    import { setupServer, type SetupServer } from "msw/node";
     import { createTestServer, type TestServer } from "@cloudflare/test-server";
     
     type TestFixtures = {
@@ -284,7 +284,7 @@ tests/playwright.test.tsts
     };
     
     type WorkerFixtures = {
-    	network: SetupServerApi;
+    	network: SetupServer;
     	server: TestServer;
     };
     
@@ -420,7 +420,7 @@ tests/playwright.test.tsts
     
     import { test as base, expect } from "@playwright/test";
     import { http, HttpResponse } from "msw";
-    import { setupServer, type SetupServerApi } from "msw/node";
+    import { setupServer, type SetupServer } from "msw/node";
     import { createTestHarness, type TestHarness } from "wrangler";
     
     type TestFixtures = {
@@ -428,7 +428,7 @@ tests/playwright.test.tsts
     };
     
     type WorkerFixtures = {
-    	network: SetupServerApi;
+    	network: SetupServer;
     	server: TestHarness;
     };
     

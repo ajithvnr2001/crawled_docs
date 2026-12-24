@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/examples/data-loss-prevention/
 title: Data loss prevention \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:22.247522+00:00
+fetched_at: 2026-12-24T08:29:48.861223+00:00
 ---
 
 # Data loss prevention · Cloudflare Workers docs
@@ -12,7 +12,7 @@ fetched_at: 2026-10-08T07:17:22.247522+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Examples](https://developers.cloudflare.com/workers/examples/)
-  4. /Data Loss Prevention
+  4. /Data loss prevention
 
 
 
@@ -20,7 +20,7 @@ fetched_at: 2026-10-08T07:17:22.247522+00:00
 
 Protect sensitive data to prevent data loss, and send alerts to a webhooks server in the event of a data breach.
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/examples/data-loss-prevention/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 If you want to get started quickly, click on the button below.
 
@@ -169,58 +169,58 @@ This creates a repository in your GitHub account and deploys the application to 
     } satisfies ExportedHandler;
     
     
+    import json
     import re
-    from workers import WorkerEntrypoint
     from datetime import datetime
-    from js import Response, fetch, JSON, Headers
+    from workers import WorkerEntrypoint, Response, fetch
     
     # Alert a data breach by posting to a webhook server
     async def post_data_breach(request):
         some_hook_server = "https://webhook.flow-wolf.io/hook"
-        headers = Headers.new({"content-type": "application/json"}.items())
-        body = JSON.stringify({
+        headers = {"content-type": "application/json"}
+        body = json.dumps({
           "ip": request.headers["cf-connecting-ip"],
-          "time": datetime.now(),
-          "request": request,
+          "time": datetime.now().isoformat(),
+          "request": request.url,
         })
         return await fetch(some_hook_server, method="POST", headers=headers, body=body)
     
     class Default(WorkerEntrypoint):
         async def fetch(self, request):
-    		debug = True
+            debug = True
     
-    		# Define personal data with regular expressions.
-    		# Respond with block if credit card data, and strip
-    		# emails and phone numbers from the response.
-    		# Execution will be limited to MIME type "text/*".
-    		response = await fetch(request)
+            # Define personal data with regular expressions.
+            # Respond with block if credit card data, and strip
+            # emails and phone numbers from the response.
+            # Execution will be limited to MIME type "text/*".
+            response = await fetch(request)
     
-    		# Return origin response, if response wasn’t text
-    		content_type = response.headers["content-type"] or ""
-    		if "text" not in content_type:
-    			return response
+            # Return origin response, if response wasn’t text
+            content_type = response.headers["content-type"] or ""
+            if "text" not in content_type:
+                return response
     
-    		text = await response.text()
-    		# When debugging replace the response from the origin with an email
-    		text = text.replace("You may use this", "me@example.com may use this") if debug else text
+            text = await response.text()
+            # When debugging replace the response from the origin with an email
+            text = text.replace("You may use this", "me@example.com may use this") if debug else text
     
-    		sensitive_regex = [
-    		("credit_card",
-    		r'\b(?:4[0-9]{12}(?:[0-9]{3})?|(?:5[1-5][0-9]{2}|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11})\b'),
-    		("email", r'\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b'),
-    		("phone", r'\b07\d{9}\b'),
-    		]
-    		for (kind, regex) in sensitive_regex:
-    			match = re.search(regex, text, flags=re.IGNORECASE)
-    			if match:
-    				# Alert a data breach
-    				await post_data_breach(request)
-    				# Respond with a block if credit card, otherwise replace sensitive text with `*`s
-    				card_resp = Response.new(kind + " found\nForbidden\n", status=403,statusText="Forbidden")
-    				sensitive_resp = Response.new(re.sub(regex, "*"*10, text, flags=re.IGNORECASE), response)
-    				return card_resp if kind == "credit_card" else  sensitive_resp
+            sensitive_regex = [
+                ("credit_card",
+                r'\b(?:4[0-9]{12}(?:[0-9]{3})?|(?:5[1-5][0-9]{2}|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11})\b'),
+                ("email", r'\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b'),
+                ("phone", r'\b07\d{9}\b'),
+            ]
+            for (kind, regex) in sensitive_regex:
+                match = re.search(regex, text, flags=re.IGNORECASE)
+                if match:
+                    # Alert a data breach
+                    await post_data_breach(request)
+                    # Respond with a block if credit card, otherwise replace sensitive text with `*`s
+                    if kind == "credit_card":
+                        return Response(kind + " found\nForbidden\n", status=403, status_text="Forbidden")
+                    return response.replace_body(re.sub(regex, "*"*10, text, flags=re.IGNORECASE))
     
-    		return Response.new(text, response)
+            return response.replace_body(text)
     
     
     import { Hono } from 'hono';

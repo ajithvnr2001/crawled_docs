@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-unstable-dev/
 title: Migrate from unstable_dev \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:05:05.897595+00:00
+fetched_at: 2026-12-24T08:29:47.844846+00:00
 ---
 
 # Migrate from unstable_dev · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-03T00:05:05.897595+00:00
 
 # Migrate from unstable_dev
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReference a Worker for integration testingStop a WorkerImport Wrangler configurationTest service WorkersDefine typesRelated resources
 
@@ -93,15 +93,15 @@ Unlike the `unstable_dev` API, the Workers Vitest integration does not support t
 
 ## Define types
 
-You can remove `UnstableDevWorker` imports from your code. Instead, follow the [Write your first test guide](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/#define-types) to define types for all of your tests.
+You can remove `Unstable_DevWorker` imports from your code. Instead, follow the [Write your first test guide](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/#define-types) to define types for all of your tests.
     
     
     - import { unstable_dev } from "wrangler";
-    - import type { UnstableDevWorker } from "wrangler";
+    - import type { Unstable_DevWorker } from "wrangler";
     + import worker from "src/index.ts";
     
       describe("Worker", () => {
-    -   let worker: UnstableDevWorker;
+    -   let worker: Unstable_DevWorker;
         ...
       });
 

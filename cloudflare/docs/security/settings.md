@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security/settings/
 title: Security settings \u00b7 Security dashboard docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:36.700711+00:00
+fetched_at: 2026-12-24T08:29:48.780757+00:00
 ---
 
 # Security settings · Security dashboard docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-13T08:48:36.700711+00:00
 
 # Security settings
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSecurity setting categories Web application exploits DDoS attacks Bot traffic API abuse Client-side abuseAll settings
 
@@ -193,7 +193,7 @@ Rate limit authentication requests | **Security** > **WAF** > **Rate limiting ru
 — [Operations](https://developers.cloudflare.com/api-shield/management-and-monitoring/endpoint-management/) | **Security** > **Web Assets** > **Operations**  
 — [Active schemas](https://developers.cloudflare.com/api-shield/security/schema-validation/#view-active-schemas) | **Security** > **API Shield** > **Schema Validation**  
 [Security level: I'm under attack mode](https://developers.cloudflare.com/fundamentals/reference/under-attack-mode/) | **Security** > **Settings**  
-[Security.txt](https://developers.cloudflare.com/security-center/infrastructure/security-file/) | **Security** > **Settings**  
+[security.txt](https://developers.cloudflare.com/security-center/infrastructure/security-file/) | **Security** > **Settings**  
 [Sensitive data detection](https://developers.cloudflare.com/waf/managed-rules/reference/sensitive-data-detection/#configure-in-the-dashboard) ruleset | **Security** > **Sensitive Data**  
 [Sequence detection](https://developers.cloudflare.com/api-shield/security/sequence-analytics/): | **Security** > **API Shield** > **API Rules**  
 — [Endpoints](https://developers.cloudflare.com/api-shield/management-and-monitoring/endpoint-management/) | **Security** > **API Shield**  

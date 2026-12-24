@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/
 title: Configuration \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:44.363925+00:00
+fetched_at: 2026-12-24T08:29:48.211659+00:00
 ---
 
 # Configuration · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-01T18:53:44.363925+00:00
 
 # Configuration
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse explicit test bindingsAPIs cloudflareTest(options) buildPagesASSETSBinding(assetsPath) readD1Migrations(migrationsPath)CloudflareTestOptionsDynamic configuration with injectSourcelessWorkerOptions
 
@@ -81,7 +81,7 @@ vitest.config.jsjs
     		cloudflareTest({
     			main: "./src/index.ts",
     			miniflare: {
-    				compatibilityDate: "2026-12-01",
+    				compatibilityDate: "2026-12-24",
     				bindings: { API_TOKEN: "synthetic-test-value" },
     			},
     		}),
@@ -99,7 +99,7 @@ vitest.config.tsts
     		cloudflareTest({
     			main: "./src/index.ts",
     			miniflare: {
-    				compatibilityDate: "2026-12-01",
+    				compatibilityDate: "2026-12-24",
     				bindings: { API_TOKEN: "synthetic-test-value" },
     			},
     		}),
@@ -235,8 +235,8 @@ Illustrative example
     }
     
     // global-setup.ts
-    import type { GlobalSetupContext } from "vitest/node";
-    export default function ({ provide }: GlobalSetupContext) {
+    import type { TestProject } from "vitest/node";
+    export default function ({ provide }: TestProject) {
     	// Runs inside Node.js, could start server here...
     	provide("port", 1337);
     	return () => {

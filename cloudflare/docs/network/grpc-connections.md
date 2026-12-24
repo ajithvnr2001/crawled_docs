@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/network/grpc-connections/
 title: gRPC connections \u00b7 Cloudflare Network settings docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:25.087340+00:00
+fetched_at: 2026-12-24T08:29:47.150971+00:00
 ---
 
 # gRPC connections · Cloudflare Network settings docs
@@ -17,11 +17,13 @@ fetched_at: 2026-10-08T07:12:25.087340+00:00
 
 # gRPC connections
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/network/grpc-connections/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityLimitationsEnable gRPC Requirements Procedure
 
 Cloudflare offers support for gRPC to protect your APIs on any [proxied gRPC endpoints](https://developers.cloudflare.com/dns/proxy-status/). The gRPC protocol helps build efficient APIs with smaller payloads for reduced bandwidth usage, decreased latency, and faster implementations.
+
+You can also [serve gRPC requests directly from a Cloudflare Worker](https://developers.cloudflare.com/workers/runtime-apis/grpc/#serve-grpc-requests) without running a separate origin server.
 
 Note
 

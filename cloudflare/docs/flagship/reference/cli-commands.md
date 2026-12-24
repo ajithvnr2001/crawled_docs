@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/reference/cli-commands/
 title: CLI commands \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:20.771129+00:00
+fetched_at: 2026-12-24T08:29:48.138963+00:00
 ---
 
 # CLI commands · Cloudflare Flagship docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:20.771129+00:00
 
 # CLI commands
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin Authenticate Bind Flagship to your WorkerLocal flag storeQuick startManage appsCreate flags Boolean flags Explicit variations Disabled flagsTarget users with rules Rule syntax Conditions Multiple rulesInspect flagsUpdate flags Update metadata and variations Change the default variation Replace, append, or clear all rules List rules Reorder rules Change one rule Delete one rule Partially update lightweight fields (patch) Replace variations or targeting rules (update)Run releases and kill switches Enable and disable Roll out one variation Split traffic across variations Percentage rollouts and traffic splitsEvaluate flagsAudit changesDelete flagsAutomate with JSON outputCommand reference
 
@@ -85,7 +85,7 @@ cloudflare.config.tsts
     worker: {
     	name: "my-worker",
     	// Set this to today's date
-    	compatibilityDate: "2026-12-09",
+    	compatibilityDate: "2026-12-24",
     	entrypoint,
     	env: {
     		FLAGS: bindings.flagship(),
@@ -952,10 +952,17 @@ Use `--default` with `split` to choose the fallback variation when bucketing can
 
 Caution
 
-`rollout` and `split` replace the flag's entire rule set with the rollout or split rules they generate. If the flag has other targeting rules built with `--rule`, `--rule-json`, `--add-rule`, or `rules update` (rules with real conditions, not just a previous rollout or split), Wrangler asks for confirmation before overwriting them. Pass `--force` (`-y`) to skip the prompt, or use `--json` with `--force` in scripts. Rules with no conditions, such as ones created by an earlier `rollout` or `split` call, are replaced without a prompt.
+`rollout` and `split` keep the flag's targeting rules that have conditions, and do not ask for confirmation:
+
+  * `rollout` updates the flag's existing rollout rule in place, or adds one after the existing rules. When it updates a rule, it keeps the bucketing attribute unless you pass `--by`. If the flag has several percentage rules, such as those created by `split`, `rollout` returns an error.
+  * `split` replaces any existing rollout or split rules, and adds the new ones after the rules that have conditions.
+
+
+
+Both commands return an error instead of adding rules after a rule that already serves all traffic.
     
     
-    wrangler flagship flags rollout <APP_ID> new-checkout --to on --percentage 100 --force
+    wrangler flagship flags rollout <APP_ID> new-checkout --to on --percentage 100
 
 ## Evaluate flags
 
@@ -1122,7 +1129,7 @@ Wrangler
 
 Every `wrangler flagship` command accepts `--json`. JSON output suppresses the Wrangler banner and is intended for scripts.
 
-Delete commands require `--force` with `--json` to keep stdout valid JSON. `rollout` and `split` also require `--force` with `--json` if they would replace existing targeting rules that have conditions.
+Delete commands require `--force` with `--json` to keep stdout valid JSON. `rollout` and `split` do not prompt, so they do not accept `--force`.
 
 Bulk commands, such as `flags delete`, `flags enable`, and `flags disable`, continue processing remaining flags if one flag fails. In JSON mode, partial failures return a JSON error object containing successful `results` and per-flag `failures`.
 
@@ -1304,11 +1311,11 @@ Unique identifier for the flag within an app. Used in all evaluation and SDK cal
 
   * `--metadata``string`
 
-Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object or @path/to/file.json. Shape: {"<key>": (boolean | string | number)}.
+Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object. Shape: {"<key>": (boolean | string | number)}.
 
   * `--rules``string` required
 
-Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects or @path/to/file.json. Shape: [{"conditions": [{...}], "priority": number, "serve_variation": string, "rollout"?: {...}}]. ? marks optional keys.
+Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects. Shape: [{"conditions": [{...}], "priority": number, "serve_variation": string, "rollout"?: {...}}]. ? marks optional keys.
 
   * `--type``"boolean" | "string" | "number" | "json"`
 
@@ -1316,7 +1323,7 @@ Deprecated compatibility field. Omit it; the API ignores this value and infers t
 
   * `--variations``string` required
 
-Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object or @path/to/file.json. Shape: {"<key>": (string | number | boolean | ...more)}.
+Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object. Shape: {"<key>": (string | number | boolean | ...more)}.
 
   * `--dry-run``boolean` default: false
 
@@ -1368,7 +1375,7 @@ Flagship app ID returned when the app was created.
 
   * `--context``string`
 
-Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Provide as a JSON object or @path/to/file.json. Shape: {"<key>": (string | number | boolean | ...more)}.
+Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Provide as a JSON object. Shape: {"<key>": (string | number | boolean | ...more)}.
 
   * `--flag-key``string` required
 
@@ -1462,7 +1469,7 @@ When false, the flag bypasses all rules and always serves `default_variation`.
 
   * `--metadata``string`
 
-Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object or @path/to/file.json. Shape: {"<key>": (boolean | string | number)}.
+Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object. Shape: {"<key>": (boolean | string | number)}.
 
   * `--dry-run``boolean` default: false
 
@@ -1508,11 +1515,11 @@ Unique identifier for the flag within an app. Used in all evaluation and SDK cal
 
   * `--metadata``string`
 
-Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object or @path/to/file.json. Shape: {"<key>": (boolean | string | number)}.
+Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object. Shape: {"<key>": (boolean | string | number)}.
 
   * `--rules``string` required
 
-Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects or @path/to/file.json. Shape: [{"conditions": [{...}], "priority": number, "serve_variation": string, "rollout"?: {...}}]. ? marks optional keys.
+Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects. Shape: [{"conditions": [{...}], "priority": number, "serve_variation": string, "rollout"?: {...}}]. ? marks optional keys.
 
   * `--type``"boolean" | "string" | "number" | "json"`
 
@@ -1520,7 +1527,7 @@ Deprecated compatibility field. Omit it; the API ignores this value and infers t
 
   * `--variations``string` required
 
-Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object or @path/to/file.json. Shape: {"<key>": (string | number | boolean | ...more)}.
+Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object. Shape: {"<key>": (string | number | boolean | ...more)}.
 
   * `--dry-run``boolean` default: false
 
@@ -2801,10 +2808,6 @@ Context attribute used for sticky bucketing
 
 Fallback variation when bucketing cannot run
 
-  * `--force``boolean` alias: --ydefault: false
-
-Skip the confirmation prompt when this split replaces existing targeting rules
-
   * `--json``boolean` default: false
 
 Return output as JSON
@@ -2859,7 +2862,7 @@ Use a specific auth profile
 
 ### `flagship flags rollout`
 
-Roll out one variation to a percentage of traffic
+Roll out one variation to a percentage of traffic. Updates the flag's existing rollout rule in place, or adds one after the existing rules
 
 npmyarnpnpm
     
@@ -2886,19 +2889,15 @@ Variation to roll out
 
   * `--percentage``number` required
 
-Percentage of traffic to serve the rollout variation (0-100)
+Percentage of traffic to serve the rollout variation (0-100). A new rollout runs after existing targeting rules; 0 removes the rollout
 
   * `--by``string`
 
-Context attribute used for sticky bucketing
+Context attribute used for sticky bucketing. When updating an existing rollout, omitting this keeps its current attribute; pass targetingKey to reset it
 
   * `--from-variation``string` alias: --from
 
 Fallback variation for the remaining traffic
-
-  * `--force``boolean` alias: --ydefault: false
-
-Skip the confirmation prompt when this rollout replaces existing targeting rules
 
   * `--json``boolean` default: false
 

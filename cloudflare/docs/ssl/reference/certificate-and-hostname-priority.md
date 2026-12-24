@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/reference/certificate-and-hostname-priority/
 title: Certificate and hostname priority \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:45.095659+00:00
+fetched_at: 2026-12-24T08:29:47.124600+00:00
 ---
 
 # Certificate and hostname priority · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:45.095659+00:00
 
 # Certificate and hostname priority
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/reference/certificate-and-hostname-priority/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCertificate deploymentCertificate presentationHostname priority Example scenarios
 
@@ -46,6 +46,10 @@ Priority | Certificate Type
 6 | [Advanced - Total TLS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/total-tls/)  
 7 | [Universal](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/)  
   
+Note
+
+For Custom Hostname certificates (priority 4), the certificate pack is deployed to the edge at the time it is uploaded or issued — independent of whether the custom hostname has completed [ownership verification](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/domain-support/hostname-validation/). This means an uploaded certificate on a custom hostname in `pending` verification status will still take priority over a Cloudflare-managed certificate on an `active` custom hostname in another SaaS zone.
+
   4. **Certificate expiration** : The most recently ordered certificate takes precedence unless a certificate deletion has occurred. If and when a certificate is deleted, the certificate with the latest expiration date is deployed.
 
 

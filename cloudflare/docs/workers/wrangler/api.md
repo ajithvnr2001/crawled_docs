@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/api/
 title: API \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:05:05.815671+00:00
+fetched_at: 2026-12-24T08:29:47.663153+00:00
 ---
 
 # API · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:05:05.815671+00:00
 
 # API
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewcreateTestHarness Syntax Parameters Return type Usageexperimental_generateTypes Syntax Parameters Return Type Usageunstable_startWorkerunstable_dev Constructor Parameters Return Type UsagegetPlatformProxy Syntax Parameters Return Type Usage Supported bindingsRemote bindings proxy API startRemoteProxySession unstable_convertConfigBindingsToStartWorkerBindings maybeStartOrUpdateRemoteProxySession Example
 
@@ -496,10 +496,10 @@ To wrap up a test suite, call `await worker.stop()` in an `afterAll` function.
     
     
     import { unstable_dev } from "wrangler";
-    import type { UnstableDevWorker } from "wrangler";
+    import type { Unstable_DevWorker } from "wrangler";
     
     describe("Worker", () => {
-    	let worker: UnstableDevWorker;
+    	let worker: Unstable_DevWorker;
     
     	beforeAll(async () => {
     		worker = await unstable_dev("src/index.ts", {
@@ -562,11 +562,11 @@ If you shut down the child Worker prematurely, the parent Worker will not know t
     
     
     import { unstable_dev } from "wrangler";
-    import type { UnstableDevWorker } from "wrangler";
+    import type { Unstable_DevWorker } from "wrangler";
     
     describe("multi-worker testing", () => {
-    	let childWorker: UnstableDevWorker;
-    	let parentWorker: UnstableDevWorker;
+    	let childWorker: Unstable_DevWorker;
+    	let parentWorker: Unstable_DevWorker;
     
     	beforeAll(async () => {
     		childWorker = await unstable_dev("src/child-worker.js", {

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/platform/pricing/
 title: Pricing \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T17:01:18.503762+00:00
+fetched_at: 2026-12-24T08:29:46.826426+00:00
 ---
 
 # Pricing · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-14T17:01:18.503762+00:00
 
 # Pricing
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPay with AI Gateway creditsWhat are Neurons?LLM model pricingEmbeddings model pricingImage model pricingAudio model pricingOther model pricing
 
@@ -236,15 +236,21 @@ $0.000110 per step | 530.00 neurons per 512x512 tile
 @cf/black-forest-labs/flux-2-dev | $0.00021 per input 512x512 tile, per step   
 $0.00041 per output 512x512 tile, per step | 18.75 neurons per input 512x512 tile, per step   
 37.50 neurons per output 512x512 tile, per step  
-@cf/black-forest-labs/flux-2-klein-4b | $0.000059 per input 512x512 tile   
-$0.000287 per output 512x512 tile | 5.37 neurons per input 512x512 tile   
-26.05 neurons per output 512x512 tile  
+@cf/black-forest-labs/flux-2-klein-4b | $0.001146 per first MP (1024x1024)   
+$0.001146 per subsequent MP   
+$0.000236 per input image MP | 104.20 neurons per first MP (1024x1024)   
+104.20 neurons per subsequent MP   
+21.48 neurons per input image MP  
 @cf/black-forest-labs/flux-2-klein-9b | $0.015 per first MP (1024x1024)   
 $0.002 per subsequent MP   
 $0.002 per input image MP | 1363.64 neurons per first MP (1024x1024)   
 181.82 neurons per subsequent MP   
 181.82 neurons per input image MP  
   
+Note
+
+For `@cf/black-forest-labs/flux-2-klein-4b` and `@cf/black-forest-labs/flux-2-klein-9b`, output images smaller than 1 MP (1024x1024) are billed at the 1 MP minimum. Output above 1 MP and input images are billed proportionally per MP.
+
 ## Audio model pricing
 
 Model | Price in Tokens | Price in Neurons  

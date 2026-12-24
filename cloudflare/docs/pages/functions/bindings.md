@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/bindings/
 title: Bindings \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:53.900950+00:00
+fetched_at: 2026-12-24T08:29:48.682308+00:00
 ---
 
 # Bindings · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:53.900950+00:00
 
 # Bindings
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKV namespaces Interact with your KV namespaces locallyDurable Objects Interact with your Durable Object namespaces locallyR2 buckets Interact with your R2 buckets locallyD1 databases Interact with your D1 databases locallyVectorize indexes Use Vectorize index bindingsWorkers AI Use Workers AI bindings Interact with your Workers AI binding locallyService bindings Interact with your Service bindings locallyQueue Producers Interact with your Queue Producer binding locallyHyperdrive configs Interact with your Hyperdrive binding locallyAnalytics Engine Interact with your Analytics Engine binding locallyEnvironment variables Interact with your environment variables locallySecrets Local development with secrets
 
@@ -658,13 +658,13 @@ PostgreSQL drivers like [`Postgres.js` ↗︎](https://github.com/porsager/postg
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01"
+    	"compatibility_date": "2026-12-24"
     }
     
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-24"
 
 [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) is a service for connecting to your existing databases from Cloudflare Workers and Pages Functions.
 
@@ -702,7 +702,7 @@ Below is an example of how to use Hyperdrive in your Function. In the following 
     
     		return Response.json({result: result})
     	} catch (e) {
-    		return Response.json({error: e.message, {status: 500}});
+    		return Response.json({error: e.message}, {status: 500});
     	}
     }
     
@@ -728,7 +728,7 @@ Below is an example of how to use Hyperdrive in your Function. In the following 
     
     		return Response.json({result: result})
     	} catch (e) {
-    		return Response.json({error: e.message, {status: 500}});
+    		return Response.json({error: e.message}, {status: 500});
     	}
     };
 

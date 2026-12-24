@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/platform/limits/
 title: Limits \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:46.637446+00:00
+fetched_at: 2026-12-24T08:29:48.409843+00:00
 ---
 
 # Limits · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:46.637446+00:00
 
 # Limits
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFrequently Asked Questions How much work can a D1 database do? How many simultaneous connections can a Worker open to D1?
 
@@ -29,7 +29,7 @@ Maximum database size | 10 GB (Workers Paid) / 500 MB (Free)
 Maximum storage per account | 1 TB (Workers Paid) 1 / 5 GB (Free)  
 [Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) duration (point-in-time recovery) | 30 days (Workers Paid) / 7 days (Free)  
 Maximum Time Travel restore operations | 10 restores per 10 minutes (per database)  
-Queries per Worker invocation (read [subrequest limits](https://developers.cloudflare.com/workers/platform/limits/#subrequests)) | 1000 (Workers Paid) / 50 (Free)  
+Queries per Worker invocation (read [subrequest limits](https://developers.cloudflare.com/workers/platform/limits/#subrequests)) | 10,000 by default, configurable up to 10 million (Workers Paid) / 1,000 (Free)  
 Maximum number of columns per table | 100  
 Maximum number of columns in a query result | 100  
 Maximum number of rows per table | Unlimited (excluding per-database storage limits)  
@@ -48,13 +48,17 @@ Batch limits
 
 Limits for individual queries (listed above) apply to each individual statement contained within a batch statement. For example, the maximum SQL statement length of 100 KB applies to each statement inside a `db.batch()`.
 
-The Queries per Worker invocation limit is an exception: a `db.batch()` call counts as a single query against it, not one query per statement. For example, a batch containing 2,000 statements executes in a single Worker invocation, while issuing 2,000 individual queries in one invocation fails with `Too many API requests by single Worker invocation`.
+The Queries per Worker invocation limit is an exception: a `db.batch()` call counts as a single query against it, not one query per statement. For example, a batch containing 2,000 statements executes in a single Worker invocation, while issuing 2,000 individual queries in one invocation on the Free plan fails with `Too many API requests by single Worker invocation`.
 
 Cloudflare also offers other storage solutions such as [Workers KV](https://developers.cloudflare.com/kv/api/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), and [R2](https://developers.cloudflare.com/r2/get-started/). Each product has different advantages and limits. Refer to [Choose a data or storage product](https://developers.cloudflare.com/workers/platform/storage-options/) to review which storage option is right for your use case.
 
-Need a higher limit?
+Request a limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 ## Frequently Asked Questions
 

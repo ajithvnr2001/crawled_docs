@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/reference/faq/
 title: FAQ \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T15:44:07.013789+00:00
+fetched_at: 2026-12-24T08:29:46.714856+00:00
 ---
 
 # FAQ · Cloudflare Hyperdrive docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-13T15:44:07.013789+00:00
 
 # FAQ
 
-Last updated Dec 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConnectivity Does Hyperdrive use specific IP addresses to connect to my database? Does Hyperdrive support connecting to D1 databases? Should I use Placement with Hyperdrive? Why do I need to enable a certificate for Hyperdrive after uploading it?Caching Does Hyperdrive invalidate cached reads when I write to my database Can I use Hyperdrive if some reads need read-after-write consistencyPricing Does Hyperdrive charge for data transfer / egress? Is Hyperdrive available on the Workers Free plan? Does Hyperdrive charge for additional compute?Limits Are there any limits to Hyperdrive?
+OverviewConnectivity Does Hyperdrive use specific IP addresses to connect to my database? Does Hyperdrive support connecting to D1 databases? Should I use Placement with Hyperdrive? Why do I need to enable a certificate for Hyperdrive after uploading it? Why does deleting a certificate used with Hyperdrive fail?Caching Does Hyperdrive invalidate cached reads when I write to my database Can I use Hyperdrive if some reads need read-after-write consistencyPricing Does Hyperdrive charge for data transfer / egress? Is Hyperdrive available on the Workers Free plan? Does Hyperdrive charge for additional compute?Limits Are there any limits to Hyperdrive?
 
 Below you will find answers to our most commonly asked questions regarding Hyperdrive.
 
@@ -54,6 +54,15 @@ Uploading a CA certificate or client (mTLS) certificate stores it in your Cloudf
     cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled
 
 Wrangler does not have a command for this step. If you use Wrangler, run the command with `npx cf`. For the full steps, refer to [SSL/TLS certificates](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/).
+
+### Why does deleting a certificate used with Hyperdrive fail?
+
+A certificate that is enabled for Hyperdrive cannot be deleted. The delete request fails with error `1476` (`Certificate cannot be deleted while in use`). Deleting the Hyperdrive configuration that used the certificate does not disable the certificate. Disable the certificate first, then delete it:
+    
+    
+    cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled=false
+
+For the full steps, refer to [Delete a certificate](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#delete-a-certificate).
 
 ## Caching
 

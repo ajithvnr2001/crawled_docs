@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/
 title: Troubleshoot and debug \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T17:01:18.741390+00:00
+fetched_at: 2026-12-24T08:29:47.089490+00:00
 ---
 
 # Troubleshoot and debug · Cloudflare Hyperdrive docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-14T17:01:18.741390+00:00
 
 # Troubleshoot and debug
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfiguration errors Failure to connect Certificate errorsConnection errors Hyperdrive specific errors Node errors Stale reads after writes Uncached queries Postgres.js queries hang or fail intermittently Driver errors Stale connection and I/O context errors Improve performance
 
@@ -60,6 +60,7 @@ Issue | Details | Recommended fixes
 A Hyperdrive configuration cannot use an uploaded certificate. | Uploading a certificate with `cf ssl mtls-certificates create` or `wrangler cert upload` does not enable it for Hyperdrive. Hyperdrive configurations can only reference certificates that are enabled for Hyperdrive. | Enable the certificate with `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled`, then create or update your Hyperdrive configuration.  
 Enabling a certificate fails with a permissions error. | Enabling a certificate requires access to both Hyperdrive and your account's SSL certificates. | Ensure your API token has the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions.  
 Disabling a certificate fails. | You cannot disable a certificate while a Hyperdrive configuration references it. | Remove the certificate from every Hyperdrive configuration that references it, or delete those configurations, then run `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled=false`.  
+Deleting a certificate fails with error `1476` (`Certificate cannot be deleted while in use`). | The certificate is still enabled for Hyperdrive, so it has an active `hyperdrive` association. This is also the case after you delete the Hyperdrive configuration that used it. | Disable the certificate with `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled=false`, then delete it. Refer to [Delete a certificate](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#delete-a-certificate).  
   
 ## Connection errors
 

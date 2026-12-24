@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/platform/pricing/
 title: Pricing \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:42.010958+00:00
+fetched_at: 2026-12-24T08:29:47.251389+00:00
 ---
 
 # Pricing · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-12T16:41:42.010958+00:00
 
 # Pricing
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCompute billingStorage billing SQLite storage backend Key-value storage backendControl usage costsCompute billing examples Example 1 Example 2 Example 3 Example 4Frequently Asked Questions When does a Durable Object incur duration charges? Does an empty table / SQLite database contribute to my storage? Does metadata stored in Durable Objects count towards my storage?
 
@@ -38,6 +38,7 @@ If you wish to downgrade from a Workers Paid plan to a Workers Free plan, you mu
 On Workers Free plan:
 
   * If you exceed any one of the free tier limits, further operations on your Durable Objects may fail with an error.
+  * If your account exceeds its daily limit for rows read or rows written, SQLite-backed Durable Objects in that account cannot start until the limits reset. Requests that need to start an object fail, even if they do not access storage.
   * Daily free limits reset at 00:00 UTC.
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/
 title: SSL/TLS certificates \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T15:44:07.143861+00:00
+fetched_at: 2026-12-24T08:29:47.046970+00:00
 ---
 
 # SSL/TLS certificates · Cloudflare Hyperdrive docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-13T15:44:07.143861+00:00
 
 # SSL/TLS certificates
 
-Last updated Dec 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewServer certificates (TLS/SSL modes) Step 1: Upload the root certificate authority (CA) certificate Step 2: Enable the CA certificate for Hyperdrive Step 3: Create your Hyperdrive configuration using the CA certificate and the SSL modeClient certificates Step 1: Upload your client certificates (mTLS certificates) Step 2: Enable the client certificate for Hyperdrive Step 3: Create a Hyperdrive configuration
+OverviewServer certificates (TLS/SSL modes) Step 1: Upload the root certificate authority (CA) certificate Step 2: Enable the CA certificate for Hyperdrive Step 3: Create your Hyperdrive configuration using the CA certificate and the SSL modeClient certificates Step 1: Upload your client certificates (mTLS certificates) Step 2: Enable the client certificate for Hyperdrive Step 3: Create a Hyperdrive configurationDelete a certificate
 
 Hyperdrive provides additional ways to secure connectivity to your database. Hyperdrive supports:
 
@@ -95,7 +95,7 @@ The response includes a `binding_status` of `pending_deployment` while the certi
 
 If you authenticate with an API token, the token requires the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. To call the API directly, refer to [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/).
 
-To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first.
+To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first. You must disable a certificate before you can delete it, even after you delete the Hyperdrive configurations that used it. Refer to [Delete a certificate](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#delete-a-certificate).
 
 ### Step 3: Create your Hyperdrive configuration using the CA certificate and the SSL mode
 
@@ -216,7 +216,7 @@ The response includes a `binding_status` of `pending_deployment` while the certi
 
 If you authenticate with an API token, the token requires the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. To call the API directly, refer to [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/).
 
-To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first.
+To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first. You must disable a certificate before you can delete it, even after you delete the Hyperdrive configurations that used it. Refer to [Delete a certificate](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#delete-a-certificate).
 
 ### Step 3: Create a Hyperdrive configuration
 
@@ -281,6 +281,31 @@ When Hyperdrive connects to your database, it will provide a client certificate 
 Note
 
 Hyperdrive will attempt to connect to your database with the provided credentials to verify they are correct before creating a configuration. If you encounter an error when attempting to connect, refer to Hyperdrive's [troubleshooting documentation](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/) to debug possible causes.
+
+## Delete a certificate
+
+To delete a CA certificate or client certificate, first disable it for Hyperdrive. If you try to delete a certificate that is still enabled for Hyperdrive, the request fails with error `1476` (`Certificate cannot be deleted while in use`). Deleting the Hyperdrive configuration that used the certificate does not disable it.
+
+  1. Remove the certificate from every Hyperdrive configuration that references it, or delete those configurations.
+
+  2. Disable the certificate for Hyperdrive. Use `cf`:
+         
+         cf hyperdrive mtls bind \
+           --mtls-certificate-id <CERTIFICATE_ID> \
+           --enabled=false
+
+Or call the [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/) API endpoint with `enabled` set to `false`:
+         
+         curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/hyperdrive/mtls/bind" \
+           --request POST \
+           --header "Authorization: Bearer <API_TOKEN>" \
+           --header "Content-Type: application/json" \
+           --data '{"mtls_certificate_id": "<CERTIFICATE_ID>", "enabled": false}'
+
+  3. Delete the certificate with `cf ssl mtls-certificates delete <CERTIFICATE_ID>`, `npx wrangler cert delete --id <CERTIFICATE_ID>`, or the [Delete mTLS certificate endpoint](https://developers.cloudflare.com/api/resources/mtls_certificates/methods/delete/).
+
+
+
 
 [PreviousLocal development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/)[NextFirewall and networking configuration](https://developers.cloudflare.com/hyperdrive/configuration/firewall-and-networking-configuration/)
 

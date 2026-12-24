@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/examples/signing-requests/
 title: Sign requests \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-10T14:39:27.505234+00:00
+fetched_at: 2026-12-24T08:29:48.507671+00:00
 ---
 
 # Sign requests · Cloudflare Workers docs
@@ -12,7 +12,7 @@ fetched_at: 2026-10-10T14:39:27.505234+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Examples](https://developers.cloudflare.com/workers/examples/)
-  4. /Signing Requests
+  4. /Sign requests
 
 
 
@@ -20,7 +20,7 @@ fetched_at: 2026-10-10T14:39:27.505234+00:00
 
 Verify a signed request using the HMAC and SHA-256 algorithms or return a 403.
 
-Last updated Oct 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewValidate signed requests using the WAF
 
@@ -371,9 +371,10 @@ The following Worker will:
     export default app;
     
     
+    import base64
     from workers import WorkerEntrypoint
     from pyodide.ffi import to_js as _to_js
-    from js import Response, URL, TextEncoder, Buffer, fetch, Object, crypto
+    from js import Response, URL, TextEncoder, Date, fetch, Object, crypto
     
     def to_js(x):
         return _to_js(x, dict_converter=Object.fromEntries)
@@ -394,7 +395,7 @@ The following Worker will:
                 secret_key_data,
                 to_js({"name": "HMAC", "hash": "SHA-256"}),
                 False,
-                ["sign", "verify"]
+                to_js(["sign", "verify"])
             )
     
             url = URL.new(request.url)
@@ -415,7 +416,7 @@ The following Worker will:
                 )
     
                 # Convert to base64
-                base64_mac = Buffer.from(mac).toString("base64")
+                base64_mac = base64.b64encode(mac.to_bytes()).decode()
     
                 # Set the verification parameter
                 url.searchParams.set("verify", f"{timestamp}-{base64_mac}")
@@ -433,7 +434,7 @@ The following Worker will:
     
                 data_to_authenticate = f"{url.pathname}{asserted_timestamp}"
     
-                received_mac = Buffer.from(hmac, "base64")
+                received_mac = to_js(base64.b64decode(hmac))
     
                 # Verify the signature
                 verified = await crypto.subtle.verify(
@@ -452,7 +453,7 @@ The following Worker will:
                     return Response.new(f"URL expired at {expiry_date}", status=403)
     
             # Proxy to example.com if verification passes
-            return fetch(URL.new(f"https://example.com{url.pathname}"), request)
+            return await fetch(URL.new(f"https://example.com{url.pathname}"), request.js_object)
 
 ## Validate signed requests using the WAF
 

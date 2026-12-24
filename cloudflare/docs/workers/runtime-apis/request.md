@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/request/
 title: Request \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T08:30:48.981431+00:00
+fetched_at: 2026-12-24T08:29:47.526755+00:00
 ---
 
 # Request · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-23T08:30:48.981431+00:00
 
 # Request
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundConstructor ParametersProperties IncomingRequestCfPropertiesMethods Instance methodsThe Request context When passing a promise to fetch event .respondWith() Errors when attempting to access an inactive Request context Set the Content-Length headerModify an incoming Request
 
@@ -132,6 +132,9 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
   * `vary` `RequestInitCfPropertiesVary` optional
 
     * Controls how Cloudflare caches origin responses with a `Vary` header for a single `fetch()` request. If both `cf.vary` and [Cache Rules Vary](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#vary) apply, `cf.vary` takes precedence for this subrequest.
+  * `grpcWeb` `string` optional
+
+    * Controls whether Cloudflare converts an outbound gRPC-Web request to native gRPC. Refer to The `cf.grpcWeb` property.
   * `image` Object | null optional
 
     * Enables [Image Resizing](https://developers.cloudflare.com/images/optimization/transformations/url/) for this request. The possible values are described in [Transform images via Workers](https://developers.cloudflare.com/images/optimization/transformations/transform-via-workers/) documentation.
@@ -149,6 +152,23 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
     * Enables or disables [WebP ↗︎](https://blog.cloudflare.com/a-very-webp-new-year-from-cloudflare/) image format in [Polish](https://developers.cloudflare.com/images/polish/).
 
 
+
+#### The `cf.grpcWeb` property
+
+Use `cf.grpcWeb` to control whether Cloudflare converts an outbound gRPC-Web request to native gRPC:
+
+Value | Behavior  
+---|---  
+`"passthrough"` | Send the request as gRPC-Web, unless the Worker is handling an incoming native gRPC request.  
+`"convert"` | Convert the gRPC-Web request to native gRPC over HTTP/2 and convert the response back to gRPC-Web for the Worker.  
+  
+For a Worker handling an ordinary HTTP request, the default is `"passthrough"`. The [`auto_grpc_convert` compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#convert-outbound-grpc-web-requests-to-grpc) changes the default to `"convert"`. An explicit `cf.grpcWeb` value takes precedence over the flag.
+
+Note
+
+When a Worker handles an incoming native gRPC request, Cloudflare automatically converts its outgoing gRPC-Web subrequests to native gRPC, even if you set `cf.grpcWeb` to `"passthrough"`. This does not affect subrequests with other content types, such as `application/json`.
+
+This option does not encode JSON or Protocol Buffers messages. Use a gRPC-Web client to construct the request, as shown in [Call a gRPC service](https://developers.cloudflare.com/workers/runtime-apis/grpc/#call-a-grpc-service).
 
 #### The `cf.vary` property
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/examples/ssec/
 title: Use SSE-C \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:46.434376+00:00
+fetched_at: 2026-12-24T08:29:48.378645+00:00
 ---
 
 # Use SSE-C · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:46.434376+00:00
 
 # Use SSE-C
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/examples/ssec/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginWorkersS3-API
 
@@ -34,8 +34,8 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
 ## Workers
     
     
-    interface Environment {
-    	R2: R2Bucket
+    interface Env {
+    	BUCKET: R2Bucket
     	/**
     	 * In this example, your SSE-C is stored as a hexadecimal string (preferably a secret).
     	 * The R2 API also supports providing an ArrayBuffer directly, if you want to generate/
@@ -45,7 +45,7 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     }
     export default {
     	async fetch(req: Request, env: Env) {
-    		const { SSEC_KEY, R2 } = env;
+    		const { SSEC_KEY } = env;
     		const { pathname: filename } = new URL(req.url);
     		switch(req.method) {
     			case "GET": {
@@ -60,8 +60,9 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     				}
     				const headers = new Headers();
     				maybeObj.writeHttpMetadata(headers);
-    				return new Response(body, {
-    					headers
+    				return new Response("body" in maybeObj ? maybeObj.body : undefined, {
+    					headers,
+    					status: "body" in maybeObj ? 200 : 412
     				});
     			}
     			case 'POST': {
@@ -74,7 +75,9 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     				 * For multiple parts, the process is the same(the key must be provided)
     				 * for every part.
     				*/
-    				const partOne = await multipartUpload.uploadPart(1, req.body, ssecKey);
+    				const partOne = await multipartUpload.uploadPart(1, req.body, {
+    					ssecKey: SSEC_KEY,
+    				});
     				const obj = await multipartUpload.complete([partOne]);
     				const headers = new Headers();
     				obj.writeHttpMetadata(headers);
@@ -89,7 +92,7 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     					ssecKey: SSEC_KEY,
     				});
     				const headers = new Headers();
-    				maybeObj.writeHttpMetadata(headers);
+    				obj.writeHttpMetadata(headers);
     				return new Response(null, {
     					headers,
     					status: 201
@@ -112,7 +115,7 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     */
     export default {
     	async fetch(req, env) {
-    		const { SSEC_KEY, R2 } = env;
+    		const { SSEC_KEY } = env;
     		const { pathname: filename } = new URL(req.url);
     		switch(req.method) {
     			case "GET": {
@@ -127,8 +130,9 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     				}
     				const headers = new Headers();
     				maybeObj.writeHttpMetadata(headers);
-    				return new Response(body, {
-    					headers
+    				return new Response("body" in maybeObj ? maybeObj.body : undefined, {
+    					headers,
+    					status: "body" in maybeObj ? 200 : 412
     				});
     			}
     			case 'POST': {
@@ -141,7 +145,9 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     				 * For multiple parts, the process is the same(the key must be provided)
     				 * for every part.
     				*/
-    				const partOne = await multipartUpload.uploadPart(1, req.body, ssecKey);
+    				const partOne = await multipartUpload.uploadPart(1, req.body, {
+    					ssecKey: SSEC_KEY,
+    				});
     				const obj = await multipartUpload.complete([partOne]);
     				const headers = new Headers();
     				obj.writeHttpMetadata(headers);
@@ -156,7 +162,7 @@ The following tutorial shows some snippets for how to use Server-Side Encryption
     					ssecKey: SSEC_KEY,
     				});
     				const headers = new Headers();
-    				maybeObj.writeHttpMetadata(headers);
+    				obj.writeHttpMetadata(headers);
     				return new Response(null, {
     					headers,
     					status: 201

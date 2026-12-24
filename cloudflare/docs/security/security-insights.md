@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security/security-insights/
 title: Security Insights \u00b7 Security dashboard docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:18.503782+00:00
+fetched_at: 2026-12-24T08:29:48.734484+00:00
 ---
 
 # Security Insights · Security dashboard docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-26T10:37:18.503782+00:00
 
 # Security Insights
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKnown limitationsMore resources
 
@@ -66,7 +66,7 @@ Insight name | Description
 [Prevent attackers from reusing clearance cookies](https://developers.cloudflare.com/waf/rate-limiting-rules/best-practices/) | Challenge rules are configured without a rate limiting rule that blocks clearance cookie reuse.  
 [Reduce skip rules for improved protection](https://developers.cloudflare.com/waf/custom-rules/skip/) | More than 30% of enabled custom rules use the _Skip_ action.  
 [Review CASB integration health](https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/troubleshooting/) | One or more CASB integrations are unhealthy.  
-[Security.txt not configured](https://developers.cloudflare.com/security-center/infrastructure/security-file/) | The domain does not have Cloudflare's `security.txt` feature turned on.  
+[security.txt not configured](https://developers.cloudflare.com/security-center/infrastructure/security-file/) | The domain does not have Cloudflare's `security.txt` feature turned on.  
 [Sensitive data in API responses detected](https://developers.cloudflare.com/api-shield/management-and-monitoring/endpoint-management/#sensitive-data-detection) | API responses match Sensitive Data Detection rules.  
 [SPF record does not block unauthorized senders](https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/#spf) | The SPF policy allows or stays neutral for unauthorized senders.  
 [SPF record has conflicting fallbacks](https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/#spf) | The SPF record contains both an `all` mechanism and a `redirect` modifier.  

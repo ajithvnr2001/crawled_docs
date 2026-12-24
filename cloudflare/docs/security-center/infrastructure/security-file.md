@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security-center/infrastructure/security-file/
 title: Set up your security.txt file \u00b7 Cloudflare Security Center docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:54.313984+00:00
+fetched_at: 2026-12-24T08:29:48.899573+00:00
 ---
 
 # Set up your security.txt file · Cloudflare Security Center docs
@@ -18,13 +18,13 @@ fetched_at: 2026-12-19T07:36:54.313984+00:00
 
 # Set up your security.txt file
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin Cloudflare CLI (cf) API TerraformCreate or update your security.txt fileStop serving or delete your security.txt fileFile fields
 
 A [security.txt ↗︎](https://www.rfc-editor.org/rfc/rfc9116.html) file tells security researchers how to report vulnerabilities to your organization. Cloudflare stores one `security.txt` configuration per zone. You can manage it through the dashboard, Cloudflare CLI (`cf`), API, or Terraform.
 
-When you turn on **Security.txt** , Cloudflare serves your file at `/.well-known/security.txt`. Turning it off preserves your configuration and sends requests for the file to your origin server. Deleting the file removes the configuration saved in Cloudflare.
+When you turn on **security.txt** , Cloudflare serves your file at `/.well-known/security.txt`. Turning it off preserves your configuration and sends requests for the file to your origin server. Deleting the file removes the configuration saved in Cloudflare.
 
 ## Before you begin
 
@@ -51,18 +51,18 @@ Replace `$ZONE_ID` with your [zone ID](https://developers.cloudflare.com/fundame
 [ Go to **Settings** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/security/settings)
   2. Filter by **Web application exploits**.
 
-  3. Under **Security.txt** > **Configurations** , select the edit icon.
+  3. Under **security.txt** > **Configurations** , select the edit icon.
 
   4. Complete the required **Contact** and **Expires** fields and any optional fields. Select **Add more** to add multiple contacts or links.
 
   5. Select **Save**.
 
-  6. To publish the file, turn on the **Security.txt** toggle.
+  6. To publish the file, turn on the **security.txt** toggle.
 
 
 
 
-In the Cloudflare dashboard, under **Security.txt** > **Configurations** , select the download icon to download your `security.txt` file. You can also select **Download Security.txt** in the edit dialog.
+In the Cloudflare dashboard, under **security.txt** > **Configurations** , select the download icon to download your `security.txt` file. You can also select **Download security.txt** in the edit dialog.
 
 Retrieve your current configuration as JSON with `cf security-txt get`. The response contains the field values, not the published `security.txt` file:
     
@@ -143,7 +143,7 @@ The `enabled` field controls whether Cloudflare serves your `security.txt` file.
 
 To update your `security.txt` file, edit the resource arguments and run `terraform plan` and `terraform apply` again. Terraform uses individual field values rather than the contents of a `security.txt` file. The required `enabled` argument controls whether Cloudflare serves the file.
 
-After turning on **Security.txt** , visit `https://<YOUR_DOMAIN>/.well-known/security.txt`. Check that your `security.txt` file contains the correct contact information and expiration date.
+After turning on **security.txt** , visit `https://<YOUR_DOMAIN>/.well-known/security.txt`. Check that your `security.txt` file contains the correct contact information and expiration date.
 
 ## Stop serving or delete your security.txt file
 
@@ -154,7 +154,7 @@ To stop serving the file without deleting its configuration:
 [ Go to **Settings** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/security/settings)
   2. Filter by **Web application exploits**.
 
-  3. Turn off the **Security.txt** toggle.
+  3. Turn off the **security.txt** toggle.
 
 
 
@@ -166,7 +166,7 @@ To delete the saved configuration:
 [ Go to **Settings** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/security/settings)
   2. Filter by **Web application exploits**.
 
-  3. Under **Security.txt** > **Configurations** , select the edit icon.
+  3. Under **security.txt** > **Configurations** , select the edit icon.
 
   4. Select **Delete** , then confirm by selecting **Delete** again.
 

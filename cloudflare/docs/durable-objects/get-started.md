@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/get-started/
 title: Getting started \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:56.909073+00:00
+fetched_at: 2026-12-24T08:29:48.282676+00:00
 ---
 
 # Getting started · Cloudflare Durable Objects docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-14T08:45:56.909073+00:00
 
 # Getting started
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startPrerequisites1\. Create a Worker project2\. Write a Durable Object class using SQL API3\. Instantiate and communicate with a Durable Object4\. Configure Durable Object bindings5\. Configure Durable Object class with SQLite storage backend6\. Develop a Durable Object Worker locally7\. Deploy your Durable Object WorkerSummary and final codeControl usage costsRelated resources
 
@@ -244,11 +244,11 @@ To communicate with a Durable Object, the Worker's fetch handler should look lik
     } satisfies ExportedHandler<Env>;
     
     
-    from workers import handler, Response, WorkerEntrypoint
+    from workers import Response, WorkerEntrypoint
     from urllib.parse import urlparse
     
     class Default(WorkerEntrypoint):
-        async def fetch(request):
+        async def fetch(self, request):
             url = urlparse(request.url)
             stub = self.env.MY_DURABLE_OBJECT.getByName(url.path)
             greeting = await stub.say_hello()
@@ -399,7 +399,7 @@ index.tsts
     } satisfies ExportedHandler<Env>;
     
     
-    from workers import DurableObject, handler, Response
+    from workers import DurableObject, Response, WorkerEntrypoint
     from urllib.parse import urlparse
     
     class MyDurableObject(DurableObject):

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/zaraz/advanced/context-enricher/
 title: Context Enricher \u00b7 Cloudflare Zaraz docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:16.921461+00:00
+fetched_at: 2026-12-24T08:29:48.326646+00:00
 ---
 
 # Context Enricher · Cloudflare Zaraz docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:18:16.921461+00:00
 
 # Context Enricher
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/zaraz/advanced/context-enricher/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreating a WorkerConfiguring your Context EnricherExample Context Enricher Adding arbitrary information using an API Masking sensitive information, such as emails
 
@@ -84,13 +84,13 @@ Your Context Enricher will now run on all Zaraz requests in that given zone.
 You can use the Context Enricher to add information to your context. For example, you could use an API to get the current weather for the user's location and add it to the context.
     
     
-    function getWeatherForLocation({ client, system }) {
+    async function getWeatherForLocation({ client, system }) {
       // Get the location from the context.
       const { city } = system.device.location;
     
       // Get the weather from an API.
-      const response = await fetch(
-        `https://wttr.in/${encodeURIComponents(city)}?format=j1`
+      const weather = await fetch(
+        `https://wttr.in/${encodeURIComponent(city)}?format=j1`
       ).then((response) => response.json());
     
       // Add the weather to the context.
@@ -104,7 +104,7 @@ You can use the Context Enricher to add information to your context. For example
         const { system, client } = await request.json();
     
         // Add the weather to the context.
-        const newContext = getWeatherForLocation({ system, client });
+        const newContext = await getWeatherForLocation({ system, client });
     
         // Return as JSON
         return new Response(JSON.stringify(newContext));

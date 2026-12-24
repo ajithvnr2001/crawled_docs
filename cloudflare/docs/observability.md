@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/
 title: Cloudflare Observability \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:33.448293+00:00
+fetched_at: 2026-12-24T08:29:48.706101+00:00
 ---
 
 # Cloudflare Observability · Cloudflare Observability docs
@@ -16,9 +16,9 @@ fetched_at: 2026-10-16T06:38:33.448293+00:00
 
 # Cloudflare Observability
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewExplore observability toolsPricing and availability
+OverviewExplore observability toolsPricing and availabilityRecent changes
 
 Cloudflare provides observability tools across its network and developer products. Use this page to find the documentation for your task.
 
@@ -71,6 +71,12 @@ Explore dashboards
 ### [Observability pricing](https://developers.cloudflare.com/observability/pricing/)
 
 Review ingestion and storage pricing for logs and traces.
+
+## Recent changes
+
+### [Changelog](https://developers.cloudflare.com/observability/changelog/)
+
+Review smaller changes and fixes for Cloudflare Observability.
 
 [NextOverview](https://developers.cloudflare.com/observability/logs/)
 

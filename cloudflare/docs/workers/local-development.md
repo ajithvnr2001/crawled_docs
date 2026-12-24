@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/local-development/
 title: Local development \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:51.910784+00:00
+fetched_at: 2026-12-24T08:29:47.351539+00:00
 ---
 
 # Local development · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-17T08:12:51.910784+00:00
 
 # Local development
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSecurity considerationsCore concepts Worker execution vs BindingsStart a local development server Inbound TCP and gRPC Defaults Bindings during local developmentRemote bindings Example configuration Integration with environments Recommended remote bindings Unsupported remote bindings Important Considerations Connect to Access-protected Workers Programmatic APIwrangler dev --remote (Legacy) When to use Remote development Considerations Limitations
 
@@ -50,9 +50,18 @@ When developing Workers, it's important to understand two distinct concepts:
 
 You can start a local development server using:
 
-  1. The Cloudflare Workers CLI [**Wrangler**](https://developers.cloudflare.com/workers/wrangler/), using the built-in [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) command.
+  1. The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) or [Wrangler](https://developers.cloudflare.com/workers/wrangler/), using [`cf dev`](https://developers.cloudflare.com/cf/get-started/first-worker/) or [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev).
 
 
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
 
 npmyarnpnpm
     
@@ -89,7 +98,31 @@ Both Wrangler and the Cloudflare Vite plugin use [Miniflare](https://developers.
 
 ### Inbound TCP and gRPC
 
-To receive raw TCP connections locally, export a [`connect()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/) and configure a TCP listener in `wrangler.jsonc`:
+If your Worker implements a gRPC service in a `fetch()` handler, [test it with gRPC-Web](https://developers.cloudflare.com/workers/runtime-apis/grpc/#test-locally-with-grpc-web) on the development server's HTTP port. You only need a TCP listener if your Worker handles the raw connection.
+
+To receive raw TCP connections locally, export a [`connect()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/) and configure a TCP listener:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, triggers } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-24",
+      	triggers: [triggers.connect({ protocol: "tcp", port: 8788 })],
+      },
+    });
+
+Wrangler
     
     
     {
@@ -137,7 +170,7 @@ During local development, your Worker code interacts with these bindings using t
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-16",
+    	"compatibility_date": "2026-12-24",
     
     	"r2_buckets": [
     		{
@@ -151,7 +184,7 @@ During local development, your Worker code interacts with these bindings using t
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-12-16"
+    compatibility_date = "2026-12-24"
     
     [[r2_buckets]]
     bucket_name = "screenshots-bucket"
@@ -170,7 +203,7 @@ Remote Bindings work well together with [Workers Environments](https://developer
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-16",
+    	"compatibility_date": "2026-12-24",
     
     	"env": {
     		"production": {
@@ -196,7 +229,7 @@ Remote Bindings work well together with [Workers Environments](https://developer
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-12-16"
+    compatibility_date = "2026-12-24"
     
     [[env.production.r2_buckets]]
     bucket_name = "screenshots-bucket"
