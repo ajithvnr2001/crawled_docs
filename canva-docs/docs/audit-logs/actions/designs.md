@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/audit-logs/actions/designs/
 title: Designs - Canva Audit Logs Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:52.092996+00:00
+fetched_at: 2026-12-24T16:53:51.398313+00:00
 ---
 
 # Designs - Canva Audit Logs Documentation
@@ -261,6 +261,30 @@ Optional
 
 The type of design, such as "Presentation (16:9)", "Document", or "Instagram Post (Square)".
 
+`classification``ClassificationLabel`
+
+Optional
+
+A classification label that an organization's members can apply to designs.
+
+Properties of **classification**
+
+`id``string`
+
+The classification label ID.
+
+`name``string`
+
+Optional
+
+The name of the classification label.
+
+`description``string`
+
+Optional
+
+The description of the classification label, shown to members when they choose a label for a design.
+
 ### Example
     
     
@@ -280,7 +304,17 @@ The type of design, such as "Presentation (16:9)", "Document", or "Instagram Pos
     
         "title": "My awesome design",
     
-        "design_type": "Presentation (16:9)"
+        "design_type": "Presentation (16:9)",
+    
+        "classification": {
+    
+          "id": "Kj3nR7pQxWz",
+    
+          "name": "Internal",
+    
+          "description": "Safe to share inside the company."
+    
+        }
     
       },
     
@@ -2282,7 +2316,7 @@ Copy
 
 ## Request access to a design
 
-An `actor` triggers this event when they request access to a design. This request is sent to the owner of the design.
+An `actor` triggers this event when they request access to a design. This request is sent to the owner of the design. For a design in a team space, it is sent to the managers of the team space.
 
 `type``string`
 

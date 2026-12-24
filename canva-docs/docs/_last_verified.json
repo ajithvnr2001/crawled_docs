@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-23",
-  "at": "2026-12-23T16:54:22.902938+00:00",
-  "new": 2,
+  "date": "2026-12-24",
+  "at": "2026-12-24T16:53:45.682650+00:00",
+  "new": 0,
   "stale_total": 160,
   "refreshed_stale": 160,
   "manifest_urls": 1160,
@@ -9,6 +9,6 @@
   "rotated": 275,
   "linked_new": 0,
   "aliases_recorded": 3,
-  "targets": 437,
-  "total_index": 1340
+  "targets": 435,
+  "total_index": 1342
 }

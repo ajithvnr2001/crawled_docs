@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/audit-logs/actions/folders/
 title: Folders - Canva Audit Logs Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:51.278893+00:00
+fetched_at: 2026-12-24T16:53:51.062723+00:00
 ---
 
 # Folders - Canva Audit Logs Documentation
@@ -1564,7 +1564,7 @@ Copy
 
 ## Request access to a folder
 
-An `actor` triggers this event when they request access to a folder. This request is sent to the owner of the folder.
+An `actor` triggers this event when they request access to a folder. This request is sent to the owner of the folder. For a folder in a team space, it is sent to the managers of the team space.
 
 `type``string`
 
