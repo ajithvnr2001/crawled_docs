@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/custom-look-and-feel/headless-ui/
 title: Headless UI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:24.909535+00:00
+fetched_at: 2026-12-24T10:03:31.292260+00:00
 ---
 
 # Headless UI

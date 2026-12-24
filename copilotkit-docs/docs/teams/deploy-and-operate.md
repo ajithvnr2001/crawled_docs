@@ -1,74 +1,44 @@
 ---
 url: https://docs.copilotkit.ai/teams/deploy-and-operate/
-title: Microsoft Teams: Deploy and operate
+title: Deploy and operate
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T11:41:01.672413+00:00
+fetched_at: 2026-12-24T10:03:40.250567+00:00
 ---
 
-# Microsoft Teams: Deploy and operate
+# Deploy and operate
 
 > Source: https://docs.copilotkit.ai/teams/deploy-and-operate/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelTeamsAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/teams)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/teams/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/teams/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/teams/tools)[Identity and Memory](https://docs.copilotkit.ai/teams/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/teams/rich-messages)[Posting JSX as images](https://docs.copilotkit.ai/teams/posting-jsx-as-images)[Render and carousel](https://docs.copilotkit.ai/teams/render-and-carousel)[Interactive messages and approvals](https://docs.copilotkit.ai/teams/interactive)[Commands and reactions](https://docs.copilotkit.ai/teams/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/teams/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/teams/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/teams/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/teams/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/teams/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Deploy and operate
-
-Production
 
 # Deploy and operate
 
 Run a production Channels listener, expose truthful health checks, handle reconnects and shutdown, and diagnose Intelligence status.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 A managed Channel is a long-running worker with an outbound realtime connection. It is not a serverless request handler. Deploy it like a queue consumer or WebSocket worker.
 
-## Use the tested runtime pair#
+## Use the tested runtime pairCopy Anchor Link
 
 Use this tested package combination. Keep exact versions in your lockfile and verify compatibility before changing either package.
 
 Terminal
+
+Copy Text
     
     
     npm install --save-exact @copilotkit/channels@0.11.0 @copilotkit/runtime@1.73.3
 
 Run Node.js 22 or later. The managed launcher relies on the global `WebSocket` available in Node.js 22+.
 
-After changing either package, run the same real-provider smoke test used for the initial quickstart.
+After you change either package, send a real message again, as in [Connect and run your agent](https://docs.copilotkit.ai/teams/connect).
 
-## Settle before reporting ready#
+## Settle before reporting readyCopy Anchor Link
 
-Creating the Node listener starts the managed connection — a declared Channel connects because it was declared, with no start call to forget. Await `ready()` to observe that activation settling, then inspect `status()`:
+Creating the Node listener starts the managed connection for every declared Channel. Await `ready()` to wait for activation to settle, then inspect `status()`:
 
 health.ts
+
+Copy Text
     
     
     const channels = listener.channels;
@@ -90,29 +60,39 @@ Runtime status| Meaning
 `online`| The managed connection is healthy and can claim delivery invitations  
 `setup_required`| The Intelligence provider setup is incomplete  
 `reconnecting`| The gateway connection dropped and is retrying  
-`error`| Activation failed, or reconnect give-up (~60s default) marked the session not-sendable  
+`error`| Activation failed, reconnect give-up (~60s default) marked the session not-sendable, or the provider (Slack or Teams) is unhealthy. Read `status().detail` to see which  
 `stopped`| The Channels control was stopped  
   
-Treat post-online `error` carefully: after reconnect give-up the client marks `error` while Phoenix **keeps retrying underneath**. A successful rejoin restores `online` without a process restart. Activation-time `error` (bad key, unreachable gateway, config) is different — fix configuration and restart the worker.
+Treat post-online `error` carefully: after reconnect give-up the client marks `error` while the gateway connection **keeps retrying**. A successful rejoin restores `online` without a process restart. Activation-time `error` (bad key, unreachable gateway, config) is different. Fix configuration and restart the worker.
 
 The Intelligence UI translates provider and runtime details into its own operator-facing states such as **Waiting for runtime** , **Conflict** , **Offline** , **Delivery failing** , and **Online**.
 
-## Expose liveness and readiness separately#
+## Expose liveness and readiness separatelyCopy Anchor Link
 
   * Liveness answers whether the Node process and event loop are running.
+
   * Readiness answers whether `channels.status().overall` is `online`.
 
+  * Do not restart for a short `reconnecting` episode. The gateway connection reconnects by itself.
+
+  * Alert on `error`.
+
+  * Restart when your own outage budget runs out.
+
+  * Restart when activation failed before the Channel was ever online.
 
 
-Do not restart immediately for a short `reconnecting` episode; the realtime client owns bounded reconnect and rejoin (default reconnect give-up window is about 60 seconds, then status becomes `error` while retries continue). Alert on `error`; restart only when your own outage budget is exceeded or activation failed before ever going online.
+
 
 Poll `status()` from your health endpoint or monitoring loop. Do not cache the startup result forever because an online session can later become reconnecting or error.
 
-## Shut down cleanly#
+## Shut down cleanlyCopy Anchor Link
 
-Register signal handlers before **creating the listener** , not just before `ready()`. Creating it begins activation, so a signal that arrives during the connect window must already have somewhere to land — otherwise it hits Node's default handler and leaves a live gateway session behind:
+Register signal handlers before **creating the listener** , not just before `ready()`. Creating it begins activation, so a signal that arrives during the connect window must already have somewhere to land. Otherwise it hits Node's default handler and leaves a live gateway session behind:
 
 channel.ts
+
+Copy Text
     
     
     let teardown: (() => Promise<void>) | undefined;
@@ -134,11 +114,13 @@ channel.ts
 
 Give the worker enough termination grace to stop its managed sessions. Avoid cutting power before `channels.stop()` has released ownership when a graceful shutdown is possible.
 
-## Store and rotate secrets#
+## Store and rotate secretsCopy Anchor Link
 
 Keep these server-side:
 
 .env
+
+Copy Text
     
     
     CPK_INTELLIGENCE_API_KEY=<project-runtime-key>
@@ -152,19 +134,24 @@ Cloud-hosted Intelligence supplies the default endpoints. For a self-hosted or n
 
 Provider credentials stay in Intelligence. The runner should not contain Slack tokens or the Teams client secret. Rotate the project runtime key through your secret manager, restart the listener with the new value, and verify it returns to **Online**.
 
-## Bound active replicas#
+## Bound active replicasCopy Anchor Link
 
 Intelligence offers each prepared delivery to connected Runtimes that declare the matching Channel. One Runtime claims that delivery; other replicas can claim different deliveries at the same time.
 
 Run the same build and Channel declarations on every replica. The managed listener bounds active and pending delivery work internally. A full Runtime declines an invitation before it claims the delivery, which leaves another eligible replica free to claim it. That capacity is not currently exposed as a public Channel configuration option.
 
-## Observe the full delivery path#
+## Observe the full delivery pathCopy Anchor Link
 
-At minimum, record:
+At minimum, record these status events:
 
   * startup and the first non-online status
   * transitions to `reconnecting`, `error`, and back to `online`
   * Channel Code and provider, without credentials
+
+
+
+Also record these errors and correlation ids:
+
   * application tool errors and their idempotency ids
   * `message.eventId`, `message.turnId`, and `message.deliveryId` for correlation
   * `thread.postFile()` failures
@@ -173,22 +160,31 @@ At minimum, record:
 
 Do not log message bodies, hydrated files, API keys, Slack tokens, Teams secrets, or raw provider payloads by default.
 
-## Release checklist#
+## Release checklistCopy Anchor Link
+
+Before release:
 
   1. Build and typecheck the runner on Node.js 22.
   2. Confirm the exact package pair is in the lockfile.
   3. Start the intended replica set and wait for each listener to report `online`.
   4. Send a real provider message and verify a reply.
-  5. Exercise one tool, one rich message, and one interaction.
-  6. Restart with a pending approval and confirm your persistence promise.
-  7. Test a brief network drop and observe `reconnecting` recovery.
-  8. Send concurrent messages and verify replicas claim distinct deliveries within their local bounds.
-  9. Send `SIGTERM` and confirm graceful shutdown.
+  5. Send `SIGTERM` and confirm graceful shutdown.
+
+
+
+Resilience checks:
+
+  1. Exercise one tool, one rich message, and one interaction.
+  2. Restart with a pending approval and confirm your persistence promise.
+  3. Test a brief network drop and observe `reconnecting` recovery.
+  4. Send concurrent messages and verify replicas claim distinct deliveries within their local bounds.
 
 
 
 Use the [Intelligence walkthrough](https://docs.copilotkit.ai/teams/intelligence) for control-plane statuses and [persistence and scaling](https://docs.copilotkit.ai/teams/persistence-and-scaling) for restart-safe application state.
 
-### On this page
+How is this guide?
 
-Use the tested runtime pairSettle before reporting readyExpose liveness and readiness separatelyShut down cleanlyStore and rotate secretsBound active replicasObserve the full delivery pathRelease checklist
+GoodBad
+
+[Previous PageHistory and transcripts](https://docs.copilotkit.ai/teams/history-and-transcripts)[Next PageAPI reference](https://docs.copilotkit.ai/reference/channels)

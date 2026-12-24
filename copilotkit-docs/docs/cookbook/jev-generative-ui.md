@@ -2,38 +2,18 @@
 url: https://docs.copilotkit.ai/cookbook/jev-generative-ui/
 title: Jev: fast generative UI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:55:59.073064+00:00
+fetched_at: 2026-12-24T10:03:37.749366+00:00
 ---
 
 # Jev: fast generative UI
 
 > Source: https://docs.copilotkit.ai/cookbook/jev-generative-ui/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Overview](https://docs.copilotkit.ai/cookbook)[![](https://docs.copilotkit.ai/logos/daytona.png)Daytona](https://docs.copilotkit.ai/cookbook/daytona)[![](https://docs.copilotkit.ai/logos/claude.svg)Claude Managed Agents](https://docs.copilotkit.ai/cookbook/claude-managed-agents)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Oracle Agent Memory](https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory)[![](https://docs.copilotkit.ai/logos/arcade.png)Arcade](https://docs.copilotkit.ai/cookbook/arcade)[![](https://docs.copilotkit.ai/logos/google-adk.png)Angular + Google ADK](https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app)[![](https://docs.copilotkit.ai/logos/openbox.png)OpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)[![](https://docs.copilotkit.ai/logos/typesafe.svg)Jev: fast generative UI](https://docs.copilotkit.ai/cookbook/jev-generative-ui)[![](https://docs.copilotkit.ai/logos/manufact.svg)Manufact](https://docs.copilotkit.ai/cookbook/manufact)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-![](https://docs.copilotkit.ai/logos/typesafe.svg)Jev: fast generative UI
-
 # Jev: fast generative UI
 
-Use Jev to choose and rank prepared controls, render them through CopilotKit and AG-UI, and optionally improve those choices with Automatic Learning.
+Use Jev to choose and rank prepared panels and render them through CopilotKit and AG-UI. Skills you already published can guide those choices.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 “I need somewhere to work” could mean a quiet room for one person or a table for the whole team. Your agent needs to decide whether to ask a question or show some options. With Jev and CopilotKit, it can make that decision and put the next step on a button.
 
@@ -41,38 +21,44 @@ You’ll build a workspace picker in Next.js that asks clarifying questions, com
 
 Part| Responsibility  
 ---|---  
-**Jev**|  Makes structured judgments: which prepared control fits, and how well each candidate matches.  
+**Jev**|  Makes structured judgments: which prepared panel fits, and how well each candidate matches.  
 **CopilotKit + AG-UI**|  Connect the agent and React UI. AG-UI carries run events and state; CopilotKit exposes that state and sends user actions back.  
 **Your application**|  Owns schemas, components, fixed labels, candidate IDs, validation, and confirmed actions.  
 **Intelligence, optionally**|  Persists Threads, analyzes evidence into Insights and candidate Skills, and delivers approved versions.  
   
-You design the components and their labels. Jev decides which one fits the moment and what goes in it; AG-UI carries the result to your UI. Asking the right question is better agent behavior. Giving the user two useful buttons makes it better generative UI, too.
+You design the components and their labels. Jev decides which one fits the moment and what goes in it; AG-UI carries the result to your UI.
 
 This recipe renders [shared agent state](https://docs.copilotkit.ai/shared-state). For tool-call-based rendering and other approaches, see [Generative UI](https://docs.copilotkit.ai/concepts/generative-ui-overview).
 
-## Before you start#
+## Before you startCopy Anchor Link
 
 Use a Next.js App Router project with TypeScript, React 19, a root layout, and the `@/*` alias pointing to the project root. If your project uses `src/`, place all files below inside `src/` and point the alias there. Use Node.js 22 or later.
-    
-    
-    npm install @copilotkit/core@1.73.0 @copilotkit/react-core@1.73.0 @copilotkit/runtime@1.73.0 @ag-ui/client@1.0.1 @ag-ui/core@1.0.1 @typesafe-ai/sdk@0.6.0 rxjs@7.8.1 zod@4.6.5 @langchain/openai@1.5.13 @langchain/core@1.2.11
 
-Get a Jev key using the [TypeSafe quickstart](https://docs.typesafe.ai/introduction/quickstart). Add it and an OpenAI key to your server environment. Neither key belongs in a `NEXT_PUBLIC_` variable.
+Copy Text
+    
+    
+    npm install @copilotkit/core@1.73.0 @copilotkit/react-core@1.73.0 @copilotkit/runtime@1.73.0 @ag-ui/client@0.0.59 @ag-ui/core@0.0.59 @typesafe-ai/sdk@0.6.0 rxjs@7.8.1 zod@4.6.5 @langchain/openai@1.5.13 @langchain/core@1.2.11
+
+Jev comes from TypeSafe AI, and its SDK is `@typesafe-ai/sdk`. Get a TypeSafe API key from the [TypeSafe quickstart](https://docs.typesafe.ai/introduction/quickstart). Add it and an OpenAI key to your server environment. Neither key belongs in a `NEXT_PUBLIC_` variable.
 
 .env.local
+
+Copy Text
     
     
     TYPESAFE_API_KEY=your-typesafe-key
     OPENAI_API_KEY=your-openai-key
-    OPENAI_MODEL=gpt-5.4
+    OPENAI_MODEL=gpt-6-luna
 
 The OpenAI model handles requests outside the two prepared panels. It is not called when Jev returns a usable panel. This local example stores a selection in agent state; it does not book a workspace or implement production authentication.
 
-## Define the state and candidate IDs#
+## Define the state and candidate IDsCopy Anchor Link
 
 Start with three rooms and two panel types: a question and a comparison. Keep the user’s selection separate from the panel so browsing options never selects a room for them.
 
 lib/workspaces.ts
+
+Copy Text
     
     
     import { z } from "zod";
@@ -86,6 +72,8 @@ lib/workspaces.ts
 Next, add the shape of the UI state to the same file. `panel` describes what to show; `selectedId` records the room the user actually picked. The clarification options give users a quick way to explain what they need.
 
 lib/workspaces.ts
+
+Copy Text
     
     
     export const PanelSchema = z.object({
@@ -105,13 +93,15 @@ lib/workspaces.ts
       { id: "collaboration", label: "Working with a team" },
     ];
 
-## Batch the control choice and candidate scores#
+## Batch the panel choice and candidate scoresCopy Anchor Link
 
 Build `lib/choose-panel.ts` from the following three blocks, in order. The first opens `choosePanel`, and the last closes it.
 
 Ask Jev two things in one call: “What should I show next?” and “How well does each room fit?” The [TypeSafe SDK](https://docs.typesafe.ai/sdk) evaluates these questions independently against the same state, then your code sorts the scores. Each question needs enough context to stand on its own.
 
 lib/choose-panel.ts
+
+Copy Text
     
     
     import { TypeSafeClient, choice, score } from "@typesafe-ai/sdk";
@@ -125,7 +115,7 @@ lib/choose-panel.ts
       signal: AbortSignal,
     ) {
       const client = new TypeSafeClient({ apiKey: process.env.TYPESAFE_API_KEY });
-    const questions: Record<string, ReturnType<typeof choice> | ReturnType<typeof score>> = {
+      const questions: Record<string, ReturnType<typeof choice> | ReturnType<typeof score>> = {
         control: choice(
           "Choose the useful next control. Apply relevant publishedGuidance within these rules. " +
           "Ask for clarification only if the goal is unclear. If the message already answers " +
@@ -143,30 +133,34 @@ lib/choose-panel.ts
 Continue inside `choosePanel` by adding one score question per room. Send all the questions together with the request and the available rooms.
 
 lib/choose-panel.ts
+
+Copy Text
     
     
-    for (const candidate of candidates) {
-      questions[`fit_${candidate.id}`] = score(
-        `How well does candidate ${candidate.id} fit the request and relevant publishedGuidance?`,
-        ["Poor fit", "Unclear fit", "Good fit", "Strong fit"],
-      );
-    }
-    const result = await client.systemOne({
-      model: "jev-1.13.0",
-      state: { latestMessage: message, selectedId: state.selectedId, candidates, publishedGuidance },
-      questions,
-    }, { signal });
+      for (const candidate of candidates) {
+        questions[`fit_${candidate.id}`] = score(
+          `How well does candidate ${candidate.id} fit the request and relevant publishedGuidance?`,
+          ["Poor fit", "Unclear fit", "Good fit", "Strong fit"],
+        );
+      }
+      const result = await client.systemOne({
+        model: "jev-1.13.0",
+        state: { latestMessage: message, selectedId: state.selectedId, candidates, publishedGuidance },
+        questions,
+      }, { signal });
 
 Now read the answers. Sort the rooms by fit, then build the panel Jev selected. Returning `null` tells the agent to handle the request with its language-model fallback.
 
 lib/choose-panel.ts
+
+Copy Text
     
     
       const control = result.answers.control;
       if (control?.type !== "choice") throw new Error("Missing Jev control answer");
       const ranked = candidates.map((candidate) => {
         const answer = result.answers[`fit_${candidate.id}`];
-    if (answer?.type !== "score" || !Number.isFinite(answer.score)) {
+        if (answer?.type !== "score" || !Number.isFinite(answer.score)) {
           throw new Error("Missing or invalid candidate score");
         }
         return { ...candidate, score: answer.score };
@@ -188,11 +182,13 @@ lib/choose-panel.ts
 
 Jev controls the order of the options; your catalog controls which rooms exist. The checks above catch missing scores or an unknown panel type before either reaches the UI.
 
-## Emit AG-UI state and handle confirmed actions#
+## Emit AG-UI state and handle confirmed actionsCopy Anchor Link
 
 First, give the picker a fallback for requests that need an explanation. Create `lib/picker-agent.ts` and start with the imports and this helper. The helper uses normal async/await and returns text.
 
 lib/picker-agent.ts
+
+Copy Text
     
     
     import { AbstractAgent } from "@ag-ui/client";
@@ -203,7 +199,11 @@ lib/picker-agent.ts
     import { candidates, clarificationOptions, StateSchema, type PickerState } from "./workspaces";
     
     async function explain(message: string, state: PickerState, signal: AbortSignal) {
-    const model = new ChatOpenAI({ model: process.env.OPENAI_MODEL || "gpt-5.4" });
+      const model = new ChatOpenAI({
+        model: process.env.OPENAI_MODEL || "gpt-6-luna",
+        modelKwargs: (process.env.OPENAI_MODEL || "gpt-6-luna") === "gpt-6-luna"
+          ? { reasoning_effort: "none" } : {},
+      });
       const response = await model.invoke([
         { role: "system", content: "Help choose among the supplied workspaces. " +
           "You can explain but cannot book, change a selection, or claim an action succeeded. " +
@@ -211,7 +211,7 @@ lib/picker-agent.ts
           JSON.stringify({ candidates, selectedId: state.selectedId }) },
         { role: "user", content: message },
       ], { signal });
-    if (typeof response.content !== "string" || !response.content.trim()) {
+      if (typeof response.content !== "string" || !response.content.trim()) {
         throw new Error("Expected a text explanation");
       }
       return response.content;
@@ -220,6 +220,8 @@ lib/picker-agent.ts
 Append a helper for button responses. A room selection updates state directly: the user has already chosen, so Jev doesn’t need to choose again. A clarification answer becomes a more specific request for Jev.
 
 lib/picker-agent.ts
+
+Copy Text
     
     
     function readAction(message: string, state: PickerState) {
@@ -243,6 +245,8 @@ lib/picker-agent.ts
 Now bring those pieces together in the same file. Each turn starts from the current state, handles any button response, and asks Jev for a panel when needed. If Jev defers, `explain` supplies the answer.
 
 lib/picker-agent.ts
+
+Copy Text
     
     
     async function respond(input: RunAgentInput, state: PickerState, signal: AbortSignal) {
@@ -261,6 +265,8 @@ lib/picker-agent.ts
 AG-UI carries the response back to React. Append `runPicker` to announce the run, clear the previous panel, and send the updated state. Text answers also become chat messages.
 
 lib/picker-agent.ts
+
+Copy Text
     
     
     async function runPicker(
@@ -287,6 +293,8 @@ lib/picker-agent.ts
 Finish the file with the adapter below. [AG-UI’s `AbstractAgent`](https://docs.ag-ui.com/sdk/js/client/abstract-agent) expects an RxJS `Observable` from `run`. This small wrapper connects your async function to that event stream and cancels its work when the user stops the run. The picker logic itself needs no RxJS operators.
 
 lib/picker-agent.ts
+
+Copy Text
     
     
     export class PickerAgent extends AbstractAgent {
@@ -312,27 +320,30 @@ lib/picker-agent.ts
 
 To add booking later, connect a tool that checks availability and permissions after the user confirms a room.
 
-## Connect the runtime and React controls#
+## Connect the runtime and React controlsCopy Anchor Link
 
 Register the picker with your runtime, then render its state in React. Each button sends the user’s answer back through CopilotKit to start the next turn.
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
-    import { CopilotRuntime, createCopilotEndpoint } from "@copilotkit/runtime/v2";
+    import { CopilotRuntime, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
     import { PickerAgent } from "@/lib/picker-agent";
     
     export const runtime = "nodejs";
-    const endpoint = createCopilotEndpoint({
+    const handler = createCopilotRuntimeHandler({
       runtime: new CopilotRuntime({ agents: { picker: new PickerAgent() } }),
       basePath: "/api/copilotkit",
     });
-    const handler = (request: Request) => endpoint.fetch(request);
     export { handler as GET, handler as POST, handler as PATCH, handler as DELETE };
 
 Next, build `app/page.tsx` from the following blocks in order. Start with the provider and the picker’s local state. `useAgent` reads the state sent by your agent; `useCopilotKit` lets you start a turn.
 
 app/page.tsx
+
+Copy Text
     
     
     "use client";
@@ -350,16 +361,18 @@ app/page.tsx
       const { copilotkit } = useCopilotKit();
       const [text, setText] = useState("");
       const [pending, setPending] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+      const [error, setError] = useState<string | null>(null);
       const sending = useRef(false);
       const parsed = StateSchema.safeParse(agent.state);
       const state = parsed.success ? parsed.data : StateSchema.parse({});
-    const busy = pending || agent.isRunning;
+      const busy = pending || agent.isRunning;
     
 
 Continue inside `Picker`. Subscribe to agent errors so the user sees a failed request, then add `send` to turn typed requests and button clicks into user messages. The `sending` guard prevents duplicate submissions.
 
 app/page.tsx
+
+Copy Text
     
     
       useEffect(() => {
@@ -369,7 +382,7 @@ app/page.tsx
       }, [agent, isReady]);
     
       async function send(content: string) {
-    if (!isReady || sending.current || agent.isRunning || !content.trim()) return;
+        if (!isReady || sending.current || agent.isRunning || !content.trim()) return;
         sending.current = true;
         setPending(true);
         setError(null);
@@ -380,9 +393,11 @@ app/page.tsx
       }
     
 
-Finish `Picker` by rendering the form and the current panel. Each option sends either a clarification answer or a room selection—the two message formats handled by `readAction` above.
+Finish `Picker` by rendering the form and the current panel. Each option sends either a clarification answer or a room selection (the two message formats handled by `readAction` above).
 
 app/page.tsx
+
+Copy Text
     
     
       return <main>
@@ -390,7 +405,7 @@ app/page.tsx
         <form onSubmit={(event) => { event.preventDefault(); void send(text); }}>
           <label htmlFor="request">What do you need?</label>
           <input id="request" value={text} onChange={(event) => setText(event.target.value)} />
-    <button disabled={!isReady || busy}>Find options</button>
+          <button disabled={!isReady || busy}>Find options</button>
         </form>
         {busy && <button onClick={() => agent.abortRun()}>Cancel</button>}
         {error && <p role="alert">{error}</p>}
@@ -398,7 +413,7 @@ app/page.tsx
         <p>Selected workspace: {state.selectedId ?? "None"}</p>
         {state.panel && <section aria-label={state.panel.title}>
           <h2>{state.panel.title}</h2>
-    {state.panel.options.map((option) => <button key={option.id} disabled={busy || !isReady}
+          {state.panel.options.map((option) => <button key={option.id} disabled={busy || !isReady}
             onClick={() => void send(state.panel?.type === "clarification"
               ? `Clarification answer: ${option.id}` : `Select workspace: ${option.id}`)}>
             {option.label}
@@ -407,19 +422,25 @@ app/page.tsx
       </main>;
     }
 
-## Try your workspace picker#
+## Try your workspace pickerCopy Anchor Link
 
-Start your development server and open the page. Ask “Help me find a workspace,” then try “Compare rooms for quiet work.” Answer a question or click a room to make your selection. For a request that needs an explanation, try “What does an enclosed workspace offer?”
+  1. Start your development server and open the page.
+  2. Send “Help me find a workspace.” The picker shows a question or a list of rooms as buttons.
+  3. Answer the question, or send “Compare rooms for quiet work.” to see the rooms.
+  4. Click a room. “Selected workspace” shows its id, for example `quiet`.
+  5. For a request that needs an explanation, send “What does an enclosed workspace offer?” The agent answers in text.
 
-Your picker can now take a request, show a useful control, and act on the answer. To build a product comparison or scheduling assistant, swap the room catalog and panels for the options your users need.
 
-## Optional: improve decisions and UI with Automatic Learning#
 
-What if users keep correcting the same mistake? Perhaps “I need to focus” keeps bringing up the team table. [Automatic Learning](https://docs.copilotkit.ai/learning) can turn those corrections into reusable Skills that help the agent make better choices.
+Your picker can now take a request, show a useful panel, and act on the answer. To build a product comparison or scheduling assistant, swap the room catalog and panels for the options your users need.
 
-Let your coding agent handle setup
+## Optional: improve decisions and UI with Automatic LearningCopy Anchor Link
 
-You can simply ask your coding agent to use the [CopilotKit CLI](https://docs.copilotkit.ai/cli) to set up Automatic Learning for this app, including passing approved Skills into Jev. Start with the [Automatic Learning setup prompt](https://docs.copilotkit.ai/learning#start-with-your-coding-agent). You only need to follow the manual steps below if you prefer to wire it up yourself.
+This optional section is for apps that use CopilotKit Intelligence. What if users keep correcting the same mistake? Perhaps “I need to focus” keeps bringing up the team table. [Automatic Learning](https://docs.copilotkit.ai/learning) can turn those corrections into reusable Skills that help the agent make better choices.
+
+Not offered on current plans
+
+Automatic Learning is not offered on current CopilotKit Intelligence plans, cloud-hosted or self-hosted. Skills you already published keep reaching your agent, so the steps below that pass approved Skills into Jev still work. The [setup prompt](https://docs.copilotkit.ai/learning#start-with-your-coding-agent) reports that Automatic Learning is not offered right now. It changes nothing in your project.
 
 To set it up manually, connect [Intelligence](https://docs.copilotkit.ai/intelligence/quickstart), persist Threads, and assign a stable Learning container **before each Thread’s first run**. Associate each user’s Threads with their authenticated identity. The picker above works without this extension.
 
@@ -430,6 +451,8 @@ Next, make the approved Skills available to Jev. [Skill delivery](https://docs.c
 Install `@copilotkit/intelligence-langgraph@1.71.2` alongside the pinned stack above and configure server-only `CPK_INTELLIGENCE_API_KEY` and `CPK_INTELLIGENCE_LEARNING_CONTAINER_ID`. Omit `CPK_INTELLIGENCE_SKILLS_REVISION` to follow the latest approved version, or set a published revision to keep using a specific set of Skills.
 
 lib/learned-guidance.ts
+
+Copy Text
     
     
     import { SkillRegistry } from "@copilotkit/intelligence-langgraph";
@@ -448,12 +471,27 @@ lib/learned-guidance.ts
       };
     }
 
-In `picker-agent.ts`, import `loadGuidance` from `./learned-guidance`. Inside `respond`, immediately before `choosePanel`, call `const learned = await loadGuidance()` and replace its empty `[]` argument with `learned.guidance`. Let initialization failures reach the run-error handler; do not silently claim the learned configuration ran with empty guidance.
+Then pass the guidance to Jev in `respond`:
 
-This extension only supplies Jev with instructions. If you replace the simple explanatory fallback with a native LangChain `createAgent`, attach `createSkillRegistryMiddleware({ registry })` and invoke the result of `skills.wrapAgent(agent)`, as shown in the [delivery guide](https://docs.copilotkit.ai/intelligence/learned-skills#langgraph-typescript). That model-side loading mechanism is separate from passing text to Jev.
+lib/picker-agent.ts
+
+Copy Text
+    
+    
+    import { loadGuidance } from "./learned-guidance";
+    
+    // Inside respond(), replace the choosePanel call:
+    const learned = await loadGuidance();
+    const decision = await choosePanel(message, state, learned.guidance, signal);
+
+Let initialization failures reach the run-error handler. Do not report that the learned configuration ran with empty guidance.
+
+This extension only supplies Jev with instructions. If you replace the simple explanatory fallback with a native LangChain `createAgent`, attach `createSkillRegistryMiddleware({ registry })` and invoke the result of `skills.wrapAgent(agent)`, as shown in the [delivery guide](https://docs.copilotkit.ai/intelligence/learned-skills#langchain-javascript). That model-side loading mechanism is separate from passing text to Jev.
 
 Intelligence turns conversation evidence into reusable procedures, and you decide which ones to publish. Delivery adds those instructions to inference context; it doesn’t fine-tune Jev or rewrite your components. A Skill might help the picker recognize when to ask about noise preferences, then offer the right buttons to answer. That improves both the decision and the UI the user sees.
 
-### On this page
+How is this guide?
 
-Before you startDefine the state and candidate IDsBatch the control choice and candidate scoresEmit AG-UI state and handle confirmed actionsConnect the runtime and React controlsTry your workspace pickerOptional: improve decisions and UI with Automatic Learning
+GoodBad
+
+[Previous PageOpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)[Next PageManufact](https://docs.copilotkit.ai/cookbook/manufact)

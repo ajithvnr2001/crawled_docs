@@ -2,69 +2,63 @@
 url: https://docs.copilotkit.ai/cookbook/daytona/
 title: Daytona
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:55:58.505045+00:00
+fetched_at: 2026-12-24T10:03:37.564371+00:00
 ---
 
 # Daytona
 
 > Source: https://docs.copilotkit.ai/cookbook/daytona/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Overview](https://docs.copilotkit.ai/cookbook)[![](https://docs.copilotkit.ai/logos/daytona.png)Daytona](https://docs.copilotkit.ai/cookbook/daytona)[![](https://docs.copilotkit.ai/logos/claude.svg)Claude Managed Agents](https://docs.copilotkit.ai/cookbook/claude-managed-agents)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Oracle Agent Memory](https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory)[![](https://docs.copilotkit.ai/logos/arcade.png)Arcade](https://docs.copilotkit.ai/cookbook/arcade)[![](https://docs.copilotkit.ai/logos/google-adk.png)Angular + Google ADK](https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app)[![](https://docs.copilotkit.ai/logos/openbox.png)OpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)[![](https://docs.copilotkit.ai/logos/typesafe.svg)Jev: fast generative UI](https://docs.copilotkit.ai/cookbook/jev-generative-ui)[![](https://docs.copilotkit.ai/logos/manufact.svg)Manufact](https://docs.copilotkit.ai/cookbook/manufact)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-![](https://docs.copilotkit.ai/logos/daytona.png)Daytona
-
 # Daytona
 
 Give CopilotKit's Built-in Agent a tool that executes code in an isolated Daytona sandbox, then return the output to the chat.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+[Daytona](https://www.daytona.io) gives AI agents isolated cloud **sandboxes** : full Linux runtimes with their own filesystem, network, and CPU/RAM. This recipe adds a server tool to CopilotKit's [Built-in Agent](https://docs.copilotkit.ai/). The tool runs code in a Daytona sandbox and returns the output to the chat. The code never runs on your server.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+This guide assumes you already have a running Built-in Agent app. If you don't, follow the [Quickstart](https://docs.copilotkit.ai/quickstart) first. It takes a few minutes.
 
-[Daytona](https://www.daytona.io) gives AI agents isolated cloud **sandboxes** — full Linux runtimes with their own filesystem, network, and CPU/RAM. This recipe adds a server tool to CopilotKit's [Built-in Agent](https://docs.copilotkit.ai/) that runs code inside one of those sandboxes and returns the result to the chat, so the agent can execute code it writes without touching your host.
+## Try it liveCopy Anchor Link
 
-This guide assumes you already have a running Built-in Agent app. If you don't, follow the [Quickstart](https://docs.copilotkit.ai/quickstart) first — it takes a few minutes.
-
-## Try it live#
-
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
   * A running Built-in Agent app (see the [Quickstart](https://docs.copilotkit.ai/quickstart)).
-  * A Daytona account and API key — create one in the [Daytona dashboard](https://app.daytona.io/dashboard/keys).
+  * A Daytona account and API key. Create one in the [Daytona dashboard](https://app.daytona.io/dashboard/keys).
 
 
 
 Add the key to your `.env`:
 
 .env
+
+Copy Text
     
     
     DAYTONA_API_KEY=your_daytona_api_key
 
-## Install the Daytona SDK#
+## Install the Daytona SDKCopy Anchor Link
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+Copy Text
     
     
-    npm install @daytonaio/sdk
+    npm install @daytonaio/sdk@0.232.0
 
-## Define the sandbox tool#
+## Define the sandbox toolCopy Anchor Link
 
-Add a `runCode` [server tool](https://docs.copilotkit.ai/server-tools) and register it on your `BuiltInAgent`. The tool creates a fresh sandbox, runs the code, returns stdout, and cleans the sandbox up — so every call is isolated.
+Add a `runCode` [server tool](https://docs.copilotkit.ai/server-tools) and register it on your `BuiltInAgent`. The tool creates a fresh sandbox, runs the code, returns stdout, and cleans the sandbox up, so every call is isolated.
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import {
@@ -72,13 +66,13 @@ app/api/copilotkit/[[...slug]]/route.ts
       createCopilotRuntimeHandler,
       InMemoryAgentRunner,
     } from "@copilotkit/runtime/v2";
-    import { BuiltInAgent, defineTool } from "@copilotkit/runtime/v2"; 
-    import { Daytona } from "@daytonaio/sdk"; 
+    import { BuiltInAgent, defineTool } from "@copilotkit/runtime/v2";
+    import { Daytona } from "@daytonaio/sdk";
     import { z } from "zod";
     
     const daytona = new Daytona(); // reads DAYTONA_API_KEY
     
-    const runCode = defineTool({ 
+    const runCode = defineTool({
       name: "runCode",
       description: "Execute code in an isolated Daytona sandbox and return its output.",
       parameters: z.object({
@@ -100,8 +94,8 @@ app/api/copilotkit/[[...slug]]/route.ts
     });
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
-      tools: [runCode], 
+      model: "openai:gpt-6-luna",
+      tools: [runCode],
       maxSteps: 2, // required so the agent can call the tool and then respond
     });
     
@@ -122,56 +116,69 @@ app/api/copilotkit/[[...slug]]/route.ts
 
 Sandbox networking on the free tier
 
-Daytona Tier 1 & 2 organizations run sandboxes with restricted networking, but package registries (npm, PyPI) and major AI APIs (Anthropic, OpenAI, Google) are whitelisted — so this recipe works on the free tier. Code that needs to reach arbitrary external URLs requires Tier 3+. See [Daytona's limits](https://app.daytona.io/dashboard/limits).
+Daytona Tier 1 & 2 organizations run sandboxes with restricted networking, but package registries (npm, PyPI) and major AI APIs (Anthropic, OpenAI, Google) are whitelisted. As a result, this recipe works on the free tier. Code that needs to reach arbitrary external URLs requires Tier 3+. See [Daytona's limits](https://app.daytona.io/dashboard/limits).
 
-## Try it#
+## Try itCopy Anchor Link
 
 Start your app and ask the agent to run something. The tool runs Python by default, and the agent can pass `language` to run TypeScript or JavaScript instead:
+
+Copy Text
     
     
     Run a Python snippet that prints the first 10 Fibonacci numbers.
+
+Copy Text
     
     
     Run JavaScript that logs the current timestamp.
 
 The agent writes the code, calls `runCode`, and reports back the sandbox's output.
 
-## Going further#
+## Going furtherCopy Anchor Link
 
   * **Reuse a sandbox** to avoid per-call startup cost: create one lazily and cache it instead of deleting it each call. Pause it with `sandbox.stop()` when idle.
-  * **Run a server and preview it** — expose a port with `sandbox.getPreviewLink(port)` to hand back a live URL for an app the agent builds.
-  * **Custom environments** — preinstall packages with a snapshot so sandboxes start ready to go.
-  * **Any other language** — `codeRun` covers Python, TypeScript, and JavaScript. For anything else (Go, Rust, a shell pipeline), use `sandbox.process.executeCommand(...)` instead, optionally on a custom image with the toolchain installed.
+  * **Run a server and preview it** : expose a port with `sandbox.getPreviewLink(port)` to hand back a live URL for an app the agent builds.
+  * **Custom environments** : preinstall packages with a snapshot so sandboxes start ready to go.
+  * **Any other language** : `codeRun` covers Python, TypeScript, and JavaScript. For anything else (Go, Rust, a shell pipeline), use `sandbox.process.executeCommand(...)` instead, optionally on a custom image with the toolchain installed.
 
 
 
 See the [Daytona docs](https://www.daytona.io/docs) for the full SDK.
 
-## Get started with a coding agent#
+## Get started with a coding agentCopy Anchor Link
 
 Paste this prompt into your coding agent (Cursor, Claude Code, etc.) to add the integration to an existing Built-in Agent app:
+
+Copy Text
     
     
-    In my existing CopilotKit Built-in Agent app, add a Daytona-backed code execution tool:
+    In my existing CopilotKit Built-in Agent app, add a Daytona-backed code
+    execution tool:
     
-    1. Install the Daytona SDK: `npm install @daytonaio/sdk`.
+    1. Install the Daytona SDK: `npm install @daytonaio/sdk@0.232.0`.
     2. Add DAYTONA_API_KEY to my .env (I'll supply the value).
-    3. In my CopilotKit runtime route, create a Daytona client with `new Daytona()` and define a
-       server tool with `defineTool` from "@copilotkit/runtime/v2":
+    3. In my CopilotKit runtime route, create a Daytona client with
+       `new Daytona()` and define a server tool with `defineTool` from
+       "@copilotkit/runtime/v2":
        - name: "runCode"
-       - description: "Execute code in an isolated Daytona sandbox and return its output."
-       - parameters: a Zod object with a `code` string field and a `language` enum
-         ("python" | "typescript" | "javascript", default "python").
-       - execute: create a sandbox with `daytona.create({ language })`, run the code with
-         `const res = await sandbox.process.codeRun(code)` — note that `codeRun` returns an
-         `ExecuteResponse` where stdout lives on `res.result` (not `res.stdout`), so return
-         `{ stdout: res.result, exitCode: res.exitCode }`. Call `sandbox.delete()` in a finally
-         block so the sandbox is cleaned up even on error.
-    4. Register the tool on my BuiltInAgent (`tools: [runCode]`) and set `maxSteps: 2` so it can call the
-       tool and then respond.
+       - description: "Execute code in an isolated Daytona sandbox and return
+         its output."
+       - parameters: a Zod object with a `code` string field and a `language`
+         enum ("python" | "typescript" | "javascript", default "python").
+       - execute: create a sandbox with `daytona.create({ language })`, run the
+         code with `const res = await sandbox.process.codeRun(code)`. Note that
+         `codeRun` returns an `ExecuteResponse` where stdout lives on
+         `res.result` (not `res.stdout`), so return
+         `{ stdout: res.result, exitCode: res.exitCode }`. Call
+         `sandbox.delete()` in a finally block so the sandbox is cleaned up even
+         on error.
+    4. Register the tool on my BuiltInAgent (`tools: [runCode]`) and set
+       `maxSteps: 2` so it can call the tool and then respond.
     
     Keep my existing model and runtime setup unchanged.
 
-### On this page
+How is this guide?
 
-Try it livePrerequisitesInstall the Daytona SDKDefine the sandbox toolTry itGoing furtherGet started with a coding agent
+GoodBad
+
+[Previous PageOverview](https://docs.copilotkit.ai/cookbook)[Next PageClaude Managed Agents](https://docs.copilotkit.ai/cookbook/claude-managed-agents)

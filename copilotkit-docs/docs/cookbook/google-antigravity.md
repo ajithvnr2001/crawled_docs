@@ -2,40 +2,20 @@
 url: https://docs.copilotkit.ai/cookbook/google-antigravity/
 title: Google Antigravity
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:53:27.123680+00:00
+fetched_at: 2026-12-24T10:03:37.941047+00:00
 ---
 
 # Google Antigravity
 
 > Source: https://docs.copilotkit.ai/cookbook/google-antigravity/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Overview](https://docs.copilotkit.ai/cookbook)[![](https://docs.copilotkit.ai/logos/daytona.png)Daytona](https://docs.copilotkit.ai/cookbook/daytona)[![](https://docs.copilotkit.ai/logos/claude.svg)Claude Managed Agents](https://docs.copilotkit.ai/cookbook/claude-managed-agents)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Oracle Agent Memory](https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory)[![](https://docs.copilotkit.ai/logos/arcade.png)Arcade](https://docs.copilotkit.ai/cookbook/arcade)[![](https://docs.copilotkit.ai/logos/google-adk.png)Angular + Google ADK](https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app)[![](https://docs.copilotkit.ai/logos/openbox.png)OpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)[![](https://docs.copilotkit.ai/logos/typesafe.svg)Jev: fast generative UI](https://docs.copilotkit.ai/cookbook/jev-generative-ui)[![](https://docs.copilotkit.ai/logos/manufact.svg)Manufact](https://docs.copilotkit.ai/cookbook/manufact)[![](https://docs.copilotkit.ai/logos/antigravity.svg)Google Antigravity](https://docs.copilotkit.ai/cookbook/google-antigravity)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-![](https://docs.copilotkit.ai/logos/antigravity.svg)Google Antigravity
-
 # Google Antigravity
 
 Build an agent on Google Antigravity that fixes a repository's failing CI and proves the fix, while CopilotKit's chat shows the diff, the live test results and each approval.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-[Google Antigravity](https://github.com/google-antigravity/antigravity-sdk-python) is Google's agent SDK. Its harness calls Gemini and gives the agent real tools: it reads and edits files and runs shell commands in a folder you choose. The [Antigravity AG-UI SDK (`ag-ui-antigravity`)](https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/antigravity/python) serves that agent over [AG-UI](https://docs.ag-ui.com/), so a [CopilotKit](https://www.copilotkit.ai/) app can chat with it.
+[Google Antigravity](https://github.com/google-antigravity/antigravity-sdk-python) is Google's agent SDK. Its harness calls Gemini and gives the agent real tools: it reads and edits files and runs shell commands in a folder you choose. The [Antigravity AG-UI SDK (`ag-ui-antigravity`)](https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/antigravity/python) serves that agent over [AG-UI](https://docs.ag-ui.com/), so a [CopilotKit](https://www.copilotkit.ai/) app can chat with it. This page calls `google-antigravity` the Antigravity SDK and `ag-ui-antigravity` the adapter.
 
 Antigravity in OpenBot
 
@@ -43,7 +23,9 @@ Antigravity in OpenBot
 
 This recipe walks through **Repo Doctor** , an app that fixes broken CI on GitHub repos. It reads the CI results, runs the tests, reproduces the failure, then fixes the code, shows the change as a diff and proves the fix before pushing it. You approve or deny each risky step, or let auto-approve handle it, then download a report of the whole run.
 
-![Repo Doctor after fixing google-gemini/genai-processors: the conversation list on the left, a green test results card in the chat reading 'All 554 tests pass' followed by the pushed fix branch and the agent's summary, and a side panel showing the passing check, 554 of 554 tests passing across five test runs, and 22 approvals.](https://docs.copilotkit.ai/images/cookbook/antigravity-hero.webp)Part| Responsibility  
+![Repo Doctor after fixing google-gemini/genai-processors: the conversation list on the left, a green test results card in the chat reading 'All 554 tests pass' followed by the pushed fix branch and the agent's summary, and a side panel showing the passing check, 554 of 554 tests passing across five test runs, and 22 approvals.](https://docs.copilotkit.ai/images/cookbook/antigravity-hero.webp)
+
+Part| Responsibility  
 ---|---  
 **Antigravity**|  The harness. Calls Gemini and runs the built-in file and shell tools inside the conversation's folder.  
 **Antigravity AG-UI SDK**|  Serves the agent over AG-UI, pauses risky tools as interrupts, and syncs shared state.  
@@ -51,9 +33,9 @@ This recipe walks through **Repo Doctor** , an app that fixes broken CI on GitHu
 **CopilotKit + AG-UI**|  The chat, the approval cards, the diff card, the A2UI test results card, and the side panel.  
 **CopilotKit Intelligence**|  Saves each person's conversations and records Product Analytics.  
   
-This recipe renders tool calls and A2UI surfaces, and pauses the agent for approvals. For the background, see [Generative UI](https://docs.copilotkit.ai/generative-ui) and [Human-in-the-loop](https://docs.copilotkit.ai/human-in-the-loop).
+This recipe renders tool calls and A2UI surfaces, and pauses the agent for approvals. For the background, see [Generative UI](https://docs.copilotkit.ai/generative-ui/tool-based) and [Human-in-the-loop](https://docs.copilotkit.ai/human-in-the-loop).
 
-## What you'll build#
+## What you'll buildCopy Anchor Link
 
 A chat that takes a repository from failing CI to a pushed fix:
 
@@ -68,15 +50,17 @@ The side panel keeps track of the repository, the check, every test run and ever
 
 ![Repo Doctor architecture: in the browser, the CopilotKit chat, approval card, diff card, test results and side panel talk to the CopilotKit runtime on Cloud Run; the runtime streams AG-UI events to the Python agent, whose Antigravity harness calls Gemini, edits the per-conversation workspace and runs the CI tools against GitHub; the runtime sends threads and analytics to CopilotKit Intelligence; workspaces are snapshotted to Cloud Storage and keys come from Secret Manager.](https://docs.copilotkit.ai/images/cookbook/antigravity-repo-doctor-architecture.webp)
 
-## Before you start#
+## Before you startCopy Anchor Link
 
 You'll need Node.js 22 or newer, [pnpm](https://pnpm.io/), Python 3.13, [uv](https://docs.astral.sh/uv/), `git`, and a C compiler for projects with native extensions (the Xcode command line tools on macOS). Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
 The agent installs and runs the cloned repository's code on your machine, so try it on repositories you trust.
 
-## Quick start#
+## Quick startCopy Anchor Link
 
 The finished example lives in the CopilotKit repo:
+
+Copy Text
     
     
     git clone --depth 1 https://github.com/CopilotKit/CopilotKit.git
@@ -87,11 +71,13 @@ The first `pnpm dev` creates `.env`, installs the Python agent with uv and stops
 
 The steps below build the same app one piece at a time. Every snippet comes from the example, and each title is the file it lives in, so you can open the full file next to the page. A `# ...` or `// ...` line marks code left out.
 
-## Build it step by step#
+## Build it step by stepCopy Anchor Link
 
-### Create the web app#
+### Create the web appCopy Anchor Link
 
 Repo Doctor is two processes: a Next.js app with the chat and the CopilotKit runtime, and a Python agent next to it in `agent/`. Start with the Next.js app and the CopilotKit packages, at the versions the example uses:
+
+Copy Text
     
     
     pnpm create next-app@16.4.1 repo-doctor --yes
@@ -103,6 +89,8 @@ Repo Doctor is two processes: a Next.js app with the chat and the CopilotKit run
 The provider wraps the app. It points at the runtime route, registers the A2UI catalog for the test results card (you'll build it in a later step), and turns on the CopilotKit Inspector in development:
 
 src/components/shell/app-shell.tsx
+
+Copy Text
     
     
     "use client";
@@ -114,7 +102,7 @@ src/components/shell/app-shell.tsx
     import { catalog } from "@/a2ui/catalog";
     // ...
     
-    const A2UI = { catalog }; 
+    const A2UI = { catalog };
     
     // ...
     
@@ -123,8 +111,8 @@ src/components/shell/app-shell.tsx
         <CopilotKit
           runtimeUrl="/api/copilotkit"
           useSingleEndpoint={false}
-          a2ui={A2UI} 
-          enableInspector={process.env.NODE_ENV === "development"} 
+          a2ui={A2UI}
+          enableInspector={process.env.NODE_ENV === "development"}
         >
           <CopilotChatConfigurationProvider agentId={AGENT_ID}>
             {/* ... */}
@@ -133,14 +121,25 @@ src/components/shell/app-shell.tsx
       );
     }
 
+`AGENT_ID` is the agent name that the runtime route and every hook share. The example defines it in `src/lib/agent-id.ts`:
+
+src/lib/agent-id.ts
+
+Copy Text
+    
+    
+    export const AGENT_ID = "repo-doctor";
+
 `src/app/page.tsx` renders `AppShell`, which lays out the chat in the middle and the side panel on the right. The chat is `CopilotChat`, pointed at the agent:
 
 src/components/chat/chat-panel.tsx
+
+Copy Text
     
     
     <CopilotChat
       // ...
-      agentId={AGENT_ID} 
+      agentId={AGENT_ID}
       className="h-full"
       welcomeScreen={Welcome}
       // ...
@@ -148,27 +147,32 @@ src/components/chat/chat-panel.tsx
 
 `welcomeScreen` replaces the empty chat with the start screen and its repository cards. The full layout is in [`app-shell.tsx`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/src/components/shell/app-shell.tsx) and [`chat-panel.tsx`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/src/components/chat/chat-panel.tsx).
 
-### Create the agent#
+### Create the agentCopy Anchor Link
 
-The agent is a uv project in `agent/`. Create it and add the Antigravity SDK and its AG-UI adapter in one go:
+The agent is a uv project in `agent/`. Create it and add the Antigravity SDK and the adapter in one go:
+
+Copy Text
     
     
     uv init --package --name repo-doctor agent
     cd agent
     uv add ag-ui-antigravity==0.2.1 google-antigravity==0.1.22 ag-ui-protocol==1.0.0 fastapi==0.143.2 "uvicorn[standard]==0.54.0" pydantic==2.14.1 pydantic-settings==2.16.0
 
-`google-antigravity` is the SDK with the harness, and [`ag-ui-antigravity`](https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/antigravity/python) serves it over AG-UI.
+`google-antigravity` is the Antigravity SDK with the harness, and the adapter ([`ag-ui-antigravity`](https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/antigravity/python)) serves it over AG-UI.
 
-Copy these helpers from the [example's agent folder](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/agent/src/repo_doctor):
+Copy the whole [example's agent folder](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/agent/src/repo_doctor) into `agent/src/repo_doctor`. The steps below explain `agent.py`, `server.py`, `tools.py` and `a2ui.py`. The other files are helpers that those four import:
 
   * [`config.py`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/agent/src/repo_doctor/config.py) reads `.env` and sets the folders the agent works in.
   * `shell.py` runs commands, `workspace.py` manages the conversation's folder, and `project.py` works out the install and test commands.
+  * `approvals.py`, `ci.py`, `guards.py`, `harness_steps.py`, `safety.py`, `snapshot.py`, `test_report.py`, `uvcache.py` and `venvs.py` are the rest of the helpers.
 
 
 
-The agent is an `AntigravityAgent` from the Antigravity AG-UI SDK, here through a small subclass. The config picks the model and the prompt, lists the built-in tools the agent may use, points the harness at a workspace folder, and turns on approvals:
+The agent is an `AntigravityAgent` from the adapter, here through a small subclass. The config picks the model and the prompt, lists the built-in tools the agent may use, points the harness at a workspace folder, and turns on approvals:
 
 agent/src/repo_doctor/agent.py
+
+Copy Text
     
     
     # ...
@@ -185,8 +189,8 @@ agent/src/repo_doctor/agent.py
             # Replaced per thread by ThreadScopedAntigravityAgent._build_agent.
             workspaces=[str(settings.workspace_root)],
             # ...
-            tool_approval=True,  
-            auto_approve_tools=list(AUTO_APPROVED),  
+            tool_approval=True,
+            auto_approve_tools=list(AUTO_APPROVED),
             # ...
         )
 
@@ -204,6 +208,8 @@ The prompt in [`prompts.py`](https://github.com/CopilotKit/CopilotKit/tree/main/
 One call turns the agent into an AG-UI endpoint. `create_antigravity_app` returns a FastAPI app that serves the agent at `POST /`:
 
 agent/src/repo_doctor/server.py
+
+Copy Text
     
     
     from ag_ui_antigravity import create_antigravity_app
@@ -214,7 +220,7 @@ agent/src/repo_doctor/server.py
         settings = get_settings()
         # ...
         agent = create_agent(settings)
-        app: FastAPI = create_antigravity_app(agent, path="/")  
+        app: FastAPI = create_antigravity_app(agent, path="/")
         # ...
         return app
     
@@ -227,6 +233,8 @@ agent/src/repo_doctor/server.py
 Both processes read the same `.env` at the project root. Put your Gemini key in it, and a GitHub token if you have one (a read-only token raises the CI lookups from 60 to 5,000 an hour). `AGENT_URL` tells the web app where the agent listens:
 
 .env
+
+Copy Text
     
     
     GEMINI_API_KEY=
@@ -235,11 +243,13 @@ Both processes read the same `.env` at the project root. Put your Gemini key in 
 
 Start the agent from `agent/` with `uv run python -m repo_doctor.server`. It listens on 127.0.0.1:8000.
 
-### Connect the runtime#
+### Connect the runtimeCopy Anchor Link
 
 The runtime route connects the chat to the Python agent over AG-UI. `HttpAgent` sends each run to the agent's URL, and the `a2ui` option turns on the A2UI middleware, which passes the agent's test results cards to the chat:
 
 src/app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import { HttpAgent } from "@ag-ui/client";
@@ -249,11 +259,11 @@ src/app/api/copilotkit/[[...slug]]/route.ts
     } from "@copilotkit/runtime/v2";
     // ...
     
-    const agent = new HttpAgent({ url: env.AGENT_URL }); 
+    const agent = new HttpAgent({ url: env.AGENT_URL });
     
     const runtime = new CopilotRuntime({
       agents: { [AGENT_ID]: agent },
-      a2ui: { injectA2UITool: false }, 
+      a2ui: { injectA2UITool: false },
       // ...
     });
     
@@ -271,7 +281,7 @@ The harness calls Gemini, so the runtime never calls a model itself. `injectA2UI
 
 Run `pnpm dev` in one terminal and the agent in another. Open <http://localhost:3000> and say hello. The agent answers in the chat.
 
-### Give the agent its CI tools#
+### Give the agent its CI toolsCopy Anchor Link
 
 The agent's own tools live in [`tools.py`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/agent/src/repo_doctor/tools.py):
 
@@ -285,13 +295,15 @@ The agent's own tools live in [`tools.py`](https://github.com/CopilotKit/Copilot
 
 
 
-Each one is a plain async function with a docstring. The SDK reads the signature and the docstring and offers the function to the model next to Antigravity's built-in file tools.
+Each one is a plain async function with a docstring. Antigravity reads the signature and the docstring and offers the function to the model next to its built-in file tools.
 
 ![The chat after asking 'Why is CI failing on google-gemini/genai-processors?': tool rows for the clone of main, a CI check showing Python package failing on build \(3.11\), build \(3.12\) and build \(3.13\), a read of .github/workflows/python-tests.yml, and the installed dependencies listed as package chips.](https://docs.copilotkit.ai/images/cookbook/antigravity-ci-tools.webp)
 
 Tools keep a record of what happened in shared state, which the side panel reads later. `experimental_set_state` replaces that state and streams it to the browser right away, so this helper merges each change into the current state:
 
 agent/src/repo_doctor/tools.py
+
+Copy Text
     
     
     from ag_ui_antigravity import experimental_get_state, experimental_set_state
@@ -299,11 +311,13 @@ agent/src/repo_doctor/tools.py
     # ...
     
     def _update_state(**changes: Any) -> None:
-        experimental_set_state({**_state(), **changes})  
+        experimental_set_state({**_state(), **changes})
 
 `clone_repo` is the first tool the agent calls. It clones the repository, then stores what it learned under `repo` in shared state:
 
 agent/src/repo_doctor/tools.py
+
+Copy Text
     
     
     async def clone_repo(repo_ref: str) -> dict[str, Any]:
@@ -328,7 +342,7 @@ agent/src/repo_doctor/tools.py
         )
         if not cloned.ok:
             return _error(f"git clone failed: {cloned.output.strip()[-800:]}")
-        await ensure_local_push_remote()  
+        await ensure_local_push_remote()
         # ...
         info: dict[str, Any] = {
             "slug": slug,
@@ -338,24 +352,36 @@ agent/src/repo_doctor/tools.py
             # ...
         }
         # ...
-        _update_state(repo=info)  
+        _update_state(repo=info)
         # ...
 
 A few things to notice:
 
   * Errors come back as `{"ok": False, "error": ...}` instead of being raised, so the model reads them and decides what to do next.
-  * `ensure_local_push_remote` renames the GitHub remote to `upstream`, turns off its push URL and adds a local bare repository as `origin`. `git_push` then pushes to that bare repository by its path, not to `origin`, with git hooks off, and refuses when the repository's config rewrites URLs. A push can never reach GitHub, even if a shell command changes `origin`.
+
+  * Pushes stay local:
+
+    * `ensure_local_push_remote` renames the GitHub remote to `upstream` and turns off its push URL.
+    * It adds a local bare repository as `origin`.
+    * `git_push` pushes to that bare repository by its path, with git hooks off. It does not push to `origin`.
+    * `git_push` refuses when the repository's config rewrites URLs.
+
+A push can never reach GitHub, even if a shell command changes `origin`.
+
   * `ci_status` runs next. It lists the failed steps of each workflow, which is usually enough for the model to find the matching command in the workflow file ([`ci.py`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/agent/src/repo_doctor/ci.py)).
+
 
 
 
 `build_tools(workspace, settings)` returns the seven tools bound to one folder. `ThreadScopedAntigravityAgent` calls it for each conversation in `_build_agent` ([`agent.py`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor/agent/src/repo_doctor/agent.py)), so two conversations never share a checkout.
 
-### Prove the fix#
+### Prove the fixCopy Anchor Link
 
 Passing tests alone do not prove that the fix addressed the failure CI saw. That is the job of `run_check`. The agent turns the failing CI step into one short command and runs it twice: before the fix, when it must fail, and after the fix, when it must pass:
 
 agent/src/repo_doctor/tools.py
+
+Copy Text
     
     
     async def run_check(command: str, label: str) -> dict[str, Any]:
@@ -378,7 +404,7 @@ agent/src/repo_doctor/tools.py
             # ...
         }
         checks.append(record)
-        _update_state(checks=checks)  
+        _update_state(checks=checks)
         return {
             "ok": True,
             **record,
@@ -390,18 +416,20 @@ agent/src/repo_doctor/tools.py
 
 ![Two run_check cards for 'pytest genai_processors/tests/sql_cache_test.py': Check 1 failed with exit 2 before the fix, and Check 2 passed with exit 0 after it, its output ending in '7 passed in 1.19s'.](https://docs.copilotkit.ai/images/cookbook/antigravity-prove-fix.webp)
 
-### Approve or deny each risky step#
+### Approve or deny each risky stepCopy Anchor Link
 
 When the model calls a tool that needs approval, the adapter keeps the call waiting and ends the run with an interrupt. Its reason is `tool_approval`, and its metadata carries the tool's name and arguments. [`useInterrupt`](https://docs.copilotkit.ai/reference/hooks/useInterrupt) renders a card for it, and `resolve` sends your answer back with the interrupt's id, which continues the waiting call:
 
 src/components/chat/tool-renderers.tsx
+
+Copy Text
     
     
     useInterrupt({
       agentId: AGENT_ID,
       enabled: (event) =>
-    (event.value as { reason?: string } | undefined)?.reason ===
-        "tool_approval", 
+        (event.value as { reason?: string } | undefined)?.reason ===
+        "tool_approval",
       render: ({ interrupt, resolve }) => {
         const { tool_name, args, ...meta } = (interrupt?.metadata ?? {}) as {
           tool_name?: string;
@@ -414,7 +442,7 @@ src/components/chat/tool-renderers.tsx
             request={{ tool, args: args ?? {}, meta }}
             repoPath={repoPath}
             autoApprove={autoApprove && !ALWAYS_ASK.has(tool)}
-            onAnswer={(answer: ApprovalAnswer) => resolve(answer, interrupt?.id)} 
+            onAnswer={(answer: ApprovalAnswer) => resolve(answer, interrupt?.id)}
           />
         );
       },
@@ -430,11 +458,13 @@ The card sends `{ approved: true }` or `{ approved: false, message }`, the shape
 
 
 
-### Show the fix as a diff#
+### Show the fix as a diffCopy Anchor Link
 
 `show_diff` returns the workspace's real `git diff` and a one-sentence summary from the model. [`useRenderTool`](https://docs.copilotkit.ai/reference/hooks/useRenderTool) matches a tool call by name and draws it in the chat:
 
 src/components/chat/tool-renderers.tsx
+
+Copy Text
     
     
     const Any = z.record(z.unknown());
@@ -442,10 +472,10 @@ src/components/chat/tool-renderers.tsx
     // ...
     
     useRenderTool({
-      name: "show_diff", 
+      name: "show_diff",
       agentId: AGENT_ID,
       parameters: Any,
-      render: (p) => <DiffBlock status={p.status} result={p.result} />, 
+      render: (p) => <DiffBlock status={p.status} result={p.result} />,
     });
 
   * `p.status` moves from `inProgress` to `executing` to `complete`.
@@ -458,11 +488,13 @@ The other tools get a row or a card the same way in [`tool-renderers.tsx`](https
 
 ![The Proposed fix diff card for genai-processors: two files changed, genai_processors/mcp.py and pyproject.toml, with the old lines in red and the new lines in green, under a one-sentence summary of the fix.](https://docs.copilotkit.ai/images/cookbook/antigravity-diff-card.webp)
 
-### Draw the test results with A2UI#
+### Draw the test results with A2UICopy Anchor Link
 
 The test results card is an [A2UI](https://docs.copilotkit.ai/generative-ui/a2ui) surface: the agent describes the card as components and data, and CopilotKit draws it with the app's own component. `run_tests` runs the suite, turns the output into a `TestReport`, and returns `a2ui_operations` next to the results the model reads:
 
 agent/src/repo_doctor/tools.py
+
+Copy Text
     
     
     async def run_tests(target: str = "") -> dict[str, Any]:
@@ -470,7 +502,7 @@ agent/src/repo_doctor/tools.py
         # ...
         return {
             # Painted by CopilotKit's A2UI middleware; the model can ignore it.
-            "a2ui_operations": report_surface_operations(report, run=number),  
+            "a2ui_operations": report_surface_operations(report, run=number),
             "status": report.status,
             "summary": report.headline(),
             # ...
@@ -479,6 +511,8 @@ agent/src/repo_doctor/tools.py
 `a2ui.py` builds the three operations: create the surface, set its one `TestReport` component, and fill its data:
 
 agent/src/repo_doctor/a2ui.py
+
+Copy Text
     
     
     # Must match CATALOG_ID in src/a2ui/catalog.tsx (the Next.js app).
@@ -506,7 +540,7 @@ agent/src/repo_doctor/a2ui.py
                 "updateDataModel": {
                     "surfaceId": sid,
                     "path": "/",
-                    "value": report_data(report, run=run),  
+                    "value": report_data(report, run=run),
                 },
             },
         ]
@@ -516,10 +550,12 @@ The component tree never changes. Every prop is a `{ path }` binding into the da
 On the web side, the definitions are the contract between the agent and the card: the components the agent may name, with a zod schema for each one's props. Each prop can be a value or a `{ path }` binding:
 
 src/a2ui/definitions.ts
+
+Copy Text
     
     
     const binding = z.object({ path: z.string() });
-    const dyn = <T extends z.ZodTypeAny>(schema: T) => z.union([schema, binding]); 
+    const dyn = <T extends z.ZodTypeAny>(schema: T) => z.union([schema, binding]);
     
     // ...
     
@@ -542,6 +578,8 @@ src/a2ui/definitions.ts
 `createCatalog` joins the definitions and a renderer that maps the props onto the app's own `TestReport` React component, under the same catalog id the agent uses. This is the `catalog` the provider registered in the first step:
 
 src/a2ui/catalog.tsx
+
+Copy Text
     
     
     "use client";
@@ -553,7 +591,7 @@ src/a2ui/catalog.tsx
     import { TestReport, list, num, str } from "./test-report";
     
     /** Must match CATALOG_ID in agent/src/repo_doctor/a2ui.py. */
-    export const CATALOG_ID = "https://repo-doctor.dev/a2ui/catalog/v1"; 
+    export const CATALOG_ID = "https://repo-doctor.dev/a2ui/catalog/v1";
     
     const renderers: CatalogRenderers<Definitions> = {
       TestReport: ({ props }) => {
@@ -561,7 +599,7 @@ src/a2ui/catalog.tsx
         return (
           <TestReport
             run={num(props.run)}
-    status={status === "passed" || status === "error" ? status : "failed"}
+            status={status === "passed" || status === "error" ? status : "failed"}
             headline={str(props.headline)}
             // ...
             files={list<FileResultData>(props.files)}
@@ -572,7 +610,7 @@ src/a2ui/catalog.tsx
       },
     };
     
-    export const catalog = createCatalog(definitions, renderers, { 
+    export const catalog = createCatalog(definitions, renderers, {
       catalogId: CATALOG_ID,
       includeBasicCatalog: false,
     });
@@ -581,11 +619,13 @@ src/a2ui/catalog.tsx
 
 ![Two test results cards in the chat: Test run 1 is red, marked Failing, with 3 of 3 tests failing on collection errors listed by file; Test run 5 is green, marked Passing, reading 'All 554 tests pass' with a full green bar and the per-file results.](https://docs.copilotkit.ai/images/cookbook/antigravity-test-results.webp)
 
-### Build the side panel#
+### Build the side panelCopy Anchor Link
 
 Every tool wrote its part of the story into shared state. This is its shape on the web side:
 
 src/lib/agent-state.ts
+
+Copy Text
     
     
     const AgentState = z.object({
@@ -600,21 +640,23 @@ src/lib/agent-state.ts
 
 Each field comes from one place:
 
-  * `repo` from `clone_repo`, and `install` from `install_dependencies`
+  * `clone_repo` writes `repo`, and `install_dependencies` writes `install`.
   * `testRuns` gets a row from each `run_tests`, and `checks` one from each `run_check`
   * `approvals` gets each of your decisions
-  * `push` from `git_push`
+  * `git_push` writes `push`.
 
 
 
 [`useAgent`](https://docs.copilotkit.ai/reference/hooks/useAgent) gives the browser that state. One provider reads it once and shares it with the cards and the panel:
 
 src/lib/use-workspace.tsx
+
+Copy Text
     
     
     export function WorkspaceProvider({ children }: { children: ReactNode }) {
-      const { agent } = useAgent({ agentId: AGENT_ID }); 
-      const state = useMemo(() => parseAgentState(agent.state), [agent.state]); 
+      const { agent } = useAgent({ agentId: AGENT_ID });
+      const state = useMemo(() => parseAgentState(agent.state), [agent.state]);
       // ...
     }
 
@@ -622,9 +664,11 @@ The state comes over the network, so `parseAgentState` checks it with zod first.
 
 Because the approvals live in shared state, they come back when you reopen a conversation. **Download report** at the bottom builds a Markdown report in the browser from the same state and messages.
 
-### Try it on genai-processors#
+### Try it on genai-processorsCopy Anchor Link
 
 Start both servers: `pnpm dev` for the web app, and `uv run python -m repo_doctor.server` in `agent/`. (In the finished example, `pnpm dev` starts both.) Open <http://localhost:3000>, type your name in the navbar, and ask:
+
+Copy Text
     
     
     Why is CI failing on google-gemini/genai-processors?
@@ -643,7 +687,7 @@ Here is what happens, step by step:
 
 The model decides the order, so a run can take a slightly different path. Deny any step to see the agent stop and ask how you want to continue.
 
-### Look under the hood with the CopilotKit Inspector#
+### Watch the conversation in the CopilotKit InspectorCopy Anchor Link
 
 Click the CopilotKit logo in the corner of your app to open the [CopilotKit Inspector](https://docs.copilotkit.ai/inspector). The `enableInspector` prop on the provider turns it on in development, so you can watch everything that passes between your app and the agent.
 
@@ -664,7 +708,7 @@ The **Agent** tab shows the current shared state, including every approval, and 
 
 If a card never shows up, start here. You'll see whether the agent called the tool at all, and what came back.
 
-## What the full example adds#
+## What the full example addsCopy Anchor Link
 
 The steps above cover the core of the app. The example also has these, each in its own file:
 
@@ -678,7 +722,7 @@ The steps above cover the core of the app. The example also has these, each in i
 
 
 
-## CopilotKit Intelligence: save conversations and see Product Analytics#
+## CopilotKit Intelligence: save conversations and see Product AnalyticsCopy Anchor Link
 
 [CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/quickstart) saves every conversation under the person who started it, and turns the runs into Product Analytics.
 
@@ -689,6 +733,8 @@ You can ask your coding agent to use the [CopilotKit CLI](https://docs.copilotki
 These are the runtime lines left out earlier. With a key, the runtime connects CopilotKit Intelligence. Without one, runs stay in memory:
 
 src/app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     const runtime = new CopilotRuntime({
@@ -696,7 +742,7 @@ src/app/api/copilotkit/[[...slug]]/route.ts
       ...(env.CPK_INTELLIGENCE_API_KEY
         ? {
             // Threads (AG-UI Streams) and Product Analytics.
-            intelligence: new CopilotKitIntelligence({ 
+            intelligence: new CopilotKitIntelligence({
               apiKey: env.CPK_INTELLIGENCE_API_KEY,
               ...(env.INTELLIGENCE_API_URL
                 ? { apiUrl: env.INTELLIGENCE_API_URL }
@@ -722,7 +768,7 @@ src/app/api/copilotkit/[[...slug]]/route.ts
         : { runner: new InMemoryAgentRunner() }),
     });
 
-### Threads#
+### ThreadsCopy Anchor Link
 
 Every conversation is saved as a thread under the person who started it:
 
@@ -740,7 +786,7 @@ In the CopilotKit Intelligence dashboard, open **Threads** to see every event of
 
 The name is not a login: anyone who types it sees those conversations. Before real users get the link, replace `identifyUser` with the user from your own session.
 
-### Product Analytics#
+### Product AnalyticsCopy Anchor Link
 
 [Product Analytics](https://docs.copilotkit.ai/intelligence/analytics) reads the same runs, with nothing extra to set up:
 
@@ -751,95 +797,26 @@ The name is not a login: anyone who types it sees those conversations. Before re
 
 Active users are counted by the user id your app passes, so give each person a stable id.
 
-## Deploy to Google Cloud#
+## Deploy to Google CloudCopy Anchor Link
 
-The whole app runs as one Cloud Run service: the UI, the CopilotKit runtime and the agent, built from one image. Secrets live in Secret Manager, and each conversation is saved to a Cloud Storage bucket. Run these from `examples/showcases/antigravity-repo-doctor` with the [gcloud CLI](https://cloud.google.com/sdk/docs/install), after `gcloud auth login`.
+To run the app as a private Cloud Run service, follow [Deploy to Google Cloud](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor#deploy-to-google-cloud) in the example README.
 
-Build the image:
-    
-    
-    PROJECT=your-project
-    REGION=us-central1
-    IMAGE=$REGION-docker.pkg.dev/$PROJECT/repo-doctor/app
-    gcloud config set project $PROJECT
-    
-    gcloud services enable run.googleapis.com artifactregistry.googleapis.com \
-      cloudbuild.googleapis.com secretmanager.googleapis.com
-    gcloud artifacts repositories create repo-doctor --repository-format=docker --location=$REGION
-    gcloud builds submit --tag $IMAGE
-
-Put your keys in Secret Manager. This reads them from your `.env` without printing them:
-    
-    
-    secret() { grep "^$1=" .env | cut -d= -f2- | tr -d '\n"' | gcloud secrets create "$2" --data-file=-; }
-    secret GEMINI_API_KEY gemini-api-key
-    secret CPK_INTELLIGENCE_API_KEY cpk-intelligence-api-key
-    secret GITHUB_TOKEN github-token
-
-Create a service account that can only read those secrets and the bucket, and the bucket itself:
-    
-    
-    gcloud iam service-accounts create repo-doctor --display-name="Repo Doctor"
-    SA=repo-doctor@$PROJECT.iam.gserviceaccount.com
-    # A new service account takes a few seconds to appear, so each binding retries.
-    for s in gemini-api-key cpk-intelligence-api-key github-token; do
-      for try in 1 2 3 4 5 6; do
-        gcloud secrets add-iam-policy-binding $s --member=serviceAccount:$SA \
-          --role=roles/secretmanager.secretAccessor && break
-        sleep 10
-      done
-    done
-    
-    BUCKET=$PROJECT-repo-doctor-ws
-    gcloud storage buckets create gs://$BUCKET --location=$REGION --uniform-bucket-level-access
-    gcloud storage buckets add-iam-policy-binding gs://$BUCKET \
-      --member=serviceAccount:$SA --role=roles/storage.objectUser
-
-Deploy it as a private service:
-    
-    
-    gcloud run deploy repo-doctor \
-      --image $IMAGE --region $REGION --service-account $SA \
-      --min-instances 1 --max-instances 1 \
-      --cpu 4 --memory 16Gi --no-cpu-throttling \
-      --timeout 3600 --execution-environment gen2 \
-      --set-secrets GEMINI_API_KEY=gemini-api-key:latest,CPK_INTELLIGENCE_API_KEY=cpk-intelligence-api-key:latest,GITHUB_TOKEN=github-token:latest \
-      --set-env-vars GEMINI_MODEL=gemini-3.5-flash,DEMO_USER_ID=repo-doctor-demo,WORKSPACE_BUCKET=gs://$BUCKET \
-      --no-allow-unauthenticated
-    
-    APP_URL=$(gcloud run services describe repo-doctor --region $REGION --format='value(status.url)')
-    gcloud run services update repo-doctor --region $REGION --update-env-vars APP_URL=$APP_URL
-
-Then open it on your machine through an authenticated proxy, at <http://localhost:8080>:
-    
-    
-    gcloud run services proxy repo-doctor --region $REGION --port 8080
-
-The service runs exactly one instance that never scales to zero, because a conversation's live session and any approval card it waits on are held in memory. `--no-cpu-throttling` keeps the agent working while it waits for you.
-
-After every run, the agent saves the conversation to its own folder in the bucket: the repository with its edits, the pushed fix branches, and the agent's session. If the service restarts, the next message in that conversation brings them back and the agent continues where it left off. Installed packages are not saved; the agent reinstalls them.
-
-Protect the service before going public
-
-Code from the cloned repositories runs inside the container with network access, and every message spends your Gemini credits. Keep the service private and open it through `gcloud run services proxy`, or put it behind [IAP](https://cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run). A production deployment needs real authentication and a sandbox per conversation. Limiting outbound traffic to GitHub, Gemini and the package registries is not set up here; [the architecture notes](https://github.com/CopilotKit/CopilotKit/blob/main/examples/showcases/antigravity-repo-doctor/docs/architecture.md#locking-down-network-access) describe how.
-
-![The repo-doctor service in the Google Cloud console's Cloud Run page, region us-central1, with the Observability tab showing request count, request latencies and container instance charts.](https://docs.copilotkit.ai/images/cookbook/antigravity-cloud-run.webp)
-
-For logs, updates after a code change, and the public link option, see the [README](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor#deploy-to-google-cloud).
-
-## Where to go next#
+## Where to go nextCopy Anchor Link
 
   * **Add a tool.** Write another function in `tools.py` and a matching `useRenderTool` component. The AG-UI wiring stays the same.
   * **Push to your own fork.** The example keeps pushes local on purpose, so pushing to a real repository needs a small code change.
   * **Use your own repositories.** Swap the start-screen cards in `src/lib/example-repos.ts`.
   * **Read more.** [Human-in-the-loop](https://docs.copilotkit.ai/human-in-the-loop) covers approvals and interrupts, and [A2UI](https://docs.copilotkit.ai/generative-ui/a2ui) covers agent-described UI.
+  * **Use a ready-made app.** [OpenBot](https://github.com/CopilotKit/OpenBot/tree/main/agent-antigravity) ships an Antigravity Bot on the same adapter.
 
 
 
-## Get the code#
+## Get the codeCopy Anchor Link
 
 The finished example is in the CopilotKit repo at [`examples/showcases/antigravity-repo-doctor`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/antigravity-repo-doctor). It includes the Python agent, the Next.js app, a Dockerfile for Cloud Run, and an end-to-end test with a scripted model.
 
-### On this page
+How is this guide?
 
-What you'll buildBefore you startQuick startBuild it step by stepCreate the web appCreate the agentConnect the runtimeGive the agent its CI toolsProve the fixApprove or deny each risky stepShow the fix as a diffDraw the test results with A2UIBuild the side panelTry it on genai-processorsLook under the hood with the CopilotKit InspectorWhat the full example addsCopilotKit Intelligence: save conversations and see Product AnalyticsThreadsProduct AnalyticsDeploy to Google CloudWhere to go nextGet the code
+GoodBad
+
+[Previous PageManufact](https://docs.copilotkit.ai/cookbook/manufact)

@@ -2,44 +2,24 @@
 url: https://docs.copilotkit.ai/cookbook/arcade/
 title: Arcade
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:55:58.757295+00:00
+fetched_at: 2026-12-24T10:03:38.276594+00:00
 ---
 
 # Arcade
 
 > Source: https://docs.copilotkit.ai/cookbook/arcade/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Overview](https://docs.copilotkit.ai/cookbook)[![](https://docs.copilotkit.ai/logos/daytona.png)Daytona](https://docs.copilotkit.ai/cookbook/daytona)[![](https://docs.copilotkit.ai/logos/claude.svg)Claude Managed Agents](https://docs.copilotkit.ai/cookbook/claude-managed-agents)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Oracle Agent Memory](https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory)[![](https://docs.copilotkit.ai/logos/arcade.png)Arcade](https://docs.copilotkit.ai/cookbook/arcade)[![](https://docs.copilotkit.ai/logos/google-adk.png)Angular + Google ADK](https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app)[![](https://docs.copilotkit.ai/logos/openbox.png)OpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)[![](https://docs.copilotkit.ai/logos/typesafe.svg)Jev: fast generative UI](https://docs.copilotkit.ai/cookbook/jev-generative-ui)[![](https://docs.copilotkit.ai/logos/manufact.svg)Manufact](https://docs.copilotkit.ai/cookbook/manufact)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-![](https://docs.copilotkit.ai/logos/arcade.png)Arcade
-
 # Arcade
 
 Give CopilotKit's Built-in Agent OAuth-backed tools (Gmail, Google News) through Arcade, and render the authorization step as generative UI in the chat.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 [Arcade](https://www.arcade.dev) is an MCP runtime for production agents: it brokers per-user OAuth, vaults and refreshes tokens, and runs a large catalog of agent-optimized tools, all without the credentials ever reaching the LLM. This recipe gives CopilotKit's [Built-in Agent](https://docs.copilotkit.ai/) a set of Arcade-backed tools (send Gmail, read the inbox, search Google News) and renders Arcade's one-time **authorization** step as a generative-UI **Connect** card right in the chat. Approve it once, and the agent completes the action.
 
 This guide assumes you already have a running Built-in Agent app. If you don't, follow the [Quickstart](https://docs.copilotkit.ai/quickstart) first. It takes a few minutes.
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
   * A running Built-in Agent app (see the [Quickstart](https://docs.copilotkit.ai/quickstart)).
   * An Arcade account and API key. Create one in the [Arcade dashboard](https://api.arcade.dev/dashboard).
@@ -50,6 +30,8 @@ This guide assumes you already have a running Built-in Agent app. If you don't, 
 Add them to your `.env`:
 
 .env
+
+Copy Text
     
     
     ARCADE_API_KEY=arc_your_key
@@ -58,20 +40,32 @@ Add them to your `.env`:
 
 `ARCADE_USER_ID` is the stable id Arcade scopes every authorization and tool call to. In production you derive it per request from your authenticated session, which is what makes the agent safe for multiple users. For local testing, use the email you signed up to Arcade with.
 
-## Install the Arcade SDK#
+## Install the Arcade SDKCopy Anchor Link
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+Copy Text
     
     
     npm install @arcadeai/arcadejs
 
-## Add an authorize-then-execute helper#
+## Add an authorize-then-execute helperCopy Anchor Link
 
-This is the heart of the integration. `runArcadeTool` authorizes the user for a tool and, **only if** the user hasn't connected yet, hands the auth URL back to the chat instead of blocking. Otherwise it executes the tool and returns its structured output.
+This is the heart of the integration. `runArcadeTool` checks if the user has connected the tool's provider. If not, it returns the auth URL to the chat and does not wait. If the user has connected, it runs the tool and returns its structured output.
 
 Failures come back as data, not exceptions
 
 Arcade reports a tool's _runtime_ failures as data (`success === false` / `output.error`), not as a thrown exception. If you only read `output.value`, a failed send renders a green "success" card, so the helper checks for errors explicitly and returns an `{ error }` shape the UI can show.
 
 lib/arcade.ts
+
+Copy Text
     
     
     import Arcade from "@arcadeai/arcadejs";
@@ -146,11 +140,18 @@ lib/arcade.ts
       }
     }
 
-## Define the Arcade tools and mount the agent#
+## Define the Arcade tools and mount the agentCopy Anchor Link
 
-Each CopilotKit tool is a thin `defineTool` wrapper that calls `runArcadeTool` with an [Arcade tool name](https://www.arcade.dev/tools). `searchNews` needs no auth; Gmail does. Keep tool descriptions about _what the tool does_. The agent learns the Connect-then-retry protocol from the system prompt and the tool's result, not from prose in the description it can misread. Match each tool's parameter names to the Arcade tool's own schema, or unknown params are silently dropped.
+Each CopilotKit tool is a thin `defineTool` wrapper that calls `runArcadeTool` with an [Arcade tool name](https://www.arcade.dev/tools). `searchNews` needs no auth. Gmail does. Follow two rules for each tool definition:
+
+  * Describe only what the tool does. The system prompt and the tool result teach the agent the Connect-then-retry flow.
+  * Use the parameter names from the Arcade tool's own schema. Arcade silently drops parameters that it does not know.
+
+
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import {
@@ -209,7 +210,7 @@ app/api/copilotkit/[[...slug]]/route.ts
     
     function buildAgent(userId: string) {
       return new BuiltInAgent({
-        model: process.env.OPENAI_MODEL || "openai/gpt-4o",
+        model: process.env.OPENAI_MODEL || "openai/gpt-6-luna",
         apiKey: process.env.OPENAI_API_KEY,
         prompt: SYSTEM_PROMPT,
         tools: buildTools(userId),
@@ -258,18 +259,21 @@ app/api/copilotkit/[[...slug]]/route.ts
 
 Single-route transport
 
-This recipe pins `useSingleEndpoint` on the provider, so the client POSTs every call as a `{ method, params, body }` envelope to the base path. Mount a single-route handler to match (`createCopilotRuntimeHandler({ mode: "single-route" })`), and `createCopilotRuntimeHandler` is the preferred primitive, so avoid the deprecated `createCopilotEndpointSingleRoute` / hono adapters. Omitting the prop would let the client detect the mode instead.
+This recipe sets `useSingleEndpoint` on the provider (shown below), so the client POSTs every call as a `{ method, params, body }` envelope to the base path. The handler above uses `mode: "single-route"` to match. If you omit the prop, the client detects the transport itself.
 
-## Render the authorization step as generative UI#
+## Render the authorization step as generative UICopy Anchor Link
 
 On the client, `useRenderTool` subscribes to each tool call. When the result is `authorizationRequired`, render a **Connect** card with the `authUrl`; otherwise render the result. This is the generative-UI moment: the OAuth handshake becomes a card in the chat.
 
 app/page.tsx
+
+Copy Text
     
     
     "use client";
     import { CopilotChat, useRenderTool } from "@copilotkit/react-core/v2";
     import { z } from "zod";
+    import { AuthorizationCard } from "@/components/authorization-card";
     
     // useRenderTool usually hands `result` back as a JSON string, but tolerate an
     // already-parsed object or an empty/missing value so a partial result never throws.
@@ -289,12 +293,12 @@ app/page.tsx
         name: "sendEmail",
         parameters: z.object({ recipient: z.string(), subject: z.string(), body: z.string() }),
         render: ({ status, parameters, result }) => {
-          if (status !== "complete") return <LoadingCard label="Sending email…" />;
+          if (status !== "complete") return <p>Sending email…</p>;
           const r = parse<any>(result);
-          if (r?.error) return <ErrorCard message={r.error} />;
+          if (r?.error) return <p role="alert">{r.error}</p>;
           if (r?.authorizationRequired)
             return <AuthorizationCard provider={r.provider} authUrl={r.authUrl} />;
-          return <EmailSentCard recipient={parameters.recipient} subject={parameters.subject} />;
+          return <p>Sent to {parameters.recipient}: {parameters.subject}</p>;
         },
       });
     
@@ -304,6 +308,8 @@ app/page.tsx
 The `AuthorizationCard` is just a normal component with a link styled as a button:
 
 components/authorization-card.tsx
+
+Copy Text
     
     
     // Tool output flows into an href, so only ever link to a real http(s) URL,
@@ -317,7 +323,7 @@ components/authorization-card.tsx
       }
     }
     
-    function AuthorizationCard({ provider, authUrl }: { provider: string; authUrl: string }) {
+    export function AuthorizationCard({ provider, authUrl }: { provider: string; authUrl: string }) {
       const href = safeHttpUrl(authUrl);
       return (
         <div className="rounded-2xl border border-violet-200 bg-violet-50 p-4">
@@ -340,28 +346,61 @@ components/authorization-card.tsx
       );
     }
 
-Wrap your app in the v2 `<CopilotKit>` provider (`runtimeUrl="/api/copilotkit"` plus `useSingleEndpoint` to match the single-route handler) and import `@copilotkit/react-core/v2/styles.css`, exactly as in the Built-in Agent quickstart.
+Set `useSingleEndpoint` on the `CopilotKitProvider` from the Built-in Agent quickstart, so the client matches the single-route handler:
 
-## Try it#
+app/providers.tsx
+
+Copy Text
+    
+    
+    "use client";
+    
+    import { CopilotKitProvider } from "@copilotkit/react-core/v2";
+    
+    export function Providers({ children }: { children: React.ReactNode }) {
+      return (
+        <CopilotKitProvider runtimeUrl="/api/copilotkit" useSingleEndpoint>
+          {children}
+        </CopilotKitProvider>
+      );
+    }
+
+Keep the `@copilotkit/react-core/v2/styles.css` import in `app/layout.tsx`, as in the quickstart.
+
+## Try itCopy Anchor Link
 
 Start your app and ask the agent to do something that needs a connection:
-    
-    
-    Send an email to me@example.com with the subject "Hello from my agent" and a friendly one-liner.
 
-The first time, the agent calls `sendEmail`, Arcade reports authorization is required, and the chat shows a **Connect Gmail** card. Click it, approve in the new tab, come back, and say:
+Copy Text
+    
+    
+    Send an email to me@example.com with the subject "Hello from my agent" and a
+    friendly one-liner.
+
+The first time, the agent calls `sendEmail`, Arcade reports authorization is required, and the chat shows a **Connect Gmail** card.
+
+  1. Click **Connect Gmail**.
+  2. Approve access in the new tab.
+  3. Go back to the chat.
+  4. Send this message:
+
+
+
+Copy Text
     
     
     Done, go ahead.
 
 The agent re-calls `sendEmail`; this time Arcade returns `completed` and the email sends. Now chain a no-auth tool into an authed one:
+
+Copy Text
     
     
     Find the latest news on open-source AI agents and email me a 3-bullet summary.
 
 `searchNews` runs instantly (no auth); `sendEmail` reuses the Gmail connection you already granted.
 
-## How it works#
+## How it worksCopy Anchor Link
 
   * **Authorization is evaluated at runtime, per user.** `tools.authorize` returns `completed` only when this `user_id` already holds the required scopes. That's why the same code works for one user locally and thousands in production. Pass each user's id.
   * **The model never sees a token.** Credentials are vaulted by Arcade; `execute` runs the tool server-side and returns only the structured result to the agent.
@@ -380,9 +419,9 @@ The runtime can read and send email on your keys, so treat `/api/copilotkit` lik
 
 
 
-## Going further#
+## Going furtherCopy Anchor Link
 
-Arcade is a _runtime_ , not a single connector. The three tools here are the on-ramp. Scale up roughly in this order:
+To add more Arcade tools to this agent:
 
   * **From 3 tools to thousands.** Instead of hand-writing a `defineTool` per tool, pull formatted tool definitions from Arcade and generate the wrappers, the bridge from a demo to a real toolset (GitHub, Slack, Notion, Google Calendar, Jira, and more). Browse the [tool catalog](https://www.arcade.dev/tools).
   * **MCP gateways.** Expose exactly the tools an agent should have behind a single OAuth-protected [MCP gateway](https://docs.arcade.dev), the same authorize-then-execute model, managed centrally, with per-user scoping built in. This is the production shape.
@@ -392,6 +431,8 @@ Arcade is a _runtime_ , not a single connector. The three tools here are the on-
 
 See the [Arcade docs](https://docs.arcade.dev) for the full tool reference and auth model.
 
-### On this page
+How is this guide?
 
-PrerequisitesInstall the Arcade SDKAdd an authorize-then-execute helperDefine the Arcade tools and mount the agentRender the authorization step as generative UITry itHow it worksGoing further
+GoodBad
+
+[Previous PageOracle Agent Memory](https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory)[Next PageAngular + Google ADK](https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app)

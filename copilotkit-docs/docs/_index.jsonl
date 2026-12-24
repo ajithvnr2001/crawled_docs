@@ -50,7 +50,7 @@
 {"url": "https://docs.copilotkit.ai/ag2/custom-look-and-feel/reasoning-messages/", "file": "ag2/custom-look-and-feel/reasoning-messages.md", "title": "Reasoning Messages", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/deploy/agentcore/", "file": "ag2/deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/deepagents/", "file": "ag2/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ag2/custom-look-and-feel/slots/", "file": "ag2/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ag2/custom-look-and-feel/slots/", "file": "ag2/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/deploy/aws-lambda/", "file": "ag2/deploy/aws-lambda.md", "title": "AWS Lambda", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/deploy/langsmith/", "file": "ag2/deploy/langsmith.md", "title": "LangSmith Platform", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/examples/", "file": "ag2/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
@@ -222,7 +222,7 @@
 {"url": "https://docs.copilotkit.ai/agno/custom-look-and-feel/reasoning-messages/", "file": "agno/custom-look-and-feel/reasoning-messages.md", "title": "Reasoning Messages", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/custom-look-and-feel/headless-ui/", "file": "agno/custom-look-and-feel/headless-ui.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/deepagents/", "file": "agno/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/agno/custom-look-and-feel/slots/", "file": "agno/custom-look-and-feel/slots.md", "title": "Slots", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/agno/custom-look-and-feel/slots/", "file": "agno/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/examples/", "file": "agno/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/faq/", "file": "agno/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/deploy/agentcore/", "file": "agno/deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
@@ -3137,7 +3137,7 @@
 {"url": "https://docs.copilotkit.ai/shared-state/", "file": "shared-state.md", "title": "Shared State", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/shared-state/rendering-in-app/", "file": "shared-state/rendering-in-app.md", "title": "Render agent state in your app", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/server-tools/", "file": "server-tools.md", "title": "Server Tools", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/", "file": "slack.md", "title": "Slack: Channels", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/", "file": "slack.md", "title": "Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ag2/", "file": "slack/ag2.md", "title": "Slack: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ag2/commands-and-reactions/", "file": "slack/ag2/commands-and-reactions.md", "title": "Slack + AG2: Commands and reactions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ag2/deploy-and-operate/", "file": "slack/ag2/deploy-and-operate.md", "title": "Slack + AG2: Deploy and operate", "method": "scrapling+scrapegraph"}
@@ -3193,7 +3193,7 @@
 {"url": "https://docs.copilotkit.ai/slack/claude-sdk-typescript/tools/", "file": "slack/claude-sdk-typescript/tools.md", "title": "Slack + Claude Agent SDK (TypeScript): Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/crewai-crews/", "file": "slack/crewai-crews.md", "title": "Slack: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/crewai-crews/deploy-and-operate/", "file": "slack/crewai-crews/deploy-and-operate.md", "title": "Slack + CrewAI Flows: Deploy and operate", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/commands-and-reactions/", "file": "slack/commands-and-reactions.md", "title": "Slack: Commands and reactions", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/commands-and-reactions/", "file": "slack/commands-and-reactions.md", "title": "Commands and reactions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/crewai-crews/commands-and-reactions/", "file": "slack/crewai-crews/commands-and-reactions.md", "title": "Slack + CrewAI Flows: Commands and reactions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/connect/", "file": "slack/connect.md", "title": "Connect and run your agent in Slack", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/crewai-crews/connect/", "file": "slack/crewai-crews/connect.md", "title": "Connect and run your agent in Slack", "method": "scrapling+scrapegraph"}
@@ -3215,8 +3215,8 @@
 {"url": "https://docs.copilotkit.ai/slack/deepagents/interactive/", "file": "slack/deepagents/interactive.md", "title": "Slack + Deep Agents: Interactive messages and approvals", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/deepagents/history-and-transcripts/", "file": "slack/deepagents/history-and-transcripts.md", "title": "Slack + Deep Agents: History and transcripts", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/deepagents/identity-and-memory/", "file": "slack/deepagents/identity-and-memory.md", "title": "Slack + Deep Agents: Identity and Memory", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/files-and-multimodality/", "file": "slack/files-and-multimodality.md", "title": "Slack: Files and multimodal input", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/deploy-and-operate/", "file": "slack/deploy-and-operate.md", "title": "Slack: Deploy and operate", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/files-and-multimodality/", "file": "slack/files-and-multimodality.md", "title": "Files and multimodal input", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/deploy-and-operate/", "file": "slack/deploy-and-operate.md", "title": "Deploy and operate", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/deepagents/persistence-and-scaling/", "file": "slack/deepagents/persistence-and-scaling.md", "title": "Slack + Deep Agents: Persistence and scaling", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/deepagents/threads-and-state/", "file": "slack/deepagents/threads-and-state.md", "title": "Slack + Deep Agents: Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/deepagents/rich-messages/", "file": "slack/deepagents/rich-messages.md", "title": "Slack + Deep Agents: Rich messages and components", "method": "scrapling+scrapegraph"}
@@ -3232,12 +3232,12 @@
 {"url": "https://docs.copilotkit.ai/slack/google-adk/identity-and-memory/", "file": "slack/google-adk/identity-and-memory.md", "title": "Slack + Google ADK: Identity and Memory", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/google-adk/persistence-and-scaling/", "file": "slack/google-adk/persistence-and-scaling.md", "title": "Slack + Google ADK: Persistence and scaling", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/google-adk/interactive/", "file": "slack/google-adk/interactive.md", "title": "Slack + Google ADK: Interactive messages and approvals", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/intelligence/", "file": "slack/intelligence.md", "title": "Slack: Configure the Channel in Intelligence", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/identity-and-memory/", "file": "slack/identity-and-memory.md", "title": "Slack: Identity and Memory", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/history-and-transcripts/", "file": "slack/history-and-transcripts.md", "title": "Slack: History and transcripts", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/intelligence/", "file": "slack/intelligence.md", "title": "Configure the Channel in Intelligence", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/identity-and-memory/", "file": "slack/identity-and-memory.md", "title": "Identity and Memory", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/history-and-transcripts/", "file": "slack/history-and-transcripts.md", "title": "History and transcripts", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/google-adk/threads-and-state/", "file": "slack/google-adk/threads-and-state.md", "title": "Slack + Google ADK: Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/google-adk/tools/", "file": "slack/google-adk/tools.md", "title": "Slack + Google ADK: Tools and context", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/interactive/", "file": "slack/interactive.md", "title": "Slack: Interactive messages and approvals", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/interactive/", "file": "slack/interactive.md", "title": "Interactive messages and approvals", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/langgraph-fastapi/", "file": "slack/langgraph-fastapi.md", "title": "Slack: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/langgraph-fastapi/files-and-multimodality/", "file": "slack/langgraph-fastapi/files-and-multimodality.md", "title": "Slack + LangGraph (FastAPI): Files and multimodal input", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/langgraph-fastapi/commands-and-reactions/", "file": "slack/langgraph-fastapi/commands-and-reactions.md", "title": "Slack + LangGraph (FastAPI): Commands and reactions", "method": "scrapling+scrapegraph"}
@@ -3343,7 +3343,7 @@
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/", "file": "slack/pydantic-ai.md", "title": "Slack: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/commands-and-reactions/", "file": "slack/pydantic-ai/commands-and-reactions.md", "title": "Slack + PydanticAI: Commands and reactions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ms-agent-python/threads-and-state/", "file": "slack/ms-agent-python/threads-and-state.md", "title": "Slack + MS Agent Framework (Python): Threads and state", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/persistence-and-scaling/", "file": "slack/persistence-and-scaling.md", "title": "Slack: Persistence and scaling", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/persistence-and-scaling/", "file": "slack/persistence-and-scaling.md", "title": "Persistence and scaling", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ms-agent-python/tools/", "file": "slack/ms-agent-python/tools.md", "title": "Slack + MS Agent Framework (Python): Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/connect/", "file": "slack/pydantic-ai/connect.md", "title": "Connect and run your agent in Slack", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/deploy-and-operate/", "file": "slack/pydantic-ai/deploy-and-operate.md", "title": "Slack + PydanticAI: Deploy and operate", "method": "scrapling+scrapegraph"}
@@ -3355,7 +3355,7 @@
 {"url": "https://docs.copilotkit.ai/slack/strands-typescript/", "file": "slack/strands-typescript.md", "title": "Slack: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/rich-messages/", "file": "slack/pydantic-ai/rich-messages.md", "title": "Slack + PydanticAI: Rich messages and components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/persistence-and-scaling/", "file": "slack/pydantic-ai/persistence-and-scaling.md", "title": "Slack + PydanticAI: Persistence and scaling", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/rich-messages/", "file": "slack/rich-messages.md", "title": "Slack: Rich messages and components", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/rich-messages/", "file": "slack/rich-messages.md", "title": "Rich messages and components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/threads-and-state/", "file": "slack/pydantic-ai/threads-and-state.md", "title": "Slack + PydanticAI: Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/tools/", "file": "slack/pydantic-ai/tools.md", "title": "Slack + PydanticAI: Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/strands-typescript/files-and-multimodality/", "file": "slack/strands-typescript/files-and-multimodality.md", "title": "Slack + AWS Strands (TypeScript): Files and multimodal input", "method": "scrapling+scrapegraph"}
@@ -3382,10 +3382,10 @@
 {"url": "https://docs.copilotkit.ai/slack/strands/rich-messages/", "file": "slack/strands/rich-messages.md", "title": "Slack + AWS Strands (Python): Rich messages and components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/strands/persistence-and-scaling/", "file": "slack/strands/persistence-and-scaling.md", "title": "Slack + AWS Strands (Python): Persistence and scaling", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/strands-typescript/", "file": "strands-typescript.md", "title": "AWS Strands", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/threads-and-state/", "file": "slack/threads-and-state.md", "title": "Slack: Threads and state", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/threads-and-state/", "file": "slack/threads-and-state.md", "title": "Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/strands/threads-and-state/", "file": "slack/strands/threads-and-state.md", "title": "Slack + AWS Strands (Python): Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/strands-typescript/ag-ui/", "file": "strands-typescript/ag-ui.md", "title": "AG-UI", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/tools/", "file": "slack/tools.md", "title": "Slack: Tools and context", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/tools/", "file": "slack/tools.md", "title": "Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/strands/tools/", "file": "slack/strands/tools.md", "title": "Slack + AWS Strands (Python): Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/strands-typescript/agent-spec/", "file": "strands-typescript/agent-spec.md", "title": "Open Agent Spec", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/strands-typescript/agent-spec/langgraph/", "file": "strands-typescript/agent-spec/langgraph.md", "title": "Agent Spec LangGraph Integration with AG-UI", "method": "scrapling+scrapegraph"}
@@ -3705,7 +3705,7 @@
 {"url": "https://docs.copilotkit.ai/strands/whats-new/generative-ui-spec-support/", "file": "strands/whats-new/generative-ui-spec-support.md", "title": "Generative UI Spec Support", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/strands/whats-new/mcp-apps-support/", "file": "strands/whats-new/mcp-apps-support.md", "title": "Full MCP Apps Support", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/strands/whats-new/v1-50/", "file": "strands/whats-new/v1-50.md", "title": "CopilotKit v1.50", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/", "file": "teams.md", "title": "Microsoft Teams: Channels", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/", "file": "teams.md", "title": "Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/ag2/", "file": "teams/ag2.md", "title": "Microsoft Teams: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/ag2/commands-and-reactions/", "file": "teams/ag2/commands-and-reactions.md", "title": "Microsoft Teams + AG2: Commands and reactions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/ag2/connect/", "file": "teams/ag2/connect.md", "title": "Connect and run your agent in Microsoft Teams", "method": "scrapling+scrapegraph"}
@@ -3754,7 +3754,7 @@
 {"url": "https://docs.copilotkit.ai/teams/claude-sdk-typescript/identity-and-memory/", "file": "teams/claude-sdk-typescript/identity-and-memory.md", "title": "Microsoft Teams + Claude Agent SDK (TypeScript): Identity and Memory", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/claude-sdk-typescript/connect/", "file": "teams/claude-sdk-typescript/connect.md", "title": "Connect and run your agent in Microsoft Teams", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/claude-sdk-typescript/persistence-and-scaling/", "file": "teams/claude-sdk-typescript/persistence-and-scaling.md", "title": "Microsoft Teams + Claude Agent SDK (TypeScript): Persistence and scaling", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/commands-and-reactions/", "file": "teams/commands-and-reactions.md", "title": "Microsoft Teams: Commands and reactions", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/commands-and-reactions/", "file": "teams/commands-and-reactions.md", "title": "Commands and reactions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/claude-sdk-typescript/threads-and-state/", "file": "teams/claude-sdk-typescript/threads-and-state.md", "title": "Microsoft Teams + Claude Agent SDK (TypeScript): Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/claude-sdk-typescript/rich-messages/", "file": "teams/claude-sdk-typescript/rich-messages.md", "title": "Microsoft Teams + Claude Agent SDK (TypeScript): Rich messages and components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/claude-sdk-typescript/interactive/", "file": "teams/claude-sdk-typescript/interactive.md", "title": "Microsoft Teams + Claude Agent SDK (TypeScript): Interactive messages and approvals", "method": "scrapling+scrapegraph"}
@@ -3784,11 +3784,11 @@
 {"url": "https://docs.copilotkit.ai/teams/deepagents/identity-and-memory/", "file": "teams/deepagents/identity-and-memory.md", "title": "Microsoft Teams + Langchain DeepAgents: Identity and Memory", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/deepagents/interactive/", "file": "teams/deepagents/interactive.md", "title": "Microsoft Teams + Langchain DeepAgents: Interactive messages and approvals", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/google-adk/", "file": "teams/google-adk.md", "title": "Microsoft Teams: Channels", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/deploy-and-operate/", "file": "teams/deploy-and-operate.md", "title": "Microsoft Teams: Deploy and operate", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/deploy-and-operate/", "file": "teams/deploy-and-operate.md", "title": "Deploy and operate", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/deepagents/tools/", "file": "teams/deepagents/tools.md", "title": "Microsoft Teams + Langchain DeepAgents: Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/deepagents/rich-messages/", "file": "teams/deepagents/rich-messages.md", "title": "Microsoft Teams + Langchain DeepAgents: Rich messages and components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/deepagents/threads-and-state/", "file": "teams/deepagents/threads-and-state.md", "title": "Microsoft Teams + Langchain DeepAgents: Threads and state", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/files-and-multimodality/", "file": "teams/files-and-multimodality.md", "title": "Microsoft Teams: Files and multimodal input", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/files-and-multimodality/", "file": "teams/files-and-multimodality.md", "title": "Files and multimodal input", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/google-adk/files-and-multimodality/", "file": "teams/google-adk/files-and-multimodality.md", "title": "Microsoft Teams + Google ADK: Files and multimodal input", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/google-adk/deploy-and-operate/", "file": "teams/google-adk/deploy-and-operate.md", "title": "Microsoft Teams + Google ADK: Deploy and operate", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/google-adk/commands-and-reactions/", "file": "teams/google-adk/commands-and-reactions.md", "title": "Microsoft Teams + Google ADK: Commands and reactions", "method": "scrapling+scrapegraph"}
@@ -3802,11 +3802,11 @@
 {"url": "https://docs.copilotkit.ai/teams/google-adk/tools/", "file": "teams/google-adk/tools.md", "title": "Microsoft Teams + Google ADK: Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/google-adk/rich-messages/", "file": "teams/google-adk/rich-messages.md", "title": "Microsoft Teams + Google ADK: Rich messages and components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/langgraph-fastapi/", "file": "teams/langgraph-fastapi.md", "title": "Microsoft Teams: Channels", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/history-and-transcripts/", "file": "teams/history-and-transcripts.md", "title": "Microsoft Teams: History and transcripts", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/history-and-transcripts/", "file": "teams/history-and-transcripts.md", "title": "History and transcripts", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/langgraph-fastapi/commands-and-reactions/", "file": "teams/langgraph-fastapi/commands-and-reactions.md", "title": "Microsoft Teams + LangGraph (FastAPI): Commands and reactions", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/intelligence/", "file": "teams/intelligence.md", "title": "Microsoft Teams: Configure the Channel in Intelligence", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/interactive/", "file": "teams/interactive.md", "title": "Microsoft Teams: Interactive messages and approvals", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/identity-and-memory/", "file": "teams/identity-and-memory.md", "title": "Microsoft Teams: Identity and Memory", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/intelligence/", "file": "teams/intelligence.md", "title": "Configure the Channel in Intelligence", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/interactive/", "file": "teams/interactive.md", "title": "Interactive messages and approvals", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/identity-and-memory/", "file": "teams/identity-and-memory.md", "title": "Identity and Memory", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/langgraph-fastapi/files-and-multimodality/", "file": "teams/langgraph-fastapi/files-and-multimodality.md", "title": "Microsoft Teams + LangGraph (FastAPI): Files and multimodal input", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/langgraph-fastapi/deploy-and-operate/", "file": "teams/langgraph-fastapi/deploy-and-operate.md", "title": "Microsoft Teams + LangGraph (FastAPI): Deploy and operate", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/langgraph-fastapi/history-and-transcripts/", "file": "teams/langgraph-fastapi/history-and-transcripts.md", "title": "Microsoft Teams + LangGraph (FastAPI): History and transcripts", "method": "scrapling+scrapegraph"}
@@ -3912,7 +3912,7 @@
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/files-and-multimodality/", "file": "teams/pydantic-ai/files-and-multimodality.md", "title": "Microsoft Teams + PydanticAI: Files and multimodal input", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/commands-and-reactions/", "file": "teams/pydantic-ai/commands-and-reactions.md", "title": "Microsoft Teams + PydanticAI: Commands and reactions", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/connect/", "file": "teams/pydantic-ai/connect.md", "title": "Connect and run your agent in Microsoft Teams", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/persistence-and-scaling/", "file": "teams/persistence-and-scaling.md", "title": "Microsoft Teams: Persistence and scaling", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/persistence-and-scaling/", "file": "teams/persistence-and-scaling.md", "title": "Persistence and scaling", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/deploy-and-operate/", "file": "teams/pydantic-ai/deploy-and-operate.md", "title": "Microsoft Teams + PydanticAI: Deploy and operate", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/", "file": "teams/pydantic-ai.md", "title": "Microsoft Teams: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/identity-and-memory/", "file": "teams/pydantic-ai/identity-and-memory.md", "title": "Microsoft Teams + PydanticAI: Identity and Memory", "method": "scrapling+scrapegraph"}
@@ -3923,7 +3923,7 @@
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/intelligence/", "file": "teams/pydantic-ai/intelligence.md", "title": "Microsoft Teams + PydanticAI: Configure the Channel in Intelligence", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/strands-typescript/", "file": "teams/strands-typescript.md", "title": "Microsoft Teams: Channels", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/strands-typescript/commands-and-reactions/", "file": "teams/strands-typescript/commands-and-reactions.md", "title": "Microsoft Teams + AWS Strands (TypeScript): Commands and reactions", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/rich-messages/", "file": "teams/rich-messages.md", "title": "Microsoft Teams: Rich messages and components", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/rich-messages/", "file": "teams/rich-messages.md", "title": "Rich messages and components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/threads-and-state/", "file": "teams/pydantic-ai/threads-and-state.md", "title": "Microsoft Teams + PydanticAI: Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/tools/", "file": "teams/pydantic-ai/tools.md", "title": "Microsoft Teams + PydanticAI: Tools and context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/strands-typescript/connect/", "file": "teams/strands-typescript/connect.md", "title": "Connect and run your agent in Microsoft Teams", "method": "scrapling+scrapegraph"}
@@ -3953,8 +3953,8 @@
 {"url": "https://docs.copilotkit.ai/telemetry/", "file": "telemetry.md", "title": "Open-source Telemetry", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/threads-import/", "file": "threads-import.md", "title": "Add AG-UI Streams to Existing Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/threads/", "file": "threads.md", "title": "AG-UI Streams", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/tools/", "file": "teams/tools.md", "title": "Microsoft Teams: Tools and context", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/threads-and-state/", "file": "teams/threads-and-state.md", "title": "Microsoft Teams: Threads and state", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/tools/", "file": "teams/tools.md", "title": "Tools and context", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/threads-and-state/", "file": "teams/threads-and-state.md", "title": "Threads and state", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/threads-lifecycle/", "file": "threads-lifecycle.md", "title": "Thread & History Lifecycle", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/troubleshooting/error-debugging/", "file": "troubleshooting/error-debugging.md", "title": "Error Debugging & Observability", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/troubleshooting/debug-mode/", "file": "troubleshooting/debug-mode.md", "title": "Debug Mode", "method": "scrapling+scrapegraph"}
@@ -4820,11 +4820,11 @@
 {"url": "https://docs.copilotkit.ai/slack/ms-agent-harness-dotnet/render-and-carousel/", "file": "slack/ms-agent-harness-dotnet/render-and-carousel.md", "title": "Slack + MS Agent Harness (.NET): Render and carousel", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ms-agent-dotnet/render-and-carousel/", "file": "slack/ms-agent-dotnet/render-and-carousel.md", "title": "Slack + MS Agent Framework (.NET): Render and carousel", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ms-agent-dotnet/posting-jsx-as-images/", "file": "slack/ms-agent-dotnet/posting-jsx-as-images.md", "title": "Slack + MS Agent Framework (.NET): Posting JSX as images", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/posting-jsx-as-images/", "file": "slack/posting-jsx-as-images.md", "title": "Slack: Posting JSX as images", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/posting-jsx-as-images/", "file": "slack/posting-jsx-as-images.md", "title": "Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ms-agent-harness-dotnet/posting-jsx-as-images/", "file": "slack/ms-agent-harness-dotnet/posting-jsx-as-images.md", "title": "Slack + MS Agent Harness (.NET): Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/ms-agent-python/posting-jsx-as-images/", "file": "slack/ms-agent-python/posting-jsx-as-images.md", "title": "Slack + MS Agent Framework (Python): Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/render-and-carousel/", "file": "slack/pydantic-ai/render-and-carousel.md", "title": "Slack + PydanticAI: Render and carousel", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/slack/render-and-carousel/", "file": "slack/render-and-carousel.md", "title": "Slack: Render and carousel", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/slack/render-and-carousel/", "file": "slack/render-and-carousel.md", "title": "Render and carousel", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/pydantic-ai/posting-jsx-as-images/", "file": "slack/pydantic-ai/posting-jsx-as-images.md", "title": "Slack + PydanticAI: Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/strands-typescript/render-and-carousel/", "file": "slack/strands-typescript/render-and-carousel.md", "title": "Slack + AWS Strands (TypeScript): Render and carousel", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/slack/strands/render-and-carousel/", "file": "slack/strands/render-and-carousel.md", "title": "Slack + AWS Strands (Python): Render and carousel", "method": "scrapling+scrapegraph"}
@@ -4887,10 +4887,10 @@
 {"url": "https://docs.copilotkit.ai/teams/ms-agent-harness-dotnet/render-and-carousel/", "file": "teams/ms-agent-harness-dotnet/render-and-carousel.md", "title": "Microsoft Teams + MS Agent Harness (.NET): Render and carousel", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/ms-agent-harness-dotnet/posting-jsx-as-images/", "file": "teams/ms-agent-harness-dotnet/posting-jsx-as-images.md", "title": "Microsoft Teams + MS Agent Harness (.NET): Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/ms-agent-python/render-and-carousel/", "file": "teams/ms-agent-python/render-and-carousel.md", "title": "Microsoft Teams + MS Agent Framework (Python): Render and carousel", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/render-and-carousel/", "file": "teams/render-and-carousel.md", "title": "Microsoft Teams: Render and carousel", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/render-and-carousel/", "file": "teams/render-and-carousel.md", "title": "Render and carousel", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/render-and-carousel/", "file": "teams/pydantic-ai/render-and-carousel.md", "title": "Microsoft Teams + PydanticAI: Render and carousel", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/pydantic-ai/posting-jsx-as-images/", "file": "teams/pydantic-ai/posting-jsx-as-images.md", "title": "Microsoft Teams + PydanticAI: Posting JSX as images", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/teams/posting-jsx-as-images/", "file": "teams/posting-jsx-as-images.md", "title": "Microsoft Teams: Posting JSX as images", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/teams/posting-jsx-as-images/", "file": "teams/posting-jsx-as-images.md", "title": "Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/strands-typescript/posting-jsx-as-images/", "file": "teams/strands-typescript/posting-jsx-as-images.md", "title": "Microsoft Teams + AWS Strands (TypeScript): Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/ms-agent-python/posting-jsx-as-images/", "file": "teams/ms-agent-python/posting-jsx-as-images.md", "title": "Microsoft Teams + MS Agent Framework (Python): Posting JSX as images", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/teams/strands-typescript/render-and-carousel/", "file": "teams/strands-typescript/render-and-carousel.md", "title": "Microsoft Teams + AWS Strands (TypeScript): Render and carousel", "method": "scrapling+scrapegraph"}

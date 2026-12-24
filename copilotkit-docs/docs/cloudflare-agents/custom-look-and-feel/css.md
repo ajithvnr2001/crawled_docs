@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/custom-look-and-feel/css/
 title: CSS Customization
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:24.800834+00:00
+fetched_at: 2026-12-24T10:03:30.777067+00:00
 ---
 
 # CSS Customization

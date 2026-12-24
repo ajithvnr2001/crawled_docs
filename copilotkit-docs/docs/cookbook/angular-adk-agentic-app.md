@@ -2,69 +2,51 @@
 url: https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app/
 title: Angular + Google ADK
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:55:58.590551+00:00
+fetched_at: 2026-12-24T10:03:38.031889+00:00
 ---
 
 # Angular + Google ADK
 
 > Source: https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Overview](https://docs.copilotkit.ai/cookbook)[![](https://docs.copilotkit.ai/logos/daytona.png)Daytona](https://docs.copilotkit.ai/cookbook/daytona)[![](https://docs.copilotkit.ai/logos/claude.svg)Claude Managed Agents](https://docs.copilotkit.ai/cookbook/claude-managed-agents)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Oracle Agent Memory](https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory)[![](https://docs.copilotkit.ai/logos/arcade.png)Arcade](https://docs.copilotkit.ai/cookbook/arcade)[![](https://docs.copilotkit.ai/logos/google-adk.png)Angular + Google ADK](https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app)[![](https://docs.copilotkit.ai/logos/openbox.png)OpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)[![](https://docs.copilotkit.ai/logos/typesafe.svg)Jev: fast generative UI](https://docs.copilotkit.ai/cookbook/jev-generative-ui)[![](https://docs.copilotkit.ai/logos/manufact.svg)Manufact](https://docs.copilotkit.ai/cookbook/manufact)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-![](https://docs.copilotkit.ai/logos/google-adk.png)Angular + Google ADK
-
 # Angular + Google ADK
 
 Connect an Angular frontend to a Google ADK agent over AG-UI, then add request identity, server-side policy, threads, and memory.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 This recipe assembles a production agentic app from three pieces: an **Angular** frontend built with [`@copilotkit/angular`](https://docs.copilotkit.ai/angular), a **Google ADK** agent served over the open [AG-UI](https://docs.ag-ui.com/) protocol, and an optional [CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/overview) layer for persistent threads and cross-session memory.
 
 Start with these two quickstarts:
 
   * [Angular frontend](https://docs.copilotkit.ai/angular) gets you a working Angular app with a chat UI backed by a local Copilot Runtime.
-  * [ADK quickstart](https://docs.copilotkit.ai/integrations/adk/quickstart) serves an ADK agent over AG-UI.
+  * [ADK quickstart](https://docs.copilotkit.ai/google-adk/quickstart) serves an ADK agent over AG-UI.
 
 
 
-This recipe covers production concerns that arise after the two quickstarts are connected: shared chat state, request identity, model choice, server-side policy, threads, and memory.
+Use this recipe when both quickstarts are connected and you want to make the app safe for many users. It covers shared chat state, request identity, model choice, server-side policy, threads, and memory.
 
-## How the pieces fit#
+## How the pieces fitCopy Anchor Link
 
 The app has three processes:
 
   1. The **Angular client** renders chat and generative UI and runs the agent.
-  2. A **runtime / backend-for-frontend (BFF)** wires the Copilot Runtime, resolves the per-request user, enforces tool policy, proxies memory, and forwards each run to your agent. This layer handles identity, policy, and memory access.
+  2. A **backend-for-frontend (BFF)** wires the Copilot Runtime, resolves the per-request user, enforces tool policy, proxies memory, and forwards each run to your agent. This layer handles identity, policy, and memory access.
   3. The **Google ADK agent** does the reasoning and emits generative UI. An optional deterministic specialist agent handles fixed payloads.
 
 
 
 Validate identity and policy in the BFF
 
-Treat data from the browser as untrusted. Resolve the authenticated user, enforce tool policy, and scope memory requests on the server.
+Treat data from the browser as untrusted. Resolve the authenticated user, enforce tool policy, and scope memory requests in the BFF.
 
-## Share agent state across the chat surface#
+## Share agent state across the chat surfaceCopy Anchor Link
 
 Calls to `injectAgentStore("default")` resolve the same underlying agent. Components that use the same agent id observe the same messages and run state.
 
 chat.component.ts
+
+Copy Text
     
     
     import { Component } from "@angular/core";
@@ -85,15 +67,7 @@ Use one owner for custom submission logic
 
 A second composer may inject the same agent id and will observe the same agent. For consistent validation, attachments, and message submission, pass one submit function or service to each custom composer.
 
-Do not fetch history for a brand-new thread
-
-**Symptom:** starting a new conversation throws before the first message. **Cause:** a fresh thread id has no messages, so the history request errors. **Fix:** only fetch history for an existing, user-selected thread. Run new conversations on a fresh id, and reload stored messages only when the bound thread id changes.
-
-Change runtime configuration between runs
-
-The runtime URL and request headers take part in agent resolution. Apply configuration changes before a run starts. Put non-secret values that change on each request in the run body instead.
-
-## Send changing context with each run#
+## Send changing context with each runCopy Anchor Link
 
 Do not use browser context as authorization
 
@@ -102,6 +76,8 @@ A user id sent by the browser is untrusted. Resolve the authenticated user on th
 Use [`connectAgentContext`](https://docs.copilotkit.ai/reference/angular/functions/connectAgentContext) to send current, non-secret application state with each run:
 
 chat.component.ts
+
+Copy Text
     
     
     import { Component, signal } from "@angular/core";
@@ -117,9 +93,11 @@ chat.component.ts
       }
     }
 
-Do not use this browser value as proof of identity. The BFF must compare it with the authenticated session or replace it with the server identity. If an ADK tool needs the validated user id, map that value into ADK session state in the BFF or agent adapter. The tool can then read the application-defined state key:
+Do not use this browser value as proof of identity. The BFF must compare it with the authenticated session or replace it with the server identity. If an ADK tool needs the validated user id, have the BFF map that value into ADK session state. The tool can then read the application-defined state key:
 
 agent/main.py
+
+Copy Text
     
     
     def _user_id(tool_context) -> str | None:
@@ -130,11 +108,11 @@ agent/main.py
         # ...scope every read and write to user_id
         return {"ok": True}
 
-The exact mapping belongs to your server bridge. Keep it explicit and test it with the version of the ADK adapter you deploy.
+The exact mapping belongs to the BFF. Keep it explicit and test it with the version of the ADK adapter you deploy.
 
-## Choose a capable model#
+## Choose a capable modelCopy Anchor Link
 
-ADK uses Google's Gemini by default and also supports other models. See the [ADK quickstart](https://docs.copilotkit.ai/integrations/adk/quickstart) for configuration.
+ADK uses Google's Gemini by default and also supports other models. See the [ADK quickstart](https://docs.copilotkit.ai/google-adk/quickstart) for configuration.
 
   * Prefer a current model with reliable instruction following and tool use.
   * Test older or smaller models against your full tool and policy flow. They may skip steps in multi-part instructions.
@@ -145,6 +123,8 @@ ADK uses Google's Gemini by default and also supports other models. See the [ADK
 Check model access with your provider
 
 Confirm a model id actually exists for your account before wiring it in. On Gemini, for example:
+
+Copy Text
     
     
     curl "https://generativelanguage.googleapis.com/v1beta/models?key=$GOOGLE_API_KEY" | grep '"name"'
@@ -156,11 +136,11 @@ Two more agent-side habits:
 
 
 
-## Enforce governance on the server#
+## Enforce governance on the serverCopy Anchor Link
 
 A client-side tool guard is presentation only
 
-**Symptom:** a tool you "hid" in the UI still gets called by the agent. **Cause:** the browser is untrusted, and hiding a tool in the UI does nothing to the agent's tool list. **Fix:** on the BFF, strip disallowed tools from the inbound run body so the model cannot call them, and filter the outbound generative-UI stream. Emit a single governance receipt rather than silently dropping output.
+**Symptom:** a tool you "hid" in the UI still gets called by the agent. **Cause:** the browser is untrusted, and hiding a tool in the UI does nothing to the agent's tool list. **Fix:** on the BFF, remove disallowed tools from the inbound run body, so the model cannot call them. Then filter the outbound generative-UI stream. Emit a single governance receipt. Do not drop output silently.
 
   * **Include the per-request allow-list in the run body.** A capability change then takes effect on the next run.
   * **Normalize capability-name casing** (for example `pieChart` versus `PieChart`) in both the inbound and outbound checks. A casing mismatch can bypass a policy check.
@@ -168,9 +148,9 @@ A client-side tool guard is presentation only
 
 
 
-## Add persistent threads and memory (optional)#
+## Add persistent threads and memory (optional)Copy Anchor Link
 
-[CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/overview) adds persistent [threads](https://docs.copilotkit.ai/threads) and durable cross-session memory. Handle a missing or unreachable platform without failing every request:
+[CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/overview) adds persistent [threads](https://docs.copilotkit.ai/AG-UI-Streams) and durable cross-session memory. Handle a missing or unreachable platform without failing every request:
 
   * **Auto-detect:** at startup, probe the platform health endpoint with a short timeout. If it is unreachable or unlicensed, fall back to an in-memory runner.
   * **Configurable endpoint:** use one base-URL environment variable for the runtime, the agent's memory client, and the health probe. Check the endpoint again after a restart.
@@ -178,6 +158,8 @@ A client-side tool guard is presentation only
 
 
 Memory tools call the platform's streaming JSON-RPC `/mcp` endpoint, scoped per user:
+
+Copy Text
     
     
     POST {INTELLIGENCE_API_URL}/mcp
@@ -198,43 +180,53 @@ Self-hosting the platform
 
 Running CopilotKit Intelligence yourself has its own setup notes (license verification and the embedding service). See [Self-hosting](https://docs.copilotkit.ai/intelligence/self-hosting).
 
-## Production checklist#
+## Production checklistCopy Anchor Link
 
   1. Use one agent id across the chat surface. Share one submit function or service across custom composers.
-  2. Resolve identity on the server. Send changing, non-secret application context with each run.
-  3. Apply runtime URL and header changes between runs.
+  2. Resolve identity in the BFF. Send changing, non-secret application context with each run.
+  3. Apply runtime URL and header changes between runs. The runtime URL and headers take part in agent resolution. Fetch history only for an existing, user-selected thread id. A new thread id has no messages, so a history request for it errors.
   4. Enforce tool policy on the server. Strip disallowed tools from inbound runs and filter outbound generated UI.
   5. Test a current agentic model against your full tool and policy flow, and confirm that your provider offers it.
 
 
 
-## Going further#
+To check the result, sign in as two users in two browsers. Each user sees only their own threads and memories. A tool that you removed from the allow-list never runs.
+
+## Going furtherCopy Anchor Link
 
   * **Local dev:** only your frontend dev server hot-reloads. A `tsx`/`node` BFF and a Python agent do not, so restart them after edits. Give each service a stable, non-colliding port and write them down.
-  * **Custom chat UI:** Build welcome and empty states in your application, customize message rendering through `messageViewComponent`, and iterate the full message list when you need to interleave generated UI. See the [Angular guide](https://docs.copilotkit.ai/angular).
+  * **Custom chat UI:** Build welcome and empty states in your application, customize each assistant message with the `assistantMessageComponent` input on `<copilot-chat>`, add content after the messages with `messageViewChildrenComponent`, and iterate the full message list when you need to interleave generated UI. See the [Angular guide](https://docs.copilotkit.ai/angular).
   * **Threads in depth:** see [Threads explained](https://docs.copilotkit.ai/intelligence/threads-explained).
 
 
 
-## Get started with a coding agent#
+## Get started with a coding agentCopy Anchor Link
 
 Paste this into your coding agent (Cursor, Claude Code, etc.) once you have the Angular and ADK quickstarts running:
+
+Copy Text
     
     
     Update my Angular + Google ADK + CopilotKit app for multi-user production:
     
-    1. Use one agent id across the chat surface. Calls to `injectAgentStore("default")` resolve the
-       same agent. Route custom composers through one shared submit function or service.
-    2. Resolve the authenticated user on the BFF. If ADK tools need that id, map the server-validated
-       value into an application-defined ADK session-state key. Do not trust browser context alone.
-    3. Apply runtime config changes (runtimeUrl/headers) between runs. Carry changing, non-secret
-       application context in the run body.
-    4. Enforce tool policy on the server: strip disallowed tools from the inbound run body and filter the
-       outbound generative-UI stream. Include the allow-list in the run body, and normalize tool-name casing.
-    5. Give the chat surface a bounded height, and only fetch thread history for an existing thread id.
+    1. Use one agent id across the chat surface. Calls to
+       `injectAgentStore("default")` resolve the same agent. Route custom
+       composers through one shared submit function or service.
+    2. Resolve the authenticated user on the BFF. If ADK tools need that id, map
+       the server-validated value into an application-defined ADK session-state
+       key. Do not trust browser context alone.
+    3. Apply runtime config changes (runtimeUrl/headers) between runs. Carry
+       changing, non-secret application context in the run body.
+    4. Enforce tool policy on the server: strip disallowed tools from the
+       inbound run body and filter the outbound generative-UI stream. Include
+       the allow-list in the run body, and normalize tool-name casing.
+    5. Give the chat surface a bounded height, and only fetch thread history for
+       an existing thread id.
     
     Keep my existing Angular and ADK setup otherwise unchanged.
 
-### On this page
+How is this guide?
 
-How the pieces fitShare agent state across the chat surfaceSend changing context with each runChoose a capable modelEnforce governance on the serverAdd persistent threads and memory (optional)Production checklistGoing furtherGet started with a coding agent
+GoodBad
+
+[Previous PageArcade](https://docs.copilotkit.ai/cookbook/arcade)[Next PageOpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)

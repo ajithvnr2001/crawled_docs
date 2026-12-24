@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/multi-agent/subagents/
 title: Sub-Agents
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:33.338370+00:00
+fetched_at: 2026-12-24T10:03:54.882534+00:00
 ---
 
 # Sub-Agents

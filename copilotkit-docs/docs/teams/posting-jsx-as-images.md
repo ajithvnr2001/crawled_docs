@@ -1,74 +1,31 @@
 ---
 url: https://docs.copilotkit.ai/teams/posting-jsx-as-images/
-title: Microsoft Teams: Posting JSX as images
+title: Posting JSX as images
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T10:03:49.181016+00:00
+fetched_at: 2026-12-24T10:03:39.317447+00:00
 ---
 
-# Microsoft Teams: Posting JSX as images
+# Posting JSX as images
 
 > Source: https://docs.copilotkit.ai/teams/posting-jsx-as-images/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelTeamsAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/teams)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/teams/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/teams/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/teams/tools)[Identity and Memory](https://docs.copilotkit.ai/teams/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/teams/rich-messages)[Posting JSX as images](https://docs.copilotkit.ai/teams/posting-jsx-as-images)[Render and carousel](https://docs.copilotkit.ai/teams/render-and-carousel)[Interactive messages and approvals](https://docs.copilotkit.ai/teams/interactive)[Commands and reactions](https://docs.copilotkit.ai/teams/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/teams/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/teams/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/teams/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/teams/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/teams/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Posting JSX as images
-
-Build
 
 # Posting JSX as images
 
 Post static JSX snapshots to managed Slack and Teams while keeping native channel messages interactive.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Managed Slack and Teams can post static JSX cards as PNGs with `thread.post(<MrrCard />)`. The SDK uses Takumi to render fonts and compiled CSS without a browser, then uploads through the managed file path. Native channel components render as Block Kit or Adaptive Cards.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-Managed Slack and Teams can post static JSX cards as PNGs with `thread.post(<MrrCard />)`. The SDK uses Takumi to render fonts and compiled CSS without a browser, then uploads through the existing managed file path. Existing native channel components continue to render as Block Kit or Adaptive Cards.
-
-Existing apps do not need to migrate. Native messages, actions, and `<Chart>` keep their existing APIs. Rendering runs only when you post host JSX or use the new `<Render>` component. Start with the [managed Slack or Teams setup](https://docs.copilotkit.ai/teams), then use the examples below in a thread handler.
-
-Image rendering is opt-in. React and Takumi, the rasterizer, are optional peer dependencies, and only the `@copilotkit/channels/takumi` entry point imports them. Apps that only post native messages do not install them, and their bundles never include Takumi.
-
-Install react and takumi-js, then pass the renderer
-
-The image path renders through React and [Takumi](https://github.com/takumi-rs/takumi). Both are **optional peer dependencies** of `@copilotkit/channels`, so they are not pulled in automatically. Add them before posting images:
-    
-    
-    pnpm add react takumi-js
-
-Then pass `takumiRenderer` from `@copilotkit/channels/takumi` as `render.renderer` (see the setup step below). Without a renderer, posting JSX as an image throws an error that names this setting.
+Rendering runs only when you post host JSX or use the `<Render>` component. Start with the [managed Slack or Teams setup](https://docs.copilotkit.ai/teams), then use the examples below in a thread handler.
 
 Next.js: keep Takumi's native binary out of the bundle
 
 Takumi's native backend, `@takumi-rs/core`, contains a `.node` addon that Next.js cannot bundle. Add it to `serverExternalPackages`:
 
 next.config.ts
+
+Copy Text
     
     
     const nextConfig = {
@@ -77,7 +34,62 @@ next.config.ts
 
 If you use pnpm, or the build or the deployment reports a missing native binding, see the Takumi [Next.js guide](https://takumi.kane.tw/docs/integration/nextjs) and [troubleshooting page](https://takumi.kane.tw/docs/troubleshooting).
 
-### How it's routed#
+### Install the rendererCopy Anchor Link
+
+The image path renders through React and [Takumi](https://github.com/takumi-rs/takumi). Both are **optional peer dependencies** of `@copilotkit/channels`, so they are not pulled in automatically. Add them before posting images:
+
+Copy Text
+    
+    
+    pnpm add react takumi-js
+
+Without a renderer, posting JSX as an image throws an error that names the `render.renderer` setting.
+
+### Configure the renderer, fonts, and styling onceCopy Anchor Link
+
+Takumi is a static, browser-free rasterizer with no system fonts, only a built-in Latin (Geist) fallback. Register the renderer, your fonts, and your compiled CSS once on `createChannel({ render })`, and every image post picks them up:
+
+channel.ts
+
+Copy Text
+    
+    
+    import { createChannel } from "@copilotkit/channels";
+    import { takumiRenderer } from "@copilotkit/channels/takumi";
+    import { readFileSync } from "node:fs";
+    import { makeAgent } from "./agent.js";
+    
+    const channel = createChannel({
+      name: "support", // managed channel configured in Intelligence
+      identifyUser: "platform",
+      agent: makeAgent,
+      render: {
+        renderer: takumiRenderer, // required to post images
+        fonts: [
+          { name: "Inter", data: readFileSync("./fonts/Inter-Regular.woff2"), weight: 400 },
+          { name: "Inter", data: readFileSync("./fonts/Inter-SemiBold.woff2"), weight: 600 },
+        ],
+        stylesheets: [readFileSync("./styles/global.css", "utf8")], // compiled Tailwind
+        width: 720, // default canvas width; height defaults to 480
+      },
+    });
+
+`stylesheets` takes your compiled CSS as plain strings; class selectors, `var()`, and `@media` resolve. This example loads it with `node:fs` so it runs as-is under Node or tsx. If your build already emits the CSS as an importable string (Vite's `?inline` suffix, say), that is a bundler-only variant and will not run under plain `tsx`/`node`:
+
+channel.ts (bundler-only variant, e.g. Vite)
+
+Copy Text
+    
+    
+    import appCss from "./styles/global.css?inline"; // compiled Tailwind, resolved by the bundler
+    
+    // ...same createChannel call as above, with stylesheets: [appCss]
+
+No fonts configured means Latin-only
+
+Takumi cannot detect missing glyphs before render, so the SDK warns once when no `fonts` are configured, and non-Latin text drops from the image. Any other Takumi render error is surfaced, not swallowed, so a broken font or stylesheet fails loudly.
+
+### How it's routedCopy Anchor Link
 
 `thread.post` expands component functions once per operation and classifies their output:
 
@@ -86,10 +98,12 @@ If you use pnpm, or the build or the deployment reports a missing native binding
   * To combine a snapshot with native text or buttons, put the snapshot inside `<Render>`.
 
 
+
+Copy Text
     
     
-    /** @jsxImportSource @copilotkit/channels-ui */
-    import { Message, Header, Section } from "@copilotkit/channels-ui";
+    /** @jsxImportSource @copilotkit/channels */
+    import { Message, Header, Section } from "@copilotkit/channels/ui";
     
     await thread.post(
       <Message>
@@ -107,58 +121,24 @@ If you use pnpm, or the build or the deployment reports a missing native binding
 
 Use pure presentational components. Top-level component functions are expanded outside React's hook dispatcher, so hooks, browser APIs, and effects are unsupported. A reused native element renders again on each post or update; its output is not cached.
 
+To check the setup, run the second `thread.post` above in a message handler. A PNG of the MRR card appears in the Slack or Teams thread.
+
 Image is URL-only
 
 `<Image url>` is a public URL image. It does not take children. To put a React snapshot inside native text, buttons, or a carousel, wrap it in `<Render>`. See [Render and carousel](https://docs.copilotkit.ai/teams/render-and-carousel).
 
-### Configure the renderer, fonts, and styling once#
-
-Takumi is a static, browser-free rasterizer with no system fonts, only a built-in Latin (Geist) fallback. Register the renderer, your fonts, and your compiled CSS once on `createChannel({ render })`, and every image post picks them up:
-
-bot.ts
-    
-    
-    import { createChannel } from "@copilotkit/channels";
-    import { takumiRenderer } from "@copilotkit/channels/takumi";
-    import { readFileSync } from "node:fs";
-    
-    const bot = createChannel({
-      name: "support", // managed channel configured in Intelligence
-      agent: (threadId) => /* ... */,
-      render: {
-        renderer: takumiRenderer, // required to post images
-        fonts: [
-          { name: "Inter", data: readFileSync("./fonts/Inter-Regular.woff2"), weight: 400 },
-          { name: "Inter", data: readFileSync("./fonts/Inter-SemiBold.woff2"), weight: 600 },
-        ],
-        stylesheets: [readFileSync("./styles/global.css", "utf8")], // compiled Tailwind
-        width: 720, // default canvas width; height defaults to 480
-      },
-    });
-
-`stylesheets` takes your compiled CSS as plain strings; class selectors, `var()`, and `@media` resolve. This example loads it with `node:fs` so it runs as-is under Node or tsx. If your build already emits the CSS as an importable string (Vite's `?inline` suffix, say), that is a bundler-only variant and will not run under plain `tsx`/`node`:
-
-bot.ts (bundler-only variant, e.g. Vite)
-    
-    
-    import appCss from "./styles/global.css?inline"; // compiled Tailwind, resolved by the bundler
-    
-    // ...same createChannel call as above, with stylesheets: [appCss]
-
-No fonts configured means Latin-only
-
-Takumi cannot detect missing glyphs before render, so the SDK warns once when no `fonts` are configured, and non-Latin text drops from the image. Any other Takumi render error is surfaced, not swallowed, so a broken font or stylesheet fails loudly.
-
-### Control what the renderer may fetch#
+### Control what the renderer may fetchCopy Anchor Link
 
 **Remote resource fetching is disabled by default.** This includes remote images, CSS resources, and emoji sheets referenced by a snapshot. A blocked resource fails the entire snapshot with a URL-policy error. Plain text, inline markup, and configured font bytes can render without network access, but Takumi normally renders emoji through remote images: text such as `Success 🎉` also needs the emoji source to be explicitly allowed. Use text without emoji for an offline snapshot.
 
 To include remote resources, opt in to an origin you control with `allowImageUrl`. This setting applies to server-side snapshot rendering; it does not restrict native `<Image url>` messages rendered by Slack or Teams.
 
-bot.ts
+channel.ts
+
+Copy Text
     
     
-    const bot = createChannel({
+    const channel = createChannel({
       // ...
       render: {
         // Allow resources only from a trusted CDN.
@@ -170,9 +150,11 @@ Trust the origins you allow
 
 The callback checks URLs and redirect targets, but cannot validate resolved IP addresses. If you enable fetching for untrusted content, also restrict network egress to prevent access to private services through DNS rebinding. `allowImageUrl` is channel-wide and cannot be overridden by a single post.
 
-### Override per post#
+### Override per postCopy Anchor Link
 
 Canvas dimensions, fonts, and stylesheets can be overridden for a single post, handy for a wider dashboard, a taller card, or an extra font just for that message:
+
+Copy Text
     
     
     await thread.post(<WideDashboard data={rows} />, { width: 1200 });
@@ -185,11 +167,13 @@ Canvas dimensions, fonts, and stylesheets can be overridden for a single post, h
 
 `filename`, `title`, and `altText` are upload metadata passed straight through to `postFile`. They do not affect rendering.
 
-### Author cards with plain JSX#
+### Author cards with plain JSXCopy Anchor Link
 
 Write host tags (`<div>`, `<span>`, `<svg>`) and app or chart components (`<Sparkline/>`, `<BarChart/>`, your own components) as plain JSX. No `createElement` needed. The channels JSX runtime compiles the whole tree to nodes, and the image renderer materializes it back to React for Takumi.
 
 A component nested inside a host card is resolved for you, so you can compose freely:
+
+Copy Text
     
     
     function Kpi({ label, value }: { label: string; value: string }) {
@@ -208,7 +192,7 @@ A component nested inside a host card is resolved for you, so you can compose fr
       </div>,
     );
 
-### Know the limits#
+### Know the limitsCopy Anchor Link
 
 Takumi is a static SSR rasterizer. It calls your components with server-render semantics, not a real browser. Keep this in mind:
 
@@ -220,20 +204,22 @@ Takumi is a static SSR rasterizer. It calls your components with server-render s
 
 
 
-The new image feature targets managed Slack and Teams. Direct adapters and the other integrations are unchanged.
+Image posts work on managed Slack and Teams only. On a direct adapter, an image post throws an error.
 
-## See it end to end#
+## See it end to endCopy Anchor Link
 
-The [`examples/slack`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/slack) app (`app/showcase/`) uses this for three "run it in your own Slack" features. Each one is a CopilotKit-branded card, and each is triggerable both by a slash command and by prompt (the agent calls the matching `render_*` tool; both share one `render*` fn):
+The [`examples/slack`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/slack) app (`app/showcase/`) uses this for three "run it in your own Slack" features. Each one is a CopilotKit-branded card that the agent posts when a prompt asks for it. The agent calls the matching `render_*` tool:
 
-  * **PR review radar** (`/prs`): a card of the oldest open PRs with age-colored badges, from GitHub's public API (no token).
-  * **Weekly OSS pulse** (`/pulse`): a KPI card (stars, npm downloads, open issues) from GitHub and npm.
-  * **Linear cycle standup** (`/standup`): a per-team progress card (one labelled bar per team) from Linear.
+  * **PR review radar** (`render_pr_radar`): a card of the oldest open PRs with age-colored badges, from GitHub's public API (no token).
+  * **Weekly OSS pulse** (`render_weekly_pulse`): a KPI card (stars, npm downloads, open issues) from GitHub and npm.
+  * **Linear cycle standup** (`render_standup`): a per-team progress card (one labelled bar per team) from Linear.
 
 
 
 The brand look is a compiled Tailwind stylesheet (`pnpm build:css`) plus Plus Jakarta Sans, fed once via `render.stylesheets` and `render.fonts`. Cards are authored with Tailwind classes and Takumi resolves them. Each feature reads live data and falls back to labelled sample data so it always runs. It is a concrete template for wiring your own dashboards.
 
-### On this page
+How is this guide?
 
-See it end to end
+GoodBad
+
+[Previous PageRich messages and components](https://docs.copilotkit.ai/teams/rich-messages)[Next PageRender and carousel](https://docs.copilotkit.ai/teams/render-and-carousel)

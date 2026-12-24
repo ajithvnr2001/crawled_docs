@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/slack/",
   "file": "slack.md",
-  "title": "Slack: Channels",
+  "title": "Channels",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:26:32.598721+00:00",
-  "html_len": 119749,
-  "md_len": 7011,
-  "depth": 0
+  "fetched_at": "2026-12-24T10:03:42.835228+00:00"
 }

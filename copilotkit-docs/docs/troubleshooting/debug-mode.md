@@ -2,120 +2,22 @@
 url: https://docs.copilotkit.ai/troubleshooting/debug-mode/
 title: Debug Mode
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T10:48:44.391219+00:00
+fetched_at: 2026-12-24T10:03:38.478209+00:00
 ---
 
 # Debug Mode
 
 > Source: https://docs.copilotkit.ai/troubleshooting/debug-mode/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
 Troubleshooting
-
-[Common Copilot Issues](https://docs.copilotkit.ai/troubleshooting/common-issues)[Error message reference](https://docs.copilotkit.ai/troubleshooting/error-reference)[Error Debugging & Observability](https://docs.copilotkit.ai/troubleshooting/error-debugging)[Inspector and dev console](https://docs.copilotkit.ai/troubleshooting/inspector-dev-console)[Debug Mode](https://docs.copilotkit.ai/troubleshooting/debug-mode)[AG-UI Event Inspector](https://docs.copilotkit.ai/troubleshooting/event-inspector)[Hook Explorer](https://docs.copilotkit.ai/troubleshooting/hook-explorer)
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Debug Mode
-
-OtherTroubleshooting
 
 # Debug Mode
 
 Enable debug mode to get detailed logging of the AG-UI event pipeline on both the server and client.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-# Debug Mode
-
-When your agent isn't behaving as expected — events are missing, state isn't updating, or tool calls aren't executing — you need visibility into the event pipeline. Runtime debug mode provides structured server-side logging; the frontend can inspect the resulting stream with browser network tools or the AG-UI Event Inspector.
+When your agent isn't behaving as expected (events are missing, state isn't updating, or tool calls aren't executing), you need visibility into the event pipeline. Runtime debug mode provides structured server-side logging; the frontend can inspect the resulting stream with browser network tools or the AG-UI Event Inspector.
 
 Enable it to see:
 
@@ -127,23 +29,27 @@ Enable it to see:
 
 For visual error display during local development (error banners, dev console), see [Error Debugging](https://docs.copilotkit.ai/troubleshooting/error-debugging). Debug mode focuses on event pipeline logging rather than UI-level error display.
 
-## Enabling Debug Mode#
+## Enabling Debug ModeCopy Anchor Link
 
-### Server-Side (Runtime)#
+### Server-Side (Runtime)Copy Anchor Link
 
 Pass `debug: true` to the `CopilotRuntime` constructor:
 
 app/api/copilotkit/route.ts
+
+Copy Text
     
     
     const runtime = new CopilotRuntime({
       agents: {
         // your agents
       },
-      debug: true, 
+      debug: true,
     });
 
 This produces structured Pino logs (formatted by `pino-pretty`) with a `copilotkit-debug` component label:
+
+Copy Text
     
     
     [14:32:01.123] DEBUG (copilotkit-debug): Agent run started
@@ -165,25 +71,31 @@ This produces structured Pino logs (formatted by `pino-pretty`) with a `copilotk
         eventCount: 4
         loggedEventCount: 4
 
-### Client-Side#
+Do not turn on debug mode in production. Debug mode writes a large volume of logs, especially in verbose mode.
+
+### Client-SideCopy Anchor Link
 
 Pass `debug={true}` to the `<CopilotKit>` provider:
+
+Copy Text
     
     
     <CopilotKit
       runtimeUrl="/api/copilotkit"
-      debug={true} 
+      debug={true}
     >
       <YourApp />
     </CopilotKit>
 
-This forwards the debug configuration to the AG-UI client transport layer (`transformChunks`), which may produce transport-level debug output depending on the AG-UI library version. Note that the richest debug logging comes from the **server-side** `CopilotRuntime` — enable `debug: true` there for full structured Pino logs of every AG-UI event.
+The client passes this setting to the AG-UI transport. The AG-UI library decides if it logs anything. For full event logs, turn on `debug` in `CopilotRuntime`.
 
 The server and client debug toggles are independent. Enabling debug on the client does not affect the server, and vice versa.
 
-## Granular Configuration#
+## Granular ConfigurationCopy Anchor Link
 
 On `CopilotRuntime`, pass an object instead of `true` for fine-grained control over what gets logged:
+
+Copy Text
     
     
     debug: {
@@ -192,7 +104,7 @@ On `CopilotRuntime`, pass an object instead of `true` for fine-grained control o
       verbose: false,   // Log full payloads instead of summaries
     }
 
-### Defaults#
+### DefaultsCopy Anchor Link
 
 Input| `events`| `lifecycle`| `verbose`  
 ---|---|---|---  
@@ -202,47 +114,51 @@ Input| `events`| `lifecycle`| `verbose`
   
 When `debug` is a boolean (`true`), events and lifecycle logging are enabled but verbose mode is **off** by default (to avoid leaking PII in logs). To get full event payloads, explicitly opt in with `debug: { verbose: true }`.
 
-### Examples#
+### ExamplesCopy Anchor Link
 
 Log only lifecycle events (no per-event logs):
+
+Copy Text
     
     
     debug: { events: false, lifecycle: true }
 
 Log events with full payloads but skip lifecycle:
+
+Copy Text
     
     
     debug: { events: true, lifecycle: false, verbose: true }
 
-## Troubleshooting with Debug Mode#
+## Troubleshooting with Debug ModeCopy Anchor Link
 
-### Events Not Reaching the Client#
+### Events Not Reaching the ClientCopy Anchor Link
 
-Enable debug on the server side for the most detailed visibility:
+Turn on debug mode on the server, then:
 
-  1. Check server logs for `Event emitted` — are the expected events being sent?
-  2. Verify `SSE stream completed` shows the expected `eventCount`.
-  3. Use the browser Network tab to confirm SSE events are arriving over the wire.
-
-
-
-### Tool Calls Not Executing#
-
-Enable server-side debug and look for:
-
-  1. `TOOL_CALL_START` events being emitted on the server
-  2. `TOOL_CALL_ARGS` and `TOOL_CALL_END` events following correctly
-  3. Confirm the events appear in the SSE stream via the browser Network tab
+  1. Find `Event emitted` in the server logs. Make sure that the expected events are there.
+  2. Make sure that `SSE stream completed` shows the expected `eventCount`.
+  3. Open the Network tab in the browser. Make sure that the SSE events arrive.
 
 
 
-### State Not Updating#
+### Tool Calls Not ExecutingCopy Anchor Link
 
-Look for `STATE_SNAPSHOT` or `STATE_DELTA` events in server logs. If they appear on the server but not in the browser's SSE stream, there may be a connection issue.
+Turn on debug mode on the server, then:
 
-## What Gets Logged#
+  1. Find `TOOL_CALL_START` in the server logs.
+  2. Make sure that `TOOL_CALL_ARGS` and `TOOL_CALL_END` follow it.
+  3. Make sure that the same events appear in the SSE stream in the Network tab.
 
-### Server-Side Logs#
+
+
+### State Not UpdatingCopy Anchor Link
+
+Look for `STATE_SNAPSHOT` or `STATE_DELTA` events in server logs. If they appear in the server logs but not in the browser's SSE stream, something between the server and the browser drops them. Open the Network tab and make sure that a proxy does not buffer or cut off the response.
+
+## What Gets LoggedCopy Anchor Link
+
+### Server-Side LogsCopy Anchor Link
 
 Category| Log Message| Description  
 ---|---|---  
@@ -254,12 +170,8 @@ Events| `Event emitted`| Each AG-UI event as it's written to the stream
   
 In **summary mode** (verbose off), event logs include key identifiers like `messageId`, `toolCallId`, `toolCallName`, `role`, and content lengths instead of full payloads.
 
-### Client-Side#
+How is this guide?
 
-On the client, the `debug` configuration is passed through to the AG-UI transport layer. The AG-UI client library controls what (if any) debug output is produced. CopilotKit itself does not emit `console.debug` calls — the debug flag configures the underlying AG-UI event pipeline.
+GoodBad
 
-Debug mode can produce a large volume of log output, especially in verbose mode. Use it during development and debugging, not in production.
-
-### On this page
-
-Enabling Debug ModeServer-Side (Runtime)Client-SideGranular ConfigurationDefaultsExamplesTroubleshooting with Debug ModeEvents Not Reaching the ClientTool Calls Not ExecutingState Not UpdatingWhat Gets LoggedServer-Side LogsClient-Side
+[Previous PageInspector and dev console](https://docs.copilotkit.ai/troubleshooting/inspector-dev-console)[Next PageAG-UI Event Inspector](https://docs.copilotkit.ai/troubleshooting/event-inspector)

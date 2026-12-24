@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/slack/files-and-multimodality/",
   "file": "slack/files-and-multimodality.md",
-  "title": "Slack: Files and multimodal input",
+  "title": "Files and multimodal input",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:27:08.660754+00:00",
-  "html_len": 151077,
-  "md_len": 7532,
-  "depth": 0
+  "fetched_at": "2026-12-24T10:03:42.975653+00:00"
 }

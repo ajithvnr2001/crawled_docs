@@ -2,46 +2,26 @@
 url: https://docs.copilotkit.ai/cookbook/manufact/
 title: Manufact
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:55:58.928427+00:00
+fetched_at: 2026-12-24T10:03:37.401200+00:00
 ---
 
 # Manufact
 
 > Source: https://docs.copilotkit.ai/cookbook/manufact/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Overview](https://docs.copilotkit.ai/cookbook)[![](https://docs.copilotkit.ai/logos/daytona.png)Daytona](https://docs.copilotkit.ai/cookbook/daytona)[![](https://docs.copilotkit.ai/logos/claude.svg)Claude Managed Agents](https://docs.copilotkit.ai/cookbook/claude-managed-agents)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Oracle Agent Memory](https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory)[![](https://docs.copilotkit.ai/logos/arcade.png)Arcade](https://docs.copilotkit.ai/cookbook/arcade)[![](https://docs.copilotkit.ai/logos/google-adk.png)Angular + Google ADK](https://docs.copilotkit.ai/cookbook/angular-adk-agentic-app)[![](https://docs.copilotkit.ai/logos/openbox.png)OpenBox Governance](https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit)[![](https://docs.copilotkit.ai/logos/typesafe.svg)Jev: fast generative UI](https://docs.copilotkit.ai/cookbook/jev-generative-ui)[![](https://docs.copilotkit.ai/logos/manufact.svg)Manufact](https://docs.copilotkit.ai/cookbook/manufact)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-![](https://docs.copilotkit.ai/logos/manufact.svg)Manufact
-
 # Manufact
 
 Build an MCP App with Manufact's open-source mcp-use SDK, render it inline in CopilotKit's chat, then deploy it to Manufact Cloud.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-[Manufact](https://manufact.com) builds [mcp-use](https://github.com/mcp-use/mcp-use), the open-source framework for MCP servers and MCP Apps, and **Manufact Cloud** , which hosts, monitors, and publishes them. An MCP App is an MCP tool that ships its own UI: when an agent calls the tool, the host renders that UI instead of returning raw JSON.
+[Manufact](https://manufact.com) makes [mcp-use](https://github.com/mcp-use/mcp-use), an open-source framework for MCP servers and MCP Apps. **Manufact Cloud** hosts, monitors, and publishes them. An MCP App is an MCP tool that ships its own UI: when an agent calls the tool, the host renders that UI instead of returning raw JSON.
 
 This recipe builds a small MCP App with mcp-use: a `show-map` tool bound to a React map view. You connect it to CopilotKit's [Built-in Agent](https://docs.copilotkit.ai/), and the map renders inline in the chat. Your web app bundles no map library, because the UI ships with the tool. As a bonus at the end, you host the MCP App on Manufact Cloud and point your app at its URL.
 
 ![What this recipe builds: a CopilotKit chat that answers 'Map my orders' with the Fizzy Maps MCP App inline, a map of San Francisco titled 'Orders · San Francisco' with four colored markers.](https://docs.copilotkit.ai/images/cookbook/manufact-try-map-my-orders.webp)
 
-## What you'll build#
+## What you'll buildCopy Anchor Link
 
 A chat you can ask to map your orders. There are three pieces:
 
@@ -53,9 +33,11 @@ A chat you can ask to map your orders. There are three pieces:
 
 The map code lives entirely in Fizzy Maps. Your web app never imports it.
 
-## Quick start#
+## Quick startCopy Anchor Link
 
 Want to see it working first? The finished example lives in the CopilotKit repo. You'll need Node.js 22.22.2 or newer and an OpenAI API key.
+
+Copy Text
     
     
     git clone --depth 1 https://github.com/CopilotKit/CopilotKit.git
@@ -66,11 +48,13 @@ Want to see it working first? The finished example lives in the CopilotKit repo.
 
 Open <http://localhost:3000> and ask it to **Map my orders**. The steps below build the same thing from scratch, one piece at a time.
 
-## Build it step by step#
+## Build it step by stepCopy Anchor Link
 
-### Create your web app#
+### Create your web appCopy Anchor Link
 
 Start with a fresh Next.js app and add CopilotKit. Already have a CopilotKit app? Skip to the next step.
+
+Copy Text
     
     
     npx create-next-app@latest web --yes
@@ -80,6 +64,8 @@ Start with a fresh Next.js app and add CopilotKit. Already have a CopilotKit app
 CopilotKit's provider is a client component, so give it its own file:
 
 app/providers.tsx
+
+Copy Text
     
     
     "use client";
@@ -98,10 +84,12 @@ app/providers.tsx
 Then replace `app/layout.tsx` so every page is wrapped in it:
 
 app/layout.tsx
+
+Copy Text
     
     
-    import { Providers } from "./providers"; 
-    import "@copilotkit/react-core/v2/styles.css"; 
+    import { Providers } from "./providers";
+    import "@copilotkit/react-core/v2/styles.css";
     import "./globals.css";
     
     export default function RootLayout({
@@ -118,9 +106,11 @@ app/layout.tsx
       );
     }
 
-### Scaffold the MCP App#
+### Scaffold the MCP AppCopy Anchor Link
 
 Open a second terminal in the folder that holds `web` (not inside it). Create the MCP App from mcp-use's MCP Apps template, then add the map library:
+
+Copy Text
     
     
     npx create-mcp-use-app@latest fizzy-maps --template mcp-apps
@@ -131,11 +121,13 @@ Open a second terminal in the folder that holds `web` (not inside it). Create th
 
 The template comes with a demo view and two demo tools. You're replacing both, so the last line clears out the demo view.
 
-### Describe a map as data#
+### Describe a map as dataCopy Anchor Link
 
 Before writing any UI, decide what a map looks like as data: a center, a zoom level, and a list of markers. This one schema does three jobs. It's what the agent sends, what the tool returns, and what the view receives.
 
 views/map-view/schema.ts
+
+Copy Text
     
     
     import { z } from "zod";
@@ -166,11 +158,13 @@ views/map-view/schema.ts
     export type MapState = z.infer<typeof mapSchema>;
     export type Marker = z.infer<typeof markerSchema>;
 
-### Add the `show-map` tool#
+### Add the `show-map` toolCopy Anchor Link
 
 Now replace `index.ts` with the tool. The `view` block is what turns a normal MCP tool into an MCP App. It points at a folder under `views/`, and mcp-use bundles the React component in that folder and serves it with the tool.
 
 index.ts
+
+Copy Text
     
     
     import { MCPServer } from "mcp-use";
@@ -192,7 +186,7 @@ index.ts
         description: "Show an interactive map with colored, titled markers.",
         inputSchema: mapSchema,
         outputSchema: mapSchema,
-        view: { 
+        view: {
           name: "map-view", // loads views/map-view/view.tsx
           description: "Interactive Leaflet map",
           prefersBorder: false,
@@ -219,11 +213,13 @@ A few things worth knowing:
 
 
 
-### Draw the map#
+### Draw the mapCopy Anchor Link
 
 The view is a regular React component. `useToolContext` hands it the tool's result, and [react-leaflet](https://react-leaflet.js.org) turns that into a map: a `MapContainer`, a `TileLayer` for the map images, and one `CircleMarker` per marker.
 
 views/map-view/view.tsx
+
+Copy Text
     
     
     import { useToolContext } from "mcp-use/react";
@@ -243,7 +239,7 @@ views/map-view/view.tsx
     
     export default function MapView() {
       // The show-map result arrives here, typed from the tool's outputSchema.
-      const view = useToolContext<"show-map">(); 
+      const view = useToolContext<"show-map">();
     
       // The view can load before the tool finishes, so handle those states first.
       if (view.status === "pending") {
@@ -253,7 +249,7 @@ views/map-view/view.tsx
         return <p className="map-status">{view.error.message}</p>;
       }
     
-      const { title, center, zoom, markers } = view.toolOutput; 
+      const { title, center, zoom, markers } = view.toolOutput;
     
       return (
         <div className="map-view">
@@ -295,6 +291,8 @@ views/map-view/view.tsx
 And a little CSS so the map fills its frame:
 
 views/map-view/view.css
+
+Copy Text
     
     
     html,
@@ -330,14 +328,27 @@ views/map-view/view.css
         sans-serif;
     }
 
-### Try it in the mcp-use Inspector#
+### Try it in the mcp-use InspectorCopy Anchor Link
 
 Start the MCP App. Your web app will use port 3000, so put this one on 3001:
+
+Copy Text
     
     
     npm run dev -- --port 3001
 
-This also opens the **mcp-use Inspector** at <http://localhost:3001/mcp/inspector>. It's Manufact's tool for trying an MCP server by hand, with no agent involved. Go to **Tools** , pick `show-map`, and fill in its fields with these values (the Inspector gives each key its own field). Then click **Execute** :
+This also opens the **mcp-use Inspector** at <http://localhost:3001/mcp/inspector>. It's Manufact's tool for trying an MCP server by hand, with no agent involved.
+
+  1. Go to **Tools**.
+  2. Pick `show-map`.
+  3. Fill in its fields with the values below. The Inspector gives each key its own field.
+  4. Click **Execute**.
+
+
+
+The values:
+
+Copy Text
     
     
     {
@@ -358,11 +369,13 @@ This also opens the **mcp-use Inspector** at <http://localhost:3001/mcp/inspecto
 
 If the map shows up here, the MCP App is done. Everything from here on happens in your web app.
 
-### Connect it to CopilotKit#
+### Connect it to CopilotKitCopy Anchor Link
 
 Back in `web`, create a `.env` file with your OpenAI key and the MCP App's address:
 
 .env
+
+Copy Text
     
     
     OPENAI_API_KEY=sk-your_key
@@ -371,6 +384,8 @@ Back in `web`, create a `.env` file with your OpenAI key and the MCP App's addre
 Then create the runtime route. The highlighted `mcpApps` block is the whole integration. It tells CopilotKit where Fizzy Maps lives. CopilotKit picks up its tools, gives them to the agent, and renders the map whenever `show-map` runs.
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import {
@@ -380,7 +395,7 @@ app/api/copilotkit/[[...slug]]/route.ts
     } from "@copilotkit/runtime/v2";
     
     const agent = new BuiltInAgent({
-      model: "openai/gpt-5.5",
+      model: "openai/gpt-6-luna",
       // When to reach for the map, and a reminder to stick to real data.
       prompt:
         "You are an operations copilot. To map orders, call show-map with the map arguments from context. " +
@@ -389,7 +404,7 @@ app/api/copilotkit/[[...slug]]/route.ts
     
     const runtime = new CopilotRuntime({
       agents: { default: agent },
-      mcpApps: { 
+      mcpApps: {
         servers: [
           {
             type: "http",
@@ -413,11 +428,13 @@ app/api/copilotkit/[[...slug]]/route.ts
 
 The `serverId` is how saved conversations find their MCP App later. If you keep it the same when you deploy, maps in older threads still load from the new URL.
 
-### Share your orders and add the chat#
+### Share your orders and add the chatCopy Anchor Link
 
 The agent needs real data to put on the map. This file holds a few sample orders and builds the exact arguments `show-map` expects:
 
 lib/orders.ts
+
+Copy Text
     
     
     const COLORS = { Packing: "blue", Shipping: "green", Delayed: "red" } as const;
@@ -478,6 +495,8 @@ lib/orders.ts
 Then replace `app/page.tsx`. It hands that data to the agent with `useAgentContext` and shows a chat:
 
 app/page.tsx
+
+Copy Text
     
     
     "use client";
@@ -487,7 +506,7 @@ app/page.tsx
     
     export default function Page() {
       // Everything the agent needs to call show-map, straight from your app.
-      useAgentContext({ 
+      useAgentContext({
         description:
           "Current delivery orders, plus the complete arguments for show-map.",
         value: { orders, map: orderMap },
@@ -509,9 +528,16 @@ app/page.tsx
 
 Notice what's missing: there's no map code here and no custom renderer. CopilotKit draws MCP Apps on its own.
 
-### Try it#
+### Try itCopy Anchor Link
 
-Leave the MCP App running in its terminal. In the `web` terminal, run `npm run dev`, open <http://localhost:3000>, and ask:
+  1. Keep the MCP App running in its terminal.
+  2. In the `web` terminal, run `npm run dev`.
+  3. Open <http://localhost:3000>.
+  4. Ask:
+
+
+
+Copy Text
     
     
     Map my orders
@@ -521,6 +547,8 @@ The agent calls `show-map` with your orders, and the map appears right in the ch
 ![The chat after asking 'Map my orders': an inline map of San Francisco titled 'Orders · San Francisco' with four colored markers.](https://docs.copilotkit.ai/images/cookbook/manufact-try-map-my-orders.webp)
 
 Now narrow it down:
+
+Copy Text
     
     
     Only show the delayed ones
@@ -529,7 +557,7 @@ The agent calls `show-map` again with just the delayed order, and a fresh map sh
 
 ![The chat after asking 'Only show the delayed ones': a second map titled 'Delayed Orders · San Francisco' with a single red marker.](https://docs.copilotkit.ai/images/cookbook/manufact-try-delayed.webp)
 
-### Look under the hood with the CopilotKit Inspector#
+### Watch the conversation in the CopilotKit InspectorCopy Anchor Link
 
 See the kite button in the corner of your app? That's the [CopilotKit Inspector](https://docs.copilotkit.ai/inspector). It shows up in development and watches the conversation between your app and the agent. It's a different tool from the mcp-use Inspector: that one talks to your MCP App directly, and this one shows what happened in your chat.
 
@@ -539,9 +567,11 @@ Open it and go to **AG-UI Events**. You'll see the whole map request play out. T
 
 If a map ever fails to show up, start here. You'll see whether the agent called `show-map` at all, and what came back.
 
-## Bonus: host the MCP App on Manufact Cloud#
+## Bonus: host the MCP App on Manufact CloudCopy Anchor Link
 
 So far Fizzy Maps runs on your laptop. Manufact Cloud can host it, which gives it a real URL that your deployed web app can reach. So can ChatGPT, Claude, or any other MCP client. From the `fizzy-maps` folder:
+
+Copy Text
     
     
     npx mcp-use login
@@ -550,6 +580,8 @@ So far Fizzy Maps runs on your laptop. Manufact Cloud can host it, which gives i
 By default, `deploy` ships from your GitHub repo and walks you through connecting Manufact's GitHub App. No repo? Add `--no-github` to upload the folder as it is. If the app lives in a monorepo, point at it with `--root-dir`. When the deploy finishes, the CLI prints your server's URL. Put it in `web/.env` and restart the web app:
 
 .env
+
+Copy Text
     
     
     MAP_MCP_URL=https://<your-slug>.run.mcp-use.com/mcp
@@ -558,7 +590,7 @@ That's the only change. Running `mcp-use deploy` again later redeploys the same 
 
 One thing before you share that URL widely: anyone who has it can call your tools. That's fine for a read-only map of sample data. If your MCP App touches real user data, add [authentication in mcp-use](https://docs.mcp-use.com/v2/typescript/server/authentication/index) and pass the credential from your runtime with `headers` on the server entry. The browser never talks to the MCP App directly, so the credential stays on your server. Your `/api/copilotkit` route deserves the same care, since every message spends model credits. See [authentication](https://docs.copilotkit.ai/auth).
 
-## Where to go next#
+## Where to go nextCopy Anchor Link
 
   * **Make the map interactive.** Inside a view, `useCallTool()` from `mcp-use/react` calls other tools on the same server, and `useSendFollowUp()` sends a message back into the chat. CopilotKit passes both through for you.
   * **Ship it to ChatGPT and Claude.** The same MCP App works in any MCP Apps host. Manufact's [publish checks](https://docs.manufact.com/dashboard/publish-checks) and [submission pack](https://docs.manufact.com/dashboard/submission-pack) get it ready for their app directories.
@@ -567,12 +599,14 @@ One thing before you share that URL widely: anyone who has it can call your tool
 
 
 
-## Get the code#
+## Get the codeCopy Anchor Link
 
 The finished example is in the CopilotKit repo at [`examples/showcases/manufact-mcp-apps`](https://github.com/CopilotKit/CopilotKit/tree/main/examples/showcases/manufact-mcp-apps). For the fuller Fizzy Business demo, with an order desk, a copilot, and a Playwright test suite, see [CopilotKit/mcp-apps-demo-night-talk](https://github.com/CopilotKit/mcp-apps-demo-night-talk).
 
 ![The fuller Fizzy Business demo: an order dashboard with a sparkling-water order table, and a copilot sidebar rendering the Fizzy Maps MCP App inline.](https://docs.copilotkit.ai/images/cookbook/manufact-fizzy-maps.webp)
 
-### On this page
+How is this guide?
 
-What you'll buildQuick startBuild it step by stepCreate your web appScaffold the MCP AppDescribe a map as dataAdd the show-map toolDraw the mapTry it in the mcp-use InspectorConnect it to CopilotKitShare your orders and add the chatTry itLook under the hood with the CopilotKit InspectorBonus: host the MCP App on Manufact CloudWhere to go nextGet the code
+GoodBad
+
+[Previous PageJev: fast generative UI](https://docs.copilotkit.ai/cookbook/jev-generative-ui)[Next PageGoogle Antigravity](https://docs.copilotkit.ai/cookbook/google-antigravity)

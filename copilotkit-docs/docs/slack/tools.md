@@ -1,68 +1,38 @@
 ---
 url: https://docs.copilotkit.ai/slack/tools/
-title: Slack: Tools and context
+title: Tools and context
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:28:56.687323+00:00
+fetched_at: 2026-12-24T10:03:37.160986+00:00
 ---
 
-# Slack: Tools and context
+# Tools and context
 
 > Source: https://docs.copilotkit.ai/slack/tools/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelSlackAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/slack)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/slack/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/slack/tools)[Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/slack/rich-messages)[Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive)[Commands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/slack/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/slack/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Tools and context
-
-Build
 
 # Tools and context
 
 Give a Slack or Teams agent typed application actions and the right context for each managed turn.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 Channel tools let your agent call application code while it works in Slack or Teams. Context gives the agent information it should consider without exposing another callable action.
 
 Install the schema library used in these examples:
 
 Terminal
+
+Copy Text
     
     
     npm install zod
 
-## Add a channel-level tool#
+## Add a channel-level toolCopy Anchor Link
 
 Use `defineChannelTool` for actions that are available in every conversation. The parameter schema becomes the tool's JSON schema and types the handler.
 
 tools.ts
+
+Copy Text
     
     
     import { defineChannelTool } from "@copilotkit/channels";
@@ -83,6 +53,8 @@ tools.ts
 Register it when you create the Channel:
 
 channel.ts
+
+Copy Text
     
     
     import { createChannel } from "@copilotkit/channels";
@@ -111,11 +83,13 @@ Return information the model can act on:
 
 
 
-## Add stable context#
+## Add stable contextCopy Anchor Link
 
 Channel context is sent on every agent run:
 
 channel.ts
+
+Copy Text
     
     
     import { createChannel } from "@copilotkit/channels";
@@ -146,25 +120,19 @@ channel.ts
 
 Keep this list stable and small. Fetch frequently changing data through a tool instead of embedding stale snapshots in every prompt.
 
-## Use provider and user context for one turn#
+## Use provider and user context for one turnCopy Anchor Link
 
 On a managed Channel, `message.platform`, `thread.platform`, and a channel-level tool's `ctx.platform` report the native origin (`"slack"` or `"teams"`).
 
 Add native context when you run the agent:
 
 channel.ts
+
+Copy Text
     
     
     channel.onMessage(async ({ thread, message }) => {
       await thread.runAgent({
-        prompt: message.contentParts?.length
-          ? [
-              ...(message.text
-                ? [{ type: "text" as const, text: message.text }]
-                : []),
-              ...message.contentParts,
-            ]
-          : message.text,
         context: [
           { description: "Originating platform", value: message.platform },
           {
@@ -178,16 +146,19 @@ channel.ts
 If a tool must be scoped to the current person, define it inside the handler and pass it for that run. Its closure captures the trusted inbound identity:
 
 channel.ts
+
+Copy Text
     
     
     channel.onMessage(async ({ thread, message }) => {
-      if (!message.user) return;
+      const user = message.user;
+      if (!user) return;
       const listMyApprovals = defineChannelTool({
         name: "list_my_approvals",
         description: "List approvals assigned to the requesting user.",
         parameters: z.object({}),
         async handler() {
-          return approvals.forApplicationUser(message.user.id);
+          return approvals.forApplicationUser(user.id);
         },
       });
     
@@ -199,11 +170,13 @@ channel.ts
 
 Treat provider actor IDs as external identifiers. Use the resolved application `user` for personal product data, and check it for `null` before a write.
 
-## Render a tool result as native UI#
+## Render a tool result as native UICopy Anchor Link
 
 A tool can post a portable JSX message and return a short acknowledgement to the model:
 
 tools.tsx
+
+Copy Text
     
     
     import { defineChannelTool } from "@copilotkit/channels";
@@ -232,6 +205,8 @@ tools.tsx
 Enable Channels JSX before using this example:
 
 tsconfig.json
+
+Copy Text
     
     
     {
@@ -243,12 +218,18 @@ tsconfig.json
 
 The portable message is rendered as Slack Block Kit before Intelligence sends it to the conversation.
 
-## Where MCP belongs#
+To post a result as an image, see [Posting JSX as images](https://docs.copilotkit.ai/slack/posting-jsx-as-images).
 
-Connect MCP servers to the selected agent backend. The Channels SDK forwards channel tools over AG-UI alongside the tools already exposed by that agent, so you do not need a second channel-specific MCP transport. Start with [MCP tools](https://docs.copilotkit.ai/agentic-protocols/mcp), then use `defineChannelTool` only for actions that need the current channel conversation.
+## Where MCP belongsCopy Anchor Link
+
+Connect MCP servers to the selected agent backend. The Channels SDK forwards channel tools over AG-UI alongside the tools already exposed by that agent, so you do not need a second channel-specific MCP transport. Start with [MCP tools](https://docs.copilotkit.ai/slack/agentic-protocols/mcp), then use `defineChannelTool` only for actions that need the current channel conversation.
+
+To check the tool, mention the bot and ask for the status of INC-421. The agent calls `get_incident` and replies with the incident status.
 
 Continue with [interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive), or use the [Channel API reference](https://docs.copilotkit.ai/reference/channels/classes/Channel).
 
-### On this page
+How is this guide?
 
-Add a channel-level toolAdd stable contextUse provider and user context for one turnRender a tool result as native UIWhere MCP belongs
+GoodBad
+
+[Previous PageConnect and run your agent](https://docs.copilotkit.ai/slack/connect)[Next PageIdentity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)

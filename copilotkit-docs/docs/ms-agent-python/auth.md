@@ -2,122 +2,56 @@
 url: https://docs.copilotkit.ai/ms-agent-python/auth/
 title: Authentication
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:21:30.762819+00:00
+fetched_at: 2026-12-24T10:03:50.473055+00:00
 ---
 
 # Authentication
 
 > Source: https://docs.copilotkit.ai/ms-agent-python/auth/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMS Agent Framework (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ms-agent-python)[Quickstart](https://docs.copilotkit.ai/ms-agent-python/quickstart)[Build with agents](https://docs.copilotkit.ai/ms-agent-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ms-agent-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ms-agent-python/webmcp)
-
-Agent capabilities
-
-Microsoft Agent Framework
-
-[Authentication](https://docs.copilotkit.ai/ms-agent-python/auth)
-
-[Sub-agents](https://docs.copilotkit.ai/ms-agent-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ms-agent-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/ms-agent-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ms-agent-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ms-agent-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ms-agent-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ms-agent-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ms-agent-python/intelligence/channels)
-
-Hosting
-
-Backend
-
 Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ms-agent-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/ms-agent-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Authentication
-
-Agent capabilitiesMicrosoft Agent Framework
 
 # Authentication
 
-Secure your Microsoft Agent Framework agents with user authentication
+Pass user auth context from your frontend to the agent so it can scope tools, data, and decisions to the signed-in user.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Authentication
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+DemoCode
 
-## Overview#
+[](https://showcase-ms-agent-python-production.up.railway.app/demos/auth "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ms-agent-python/src/app/demos/auth "View the code on GitHub")
 
-Forward user authentication from your frontend to your AG-UI server:
+Waking up the demo
 
-  * **Frontend** : Pass tokens via `<CopilotKit headers={{ Authorization: token }}>`
-  * **Backend** : Validate tokens using ASP.NET Core authentication middleware
+You have a chat surface or a hook driving an agent and you want every agent run to know _who_ the request came from. By the end of this guide, your frontend will forward a token, and your backend will verify it before any agent code runs. If several users share one deployment, Thread authorization shows how to keep each user in their own threads.
+
+## When to use thisCopy Anchor Link
+
+  * **Multi-tenant apps** where the agent reads or writes per-user data.
+  * **Tool gating** where some tools should only run for authorised users.
+  * **Audit and billing** where every run needs an identity to attribute it to.
+  * **Session-aware UX** where the agent's behaviour depends on the user's role or permissions.
 
 
 
-## Frontend Setup#
+If you run the TypeScript runtime without Intelligence and do not need any of those, your agent can run anonymously. Intelligence runtimes require a trusted application-user identity for protected web requests.
 
-Pass your authentication token via the `headers` prop:
+Runtime authentication APIs
+
+The runtime hooks on this page use the TypeScript API. Python, Go, Ruby, and C#/.NET use their host's request and authentication APIs; follow their [Intelligence setup examples](https://docs.copilotkit.ai/ms-agent-python/intelligence/quickstart#connect-your-runtime). In every language, resolve the user from a verified session or token and keep the Intelligence API key on the server.
+
+## FrontendCopy Anchor Link
+
+Microsoft Agent Framework's AG-UI host expects authentication on a request header rather than the runtime properties channel. Pass the token via `<CopilotKit headers={...}>`:
+
+frontend/src/app/page.tsx
+
+Copy Text
     
+    
+    import { CopilotKit } from "@copilotkit/react-core/v2";
     
     <CopilotKit
       runtimeUrl="/api/copilotkit"
@@ -128,71 +62,24 @@ Pass your authentication token via the `headers` prop:
       <YourApp />
     </CopilotKit>
 
-## Backend Setup#
+## BackendCopy Anchor Link
 
-Configure authentication in your AG-UI server:
+Validation lives at the host process level: ASP.NET Core's JwtBearer middleware on the .NET host, FastAPI middleware on the Python host. Either way, the AG-UI endpoint refuses to dispatch the agent until the token is verified. As a result, by the time your tools run, the user identity is already trustworthy.
 
 .NETPython
 
-Program.cs
-    
-    
-    using Microsoft.Agents.AI;
-    using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
-    using Microsoft.AspNetCore.Authentication.JwtBearer;
-    using OpenAI;
-    using OpenAI.Chat;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    
-    // Configure JWT authentication
-    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-        .AddJwtBearer(options =>
-        {
-            options.Authority = builder.Configuration["JwtAuthority"];
-            options.Audience = builder.Configuration["JwtAudience"];
-            options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
-            {
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateLifetime = true,
-                ValidateIssuerSigningKey = true
-            };
-        });
-    
-    builder.Services.AddAuthorization();
-    builder.Services.AddAGUIServer();
-    
-    var app = builder.Build();
-    
-    app.UseAuthentication();
-    app.UseAuthorization();
-    
-    // Create and map your agent
-    string openAiApiKey = builder.Configuration["OPENAI_API_KEY"]
-        ?? throw new InvalidOperationException("Set OPENAI_API_KEY");
-    var openAI = new OpenAIClient(openAiApiKey);
-    var agent = openAI.GetChatClient("gpt-5.4-mini")
-        .AsAIAgent(name: "AGUIAssistant", instructions: "You are a helpful assistant.");
-    
-    app.MapAGUIServer("/", agent).RequireAuthorization();
-    
-    await app.RunAsync();
+agent/src/main.py
 
-agent/src/main.py (excerpt)
+Copy Text
     
     
-    from __future__ import annotations
-    import os
     from fastapi import FastAPI, HTTPException, Request, status
     from fastapi.middleware.cors import CORSMiddleware
-    from agent_framework import SupportsChatGetResponse
-    from agent_framework.openai import OpenAIChatClient
     from agent_framework.ag_ui import add_agent_framework_fastapi_endpoint
-    from azure.identity import DefaultAzureCredential
     from agent import create_agent
+    import os
     
-    app = FastAPI(title="CopilotKit + Microsoft Agent Framework (Python)")
+    app = FastAPI(title="CopilotKit + Microsoft Agent Framework")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
@@ -205,7 +92,6 @@ agent/src/main.py (excerpt)
     
     @app.middleware("http")
     async def auth_middleware(request: Request, call_next):
-        # Protect the AG-UI endpoint if a token is configured
         if REQUIRED_BEARER_TOKEN and request.url.path == "/":
             auth_header = request.headers.get("Authorization", "")
             if not auth_header.startswith("Bearer "):
@@ -215,106 +101,197 @@ agent/src/main.py (excerpt)
                 raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
         return await call_next(request)
     
-    # Build a chat client (same pattern as the Quickstart)
-    def _build_chat_client() -> SupportsChatGetResponse:
-        if bool(os.getenv("AZURE_OPENAI_ENDPOINT")):
-            deployment_name = os.getenv("AZURE_OPENAI_CHAT_DEPLOYMENT_NAME", "gpt-5.4-mini")
-            azure_api_key = os.getenv("AZURE_OPENAI_API_KEY")
-            return OpenAIChatClient(
-                model=deployment_name,
-                api_key=azure_api_key,
-                credential=None if azure_api_key else DefaultAzureCredential(),
-                azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
-            )
-        if bool(os.getenv("OPENAI_API_KEY")):
-            return OpenAIChatClient(
-                model=os.getenv("OPENAI_CHAT_MODEL_ID", "gpt-5.4-mini"),
-                api_key=os.getenv("OPENAI_API_KEY"),
-            )
-        raise RuntimeError("Set AZURE_OPENAI_ENDPOINT (uses az login unless AZURE_OPENAI_API_KEY is set) or OPENAI_API_KEY")
-    
-    chat_client = _build_chat_client()
+    chat_client = build_chat_client()  # Azure OpenAI or OpenAI
     my_agent = create_agent(chat_client)
     add_agent_framework_fastapi_endpoint(app=app, agent=my_agent, path="/")
 
-### Configuration#
-
-Add settings to your server configuration:
-
-.NETPython
-
-appsettings.json
-    
-    
-    {
-      "JwtAuthority": "https://login.microsoftonline.com/{your-tenant-id}/v2.0",
-      "JwtAudience": "api://{your-client-id}"
-    }
-
-Save the model key outside `appsettings.json`:
-    
-    
-    dotnet user-secrets init
-    dotnet user-secrets set OPENAI_API_KEY "<your-openai-api-key>"
+Settings live in `agent/.env`:
 
 agent/.env
+
+Copy Text
     
     
-    # Simple shared-secret example for demo purposes
     AUTH_BEARER_TOKEN=super-secret-demo-token
-
-### CORS (if needed)#
-
-If your frontend and backend are on different origins:
-
-Program.cs
-    
-    
-    builder.Services.AddCors(options =>
-    {
-        options.AddDefaultPolicy(policy =>
-        {
-            policy.WithOrigins("http://localhost:3000")
-                  .AllowAnyHeader()
-                  .AllowAnyMethod()
-                  .AllowCredentials();
-        });
-    });
-    
-    // ...
-    
-    app.UseCors();
-    app.UseAuthentication();
-    app.UseAuthorization();
-
-## Security Best Practices#
-
-  * Validate tokens on every request
-  * Scope data access to authenticated users
-  * Implement role-based access control in your agents
-  * Use HTTPS in production
-
-
 
 Avoid shared-secret bearer tokens in production
 
-Examples that validate a bearer token against a single shared secret (e.g., an environment variable) are for local demos only. For production, use proper authentication:
+Examples that validate against a single shared secret are for local demos only. For production, use proper authentication: validate JWTs with `Microsoft.AspNetCore.Authentication.JwtBearer` (.NET), or OAuth 2.0 / OpenID Connect JWT validation (Python).
 
-  * .NET: Validate JWTs with `Microsoft.AspNetCore.Authentication.JwtBearer` (as shown above), backed by your IdP (e.g., Entra ID).
-  * Python: Use OAuth 2.0 / OpenID Connect JWT validation or an API gateway that validates tokens before requests reach your AG‑UI server.
+## Tool gatingCopy Anchor Link
+
+The most common reason to wire auth is so individual tools can decline to run. Read the resolved user inside the tool's handler and bail if the role doesn't match:
+
+Copy Text
+    
+    
+    def delete_record(record_id: str, *, user: User):
+        if "admin" not in user.permissions:
+            raise PermissionError("admin role required")
+        # do the delete
+
+This composes with [Human in the loop](https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop): gate on auth first, surface a confirmation card next, execute last.
+
+## Thread authorizationCopy Anchor Link
+
+If several users share one deployment, each user must reach only their own threads. A verified token does not do this by itself. How much you build depends on your runtime:
+
+Runtime| Who scopes threads to a user  
+---|---  
+`CopilotRuntime` with `intelligence`| The runtime, via `identifyUser`.  
+`CopilotRuntime` from `@copilotkit/runtime/v2` without `intelligence`, with `identifyUser`| The runtime, with `InMemoryAgentRunner` or new `SqliteAgentRunner` threads. Legacy SQLite histories remain reachable by id; see below.  
+Anything else: no `identifyUser`, a custom runner, or a custom store| You do. See Scope threads yourself.  
+  
+### CopilotKit Intelligence scopes thread routesCopy Anchor Link
+
+The Intelligence runtime requires an `identifyUser` callback. Construction throws without one (or without at least one Channel). It runs on the server, once per request, and the id it returns is the scope the runtime hands to the platform. (`intelligence` below is a `CopilotKitIntelligence` instance; [Connect your runtime to Intelligence](https://docs.copilotkit.ai/ms-agent-python/intelligence/quickstart) covers building it.)
+
+app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
+    
+    
+    const runtime = new CopilotRuntime({
+      agents: { default: agent },
+      intelligence,
+      identifyUser: async (request) => {
+        const session = await verifyAppSession(request); // Your server-side auth.
+        if (!session?.user) throw new Error("Unauthorized"); // Backstop; see below.
+    
+        return { id: session.user.id, name: session.user.name };
+      },
+    });
+
+`identifyUser` is not an authentication gate
+
+Most routes resolve the caller through `identifyUser`, but **not all of them do**. The ones that don't never invoke your callback at all. Rejecting unauthenticated requests is `onRequest`'s job: it runs before routing, on every route, without exception. Treat `identifyUser` as the thing that _names_ an already-authenticated caller, never as the thing that decides whether a caller gets in.
+
+Where a route does resolve the caller, what matters next is whether that id is actually _carried to the platform_ as a scope:
+
+Route| Scoped to the resolved user?  
+---|---  
+`agent/run`, `agent/connect`| Yes  
+`threads/list`| Yes, and filtered by `agentId`, so `useThreads` returns the caller's threads rather than the project's  
+`threads/messages`| Yes  
+`threads/update` (rename via `PATCH`, delete via `DELETE`), `threads/archive`| Yes  
+Thread subscription token| Yes  
+`threads/events`, `threads/state`| Yes. The thread is fetched as the caller before the events or state are read  
+`agent/stop`| Yes: the thread is fetched as the caller before the run is aborted  
+  
+For everything in the Yes rows there is no ownership table to build. What you own is `identifyUser` itself:
+
+  * **Derive the id from a server-verified credential.** The callback receives the raw `Request`; whatever it returns is trusted from there on. Reading a user id straight out of a header or request body hands every caller the ability to name themselves.
+  * **Return a stable id.** It is the key threads hang off. If you change it (for example, by swapping an email for a subject claim), that user's existing threads stop resolving.
+  * **Send the`401` from `onRequest`.** Some routes, such as `transcribe` and `agent/suggest`, never call `identifyUser`. A throw in `identifyUser` returns a `500`, and a malformed id returns a `400`. Authenticate in `onRequest`, which runs on every route and can throw a `Response`. Keep the throw in `identifyUser` as a backstop.
 
 
 
-## Troubleshooting#
+A static `identifyUser` value is suitable only for a single-user demo. In a multi-user application every request must resolve the authenticated user, or those users share one thread scope.
 
-**Token not reaching server** : Verify the `Authorization` header is set in `<CopilotKit>` and forwarded through any proxies.
+See [Scope AG-UI Streams to the signed-in user](https://docs.copilotkit.ai/ms-agent-python/threads-lifecycle#scope-rich-threads-to-the-signed-in-user) for the full runtime contract.
 
-**Invalid token** : Ensure the token includes the `Bearer ` prefix.
+### Scope threads yourselfCopy Anchor Link
 
-**CORS errors** : Configure CORS if frontend and backend are on different origins (see CORS section).
+Without `identifyUser`, the runtime has no user to bind a thread to. A thread created without identity then works as a capability: whoever holds its id can read and continue that thread.
 
-For more details, see [Microsoft's JWT authentication guide](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication).
+The default `InMemoryAgentRunner` and `SqliteAgentRunner` enforce ownership when you set `identifyUser` on the `CopilotRuntime` from `@copilotkit/runtime/v2`: new threads belong to the identity of their first run, and another user's thread reads like an unknown one. An auth hook alone does not do this, because it tells the runtime nothing about who the caller is. The compatibility `CopilotRuntime` from `@copilotkit/runtime` forwards `identifyUser` only with Intelligence, so its local threads stay reachable by id.
 
-### On this page
+SQLite histories stored before owners were recorded (schema 1) stay unowned and reachable by id, even after an identified run. Apply your own authorization gate or migration policy to those histories.
 
-OverviewFrontend SetupBackend SetupConfigurationCORS (if needed)Security Best PracticesTroubleshooting
+Without `identifyUser`, `InMemoryAgentRunner` returns `403` for `GET /threads` and `POST /threads/clear` unless you set `threads: { access: "open" }`. Any caller holding an anonymous thread's id can use the other [thread routes](https://docs.copilotkit.ai/ms-agent-python/backend/runtime-endpoints#thread-routes) to read and continue that thread. The `"open"` option also allows listing and clearing anonymous threads; it never makes an identified user's threads reachable by other users or anonymous callers. Anything extending `InMemoryAgentRunner`, such as `AgentCoreRunner`, inherits the same store. `SqliteAgentRunner` does not serve local read routes: those return `422`.
+
+The rest of this section is the pattern for a custom store or a runner that does not enforce owners.
+
+#### Own the mappingCopy Anchor Link
+
+Whatever stores your threads, keep a record of who each one belongs to. The minimum is a table your runtime can query:
+
+Copy Text
+    
+    
+    create table thread_owners (
+      thread_id text primary key,
+      user_id   text not null
+    );
+    create index on thread_owners (user_id);
+
+Write a row when a conversation is first created. See [minting a thread with your own API](https://docs.copilotkit.ai/ms-agent-python/threads-lifecycle#creating-a-thread-with-your-own-api-on-the-first-message) for where that hooks into the chat lifecycle.
+
+#### Enforce it in `onBeforeHandler`Copy Anchor Link
+
+`onRequest` runs before routing, so it can't see which thread is being addressed. `onBeforeHandler` runs after, and receives a `route` that names the operation and (for thread-scoped routes) the `threadId`:
+
+Copy Text
+    
+    
+    const handler = createCopilotRuntimeHandler({
+      runtime,
+      basePath: "/api/copilotkit",
+      hooks: {
+        onRequest: async ({ request }) => {
+          // Authenticate first: reject anonymous callers outright.
+          const user = await verifyRequest(request);
+          if (!user) throw new Response("Unauthorized", { status: 401 });
+        },
+    
+        onBeforeHandler: async ({ request, route }) => {
+          const user = await verifyRequest(request);
+    
+          // Routes that name a thread directly.
+          if ("threadId" in route) {
+            if (!(await userOwnsThread(user.id, route.threadId))) {
+              throw new Response("Forbidden", { status: 403 });
+            }
+            return;
+          }
+    
+          // agent/run and agent/connect carry the thread in the body instead.
+          if (route.method === "agent/run" || route.method === "agent/connect") {
+            // Clone: the handler still needs to read the original body.
+            const { threadId } = await request.clone().json();
+            if (threadId && !(await userOwnsThread(user.id, threadId))) {
+              throw new Response("Forbidden", { status: 403 });
+            }
+          }
+        },
+      },
+    });
+
+The routes that carry a `threadId` on `route` are `agent/stop`, `threads/update`, `threads/archive`, `threads/messages`, `threads/events`, and `threads/state`.
+
+A thread id is not a secret
+
+Treat `threadId` as a public identifier, like a database primary key in a URL. It travels through the browser, appears in logs, and is trivially enumerable if you mint sequential ids. Authorization has to be an explicit ownership check, never "they knew the id, so they must own it". Minting UUIDs makes guessing impractical but is not itself a control.
+
+#### Filter the thread listCopy Anchor Link
+
+`threads/list` has no `threadId` to check, so `onBeforeHandler` has nothing to authorize against. Off the platform, a custom store returns exactly what you wrote. Build the list from your own ownership table instead, and drive the chat with the selected id.
+
+Filter server-side. Hiding rows in the UI leaves the underlying route open.
+
+`threads/clear` is the other route with no `threadId` on `route`, so the only decision `onBeforeHandler` can make is whether to allow the call. With the in-memory runner, the route returns `403` without `identifyUser` unless `threads: { access: "open" }` is set. That option clears anonymous threads. With `identifyUser` on the `/v2` runtime, it clears only the caller's threads.
+
+With no platform thread store, the ownership table above _is_ your thread list.
+
+## Security checklistCopy Anchor Link
+
+  * **Always validate** the token on the backend. Never trust the frontend's claim.
+  * **Scope every read and write** to the resolved user. Auth context only matters if you actually use it to filter data.
+  * **Authenticate in`onRequest`.** It is the only hook that runs on every route. `identifyUser` names a caller; it does not gate one, and some routes never invoke it.
+  * **Bind threads to a user.** On CopilotKit Intelligence that means a correct `identifyUser`. Off it, set `identifyUser` on a `/v2` runtime with a runner that enforces owners, or add an ownership check on every thread route rather than only at login. See Thread authorization.
+  * **Use HTTPS in production.** The Bearer token is sensitive.
+
+
+
+### LaterCopy Anchor Link
+
+  * **Don't log raw tokens.** Log the resolved user id (or `anonymous`) instead.
+  * **Refresh strategy.** Your frontend is responsible for rotating expired tokens before they reach the agent. CopilotKit doesn't refresh on your behalf.
+
+
+
+How is this guide?
+
+GoodBad
+
+[Previous PageDeploy to any runtime](https://docs.copilotkit.ai/ms-agent-python/runtime-server-adapter)[Next PageAWS AgentCore](https://docs.copilotkit.ai/ms-agent-python/deploy/agentcore)

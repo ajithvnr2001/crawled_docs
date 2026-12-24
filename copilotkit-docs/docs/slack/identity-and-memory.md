@@ -1,57 +1,23 @@
 ---
 url: https://docs.copilotkit.ai/slack/identity-and-memory/
-title: Slack: Identity and Memory
+title: Identity and Memory
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:27:19.684338+00:00
+fetched_at: 2026-12-24T10:03:42.206344+00:00
 ---
 
-# Slack: Identity and Memory
+# Identity and Memory
 
 > Source: https://docs.copilotkit.ai/slack/identity-and-memory/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelSlackAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/slack)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/slack/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/slack/tools)[Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/slack/rich-messages)[Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive)[Commands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/slack/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/slack/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Identity and Memory
-
-Build
 
 # Identity and Memory
 
 Resolve provider actors to application users and grant Intelligence Memory safely for each Channel run.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 Your Channel already receives provider-scoped conversations and actors. This guide maps those actors to your application's users, then grants user or project Memory explicitly for each agent run.
 
-## Separate the conversation, actor, and application user#
+## Separate the conversation, actor, and application userCopy Anchor Link
 
 One provider conversation can contain several people. Channels therefore keeps three identities separate:
 
@@ -63,13 +29,15 @@ Application user| Canonical user returned by your `identifyUser` policy| Develop
   
 A `Thread` does not have a personal owner. The person who installed the app, started the conversation, or sent the first message does not become the Memory subject for later participants. Resolve the current actor independently on every event.
 
-### Map the current provider actor#
+### Map the current provider actorCopy Anchor Link
 
 `identifyUser` receives the normalized provider, tenant, installation, actor, conversation, and event. Return an application-controlled `{ id, name }` when a trusted mapping exists, or `null` when the actor is intentionally unlinked.
 
 For Slack, `tenant.id` identifies the workspace and `actor.id` identifies the Slack account. Channels, private channels, group DMs, and shared threads can all contain several actors, so include the workspace in the external-identity key.
 
 channel.ts
+
+Copy Text
     
     
     import { createChannel } from "@copilotkit/channels";
@@ -93,11 +61,13 @@ Replace the map with a lookup in the account-linking data your application owns.
 
 Returning `null` means that the actor is deliberately unlinked. Throw only when the identity system itself failed. When the adapter provides `lookupProfile`, you may use it to enrich a confirmed provider identity, but profile data does not establish a canonical application account by itself.
 
-### Grant Memory for one run#
+### Grant Memory for one runCopy Anchor Link
 
 Intelligence Memory is off unless the current `runAgent` call grants access. Each `user` or `project` scope accepts `"none"`, `"read"`, or `"read-write"`:
 
 channel.ts
+
+Copy Text
     
     
     channel.onMessage(async ({ thread, message }) => {
@@ -112,13 +82,15 @@ channel.ts
 
 Omitting a scope disables it for that run. Project-only Memory works when `identifyUser` returns `null`; user Memory fails before the agent starts unless the current event resolved to an application user.
 
-In a shared channel or group chat, project Memory is the safer default. Grant user Memory only when the current turn clearly acts for the resolved individual. Never reuse the installer, thread creator, or first participant as the personal Memory subject for everyone else.
+In a shared channel or group chat, project Memory is the safer default. Grant user Memory only when the current turn clearly acts for the resolved individual. Never reuse the installer, thread creator, or first participant as the user Memory subject for everyone else.
 
-### Choose the subject when resuming an approval#
+### Choose the subject when resuming an approvalCopy Anchor Link
 
 A resumed run can grant Memory too. In the callback for a registered component, choose which trusted participant supplies the subject when you grant user Memory:
 
 approval-button.tsx
+
+Copy Text
     
     
     import { Button } from "@copilotkit/channels/ui";
@@ -155,9 +127,9 @@ approval-button.tsx
 
 
 
-Use `"initiator"` when an approval belongs to the person who started the workflow. Use `"actor"` when the current approver should supply the personal context. See [Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive) for the complete registered component and post-and-resume flow.
+Use `"initiator"` when an approval belongs to the person who started the workflow. Use `"actor"` when the current approver should supply the user Memory. Only the person who started the workflow can resume it unless you also pass `answerableBy: "conversation"`, so `"actor"` differs from `"initiator"` only with that option. With `subject: "initiator"` and `answerableBy: "conversation"`, anyone in the conversation can resume a run that uses the initiator's Memory. See [Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive) for the complete registered component and post-and-resume flow.
 
-### Verify the identity boundary#
+### Verify the identity boundaryCopy Anchor Link
 
 Exercise the mapping with separate provider accounts before enabling it in a shared conversation:
 
@@ -168,9 +140,9 @@ Exercise the mapping with separate provider accounts before enabling it in a sha
 
 
 
-The boundary is ready when every event resolves its current actor, personal Memory follows only that resolved user, and project Memory follows the explicit grant for the run.
+The boundary is ready when every event resolves its current actor, user Memory follows only that resolved user, and project Memory follows the explicit grant for the run.
 
-## Handle stable identity and Memory failures#
+## Handle stable identity and Memory failuresCopy Anchor Link
 
 Identity and Memory validation fails before the agent runs. The public errors expose stable codes:
 
@@ -185,6 +157,8 @@ Code| Meaning
   
 Use [Threads and state](https://docs.copilotkit.ai/slack/threads-and-state) for conversation-scoped workflow state and [History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts) for provider history and SDK-owned user transcripts. Those records are separate from per-run Intelligence Memory.
 
-### On this page
+How is this guide?
 
-Separate the conversation, actor, and application userHandle stable identity and Memory failures
+GoodBad
+
+[Previous PageTools and context](https://docs.copilotkit.ai/slack/tools)[Next PageRich messages and components](https://docs.copilotkit.ai/slack/rich-messages)

@@ -1,56 +1,36 @@
 ---
 url: https://docs.copilotkit.ai/slack/render-and-carousel/
-title: Slack: Render and carousel
+title: Render and carousel
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:46:09.851185+00:00
+fetched_at: 2026-12-24T10:03:41.884021+00:00
 ---
 
-# Slack: Render and carousel
+# Render and carousel
 
 > Source: https://docs.copilotkit.ai/slack/render-and-carousel/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelSlackAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/slack)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/slack/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/slack/tools)[Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/slack/rich-messages)[Posting JSX as images](https://docs.copilotkit.ai/slack/posting-jsx-as-images)[Render and carousel](https://docs.copilotkit.ai/slack/render-and-carousel)[Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive)[Commands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/slack/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/slack/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Build
 
 # Render and carousel
 
 Mix native channel UI with React snapshots in one message using Render and Carousel.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 You want native text plus React cards in one message. A header, a sale note, and a Buy button sit next to a product card that your app already draws in React.
 
 Wrap each snapshot in `<Render alt>`. Group the slides in `<Carousel>`. The SDK draws each snapshot to a PNG and keeps the rest as native channel UI.
+
+Copy Text
     
+    
+    import {
+      Button,
+      Carousel,
+      CarouselCard,
+      Header,
+      Message,
+      Render,
+      Section,
+    } from "@copilotkit/channels/ui";
     
     <Message>
       <Header>This week</Header>
@@ -78,7 +58,12 @@ Wrap each snapshot in `<Render alt>`. Group the slides in `<Carousel>`. The SDK 
 
 `alt` is required and must not be blank on `<Render>`. Its canvas inherits `render.width` and `render.height`, defaulting to 720 by 480 pixels. Set `width` and `height` on an individual `<Render>` to override them.
 
-`<Image url>` is still a public URL image. It does not take children. Inside a carousel, supply both a URL and nonblank `alt` text. A carousel accepts 1 to 10 slides; each `<CarouselCard>` allows one header, one section, one image or snapshot, and up to three native buttons.
+`<Image url>` shows a public URL image. It does not take children. Inside a carousel, supply both a URL and nonblank `alt` text. Carousel limits:
+
+  * A carousel holds 1 to 10 slides.
+  * A `<CarouselCard>` holds at most one header, one section, one image or snapshot, and three native buttons.
+
+
 
 Use `thread.post()` or `thread.update()` for messages containing `<Render>`. These native messages keep normal message references and button callbacks. Ephemeral snapshots are unsupported: `thread.postEphemeral()` rejects `<Render>` before posting.
 
@@ -88,7 +73,7 @@ A Channels `<Button>` inside `<Render>` throws. A host HTML button is fine. The 
 
 Set the renderer, fonts, and styles once on `createChannel({ render })`. `<Render>` needs `render.renderer`, the same as an image post. See [Posting JSX as images](https://docs.copilotkit.ai/slack/posting-jsx-as-images).
 
-The Slack example posts this mix with `/carousel` or by asking the bot to show a carousel (`render_carousel` in `examples/slack`).
+The Slack example posts this mix when you ask the agent to show a carousel. The agent calls the `render_carousel` tool in `examples/slack`.
 
 This feature targets managed Slack and Teams:
 
@@ -97,9 +82,15 @@ This feature targets managed Slack and Teams:
 
 
 
-Run `pnpm channel` in `examples/slack` for the managed example. Existing direct adapters and Discord and WhatsApp behavior are unchanged.
+Run `pnpm channel` in `examples/slack` for the managed example. Direct adapters, including Discord and WhatsApp, reject `<Render>` with an error.
 
 Managed platform| Carousel output  
 ---|---  
 Slack| Native carousel with interactive buttons  
-Teams| Adaptive Card carousel with interactive actions
+Teams| Adaptive Card carousel with interactive actions  
+  
+How is this guide?
+
+GoodBad
+
+[Previous PagePosting JSX as images](https://docs.copilotkit.ai/slack/posting-jsx-as-images)[Next PageInteractive messages and approvals](https://docs.copilotkit.ai/slack/interactive)

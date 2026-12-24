@@ -1,92 +1,56 @@
 ---
 url: https://docs.copilotkit.ai/slack/history-and-transcripts/
-title: Slack: History and transcripts
+title: History and transcripts
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:27:19.788785+00:00
+fetched_at: 2026-12-24T10:03:42.283383+00:00
 ---
 
-# Slack: History and transcripts
+# History and transcripts
 
 > Source: https://docs.copilotkit.ai/slack/history-and-transcripts/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelSlackAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/slack)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/slack/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/slack/tools)[Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/slack/rich-messages)[Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive)[Commands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/slack/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/slack/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-History and transcripts
-
-Production
 
 # History and transcripts
 
 Distinguish Intelligence-managed conversation history from the optional SDK transcript store, and use each without duplicating turns.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Your agent needs earlier messages to answer well. Some apps also need one record per user across Slack and Teams. Pick the source by what you need:
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Need| Use  
+---|---  
+Continue the current Slack or Teams conversation| Managed conversation history  
+Inspect recent text in one provider thread| `thread.getMessages()`  
+Carry user context between Slack and Teams| SDK transcripts with a stable identity  
+Store workflow progress| `thread.state()`  
+Meet application deletion or retention requirements| A durable SDK transcript store plus your provider/Intelligence policies  
+  
+Managed conversation history rebuilds the current provider thread for the agent. SDK transcripts are an application-owned record, keyed by identity, that can span providers and conversations. They are not interchangeable.
 
-Channels exposes two different history systems:
-
-  * Intelligence-managed conversation history rebuilds the selected provider thread for the agent.
-  * SDK transcripts create an application-owned, identity-keyed record that can span providers and conversations.
-
-
-
-Choose one based on the behavior you need. They are not interchangeable.
-
-## Use managed conversation history#
+## Use managed conversation historyCopy Anchor Link
 
 On each delivered turn, Intelligence fetches recent messages for that native conversation and seeds a fresh agent instance. The default history limit in the managed adapter is 20 messages.
 
-The current inbound turn is not part of the fetched history. `runAgent()` automatically injects it when `prompt` is omitted. Build an explicit prompt when you need both the message text and hydrated attachments:
+The managed conversation history already holds the current turn, with its text and hydrated attachments. Call `runAgent()` without a `prompt` to answer it:
 
 channel.ts
+
+Copy Text
     
     
-    channel.onMessage(async ({ thread, message }) => {
-      await thread.runAgent({
-        prompt: message.contentParts?.length
-          ? [
-              ...(message.text
-                ? [{ type: "text" as const, text: message.text }]
-                : []),
-              ...message.contentParts,
-            ]
-          : message.text,
-      });
+    channel.onMessage(async ({ thread }) => {
+      await thread.runAgent();
     });
 
-Create a fresh agent for every `conversationKey`; the managed adapter assigns the reconstructed messages to that instance. Sharing one mutable agent between threads can leak or overwrite history.
+Create a fresh agent for every `conversationKey`; the managed adapter assigns the managed conversation history to that instance. Sharing one mutable agent between threads can leak or overwrite history.
 
-## Read the current provider thread#
+## Read the current provider threadCopy Anchor Link
 
 `thread.getMessages()` returns a best-effort, oldest-first text view of recent history:
 
 read-thread.ts
+
+Copy Text
     
     
     const messages = await thread.getMessages();
@@ -94,9 +58,9 @@ read-thread.ts
       .map((message) => `${message.isBot ? "Agent" : "User"}: ${message.text}`)
       .join("\n");
 
-On the managed path, history-fetch failures return `[]` instead of failing the turn. The method is text-oriented: binary image, audio, and video content is available to the agent through multimodal history, but is not reproduced as binary data in `ThreadMessage`.
+On the managed path, `getMessages()` throws when the history fetch fails. Catch the error if the turn must continue without history. The method is text-oriented: binary image, audio, and video content is available to the agent through multimodal history, but is not reproduced as binary data in `ThreadMessage`.
 
-## Add cross-platform SDK transcripts#
+## Add cross-platform SDK transcriptsCopy Anchor Link
 
 Use SDK transcripts when your application needs a user-centric record across Slack and Teams. Configure top-level `identifyUser` and `store.transcripts`. When identity resolves to `null`, the transcript bridge skips personal reads and writes.
 
@@ -105,13 +69,17 @@ Resolve the current actor first
 Read [Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory) before using a provider actor as an application user. A shared provider conversation has no personal owner, and each event resolves its actor independently.
 
 channel.ts
+
+Copy Text
     
     
     import { createChannel } from "@copilotkit/channels";
+    import { accounts } from "./accounts.js";
+    import { makeAgent } from "./agent.js";
     import { durableStateStore } from "./state-store.js";
     
     const channel = createChannel({
-      name: required("CHANNEL_CODE"),
+      name: process.env.CHANNEL_CODE,
       identifyUser: async ({ provider, actor }) => {
         const account = await accounts.findByExternalIdentity({
           provider,
@@ -133,11 +101,13 @@ Provider user ids are not cross-platform identities. Resolve them to a stable ap
 
 The transcript list facet must be durable if this record must survive a restart. The default `MemoryStore` is not sufficient.
 
-## Let `runAgent` bridge the transcript once#
+## Let `runAgent` bridge the transcript onceCopy Anchor Link
 
 Set `transcript: true` to inject prior SDK transcript entries, append the current user turn, run the agent, and capture its reply:
 
 channel.ts
+
+Copy Text
     
     
     channel.onMessage(async ({ thread, message }) => {
@@ -149,11 +119,13 @@ channel.ts
 
 Do not also call `channel.transcripts.append()` for the same user and assistant turns. `runAgent({ transcript: ... })` owns that bridge and manual appends would duplicate the record.
 
-## Query and delete the application record#
+## Query and delete the application recordCopy Anchor Link
 
 `channel.transcripts` is available after the runner starts the Channel:
 
 transcripts.ts
+
+Copy Text
     
     
     const recent = await channel.transcripts.list({
@@ -169,18 +141,10 @@ transcripts.ts
 
 `delete()` removes the SDK-owned transcript for that user; provider history and any separate Intelligence retention policy remain independent.
 
-## Pick the right source#
-
-Need| Use  
----|---  
-Continue the current Slack or Teams conversation| Managed conversation history  
-Inspect recent text in one provider thread| `thread.getMessages()`  
-Carry user context between Slack and Teams| SDK transcripts with a stable identity  
-Store workflow progress| `thread.state()`  
-Meet application deletion or retention requirements| A durable SDK transcript store plus your provider/Intelligence policies  
-  
 See the [`Transcripts` reference](https://docs.copilotkit.ai/reference/channels/classes/Transcripts) and [persistence guide](https://docs.copilotkit.ai/slack/persistence-and-scaling) before enabling this in production.
 
-### On this page
+How is this guide?
 
-Use managed conversation historyRead the current provider threadAdd cross-platform SDK transcriptsLet runAgent bridge the transcript onceQuery and delete the application recordPick the right source
+GoodBad
+
+[Previous PagePersistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[Next PageDeploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)

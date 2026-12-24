@@ -1,61 +1,29 @@
 ---
 url: https://docs.copilotkit.ai/slack/rich-messages/
-title: Slack: Rich messages and components
+title: Rich messages and components
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:28:39.452427+00:00
+fetched_at: 2026-12-24T10:03:41.963250+00:00
 ---
 
-# Slack: Rich messages and components
+# Rich messages and components
 
 > Source: https://docs.copilotkit.ai/slack/rich-messages/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelSlackAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/slack)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/slack/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/slack/tools)[Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/slack/rich-messages)[Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive)[Commands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/slack/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/slack/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Rich messages and components
-
-Build
 
 # Rich messages and components
 
 Build portable channel UI that renders as Slack Block Kit or Microsoft Teams Adaptive Cards, with explicit provider fallbacks.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 Channels JSX lets application code describe a message once and lets the selected provider renderer turn it into native UI. The same component can produce Slack Block Kit or a Microsoft Teams Adaptive Card.
 
-## Enable Channels JSX#
+## Enable Channels JSXCopy Anchor Link
 
 Channels JSX does not use React at runtime. Point the TypeScript JSX transform at `@copilotkit/channels`:
 
 tsconfig.json
+
+Copy Text
     
     
     {
@@ -73,9 +41,11 @@ tsconfig.json
 
 Keep `"type": "module"` in `package.json` and use `.tsx` for files containing JSX.
 
-## Build a portable status card#
+## Build a portable status cardCopy Anchor Link
 
 incident-card.tsx
+
+Copy Text
     
     
     import {
@@ -111,6 +81,8 @@ incident-card.tsx
 Post the component from a message handler or tool:
 
 channel.tsx
+
+Copy Text
     
     
     channel.onMessage(async ({ thread }) => {
@@ -124,9 +96,11 @@ channel.tsx
       );
     });
 
+Send any message in the conversation. The incident card appears with its header, summary, owner, and status.
+
 Use named components with JSON-serializable props when they contain callbacks, then register them in `createChannel({ components: [...] })`. Pure display components do not need registration.
 
-## Know what each provider renders#
+## Know what each provider rendersCopy Anchor Link
 
 Channels component| Slack| Microsoft Teams  
 ---|---|---  
@@ -143,7 +117,14 @@ Channels component| Slack| Microsoft Teams
   
 Unknown or unsupported nodes are omitted instead of failing the whole message. That makes portable rendering resilient, but it also means the text around an optional visual must still carry the important result.
 
-`Select` and `Input` have different interaction behavior by provider. Managed Slack dispatches those controls directly. Managed Teams renders Adaptive Card fields and submits them with a `Button`'s `Action.Submit`; that Button callback receives the other named fields in `ctx.values`. Teams does not dispatch `Select.onSelect` or `Input.onSubmit` independently.
+To post your own React component as an image, see [Posting JSX as images](https://docs.copilotkit.ai/slack/posting-jsx-as-images). To mix native text with React snapshots in one message, see [Render and carousel](https://docs.copilotkit.ai/slack/render-and-carousel).
+
+`Select` and `Input` behave differently by provider:
+
+  * Managed Slack: `Select` and `Input` dispatch their own callbacks.
+  * Managed Teams: the fields submit with a `Button`'s `Action.Submit`, and that Button callback receives them in `ctx.values`. `Select.onSelect` and `Input.onSubmit` do not run.
+
+
 
 Slack text is translated from GitHub-flavored Markdown to `mrkdwn`. Collections and strings are clamped to Slack's native limits. If a message exceeds the top-level block budget, the renderer adds a truncation notice.
 
@@ -151,11 +132,13 @@ Although the direct Slack renderer can return an attachment accent, the current 
 
 Do not put essential information only in `Chart`: the Slack renderer currently skips chart nodes. Pair a chart with a `Section`, `Fields`, or `Table`.
 
-## Update a message safely#
+## Update a message safelyCopy Anchor Link
 
 `thread.post()` returns a `MessageRef` that can be updated during the current managed delivery:
 
 update.tsx
+
+Copy Text
     
     
     const ref = await thread.post(<IncidentCard {...incident} status="Loading" />);
@@ -166,12 +149,14 @@ Do not persist that ref and assume it remains updateable in a later delivery. Fo
 
 Managed Slack supports post, update, and delete frames.
 
-## Keep provider-specific payloads at the edge#
+## Keep provider-specific payloads at the edgeCopy Anchor Link
 
 The `{ raw: nativePayload, provider }` escape hatch is part of the low-level renderable type, but it is not portable. Tag Slack Block Kit with `provider: "slack"` and a Teams Adaptive Card object with `provider: "teams"`. A provider mismatch fails explicitly before the effect reaches the provider. Prefer Channels components in shared managed code.
 
 Use [interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive) for callbacks, or browse the [Channels UI reference](https://docs.copilotkit.ai/reference/channels/components/Message) for component props.
 
-### On this page
+How is this guide?
 
-Enable Channels JSXBuild a portable status cardKnow what each provider rendersUpdate a message safelyKeep provider-specific payloads at the edge
+GoodBad
+
+[Previous PageIdentity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Next PagePosting JSX as images](https://docs.copilotkit.ai/slack/posting-jsx-as-images)

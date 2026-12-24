@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/custom-look-and-feel/slots/
 title: Slots (Subcomponents)
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:24.687995+00:00
+fetched_at: 2026-12-24T10:03:31.097219+00:00
 ---
 
 # Slots (Subcomponents)

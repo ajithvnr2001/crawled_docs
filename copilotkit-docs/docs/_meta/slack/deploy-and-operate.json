@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/slack/deploy-and-operate/",
   "file": "slack/deploy-and-operate.md",
-  "title": "Slack: Deploy and operate",
+  "title": "Deploy and operate",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:27:08.715751+00:00",
-  "html_len": 166456,
-  "md_len": 9406,
-  "depth": 0
+  "fetched_at": "2026-12-24T10:03:42.913143+00:00"
 }

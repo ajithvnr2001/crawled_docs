@@ -2,116 +2,20 @@
 url: https://docs.copilotkit.ai/troubleshooting/event-inspector/
 title: AG-UI Event Inspector
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T10:48:44.342336+00:00
+fetched_at: 2026-12-24T10:03:38.837397+00:00
 ---
 
 # AG-UI Event Inspector
 
 > Source: https://docs.copilotkit.ai/troubleshooting/event-inspector/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
 Troubleshooting
-
-[Common Copilot Issues](https://docs.copilotkit.ai/troubleshooting/common-issues)[Error message reference](https://docs.copilotkit.ai/troubleshooting/error-reference)[Error Debugging & Observability](https://docs.copilotkit.ai/troubleshooting/error-debugging)[Inspector and dev console](https://docs.copilotkit.ai/troubleshooting/inspector-dev-console)[Debug Mode](https://docs.copilotkit.ai/troubleshooting/debug-mode)[AG-UI Event Inspector](https://docs.copilotkit.ai/troubleshooting/event-inspector)[Hook Explorer](https://docs.copilotkit.ai/troubleshooting/hook-explorer)
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-AG-UI Event Inspector
-
-OtherTroubleshooting
 
 # AG-UI Event Inspector
 
 Inspect AG-UI events in real time with the VSCode extension
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 The AG-UI Event Inspector gives you a live view of every event flowing between your CopilotKit runtime and client. Instead of sprinkling `console.log` statements through your agent code, you can watch the full AG-UI event stream in a filterable, color-coded panel inside VS Code.
 
@@ -123,88 +27,104 @@ Use it when:
 
 
 
-The in-app Inspector locks the Threads tab when the Runtime does not advertise the Threads list capability, regardless of license metadata. The locked view offers **Copy setup prompt** and **Talk to an Engineer**. See [Inspector](https://docs.copilotkit.ai/inspector#enable-or-repair-intelligence) for the setup flow.
+To debug on the client instead, use the in-app [Inspector](https://docs.copilotkit.ai/inspector).
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
-  * A CopilotKit runtime running locally with `NODE_ENV` set to `development`, or with `debug` enabled on the runtime
+  * A CopilotKit runtime running locally with `NODE_ENV` set to `development`, or with `exposeDebugEvents: true` on the runtime
   * The [CopilotKit VS Code extension](https://docs.copilotkit.ai/vs-code-extension) installed
 
 
 
-The `/cpk-debug-events` endpoint streams every event of every thread, including full message content, to any subscriber. It is served in exactly two cases: `NODE_ENV` is `development`, or the runtime sets `debug`. Everywhere else it returns 404.
+The `/cpk-debug-events` endpoint streams every event of every thread, including full message content, to any subscriber, and `identifyUser` does not scope it. Whether it is served depends on `NODE_ENV` and on two runtime options:
 
-An _unset_ `NODE_ENV` counts as everywhere else. A plain `node server.js` sets no value, so a self-hosted runtime does not expose the feed by accident. If you need it on such a host, ask for it explicitly:
+`NODE_ENV`| `debug` off| `debug` on| `exposeDebugEvents: true`  
+---|---|---|---  
+`development`| Served| Served| Served  
+`test`| 404| Served| Served  
+Anything else, including unset, `prod` and `staging`| 404| 404| Served, with a warning  
+  
+This table applies when the runtime serves web routes. A Channels-only CopilotKit Intelligence runtime without web `identifyUser` returns `404` for this endpoint, even with `exposeDebugEvents: true`. Adding `identifyUser` makes the route available under the table's conditions; it does not filter the feed by user.
+
+A plain `node server.js` sets no `NODE_ENV`, so a self-hosted runtime does not expose the feed by accident, and `debug` alone keeps the route closed there. You can keep debug logging without publishing conversations. To open the route on such a host, set `NODE_ENV=development` for a local runtime, or opt in by name. The runtime logs a warning once per process when the option opens the route outside `development` and `test`:
+
+Copy Text
     
     
-    const runtime = new CopilotRuntime({ agents, debug: true });
+    const runtime = new CopilotRuntime({ agents, exposeDebugEvents: true });
 
 Treat that as you would any other way of reading conversation content, and do not enable it on a runtime the public can reach.
 
-This stream carries the AG-UI events a **self-hosted** runtime sends over SSE. A runtime configured with `intelligence` does not send them: it answers runs over CopilotKit Intelligence's realtime connection instead. On that runtime `/cpk-debug-events` still connects and reports `: connected`, then stays empty. To trace an Intelligence-backed run, use the in-app [Inspector](https://docs.copilotkit.ai/inspector), which reads the events on the client.
+This stream carries the AG-UI events a **self-hosted** runtime sends over SSE. A runtime configured with `intelligence` does not send them: it answers runs over CopilotKit Intelligence's realtime connection instead. On that runtime With web `identifyUser` and the feed enabled, `/cpk-debug-events` connects and reports `: connected`, then stays empty. To trace an Intelligence-backed run, use the in-app [Inspector](https://docs.copilotkit.ai/inspector), which reads the events on the client.
 
-## Connect and inspect#
+## Connect and inspectCopy Anchor Link
 
-### Ensure your runtime is running in development mode#
+### Run your runtime in development modeCopy Anchor Link
 
-The debug event endpoint is available at `GET {runtimeUrl}/cpk-debug-events`. It activates automatically when `NODE_ENV` is `development`, which `next dev` and most dev servers set for you — no extra configuration needed. On a host that sets no `NODE_ENV`, set `debug: true` on the runtime instead.
+The debug event endpoint is available at `GET {runtimeUrl}/cpk-debug-events` when the runtime serves web routes. It activates automatically when `NODE_ENV` is `development`, which `next dev` and most dev servers set for you. No extra configuration is needed. On a host that sets no `NODE_ENV`, set `exposeDebugEvents: true` on the runtime instead.
 
 The path is relative to the `basePath` the runtime is mounted at, not to the server's origin. A runtime mounted at `/api/copilotkit` on port 8200 serves the stream at `http://localhost:8200/api/copilotkit/cpk-debug-events`; requesting `http://localhost:8200/cpk-debug-events` returns `404 {"error":"Not found"}`. Confirm the URL before you connect:
+
+Copy Text
     
     
     curl -N http://localhost:8200/api/copilotkit/cpk-debug-events
 
 A working endpoint responds immediately with `: connected` and then holds the connection open.
 
-### Open the AG-UI Inspector#
+### Open the AG-UI Event InspectorCopy Anchor Link
 
 Open the VS Code command palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run:
+
+Copy Text
     
     
     CopilotKit: Open AG-UI Inspector
 
 This opens a dedicated webview panel.
 
-### Enter your runtime URL and connect#
+### Enter your runtime URL and connectCopy Anchor Link
 
-Type your runtime URL in the input field at the top of the panel (default: `http://localhost:4000`) and click **Connect**. Use the full mounted runtime URL — the same value your frontend passes as `runtimeUrl`, including its base path — not just the origin. The panel status indicator turns green when the SSE connection is established.
+Type your runtime URL in the input field at the top of the panel (default: `http://localhost:4000`) and click **Connect**. Use the full mounted runtime URL (the same value your frontend passes as `runtimeUrl`, including its base path), not just the origin. The panel status indicator turns green when the SSE connection is established.
 
-### Trigger an agent interaction#
+### Trigger an agent interactionCopy Anchor Link
 
-Go to your app and perform an action that triggers an agent run — send a chat message, invoke a tool, or interact with any CopilotKit-powered component. Events start streaming into the inspector immediately.
+Go to your app and perform an action that triggers an agent run: send a chat message, invoke a tool, or interact with any CopilotKit-powered component. Events start streaming into the AG-UI Event Inspector immediately.
 
-### Read the event stream#
+### Read the event streamCopy Anchor Link
 
 Each event row shows:
 
-  * **Timestamp** — relative time since the first event (e.g., `+0.142s`)
-  * **Event type badge** — color-coded by category (see table below)
-  * **Summary** — key fields like message ID, tool name, or a text preview
+  * **Timestamp** : relative time since the first event (e.g., `+0.142s`)
+  * **Event type badge** : color-coded by category (see table below)
+  * **Summary** : key fields like message ID, tool name, or a text preview
 
 
 
-### Filter events#
+### Filter eventsCopy Anchor Link
 
 Use the category filter buttons at the top of the panel to show or hide event categories. You can also search event payloads with the search field to find specific tool names, message IDs, or content.
 
-### Inspect event details#
+### Inspect event detailsCopy Anchor Link
 
 Click any event row to expand the full JSON payload in the detail panel. This shows every field the runtime emitted for that event, including `agentId`, `threadId`, `runId`, and the complete event data.
 
-## Event type reference#
+## Event type referenceCopy Anchor Link
 
 Category| Color| Event Types| Description  
 ---|---|---|---  
 **Lifecycle**|  Purple| `RUN_STARTED`, `RUN_FINISHED`| Marks the start and end of an agent run  
 **Errors**|  Red| `RUN_ERROR`| An error occurred during the agent run  
 **Text Messages**|  Blue| `TEXT_MESSAGE_START`, `TEXT_MESSAGE_CONTENT`, `TEXT_MESSAGE_END`, `TEXT_MESSAGE_CHUNK`| Text streamed from the agent to the client  
-**Tool Calls**|  Orange| `TOOL_CALL_START`, `TOOL_CALL_ARGS`, `TOOL_CALL_END`, `TOOL_CALL_CHUNK`, `TOOL_CALL_RESULT`| Tool invocation lifecycle — name, arguments, and result  
+**Tool Calls**|  Orange| `TOOL_CALL_START`, `TOOL_CALL_ARGS`, `TOOL_CALL_END`, `TOOL_CALL_CHUNK`, `TOOL_CALL_RESULT`| Tool invocation lifecycle: name, arguments, and result  
 **Reasoning**|  Green| `REASONING_START`, `REASONING_MESSAGE_START`, `REASONING_MESSAGE_CONTENT`, `REASONING_MESSAGE_END`, `REASONING_END`| Model reasoning/chain-of-thought events  
 **State**|  Teal| `STATE_SNAPSHOT`, `STATE_DELTA`| Agent state snapshots and incremental updates  
 **Activity/UI**|  Yellow| `ACTIVITY_SNAPSHOT`, `ACTIVITY_DELTA`| UI activity indicators and progress updates  
   
 For console-level debug logging and programmatic error handling in your app, see [Error Debugging](https://docs.copilotkit.ai/troubleshooting/error-debugging). If you're debugging a render prop rather than a runtime event stream, the [Hook Explorer](https://docs.copilotkit.ai/troubleshooting/hook-explorer) is the offline, render-first complement to this tool.
 
-### On this page
+How is this guide?
 
-PrerequisitesConnect and inspectEnsure your runtime is running in development modeOpen the AG-UI InspectorEnter your runtime URL and connectTrigger an agent interactionRead the event streamFilter eventsInspect event detailsEvent type reference
+GoodBad
+
+[Previous PageDebug Mode](https://docs.copilotkit.ai/troubleshooting/debug-mode)[Next PageHook Explorer](https://docs.copilotkit.ai/troubleshooting/hook-explorer)

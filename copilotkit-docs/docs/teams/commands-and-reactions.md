@@ -1,73 +1,46 @@
 ---
 url: https://docs.copilotkit.ai/teams/commands-and-reactions/
-title: Microsoft Teams: Commands and reactions
+title: Commands and reactions
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T11:41:05.149424+00:00
+fetched_at: 2026-12-24T10:03:40.175092+00:00
 ---
 
-# Microsoft Teams: Commands and reactions
+# Commands and reactions
 
 > Source: https://docs.copilotkit.ai/teams/commands-and-reactions/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelTeamsAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/teams)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/teams/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/teams/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/teams/tools)[Identity and Memory](https://docs.copilotkit.ai/teams/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/teams/rich-messages)[Posting JSX as images](https://docs.copilotkit.ai/teams/posting-jsx-as-images)[Render and carousel](https://docs.copilotkit.ai/teams/render-and-carousel)[Interactive messages and approvals](https://docs.copilotkit.ai/teams/interactive)[Commands and reactions](https://docs.copilotkit.ai/teams/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/teams/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/teams/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/teams/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/teams/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/teams/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Commands and reactions
-
-Build
 
 # Commands and reactions
 
 Understand managed command routing and handle provider reactions through typed Channels APIs.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 Managed Slack and Teams treat leading-slash text as ordinary message content. Reaction handlers let an agent respond to lightweight feedback without treating every emoji as a new chat message.
 
-## Managed commands are not dispatched#
+## Managed commands are not dispatchedCopy Anchor Link
 
 The generated Slack manifest does not register slash commands, and managed Teams does not interpret `/name` prefixes. A message such as `/triage customer` therefore reaches `onMessage` or `onMention` as normal text.
 
 `defineChannelCommand`, `commands`, and `onCommand` remain available for direct adapters that emit native command events. They do not opt a managed Slack or Teams Channel into command routing.
 
-## Route mentions and ordinary messages#
+## Route mentions and ordinary messagesCopy Anchor Link
 
-Register `onMessage` for ordinary provider messages. A bot mention selects `onMention` when that handler is registered; otherwise the mention falls back to `onMessage`. Non-mention messages select `onMessage`, and one inbound message runs exactly one of those handler paths.
+Register `onMessage` for ordinary provider messages. Each inbound message runs exactly one handler:
+
+  * A bot mention runs `onMention`. If you did not register `onMention`, it runs `onMessage`.
+  * Any other message runs `onMessage`.
+
+
 
 Teams messages use the same `onMessage` and `onMention` selection after managed ingress normalizes the activity.
 
-## Handle incoming reactions#
+## Handle incoming reactionsCopy Anchor Link
 
 Known Slack shortcodes and Teams reaction tokens are normalized to portable names. The portable outbound set is `thumbs_up`, `thumbs_down`, `heart`, `fire`, `eyes`, `refresh`, `thinking`, and `tada`.
 
 channel.ts
+
+Copy Text
     
     
     channel.onReaction("eyes", async ({ added, thread, user }) => {
@@ -81,6 +54,8 @@ channel.ts
 Omit the emoji argument to receive every added and removed reaction:
 
 channel.ts
+
+Copy Text
     
     
     channel.onReaction(async ({ emoji, rawEmoji, added, thread }) => {
@@ -96,13 +71,15 @@ The SDK finalizes and acknowledges a managed turn even when its handler posts no
 
 Teams `messageReaction` activities are normalized through the same handler. Classic reactions such as Like and Heart, plus recognized modern emoji tokens, map to the SDK's portable names.
 
-Outbound reaction add/remove uses Microsoft's public-preview reaction API. Managed setup verifies that API for the tenant and remains not ready when the tenant cannot use it.
+Outbound reaction add/remove uses Microsoft's public-preview reaction API. Managed setup tests this API for your tenant. If the tenant cannot use it, setup stays in the not-ready state.
 
-## Attach a reaction handler to one message#
+## Attach a reaction handler to one messageCopy Anchor Link
 
 Use `Message.onReaction` when only one posted component should react:
 
 feedback-card.tsx
+
+Copy Text
     
     
     import { Message, Section } from "@copilotkit/channels/ui";
@@ -124,11 +101,13 @@ feedback-card.tsx
       );
     }
 
-Register `FeedbackCard` in `createChannel({ components: [FeedbackCard] })`. Surviving a process restart also requires a durable `StateStore`, because the SDK must reload the component snapshot that owns the callback.
+Register `FeedbackCard` in `createChannel({ components: [FeedbackCard] })`. The SDK reloads the component snapshot that owns the callback. On a managed Channel, Intelligence stores that snapshot, so the callback survives a process restart.
 
 Add or remove the bot's reaction with the delivery-scoped reference from the current message or transcript:
 
 channel.ts
+
+Copy Text
     
     
     channel.onMessage(async ({ message, thread }) => {
@@ -138,8 +117,12 @@ channel.ts
 
 The portable set works on managed Slack and Teams. A provider-native string is allowed when your code branches on the native provider: use `message.platform` in a message handler or `reaction.thread.platform` in `onReaction`. Unsupported values fail explicitly.
 
+To check the handler, post `FeedbackCard` and react to it with 👍. The bot replies "Thanks for the feedback." in the same thread.
+
 See the [command reference](https://docs.copilotkit.ai/reference/channels/functions/defineChannelCommand) and [Message reference](https://docs.copilotkit.ai/reference/channels/components/Message) for the complete handler shapes.
 
-### On this page
+How is this guide?
 
-Managed commands are not dispatchedRoute mentions and ordinary messagesHandle incoming reactionsAttach a reaction handler to one message
+GoodBad
+
+[Previous PageInteractive messages and approvals](https://docs.copilotkit.ai/teams/interactive)[Next PageFiles and multimodal input](https://docs.copilotkit.ai/teams/files-and-multimodality)

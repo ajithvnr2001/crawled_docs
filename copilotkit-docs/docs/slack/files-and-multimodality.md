@@ -1,79 +1,38 @@
 ---
 url: https://docs.copilotkit.ai/slack/files-and-multimodality/
-title: Slack: Files and multimodal input
+title: Files and multimodal input
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:27:08.660530+00:00
+fetched_at: 2026-12-24T10:03:42.975254+00:00
 ---
 
-# Slack: Files and multimodal input
+# Files and multimodal input
 
 > Source: https://docs.copilotkit.ai/slack/files-and-multimodality/
-
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-ChannelSlackAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-Getting Started
-
-[Overview](https://docs.copilotkit.ai/slack)[Configure the Channel in Intelligence](https://docs.copilotkit.ai/slack/intelligence)[Connect and run your agent](https://docs.copilotkit.ai/slack/connect)
-
-Build
-
-[Tools and context](https://docs.copilotkit.ai/slack/tools)[Identity and Memory](https://docs.copilotkit.ai/slack/identity-and-memory)[Rich messages and components](https://docs.copilotkit.ai/slack/rich-messages)[Interactive messages and approvals](https://docs.copilotkit.ai/slack/interactive)[Commands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Files and multimodal input](https://docs.copilotkit.ai/slack/files-and-multimodality)[Threads and state](https://docs.copilotkit.ai/slack/threads-and-state)
-
-Production
-
-[Persistence and scaling](https://docs.copilotkit.ai/slack/persistence-and-scaling)[History and transcripts](https://docs.copilotkit.ai/slack/history-and-transcripts)[Deploy and operate](https://docs.copilotkit.ai/slack/deploy-and-operate)[API reference](https://docs.copilotkit.ai/reference/channels)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Files and multimodal input
-
-Build
 
 # Files and multimodal input
 
 Pass managed Slack and Teams attachments to multimodal agents and post supported files back to the conversation.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Managed Channels can download provider attachments into `message.contentParts`. The SDK carries text, images, audio, video, and PDF documents in one provider-neutral prompt shape.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+## Pass attachments to the agentCopy Anchor Link
 
-Managed Channels can hydrate provider attachments into `message.contentParts`. The SDK carries text, images, audio, video, and PDF documents in one provider-neutral prompt shape.
-
-## Pass attachments to the agent#
-
-Managed conversation history does not contain the current inbound turn. `runAgent()` automatically chooses the inbound text or attachment parts when `prompt` is omitted. Build a combined prompt when the same turn can contain both `message.text` and `message.contentParts`:
+On managed Channels, the agent history already holds the current message. When the message has files, the SDK adds them to that message as content parts. Call `runAgent()` without a `prompt` to send both:
 
 channel.ts
+
+Copy Text
     
     
-    channel.onMessage(async ({ thread, message }) => {
-      const prompt = message.contentParts?.length
-        ? [
-            ...(message.text
-              ? [{ type: "text" as const, text: message.text }]
-              : []),
-            ...message.contentParts,
-          ]
-        : message.text;
-    
-      await thread.runAgent({ prompt });
+    channel.onMessage(async ({ thread }) => {
+      await thread.runAgent();
     });
 
-If you pass only `message.text`, the model will not receive hydrated binary attachments. If `contentParts` exists, do not append it to managed history yourself; `runAgent` adds the explicit prompt for this turn.
+`message.contentParts` holds the same parts: the message text first, then one part for each file. Read it when your handler must check the files before the run.
 
-## Understand the content mapping#
+## Understand the content mappingCopy Anchor Link
 
 Provider file| `AgentContentPart`  
 ---|---  
@@ -86,13 +45,13 @@ Other binary type| A text note naming the attachment and MIME type
   
 The binary `value` is base64. Whether the agent actually understands a media part depends on its selected model and framework. Choose a multimodal model and test the exact media types you accept.
 
-File retrieval is best-effort. A provider-ingest failure can omit the attachment before the SDK receives a file handle. If Intelligence delivers a handle but the SDK cannot hydrate it, the SDK inserts a short failure note instead of failing the whole turn.
+File download is best-effort. A provider-ingest failure can omit the attachment before the SDK receives a file handle. If Intelligence sends a file handle but the SDK cannot download the file, the SDK adds a short failure note (`[attached file <name> could not be retrieved]`) instead of failing the whole turn.
 
 Managed file-size ceiling
 
 Intelligence currently accepts individual inbound and outbound Channel files up to 25 MiB. Provider limits can be lower.
 
-## Slack file access#
+## Slack file accessCopy Anchor Link
 
 Intelligence downloads files using the managed Slack bot token. The app must be in the conversation and have permission to read the file. Slack documents [`files:read`](https://api.slack.com/scopes/files%3Aread) as the scope that allows an app to download files from conversations it can access.
 
@@ -106,7 +65,7 @@ The current Intelligence-generated manifest requests both `files:read` and `file
 
 
 
-If attachments are omitted or arrive as retrieval-failure notes:
+If attachments are omitted or arrive as failure notes:
 
   1. Confirm the reinstalled bot token includes `files:read`.
   2. Confirm the app is a member of the source conversation.
@@ -114,13 +73,13 @@ If attachments are omitted or arrive as retrieval-failure notes:
 
 
 
-## Teams file access#
-
-## Post a file#
+## Post a fileCopy Anchor Link
 
 `thread.postFile()` takes bytes and returns a result instead of throwing for an unsupported provider capability:
 
 export-report.ts
+
+Copy Text
     
     
     const csv = new TextEncoder().encode(
@@ -142,7 +101,7 @@ On managed Channels, `result.ok` means Intelligence stored the managed asset, th
 
 Managed Slack uses Slack's external-upload flow and can send general file types. The generated manifest includes the `files:write` bot scope. Apply the current manifest and reinstall if the Slack app predates it. Check `result.ok`, then verify the real Slack message when provider-side display matters.
 
-## Treat attachments as untrusted input#
+## Treat attachments as untrusted inputCopy Anchor Link
 
   * Validate declared MIME type and file signature before application-side processing.
   * Put limits on decompression, parsing, page count, and extracted text.
@@ -154,6 +113,8 @@ Managed Slack uses Slack's external-upload flow and can send general file types.
 
 See the [`IncomingMessage` reference](https://docs.copilotkit.ai/reference/channels/types/IncomingMessage) and [`AgentContentPart` reference](https://docs.copilotkit.ai/reference/channels/types/AgentContentPart) for the exact public shapes.
 
-### On this page
+How is this guide?
 
-Pass attachments to the agentUnderstand the content mappingSlack file accessTeams file accessPost a fileTreat attachments as untrusted input
+GoodBad
+
+[Previous PageCommands and reactions](https://docs.copilotkit.ai/slack/commands-and-reactions)[Next PageThreads and state](https://docs.copilotkit.ai/slack/threads-and-state)

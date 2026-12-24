@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/multi-agent/subagents/
 title: Sub-Agents
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:04.221647+00:00
+fetched_at: 2026-12-24T10:03:53.469976+00:00
 ---
 
 # Sub-Agents

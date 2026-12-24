@@ -2,261 +2,404 @@
 url: https://docs.copilotkit.ai/agno/custom-look-and-feel/headless-ui/
 title: Headless UI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:46:45.967325+00:00
+fetched_at: 2026-12-24T10:03:36.079609+00:00
 ---
 
 # Headless UI
 
 > Source: https://docs.copilotkit.ai/agno/custom-look-and-feel/headless-ui/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAgno
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/agno)[Quickstart](https://docs.copilotkit.ai/agno/quickstart)[Build with agents](https://docs.copilotkit.ai/agno/build-with-agents)[Intelligence](https://docs.copilotkit.ai/agno/intelligence/overview)
-
-Basics
-
-Chat
-
-[Prebuilt Components](https://docs.copilotkit.ai/agno/prebuilt-components)
-
-Custom Look and Feel
-
-[Slots](https://docs.copilotkit.ai/agno/custom-look-and-feel/slots)[Headless UI](https://docs.copilotkit.ai/agno/custom-look-and-feel/headless-ui)
-
-[Programmatic Control](https://docs.copilotkit.ai/agno/programmatic-control)
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/agno/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/agno/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/agno/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/agno/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/agno/learning)
-
-[User Memories](https://docs.copilotkit.ai/agno/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/agno/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/agno/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/agno/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/agno/intelligence/analytics)[Channels](https://docs.copilotkit.ai/agno/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/agno/telemetry)[Community frameworks](https://docs.copilotkit.ai/agno/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Headless UI
-
-BasicsChatCustom Look and Feel
+Chat/Custom Look and Feel
 
 # Headless UI
 
-Fully customize your Copilot's UI from the ground up using headless UI
+Build any UI (chat or not) on top of the CopilotKit primitives with zero UI opinions.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Headless Chat (Complete)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+DemoCode
 
-## What is this?#
+[](https://showcase-agno-production.up.railway.app/demos/headless-complete "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/agno/src/app/demos/headless-complete "View the code on GitHub")
 
-A headless UI gives you full control over the chat experience — you bring your own components, layout, and styling while CopilotKit handles agent communication, message management, and streaming. This is built on top of the same primitives (`useAgent` and `useCopilotKit`) covered in Programmatic Control.
+Waking up the demo
 
-## When should I use this?#
+## What is this?Copy Anchor Link
 
-Use headless UI when the slot system isn't enough — for example, when you need a completely different layout, want to embed the chat into an existing UI, or are building a non-chat interface that still communicates with an agent.
+A headless UI gives you **full control** over the chat experience. You bring your own components, layout, and styling while CopilotKit handles agent communication, message management, tool-call rendering, and streaming. No `<CopilotChat>`, no slot overrides, just your components composed on top of the low-level hooks.
 
-## Implementation#
+## When should I use this?Copy Anchor Link
 
-### Access the agent and CopilotKit#
+Use headless UI when:
 
-Use `useAgent` to get the agent instance (messages, state, execution status) and `useCopilotKit` to run the agent.
+  * The [slot system](https://docs.copilotkit.ai/agno/custom-look-and-feel/slots) isn't enough: you need a completely different layout.
+  * You're embedding chat into an existing UI with its own patterns.
+  * You're building a **non-chat surface** that still talks to an agent (a dashboard, a canvas, an inspector) and want `useRenderToolCall` / `useRenderActivityMessage` on their own.
+  * You want to render generative UI primitives outside of a chat entirely.
 
-components/custom-chat.tsx
+
+
+## The core hooksCopy Anchor Link
+
+Three hooks power it, and they're the same ones `<CopilotChat>` uses internally.
+
+  * `useAgent({ agentId })`: exposes the current conversation (`messages`, `isRunning`) and the run-state object.
+  * `useCopilotKit()`: returns the runtime handle you call `runAgent({ agent })` on.
+  * `useRenderToolCall()`: returns a function that renders any registered tool call inline.
+
+
+
+## Minimal exampleCopy Anchor Link
+
+Start with a hand-rolled message list and composer built from `useAgent` \+ `useCopilotKit`:
+
+chat.tsx
+
+Copy Text
     
     
-    import { useAgent } from "@copilotkit/react-core/v2";
-    import { useCopilotKit } from "@copilotkit/react-core/v2";
-    import { randomUUID } from "@copilotkit/shared";
-    
-    export function CustomChat() {
-      const { agent } = useAgent();
-      const { copilotkit } = useCopilotKit();
-    
-      return <div>{/* Your custom UI */}</div>;
-    }
-
-### Display messages#
-
-The agent's messages are available via `agent.messages`. Each message has an `id`, `role` (`"user"` or `"assistant"`), and `content`.
-
-components/custom-chat.tsx
-    
-    
-    export function CustomChat() {
-      const { agent } = useAgent();
-      const { copilotkit } = useCopilotKit();
-    
-      return (
-        <div className="flex flex-col h-full">
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {agent.messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={
-                  msg.role === "user"
-                    ? "ml-auto bg-blue-100 rounded-lg p-3 max-w-md"
-                    : "bg-gray-100 rounded-lg p-3 max-w-md"
-                }
-              >
-                <p className="text-sm font-medium">{msg.role}</p>
-                <p>{msg.content}</p>
-              </div>
-            ))}
-            {agent.isRunning && <div className="text-gray-400">Thinking...</div>}
-          </div>
-        </div>
-      );
-    }
-
-### Send messages and run the agent#
-
-Add a message to the agent's conversation, then call `copilotkit.runAgent()` to trigger execution. This is the same method CopilotKit's built-in `<CopilotChat />` uses internally.
-
-components/custom-chat.tsx
-    
-    
-    import { useState, useCallback } from "react";
-    
-    export function CustomChat() {
-      const { agent } = useAgent();
+      const { agent } = useAgent({ agentId: "headless-simple" });
       const { copilotkit } = useCopilotKit();
       const [input, setInput] = useState("");
     
-      const sendMessage = useCallback(async () => {
-        if (!input.trim()) return;
-    
+      const send = (text: string) => {
+        const trimmed = text.trim();
+        if (!trimmed || agent.isRunning) return;
         agent.addMessage({
-          id: randomUUID(),
+          id: crypto.randomUUID(),
           role: "user",
-          content: input,
+          content: trimmed,
         });
-    
         setInput("");
+        void copilotkit.runAgent({ agent }).catch((err) => {
+          // The Headless Simple demo is the canonical "two hooks, your
+          // design system" example users copy-paste as a starting point.
+          // Silently swallowing errors here would model broken practice;
+          // log so a network failure / runtime error / transport disconnect
+          // surfaces in the console for the developer.
+          console.error("[langgraph-python:headless-simple] runAgent failed", err);
+        });
+      };
+
+The message list is a plain `.map()` over the user and assistant text in `agent.messages`:
+
+chat.tsx
+
+Copy Text
     
-        await copilotkit.runAgent({ agent });
-      }, [input, agent, copilotkit]);
+    
+                    {visible.map((m) =>
+                      m.role === "user" ? (
+                        <UserBubble key={m.id} content={m.content} />
+                      ) : (
+                        <AssistantBubble key={m.id} content={m.content} />
+                      ),
+                    )}
+
+This example does not use `<CopilotChat />` or slots. The trade-off: you only get text. Tool calls, activity messages, reasoning messages, and custom before/after slots do not show up unless you wire them in yourself. The complete example wires in tool calls and activity messages.
+
+## Complete exampleCopy Anchor Link
+
+The complete example rebuilds the generative-UI composition from the low-level hooks directly, without importing `<CopilotChatMessageView>`: text, tool calls with their results, and A2UI and MCP Apps activity messages.
+
+### The `MessageList` componentCopy Anchor Link
+
+The example's central piece is a `MessageList` component. It is a **manual recreation of what`<CopilotChatMessageView>` does**. `MessageList` calls `useRenderToolCall` and `useRenderActivityMessage`, and indexes tool results by `toolCallId`:
+
+message-list.tsx
+
+Copy Text
+    
+    
+      const renderToolCall = useRenderToolCall();
+      const { renderActivityMessage } = useRenderActivityMessage();
+    
+      // Index tool results by their originating tool-call id so each tool-call
+      // card can hand the matching ToolMessage to `useRenderToolCall`.
+      // Without this the renderer can't see a result and the card stays in the
+      // "in-progress" state forever.
+      const toolMessagesByCallId = useMemo(() => {
+        const map = new Map<string, ToolMessage>();
+        for (const m of messages) {
+          if (m.role === "tool" && "toolCallId" in m && m.toolCallId) {
+            map.set(m.toolCallId, m as ToolMessage);
+          }
+        }
+        return map;
+      }, [messages]);
+
+Two low-level hooks feed it:
+
+  * `useRenderToolCall()`: returns the renderer for any registered tool call (per-tool via `useRenderTool` / `useComponent`, plus the wildcard from `useDefaultRenderTool`).
+  * `useRenderActivityMessage()`: renders A2UI + MCP Apps activity messages for the current agent scope.
+
+
+
+To add custom before/after slots, also call `useRenderCustomMessages()`. It invokes the `renderCustomMessage` hooks registered against the active `CopilotChatConfigurationProvider`, and renders `"before"` and `"after"` slots around each message.
+
+### Per-role dispatchCopy Anchor Link
+
+The role-switch mirrors `CopilotChatMessageView`'s `renderMessageBlock`: assistant bodies get text and tool calls, user bodies get their text content, and activity messages route through `renderActivityMessage`:
+
+message-list.tsx
+
+Copy Text
+    
+    
+          {messages.map((m) => {
+            if (m.role === "user") {
+              // Cast through the local input shape — UserBubble accepts a
+              // simplified version of the ag-ui content union.
+              return (
+                <UserBubble
+                  key={m.id}
+                  content={m.content as Parameters<typeof UserBubble>[0]["content"]}
+                />
+              );
+            }
+    
+            if (m.role === "assistant") {
+              const toolCalls =
+                "toolCalls" in m && Array.isArray(m.toolCalls) ? m.toolCalls : [];
+              return (
+                <AssistantBubble
+                  key={m.id}
+                  content={typeof m.content === "string" ? m.content : undefined}
+                >
+                  {toolCalls.map((tc) => {
+                    const toolMessage = toolMessagesByCallId.get(tc.id);
+                    const node = renderToolCall({
+                      toolCall: tc,
+                      toolMessage,
+                    });
+                    return node ? <div key={tc.id}>{node}</div> : null;
+                  })}
+                </AssistantBubble>
+              );
+            }
+    
+            if (m.role === "activity") {
+              const node = renderActivityMessage(m);
+              if (!node) return null;
+              return <ActivityWrapper key={m.id}>{node}</ActivityWrapper>;
+            }
+    
+            return null;
+          })}
+
+### Tool-call compositionCopy Anchor Link
+
+For each `toolCall` on an assistant message, we look up the sibling `tool`-role message (keyed by `toolCallId`) and hand both to `renderToolCall`:
+
+message-list.tsx
+
+Copy Text
+    
+    
+                  {toolCalls.map((tc) => {
+                    const toolMessage = toolMessagesByCallId.get(tc.id);
+                    const node = renderToolCall({
+                      toolCall: tc,
+                      toolMessage,
+                    });
+                    return node ? <div key={tc.id}>{node}</div> : null;
+                  })}
+
+### Bubble chromeCopy Anchor Link
+
+The `UserBubble` and `AssistantBubble` components are **pure chrome** : they receive content from `MessageList` and drop it into a styled container. No chat primitives are imported here:
+
+message-assistant.tsx
+
+Copy Text
+    
+    
+    export function AssistantBubble({
+      content,
+      children,
+    }: {
+      content?: string;
+      children?: React.ReactNode;
+    }) {
+      const hasText = typeof content === "string" && content.trim().length > 0;
+      const hasChildren = React.Children.count(children) > 0;
+      if (!hasText && !hasChildren) return null;
     
       return (
-        <div className="flex flex-col h-full">
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {agent.messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={
-                  msg.role === "user"
-                    ? "ml-auto bg-blue-100 rounded-lg p-3 max-w-md"
-                    : "bg-gray-100 rounded-lg p-3 max-w-md"
-                }
-              >
-                <p>{msg.content}</p>
-              </div>
-            ))}
-            {agent.isRunning && <div className="text-gray-400">Thinking...</div>}
-          </div>
+        <div
+          data-testid="headless-message-assistant"
+          data-message-role="assistant"
+          className="flex w-full items-start gap-3"
+        >
+          <Avatar className="h-8 w-8 shrink-0 border bg-muted text-muted-foreground">
+            <AvatarFallback className="bg-muted text-muted-foreground">
+              <Bot className="h-4 w-4" />
+            </AvatarFallback>
+          </Avatar>
     
-          <form
-            className="border-t p-4 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              sendMessage();
-            }}
-          >
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Type a message..."
-              className="flex-1 border rounded-lg px-3 py-2"
-            />
-            <button type="submit" disabled={agent.isRunning}>
-              Send
-            </button>
-          </form>
+          <div className="flex max-w-[calc(100%-2.75rem)] flex-1 flex-col items-start gap-2">
+            {hasText && (
+              <div
+                className={cn(
+                  "max-w-[90%] rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm leading-relaxed shadow-sm",
+                  "bg-muted text-foreground",
+                )}
+              >
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={{
+                    p: ({ children }) => (
+                      <p className="my-1 first:mt-0 last:mb-0">{children}</p>
+                    ),
+                    ul: ({ children }) => (
+                      <ul className="my-1 list-disc pl-5">{children}</ul>
+                    ),
+                    ol: ({ children }) => (
+                      <ol className="my-1 list-decimal pl-5">{children}</ol>
+                    ),
+                    li: ({ children }) => <li className="my-0.5">{children}</li>,
+                    code: ({ children, className }) => {
+                      const isBlock = (className ?? "").includes("language-");
+                      if (isBlock) {
+                        return <code className={className}>{children}</code>;
+                      }
+                      return (
+                        <code className="rounded bg-background px-1 py-0.5 font-mono text-[0.85em]">
+                          {children}
+                        </code>
+                      );
+                    },
+                    pre: ({ children }) => (
+                      <pre className="my-2 overflow-x-auto rounded-md bg-background p-3 font-mono text-xs">
+                        {children}
+                      </pre>
+                    ),
+                    a: ({ children, href }) => (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="text-primary underline underline-offset-2 hover:opacity-80"
+                      >
+                        {children}
+                      </a>
+                    ),
+                    strong: ({ children }) => (
+                      <strong className="font-semibold">{children}</strong>
+                    ),
+                    h1: ({ children }) => (
+                      <h1 className="my-2 text-base font-semibold">{children}</h1>
+                    ),
+                    h2: ({ children }) => (
+                      <h2 className="my-2 text-base font-semibold">{children}</h2>
+                    ),
+                    h3: ({ children }) => (
+                      <h3 className="my-2 text-sm font-semibold">{children}</h3>
+                    ),
+                    blockquote: ({ children }) => (
+                      <blockquote className="my-2 border-l-2 border-border pl-3 italic text-muted-foreground">
+                        {children}
+                      </blockquote>
+                    ),
+                  }}
+                >
+                  {content as string}
+                </ReactMarkdown>
+              </div>
+            )}
+            {hasChildren && (
+              <div className="flex w-full max-w-full flex-col gap-2">
+                {children}
+              </div>
+            )}
+          </div>
         </div>
       );
     }
-
-### Stop the agent#
-
-Use `copilotkit.stopAgent()` to cancel a running agent:
-
-components/custom-chat.tsx
     
+    export function UserBubble({
+      content,
+    }: {
+      content: string | MultimodalPart[];
+    }) {
+      const { text, attachments } = splitContent(content);
+      const hasText = text.trim().length > 0;
+      const hasAttachments = attachments.length > 0;
+      if (!hasText && !hasAttachments) return null;
     
-    const stopAgent = useCallback(() => {
-      copilotkit.stopAgent({ agent });
-    }, [agent, copilotkit]);
+      return (
+        <div
+          data-testid="headless-message-user"
+          data-message-role="user"
+          className="flex w-full items-start gap-3 flex-row-reverse"
+        >
+          <Avatar className="h-8 w-8 shrink-0 border bg-primary text-primary-foreground">
+            <AvatarFallback className="bg-primary text-primary-foreground">
+              <User className="h-4 w-4" />
+            </AvatarFallback>
+          </Avatar>
     
-    // In your JSX:
-    {
-      agent.isRunning && (
-        <button onClick={stopAgent} className="text-red-500">
-          Stop
-        </button>
+          <div className="flex max-w-[80%] flex-col items-end gap-2">
+            {hasAttachments && (
+              <div className="flex flex-wrap justify-end gap-2">
+                {attachments.map((a) => (
+                  <AttachmentChip key={a.id} attachment={a} />
+                ))}
+              </div>
+            )}
+            {hasText && (
+              <div
+                className={cn(
+                  "rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm leading-relaxed shadow-sm",
+                  "bg-primary text-primary-foreground",
+                )}
+              >
+                <p className="whitespace-pre-wrap break-words">{text}</p>
+              </div>
+            )}
+          </div>
+        </div>
       );
     }
+    
+    function splitContent(content: string | MultimodalPart[]): {
+      text: string;
+      attachments: Attachment[];
+    } {
+      if (typeof content === "string") {
+        return { text: content, attachments: [] };
+      }
+      let text = "";
+      const attachments: Attachment[] = [];
+      let i = 0;
+      for (const part of content) {
+        if (part.type === "text") {
+          text += part.text;
+          continue;
+        }
+        const meta = (part.metadata ?? {}) as {
+          filename?: string;
+          size?: number;
+        };
+        attachments.push({
+          id: `${part.type}-${i++}`,
+          type: part.type,
+          source: part.source,
+          filename: meta.filename,
+          size: meta.size,
+          status: "ready",
+        });
+      }
+      return { text, attachments };
+    }
 
-### On this page
+To check it, ask the agent for the weather in Tokyo, so that it calls a tool. Your own bubble shows the reply, and the tool card renders inside it.
 
-What is this?When should I use this?ImplementationAccess the agent and CopilotKitDisplay messagesSend messages and run the agentStop the agent
+To answer an approval from your own UI, see [Programmatic control](https://docs.copilotkit.ai/agno/programmatic-control). It shows how to resolve a pause from a button on each kind of framework.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageMarkdown Rendering](https://docs.copilotkit.ai/agno/custom-look-and-feel/markdown)[Next PageReasoning Messages](https://docs.copilotkit.ai/agno/custom-look-and-feel/reasoning-messages)
