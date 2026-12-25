@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/api/search/rest-api/
 title: REST API \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:38.753066+00:00
+fetched_at: 2026-12-25T08:45:45.275322+00:00
 ---
 
 # REST API · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ API
 
 # REST API
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/api/search/rest-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthenticationSearch and chat API paths Search Chat completions Image queriesCross-instance search and chat
 
@@ -93,6 +93,11 @@ Search a specific instance. The search endpoint also accepts a `query` string pa
         ]
       }'
 
+You can also search an instance from your terminal with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/). After you sign in with `cf auth login`, pass the instance name and a query string. `cf` uses the `default` namespace unless you pass `--namespace`:
+    
+    
+    cf ai-search search <INSTANCE_NAME> "What is Cloudflare?"
+
 ### Chat completions
 
 Generate a response from a specific instance. For the full specification, refer to the [Chat completions API reference](https://developers.cloudflare.com/api/resources/ai_search/subresources/namespaces/subresources/instances/methods/chat_completions/).
@@ -109,6 +114,12 @@ Generate a response from a specific instance. For the full specification, refer 
           }
         ]
       }'
+
+To generate a response with `cf`, pass the messages as a JSON array:
+    
+    
+    cf ai-search chat-completions <INSTANCE_NAME> \
+      --messages '[{ "role": "user", "content": "What is Cloudflare?" }]'
 
 ### Image queries
 
@@ -128,6 +139,12 @@ Set `messages[].content` to an array of content parts. Use an `image_url` part w
         }]
       }'
 
+With `cf`, pass the same content parts in `--messages`:
+    
+    
+    cf ai-search search <INSTANCE_NAME> \
+      --messages '[{ "role": "user", "content": [{ "type": "image_url", "image_url": { "url": "https://example.com/product.png" } }] }]'
+
 The response includes `query_kind` as `image`. Image-only responses omit `search_query`. Add a `text` part to create a multimodal query. Native image embedding requires `@cf/qwen/qwen3-vl-embedding-2b` or `google-ai-studio/gemini-embedding-2`. Text-only embedding models caption the image before embedding it.
 
 #### Streaming
@@ -138,13 +155,13 @@ Set `stream` to `true` to receive responses as Server-Sent Events (SSE). The ret
     event: chunks
     data: [{"id":"chunk-001","type":"text","score":0.85,"text":"...","item":{"key":"about-cloudflare.md","timestamp":1775925540000},"scoring_details":{"vector_score":0.85}}]
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" document"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" document"}}]}
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" you provided doesn"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" you provided doesn"}}]}
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"'t contain"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"'t contain"}}]}
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" information"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" information"}}]}
     
     data: [DONE]
 
@@ -167,6 +184,13 @@ The search and chat completions APIs are also available at the namespace level. 
           "instance_ids": ["product-docs", "customer-abc123"]
         }
       }'
+
+To search several instances with `cf`, use `cf ai-search multi-search` and list the instance IDs. Use `cf ai-search multi-chat-completions` to generate a response across instances:
+    
+    
+    cf ai-search multi-search "What is Cloudflare?" \
+      --namespace <NAMESPACE> \
+      --ai-search-options-instance-ids product-docs customer-abc123
 
 [PreviousWorkers binding](https://developers.cloudflare.com/ai-search/api/search/workers-binding/)[NextMCP](https://developers.cloudflare.com/ai-search/api/search/mcp/)
 

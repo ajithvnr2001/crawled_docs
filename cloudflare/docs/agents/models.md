@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/models/
 title: Models \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:53.653359+00:00
+fetched_at: 2026-12-25T08:45:49.692932+00:00
 ---
 
 # Models · Cloudflare Agents docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-17T08:12:53.653359+00:00
 
 # Models
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow a model is chosenWhat every model getsConnect to CloudflareCall models from a Durable Object Generate text with the AI SDK Stream over WebSocketsCall the AI binding directlyOpenAI-compatible endpointsChoose a provider
 
@@ -35,15 +35,15 @@ Both take the same options, route through the same gateway, and handle Workers A
 Name a model with a string, or pass a model object built by the vendor's own package:
     
     
-    ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"); // Workers AI
-    ai("anthropic/claude-opus-5.5"); // AI Gateway catalog
+    ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"); // Workers AI
+    ai("anthropic/claude-opus-5.6"); // AI Gateway catalog
     ai("dynamic/support"); // AI Gateway dynamic route
-    ai(anthropic("claude-opus-5-5")); // the vendor's own model object
+    ai(anthropic("claude-opus-5-6")); // the vendor's own model object
 
   * **A Workers AI model** is a `@cf/` id. It runs through `env.AI.run()`. A compatibility layer turns each model's response into the standard OpenAI chat completions shape.
-  * **An AI Gateway catalog model** is an `<author>/<model>` id from the [model catalog](https://developers.cloudflare.com/ai/models/), such as `anthropic/claude-opus-5.5` or `openai/gpt-5.5`. It also runs through `env.AI.run()`, which sends it to AI Gateway. The gateway picks a provider and bills the call. Use the catalog's spelling, not the vendor's: `anthropic/claude-opus-5.5`, not `claude-opus-5-5`.
+  * **An AI Gateway catalog model** is an `<author>/<model>` id from the [model catalog](https://developers.cloudflare.com/ai/models/), such as `anthropic/claude-opus-5.6` or `openai/gpt-6.3-astra`. It also runs through `env.AI.run()`, which sends it to AI Gateway. The gateway picks a provider and bills the call. Use the catalog's spelling, not the vendor's: `anthropic/claude-opus-5.6`, not `claude-opus-5-6`.
   * **A[dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/)** is `dynamic/<route>`. The route you configured on the gateway picks the model.
-  * **A model object** comes from the vendor's provider package, such as `anthropic("claude-opus-5-5")`. The vendor's code builds the request and parses the response. The provider sends that request unchanged through the binding to AI Gateway's [provider-native endpoint](https://developers.cloudflare.com/ai-gateway/usage/providers/) for that vendor.
+  * **A model object** comes from the vendor's provider package, such as `anthropic("claude-opus-5-6")`. The vendor's code builds the request and parses the response. The provider sends that request unchanged through the binding to AI Gateway's [provider-native endpoint](https://developers.cloudflare.com/ai-gateway/usage/providers/) for that vendor.
 
 
 
@@ -153,7 +153,7 @@ src/index.jsjs
     	async onRequest(request) {
     		const ai = createAI({ binding: this.env.AI });
     		const { text } = await generateText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			prompt: "Build me an AI agent on Cloudflare Workers",
     		});
     
@@ -179,7 +179,7 @@ src/index.tsts
     	async onRequest(request: Request): Promise<Response> {
     		const ai = createAI({ binding: this.env.AI });
     		const { text } = await generateText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			prompt: "Build me an AI agent on Cloudflare Workers",
     		});
     
@@ -187,7 +187,7 @@ src/index.tsts
     	}
     }
 
-To use a different model, change the string, such as `ai("openai/gpt-5.5")` or `ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")`, or pass the vendor's own model object, such as `ai(openai("gpt-5.5"))`. All of these route through AI Gateway, so you do not need a vendor API key in your Worker.
+To use a different model, change the string, such as `ai("openai/gpt-6.3-astra")` or `ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214")`, or pass the vendor's own model object, such as `ai(openai("gpt-6.3-astra"))`. All of these route through AI Gateway, so you do not need a vendor API key in your Worker.
 
 You can also use any other AI SDK provider directly, without `createAI`. The call then goes straight to the vendor, with your own API key, and skips AI Gateway. For direct calls to Anthropic, OpenAI, Amazon Bedrock, or Google Vertex AI without storing static API keys, pass a [federated credential binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`env.<BINDING>.fetch`) to the vendor SDK instead:
 
@@ -219,7 +219,7 @@ src/index.jsjs
     	async onRequest(request) {
     		const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
     		const { text } = await generateText({
-    			model: openai("gpt-5.5"),
+    			model: openai("gpt-6.3-astra"),
     			prompt: "Build me an AI agent on Cloudflare Workers",
     		});
     
@@ -245,7 +245,7 @@ src/index.tsts
     	async onRequest(request: Request): Promise<Response> {
     		const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
     		const { text } = await generateText({
-    			model: openai("gpt-5.5"),
+    			model: openai("gpt-6.3-astra"),
     			prompt: "Build me an AI agent on Cloudflare Workers",
     		});
     
@@ -281,7 +281,7 @@ src/index.jsjs
     		try {
     			const ai = createAI({ binding: this.env.AI });
     			const result = streamText({
-    				model: ai("anthropic/claude-opus-5.5"),
+    				model: ai("anthropic/claude-opus-5.6"),
     				prompt,
     			});
     
@@ -326,7 +326,7 @@ src/index.tsts
     		try {
     			const ai = createAI({ binding: this.env.AI });
     			const result = streamText({
-    				model: ai("anthropic/claude-opus-5.5"),
+    				model: ai("anthropic/claude-opus-5.6"),
     				prompt,
     			});
     
@@ -362,7 +362,7 @@ src/index.jsjs
     
     	async onRequest(request) {
     		const stream = await this.env.AI.run(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     			{
     				messages: [
     					{
@@ -394,7 +394,7 @@ src/index.tsts
     	readonly lifecycle = Lifecycle.install(this);
     
     	async onRequest(request: Request): Promise<Response> {
-    		const stream = await this.env.AI.run("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
+    		const stream = await this.env.AI.run("@cf/deepseek-ai/deepseek-v4.1-flash-1214", {
     			messages: [
     				{
     					role: "user",
@@ -423,7 +423,7 @@ src/index.jsjs
     
     	async onRequest(request) {
     		const response = await this.env.AI.run(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     			{
     				messages: [
     					{
@@ -460,7 +460,7 @@ src/index.tsts
     
     	async onRequest(request: Request): Promise<Response> {
     		const response = await this.env.AI.run(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     			{
     				messages: [
     					{

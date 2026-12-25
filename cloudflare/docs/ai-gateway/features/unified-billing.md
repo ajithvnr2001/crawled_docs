@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/unified-billing/
 title: Unified Billing \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:42.314479+00:00
+fetched_at: 2026-12-25T08:45:47.455146+00:00
 ---
 
 # Unified Billing · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-12T16:41:42.314479+00:00
 
 # Unified Billing
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesLoad credits Auto top-upCredential precedencePrevent Unified Billing fallback for BYOK third-party providersUse Unified Billing AI binding HTTP API Spend limits Zero Data Retention (ZDR)
 
@@ -153,7 +153,7 @@ Call any model listed in the [model catalog](https://developers.cloudflare.com/a
     
     
     const resp = await env.AI.run(
-    	"openai/gpt-4.1-mini",
+    	"openai/gpt-6-luna",
     	{
     		messages: [{ role: "user", content: "What is Cloudflare?" }],
     	},
@@ -179,9 +179,14 @@ Use the Cloudflare API to call third-party models. Pass your Cloudflare API toke
       --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
       --header "Content-Type: application/json" \
       --data '{
-        "model": "openai/gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [{"role": "user", "content": "What is Cloudflare?"}]
       }'
+
+You can also run the model from your terminal with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/). After you sign in with `cf auth login`, the request is billed to your Unified Billing credits:
+    
+    
+    cf ai run openai/gpt-6-luna --body '{ "messages": [{ "role": "user", "content": "What is Cloudflare?" }] }'
 
 Refer to [REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/) for more details on all available endpoints.
 

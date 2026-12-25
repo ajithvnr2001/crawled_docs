@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/prompt-caching/
 title: Prompt caching \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:58.882508+00:00
+fetched_at: 2026-12-25T08:45:43.815060+00:00
 ---
 
 # Prompt caching · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:58.882508+00:00
 
 # Prompt caching
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/features/prompt-caching/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksSession affinity header REST API Workers AI bindingStructuring prompts for cachingMonitoring cached tokens
 
@@ -47,7 +47,7 @@ Prefix caching only works when a request routes to the same model instance that 
     
     
     curl -X POST \
-      "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/moonshotai/kimi-k2.5" \
+      "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/deepseek-ai/deepseek-v4.1-flash-1214" \
       -H "Authorization: Bearer {api_token}" \
       -H "Content-Type: application/json" \
       -H "x-session-affinity: ses_12345678" \
@@ -70,7 +70,7 @@ Prefix caching only works when a request routes to the same model instance that 
     
     
     const response = await env.AI.run(
-    	"@cf/moonshotai/kimi-k2.5",
+    	"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     	{
     		messages: [
     			{ role: "system", content: "You are a helpful assistant." },

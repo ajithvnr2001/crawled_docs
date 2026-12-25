@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agent-memory/get-started/
 title: Get started \u00b7 Cloudflare Agent Memory docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:26.785633+00:00
+fetched_at: 2026-12-25T08:45:51.334665+00:00
 ---
 
 # Get started · Cloudflare Agent Memory docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-30T08:19:26.785633+00:00
 
 # Get started
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesHow agent memory works1\. Create a project2\. Create a namespace3\. Configure bindings4\. Add memory recall as a tool5\. Extract memories from conversation6\. (Optional) Store explicit memories when needed7\. Test the appNext steps
 
@@ -121,7 +121,7 @@ Add an `agent_memory` binding to your Wrangler configuration, and register your 
       "main": "src/server.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-30",
+      "compatibility_date": "2026-12-24",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -157,7 +157,7 @@ Add an `agent_memory` binding to your Wrangler configuration, and register your 
     main = "src/server.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-30"
+    compatibility_date = "2026-12-24"
     compatibility_flags = ["nodejs_compat"]
     
     [ai]
@@ -393,7 +393,7 @@ src/server.jsjs
     
     		const ai = createAI({ binding: this.env.AI });
     		const result = await generateText({
-    			model: ai("@cf/zai-org/glm-5.3-flash"),
+    			model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
     			system: SYSTEM_PROMPT,
     			messages: await convertToModelMessages(await this.session.getHistory()),
     			tools: this.memoryTools(),
@@ -481,7 +481,7 @@ src/server.tsts
     
     		const ai = createAI({ binding: this.env.AI });
     		const result = await generateText({
-    			model: ai("@cf/zai-org/glm-5.3-flash"),
+    			model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
     			system: SYSTEM_PROMPT,
     			messages: await convertToModelMessages(
     				(await this.session.getHistory()) as UIMessage[],

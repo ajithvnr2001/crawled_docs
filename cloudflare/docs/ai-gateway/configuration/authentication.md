@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/configuration/authentication/
 title: Authenticated Gateway \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:51.877721+00:00
+fetched_at: 2026-12-25T08:45:48.302183+00:00
 ---
 
 # Authenticated Gateway · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-19T07:36:51.877721+00:00
 
 # Authenticated Gateway
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetting up Authenticated Gateway using the dashboardScope a token to specific gateways Permissions What a gateway-scoped token can access Deleted gatewaysConfigure authentication through the APIExample requestsExpected behavior
 
@@ -101,7 +101,7 @@ Existing unauthenticated gateways can still accept `authentication: false` in up
     curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/v1/chat/completions" \
       --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
       --header "Content-Type: application/json" \
-      --data '{"model": "openai/gpt-4.1-mini", "messages": [{"role": "user", "content": "What is Cloudflare?"}]}'
+      --data '{"model": "openai/gpt-6-luna", "messages": [{"role": "user", "content": "What is Cloudflare?"}]}'
 
 Using the OpenAI SDK:
     
@@ -114,7 +114,7 @@ Using the OpenAI SDK:
     });
     
     const response = await openai.chat.completions.create({
-    	model: "openai/gpt-4.1-mini",
+    	model: "openai/gpt-6-luna",
     	messages: [{ role: "user", content: "What is Cloudflare?" }],
     });
 

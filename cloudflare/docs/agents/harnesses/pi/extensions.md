@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/pi/extensions/
 title: Extensions \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T08:30:51.088755+00:00
+fetched_at: 2026-12-25T08:45:50.419495+00:00
 ---
 
 # Extensions · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-23T08:30:51.088755+00:00
 
 # Extensions
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstall an extensionWrite a toolMark tools replay-safeWrite a prompt sectionAdd skillsRead what a code mode script calledUse more of Pi Durable
 
@@ -78,7 +78,7 @@ src/index.jsjs
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	lifecycle = Lifecycle.install(this).use(this.harness);
@@ -134,7 +134,7 @@ src/index.tsts
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	lifecycle = Lifecycle.install(this).use(this.harness);

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/routing/http-sse/
 title: HTTP and Server-Sent Events \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:18.398857+00:00
+fetched_at: 2026-12-25T08:45:48.998885+00:00
 ---
 
 # HTTP and Server-Sent Events · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:18.398857+00:00
 
 # HTTP and Server-Sent Events
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHandle HTTP requestsStream a model replyResume a stream after a disconnectWebSockets or SSEOn the Agent class
 
@@ -106,7 +106,7 @@ Return a streaming response from `onRequest()`. The AI SDK builds one for you:
     		const ai = createAI({ binding: this.env.AI });
     
     		const result = streamText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			prompt,
     		});
     
@@ -128,7 +128,7 @@ Return a streaming response from `onRequest()`. The AI SDK builds one for you:
     		const ai = createAI({ binding: this.env.AI });
     
     		const result = streamText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			prompt,
     		});
     

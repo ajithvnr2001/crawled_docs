@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/configuration/cloudflare-access/
 title: Cloudflare Access \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:17.013504+00:00
+fetched_at: 2026-12-25T08:45:48.117093+00:00
 ---
 
 # Cloudflare Access · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:17.013504+00:00
 
 # Cloudflare Access
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksSet up Access on a gatewayMake a requestLimitations
 
@@ -59,7 +59,7 @@ After the user authenticates to Access, send requests to the custom domain witho
     
     cloudflared access curl https://ai.example.com/openai/v1/chat/completions -s \
       --json '{
-        "model": "gpt-4.1-mini",
+        "model": "gpt-6-luna",
         "messages": [
           {
             "role": "user",
@@ -77,7 +77,7 @@ The following request runs a Workers AI model through the OpenAI-compatible endp
     
     cloudflared access curl https://ai.example.com/compat/chat/completions -s \\
       --json '{
-        "model": "workers-ai/@cf/meta/llama-3.1-8b-instruct-fast",
+        "model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
         "messages": [
           {"role": "user", "content": "What should I buy for a summer flash sale?"}
         ]

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/observability/otel-integration/
 title: OpenTelemetry \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:32.093729+00:00
+fetched_at: 2026-12-25T08:45:46.963669+00:00
 ---
 
 # OpenTelemetry · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:32.093729+00:00
 
 # OpenTelemetry
 
-Last updated Sep 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/observability/otel-integration/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewConfiguration Configuration via DashboardExported Span Attributes Standard Attributes Custom MetadataTrace Context PropagationCommon OTEL Backends
 
@@ -84,7 +84,7 @@ Any custom metadata added to your requests via the `cf-aig-metadata` header will
       --header 'Content-Type: application/json' \
       --header 'cf-aig-metadata: {"user_id": "user123", "team": "engineering"}' \
       --data '{
-        "model": "gpt-4o",
+        "model": "gpt-6.2-sol",
         "messages": [{"role": "user", "content": "Hello!"}]
       }'
 
@@ -110,7 +110,7 @@ AI Gateway supports trace context propagation, allowing you to link AI Gateway s
       --header 'Authorization: Bearer {api_token}' \
       --header 'Content-Type: application/json' \
       --data '{
-        "model": "gpt-4o",
+        "model": "gpt-6.2-sol",
         "messages": [{"role": "user", "content": "Hello!"}]
       }'
 
@@ -134,7 +134,7 @@ AI Gateway supports both OTLP/JSON and OTLP/protobuf export formats. Use the **C
 
 Refer to your observability platform's documentation for the correct OTLP endpoint URL and authentication requirements.
 
-[PreviousCustom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/)[NextVercel AI SDK](https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/)
+[PreviousCustom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/)[NextPi AI](https://developers.cloudflare.com/ai-gateway/integrations/pi-ai/)
 
 Was this helpful?
 

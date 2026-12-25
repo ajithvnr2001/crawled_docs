@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/pi/
 title: Pi \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T08:30:51.505688+00:00
+fetched_at: 2026-12-25T08:45:50.358862+00:00
 ---
 
 # Pi · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-23T08:30:51.505688+00:00
 
 # Pi
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksInstallCreate the agentOptionsAdd tools and a system promptSend prompts Abort a session Label input the user did not type Inputs queued behind a failed runWork with sessions Seed a session with an existing historyWatch sessions from clientsTools that wait Wait for a subagentTrace runs Identity Tracing optionsRecovery Tasks that keep crashingLimitationsRelated resources
 
@@ -75,7 +75,7 @@ The `agents/models/pi-ai` entry point supports AI Gateway and Workers AI models,
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-23",
+    	"compatibility_date": "2026-12-24",
     	"compatibility_flags": ["nodejs_compat"],
     	"ai": {
     		"binding": "AI",
@@ -91,7 +91,7 @@ The `agents/models/pi-ai` entry point supports AI Gateway and Workers AI models,
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-23"
+    compatibility_date = "2026-12-24"
     compatibility_flags = [ "nodejs_compat" ]
     
     [ai]
@@ -133,7 +133,7 @@ src/index.jsjs
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	lifecycle = Lifecycle.install(this).use(this.harness);
@@ -175,7 +175,7 @@ src/index.tsts
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	lifecycle = Lifecycle.install(this).use(this.harness);
@@ -372,7 +372,7 @@ Method | Description
 `abort(operationId)` | Withdraw a queued operation, or abort the run it joined. With no id, abort the session and return the inputs it withdrew. Refer to Abort a session.  
 `pending()` | Operations Pi has not settled yet: `queued` or `running`.  
 `reset(handoff)` | Start a new context, optionally from a handoff note. Inputs kept behind a failed run or an abort start a run in it.  
-`setModel(model)` | Change this session's model to a Pi AI `Model`, such as `ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")`.  
+`setModel(model)` | Change this session's model to a Pi AI `Model`, such as `ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214")`.  
 `messages()` | The active transcript, as Pi's `EntryRecord` entries since the newest reset.  
 `watch(window)` | Pi's view of the session: the newest transcript entries and the session's live state.  
 `entries(query, limit)` | A page of the session's transcript, including entries before its resets.  
@@ -481,7 +481,7 @@ Use Pi's own entry kinds, so Pi treats the messages as if they had happened in t
     // In the Durable Object:
     const { session, created } = await this.harness.root({
     	agent: { instructions: "You are an editor." },
-    	init: history(this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")),
+    	init: history(this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214")),
     });
     if (!created) {
     	// The root already existed, so the history was not written.
@@ -663,7 +663,7 @@ cloudflare.config.tsts
       	name: "pi-agent",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-23",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		OTLP: bindings.otlp(),
       	},

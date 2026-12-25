@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/aig-workers-ai-binding/
 title: Set up Workers AI with AI Gateway \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:30.445684+00:00
+fetched_at: 2026-12-25T08:45:47.241101+00:00
 ---
 
 # Set up Workers AI with AI Gateway · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:30.445684+00:00
 
 # Set up Workers AI with AI Gateway
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/integrations/aig-workers-ai-binding/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker Project2\. Connect your Worker to Workers AI3\. Run an inference task containing AI Gateway in your Worker4\. Develop locally with Wrangler5\. Deploy your AI WorkerNext steps
 
@@ -33,7 +33,9 @@ This guide will walk you through setting up and deploying a Workers AI project. 
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## 1\. Create a Worker Project
 
@@ -60,6 +62,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `TypeScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 
@@ -99,7 +102,7 @@ You can use `"default"` as the gateway ID in the next step. AI Gateway automatic
 
 ## 3\. Run an inference task containing AI Gateway in your Worker
 
-You are now ready to run an inference task in your Worker. In this case, you will use an LLM, [`llama-3.1-8b-instruct-fast`](https://developers.cloudflare.com/workers-ai/models/llama-3.1-8b-instruct-fast/), to answer a question.
+You are now ready to run an inference task in your Worker. In this case, you will use an LLM, [`gemma-4-26b-a4b-it`](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), to answer a question.
 
 Update the `index.ts` file in your `hello-ai` application directory with the following code:
 
@@ -116,7 +119,7 @@ src/index.tstypescript
     	async fetch(request, env): Promise<Response> {
     		// Specify the gateway label and other options here
     		const response = await env.AI.run(
-    			"@cf/meta/llama-3.1-8b-instruct-fast",
+    			"@cf/google/gemma-4-26b-a4b-it",
     			{
     				prompt: "What is the origin of the phrase Hello, World",
     			},
@@ -135,7 +138,7 @@ src/index.tstypescript
     	},
     } satisfies ExportedHandler<Env>;
 
-Up to this point, you have created an AI binding for your Worker and configured your Worker to be able to execute the Llama 3.1 model. You can now test your project locally before you deploy globally.
+Up to this point, you have created an AI binding for your Worker and configured your Worker to be able to execute the Gemma 4 26B A4B model. You can now test your project locally before you deploy globally.
 
 ## 4\. Develop locally with Wrangler
 
@@ -152,7 +155,22 @@ You will be prompted to log in after you run `wrangler dev`. When you run `npx w
     
     
     {
-      "response": "A fascinating question!\n\nThe phrase \"Hello, World!\" originates from a simple computer program written in the early days of programming. It is often attributed to Brian Kernighan, a Canadian computer scientist and a pioneer in the field of computer programming.\n\nIn the early 1970s, Kernighan, along with his colleague Dennis Ritchie, were working on the C programming language. They wanted to create a simple program that would output a message to the screen to demonstrate the basic structure of a program. They chose the phrase \"Hello, World!\" because it was a simple and recognizable message that would illustrate how a program could print text to the screen.\n\nThe exact code was written in the 5th edition of Kernighan and Ritchie's book \"The C Programming Language,\" published in 1988. The code, literally known as \"Hello, World!\" is as follows:\n\n    main()\n    {\n      printf(\"Hello, World!\");\n    }\n\nThis code is still often used as a starting point for learning programming languages, as it demonstrates how to output a simple message to the console.\n\nThe phrase \"Hello, World!\" has since become a catch-all phrase to indicate the start of a new program or a small test program, and is widely used in computer science and programming education.\n\nSincerely, I'm glad I could help clarify the origin of this iconic phrase for you!"
+    	"id": "<generated id>",
+    	"object": "chat.completion",
+    	"created": 0,
+    	"model": "@cf/google/gemma-4-26b-a4b-it",
+    	"choices": [
+    		{
+    			"index": 0,
+    			"message": {
+    				"role": "assistant",
+    				"content": "The phrase \"Hello, World!\" originates from a simple computer program written in the early days of programming, popularized by Brian Kernighan in the 1970s.",
+    				"refusal": null
+    			},
+    			"finish_reason": "stop",
+    			"logprobs": null
+    		}
+    	]
     }
 
 ## 5\. Deploy your AI Worker
@@ -176,7 +194,7 @@ Once deployed, your Worker will be available at a URL like:
 
 Your Worker will be deployed to your custom [`workers.dev`](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) subdomain. You can now visit the URL to run your AI Worker.
 
-By completing this tutorial, you have created a Worker, connected it to Workers AI through an AI Gateway binding, and successfully ran an inference task using the Llama 3.1 model.
+By completing this tutorial, you have created a Worker, connected it to Workers AI through an AI Gateway binding, and successfully ran an inference task using the Gemma 4 26B A4B model.
 
 ## Next steps
 

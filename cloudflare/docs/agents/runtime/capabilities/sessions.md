@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/sessions/
 title: Sessions \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:14.687684+00:00
+fetched_at: 2026-12-25T08:45:49.446525+00:00
 ---
 
 # Sessions · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:14.687684+00:00
 
 # Sessions
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose a session storeInstall the capabilityWrite messages Untrusted inputRead historyBranchesCompactionSearchObserve changesSeveral sessions in one objectStorageOn the Agent class
 
@@ -312,7 +312,7 @@ src/index.jsjs
     			createCompactFunction({
     				summarize: async (prompt) => {
     					const { text } = await generateText({
-    						model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+    						model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
     						prompt,
     					});
     					return text;
@@ -342,7 +342,7 @@ src/index.tsts
     			createCompactFunction({
     				summarize: async (prompt) => {
     					const { text } = await generateText({
-    						model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+    						model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
     						prompt,
     					});
     					return text;

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/tools/
 title: Tools \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T08:35:49.233533+00:00
+fetched_at: 2026-12-25T08:45:49.830440+00:00
 ---
 
 # Tools · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-21T08:35:49.233533+00:00
 
 # Tools
 
-Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTool merge orderConnect a workspaceBuilt-in workspace tools Run code with exec Call the agent's tools from code Change the tools Upgrade to Computer 0.10 Upgrade from @cloudflare/shellCustom toolsTool approvalPer-turn tool overridesMCP toolsCode execution tool Approvals (human-in-the-loop) The runtime handleFetch toolBrowser toolsExtensions Static extensions LLM-driven extensions Extension context blocks
 
@@ -106,7 +106,7 @@ The default Workspace has no execution backends, so there is no `exec` tool unti
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     }
@@ -134,7 +134,7 @@ The default Workspace has no execution backends, so there is no `exec` tool unti
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     }
@@ -234,7 +234,7 @@ Override `getTools()` to add your own tools. These are standard AI SDK `tool()` 
     export class MyAgent extends Think {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -266,7 +266,7 @@ Override `getTools()` to add your own tools. These are standard AI SDK `tool()` 
     export class MyAgent extends Think<Env> {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -396,7 +396,7 @@ Add MCP servers programmatically or via `@callable` methods:
     export class MyAgent extends Think {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -418,7 +418,7 @@ Add MCP servers programmatically or via `@callable` methods:
     export class MyAgent extends Think<Env> {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -455,7 +455,7 @@ The one-liner infers the executor from `env.LOADER` and a live browser (`cdp.*`)
     export class MyAgent extends Think {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -477,7 +477,7 @@ The one-liner infers the executor from `env.LOADER` and a live browser (`cdp.*`)
     export class MyAgent extends Think<Env> {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -599,7 +599,7 @@ The fetch tool gives the model a read-only way to read web pages and internal AP
     export class DocsAgent extends Think {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -623,7 +623,7 @@ The fetch tool gives the model a read-only way to read web pages and internal AP
     export class DocsAgent extends Think<Env> {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -716,7 +716,7 @@ The browser tool is built on the `Browser` capability from `agents/browser`, whi
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -743,7 +743,7 @@ The browser tool is built on the `Browser` capability from `agents/browser`, whi
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -795,7 +795,7 @@ Extensions require a `worker_loaders` binding:
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     }
@@ -809,7 +809,7 @@ Extensions require a `worker_loaders` binding:
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     }
@@ -895,7 +895,7 @@ Give the model `createExtensionTools` so it can load extensions dynamically:
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -916,7 +916,7 @@ Give the model `createExtensionTools` so it can load extensions dynamically:
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     

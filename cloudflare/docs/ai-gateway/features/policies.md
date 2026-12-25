@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/policies/
 title: Policies \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T17:50:15.670269+00:00
+fetched_at: 2026-12-25T08:45:47.805902+00:00
 ---
 
 # Policies · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-11T17:50:15.670269+00:00
 
 # Policies
 
-Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPolicy components Who Resources Action Conditions IdP groupsHow policies are evaluatedCreate a policySet up spend alertsTest policiesSend identity with requests With Cloudflare Access With custom metadataResponses when a policy rejects a requestManage policies with the API Policy object Resource object Action object List policies Create a policy Get a policy Update a policy Delete a policy Get policy usage ErrorsExamples Company budget and team budget Individual caps inside a team budget Higher cap for one user Allow only specific modelsMigrate from spend limitsLimitations
 
@@ -95,13 +95,13 @@ If AI Gateway cannot resolve a field in the actor for a request, the policy does
 The **Resources** setting limits a policy to specific models or providers:
 
   * **All models and providers**
-  * **Model** — one or more model IDs, such as `openai/gpt-5.5`
+  * **Model** — one or more model IDs, such as `openai/gpt-6.3-astra`
   * **Provider** — one or more providers, such as `anthropic`
   * **Model and provider** — specific models from a specific provider
 
 
 
-Model IDs support the `*` wildcard. For example, `openai/gpt-*` matches `openai/gpt-5.5` and `openai/gpt-5.5-mini`. A wildcard does not match across a `/` character. Provider names do not support wildcards.
+Model IDs support the `*` wildcard. For example, `openai/gpt-*` matches `openai/gpt-6.3-astra` and `openai/gpt-6-luna`. A wildcard does not match across a `/` character. Provider names do not support wildcards.
 
 ### Action
 
@@ -274,7 +274,7 @@ Pass identity values in the [`cf-aig-metadata`](https://developers.cloudflare.co
       --header "Content-Type: application/json" \
       --header 'cf-aig-metadata: {"user_id": "user-1234", "team": "research"}' \
       --data '{
-        "model": "gpt-5.5",
+        "model": "gpt-6.3-astra",
         "messages": [{"role": "user", "content": "What is Cloudflare?"}]
       }'
 
@@ -343,7 +343,7 @@ The following resource objects are supported:
     {}
     
     // Specific models
-    { "models": ["openai/gpt-5.5", "anthropic/claude-opus-*"] }
+    { "models": ["openai/gpt-6.3-astra", "anthropic/claude-opus-*"] }
     
     // Specific providers
     { "providers": ["openai", "anthropic"] }
@@ -659,7 +659,7 @@ This policy blocks interns from every model except those listed. Interns still n
     {
     	"name": "Interns allowlist",
     	"actor": "company:all",
-    	"resource": { "models": ["openai/gpt-5.5-mini", "anthropic/claude-haiku-*"] },
+    	"resource": { "models": ["openai/gpt-6-luna", "anthropic/claude-haiku-*"] },
     	"condition": "\"interns\" in cf.user.groups",
     	"action": { "type": "block", "except": true }
     }

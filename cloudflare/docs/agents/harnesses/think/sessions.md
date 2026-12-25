@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/sessions/
 title: Sessions \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:00.545609+00:00
+fetched_at: 2026-12-25T08:45:49.495183+00:00
 ---
 
 # Sessions · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-24T12:11:00.545609+00:00
 
 # Sessions
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCompact long conversationsMessage storageMedia evictionPrompt cachingRelated resources
 
@@ -41,7 +41,7 @@ Compaction replaces a span of older messages with a summary, so a long conversat
     export class MyAgent extends Think {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -72,7 +72,7 @@ Compaction replaces a span of older messages with a summary, so a long conversat
     export class MyAgent extends Think<Env> {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/
 title: Workers Bindings \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:08.437621+00:00
+fetched_at: 2026-12-25T08:45:46.416002+00:00
 ---
 
 # Workers Bindings · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:08.437621+00:00
 
 # Workers Bindings
 
-Last updated Nov 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigurationenv.AI.run() Gateway optionsenv.AI.aiGatewayLogIdenv.AI.gateway() patchLog() getLog() getUrl()
 
@@ -43,7 +43,7 @@ Add an AI binding to your [Wrangler configuration file](https://developers.cloud
 
 The binding is accessible in your Worker code as `env.AI`.
 
-If you're using TypeScript, run [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/general/#types) whenever you modify your Wrangler configuration file. This generates types for the `env` object based on your bindings, as well as [runtime types](https://developers.cloudflare.com/workers/languages/typescript/).
+If you're using TypeScript, run [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#types) whenever you modify your Wrangler configuration file. This generates types for the `env` object based on your bindings, as well as [runtime types](https://developers.cloudflare.com/workers/languages/typescript/).
 
 ## `env.AI.run()`
 
@@ -53,7 +53,7 @@ Runs an inference request through AI Gateway. Accepts Workers AI models (`@cf/` 
     
     
     const resp = await env.AI.run(
-    	"@cf/moonshotai/kimi-k2.5",
+    	"@cf/google/gemma-4-26b-a4b-it",
     	{
     		prompt: "tell me a joke",
     	},
@@ -66,7 +66,7 @@ Runs an inference request through AI Gateway. Accepts Workers AI models (`@cf/` 
     
     
     const resp = await env.AI.run(
-    	"@cf/moonshotai/kimi-k2.5",
+    	"@cf/google/gemma-4-26b-a4b-it",
     	{
     		prompt: "tell me a joke",
     	},
@@ -83,7 +83,7 @@ To use prepaid [AI Gateway credits](https://developers.cloudflare.com/ai-gateway
     
     
     const resp = await env.AI.run(
-    	"openai/gpt-4.1-mini",
+    	"openai/gpt-6-luna",
     	{
     		messages: [{ role: "user", content: "tell me a joke" }],
     	},
@@ -96,7 +96,7 @@ To use prepaid [AI Gateway credits](https://developers.cloudflare.com/ai-gateway
     
     
     const resp = await env.AI.run(
-    	"openai/gpt-4.1-mini",
+    	"openai/gpt-6-luna",
     	{
     		messages: [{ role: "user", content: "tell me a joke" }],
     	},

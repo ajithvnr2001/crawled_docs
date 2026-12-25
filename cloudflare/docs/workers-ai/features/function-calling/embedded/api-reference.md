@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/api-reference/
 title: API Reference - Embedded function calling \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.813272+00:00
+fetched_at: 2026-12-25T08:45:44.159239+00:00
 ---
 
 # API Reference - Embedded function calling · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Features[Function calling](https://developers.cloudflare.com/workers-ai/features
 
 # API Reference
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewrunWithToolscreateToolsFromOpenAPISpec
 
@@ -35,7 +35,7 @@ This wrapper method enables you to do embedded function calling. You pass it the
   * `ai` `Ai` required
     * The AI binding, such as `env.AI`.
   * `model` `BaseAiTextGenerationModels` required
-    * The ID of the model that supports function calling. For example, `@hf/nousresearch/hermes-2-pro-mistral-7b`.
+    * The ID of the model that supports function calling and returns the top-level `tool_calls` output shape (required by `@cloudflare/ai-utils`). For example, `@cf/ibm-granite/granite-4.0-h-micro`.
   * `input` `object` required
     * `messages` `RoleScopedChatInput[]` required
     * `tools` `AiTextGenerationToolInputWithFunction[]` required

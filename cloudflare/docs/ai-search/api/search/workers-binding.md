@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/api/search/workers-binding/
 title: Workers binding \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:00.751525+00:00
+fetched_at: 2026-12-25T08:45:45.473513+00:00
 ---
 
 # Workers binding · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ API
 
 # Workers binding
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the binding Namespace binding Instance bindingInstance methods search() chatCompletions()Namespace methods search() chatCompletions()Local development
 
@@ -60,7 +60,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		AI_SEARCH: bindings.aiSearchNamespace({
       			namespace: "my-namespace",
@@ -75,7 +75,7 @@ Wrangler
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-24",
       "ai_search_namespaces": [
         {
           "binding": "AI_SEARCH",
@@ -86,7 +86,7 @@ Wrangler
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-24"
     
     [[ai_search_namespaces]]
     binding = "AI_SEARCH"
@@ -128,7 +128,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		MY_SEARCH: bindings.aiSearch({
       			name: "my-instance",
@@ -143,7 +143,7 @@ Wrangler
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-24",
       "ai_search": [
         {
           "binding": "MY_SEARCH",
@@ -154,7 +154,7 @@ Wrangler
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-24"
     
     [[ai_search]]
     binding = "MY_SEARCH"
@@ -312,7 +312,7 @@ Generate chat completions using your AI Search instance as context. This method 
     		{ role: "system", content: "You are a helpful documentation assistant." },
     		{ role: "user", content: "What is Cloudflare?" },
     	],
-    	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	model: "@cf/zai-org/glm-4.7-flash",
     	ai_search_options: {
     		retrieval: {
     			max_num_results: 5,
@@ -454,13 +454,13 @@ When `stream: true`, the method returns a `ReadableStream` of Server-Sent Events
     event: chunks
     data: [{"id":"chunk-001","type":"text","score":0.85,"text":"...","item":{"key":"about-cloudflare.md","timestamp":1775925540000},"scoring_details":{"vector_score":0.85}}]
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" document"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" document"}}]}
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" you provided doesn"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" you provided doesn"}}]}
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"'t contain"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"'t contain"}}]}
     
-    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" information"}}]}
+    data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/zai-org/glm-4.7-flash","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" information"}}]}
     
     data: [DONE]
 
@@ -549,7 +549,7 @@ cloudflare.config.tsts
     	name: "my-worker",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-24",
     	env: {
     		MY_SEARCH: bindings.aiSearch({
     			name: "my-instance",

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/
 title: Multi-provider routing \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:49.650532+00:00
+fetched_at: 2026-12-25T08:45:47.487587+00:00
 ---
 
 # Multi-provider routing · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:49.650532+00:00
 
 # Multi-provider routing
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow multi-provider routing worksTurn on multi-provider routingChoose providers for a request ExampleCheck which provider served a request
 
@@ -32,7 +32,7 @@ To find the providers that serve a model, open the model in the [AI model catalo
 
 ## How multi-provider routing works
 
-Each model has a primary provider, usually the company that built the model. For example, the primary provider for `anthropic/claude-opus-5.5` is Anthropic.
+Each model has a primary provider, usually the company that built the model. For example, the primary provider for `anthropic/claude-opus-5.6` is Anthropic.
 
   * **When multi-provider routing is on** , a request for the model can use every provider that serves it.
   * **When multi-provider routing is off** , a request for the model uses only its primary provider. Other providers that serve the model do not receive traffic from the gateway.

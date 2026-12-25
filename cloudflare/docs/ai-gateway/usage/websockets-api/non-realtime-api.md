@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/websockets-api/non-realtime-api/
 title: Non-realtime WebSockets API \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:16.885141+00:00
+fetched_at: 2026-12-25T08:45:46.098973+00:00
 ---
 
 # Non-realtime WebSockets API · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Using AI Gateway
 
 # Non-realtime WebSockets API
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up WebSockets APIExample requestExample responseExample streaming request
 
@@ -64,7 +64,7 @@ Alternatively, we also support authentication via the `sec-websocket-protocol` h
     			request: {
     				eventId: "my-request",
     				provider: "workers-ai",
-    				endpoint: "@cf/meta/llama-3.1-8b-instruct",
+    				endpoint: "@cf/google/gemma-4-26b-a4b-it",
     				headers: {
     					Authorization: "Bearer WORKERS_AI_TOKEN",
     					"Content-Type": "application/json",
@@ -95,7 +95,22 @@ Alternatively, we also support authentication via the `sec-websocket-protocol` h
     	},
     	"response": {
     		"result": {
-    			"response": "Why was the math book sad? Because it had too many problems. Would you like to hear another one?"
+    			"id": "<generated id>",
+    			"object": "chat.completion",
+    			"created": 0,
+    			"model": "@cf/google/gemma-4-26b-a4b-it",
+    			"choices": [
+    				{
+    					"index": 0,
+    					"message": {
+    						"role": "assistant",
+    						"content": "Why was the math book sad? Because it had too many problems. Would you like to hear another one?",
+    						"refusal": null
+    					},
+    					"finish_reason": "stop",
+    					"logprobs": null
+    				}
+    			]
     		},
     		"success": true,
     		"errors": [],
@@ -128,7 +143,19 @@ After this initial message, all streaming chunks are relayed in real-time to the
     		"eventId": "my-request"
     	},
     	"response": {
-    		"response": "would"
+    		"id": "<generated id>",
+    		"object": "chat.completion.chunk",
+    		"created": 0,
+    		"model": "@cf/google/gemma-4-26b-a4b-it",
+    		"choices": [
+    			{
+    				"index": 0,
+    				"delta": {
+    					"content": "would"
+    				},
+    				"finish_reason": null
+    			}
+    		]
     	}
     }
 

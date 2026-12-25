@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/stagehand/
 title: Stagehand \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:45.251408+00:00
+fetched_at: 2026-12-25T08:45:44.857528+00:00
 ---
 
 # Stagehand · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-09T14:29:45.251408+00:00
 
 # Stagehand
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse Stagehand in a Worker with Workers AI 1\. Set up your project 2\. Configure your Worker 3\. Write the Worker code 4\. Build the project 5\. Deploy to Cloudflare WorkersUse Cloudflare AI Gateway with Workers AIUse a third-party modelUse Cloudflare AI Gateway with a third-party modelStagehand API
 
@@ -81,7 +81,7 @@ cloudflare.config.tsts
       	entrypoint,
       	compatibilityFlags: ["nodejs_compat"],
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-24",
       	observability: {
       		enabled: true,
       	},
@@ -101,7 +101,7 @@ Wrangler
     	"upload_source_maps": true,
     	"compatibility_flags": ["nodejs_compat"],
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-24",
     	"observability": {
     		"enabled": true
     	},
@@ -119,7 +119,7 @@ Wrangler
     upload_source_maps = true
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-24"
     
     [observability]
     enabled = true
@@ -370,7 +370,7 @@ Then, configure Stagehand with your provider, model, and API key.
     const stagehand = new Stagehand({
     	env: "LOCAL",
     	localBrowserLaunchOptions: { cdpUrl: endpointURLString(env.BROWSER) },
-    	modelName: "openai/gpt-4.1",
+    	modelName: "openai/gpt-6.2-sol",
     	modelClientOptions: {
     		apiKey: env.OPENAI_API_KEY,
     	},
@@ -392,7 +392,7 @@ You must specify the `apiKey` in the `modelClientOptions`:
     const stagehand = new Stagehand({
     	env: "LOCAL",
     	localBrowserLaunchOptions: { cdpUrl: endpointURLString(env.BROWSER) },
-    	modelName: "openai/gpt-4.1",
+    	modelName: "openai/gpt-6.2-sol",
     	modelClientOptions: {
     		apiKey: env.OPENAI_API_KEY,
     		baseURL: `https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai`,

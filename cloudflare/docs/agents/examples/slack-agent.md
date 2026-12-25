@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/examples/slack-agent/
 title: Slack agent \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:04:02.173588+00:00
+fetched_at: 2026-12-25T08:45:50.754393+00:00
 ---
 
 # Slack agent · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-28T08:04:02.173588+00:00
 
 # Slack agent
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy your first Slack AgentPrerequisites1\. Create a Slack App Configure OAuth & Permissions Enable Event Subscriptions Get your Slack credentials2\. Create your Slack Agent project3\. Set up your environment variables4\. Create your Slack Agent5\. Test locally Configure Slack Event Subscriptions Install your app to Slack Test your agent6\. Deploy to production Update Slack Event Subscriptions Distribute your appHow it works Multi-tenancy with Durable Objects OAuth flow Event handlingCustomizing your agent Change the AI model Add conversation memory React to specific keywords Use different LLM providersNext stepsRelated resources
 
@@ -164,7 +164,7 @@ The `OPENAI_BASE_URL` is optional but recommended. Using [Cloudflare AI Gateway]
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-27",
+    	"compatibility_date": "2026-12-24",
     	"compatibility_flags": [
     		"nodejs_compat"
     	],
@@ -193,7 +193,7 @@ The `OPENAI_BASE_URL` is optional but recommended. Using [Cloudflare AI Gateway]
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-27"
+    compatibility_date = "2026-12-24"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[durable_objects.bindings]]
@@ -252,7 +252,7 @@ The `OPENAI_BASE_URL` is optional but recommended. Using [Cloudflare AI Gateway]
     		const input = [{ role: "system", content: system }, ...messages];
     
     		const response = await openai.chat.completions.create({
-    			model: "gpt-4o-mini",
+    			model: "gpt-6-luna",
     			messages: input,
     		});
     
@@ -464,7 +464,7 @@ Update the model in `src/index.ts`:
     
     
     const response = await openai.chat.completions.create({
-    	model: "gpt-4o", // or any other model
+    	model: "gpt-6.2-sol", // or any other model
     	messages: input,
     });
 
@@ -509,10 +509,10 @@ Replace OpenAI with [Workers AI](https://developers.cloudflare.com/workers-ai/):
     export class MyAgent extends SlackAgent {
     	async generateAIReply(conversation: SlackMsg[]) {
     		const ai = new Ai(this.ctx.env.AI);
-    		const response = await ai.run("@cf/meta/llama-3-8b-instruct", {
+    		const response = await ai.run("@cf/google/gemma-4-26b-a4b-it", {
     			messages: normalizeForLLM(conversation, await this.ensureAppUserId()),
     		});
-    		return response.response;
+    		return response.choices[0].message.content ?? "";
     	}
     }
 

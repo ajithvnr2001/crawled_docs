@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/concepts/agentic-patterns/
 title: Agentic patterns \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:08.866517+00:00
+fetched_at: 2026-12-25T08:45:51.231766+00:00
 ---
 
 # Agentic patterns · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:08.866517+00:00
 
 # Agentic patterns
 
-Last updated Aug 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/agents/concepts/agentic-patterns/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrompt ChainingRoutingParallelizationOrchestrator-WorkersEvaluator-Optimizer
 
@@ -38,7 +38,7 @@ Decomposes tasks into a sequence of steps, where each LLM call processes the out
     import { z } from "zod";
     
     export default async function generateMarketingCopy(input: string) {
-      const model = openai("gpt-4o");
+      const model = openai("gpt-6.2-sol");
     
       // First step: Generate marketing copy
       const { text: copy } = await generateText({
@@ -95,7 +95,7 @@ Classifies input and directs it to specialized followup tasks, allowing for sepa
     import { z } from 'zod';
     
     async function handleCustomerQuery(query: string) {
-      const model = openai('gpt-4o');
+      const model = openai('gpt-6.2-sol');
     
       // First step: Classify the query type
       const { object: classification } = await generateObject({
@@ -119,8 +119,8 @@ Classifies input and directs it to specialized followup tasks, allowing for sepa
       const { text: response } = await generateText({
         model:
           classification.complexity === 'simple'
-            ? openai('gpt-4o-mini')
-            : openai('o1-mini'),
+            ? openai('gpt-6-luna')
+            : openai('gpt-6.2-sol'),
         system: {
           general:
             'You are an expert customer service agent handling general inquiries.',
@@ -148,7 +148,7 @@ Enables simultaneous task processing through sectioning or voting mechanisms.
     
     // Example: Parallel code review with multiple specialized reviewers
     async function parallelCodeReview(code: string) {
-      const model = openai('gpt-4o');
+      const model = openai('gpt-6.2-sol');
     
       // Run parallel reviews
       const [securityReview, performanceReview, maintainabilityReview] =
@@ -255,7 +255,7 @@ A central LLM dynamically breaks down tasks, delegates to Worker LLMs, and synth
           }[file.changeType];
     
           const { object: change } = await generateObject({
-            model: openai('gpt-4o'),
+            model: openai('gpt-6.2-sol'),
             schema: z.object({
               explanation: z.string(),
               code: z.string(),
@@ -299,7 +299,7 @@ One LLM generates responses while another provides evaluation and feedback in a 
     
       // Initial translation
       const { text: translation } = await generateText({
-        model: openai('gpt-4o-mini'), // use small model for first attempt
+        model: openai('gpt-6-luna'), // use small model for first attempt
         system: 'You are an expert literary translator.',
         prompt: `Translate this text to ${targetLanguage}, preserving tone and cultural nuances:
         ${text}`,
@@ -311,7 +311,7 @@ One LLM generates responses while another provides evaluation and feedback in a 
       while (iterations < MAX_ITERATIONS) {
         // Evaluate current translation
         const { object: evaluation } = await generateObject({
-          model: openai('gpt-4o'), // use a larger model to evaluate
+          model: openai('gpt-6.2-sol'), // use a larger model to evaluate
           schema: z.object({
             qualityScore: z.number().min(1).max(10),
             preservesTone: z.boolean(),
@@ -345,7 +345,7 @@ One LLM generates responses while another provides evaluation and feedback in a 
     
         // Generate improved translation based on feedback
         const { text: improvedTranslation } = await generateText({
-          model: openai('gpt-4o'), // use a larger model
+          model: openai('gpt-6.2-sol'), // use a larger model
           system: 'You are an expert literary translator.',
           prompt: `Improve this translation based on the following feedback:
           ${evaluation.specificIssues.join('\n')}

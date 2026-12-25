@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/
 title: Chat agents \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:05.953912+00:00
+fetched_at: 2026-12-25T08:45:51.872298+00:00
 ---
 
 # Chat agents · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-10T16:35:05.953912+00:00
 
 # Chat agents
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewQuick start Install Server Client Wrangler configurationHow it worksServer API AIChatAgent onChatMessage this.messages maxPersistedMessages waitForMcpConnections messageConcurrency persistMessages and saveMessages onChatResponse sanitizeMessageForPersistence Turn lifecycle helpers Lifecycle hooks Request cancellation Stream recoveryClient API useAgentChat Options Return values Settle sends when a turn ends Non-React clientsTools Server-side tools Client-side tools Tool approval (human-in-the-loop) When the user moves on without answering Reasoning at the end of a replyCustom request dataData parts Writing data parts (server) Three patterns Reading data parts (client) Transient parts with onDataResumable streamingStorage management Large messages Reconcile tool calls across transcript updates Controlling LLM context vs storageUsing different AI providers Workers AI (Cloudflare) OpenAI AnthropicAdvanced patterns Dynamic model and tool control Language model middleware Structured output In-process subagent delegationMulti-client syncAPI reference Exports WebSocket protocolDeprecated APIsNext steps
 
@@ -1101,7 +1101,7 @@ Use `this.stash()` inside `onChatMessage` to persist provider-specific data for 
     export class ChatAgent extends AIChatAgent {
     	async onChatMessage(_onFinish, options) {
     		const result = streamText({
-    			model: openai("gpt-5.4"),
+    			model: openai("gpt-6.2-sol"),
     			messages: await convertToModelMessages(this.messages),
     			providerOptions: { openai: { store: true } },
     			includeRawChunks: true,
@@ -1123,7 +1123,7 @@ Use `this.stash()` inside `onChatMessage` to persist provider-specific data for 
     export class ChatAgent extends AIChatAgent {
     	async onChatMessage(_onFinish, options) {
     		const result = streamText({
-    			model: openai("gpt-5.4"),
+    			model: openai("gpt-6.2-sol"),
     			messages: await convertToModelMessages(this.messages),
     			providerOptions: { openai: { store: true } },
     			includeRawChunks: true,
@@ -2079,7 +2079,7 @@ Large messages | Split across rows automatically | Per-message
     
     const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
     const result = streamText({
-    	model: openai.chat("gpt-4o"),
+    	model: openai.chat("gpt-6.2-sol"),
     	messages: await convertToModelMessages(this.messages),
     });
     
@@ -2088,7 +2088,7 @@ Large messages | Split across rows automatically | Per-message
     
     const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
     const result = streamText({
-    	model: openai.chat("gpt-4o"),
+    	model: openai.chat("gpt-6.2-sol"),
     	messages: await convertToModelMessages(this.messages),
     });
 
@@ -2099,7 +2099,7 @@ Large messages | Split across rows automatically | Per-message
     
     const anthropic = createAnthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
     const result = streamText({
-    	model: anthropic("claude-sonnet-4-20250514"),
+    	model: anthropic("claude-sonnet-5-6"),
     	messages: await convertToModelMessages(this.messages),
     });
     
@@ -2108,7 +2108,7 @@ Large messages | Split across rows automatically | Per-message
     
     const anthropic = createAnthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
     const result = streamText({
-    	model: anthropic("claude-sonnet-4-20250514"),
+    	model: anthropic("claude-sonnet-5-6"),
     	messages: await convertToModelMessages(this.messages),
     });
 

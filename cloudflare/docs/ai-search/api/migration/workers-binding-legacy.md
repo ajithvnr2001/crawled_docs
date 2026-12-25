@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/api/migration/workers-binding-legacy/
 title: Workers binding (legacy) \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:37.417397+00:00
+fetched_at: 2026-12-25T08:45:45.970904+00:00
 ---
 
 # Workers binding (legacy) · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ API
 
 # Workers binding (legacy)
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/api/migration/workers-binding-legacy/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview aiSearch() search()
 
@@ -35,7 +35,7 @@ This method searches for relevant results from your data source and generates a 
     
     const answer = await env.AI.autorag("my-autorag").aiSearch({
     	query: "How do I train a llama to deliver coffee?",
-    	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	model: "@cf/zai-org/glm-4.7-flash",
     	rewrite_query: true,
     	max_num_results: 2,
     	ranking_options: {

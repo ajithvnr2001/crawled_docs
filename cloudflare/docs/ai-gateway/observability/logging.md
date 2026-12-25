@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/observability/logging/
 title: Logging \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:18.045524+00:00
+fetched_at: 2026-12-25T08:45:46.826155+00:00
 ---
 
 # Logging · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-26T10:37:18.045524+00:00
 
 # Logging
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDefault configurationPer-request logging Collect logs (cf-aig-collect-log) Collect log payload (cf-aig-collect-log-payload)DLP fields in logs
 
@@ -78,7 +78,7 @@ In the example below, we use `cf-aig-collect-log` to bypass the default setting 
       --header "Content-Type: application/json" \
       --header "cf-aig-collect-log: false" \
       --data '{
-        "model": "openai/gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [
           {
             "role": "user",
@@ -108,7 +108,7 @@ In the example below, we use `cf-aig-collect-log-payload` to skip storing the re
       --header "Content-Type: application/json" \
       --header "cf-aig-collect-log-payload: false" \
       --data '{
-        "model": "openai/gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [
           {
             "role": "user",

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/pi-ai/
 title: Pi AI \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T08:30:50.741893+00:00
+fetched_at: 2026-12-25T08:45:47.011089+00:00
 ---
 
 # Pi AI · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-23T08:30:50.741893+00:00
 
 # Pi AI
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationCall a catalog modelCall a Pi AI model objectFall back to another modelSet gateway optionsUse an account id and API tokenRelated resources
 
@@ -93,7 +93,7 @@ Pass a `<provider>/<id>` from Pi AI's AI Gateway catalog. You do not need a vend
     	},
     };
 
-Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.5` or `openai/gpt-5.5`. From Agents SDK v0.35.1, Gemini ids such as `google/gemini-4-neon` work too. The request goes in the model's own format, Anthropic Messages, OpenAI Responses, or Google's Generate Content, so Pi AI's own parsers read the answer and thinking works as it does with the vendor. `id` sets the gateway and defaults to `default`. A dynamic route on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
+Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.5` or `openai/gpt-6.3-astra`. From Agents SDK v0.35.1, Gemini ids such as `google/gemini-4-neon` work too. The request goes in the model's own format, Anthropic Messages, OpenAI Responses, or Google's Generate Content, so Pi AI's own parsers read the answer and thinking works as it does with the vendor. `id` sets the gateway and defaults to `default`. A dynamic route on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
 
 ## Call a Pi AI model object
 
@@ -105,9 +105,9 @@ Pass any model from a Pi AI registry. The request goes to the vendor's [provider
     
     const ai = createAI({ binding: env.AI, id: "my-gateway" });
     
-    const model = ai(getBuiltinModel("anthropic", "claude-opus-5-5"));
+    const model = ai(getBuiltinModel("anthropic", "claude-opus-5-6"));
 
-A model object keeps the vendor's own id, such as `claude-opus-5-5`, and all of Pi AI's metadata for it.
+A model object keeps the vendor's own id, such as `claude-opus-5-6`, and all of Pi AI's metadata for it.
 
 ## Fall back to another model
 
@@ -115,7 +115,7 @@ A model object keeps the vendor's own id, such as `claude-opus-5-5`, and all of 
     
     
     const model = ai("anthropic/claude-opus-5.5", {
-    	fallback: ["openai/gpt-5.5", "@cf/zai-org/glm-4.7-flash"],
+    	fallback: ["openai/gpt-6.3-astra", "@cf/zai-org/glm-4.7-flash"],
     });
 
 ## Set gateway options
@@ -130,7 +130,7 @@ Set [caching](https://developers.cloudflare.com/ai-gateway/features/caching/), l
     	metadata: { app: "support-bot" },
     });
     
-    const model = ai("openai/gpt-5.5", { byokAlias: "production" });
+    const model = ai("openai/gpt-6.3-astra", { byokAlias: "production" });
 
 For every option, refer to [Cache, tag, and time out requests](https://developers.cloudflare.com/agents/models/pi-ai/#cache-tag-and-time-out-requests).
 

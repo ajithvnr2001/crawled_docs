@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/
 title: Analyze data with AI (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:18.601041+00:00
+fetched_at: 2026-12-25T08:45:44.649258+00:00
 ---
 
 # Analyze data with AI (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:18.601041+00:00
 
 # Analyze data with AI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create your project2\. Install dependencies3\. Build the analysis handler4\. Set up local environment variables5\. Test locally6\. DeployWhat you builtNext steps
 
@@ -210,7 +210,7 @@ Replace `src/index.ts`:
     	const anthropic = new Anthropic({ apiKey });
     
     	const response = await anthropic.messages.create({
-    		model: "claude-sonnet-4-5",
+    		model: "claude-sonnet-5-6",
     		max_tokens: 2048,
     		messages: [
     			{

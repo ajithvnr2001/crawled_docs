@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/
 title: Human-in-the-loop knowledge base updates \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:59.504378+00:00
+fetched_at: 2026-12-25T08:45:45.654568+00:00
 ---
 
 # Human-in-the-loop knowledge base updates · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:59.504378+00:00
 
 # Human-in-the-loop knowledge base updates
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat you will buildPrerequisitesHow it works1\. Create a Worker project2\. Configure bindings3\. Create the AI Search connector4\. Build the agent5\. Deploy6\. Try the approval and rollback flowWhat you builtNext steps
 
@@ -132,7 +132,7 @@ cloudflare.config.tsts
       	name: "kb-agent",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	compatibilityFlags: ["nodejs_compat"],
       	exports: {
       		Chat: exports.durableObject({ storage: "sqlite" }),
@@ -160,7 +160,7 @@ Wrangler
       "main": "src/server.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-24",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -201,7 +201,7 @@ Wrangler
     main = "src/server.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-24"
     compatibility_flags = ["nodejs_compat"]
     
     [ai]
@@ -451,7 +451,7 @@ src/server.jsjs
     		const workersai = createWorkersAI({ binding: this.env.AI });
     
     		const result = streamText({
-    			model: workersai("@cf/zai-org/glm-5.2"),
+    			model: workersai("@cf/zai-org/glm-4.7-flash"),
     			system:
     				"You help maintain a knowledge base. Use codemode to search existing " +
     				"content and to save new documents. Search before you answer.",
@@ -566,7 +566,7 @@ src/server.tsts
     		const workersai = createWorkersAI({ binding: this.env.AI });
     
     		const result = streamText({
-    			model: workersai("@cf/zai-org/glm-5.2"),
+    			model: workersai("@cf/zai-org/glm-4.7-flash"),
     			system:
     				"You help maintain a knowledge base. Use codemode to search existing " +
     				"content and to save new documents. Search before you answer.",

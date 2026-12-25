@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/agent-sdks/ai-sdk/
 title: AI SDK \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:01.366315+00:00
+fetched_at: 2026-12-25T08:45:45.924340+00:00
 ---
 
 # AI SDK · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:01.366315+00:00
 
 # AI SDK
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Install the AI SDK and provider3\. Bind your Worker to AI Search4\. Create an instance and index content5\. Query your instance Generate a response Stream a response Search as a tool6\. Test it locally7\. DeployConsiderationsNext steps
 
@@ -122,7 +122,7 @@ cloudflare.config.tsts
     	name: "ai-search-ai-sdk",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-24",
     	env: {
     		AI_SEARCH: bindings.aiSearchNamespace({
     			namespace: "default",
@@ -399,7 +399,7 @@ cloudflare.config.tsts
     	name: "ai-search-ai-sdk",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-24",
     	env: {
     		AI: bindings.ai({ dev: { remote: true } }),
     		AI_SEARCH: bindings.aiSearchNamespace({
@@ -437,7 +437,7 @@ Then define a search tool. The model calls it when it needs to retrieve content:
     const workersai = createWorkersAI({ binding: env.AI });
     
     const { text } = await generateText({
-    	model: workersai("@cf/zai-org/glm-5.2"),
+    	model: workersai("@cf/zai-org/glm-4.7-flash"),
     	messages: [{ role: "user", content: query }],
     	tools: {
     		search_knowledge_base: tool({
@@ -468,7 +468,7 @@ Then define a search tool. The model calls it when it needs to retrieve content:
     const workersai = createWorkersAI({ binding: env.AI });
     
     const { text } = await generateText({
-    	model: workersai("@cf/zai-org/glm-5.2"),
+    	model: workersai("@cf/zai-org/glm-4.7-flash"),
     	messages: [{ role: "user", content: query }],
     	tools: {
     		search_knowledge_base: tool({

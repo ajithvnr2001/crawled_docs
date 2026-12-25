@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/universal/
 title: Universal Endpoint (Deprecated) \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:11.743392+00:00
+fetched_at: 2026-12-25T08:45:46.169814+00:00
 ---
 
 # Universal Endpoint (Deprecated) · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-05T09:11:11.743392+00:00
 
 # Universal Endpoint (Deprecated)
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewcURL exampleFallbacks Response header (cf-aig-step)Request timeoutsRequest retriesWebSockets API  WebSockets exampleWorkers Binding exampleHeader configuration hierarchy Hierarchy example
 
@@ -38,7 +38,7 @@ The Universal Endpoint allows you to contact every provider through a single end
 The payload expects an array of messages. Each message is an object with the following parameters:
 
   * `provider`: the name of the provider you would like to direct this message to. Can be OpenAI, workers-ai, or any of our supported providers.
-  * `endpoint`: the pathname of the provider API you are trying to reach. For example, on OpenAI it can be `chat/completions`, and for Workers AI this might be [`@cf/meta/llama-3.1-8b-instruct`](https://developers.cloudflare.com/workers-ai/models/llama-3.1-8b-instruct/). Refer to the sections that are specific to [each provider](https://developers.cloudflare.com/ai-gateway/usage/providers/).
+  * `endpoint`: the pathname of the provider API you are trying to reach. For example, on OpenAI it can be `chat/completions`, and for Workers AI this might be [`@cf/google/gemma-4-26b-a4b-it`](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/). Refer to the sections that are specific to [each provider](https://developers.cloudflare.com/ai-gateway/usage/providers/).
   * `authorization`: the content of the Authorization HTTP Header that should be used when contacting this provider. This usually starts with `Token` or `Bearer`.
   * `query`: the payload as the provider expects it in their official API.
 
@@ -54,7 +54,7 @@ Requestbash
       --data '[
       {
         "provider": "workers-ai",
-        "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+        "endpoint": "@cf/google/gemma-4-26b-a4b-it",
         "headers": {
           "Authorization": "Bearer {cloudflare_token}",
           "Content-Type": "application/json"
@@ -80,7 +80,7 @@ Requestbash
           "Content-Type": "application/json"
         },
         "query": {
-          "model": "gpt-4o-mini",
+          "model": "gpt-6-luna",
           "stream": true,
           "messages": [
             {
@@ -127,7 +127,7 @@ Request timeout examplebash
     	--data '[
         {
             "provider": "workers-ai",
-            "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+            "endpoint": "@cf/google/gemma-4-26b-a4b-it",
             "headers": {
                 "Authorization": "Bearer {cloudflare_token}",
                 "Content-Type": "application/json"
@@ -150,7 +150,7 @@ Request timeout examplebash
         },
         {
             "provider": "workers-ai",
-            "endpoint": "@cf/meta/llama-3.1-8b-instruct-fast",
+            "endpoint": "@cf/zai-org/glm-4.7-flash",
             "headers": {
                 "Authorization": "Bearer {cloudflare_token}",
                 "Content-Type": "application/json"
@@ -202,7 +202,7 @@ Request retry examplebash
     	--data '[
         {
             "provider": "workers-ai",
-            "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+            "endpoint": "@cf/google/gemma-4-26b-a4b-it",
             "headers": {
                 "Authorization": "Bearer {cloudflare_token}",
                 "Content-Type": "application/json"
@@ -227,7 +227,7 @@ Request retry examplebash
         },
         {
             "provider": "workers-ai",
-            "endpoint": "@cf/meta/llama-3.1-8b-instruct-fast",
+            "endpoint": "@cf/zai-org/glm-4.7-flash",
             "headers": {
                 "Authorization": "Bearer {cloudflare_token}",
                 "Content-Type": "application/json"
@@ -275,7 +275,7 @@ The Universal Endpoint can also be accessed via a [WebSockets API](https://devel
     		request: {
     			eventId: "my-request",
     			provider: "workers-ai",
-    			endpoint: "@cf/meta/llama-3.1-8b-instruct",
+    			endpoint: "@cf/google/gemma-4-26b-a4b-it",
     			headers: {
     				Authorization: "Bearer WORKERS_AI_TOKEN",
     				"Content-Type": "application/json",
@@ -315,7 +315,7 @@ src/index.tstypescript
     	async fetch(request: Request, env: Env) {
     		return env.AI.gateway("my-gateway").run({
     			provider: "workers-ai",
-    			endpoint: "@cf/meta/llama-3.1-8b-instruct",
+    			endpoint: "@cf/google/gemma-4-26b-a4b-it",
     			headers: {
     				authorization: "Bearer my-api-token",
     			},
@@ -364,7 +364,7 @@ This shows how provider-level headers take precedence over request-level headers
       --data '[
         {
           "provider": "workers-ai",
-          "endpoint": "@cf/meta/llama-3.1-8b-instruct",
+          "endpoint": "@cf/google/gemma-4-26b-a4b-it",
           "headers": {
             "Authorization": "Bearer {cloudflare_token}",
             "Content-Type": "application/json"
@@ -391,7 +391,7 @@ This shows how provider-level headers take precedence over request-level headers
             "cf-aig-cache-ttl": "0"
           },
           "query": {
-            "model": "gpt-4o-mini",
+            "model": "gpt-6-luna",
             "stream": true,
             "messages": [
               {

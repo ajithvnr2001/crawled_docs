@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/caching/
 title: Caching \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:42.111231+00:00
+fetched_at: 2026-12-25T08:45:48.082217+00:00
 ---
 
 # Caching · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-12T16:41:42.111231+00:00
 
 # Caching
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBenefits of Using CachingDefault configurationHow the cache key worksPer-request caching Skip cache (cf-aig-skip-cache) Cache TTL (cf-aig-cache-ttl) Custom cache key (cf-aig-cache-key)
 
@@ -78,7 +78,7 @@ By default, AI Gateway constructs the cache key by concatenating the following a
 
   * **Provider** (for example, `openai`, `anthropic`)
   * **Endpoint** (the API path)
-  * **Model** (for example, `gpt-4o`)
+  * **Model** (for example, `gpt-6.2-sol`)
   * **Provider authentication header** (for example, the `Authorization` bearer token)
   * **Full request body**
 
@@ -120,7 +120,7 @@ Request skipping the cachebash
       --header "Content-Type: application/json" \
       --header "cf-aig-skip-cache: true" \
       --data '{
-        "model": "openai/gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [
           {
             "role": "user",
@@ -147,7 +147,7 @@ Request to be cached for an hourbash
       --header "Content-Type: application/json" \
       --header "cf-aig-cache-ttl: 3600" \
       --data '{
-        "model": "openai/gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [
           {
             "role": "user",
@@ -177,7 +177,7 @@ Request with custom cache keybash
       --header "cf-aig-cache-key: responseA" \
       --header "cf-aig-cache-ttl: 3600" \
       --data '{
-        "model": "openai/gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [
           {
             "role": "user",

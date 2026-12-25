@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/
 title: Custom metadata \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.434686+00:00
+fetched_at: 2026-12-25T08:45:46.740452+00:00
 ---
 
 # Custom metadata · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:55.434686+00:00
 
 # Custom metadata
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKey FeaturesSupported Metadata TypesReserved metadataImplementations Using cURL Using SDK Using Binding
 
@@ -71,7 +71,7 @@ To include custom metadata in your request using cURL:
       --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
       --header "Content-Type: application/json" \
       --header 'cf-aig-metadata: {"team": "AI", "user": 12345, "test":true}' \
-      --data '{"model": "openai/gpt-4.1", "messages": [{"role": "user", "content": "What should I eat for lunch?"}]}'
+      --data '{"model": "openai/gpt-6.2-sol", "messages": [{"role": "user", "content": "What should I eat for lunch?"}]}'
 
 ### Using SDK
 
@@ -90,9 +90,9 @@ To include custom metadata in your request using the OpenAI SDK:
     		try {
     			const chatCompletion = await openai.chat.completions.create(
     				{
-    					model: "openai/gpt-4.1",
+    					model: "openai/gpt-6.2-sol",
     					messages: [{ role: "user", content: "What should I eat for lunch?" }],
-    					max_tokens: 50,
+    					max_tokens: 512,
     				},
     				{
     					headers: {
@@ -127,9 +127,9 @@ To include custom metadata in your request using the OpenAI SDK:
     		try {
     			const chatCompletion = await openai.chat.completions.create(
     				{
-    					model: "openai/gpt-4.1",
+    					model: "openai/gpt-6.2-sol",
     					messages: [{ role: "user", content: "What should I eat for lunch?" }],
-    					max_tokens: 50,
+    					max_tokens: 512,
     				},
     				{
     					headers: {
@@ -159,7 +159,7 @@ To include custom metadata in your request using [Bindings](https://developers.c
     export default {
     	async fetch(request, env, ctx) {
     		const aiResp = await env.AI.run(
-    			"@cf/mistral/mistral-7b-instruct-v0.1",
+    			"@cf/google/gemma-4-26b-a4b-it",
     			{ prompt: "What should I eat for lunch?" },
     			{
     				gateway: {

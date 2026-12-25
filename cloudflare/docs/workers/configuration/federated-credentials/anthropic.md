@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/federated-credentials/anthropic/
 title: Anthropic \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:43.284686+00:00
+fetched_at: 2026-12-25T08:45:43.346329+00:00
 ---
 
 # Anthropic · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-17T08:12:43.284686+00:00
 
 # Anthropic
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Configure Workload Identity Federation in Anthropic2\. Configure the binding3\. Call Claude using the SDK or fetch()Host rules and error codes Error codes
 
@@ -129,7 +129,7 @@ cloudflare.config.tsts
       	name: "claude-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-16",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		CLAUDE: bindings.federatedCredential({
       			provider: "anthropic",
@@ -149,7 +149,7 @@ Wrangler
       "name": "claude-worker",
       "main": "src/index.ts",
       // Set this to today's date
-      "compatibility_date": "2026-12-16",
+      "compatibility_date": "2026-12-24",
       "federated_credentials": [
         {
           "binding": "CLAUDE",
@@ -165,7 +165,7 @@ Wrangler
     name = "claude-worker"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-16"
+    compatibility_date = "2026-12-24"
     
     [[federated_credentials]]
     binding = "CLAUDE"
@@ -270,7 +270,7 @@ src/index.jsjs
     		});
     
     		const message = await claude.messages.create({
-    			model: "claude-opus-5-5",
+    			model: "claude-opus-5-6",
     			max_tokens: 512,
     			messages: [
     				{
@@ -298,7 +298,7 @@ src/index.tsts
     		});
     
     		const message = await claude.messages.create({
-    			model: "claude-opus-5-5",
+    			model: "claude-opus-5-6",
     			max_tokens: 512,
     			messages: [
     				{
@@ -328,7 +328,7 @@ src/index.jsjs
     				"anthropic-version": "2023-06-01",
     			},
     			body: JSON.stringify({
-    				model: "claude-opus-5-5",
+    				model: "claude-opus-5-6",
     				max_tokens: 512,
     				messages: [
     					{
@@ -353,7 +353,7 @@ src/index.tsts
     				"anthropic-version": "2023-06-01",
     			},
     			body: JSON.stringify({
-    				model: "claude-opus-5-5",
+    				model: "claude-opus-5-6",
     				max_tokens: 512,
     				messages: [
     					{

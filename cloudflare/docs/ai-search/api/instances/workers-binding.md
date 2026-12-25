@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/api/instances/workers-binding/
 title: Workers binding \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:00.918377+00:00
+fetched_at: 2026-12-25T08:45:45.830690+00:00
 ---
 
 # Workers binding · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ API
 
 # Workers binding
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the binding Namespace binding Instance bindingNamespace methods get() list() create() delete()Instance methods update() info() stats()Jobs methods jobs.list() jobs.create() jobs.get().info() jobs.get().cancel() jobs.get().logs()Local development
 
@@ -60,7 +60,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		AI_SEARCH: bindings.aiSearchNamespace({
       			namespace: "my-namespace",
@@ -75,7 +75,7 @@ Wrangler
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-24",
       "ai_search_namespaces": [
         {
           "binding": "AI_SEARCH",
@@ -86,7 +86,7 @@ Wrangler
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-24"
     
     [[ai_search_namespaces]]
     binding = "AI_SEARCH"
@@ -128,7 +128,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		MY_SEARCH: bindings.aiSearch({
       			name: "my-instance",
@@ -143,7 +143,7 @@ Wrangler
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-24",
       "ai_search": [
         {
           "binding": "MY_SEARCH",
@@ -154,7 +154,7 @@ Wrangler
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-24"
     
     [[ai_search]]
     binding = "MY_SEARCH"
@@ -574,7 +574,7 @@ Partially updates the instance configuration. Only the fields you pass are modif
     
     
     const updated = await env.AI_SEARCH.get("my-instance").update({
-    	ai_search_model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	ai_search_model: "@cf/zai-org/glm-4.7-flash",
     	reranking: true,
     });
 
@@ -750,7 +750,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		MY_SEARCH: bindings.aiSearch({
       			name: "my-instance",

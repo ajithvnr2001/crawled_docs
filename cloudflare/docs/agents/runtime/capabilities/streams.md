@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/streams/
 title: Streams \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:14.256261+00:00
+fetched_at: 2026-12-25T08:45:49.287279+00:00
 ---
 
 # Streams · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:14.256261+00:00
 
 # Streams
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstall the capability More than one StreamsWrite chunks Resume a producerRead chunksServe over SSEFind and delete streams Delete a stream when its content movesStorageOn the Agent class
 
@@ -68,7 +68,7 @@ src/index.jsjs
     		try {
     			const ai = createAI({ binding: this.env.AI });
     			const result = streamText({
-    				model: ai("anthropic/claude-opus-5.5"),
+    				model: ai("anthropic/claude-opus-5.6"),
     				prompt,
     			});
     			for await (const text of result.textStream) {
@@ -113,7 +113,7 @@ src/index.tsts
     		try {
     			const ai = createAI({ binding: this.env.AI });
     			const result = streamText({
-    				model: ai("anthropic/claude-opus-5.5"),
+    				model: ai("anthropic/claude-opus-5.6"),
     				prompt,
     			});
     			for await (const text of result.textStream) {

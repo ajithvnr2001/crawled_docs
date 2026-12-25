@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/bring-your-own-generation-model/
 title: Bring your own generation model \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:59.808755+00:00
+fetched_at: 2026-12-25T08:45:45.383061+00:00
 ---
 
 # Bring your own generation model · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:59.808755+00:00
 
 # Bring your own generation model
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Install the AI SDK and OpenAI provider3\. Bind your Worker and set your API key4\. Add the code5\. Run and deployNext steps
 
@@ -129,7 +129,7 @@ cloudflare.config.tsts
       	name: "byo-model",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		AI_SEARCH: bindings.aiSearchNamespace({
       			namespace: "default",
@@ -219,7 +219,7 @@ src/index.jsjs
     		// Send the query and retrieved content to OpenAI for the answer.
     		const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
     		const generateResult = await generateText({
-    			model: openai("gpt-4o-mini"),
+    			model: openai("gpt-6-luna"),
     			messages: [
     				{
     					role: "system",
@@ -268,7 +268,7 @@ src/index.tsts
     		// Send the query and retrieved content to OpenAI for the answer.
     		const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
     		const generateResult = await generateText({
-    			model: openai("gpt-4o-mini"),
+    			model: openai("gpt-6-luna"),
     			messages: [
     				{
     					role: "system",

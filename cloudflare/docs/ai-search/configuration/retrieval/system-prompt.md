@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/configuration/retrieval/system-prompt/
 title: System prompt \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:40.970798+00:00
+fetched_at: 2026-12-25T08:45:45.309366+00:00
 ---
 
 # System prompt · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:04:40.970798+00:00
 
 # System prompt
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/configuration/retrieval/system-prompt/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is a system prompt?System prompt configuration Default system prompt Configure via APIGeneration system prompt ExampleQuery rewriting system prompt Example
 
@@ -66,7 +66,7 @@ When you make a `/chat/completions` request using the [Workers binding](https://
     		{ role: "system", content: "You are a helpful assistant." },
     		{ role: "user", content: "What is Cloudflare?" },
     	],
-    	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	model: "@cf/zai-org/glm-4.7-flash",
     });
 
 ## Generation system prompt

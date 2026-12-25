@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/
 title: Build a code review bot (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:18.869123+00:00
+fetched_at: 2026-12-25T08:45:44.465320+00:00
 ---
 
 # Build a code review bot (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:18.869123+00:00
 
 # Build a code review bot
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create your project2\. Install dependencies3\. Build the webhook handler4\. Set up local environment variables5\. Expose local server with Cloudflare Tunnel6\. Configure GitHub webhook for local testing7\. Test locally with a pull request8\. Deploy to production9\. Update webhook for productionWhat you builtNext steps
 
@@ -245,8 +245,8 @@ Replace `src/index.ts`:
     		console.log(`Analyzing ${files.length} files with Claude...`);
     		const anthropic = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
     		const response = await anthropic.messages.create({
-    			model: "claude-sonnet-4-5",
-    			max_tokens: 2048,
+    			model: "claude-sonnet-5-6",
+    			max_tokens: 4096,
     			messages: [
     				{
     					role: "user",
@@ -262,10 +262,9 @@ Replace `src/index.ts`:
     			],
     		});
     
+    		const textBlock = response.content.find((block) => block.type === "text");
     		const review =
-    			response.content[0]?.type === "text"
-    				? response.content[0].text
-    				: "No review generated";
+    			textBlock?.type === "text" ? textBlock.text : "No review generated";
     
     		// Post review comment
     		console.log("Posting review...");

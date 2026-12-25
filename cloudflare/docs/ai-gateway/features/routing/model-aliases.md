@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/
 title: Model aliases \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:51.109313+00:00
+fetched_at: 2026-12-25T08:45:47.395517+00:00
 ---
 
 # Model aliases · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-19T07:36:51.109313+00:00
 
 # Model aliases
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startCreate an aliasRouting algorithmCall an aliasConfigure an alias through the APILimits and errors
 
@@ -137,8 +137,8 @@ For `POST` and `PUT`, provide an alias name without `custom/`, a list of catalog
     {
     	"name": "support-fast",
     	"models": [
-    		{ "model": "openai/gpt-4.1-nano", "providers": ["openai"] },
-    		{ "model": "anthropic/claude-sonnet-4.6", "providers": ["anthropic"] }
+    		{ "model": "openai/gpt-6-luna", "providers": ["openai"] },
+    		{ "model": "anthropic/claude-sonnet-5.6", "providers": ["anthropic"] }
     	],
     	"routing": {
     		"algorithm": "preferred"

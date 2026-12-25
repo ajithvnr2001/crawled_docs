@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/cursor/
 title: Cursor \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T06:26:04.621774+00:00
+fetched_at: 2026-12-25T08:45:47.199197+00:00
 ---
 
 # Cursor · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Integrations
 
 # Cursor
 
-Last updated Oct 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites
 
@@ -51,7 +51,7 @@ If Cursor does not show **Override OpenAI Base URL** , this Cursor version or pl
 
   3. Select **\+ Add Custom Model**. Enter a model name, then turn on the model.
 
-Use a Workers AI model for chat, such as `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. For agent mode, use a third-party model that supports the OpenAI Responses API, such as `openai/gpt-4.1-mini`.
+Use a Workers AI model for chat, such as `@cf/google/gemma-4-26b-a4b-it`. For agent mode, use a third-party model that supports the OpenAI Responses API, such as `openai/gpt-6-luna`.
 
 For available models, refer to the [model catalog](https://developers.cloudflare.com/ai/models/).
 
@@ -62,7 +62,7 @@ For available models, refer to the [model catalog](https://developers.cloudflare
 
 Note
 
-Workers AI models work with Cursor chat requests through the OpenAI Chat Completions API. Cursor agent mode uses the OpenAI Responses API. Use a third-party Responses-compatible model, such as `openai/gpt-4.1-mini`, for agent mode.
+Workers AI models work with Cursor chat requests through the OpenAI Chat Completions API. Cursor agent mode uses the OpenAI Responses API. Use a third-party Responses-compatible model, such as `openai/gpt-6-luna`, for agent mode.
 
 To confirm traffic reaches AI Gateway, refer to [Verify it works](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/#verify-it-works).
 

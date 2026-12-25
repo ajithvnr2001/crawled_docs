@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/examples/kv/
 title: Use KV API \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:56.895228+00:00
+fetched_at: 2026-12-25T08:45:44.009907+00:00
 ---
 
 # Use KV API · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Features[Function calling](https://developers.cloudflare.com/workers-ai/features
 
 # Use KV API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesWorker codeVerify results
 
@@ -51,7 +51,7 @@ cloudflare.config.tsts
     	name: "my-worker",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-24",
     	env: {
     		AI: bindings.ai({ dev: { remote: true } }),
     		KV: bindings.kv(),
@@ -100,7 +100,7 @@ src/index.jsjs
     		// Run AI inference with function calling
     		const response = await runWithTools(
     			env.AI,
-    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			"@cf/ibm-granite/granite-4.0-h-micro",
     			{
     				messages: [
     					{ role: "system", content: "Put user given values in KV" },
@@ -160,7 +160,7 @@ src/index.tsts
     		// Run AI inference with function calling
     		const response = await runWithTools(
     			env.AI,
-    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			"@cf/ibm-granite/granite-4.0-h-micro",
     			{
     				messages: [
     					{ role: "system", content: "Put user given values in KV" },

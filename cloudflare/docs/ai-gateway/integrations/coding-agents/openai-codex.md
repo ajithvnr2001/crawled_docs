@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/openai-codex/
 title: OpenAI Codex \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:30.874894+00:00
+fetched_at: 2026-12-25T08:45:47.104099+00:00
 ---
 
 # OpenAI Codex · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Integrations
 
 # OpenAI Codex
 
-Last updated Aug 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/openai-codex/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesUse with Cloudflare Access
 
@@ -30,7 +30,7 @@ OverviewPrerequisitesUse with Cloudflare Access
 
 Note
 
-Codex custom providers only support the OpenAI Responses API (`wire_api = "responses"`). This means you can only use OpenAI models that support the Responses API, such as `gpt-5.5`. Models from other providers (for example, Anthropic or Google) do not use the OpenAI Responses request format, so they do not work with Codex through this configuration.
+Codex custom providers only support the OpenAI Responses API (`wire_api = "responses"`). This means you can only use OpenAI models that support the Responses API, such as `gpt-6.3-astra`. Models from other providers (for example, Anthropic or Google) do not use the OpenAI Responses request format, so they do not work with Codex through this configuration.
 
 ## Prerequisites
 
@@ -51,7 +51,7 @@ Replace `<ACCOUNT_ID>` and `<GATEWAY_ID>` with your values. You can use `default
 ~/.codex/cloudflare-aig.config.tomltoml
          
          model_provider = "cloudflare-ai-gateway"
-         model = "gpt-5.5"
+         model = "gpt-6.3-astra"
          model_reasoning_effort = "medium"
          
          [model_providers.cloudflare-ai-gateway]
@@ -93,7 +93,7 @@ Update the same `~/.codex/cloudflare-aig.config.toml` profile from the Unified B
     
     
     model_provider = "cloudflare-ai-gateway"
-    model = "gpt-5.5"
+    model = "gpt-6.3-astra"
     model_reasoning_effort = "medium"
     
     [model_providers.cloudflare-ai-gateway]

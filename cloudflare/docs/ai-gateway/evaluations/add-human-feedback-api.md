@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/evaluations/add-human-feedback-api/
 title: Add Human Feedback using API \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:32.229951+00:00
+fetched_at: 2026-12-25T08:45:48.016025+00:00
 ---
 
 # Add Human Feedback using API · Cloudflare AI Gateway docs
@@ -10,15 +10,19 @@ fetched_at: 2026-10-27T07:31:32.229951+00:00
 > Source: https://developers.cloudflare.com/ai-gateway/evaluations/add-human-feedback-api/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Ai Gateway](https://developers.cloudflare.com/ai-gateway/)
-  3. /[Evaluations](https://developers.cloudflare.com/ai-gateway/evaluations/)
-  4. /Add Human Feedback Api
+  2. /[AI Gateway](https://developers.cloudflare.com/ai-gateway/)
+  3. /…
+
+[AI Gateway](https://developers.cloudflare.com/ai-gateway/)
+
+  4. /[Evaluations](https://developers.cloudflare.com/ai-gateway/evaluations/)
+  5. /Add Human Feedback using API
 
 
 
 # Add Human Feedback using API
 
-Last updated Oct 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create an API Token2\. Retrieve the cf-aig-log-id Method 1: Locate the cf-aig-log-id in the request response Method 2: Retrieve the cf-aig-log-id via API (GET request) Method 3: Retrieve the cf-aig-log-id via a binding3\. Submit feedback via PATCH request4\. Verify the feedback submission
 
@@ -80,6 +84,9 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `AI Gateway Metadata Read`
+  * `AI Search Index Engine`
+  * `Auto Rag Write Run Engine`
   * `AI Gateway Write`
   * `AI Gateway Read`
 
@@ -123,7 +130,7 @@ You can also retrieve the `cf-aig-log-id` using a binding, which streamlines the
     
     
     const resp = await env.AI.run(
-    	"@cf/meta/llama-3-8b-instruct",
+    	"@cf/google/gemma-4-26b-a4b-it",
     	{
     		prompt: "tell me a joke",
     	},

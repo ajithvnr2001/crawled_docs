@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/examples/openapi/
 title: Tools based on OpenAPI Spec \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.633501+00:00
+fetched_at: 2026-12-25T08:45:43.925751+00:00
 ---
 
 # Tools based on OpenAPI Spec · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Features[Function calling](https://developers.cloudflare.com/workers-ai/features
 
 # Tools based on OpenAPI Spec
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Oftentimes APIs are defined and documented via [OpenAPI specification ↗︎](https://swagger.io/specification/). The Cloudflare `ai-utils` package's `createToolsFromOpenAPISpec` function creates tools from the OpenAPI spec, which the LLM can then leverage to fulfill the prompt.
 
@@ -65,7 +65,7 @@ Embedded function calling example from OpenAPI Spects
     
     		const response = await runWithTools(
     			env.AI,
-    			'@hf/nousresearch/hermes-2-pro-mistral-7b',
+    			'@cf/ibm-granite/granite-4.0-h-micro',
     			{
     				messages: [
     					{

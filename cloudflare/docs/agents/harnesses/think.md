@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/
 title: Think \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T08:35:48.793399+00:00
+fetched_at: 2026-12-25T08:45:50.219077+00:00
 ---
 
 # Think · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-21T08:35:48.793399+00:00
 
 # Think
 
-Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick start Install Server Client Configuration TracingThink vs AIChatAgent When to use AIChatAgent When to use ThinkChoose a turn API runTurn() Pick a shortcut Add messages without a turnIn this sectionAcknowledgmentsExampleRelated
 
@@ -62,7 +62,7 @@ Think requires AI SDK v7: `ai@^7`, and `@ai-sdk/react@^4` if you use the React h
     export class MyAgent extends Think {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     }
@@ -84,7 +84,7 @@ Think requires AI SDK v7: `ai@^7`, and `@ai-sdk/react@^4` if you use the React h
     export class MyAgent extends Think<Env> {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     }
@@ -180,7 +180,7 @@ That is it. Think handles the WebSocket chat protocol, message persistence, the 
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-21",
+      "compatibility_date": "2026-12-24",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -207,7 +207,7 @@ That is it. Think handles the WebSocket chat protocol, message persistence, the 
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-21"
+    compatibility_date = "2026-12-24"
     compatibility_flags = ["nodejs_compat"]
     
     [ai]
@@ -240,7 +240,7 @@ cloudflare.config.tsts
       	name: "my-agent",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-21",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		OTLP: bindings.otlp(),
       	},

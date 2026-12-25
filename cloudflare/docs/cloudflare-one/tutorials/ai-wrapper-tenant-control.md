@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/ai-wrapper-tenant-control/
 title: Create and secure an AI agent wrapper using AI Gateway and Zero Trust \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:07.212886+00:00
+fetched_at: 2026-12-25T08:45:45.229092+00:00
 ---
 
 # Create and secure an AI agent wrapper using AI Gateway and Zero Trust · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:07.212886+00:00
 
 # Create and secure an AI agent wrapper using AI Gateway and Zero Trust
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Create an AI gateway2\. (Optional) Use Guardrails to block unsafe or inappropriate content3\. Build a Worker to serve the wrapper 1\. Create the Worker 2\. Build the Worker 3\. Publish the Worker4\. Secure the wrapper with Access5\. Block access to public AI agents with Gateway6\. Enforce Data Loss Prevention and Clientless Browser Isolation Apply Data Loss Prevention profiles Execute in a clientless isolated browserAdditional benefits Visibility Configurability
 
@@ -158,7 +158,7 @@ The following is an example starter Worker that serves a simple front-end to all
     								Authorization: `Bearer ${env.OPENAI_API_KEY}`,
     							},
     							body: JSON.stringify({
-    								model: "gpt-4o-mini",
+    								model: "gpt-6-luna",
     								messages: messages,
     							}),
     						},

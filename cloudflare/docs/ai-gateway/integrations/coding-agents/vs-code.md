@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/vs-code/
 title: Visual Studio Code \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:31.362906+00:00
+fetched_at: 2026-12-25T08:45:47.136770+00:00
 ---
 
 # Visual Studio Code · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Integrations
 
 # Visual Studio Code
 
-Last updated Oct 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/vs-code/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure a WAF exception
 
@@ -71,8 +71,8 @@ chatLanguageModels.jsonjson
              "apiType": "chat-completions",
              "models": [
                {
-                 "id": "openai/gpt-4.1-mini",
-                 "name": "GPT-4.1 mini",
+                 "id": "openai/gpt-6-luna",
+                 "name": "GPT-6 Luna",
                  "url": "https://ai.example.com/compat/chat/completions",
                  "toolCalling": true,
                  "vision": true,

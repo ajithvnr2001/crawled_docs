@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/prompt-caching/
 title: Prompt caching \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T11:17:35.139144+00:00
+fetched_at: 2026-12-25T08:45:47.848964+00:00
 ---
 
 # Prompt caching · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-30T11:17:35.139144+00:00
 
 # Prompt caching
 
-Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow providers cache promptsSettingsCache prompts on OpenAI and Anthropic models Breakpoints that AI Gateway adds Set the cache lifetimeRequests without a modePlace breakpoints yourself Use Anthropic cache_control markersWorkers AI modelsRead cache usage
 
@@ -84,7 +84,7 @@ Request with implicit prompt cachingbash
         }
       }'
 
-To send the request to OpenAI, change `model` to an OpenAI model, such as `openai/gpt-4.1`. Do not change the rest of the body.
+To send the request to OpenAI, change `model` to an OpenAI model, such as `openai/gpt-6.2-sol`. Do not change the rest of the body.
 
 Put content that does not change at the start of the request. This includes instructions and tool definitions. Put content that changes at the end.
 
@@ -236,7 +236,7 @@ Usage on a later requestjson
     	}
     }
 
-[PreviousCaching](https://developers.cloudflare.com/ai-gateway/features/caching/)[NextSpend limits](https://developers.cloudflare.com/ai-gateway/features/spend-limits/)
+[PreviousCaching](https://developers.cloudflare.com/ai-gateway/features/caching/)[NextPolicies](https://developers.cloudflare.com/ai-gateway/features/policies/)
 
 Was this helpful?
 

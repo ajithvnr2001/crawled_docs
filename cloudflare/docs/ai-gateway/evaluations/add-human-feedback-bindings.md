@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/evaluations/add-human-feedback-bindings/
 title: Add human feedback using Worker Bindings \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:29.179954+00:00
+fetched_at: 2026-12-25T08:45:48.044063+00:00
 ---
 
 # Add human feedback using Worker Bindings · Cloudflare AI Gateway docs
@@ -10,15 +10,19 @@ fetched_at: 2026-10-08T07:04:29.179954+00:00
 > Source: https://developers.cloudflare.com/ai-gateway/evaluations/add-human-feedback-bindings/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Ai Gateway](https://developers.cloudflare.com/ai-gateway/)
-  3. /[Evaluations](https://developers.cloudflare.com/ai-gateway/evaluations/)
-  4. /Add Human Feedback Bindings
+  2. /[AI Gateway](https://developers.cloudflare.com/ai-gateway/)
+  3. /…
+
+[AI Gateway](https://developers.cloudflare.com/ai-gateway/)
+
+  4. /[Evaluations](https://developers.cloudflare.com/ai-gateway/evaluations/)
+  5. /Add human feedback using Worker Bindings
 
 
 
 # Add human feedback using Worker Bindings
 
-Last updated Jun 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/evaluations/add-human-feedback-bindings/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Run an AI Evaluation2\. Send Human FeedbackFeedback parameters explanation patchLog: Send Feedback
 
@@ -30,7 +34,7 @@ Start by sending a prompt to the AI model through your AI Gateway.
     
     
     const resp = await env.AI.run(
-    	"@cf/meta/llama-3.1-8b-instruct",
+    	"@cf/google/gemma-4-26b-a4b-it",
     	{
     		prompt: "tell me a joke",
     	},

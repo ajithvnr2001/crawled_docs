@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/providers/openrouter/
 title: OpenRouter \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:34.881291+00:00
+fetched_at: 2026-12-25T08:45:46.583251+00:00
 ---
 
 # OpenRouter · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Using AI Gateway
 
 # OpenRouter
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/usage/providers/openrouter/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointURL structurePrerequisitesExamples cURL Use OpenAI SDK with JavaScript
 
@@ -59,7 +59,7 @@ Requestbash
      --header 'content-type: application/json' \
      --header 'Authorization: Bearer OPENROUTER_TOKEN' \
      --data '{
-        "model": "openai/gpt-5-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [
             {
                 "role": "user",
@@ -85,7 +85,7 @@ JavaScriptjs
     
     try {
     	const chatCompletion = await openai.chat.completions.create({
-    		model: "openai/gpt-5-mini",
+    		model: "openai/gpt-6-luna",
     		messages: [{ role: "user", content: "What is Cloudflare?" }],
     	});
     

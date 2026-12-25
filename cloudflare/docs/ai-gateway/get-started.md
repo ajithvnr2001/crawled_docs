@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/get-started/
 title: Getting started \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.849217+00:00
+fetched_at: 2026-12-25T08:45:47.577873+00:00
 ---
 
 # Getting started · Cloudflare AI Gateway docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-20T09:50:38.849217+00:00
 
 # Getting started
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet your account ID and authentication tokenSend your first requestProvider authenticationIntegration options REST API Provider-specific endpointsNext steps
 
@@ -44,7 +44,7 @@ Run the following command to make your first request through AI Gateway. This ex
       --header "cf-aig-gateway-id: default" \
       --header "Content-Type: application/json" \
       --data '{
-        "model": "@cf/moonshotai/kimi-k2.6",
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
         "messages": [
           {
             "role": "user",
@@ -112,9 +112,14 @@ Call any model — whether hosted on Cloudflare or by a third-party provider —
       --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
       --header "Content-Type: application/json" \
       --data '{
-        "model": "openai/gpt-4.1-mini",
+        "model": "openai/gpt-6-luna",
         "messages": [{"role": "user", "content": "What is Cloudflare?"}]
       }'
+
+To run the same model from your terminal with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), sign in with `cf auth login` and run:
+    
+    
+    cf ai run openai/gpt-6-luna --body '{ "messages": [{ "role": "user", "content": "What is Cloudflare?" }] }'
 
 Refer to [REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/) for details and examples.
 

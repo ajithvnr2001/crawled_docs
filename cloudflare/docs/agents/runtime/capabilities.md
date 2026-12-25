@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/
 title: Capabilities \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:14.317516+00:00
+fetched_at: 2026-12-25T08:45:49.064983+00:00
 ---
 
 # Capabilities · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:14.317516+00:00
 
 # Capabilities
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhy capabilitiesChoose capabilitiesCompose capabilitiesAvailable capabilitiesHow capabilities runOn the Agent class
 
@@ -106,7 +106,7 @@ This object combines MCP connections, scheduled callbacks, shared settings, and 
     		},
     	});
     	settings = new State({
-    		initialState: { model: "anthropic/claude-opus-5.5" },
+    		initialState: { model: "anthropic/claude-opus-5.6" },
     		onChanged: (_state, source) => this.webSockets.broadcastState(source),
     	});
     	webSockets = new WebSockets({ state: this.settings });
@@ -140,7 +140,7 @@ This object combines MCP connections, scheduled callbacks, shared settings, and 
     		},
     	});
     	readonly settings: State<Settings> = new State<Settings>({
-    		initialState: { model: "anthropic/claude-opus-5.5" },
+    		initialState: { model: "anthropic/claude-opus-5.6" },
     		onChanged: (_state, source) => this.webSockets.broadcastState(source),
     	});
     	readonly webSockets: WebSockets = new WebSockets({ state: this.settings });

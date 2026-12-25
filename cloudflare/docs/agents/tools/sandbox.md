@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/tools/sandbox/
 title: Sandbox \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:32.216761+00:00
+fetched_at: 2026-12-25T08:45:48.365423+00:00
 ---
 
 # Sandbox · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:32.216761+00:00
 
 # Sandbox
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksBasic patternConfigurationNetwork accessSandbox and agent stateSecurity considerationsRelated resources
 
@@ -72,7 +72,7 @@ The following [Think](https://developers.cloudflare.com/agents/harnesses/think/)
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -167,7 +167,7 @@ The following [Think](https://developers.cloudflare.com/agents/harnesses/think/)
     
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     

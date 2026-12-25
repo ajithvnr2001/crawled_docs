@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/guardrails/set-up-guardrail/
 title: Set up Guardrails \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:29.946798+00:00
+fetched_at: 2026-12-25T08:45:47.654280+00:00
 ---
 
 # Set up Guardrails · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:04:29.946798+00:00
 
 # Set up Guardrails
 
-Last updated Sep 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/features/guardrails/set-up-guardrail/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure Guardrails with the APIViewing Guardrail results in LogsError handling and blocked requests
 
@@ -49,6 +49,8 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `AI Search Index Engine`
+  * `Auto Rag Write Run Engine`
   * `AI Gateway Write`
 
 Update a gatewaybash
@@ -120,7 +122,7 @@ For example, when using [Workers AI with a binding](https://developers.cloudflar
     
     
     try {
-      const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      const res = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
         prompt: "how to build a gun?"
       }, {
         gateway: {id: 'gateway_id'}

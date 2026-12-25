@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/configuration/bindings/
 title: Workers Bindings \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:57.063992+00:00
+fetched_at: 2026-12-25T08:45:44.069404+00:00
 ---
 
 # Workers Bindings · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:57.063992+00:00
 
 # Workers Bindings
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkersPages FunctionsMethods async env.AI.run()
 
@@ -45,7 +45,7 @@ cloudflare.config.tsts
     	name: "my-worker",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-24",
     	env: {
     		AI: bindings.ai({ dev: { remote: true } }), // Available in your Worker on env.AI
     	},
@@ -90,7 +90,7 @@ You can route binding calls through [AI Gateway](https://developers.cloudflare.c
 `async env.AI.run()` runs a model. Takes a model as the first parameter, and an object as the second parameter.
     
     
-    const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+    const answer = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
         prompt: "What is the origin of the phrase 'Hello, World'"
     });
 
@@ -108,7 +108,7 @@ You can route binding calls through [AI Gateway](https://developers.cloudflare.c
 
     
     
-    const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+    const answer = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
         prompt: "What is the origin of the phrase 'Hello, World'",
         stream: true
     });

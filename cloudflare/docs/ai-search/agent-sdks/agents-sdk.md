@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/agent-sdks/agents-sdk/
 title: Agents SDK \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:01.279903+00:00
+fetched_at: 2026-12-25T08:45:46.055642+00:00
 ---
 
 # Agents SDK · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:01.279903+00:00
 
 # Agents SDK
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Install the Agents SDK packages3\. Bind your Worker to AI Search4\. Write the agent How the tools work5\. Test it locally6\. DeployNext steps
 
@@ -120,7 +120,7 @@ cloudflare.config.tsts
     	name: "ai-search-agent",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-24",
     	compatibilityFlags: ["nodejs_compat"],
     	exports: {
     		SearchAgent: exports.durableObject({ storage: "sqlite" }),
@@ -148,7 +148,7 @@ Wrangler
       "main": "src/server.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-24",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -185,7 +185,7 @@ Wrangler
     main = "src/server.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-24"
     compatibility_flags = ["nodejs_compat"]
     
     [ai]
@@ -267,7 +267,7 @@ src/server.jsjs
     		const ai = createAI({ binding: this.env.AI });
     
     		const result = streamText({
-    			model: ai("@cf/zai-org/glm-5.2"),
+    			model: ai("@cf/zai-org/glm-4.7-flash"),
     			system:
     				"You are a support assistant. Use search_knowledge_base to find " +
     				"relevant content before answering, and cite what you use.",
@@ -382,7 +382,7 @@ src/server.tsts
     		const ai = createAI({ binding: this.env.AI });
     
     		const result = streamText({
-    			model: ai("@cf/zai-org/glm-5.2"),
+    			model: ai("@cf/zai-org/glm-4.7-flash"),
     			system:
     				"You are a support assistant. Use search_knowledge_base to find " +
     				"relevant content before answering, and cite what you use.",

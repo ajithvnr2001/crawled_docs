@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/
 title: OpenAI compatible API endpoints \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:56.897241+00:00
+fetched_at: 2026-12-25T08:45:43.962093+00:00
 ---
 
 # OpenAI compatible API endpoints · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:56.897241+00:00
 
 # OpenAI compatible API endpoints
 
-Last updated Sep 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUsage Chat Completions and embeddings Fail fast when capacity is unavailable Responses API for GPT-OSS AI Gateway
 
@@ -47,7 +47,7 @@ OpenAI SDK examplejs
     
     const chatCompletion = await openai.chat.completions.create({
     	messages: [{ role: "user", content: "Make some robot noises" }],
-    	model: "@cf/meta/llama-3.1-8b-instruct",
+    	model: "@cf/google/gemma-4-26b-a4b-it",
     });
     
     const embeddings = await openai.embeddings.create({
@@ -64,7 +64,7 @@ cURL examplebash
       --header "Content-Type: application/json" \
       --data '
         {
-          "model": "@cf/meta/llama-3.1-8b-instruct",
+          "model": "@cf/google/gemma-4-26b-a4b-it",
           "messages": [
             {
               "role": "user",
@@ -105,7 +105,7 @@ GPT-OSS Responses API examplejs
 
 These endpoints are also compatible with [AI Gateway](https://developers.cloudflare.com/ai-gateway/usage/providers/workersai/#openai-compatible-endpoints).
 
-[PreviousWorkers Bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/)[NextVercel AI SDK](https://developers.cloudflare.com/workers-ai/configuration/ai-sdk/)
+[PreviousWorkers Bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/)[NextPi AI](https://developers.cloudflare.com/workers-ai/configuration/pi-ai/)
 
 Was this helpful?
 

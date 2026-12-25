@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/observability/tracing/
 title: Tracing \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:59.729442+00:00
+fetched_at: 2026-12-25T08:45:52.091159+00:00
 ---
 
 # Tracing · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-18T07:53:59.729442+00:00
 
 # Tracing
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewGet started 1\. Turn on agent tracing 2\. Add the OTLP binding 3\. Connect your frameworkFramework setup Pi AI SDK Flue Think Custom harnessesView agent activity Session replay Trace waterfallContent recordingTrace structure Link with Workers traces Agent and session attributesSamplingExport tracesPricingLimitationsNext steps
+OverviewGet started 1\. Turn on agent tracing 2\. Add the OTLP binding 3\. Connect your frameworkFramework setup Pi AI SDK Flue Think Custom harnesses MCP tool callsView agent activity Session replay Trace waterfallContent recordingTrace structure Link with Workers traces Agent and session attributesSamplingExport tracesPricingLimitationsNext steps
 
 Agent tracing shows what an agent did on every turn, including its model calls and tool calls. Use traces to investigate unexpected behavior, find slow operations, and review token usage in the [Agents dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/agents).
 
@@ -57,7 +57,7 @@ cloudflare.config.tsts
       	name: "my-agent",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-18",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		OTLP: bindings.otlp(),
       	},
@@ -72,7 +72,7 @@ Wrangler
       "name": "my-agent",
       "main": "src/index.ts",
       // Set this to today's date
-      "compatibility_date": "2026-12-18",
+      "compatibility_date": "2026-12-24",
       "otlp": {
         "binding": "OTLP"
       }
@@ -82,7 +82,7 @@ Wrangler
     name = "my-agent"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-18"
+    compatibility_date = "2026-12-24"
     
     [otlp]
     binding = "OTLP"
@@ -668,6 +668,32 @@ This example sends a run with one model request:
     } satisfies ExportedHandler<Env>;
 
 `ingest()` rejects the call if any span is not an agent span or if agent tracing is not turned on for your account. For span names, attributes, and implementation examples, refer to the [OpenTelemetry GenAI reference implementations ↗︎](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/reference/README.md).
+
+### MCP tool calls
+
+Agent traces can show a product logo or the MCP icon on a tool call, along with the MCP server's host and why the call failed.
+
+With `agents` 0.38.1 or later, tools that call a server through [`MCPClientManager`](https://developers.cloudflare.com/agents/runtime/capabilities/mcp-client-manager/) record this automatically when you use the AI SDK, Think, or Pi.
+
+For a custom harness, add these [OpenTelemetry MCP attributes ↗︎](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/mcp/README.md) to the `execute_tool` span. Do not create a separate span for the MCP request, because it appears as a second tool call.
+
+Attribute | Value  
+---|---  
+`mcp.method.name` | `tools/call`  
+`server.address` | The MCP server's host, such as `mcp.linear.app`  
+  
+Set both. Without an MCP attribute such as `mcp.method.name`, the dashboard ignores `server.address`. Hosts it does not recognize show the MCP icon.
+
+If the call fails, set the span status to error and add `error.type`:
+
+Failure | Attributes  
+---|---  
+The tool returned `isError: true` | `error.type` set to `tool_error`  
+The server returned a JSON-RPC error | `error.type` and `rpc.status_code` set to the code, such as `-32602`  
+The call was cancelled | `error.type` set to `cancelled`  
+Authentication failed | `error.type`, and `cloudflare.mcp.outcome` set to `auth_failed`  
+  
+If your harness renames tools before giving them to the model, keep the renamed tool in `gen_ai.tool.name` and set `cloudflare.mcp.tool.name` to the server's own name for it. The dashboard shows the server's name.
 
 ## View agent activity
 

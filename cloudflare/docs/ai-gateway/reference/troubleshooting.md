@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:00.956896+00:00
+fetched_at: 2026-12-25T08:45:46.930704+00:00
 ---
 
 # Troubleshooting · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-10T16:35:00.956896+00:00
 
 # Troubleshooting
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthentication errors 401 or unauthenticated errors 400: Provider credentials required (2044) 401: Provider credentials rejected (2009)Unified Billing and credit errors 403: Unified Billing not available for the request (2049) 402: Insufficient Unified Billing balance (2052) 402: Payment error (2021) 429: Unified Billing rate limit (2018) 503: Unified Billing temporarily unavailable (7005)Account access errors 403: AI Gateway is not enabled for this account (2042) 403: Feature not enabled (2036)DLP issuesRequest failures 400: Bad request (7003) Requests timing out Requests returning errors from the provider 500: Model execution failed (2002) 400: Failed to get response from provider (2005)Caching issues Requests not being cached Unexpected cache hits or misses
 
@@ -33,7 +33,7 @@ If you receive authentication errors from your AI provider, AI Gateway did not p
   1. **Verify header placement** : On provider-native endpoints, put your Cloudflare token in `cf-aig-authorization`. Supply provider credentials in the [format AI Gateway recognizes for the provider and endpoint](https://developers.cloudflare.com/ai-gateway/features/unified-billing/#credential-precedence). For example, Anthropic Messages requires `x-api-key`, while OpenAI uses `Authorization: Bearer`.
   2. **Check your configuration based on endpoint type** : 
      * **Provider-specific endpoints** : Confirm your request URL includes the provider path (for example, `/google-vertex-ai/` or `/openai/`). AI Gateway uses this to identify the provider and apply the correct stored credentials.
-     * **Unified`/compat/chat/completions` endpoint**: Confirm your `model` name starts with the provider prefix (for example, `google-vertex-ai/google/gemini-2.5-flash` or `openai/gpt-4o`). AI Gateway uses this prefix to route the request and select the correct stored credentials.
+     * **Unified`/compat/chat/completions` endpoint**: Confirm your `model` name starts with the provider prefix (for example, `google-vertex-ai/google/gemini-2.5-flash` or `openai/gpt-6.2-sol`). AI Gateway uses this prefix to route the request and select the correct stored credentials.
   3. **Verify BYOK key selection** : If you have multiple keys configured for a provider, ensure either: 
      * You are using the key with alias `default`, or
      * You include the `cf-aig-byok-alias` header with the correct alias name
@@ -267,7 +267,7 @@ To resolve the error:
 
 
 
-[PreviousLimits](https://developers.cloudflare.com/ai-gateway/reference/limits/)[NextPricing](https://developers.cloudflare.com/ai-gateway/reference/pricing/)
+[PreviousLimits](https://developers.cloudflare.com/ai-gateway/reference/limits/)[NextOverview](https://developers.cloudflare.com/ai-gateway/reference/pricing/)
 
 Was this helpful?
 

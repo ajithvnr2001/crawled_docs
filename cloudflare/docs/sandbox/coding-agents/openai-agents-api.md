@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/openai-agents-api/
 title: Run Codex with the OpenAI Agents API in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:19.178441+00:00
+fetched_at: 2026-12-25T08:45:44.519877+00:00
 ---
 
 # Run Codex with the OpenAI Agents API in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:19.178441+00:00
 
 # Run Codex with the OpenAI Agents API in a sandbox
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPrerequisitesDeploy the templateBuild an application on the Agents APIClean upSession lifecycleKeep the workspace between turnsAdd tools to the containerSecurity considerationsRelated resources
 
@@ -63,7 +63,7 @@ These steps create an OpenAI agent, deploy the Worker and its container with the
     	--header "Authorization: Bearer $OPENAI_API_KEY" \
     	--json '{
     		"name": "sandbox-demo",
-    		"model": "gpt-5.6-sol"
+    		"model": "gpt-6.2-sol"
     	}'
 
 Copy the `id` field from the response and save it as the agent ID:

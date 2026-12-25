@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/openai-agents/
 title: Build an AI coding agent with OpenAI Agents SDK (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:28.665939+00:00
+fetched_at: 2026-12-25T08:45:44.251291+00:00
 ---
 
 # Build an AI coding agent with OpenAI Agents SDK (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:28.665939+00:00
 
 # Build an AI coding agent with OpenAI Agents SDK
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/tutorials/openai-agents/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Deploy the sandbox bridge2\. Set up your Python project3\. Build the agent4\. Run the agentWhat you builtNext steps
 
@@ -135,7 +135,7 @@ main.pypython
     from agents.sandbox import SandboxAgent, SandboxRunConfig
     from agents.sandbox.capabilities import Shell
     
-    MODEL = "gpt-5.4"
+    MODEL = "gpt-6.2-sol"
     
     INSTRUCTIONS = """\
     You are an expert developer working inside a sandbox.
@@ -223,7 +223,7 @@ Component | Purpose
 You should see tool calls and output streaming to the console:
     
     
-    Sending task to sandbox agent (gpt-5.4)...
+    Sending task to sandbox agent (gpt-6.2-sol)...
       [tool] exec_command
       [output] exit_code=0 stdout: mkdir: created directory '/workspace/output'
       [tool] exec_command

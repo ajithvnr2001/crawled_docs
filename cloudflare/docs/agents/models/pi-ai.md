@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/models/pi-ai/
 title: Pi AI \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T08:30:51.013791+00:00
+fetched_at: 2026-12-25T08:45:49.590205+00:00
 ---
 
 # Pi AI · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-23T08:30:51.013791+00:00
 
 # Pi AI
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallCall a modelName a modelUse it with the Pi harnessCache, tag, and time out requestsFall back to another modelContinue a turn on GeminiRead gateway metadataResume a dropped streamHow requests are routedGenerate imagesRelated resources
 
@@ -78,7 +78,7 @@ The provider carries Pi AI's entry points, so nothing is registered globally:
     		const ai = createAI({ binding: env.AI });
     
     		const reply = await ai.complete(
-    			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+    			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
     			{
     				messages: [{ role: "user", content: "Hello", timestamp: Date.now() }],
     			},
@@ -102,7 +102,7 @@ The provider carries Pi AI's entry points, so nothing is registered globally:
     		const ai = createAI({ binding: env.AI });
     
     		const reply = await ai.complete(
-    			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+    			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
     			{
     				messages: [{ role: "user", content: "Hello", timestamp: Date.now() }],
     			},
@@ -145,18 +145,18 @@ There are four ways to name a model:
     const ai = createAI({ binding: env.AI, id: "my-gateway" });
     
     // 1. A Workers AI model, by its @cf/ id.
-    ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017");
+    ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214");
     
     // 2. An AI Gateway dynamic route, by dynamic/<route>.
     ai("dynamic/support");
     
     // 3. A model from the AI Gateway catalog, by <provider>/<id>.
     ai("anthropic/claude-opus-5.5");
-    ai("openai/gpt-5.4");
+    ai("openai/gpt-6.3-astra");
     ai("google/gemini-4-neon"); // From Agents SDK v0.35.1.
     
     // 4. Any Pi AI model object, from any Pi AI registry.
-    ai(getBuiltinModel("anthropic", "claude-opus-5-5"));
+    ai(getBuiltinModel("anthropic", "claude-opus-5-6"));
 
 Any other string throws a `TypeError`. The provider does not guess what a prefix means.
 
@@ -201,7 +201,7 @@ Pi Durable's `Harness` takes a Pi AI `Models` registry. Register the provider on
     models.setProvider(ai.provider);
     
     // In PiHarness options:
-    // defaults: { model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") }
+    // defaults: { model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") }
     
     // For one session:
     await session.setModel(ai("anthropic/claude-opus-5.5"));
@@ -246,8 +246,8 @@ A Pi AI model is plain data. Per-model options are stored on it under symbol key
 ## Fall back to another model
     
     
-    ai(getBuiltinModel("anthropic", "claude-opus-5-5"), {
-    	fallback: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
+    ai(getBuiltinModel("anthropic", "claude-opus-5-6"), {
+    	fallback: ["@cf/deepseek-ai/deepseek-v4.1-flash-1214"],
     });
 
 Fallback models can be Workers AI ids, dynamic routes, `<provider>/<id>` strings, or model objects. The provider tries them in order. It moves on when a stream ends with an `error` before producing any output. Once a model has produced output, its answer is final.

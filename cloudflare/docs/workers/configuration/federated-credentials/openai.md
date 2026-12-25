@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/
 title: OpenAI \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:44.423055+00:00
+fetched_at: 2026-12-25T08:45:43.786557+00:00
 ---
 
 # OpenAI · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-17T08:12:44.423055+00:00
 
 # OpenAI
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Configure Workload Identity Federation in OpenAI2\. Configure the binding3\. Call OpenAI using the SDK or fetch()Host rules and error codes Error codes
 
@@ -103,7 +103,7 @@ cloudflare.config.tsts
       	name: "openai-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-16",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		OPENAI: bindings.federatedCredential({
       			provider: "openai",
@@ -122,7 +122,7 @@ Wrangler
       "name": "openai-worker",
       "main": "src/index.ts",
       // Set this to today's date
-      "compatibility_date": "2026-12-16",
+      "compatibility_date": "2026-12-24",
       "federated_credentials": [
         {
           "binding": "OPENAI",
@@ -137,7 +137,7 @@ Wrangler
     name = "openai-worker"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-16"
+    compatibility_date = "2026-12-24"
     
     [[federated_credentials]]
     binding = "OPENAI"
@@ -235,7 +235,7 @@ src/index.jsjs
     		});
     
     		const response = await client.responses.create({
-    			model: "gpt-4.1-mini",
+    			model: "gpt-6-luna",
     			input: "Summarize Cloudflare Workers in one sentence.",
     		});
     
@@ -257,7 +257,7 @@ src/index.tsts
     		});
     
     		const response = await client.responses.create({
-    			model: "gpt-4.1-mini",
+    			model: "gpt-6-luna",
     			input: "Summarize Cloudflare Workers in one sentence.",
     		});
     
@@ -278,7 +278,7 @@ src/index.jsjs
     			method: "POST",
     			headers: { "Content-Type": "application/json" },
     			body: JSON.stringify({
-    				model: "gpt-4.1-mini",
+    				model: "gpt-6-luna",
     				input: "Summarize Cloudflare Workers in one sentence.",
     			}),
     		});
@@ -294,7 +294,7 @@ src/index.tsts
     			method: "POST",
     			headers: { "Content-Type": "application/json" },
     			body: JSON.stringify({
-    				model: "gpt-4.1-mini",
+    				model: "gpt-6-luna",
     				input: "Summarize Cloudflare Workers in one sentence.",
     			}),
     		});

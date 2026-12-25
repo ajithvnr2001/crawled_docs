@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:58.054456+00:00
+fetched_at: 2026-12-25T08:45:43.856273+00:00
 ---
 
 # Troubleshooting · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Features[Function calling](https://developers.cloudflare.com/workers-ai/features
 
 # Troubleshooting
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLogging Function invocations Logging within runWithToolsPerformanceCommon Errors
 
@@ -60,7 +60,7 @@ Enabled verbose modets
     
     const response = await runWithTools(
       env.AI,
-      '@hf/nousresearch/hermes-2-pro-mistral-7b',
+      '@cf/ibm-granite/granite-4.0-h-micro',
       {
         messages: [
           ...
@@ -89,7 +89,7 @@ Streamed response examplets
     async fetch(request, env, ctx) {
       const response = (await runWithTools(
         env.AI,
-        '@hf/nousresearch/hermes-2-pro-mistral-7b',
+        '@cf/ibm-granite/granite-4.0-h-micro',
         {
           messages: [
             ...

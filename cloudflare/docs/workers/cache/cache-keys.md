@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/cache/cache-keys/
 title: Cache keys \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:20.635168+00:00
+fetched_at: 2026-12-25T08:45:51.959744+00:00
 ---
 
 # Cache keys · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-18T09:55:20.635168+00:00
 
 # Cache keys
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat goes into the cache keyThe cache belongs to the Worker, not to a domainInvalidating cache across deployments Share the cache across versions Tag responses by version, purge the tag on rollback Purge everything after deployMulti-tenant safety with ctx.props Service binding URLInspecting the cache keyCustom cache keys What you can do with a custom cache key Custom keys apply to same-account calls only
 
@@ -89,6 +89,8 @@ By default, the currently invoked Worker version **is** part of the cache key. E
 
 
 This is the default because it is the simplest behavior to reason about. The trade-off is that **cache hit rate resets on every deployment** — the first requests to a new version are misses while its cache fills. This is the most common reason a Worker's cache hit rate drops right after a deploy.
+
+While a deployment [reaches every location](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/#deployment-propagation), a cache miss can run a different version of your Worker from the one that the request was for. Cloudflare returns that response with `Cf-Cache-Status: BYPASS` and does not store it. Refer to [`BYPASS` after a deployment](https://developers.cloudflare.com/workers/cache/debugging/#cf-cache-status-bypass-appears-after-a-deployment).
 
 ### Share the cache across versions
 
@@ -321,7 +323,7 @@ In this pattern the default entrypoint is a gateway that should run on every req
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-18",
+    	"compatibility_date": "2026-12-24",
     	"cache": { "enabled": true },
     	"exports": {
     		"default": { "type": "worker", "cache": { "enabled": false } },
@@ -334,7 +336,7 @@ In this pattern the default entrypoint is a gateway that should run on every req
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-18"
+    compatibility_date = "2026-12-24"
     
     [cache]
     enabled = true

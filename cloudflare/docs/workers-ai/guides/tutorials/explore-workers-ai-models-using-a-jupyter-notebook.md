@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/
 title: Explore Workers AI Models Using a Jupyter Notebook \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:00.361390+00:00
+fetched_at: 2026-12-25T08:45:43.483861+00:00
 ---
 
 # Explore Workers AI Models Using a Jupyter Notebook · Cloudflare Workers AI docs
@@ -10,19 +10,19 @@ fetched_at: 2026-10-08T07:17:00.361390+00:00
 > Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Workers Ai](https://developers.cloudflare.com/workers-ai/)
+  2. /[Workers AI](https://developers.cloudflare.com/workers-ai/)
   3. /…
 
-[Guides](https://developers.cloudflare.com/workers-ai/guides/)
+Guides
 
   4. /[Tutorials](https://developers.cloudflare.com/workers-ai/guides/tutorials/)
-  5. /Explore Workers Ai Models Using A Jupyter Notebook
+  5. /Explore Workers AI Models Using a Jupyter Notebook
 
 
 
 # Explore Workers AI Models Using a Jupyter Notebook
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExplore the Workers AI API using Python Configuring your environmentExplore tasks available on the Workers AI Platform Text Generation Text to Image Image to Text Automatic Speech Recognition Translations Text Classification Image ClassificationSummarization
 
@@ -88,7 +88,7 @@ Explore all [Text Generation Models](https://developers.cloudflare.com/workers-a
     
     
     result = client.workers.ai.run(
-        "@cf/meta/llama-3-8b-instruct" ,
+        "@cf/google/gemma-4-26b-a4b-it" ,
         account_id=account_id,
         messages=[
             {"role": "system", "content": """
@@ -100,7 +100,7 @@ Explore all [Text Generation Models](https://developers.cloudflare.com/workers-a
         ]
     )
     
-    display(Markdown(result["response"]))
+    display(Markdown(result["choices"][0]["message"]["content"]))
 
 # **Using Keyboard Shortcuts to Execute Cells in Jupyter Notebooks**
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/pi/
 title: Pi \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:30.908014+00:00
+fetched_at: 2026-12-25T08:45:47.165261+00:00
 ---
 
 # Pi · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Integrations
 
 # Pi
 
-Last updated Sep 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/pi/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites
 
@@ -64,7 +64,7 @@ Alternatively, leave out `CLOUDFLARE_API_KEY` and run `/login` inside Pi to stor
 
   2. Start a session against a model. Requests now route through AI Gateway.
          
-         pi --provider cloudflare-ai-gateway --model "claude-sonnet-4-6"
+         pi --provider cloudflare-ai-gateway --model "claude-sonnet-5-5"
 
 
 

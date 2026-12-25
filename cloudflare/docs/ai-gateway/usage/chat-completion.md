@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/chat-completion/
 title: Unified API (OpenAI compat) \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:11.491352+00:00
+fetched_at: 2026-12-25T08:45:46.695716+00:00
 ---
 
 # Unified API (OpenAI compat) · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:11.491352+00:00
 
 # Unified API (OpenAI compat)
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpoint URLParametersExamplesSupported Providers
 
@@ -45,9 +45,9 @@ Switch providers by changing the `model` and `apiKey` parameters.
 
 Specify the model using `{provider}/{model}` format. For example:
 
-  * `openai/gpt-5-mini`
+  * `openai/gpt-6-luna`
   * `google-ai-studio/gemini-2.5-flash`
-  * `anthropic/claude-sonnet-4-5`
+  * `anthropic/claude-sonnet-5-6`
 
 
 
@@ -89,7 +89,7 @@ Stored Key (BYOK)
     });
     
     const response = await client.chat.completions.create({
-    	model: "anthropic/claude-opus-5-5",
+    	model: "anthropic/claude-opus-5-6",
     	messages: [{ role: "user", content: "Hello, world!" }],
     });
     
@@ -145,7 +145,7 @@ Stored Key (BYOK)
     });
     
     const response = await client.chat.completions.create({
-    	model: "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	model: "workers-ai/@cf/google/gemma-4-26b-a4b-it",
     	messages: [{ role: "user", content: "Hello, world!" }],
     });
     
@@ -181,7 +181,7 @@ Stored Key (BYOK)
     });
     
     const response = await client.chat.completions.create({
-    	model: "anthropic/claude-opus-5-5",
+    	model: "anthropic/claude-opus-5-6",
     	messages: [{ role: "user", content: "Hello, world!" }],
     });
     
@@ -253,7 +253,7 @@ Stored Key (BYOK)
     });
     
     const response = await client.chat.completions.create({
-    	model: "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	model: "workers-ai/@cf/google/gemma-4-26b-a4b-it",
     	messages: [{ role: "user", content: "Hello, world!" }],
     });
     
@@ -283,7 +283,7 @@ Stored Key (BYOK)
     });
     
     const { text } = await generateText({
-      model: ai("anthropic/claude-opus-5.5"),
+      model: ai("anthropic/claude-opus-5.6"),
       prompt: "What is Cloudflare?",
     });
     
@@ -343,7 +343,7 @@ Stored Key (BYOK)
     });
     
     const { text } = await generateText({
-      model: ai("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+      model: ai("@cf/google/gemma-4-26b-a4b-it"),
       prompt: "What is Cloudflare?",
     });
     
@@ -397,7 +397,7 @@ Stored Key (BYOK)
     const anthropic = createAnthropic({ apiKey: "{API_KEY}" });
     
     const { text } = await generateText({
-      model: ai(anthropic("claude-opus-5-5"), { vendorKey: "request" }),
+      model: ai(anthropic("claude-opus-5-6"), { vendorKey: "request" }),
       prompt: "What is Cloudflare?",
     });
     
@@ -415,7 +415,7 @@ Stored Key (BYOK)
     const anthropic = createAnthropic({ apiKey: "{API_KEY}" });
     
     const { text } = await generateText({
-      model: ai(anthropic("claude-opus-5-5"), { vendorKey: "request" }),
+      model: ai(anthropic("claude-opus-5-6"), { vendorKey: "request" }),
       prompt: "What is Cloudflare?",
     });
     
@@ -523,7 +523,7 @@ Stored Key (BYOK)
     const anthropic = createAnthropic({ apiKey: "cloudflare" });
     
     const { text } = await generateText({
-      model: ai(anthropic("claude-opus-5-5")),
+      model: ai(anthropic("claude-opus-5-6")),
       prompt: "What is Cloudflare?",
     });
     
@@ -582,7 +582,7 @@ Stored Key (BYOK)
       --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
       --header 'Content-Type: application/json' \
       --data '{
-        "model": "anthropic/claude-opus-5-5",
+        "model": "anthropic/claude-opus-5-6",
         "messages": [
           {
             "role": "user",
@@ -638,7 +638,7 @@ Stored Key (BYOK)
       --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
       --header 'Content-Type: application/json' \
       --data '{
-        "model": "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
         "messages": [
           {
             "role": "user",
@@ -668,7 +668,7 @@ Stored Key (BYOK)
       --header 'Authorization: Bearer {anthropic_api_token}' \
       --header 'Content-Type: application/json' \
       --data '{
-        "model": "anthropic/claude-opus-5-5",
+        "model": "anthropic/claude-opus-5-6",
         "messages": [
           {
             "role": "user",
@@ -728,7 +728,7 @@ Stored Key (BYOK)
       --header 'Authorization: Bearer {workers-ai_api_token}' \
       --header 'Content-Type: application/json' \
       --data '{
-        "model": "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
         "messages": [
           {
             "role": "user",

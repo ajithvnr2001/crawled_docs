@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/callable-methods/
 title: Callable methods \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:26.562673+00:00
+fetched_at: 2026-12-25T08:45:51.081107+00:00
 ---
 
 # Callable methods · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:26.562673+00:00
 
 # Callable methods
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMark methods as callableCall from a clientStream resultsDescribe methodsWhen not to use callablesSet up decoratorsNext steps
 
@@ -109,7 +109,7 @@ Set `streaming: true` to send results as they are produced. The method receives 
     	async write(stream, prompt) {
     		const ai = createAI({ binding: this.env.AI });
     		const result = streamText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			prompt,
     		});
     		for await (const text of result.textStream) {
@@ -129,7 +129,7 @@ Set `streaming: true` to send results as they are produced. The method receives 
     	async write(stream: StreamingResponse, prompt: string) {
     		const ai = createAI({ binding: this.env.AI });
     		const result = streamText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			prompt,
     		});
     		for await (const text of result.textStream) {

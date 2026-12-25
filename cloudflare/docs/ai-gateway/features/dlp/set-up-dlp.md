@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/
 title: Set up Data Loss Prevention (DLP) \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:29.616624+00:00
+fetched_at: 2026-12-25T08:45:47.968476+00:00
 ---
 
 # Set up Data Loss Prevention (DLP) · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:04:29.616624+00:00
 
 # Set up Data Loss Prevention (DLP)
 
-Last updated Sep 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesEnable DLP for AI GatewayAdd DLP policiesConfigure DLP with the APIManage DLP policiesTest your configurationMonitor DLP events Viewing DLP logs in AI Gateway DLP fields in the Logs API Filter DLP eventsError handling DLP response header Error codes for blocked requestsBest practicesTroubleshooting DLP not triggering Unexpected blocking
 
@@ -88,6 +88,8 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `AI Search Index Engine`
+  * `Auto Rag Write Run Engine`
   * `AI Gateway Write`
 
 Update a gatewaybash
@@ -264,7 +266,7 @@ Handle these errors in your application:
     
     
     try {
-      const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      const res = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
         prompt: userInput
       }, {
         gateway: {id: 'your-gateway-id'}
@@ -313,7 +315,7 @@ For general AI Gateway troubleshooting, refer to [Troubleshooting](https://devel
 
 For additional support with DLP configuration, refer to the [Cloudflare Data Loss Prevention documentation](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/) or contact your Cloudflare support team.
 
-[PreviousOverview](https://developers.cloudflare.com/ai-gateway/features/dlp/)[NextAuto Router](https://developers.cloudflare.com/ai-gateway/features/auto-router/)
+[PreviousOverview](https://developers.cloudflare.com/ai-gateway/features/dlp/)[NextOverview](https://developers.cloudflare.com/ai-gateway/features/guardrails/)
 
 Was this helpful?
 

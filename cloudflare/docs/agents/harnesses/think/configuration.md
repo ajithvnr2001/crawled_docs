@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/configuration/
 title: Configuration \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:38.212381+00:00
+fetched_at: 2026-12-25T08:45:50.469841+00:00
 ---
 
 # Configuration · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:38.212381+00:00
 
 # Configuration
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfiguration overridesDynamic configurationMemory and contextPackage exportsDependencies
 
@@ -73,7 +73,7 @@ Think's class generics match `Agent<Env, State, Props>`. Persisted runtime confi
     		const tier = this.getConfig()?.modelTier ?? "fast";
     		const models = {
     			fast: "@cf/qwen/qwen3.8-27b",
-    			capable: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			capable: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		};
     		return createAI({ binding: this.env.AI })(models[tier]);
     	}
@@ -87,7 +87,7 @@ Think's class generics match `Agent<Env, State, Props>`. Persisted runtime confi
     		const tier = this.getConfig<MyConfig>()?.modelTier ?? "fast";
     		const models = {
     			fast: "@cf/qwen/qwen3.8-27b",
-    			capable: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			capable: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		};
     		return createAI({ binding: this.env.AI })(models[tier]);
     	}
@@ -107,7 +107,7 @@ Expose configuration to the client via `@callable`:
     export class MyAgent extends Think {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     
@@ -124,7 +124,7 @@ Expose configuration to the client via `@callable`:
     export class MyAgent extends Think<Env> {
     	getModel() {
     		return createAI({ binding: this.env.AI })(
-    			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     		);
     	}
     

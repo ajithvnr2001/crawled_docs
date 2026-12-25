@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/tools/filesystem/
 title: File system \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:31.972066+00:00
+fetched_at: 2026-12-25T08:45:48.700426+00:00
 ---
 
 # File system · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:31.972066+00:00
 
 # File system
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksInstallAdd a workspace to a Durable Object Work with filesGive the model file tools Think AI SDK Pi OpenCode Configure the toolsRun JavaScript in the workspace Run code from the agent Configure the backend Give code access to your own functionsResume runs after a restart Calls that must not run twice Wait for an answer Current limitationsLimitsSecurity considerationsAPI reference Workspace workspace.fs workspace.runtime Tool functions Host modulesRelated resources
 
@@ -138,7 +138,7 @@ Configure the Durable Object binding and a SQLite migration in your Wrangler con
     
     {
     	// Set this to today's date
-    	"compatibility_date": "2026-11-21",
+    	"compatibility_date": "2026-12-24",
     	"compatibility_flags": ["nodejs_compat"],
     	"durable_objects": {
     		"bindings": [
@@ -158,7 +158,7 @@ Configure the Durable Object binding and a SQLite migration in your Wrangler con
     
     
     # Set this to today's date
-    compatibility_date = "2026-11-21"
+    compatibility_date = "2026-12-24"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[durable_objects.bindings]]
@@ -253,7 +253,7 @@ For more information, refer to [Built-in workspace tools](https://developers.clo
     	async write(prompt) {
     		const { text } = await generateText({
     			model: createAI({ binding: this.env.AI })(
-    				"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    				"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     			),
     			system:
     				"You are a writing assistant. Keep drafts and notes as files under /workspace.",
@@ -281,7 +281,7 @@ For more information, refer to [Built-in workspace tools](https://developers.clo
     	async write(prompt: string) {
     		const { text } = await generateText({
     			model: createAI({ binding: this.env.AI })(
-    				"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    				"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     			),
     			system:
     				"You are a writing assistant. Keep drafts and notes as files under /workspace.",
@@ -524,7 +524,7 @@ The backend needs a [Worker Loader binding](https://developers.cloudflare.com/dy
     
     {
     	// Set this to today's date
-    	"compatibility_date": "2026-11-21",
+    	"compatibility_date": "2026-12-24",
     	"compatibility_flags": ["nodejs_compat"],
     	"worker_loaders": [
     		{
@@ -535,7 +535,7 @@ The backend needs a [Worker Loader binding](https://developers.cloudflare.com/dy
     
     
     # Set this to today's date
-    compatibility_date = "2026-11-21"
+    compatibility_date = "2026-12-24"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[worker_loaders]]

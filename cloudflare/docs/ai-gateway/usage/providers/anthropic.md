@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/providers/anthropic/
 title: Anthropic \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:30.797939+00:00
+fetched_at: 2026-12-25T08:45:46.553803+00:00
 ---
 
 # Anthropic · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Using AI Gateway
 
 # Anthropic
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointExamples cURL Anthropic SDKOpenAI-Compatible Endpoint
 
@@ -52,7 +52,7 @@ With API Key in Request
      --header 'anthropic-version: 2023-06-01' \
      --header 'Content-Type: application/json' \
      --data  '{
-        "model": "claude-sonnet-4-5",
+        "model": "claude-sonnet-5-6",
         "max_tokens": 1024,
         "messages": [
           {"role": "user", "content": "What is Cloudflare?"}
@@ -65,7 +65,7 @@ With API Key in Request
      --header 'anthropic-version: 2023-06-01' \
      --header 'Content-Type: application/json' \
      --data  '{
-        "model": "claude-sonnet-4-5",
+        "model": "claude-sonnet-5-6",
         "max_tokens": 1024,
         "messages": [
           {"role": "user", "content": "What is Cloudflare?"}
@@ -80,7 +80,7 @@ With Stored Keys (BYOK) / Unified Billing
      --header 'anthropic-version: 2023-06-01' \
      --header 'Content-Type: application/json' \
      --data  '{
-        "model": "claude-sonnet-4-5",
+        "model": "claude-sonnet-5-6",
         "max_tokens": 1024,
         "messages": [
           {"role": "user", "content": "What is Cloudflare?"}
@@ -110,7 +110,7 @@ With Key in Request
     });
     
     const message = await anthropic.messages.create({
-    	model: "claude-sonnet-4-5",
+    	model: "claude-sonnet-5-6",
     	messages: [{ role: "user", content: "What is Cloudflare?" }],
     	max_tokens: 1024,
     });
@@ -131,7 +131,7 @@ With Key in Request
     });
     
     const message = await anthropic.messages.create({
-    	model: "claude-sonnet-4-5",
+    	model: "claude-sonnet-5-6",
     	messages: [{ role: "user", content: "What is Cloudflare?" }],
     	max_tokens: 1024,
     });
@@ -154,7 +154,7 @@ With Stored Keys (BYOK) / Unified Billing
     });
     
     const message = await anthropic.messages.create({
-    	model: "claude-sonnet-4-5",
+    	model: "claude-sonnet-5-6",
     	messages: [{ role: "user", content: "What is Cloudflare?" }],
     	max_tokens: 1024,
     });

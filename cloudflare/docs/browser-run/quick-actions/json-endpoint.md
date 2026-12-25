@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/
 title: /json - Capture structured data using AI \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:49.252181+00:00
+fetched_at: 2026-12-25T08:45:44.779380+00:00
 ---
 
 # /json - Capture structured data using AI · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:49.252181+00:00
 
 # /json - Capture structured data using AI
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesBasic usage With a Prompt and JSON schema With only a prompt With only a JSON schema (no prompt)Advanced usage Using a custom model (BYO API Key) Using a custom model with fallbacksTroubleshooting JSON extraction returns null or empty results Handling JavaScript-heavy pages Set a custom user agentTroubleshooting
 
@@ -135,6 +135,32 @@ This example captures webpage data by providing both a prompt and a JSON schema.
     	}
     }
 
+Run the same extraction from your terminal with [`cf browser-run quick-action json`](https://developers.cloudflare.com/browser-run/reference/cli-commands/#browser-run-quick-action). Sign in with `cf auth login` first.
+    
+    
+    cf browser-run quick-action json \
+      --url https://developers.cloudflare.com/ \
+      --prompt "Get me the list of AI products" \
+      --response-format-type json_schema \
+      --response-format-json-schema '{
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "link": { "type": "string" }
+              },
+              "required": ["name"]
+            }
+          }
+        }
+      }'
+
+`cf` prints the extracted object without the `success` and `result` wrapper.
+
 Below is an example using the TypeScript SDK:
     
     
@@ -219,6 +245,13 @@ In this example, only a prompt is provided. The endpoint will use the prompt to 
         "url": "https://developers.cloudflare.com/",
         "prompt": "get me the list of AI products"
       }'
+
+With the Cloudflare CLI (`cf`), which prints only the contents of `result`:
+    
+    
+    cf browser-run quick-action json \
+      --url https://developers.cloudflare.com/ \
+      --prompt "get me the list of AI products"
     
     
     {
@@ -270,6 +303,14 @@ In this case, you supply a JSON schema via the `response_format` parameter. The 
     		}
         }
       }'
+
+With `cf`, omit `--prompt` and pass only the schema. `cf` prints only the contents of `result`:
+    
+    
+    cf browser-run quick-action json \
+      --url https://developers.cloudflare.com/ \
+      --response-format-type json_schema \
+      --response-format-json-schema '{"type": "object", "properties": {"products": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "link": {"type": "string"}}, "required": ["name"]}}}}'
     
     
     {
@@ -355,7 +396,7 @@ Browser Run can use a custom model for which you supply credentials. List the mo
 
 
 
-This example uses the `custom_ai` parameter to instruct Browser Run to use a Anthropic's Claude Sonnet 4 model. The prompt asks the model to extract the main `<h1>` and `<h2>` headings from the target URL and return them in a structured JSON object.
+This example uses the `custom_ai` parameter to instruct Browser Run to use a Anthropic's Claude Sonnet 5.6 model. The prompt asks the model to extract the main `<h1>` and `<h2>` headings from the target URL and return them in a structured JSON object.
     
     
     curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-run/json' \
@@ -383,7 +424,7 @@ This example uses the `custom_ai` parameter to instruct Browser Run to use a Ant
       },
       "custom_ai": [
         {
-          "model": "anthropic/claude-sonnet-4-20250514",
+          "model": "anthropic/claude-sonnet-5-6",
           "authorization": "Bearer <ANTHROPIC_API_KEY>"
         }
       ]
@@ -402,20 +443,20 @@ This example uses the `custom_ai` parameter to instruct Browser Run to use a Ant
 
 You may specify multiple models to provide automatic failover. Browser Run will attempt the models in order until one succeeds. To add failover, list additional models in the `custom_ai` array.
 
-In this example, Browser Run first calls Anthropic's Claude Sonnet 4 model. If that request returns an error, it automatically retries with Meta Llama 3.3 70B from [Workers AI](https://developers.cloudflare.com/workers-ai/), then OpenAI's GPT-4o.
+In this example, Browser Run first calls Anthropic's Claude Sonnet 5.6 model. If that request returns an error, it automatically retries with Gemma 4 26B from [Workers AI](https://developers.cloudflare.com/workers-ai/), then OpenAI's GPT-6.2 Sol.
     
     
     "custom_ai": [
       {
-        "model": "anthropic/claude-sonnet-4-20250514",
+        "model": "anthropic/claude-sonnet-5-6",
         "authorization": "Bearer <ANTHROPIC_API_KEY>"
       },
       {
-        "model": "workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "model": "workers-ai/@cf/google/gemma-4-26b-a4b-it",
         "authorization": "Bearer <CLOUDFLARE_AUTH_TOKEN>"
       },
     {
-        "model": "openai/gpt-4o",
+        "model": "openai/gpt-6.2-sol",
         "authorization": "Bearer <OPENAI_API_KEY>"
       }
     ]

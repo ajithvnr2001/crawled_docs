@@ -3,8 +3,5 @@
   "file": "workers/examples/openai-sdk-streaming.md",
   "title": "Stream OpenAI API Responses \u00b7 Cloudflare Workers docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:17:24.194051+00:00",
-  "html_len": 189598,
-  "md_len": 3388,
-  "depth": 0
+  "fetched_at": "2026-12-25T08:45:43.400513+00:00"
 }

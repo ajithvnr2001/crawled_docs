@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/
 title: Build a Retrieval Augmented Generation (RAG) AI \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:56.708919+00:00
+fetched_at: 2026-12-25T08:45:43.611912+00:00
 ---
 
 # Build a Retrieval Augmented Generation (RAG) AI · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Guides
 
 # Build a Retrieval Augmented Generation (RAG) AI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create a new Worker project2\. Develop locally3\. Adding the AI binding4\. Adding embeddings using Cloudflare D1 and Vectorize5\. Creating a workflow6\. Creating notes and adding them to Vectorize7\. Querying Vectorize to retrieve notes8\. Adding Anthropic Claude model (optional)9\. Deleting notes and vectors10\. Text splitting (optional)11\. Deploy your projectRelated resources
 
@@ -163,7 +163,7 @@ If you have not used Wrangler before, it will try to open your web browser to lo
 
 If you have issues with this step or you do not have access to a browser interface, refer to the [`wrangler login`](https://developers.cloudflare.com/workers/wrangler/commands/general/#login) documentation for more information.
 
-This example features the [`@cf/meta/llama-3-8b-instruct` model](https://developers.cloudflare.com/workers-ai/models/llama-3-8b-instruct/), which generates text.
+This example features the [`@cf/google/gemma-4-26b-a4b-it` model](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), which generates text.
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -180,7 +180,7 @@ cloudflare.config.tsts
       	name: "rag-ai-tutorial",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		AI: bindings.ai({ dev: { remote: true } }),
       	},
@@ -207,7 +207,7 @@ Now, find the `src/index.js` file. Inside the `fetch` handler, you can query the
     
     export default {
     	async fetch(request, env, ctx) {
-    		const answer = await env.AI.run("@cf/meta/llama-3-8b-instruct", {
+    		const answer = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
     			messages: [{ role: "user", content: `What is the square root of 9?` }],
     		});
     
@@ -215,7 +215,7 @@ Now, find the `src/index.js` file. Inside the `fetch` handler, you can query the
     	},
     };
 
-By querying the LLM through the `AI` binding, we can interact directly with Cloudflare AI's large language models directly in our code. In this example, we are using the [`@cf/meta/llama-3-8b-instruct` model](https://developers.cloudflare.com/workers-ai/models/llama-3-8b-instruct/), which generates text.
+By querying the LLM through the `AI` binding, we can interact directly with Cloudflare AI's large language models directly in our code. In this example, we are using the [`@cf/google/gemma-4-26b-a4b-it` model](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), which generates text.
 
 Deploy your Worker:
 
@@ -245,7 +245,24 @@ Making a request to your Worker will now generate a text response from the LLM, 
     curl https://example.username.workers.dev
     
     
-    {"response":"Answer: The square root of 9 is 3."}
+    {
+    	"id": "<generated id>",
+    	"object": "chat.completion",
+    	"created": 0,
+    	"model": "@cf/google/gemma-4-26b-a4b-it",
+    	"choices": [
+    		{
+    			"index": 0,
+    			"message": {
+    				"role": "assistant",
+    				"content": "The square root of 9 is 3.",
+    				"refusal": null
+    			},
+    			"finish_reason": "stop",
+    			"logprobs": null
+    		}
+    	]
+    }
 
 ## 4\. Adding embeddings using Cloudflare D1 and Vectorize
 
@@ -290,7 +307,7 @@ cloudflare.config.tsts
       	name: "rag-ai-tutorial",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		AI: bindings.ai({ dev: { remote: true } }),
       		VECTOR_INDEX: bindings.vectorize({ name: "vector-index" }),
@@ -359,7 +376,7 @@ cloudflare.config.tsts
       	name: "rag-ai-tutorial",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		AI: bindings.ai({ dev: { remote: true } }),
       		VECTOR_INDEX: bindings.vectorize({ name: "vector-index" }),
@@ -435,7 +452,7 @@ cloudflare.config.tsts
       	name: "rag-ai-tutorial",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	exports: {
       		RAGWorkflow: exports.workflow({ name: "rag" }),
       	},
@@ -517,7 +534,7 @@ Then, import `hono` into your `src/index.js` file. You should also update the `f
     const app = new Hono();
     
     app.get("/", async (c) => {
-    	const answer = await c.env.AI.run("@cf/meta/llama-3-8b-instruct", {
+    	const answer = await c.env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
     		messages: [{ role: "user", content: `What is the square root of 9?` }],
     	});
     
@@ -643,8 +660,8 @@ We'll update the prompt to include the context, and to ask the LLM to use the co
     
     	const systemPrompt = `When answering the question or responding, use the context provided, if it is provided and relevant.`;
     
-    	const { response: answer } = await c.env.AI.run(
-    		"@cf/meta/llama-3-8b-instruct",
+    	const result = await c.env.AI.run(
+    		"@cf/google/gemma-4-26b-a4b-it",
     		{
     			messages: [
     				...(notes.length ? [{ role: "system", content: contextMessage }] : []),
@@ -654,7 +671,7 @@ We'll update the prompt to include the context, and to ask the LLM to use the co
     		},
     	);
     
-    	return c.text(answer);
+    	return c.text(result.choices[0].message.content ?? "");
     });
     
     app.onError((err, c) => {
@@ -700,7 +717,7 @@ In `src/index.js`, you can update the `GET /` route to check for the `ANTHROPIC_
     			apiKey: c.env.ANTHROPIC_API_KEY
     		})
     
-    		const model = "claude-3-5-sonnet-latest"
+    		const model = "claude-sonnet-5-6"
     		modelUsed = model
     
     		const message = await anthropic.messages.create({
@@ -713,13 +730,16 @@ In `src/index.js`, you can update the `GET /` route to check for the `ANTHROPIC_
     		})
     
     		response = {
-    			response: message.content.map(content => content.text).join("\n")
+    			response: message.content
+    				.filter(content => content.type === "text")
+    				.map(content => content.text)
+    				.join("\n")
     		}
     	} else {
-    		const model = "@cf/meta/llama-3.1-8b-instruct"
+    		const model = "@cf/google/gemma-4-26b-a4b-it"
     		modelUsed = model
     
-    		response = await c.env.AI.run(
+    		const result = await c.env.AI.run(
     			model,
     			{
     				messages: [
@@ -729,6 +749,10 @@ In `src/index.js`, you can update the `GET /` route to check for the `ANTHROPIC_
     				]
     			}
     		)
+    
+    		response = {
+    			response: result.choices[0].message.content ?? ""
+    		}
     	}
     
     	if (response) {

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/get-started/durable-agents/
 title: Build a Durable AI Agent \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:50.013560+00:00
+fetched_at: 2026-12-25T08:45:43.172669+00:00
 ---
 
 # Build a Durable AI Agent · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:50.013560+00:00
 
 # Build a Durable AI Agent
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startPrerequisites1\. Create a new Worker project2\. Define your tools3\. Write your Workflow4\. Write your Agent5\. Configure your project6\. Write your API7\. Develop locally8\. DeployReal-time client integrationLearn more
 
@@ -294,7 +294,7 @@ src/workflow.tsts
     				{ retries: { limit: 3, delay: "10 seconds", backoff: "exponential" } },
     				async () => {
     					const msg = await client.messages.create({
-    						model: "claude-sonnet-4-5-20250929",
+    						model: "claude-sonnet-5-6",
     						max_tokens: 4096,
     						tools: toolDefinitions,
     						messages,
@@ -465,7 +465,7 @@ cloudflare.config.tsts
          		name: "durable-ai-agent",
          		entrypoint,
          		// Set this to today's date
-         		compatibilityDate: "2026-12-16",
+         		compatibilityDate: "2026-12-24",
          		observability: {
          			enabled: true,
          		},
@@ -498,7 +498,7 @@ Wrangler
          	"main": "src/index.ts",
          	"upload_source_maps": true,
          	// Set this to today's date
-         	"compatibility_date": "2026-12-16",
+         	"compatibility_date": "2026-12-24",
          	"observability": {
          		"enabled": true
          	},
@@ -530,7 +530,7 @@ Wrangler
          main = "src/index.ts"
          upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-12-16"
+         compatibility_date = "2026-12-24"
          
          [observability]
          enabled = true

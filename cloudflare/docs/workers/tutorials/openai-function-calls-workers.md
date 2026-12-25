@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/tutorials/openai-function-calls-workers/
 title: OpenAI GPT function calling with JavaScript and Cloudflare Workers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:02.080926+00:00
+fetched_at: 2026-12-25T08:45:43.247600+00:00
 ---
 
 # OpenAI GPT function calling with JavaScript and Cloudflare Workers · Cloudflare Workers docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:18:02.080926+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Tutorials](https://developers.cloudflare.com/workers/tutorials/)
-  4. /Openai Function Calls Workers
+  4. /OpenAI GPT function calling with JavaScript and Cloudflare Workers
 
 
 
 # OpenAI GPT function calling with JavaScript and Cloudflare Workers
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/tutorials/openai-function-calls-workers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat you will learnBefore you start1\. Create a new Worker project2\. Make a request to OpenAI3\. Building your read_website_content() function4\. Process the Assistant's Messages5\. Deploy your Worker application6\. Next steps
 
@@ -63,6 +63,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `JavaScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 
@@ -173,7 +174,7 @@ Now, make a request to the OpenAI [Chat Completions API ↗︎](https://platform
     		];
     
     		const chatCompletion = await openai.chat.completions.create({
-    			model: "gpt-4o-mini",
+    			model: "gpt-6-luna",
     			messages: messages,
     			tools: tools,
     			tool_choice: "auto",
@@ -189,7 +190,7 @@ Now, make a request to the OpenAI [Chat Completions API ↗︎](https://platform
 
 Review the arguments you are passing to OpenAI:
 
-  * **model** : This is the model you want OpenAI to use for your request. In this case, you are using `gpt-4o-mini`.
+  * **model** : This is the model you want OpenAI to use for your request. In this case, you are using `gpt-6-luna`.
   * **messages** : This is an array containing all messages that are part of the conversation. Initially you provide a message from the user, and we later add the response from the model. The content of the user message is either the `message` query parameter from the request URL or the default "What's in the news today?".
   * **tools** : An array containing the actions available to the AI model. In this example you only have one tool, `read_website_content`, which reads the content on a given website. 
     * **name** : The name of your function. In this case, it is `read_website_content`.
@@ -245,7 +246,7 @@ Modify the fetch method within the `export default` block as follows:
     	}
     
     	const secondChatCompletion = await openai.chat.completions.create({
-    		model: "gpt-4o-mini",
+    		model: "gpt-6-luna",
     		messages: messages,
     	});
     

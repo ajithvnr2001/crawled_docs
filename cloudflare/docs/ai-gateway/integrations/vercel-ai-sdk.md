@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/
 title: Vercel AI SDK \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:04.781154+00:00
+fetched_at: 2026-12-25T08:45:47.069270+00:00
 ---
 
 # Vercel AI SDK · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-10T16:35:04.781154+00:00
 
 # Vercel AI SDK
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationCall a catalog modelCall a vendor's model objectFall back to another modelSet gateway optionsUse an account id and API tokenRelated resources
 
@@ -70,7 +70,7 @@ Pass an `<author>/<model>` id from the [model catalog](https://developers.cloudf
     		const ai = createAI({ binding: env.AI, id: "my-gateway" });
     
     		const result = streamText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			messages: [{ role: "user", content: "Write a short story" }],
     		});
     
@@ -87,7 +87,7 @@ Pass an `<author>/<model>` id from the [model catalog](https://developers.cloudf
     		const ai = createAI({ binding: env.AI, id: "my-gateway" });
     
     		const result = streamText({
-    			model: ai("anthropic/claude-opus-5.5"),
+    			model: ai("anthropic/claude-opus-5.6"),
     			messages: [{ role: "user", content: "Write a short story" }],
     		});
     
@@ -95,7 +95,7 @@ Pass an `<author>/<model>` id from the [model catalog](https://developers.cloudf
     	},
     };
 
-Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.5` or `openai/gpt-5.5`. `id` sets the gateway and defaults to `default`. A [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
+Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.6` or `openai/gpt-6.3-astra`. `id` sets the gateway and defaults to `default`. A [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
 
 ## Call a vendor's model object
 
@@ -108,17 +108,17 @@ Pass a model from the vendor's own AI SDK package. The request goes unchanged to
     const ai = createAI({ binding: env.AI, id: "my-gateway" });
     const anthropic = createAnthropic({ apiKey: "cloudflare" });
     
-    const model = ai(anthropic("claude-opus-5-5"));
+    const model = ai(anthropic("claude-opus-5-6"));
 
-Use the vendor's own model id here, such as `claude-opus-5-5`. To send a key you hold instead, refer to [Unified billing and BYOK](https://developers.cloudflare.com/agents/models/ai-sdk/#unified-billing-and-byok).
+Use the vendor's own model id here, such as `claude-opus-5-6`. To send a key you hold instead, refer to [Unified billing and BYOK](https://developers.cloudflare.com/agents/models/ai-sdk/#unified-billing-and-byok).
 
 ## Fall back to another model
 
 `fallback` lists models to try in order if the primary model fails before it produces any output. Mix catalog ids, dynamic routes, Workers AI ids, and model objects:
     
     
-    const model = ai(anthropic("claude-opus-5-5"), {
-    	fallback: ["openai/gpt-5.5", "@cf/zai-org/glm-4.7-flash"],
+    const model = ai(anthropic("claude-opus-5-6"), {
+    	fallback: ["openai/gpt-6.3-astra", "@cf/zai-org/glm-4.7-flash"],
     });
 
 ## Set gateway options
@@ -134,7 +134,7 @@ Set [caching](https://developers.cloudflare.com/ai-gateway/features/caching/), l
     });
     
     await generateText({
-    	model: ai("openai/gpt-5.5"),
+    	model: ai("openai/gpt-6.3-astra"),
     	prompt: "Summarize this ticket",
     	providerOptions: {
     		cloudflare: { skipCache: true, metadata: { userId: "u_123" } },

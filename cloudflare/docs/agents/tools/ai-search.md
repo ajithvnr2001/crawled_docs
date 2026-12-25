@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/tools/ai-search/
 title: AI Search \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:27.307827+00:00
+fetched_at: 2026-12-25T08:45:48.412594+00:00
 ---
 
 # AI Search · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:27.307827+00:00
 
 # AI Search
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasic patternConfigurationRelated resources
 
@@ -80,7 +80,7 @@ For answer generation, use `chatCompletions()` to retrieve relevant content and 
     
     const response = await instance.chatCompletions({
     	messages: [{ role: "user", content: "How do I deploy an Agent?" }],
-    	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	model: "@cf/zai-org/glm-4.7-flash",
     	ai_search_options: {
     		retrieval: {
     			max_num_results: 5,
@@ -93,7 +93,7 @@ For answer generation, use `chatCompletions()` to retrieve relevant content and 
     
     const response = await instance.chatCompletions({
     	messages: [{ role: "user", content: "How do I deploy an Agent?" }],
-    	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    	model: "@cf/zai-org/glm-4.7-flash",
     	ai_search_options: {
     		retrieval: {
     			max_num_results: 5,

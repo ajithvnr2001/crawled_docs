@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/claude-desktop/
 title: Claude Desktop \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:32.080444+00:00
+fetched_at: 2026-12-25T08:45:47.352066+00:00
 ---
 
 # Claude Desktop · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Integrations
 
 # Claude Desktop
 
-Last updated Oct 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesUse with a gateway tokenUse with Cloudflare Access
 
@@ -73,8 +73,8 @@ Replace `<ACCOUNT_ID>` and `<GATEWAY_ID>` with your values.
 
 Field | Value  
 ---|---  
-Model ID | `claude-sonnet-4-5`  
-Display name | `Claude Sonnet 4.5`  
+Model ID | `claude-sonnet-5-6`  
+Display name | `Claude Sonnet 5.6`  
 Tier alias | `sonnet`  
   
   9. In **Gateway credentials** , select **Test connection**.

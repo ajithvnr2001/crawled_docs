@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/function-calling/
 title: Function calling \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.788422+00:00
+fetched_at: 2026-12-25T08:45:44.200021+00:00
 ---
 
 # Function calling · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:38.788422+00:00
 
 # Function calling
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow can I use function calling?What models support function calling?
 
@@ -51,7 +51,7 @@ Embedded function calling examplejs
     	async fetch(request, env, ctx) {
     		const response = await runWithTools(
     			env.AI,
-    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			"@cf/ibm-granite/granite-4.0-h-micro",
     			{
     				messages: [{ role: "user", content: "Who is Cloudflare on GitHub?" }],
     				tools: [
@@ -91,35 +91,41 @@ Traditional function calling examplejs
     export default {
     	async fetch(request, env, ctx) {
     		const response = await env.AI.run(
-    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			"@cf/google/gemma-4-26b-a4b-it",
     			{
     				messages: [{ role: "user", content: "Who is Cloudflare on GitHub?" }],
     				tools: [
     					{
-    						name: "getGithubUser",
-    						description:
-    							"Provides publicly available information about someone with a GitHub account.",
-    						parameters: {
-    							type: "object",
-    							properties: {
-    								username: {
-    									type: "string",
-    									description: "The handle for the GitHub user account.",
+    						type: "function",
+    						function: {
+    							name: "getGithubUser",
+    							description:
+    								"Provides publicly available information about someone with a GitHub account.",
+    							parameters: {
+    								type: "object",
+    								properties: {
+    									username: {
+    										type: "string",
+    										description: "The handle for the GitHub user account.",
+    									},
     								},
+    								required: ["username"],
     							},
-    							required: ["username"],
     						},
     					},
     				],
     			},
     		);
     
-    		const selected_tool = response.tool_calls[0];
+    		const selected_tool = response.choices[0].message.tool_calls?.[0];
+    		if (!selected_tool) {
+    			return Response.json(response);
+    		}
     		let res;
     
-    		if (selected_tool.name == "getGithubUser") {
+    		if (selected_tool.function.name === "getGithubUser") {
     			try {
-    				const username = selected_tool.arguments.username;
+    				const { username } = JSON.parse(selected_tool.function.arguments);
     				const url = `https://api.github.com/users/${username}`;
     				res = await fetch(url, {
     					headers: {
@@ -134,7 +140,7 @@ Traditional function calling examplejs
     		}
     
     		const finalResponse = await env.AI.run(
-    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			"@cf/google/gemma-4-26b-a4b-it",
     			{
     				messages: [
     					{
@@ -143,27 +149,31 @@ Traditional function calling examplejs
     					},
     					{
     						role: "assistant",
-    						content: JSON.stringify(selected_tool),
+    						tool_calls: [selected_tool],
     					},
     					{
     						role: "tool",
+    						tool_call_id: selected_tool.id,
     						content: JSON.stringify(res),
     					},
     				],
     				tools: [
     					{
-    						name: "getGithubUser",
-    						description:
-    							"Provides publicly available information about someone with a GitHub account.",
-    						parameters: {
-    							type: "object",
-    							properties: {
-    								username: {
-    									type: "string",
-    									description: "The handle for the GitHub user account.",
+    						type: "function",
+    						function: {
+    							name: "getGithubUser",
+    							description:
+    								"Provides publicly available information about someone with a GitHub account.",
+    							parameters: {
+    								type: "object",
+    								properties: {
+    									username: {
+    										type: "string",
+    										description: "The handle for the GitHub user account.",
+    									},
     								},
+    								required: ["username"],
     							},
-    							required: ["username"],
     						},
     					},
     				],
@@ -175,7 +185,7 @@ Traditional function calling examplejs
 
 ## What models support function calling?
 
-There are open-source models which have been fine-tuned to do function calling. When browsing our [model catalog](https://developers.cloudflare.com/workers-ai/models/), look for models with the function calling property beside it. For example, [@hf/nousresearch/hermes-2-pro-mistral-7b](https://developers.cloudflare.com/workers-ai/models/hermes-2-pro-mistral-7b/) is a fine-tuned variant of Mistral 7B that you can use for function calling.
+There are open-source models which have been fine-tuned to do function calling. When browsing our [model catalog](https://developers.cloudflare.com/workers-ai/models/), look for models with the function calling property beside it. For example, [@cf/google/gemma-4-26b-a4b-it](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/) supports function calling. For embedded function calling with `@cloudflare/ai-utils`, use a model that returns the top-level `tool_calls` output shape, such as [@cf/ibm-granite/granite-4.0-h-micro](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/).
 
 [PreviousREST API](https://developers.cloudflare.com/workers-ai/features/batch-api/rest-api/)[NextOverview](https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/)
 

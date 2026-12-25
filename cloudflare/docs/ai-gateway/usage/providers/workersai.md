@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/providers/workersai/
 title: Workers AI \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:35.651279+00:00
+fetched_at: 2026-12-25T08:45:46.456682+00:00
 ---
 
 # Workers AI · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Using AI Gateway
 
 # Workers AI
 
-Last updated Sep 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/usage/providers/workersai/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewREST APIWorkers binding
 
@@ -32,7 +32,7 @@ Use AI Gateway as a unified control layer for [Workers AI](https://developers.cl
 
 Use the [REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/) to call Workers AI models. Workers AI models use the `@cf/` prefix in the model name and require the `cf-aig-gateway-id` header to specify which gateway to route through.
 
-Request to Workers AI Kimi modelbash
+Request to Workers AI DeepSeek modelbash
     
     
     # Run `wrangler whoami` to get your account ID to replace $CLOUDFLARE_ACCOUNT_ID,
@@ -42,7 +42,7 @@ Request to Workers AI Kimi modelbash
       --header "cf-aig-gateway-id: default" \
       --header "Content-Type: application/json" \
       --data '{
-        "model": "@cf/moonshotai/kimi-k2.6",
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
         "messages": [
           {
             "role": "user",
@@ -59,7 +59,7 @@ You can integrate Workers AI with AI Gateway using an environment binding. To in
     export default {
     	async fetch(request, env) {
     		const response = await env.AI.run(
-    			"@cf/meta/llama-3.1-8b-instruct",
+    			"@cf/google/gemma-4-26b-a4b-it",
     			{
     				prompt: "Why should you use Cloudflare for your AI inference?",
     			},
@@ -83,7 +83,7 @@ You can integrate Workers AI with AI Gateway using an environment binding. To in
     export default {
     	async fetch(request: Request, env: Env): Promise<Response> {
     		const response = await env.AI.run(
-    			"@cf/meta/llama-3.1-8b-instruct",
+    			"@cf/google/gemma-4-26b-a4b-it",
     			{
     				prompt: "Why should you use Cloudflare for your AI inference?",
     			},

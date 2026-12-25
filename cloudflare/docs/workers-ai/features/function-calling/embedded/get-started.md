@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/get-started/
 title: Get Started \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.669091+00:00
+fetched_at: 2026-12-25T08:45:44.119728+00:00
 ---
 
 # Get Started · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Features[Function calling](https://developers.cloudflare.com/workers-ai/features
 
 # Get Started
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create a Worker project with Workers AI2\. Install additional npm package3\. Add Workers AI Embedded function calling4\. Local development & deploymentAPI reference
 
@@ -70,7 +70,7 @@ index.jsjs
     		const response = await runWithTools(
     			env.AI,
     			// Model with function calling support
-    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			"@cf/ibm-granite/granite-4.0-h-micro",
     			{
     				// Messages
     				messages: [
@@ -122,7 +122,7 @@ index.tsts
     		const response = await runWithTools(
     			env.AI,
     			// Model with function calling support
-    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			"@cf/ibm-granite/granite-4.0-h-micro",
     			{
     				// Messages
     				messages: [

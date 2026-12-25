@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/agent-sdks/langchain/
 title: LangChain \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:36.722159+00:00
+fetched_at: 2026-12-25T08:45:45.708573+00:00
 ---
 
 # LangChain · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:36.722159+00:00
 
 # LangChain
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/agent-sdks/langchain/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Install the packages2\. Set your credentials3\. Create an instance4\. Upload and index a file5\. Query your instance Search directly Use AI Search as an agent tool Build a RAG chainUse inside a Python WorkerNext steps
 
@@ -205,7 +205,7 @@ main.pypython
     llm = ChatCloudflareWorkersAI(
         account_id=ACCOUNT_ID,
         api_token=API_TOKEN,
-        model="@cf/zai-org/glm-5.2",
+        model="@cf/zai-org/glm-4.7-flash",
     )
     
     prompt = ChatPromptTemplate.from_template(

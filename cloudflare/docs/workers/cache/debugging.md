@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/cache/debugging/
 title: Debugging \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T07:53:59.069544+00:00
+fetched_at: 2026-12-25T08:45:52.154543+00:00
 ---
 
 # Debugging · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-18T07:53:59.069544+00:00
 
 # Debugging
 
-Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewInspect Cf-Cache-StatusMy Worker runs on every requestMy Worker runs even after the first requestMy cache hit rate dropped after a deploymentMy cache still serves old content after a deploymentMy cache never updates after content changesTwo callers receive each other's cached responsesCf-Cache-Status: UPDATING appears constantlyCf-Cache-Status: UPDATING never appearsCf-Cache-Status: STALE appears unexpectedlyMy response is larger than the size limitI need more visibility
+OverviewInspect Cf-Cache-StatusMy Worker runs on every requestMy Worker runs even after the first requestMy cache hit rate dropped after a deploymentCf-Cache-Status: BYPASS appears after a deploymentMy cache still serves old content after a deploymentMy cache never updates after content changesTwo callers receive each other's cached responsesCf-Cache-Status: UPDATING appears constantlyCf-Cache-Status: UPDATING never appearsCf-Cache-Status: STALE appears unexpectedlyMy response is larger than the size limitI need more visibility
 
 If caching is not behaving the way you expect, the `Cf-Cache-Status` response header is the first place to look. Every response carries it, and its value tells you exactly what happened for that request.
 
@@ -105,9 +105,17 @@ This is expected with the default configuration. By default, the [Worker version
 
 If you deploy frequently and your responses rarely change between deployments, enable [`cache.cross_version_cache`](https://developers.cloudflare.com/workers/cache/configuration/#cross-version-caching) to share cached responses across versions and avoid resetting the cache on every deploy. The trade-off is that cache-affecting changes no longer apply immediately — see below.
 
+## `Cf-Cache-Status: BYPASS` appears after a deployment
+
+A few `BYPASS` responses right after a deployment are expected, even if the response is cacheable.
+
+A deployment takes a short time to [reach every location](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/#deployment-propagation). On a cache miss, your Worker can run in a different location from the one that received the request, such as the [upper tier](https://developers.cloudflare.com/workers/cache/#tiered-cache). If that location runs a different version of your Worker from the one that the request was for, Cloudflare returns the response but does not store it. This keeps a response from one version out of the cache of another version. It also applies when [`cache.cross_version_cache`](https://developers.cloudflare.com/workers/cache/configuration/#cross-version-caching) is enabled.
+
+You do not need to change anything or purge the cache. After the deployment has reached every location, later requests fill the cache as usual. If you still see `BYPASS` then, refer to My Worker runs on every request.
+
 ## My cache still serves old content after a deployment
 
-By default a deployment takes effect immediately, because the Worker version is part of the cache key and the new version starts from a cold cache. If you are still seeing responses from a previous version, you have [`cache.cross_version_cache`](https://developers.cloudflare.com/workers/cache/configuration/#cross-version-caching) enabled, which shares cached entries across versions. To force a deployment to take effect while keeping `cross_version_cache` on:
+By default, the Worker version is part of the cache key, so the new version starts from a cold cache. Some requests can still run the previous version until the deployment [reaches every location](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/#deployment-propagation). If you still see responses from a previous version after that, you have [`cache.cross_version_cache`](https://developers.cloudflare.com/workers/cache/configuration/#cross-version-caching) enabled, which shares cached entries across versions. To force a deployment to take effect while keeping `cross_version_cache` on:
 
   * **Call[`ctx.cache.purge({ purgeEverything: true })`](https://developers.cloudflare.com/workers/cache/purge/#purge-everything)** after deploying. This is the simplest approach.
   * **Tag each cached response with the producing version** using the [version metadata binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/version-metadata/), then purge that tag on rollback. Refer to [Version-specific purging](https://developers.cloudflare.com/workers/cache/purge/#version-specific-purging).

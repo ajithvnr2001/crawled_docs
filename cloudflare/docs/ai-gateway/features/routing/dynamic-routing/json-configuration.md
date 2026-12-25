@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/json-configuration/
 title: JSON Configuration \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:29.996407+00:00
+fetched_at: 2026-12-25T08:45:47.696989+00:00
 ---
 
 # JSON Configuration · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:29.996407+00:00
 
 # JSON Configuration
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequest metadataSupported elements Start Element Conditional Element (If/Else) Percentage Split Rate/Budget Limit Model End element
 
@@ -199,7 +199,7 @@ Executes inference using a specified model and provider with configurable timeou
     	"type": "model",
     	"properties": {
     		"provider": "openai",
-    		"model": "gpt-4o-mini",
+    		"model": "gpt-6-luna",
     		"timeout": 60000,
     		"retries": 4
     	},

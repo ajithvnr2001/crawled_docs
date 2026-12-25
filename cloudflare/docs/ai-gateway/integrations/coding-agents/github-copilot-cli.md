@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/github-copilot-cli/
 title: GitHub Copilot CLI \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:30.687020+00:00
+fetched_at: 2026-12-25T08:45:47.285909+00:00
 ---
 
 # GitHub Copilot CLI · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Integrations
 
 # GitHub Copilot CLI
 
-Last updated Jul 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/github-copilot-cli/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites
 
@@ -48,12 +48,12 @@ Replace `<ACCOUNT_ID>` with your Cloudflare account ID and `<CF_API_TOKEN>` with
          export COPILOT_PROVIDER_TYPE="openai"
          export COPILOT_PROVIDER_BASE_URL="https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1"
          export COPILOT_PROVIDER_API_KEY="<CF_API_TOKEN>"
-         export COPILOT_MODEL="openai/gpt-4.1"
+         export COPILOT_MODEL="openai/gpt-6.2-sol"
          
          $env:COPILOT_PROVIDER_TYPE = "openai"
          $env:COPILOT_PROVIDER_BASE_URL = "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1"
          $env:COPILOT_PROVIDER_API_KEY = "<CF_API_TOKEN>"
-         $env:COPILOT_MODEL = "openai/gpt-4.1"
+         $env:COPILOT_MODEL = "openai/gpt-6.2-sol"
 
   2. Start GitHub Copilot CLI and send a prompt. Requests now route through AI Gateway.
          
@@ -72,7 +72,7 @@ GitHub Copilot CLI keeps a built-in catalog of known models and their token limi
 
 To confirm traffic reaches AI Gateway, refer to [Verify it works](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/#verify-it-works).
 
-[PreviousClaude Desktop](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/claude-desktop/)[NextOpenAI Codex](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/openai-codex/)
+[PreviousCursor](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/cursor/)[NextOpenAI Codex](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/openai-codex/)
 
 Was this helpful?
 

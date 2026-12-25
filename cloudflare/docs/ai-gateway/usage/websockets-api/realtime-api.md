@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/websockets-api/realtime-api/
 title: Realtime WebSockets API \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:16.978042+00:00
+fetched_at: 2026-12-25T08:45:46.366887+00:00
 ---
 
 # Realtime WebSockets API · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Using AI Gateway
 
 # Realtime WebSockets API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported ProvidersAuthenticationExamples OpenAI OpenAI Responses API Google AI Studio Cartesia ElevenLabs Fal AI Deepgram (Workers AI)
 
@@ -129,7 +129,7 @@ The following example uses Unified Billing:
     	ws.send(
     		JSON.stringify({
     			type: "response.create",
-    			model: "gpt-5",
+    			model: "gpt-6.2-sol",
     			input: [
     				{
     					type: "message",

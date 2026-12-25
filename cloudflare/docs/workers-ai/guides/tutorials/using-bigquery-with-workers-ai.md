@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/
 title: Using BigQuery with Workers AI \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:56.272720+00:00
+fetched_at: 2026-12-25T08:45:43.013015+00:00
 ---
 
 # Using BigQuery with Workers AI · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Guides
 
 # Using BigQuery with Workers AI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up your Cloudflare Worker2\. Import GCP Service key into the Worker as Secrets3\. Install library to handle JWT operations4\. Generate JSON web token5\. Make authenticated requests to Google BigQuery6\. Format results from the query7\. Feed data into Workers AIFinal resultConclusionNext Steps
 
@@ -440,13 +440,13 @@ Now that you have converted the response from the BigQuery API into an array of 
     
     
     const generateTags = (data, env) => {
-    	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
         	prompt: `Create three one-word tags for the following text. return only these three tags separated by a comma. don't return text that is not a category.Lowercase only. ${JSON.stringify(data)}`,
     	});
     }
     
     const generateSentimentScore = (data, env) => {
-    	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
         	prompt: `return a float number between 0 and 1 measuring the sentiment of the following text. 0 being negative and 1 positive. return only the number, no text. ${JSON.stringify(data)}`,
     	});
     }
@@ -472,11 +472,13 @@ Now that you have converted the response from the BigQuery API into an array of 
     },
     
     formattedResults = formattedResults?.map((formattedResult, i) => {
-            	if (sentimentScores[i].response && summaries[i].response) {
+            	const sentiment = sentimentScores[i].choices?.[0]?.message?.content;
+            	const tags = summaries[i].choices?.[0]?.message?.content;
+            	if (sentiment && tags) {
                 	return {
                     	...formattedResult,
-                    	'sentiment': parseFloat(sentimentScores[i].response).toFixed(2),
-                    	'tags': summaries[i].response.split(',').map((result) => result.trim())
+                    	'sentiment': parseFloat(sentiment).toFixed(2),
+                    	'tags': tags.split(',').map((result) => result.trim())
                 	}
             	}
         	}
@@ -499,7 +501,7 @@ cloudflare.config.tsts
       	name: "bigquery-workers-ai",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-24",
       	env: {
       		AI: bindings.ai({ dev: { remote: true } }),
       		BQ_CLIENT_EMAIL: bindings.secret(),
@@ -645,13 +647,13 @@ All the code shown in the different steps is combined into the following code in
     };
     
     const generateTags = (data, env) => {
-    	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
     		prompt: `Create three one-word tags for the following text. return only these three tags separated by a comma. don't return text that is not a category.Lowercase only. ${JSON.stringify(data)}`,
     	});
     };
     
     const generateSentimentScore = (data, env) => {
-    	return env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    	return env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
     		prompt: `return a float number between 0 and 1 measuring the sentiment of the following text. 0 being negative and 1 positive. return only the number, no text. ${JSON.stringify(data)}`,
     	});
     };
@@ -719,11 +721,13 @@ All the code shown in the different steps is combined into the following code in
     
     		// Add AI summaries and sentiment scores to previous results
     		formattedResults = formattedResults?.map((formattedResult, i) => {
-    			if (sentimentScores[i].response && summaries[i].response) {
+    			const sentiment = sentimentScores[i].choices?.[0]?.message?.content;
+    			const tags = summaries[i].choices?.[0]?.message?.content;
+    			if (sentiment && tags) {
     				return {
     					...formattedResult,
-    					sentiment: parseFloat(sentimentScores[i].response).toFixed(2),
-    					tags: summaries[i].response.split(",").map((result) => result.trim()),
+    					sentiment: parseFloat(sentiment).toFixed(2),
+    					tags: tags.split(",").map((result) => result.trim()),
     				};
     			}
     		});

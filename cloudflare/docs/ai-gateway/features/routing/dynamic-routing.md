@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/
 title: Dynamic routes \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:29.894058+00:00
+fetched_at: 2026-12-25T08:45:47.879085+00:00
 ---
 
 # Dynamic routes · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:29.894058+00:00
 
 # Dynamic routes
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntroductionCore ConceptsGetting Started
 
@@ -74,7 +74,7 @@ Ensure your gateway has [authentication](https://developers.cloudflare.com/ai-ga
   3. Configure model nodes. 
      * Example: 
        * Node A: Provider OpenAI, Model `o4-mini-high`
-       * Node B: Provider OpenAI, Model `gpt-4.1`
+       * Node B: Provider OpenAI, Model `gpt-6.2-sol`
   4. Save a version. 
      * Click **Save** to save the state. You can always roll back to earlier versions from **Versions**.
      * Deploy the version to make it live.

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/getting-started/quick-start/
 title: Build your first Durable Agent \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:34.801957+00:00
+fetched_at: 2026-12-25T08:45:50.864003+00:00
 ---
 
 # Build your first Durable Agent · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:34.801957+00:00
 
 # Build your first Durable Agent
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a projectConfigure WranglerRun a harness on a Durable ObjectRun the agent locallyGive the agent a workspaceConnect over WebSocketsDeploy to CloudflareNext steps
 
@@ -67,7 +67,7 @@ npmyarnpnpmbun
          
          bun add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord @cloudflare/computer
 
-The Pi packages are optional peer dependencies of `agents`, at `~1.6.0`. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports one Pi minor version. Install the versions your package manager resolves for `agents`.
+The Pi packages are optional peer dependencies of `agents`, at `~1.11.0`. Install all of them at the same version. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports at most two Pi minor versions. Install the versions your package manager resolves for `agents`.
 
 
 
@@ -82,7 +82,7 @@ Add the `AI` binding and a SQLite-backed Durable Object to your Wrangler configu
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-21",
+    	"compatibility_date": "2026-12-24",
     	"compatibility_flags": ["nodejs_compat"],
     	"ai": {
     		"binding": "AI",
@@ -100,7 +100,7 @@ Add the `AI` binding and a SQLite-backed Durable Object to your Wrangler configu
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-21"
+    compatibility_date = "2026-12-24"
     compatibility_flags = [ "nodejs_compat" ]
     
     [ai]
@@ -152,7 +152,7 @@ src/index.jsjs
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	// The Lifecycle starts the harness inside the Durable Object
@@ -204,7 +204,7 @@ src/index.tsts
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	// The Lifecycle starts the harness inside the Durable Object
@@ -314,7 +314,7 @@ src/index.jsjs
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	// lifecycle and onRequest() are unchanged
@@ -358,7 +358,7 @@ src/index.tsts
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	// lifecycle and onRequest() are unchanged
@@ -491,7 +491,7 @@ src/index.jsjs
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	// Capability: clients send prompts and get replies over WebSockets
@@ -572,7 +572,7 @@ src/index.tsts
     				context,
     			);
     		},
-    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+    		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
     	});
     
     	// Capability: clients send prompts and get replies over WebSockets

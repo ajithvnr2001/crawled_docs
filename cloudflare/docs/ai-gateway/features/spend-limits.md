@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/spend-limits/
 title: Spend limits \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T08:38:17.215812+00:00
+fetched_at: 2026-12-25T08:45:47.612982+00:00
 ---
 
 # Spend limits · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-22T08:38:17.215812+00:00
 
 # Spend limits
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksScoping with dimensions Dimension examplesConfigure spend limits Set spend limits by userBehavior when a limit is reachedMonitoring spendLimitations
 
@@ -65,14 +65,14 @@ If a dimension is not configured on a rule, all values share one budget bucket. 
 
 ### Dimension examples
 
-Given a request with model `openai/gpt-5.5` and an `agent_id` metadata value of `agent_42`:
+Given a request with model `openai/gpt-6.3-astra` and an `agent_id` metadata value of `agent_42`:
 
 Scenario | Dimensions | Budget bucket  
 ---|---|---  
 Global budget for everyone | None | One shared bucket  
 Per-agent budget | `agent_id` metadata: split by value | Separate bucket per agent  
 Per-provider, per-agent | `agent_id` metadata: split by value, `provider`: split by value | Separate bucket per agent+provider combination  
-Specific model only | `model`: filter by value `openai/gpt-5.5` | Only applies to `openai/gpt-5.5` requests  
+Specific model only | `model`: filter by value `openai/gpt-6.3-astra` | Only applies to `openai/gpt-6.3-astra` requests  
 Per-agent, per-model | `agent_id` metadata: split by value, `model`: split by value | Separate bucket per agent+model combination  
   
 ## Configure spend limits
@@ -120,7 +120,7 @@ If you use the [AI binding](https://developers.cloudflare.com/ai-gateway/usage/w
 Choose how AI Gateway handles requests when a spend limit is reached:
 
   * **Block requests** (default) - Requests remain blocked until spending falls within the budget.
-  * **Fall back to a cheaper model** \- Create a [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) with a primary model and a fallback (for example, `anthropic/claude-opus-4.7` with a fallback to `@cf/moonshotai/kimi-k2.6`). Then set a spend limit on the primary model using this feature. When the primary model's budget is exceeded, AI Gateway automatically routes requests to the fallback model instead of blocking them.
+  * **Fall back to a cheaper model** \- Create a [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) with a primary model and a fallback (for example, `anthropic/claude-opus-5.6` with a fallback to `@cf/deepseek-ai/deepseek-v4.1-flash-1214`). Then set a spend limit on the primary model using this feature. When the primary model's budget is exceeded, AI Gateway automatically routes requests to the fallback model instead of blocking them.
 
 
 

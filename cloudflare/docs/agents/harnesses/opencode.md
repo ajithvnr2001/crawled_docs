@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/opencode/
 title: OpenCode \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:39.985669+00:00
+fetched_at: 2026-12-25T08:45:51.026501+00:00
 ---
 
 # OpenCode · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:39.985669+00:00
 
 # OpenCode
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksInstallUse it in a Durable ObjectChoose a modelSend promptsWork with sessionsStream events to clientsAdd pluginsConnect an MCP serverAdd an Agent Skill
 
@@ -89,7 +89,7 @@ Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to you
     	"name": "opencode-agent",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-24",
     	"compatibility_flags": ["nodejs_compat"],
     	"ai": { "binding": "AI", "remote": true },
     	"durable_objects": {
@@ -102,7 +102,7 @@ Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to you
     name = "opencode-agent"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-24"
     compatibility_flags = [ "nodejs_compat" ]
     
     [ai]
@@ -208,7 +208,7 @@ src/index.jsjs
     				plugins: [this.ai.plugin, workerTools],
     			}),
     		defaults: {
-    			model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
+    			model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214", {
     				reasoningEffort: "low",
     			}),
     			agent: "build",
@@ -251,7 +251,7 @@ src/index.tsts
     				plugins: [this.ai.plugin, workerTools],
     			}),
     		defaults: {
-    			model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
+    			model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214", {
     				reasoningEffort: "low",
     			}),
     			agent: "build",
@@ -284,11 +284,11 @@ The `"demo"` object name is for this example. In an application, choose an objec
 `this.ai()` takes the same model ids as the [AI SDK provider](https://developers.cloudflare.com/agents/models/ai-sdk/), and accepts its model options:
     
     
-    this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"); // Workers AI
-    this.ai("anthropic/claude-opus-5.5"); // AI Gateway catalog
+    this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"); // Workers AI
+    this.ai("anthropic/claude-opus-5.6"); // AI Gateway catalog
     this.ai("dynamic/support"); // AI Gateway dynamic route
 
-A catalog id uses the [model catalog](https://developers.cloudflare.com/ai/models/)'s spelling, such as `anthropic/claude-opus-5.5`. A dynamic route belongs to one gateway, so pass that gateway's `id` to `createAI`. An id that is not one of these three forms throws a `TypeError` on the line that names it. Streams from catalog models and dynamic routes [resume after a dropped connection](https://developers.cloudflare.com/agents/models/ai-sdk/#resume-a-dropped-stream).
+A catalog id uses the [model catalog](https://developers.cloudflare.com/ai/models/)'s spelling, such as `anthropic/claude-opus-5.6`. A dynamic route belongs to one gateway, so pass that gateway's `id` to `createAI`. An id that is not one of these three forms throws a `TypeError` on the line that names it. Streams from catalog models and dynamic routes [resume after a dropped connection](https://developers.cloudflare.com/agents/models/ai-sdk/#resume-a-dropped-stream).
 
 Each call returns OpenCode's model reference, `{ providerID, id }`. Pass it to `defaults.model` or `session.setModel()`. To set how OpenCode budgets a model's context, pass `limit: { context, output }`. The default is 128,000 context tokens and 8,192 output tokens.
 
@@ -347,7 +347,7 @@ Session method | Description
 `steer(input, options)` | Submit with `whenBusy: "steer"`.  
 `wait(operationId, signal)` | Wait for an operation. Aborting the signal stops only the wait.  
 `abort(operationId)` | Withdraw a queued operation or interrupt the run it joined. Without an ID, abort all work in the session.  
-`setModel(model)` | Change the model, using a reference such as `this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")`.  
+`setModel(model)` | Change the model, using a reference such as `this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214")`.  
 `setAgent(agent)` | Change the OpenCode agent, such as `"build"` or `"plan"`.  
 `messages()` | Read the active context after the latest compaction.  
 `history()` | Read the full transcript, including compacted messages.  

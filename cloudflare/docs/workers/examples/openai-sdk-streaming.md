@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/examples/openai-sdk-streaming/
 title: Stream OpenAI API Responses \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:24.193805+00:00
+fetched_at: 2026-12-25T08:45:43.400247+00:00
 ---
 
 # Stream OpenAI API Responses · Cloudflare Workers docs
@@ -12,7 +12,7 @@ fetched_at: 2026-10-08T07:17:24.193805+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Examples](https://developers.cloudflare.com/workers/examples/)
-  4. /Openai Sdk Streaming
+  4. /Stream OpenAI API Responses
 
 
 
@@ -20,7 +20,7 @@ fetched_at: 2026-10-08T07:17:24.193805+00:00
 
 Use the OpenAI v4 SDK to stream responses from OpenAI.
 
-Last updated Sep 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/examples/openai-sdk-streaming/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 If you want to get started quickly, click on the button below.
 
@@ -51,7 +51,7 @@ For analytics, caching, rate limiting, and more, you can also send requests like
     		ctx.waitUntil(
     			(async () => {
     				const stream = await openai.chat.completions.create({
-    					model: "gpt-4o-mini",
+    					model: "gpt-6-luna",
     					messages: [{ role: "user", content: "Tell me a story" }],
     					stream: true,
     				});
@@ -88,7 +88,7 @@ For analytics, caching, rate limiting, and more, you can also send requests like
     	});
     
     	const chatStream = await openai.chat.completions.create({
-    		model: "gpt-4o-mini",
+    		model: "gpt-6-luna",
     		messages: [{ role: "user", content: "Tell me a story" }],
     		stream: true,
     	});

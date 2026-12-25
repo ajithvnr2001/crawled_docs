@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/android-studio/
 title: Android Studio \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:19.267503+00:00
+fetched_at: 2026-12-25T08:45:47.318487+00:00
 ---
 
 # Android Studio · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Integrations
 
 # Android Studio
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure the built-in AI assistantConfigure GitHub Copilot Chat
 
@@ -86,7 +86,7 @@ Use a custom endpoint provider in GitHub Copilot Chat. Select **Chat Completions
      * **Provider Name** : `Cloudflare AI Gateway`.
      * **API Key** : your Cloudflare API token.
      * **API Type** : **Chat Completions**.
-  4. Select **Save**. In the **Add Model** dialog, enter a model ID in `provider/model` format. For example, enter `openai/gpt-4.1-mini`.
+  4. Select **Save**. In the **Add Model** dialog, enter a model ID in `provider/model` format. For example, enter `openai/gpt-6-luna`.
 
 Choose a model supported by your Unified Billing credits or stored provider keys.
 
@@ -96,7 +96,7 @@ Choose a model supported by your Unified Billing credits or stored provider keys
 
 Include `/chat/completions`. Unlike the built-in assistant, this field takes the full endpoint URL.
 
-  6. For **Model Friendly Display Name** , enter a name such as `GPT-4.1 mini via AI Gateway`. Set the token limits and capabilities to match your model. For `openai/gpt-4.1-mini`, you can use the following settings:
+  6. For **Model Friendly Display Name** , enter a name such as `GPT-6 Luna via AI Gateway`. Set the token limits and capabilities to match your model. For `openai/gpt-6-luna`, you can use the following settings:
 
      * **Max Input Tokens** : `128000`.
      * **Max Output Tokens** : `16000`.

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/configuration/ai-sdk/
 title: Vercel AI SDK \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:04.327708+00:00
+fetched_at: 2026-12-25T08:45:44.303940+00:00
 ---
 
 # Vercel AI SDK · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-10T16:35:04.327708+00:00
 
 # Vercel AI SDK
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupChoose a modelGenerate textStream textGenerate structured outputUse other model typesUse AI GatewayRelated resources
 
@@ -61,7 +61,7 @@ cloudflare.config.tsts
     	name: "my-worker",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-10",
+    	compatibilityDate: "2026-12-24",
     	env: {
     		AI: bindings.ai({ dev: { remote: true } }),
     	},
@@ -270,7 +270,7 @@ Requests go through [AI Gateway](https://developers.cloudflare.com/ai-gateway/).
     
     const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
-The same provider also calls models from the [AI Gateway catalog](https://developers.cloudflare.com/ai/models/), such as `anthropic/claude-opus-5.5`. Refer to [AI SDK](https://developers.cloudflare.com/agents/models/ai-sdk/) for catalog models, caching, fallback, and the other gateway options.
+The same provider also calls models from the [AI Gateway catalog](https://developers.cloudflare.com/ai/models/), such as `anthropic/claude-opus-5.6`. Refer to [AI SDK](https://developers.cloudflare.com/agents/models/ai-sdk/) for catalog models, caching, fallback, and the other gateway options.
 
 ## Related resources
 
