@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code/
 title: Usa P Video 2 Pro Lipsync con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:29.585552+00:00
+fetched_at: 2026-12-25T14:35:54.595034+00:00
 ---
 
 # Usa P Video 2 Pro Lipsync con Comfy Router - ComfyUI
@@ -187,7 +187,7 @@ object
 
 requerido
 
-Parámetros de P-Video-2-Pro Lipsync. La tarea se factura por segundo del video devuelto, medido a partir del archivo devuelto y redondeado hacia arriba a un segundo entero, con una única tarifa para todas las resoluciones. La salida dura lo mismo que el más corto de `video` y `audio`, hasta 60 segundos. El filtro de seguridad siempre está activado; cualquier valor de `enable_safety_filter` en la solicitud se ignora.
+Parámetros de P-Video-2-Pro Lipsync. La tarea se factura por segundo del video devuelto, medido a partir del archivo devuelto y redondeado hacia arriba a un segundo entero, con una única tarifa para todas las resoluciones. La salida dura lo mismo que el más corto de `video` y `audio`, hasta 60 segundos.
 
 input.audio
 
@@ -196,6 +196,14 @@ string
 requerido
 
 URI de la nueva voz.
+
+input.enable_safety_filter
+
+boolean
+
+predeterminado:"true"
+
+Ejecuta el filtro de seguridad del proveedor en esta solicitud. Está activado salvo que se establezca en false. El proveedor siempre aplica algunas categorías.
 
 input.seed
 
@@ -319,7 +327,7 @@ Descubrimiento de modelos, errores de validación, reintentos y facturación.
 
 Lo que Router no hace hoy y qué usar en su lugar.
 
-Última modificación el 22 de diciembre de 2026
+Última modificación el 25 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

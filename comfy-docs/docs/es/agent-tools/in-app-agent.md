@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/in-app-agent/
 title: Comfy Agent: crea y ejecuta flujos de trabajo de ComfyUI por chat - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:06.831391+00:00
+fetched_at: 2026-12-25T14:35:53.691610+00:00
 ---
 
 # Comfy Agent: crea y ejecuta flujos de trabajo de ComfyUI por chat - ComfyUI
@@ -24,6 +24,7 @@ Volver arriba
   * Crear y editar flujos de trabajo
   * Validar antes de ejecutar
   * Trabajar con contenido multimedia
+  * Buscar en la web
   * Hacer referencia a nodos, flujos de trabajo y recursos
   * Permisos de ejecución
   * Qué puede usar el Agente
@@ -59,6 +60,7 @@ Describe lo que quieres directamente en ComfyUI. El Agente planifica, crea y eje
   * Agregar, conectar, configurar y eliminar nodos.
   * Validar un flujo de trabajo antes de ejecutarlo.
   * Inspeccionar imágenes y leer las propiedades de video o audio.
+  * En Comfy Cloud, buscar en la web datos e imágenes de referencia, e importar una imagen pública para usarla como entrada de un flujo de trabajo.
   * Ejecutar flujos de trabajo y devolver sus salidas.
   * Seguir trabajando en el lienzo mientras el Agente responde: no tienes que esperar a que termine y trabaja a partir de lo que tienes abierto en este momento.
   * Crear una habilidad en lenguaje sencillo, o pedirle al Agente que use una de las habilidades públicas de Comfy en lugar de solo las tuyas. Consulta [Habilidades del Agente](https://docs.comfy.org/es/agent-tools/in-app-agent-skills).
@@ -93,7 +95,7 @@ Los errores del flujo de trabajo tienen sus propios botones **Ask agent** , desc
 
 ## Cuánto cuesta
 
-Comfy Agent cobra del mismo saldo de Comfy Credits que ya usas para las generaciones. Necesitas un saldo positivo en Comfy Credits para seguir usando el Agente, pero no necesariamente necesitas un plan de suscripción. Consulta los [planes de suscripción y recarga](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent) para conocer los detalles de los planes. Comfy Cloud incluye créditos iniciales gratis para que pruebes varias conversaciones con el Agente. ComfyUI local no tiene créditos gratis para el Agente. Aunque ejecutar flujos de trabajo en tu propia computadora es gratis en Comfy Desktop, ciertas funciones como los Nodos asociados y Comfy Agent usan Comfy Credits porque se ejecutan a través de los servicios en línea de Comfy.
+Comfy Agent cobra del mismo saldo de Comfy Credits que ya usas para las generaciones. Necesitas un saldo positivo en Comfy Credits para seguir usando el Agente, pero no necesariamente necesitas un plan de suscripción. Consulta los [planes de suscripción y recarga](https://www.comfy.org/cloud/pricing?utm_source=comfy_docs&utm_medium=product&utm_campaign=agent) para conocer los detalles de los planes. Comfy Cloud incluye créditos iniciales gratis para que pruebes varias conversaciones con el Agente. ComfyUI local no tiene créditos gratis para el Agente. Aunque ejecutar flujos de trabajo en tu propia computadora es gratis en Comfy Desktop, ciertas funciones como los Nodos asociados y Comfy Agent usan Comfy Credits porque se ejecutan a través de los servicios en línea de Comfy.
 
 ### Precio por token
 
@@ -137,7 +139,7 @@ El Agente verifica las conexiones de nodos, los nombres de modelos, los valores 
 
 ## Trabajar con contenido multimedia
 
-El Agente puede inspeccionar el contenido visible y las dimensiones de una imagen fija. Para video, puede leer la duración, las dimensiones, la frecuencia de cuadros y el formato. Para audio, puede leer la duración, el formato y las pistas de audio. Abre el menú **Añadir al prompt** con el botón **+** a la izquierda de la caja de mensaje, arrastra archivos a la conversación o arrastra un recurso desde el panel de recursos. Puedes añadir imágenes, video, audio, modelos 3D y archivos de texto. ![Menú Añadir al prompt de Comfy Agent: 1 Nodos, 2 Flujos de trabajo, 3 Habilidades, 4 Sube imágenes o archivos](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_add_to_prompt_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=4ff28aeabd1250637477ac3d4bc7f853)
+El Agente puede inspeccionar el contenido visible y las dimensiones de una imagen fija. Para video, puede leer la duración, las dimensiones, la frecuencia de cuadros y el formato. Para audio, puede leer la duración, el formato y las pistas de audio. Abre el menú **Añadir al prompt** con el botón **+** a la izquierda de la caja de mensaje, arrastra archivos a la conversación o arrastra un recurso desde el panel de recursos. Puedes añadir imágenes, video, audio, modelos 3D y archivos de texto. ![Menú Añadir al prompt de Comfy Agent: 1 Nodos, 2 Flujos de trabajo, 3 Habilidades, 4 Sube imágenes o archivos](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_add_to_prompt_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=fc5f506305baad7ccf6f59ed9d5fd8b7)
 
   1. **Nodos** : haz clic en nodos del lienzo para añadirlos a este mensaje.
   2. **Flujos de trabajo** : añade otro flujo de trabajo abierto o guardado para que el Agente lo lea.
@@ -155,6 +157,15 @@ Un video y un archivo de audio| “Añade este audio al video.”| Un video con 
   
 La edición de contenido multimedia requiere que las herramientas multimedia estén disponibles en tu instalación. En Cloud, los archivos editados se guardan en tu biblioteca de recursos. El Agente devuelve una vista previa o un enlace al archivo en la conversación.
 
+## Buscar en la web
+
+En Comfy Cloud, el Agent puede buscar en la web cuando tus propios flujos de trabajo, modelos, nodos, plantillas y habilidades no responden la pregunta. Usa esos primero. Para preguntas sobre ComfyUI busca en la documentación de Comfy antes que en el resto de la web.
+
+  * **Datos** : pregunta por un modelo, un producto o algo que quieras en un prompt, por ejemplo “¿Qué admite el nuevo modelo Seedream?”. El Agent te dice qué páginas usó.
+  * **Imágenes de referencia** : pide una imagen de algo concreto, por ejemplo “Usa una foto de un Shiba Inu como referencia”. El Agent muestra algunos resultados, importa una imagen pública a tu biblioteca de recursos en **Imported** y la conecta a la entrada del flujo de trabajo.
+
+Cada mensaje puede hacer hasta 3 búsquedas y 3 importaciones de imágenes. La búsqueda usa SafeSearch estricto. Las imágenes importadas deben ser PNG, JPEG, WebP o GIF (de un GIF se usa el primer fotograma), de hasta 20 MB. La búsqueda web no está disponible en ComfyUI local. Revisa la licencia de cualquier imagen importada antes de publicar trabajos hechos con ella.
+
 ## Hacer referencia a nodos, flujos de trabajo y recursos
 
 Escribe `@` en la caja del mensaje para hacer referencia a algo por su nombre en lugar de describirlo:
@@ -163,7 +174,7 @@ Escribe `@` en la caja del mensaje para hacer referencia a algo por su nombre en
   * **Flujos de trabajo** : elige otro flujo de trabajo abierto o guardado para que el Agente lo lea y pueda compararlo o reutilizarlo. No carga ese flujo de trabajo en tu pestaña actual.
   * **Recursos** : elige un recurso de la bandeja para hacer referencia a él por su nombre. Puedes hacer referencia al mismo recurso tantas veces como quieras.
 
-El menú **@** enumera lo que puedes referenciar por su nombre: ![Menú @ de Comfy Agent: 1 Nodos, 2 Flujos de trabajo](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_at_reference_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=6c1db64520b49fedbeefaa66335c21e6)
+El menú **@** enumera lo que puedes referenciar por su nombre: ![Menú @ de Comfy Agent: 1 Nodos, 2 Flujos de trabajo](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_at_reference_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=5eabf16a7d34a243757b6a8c27a590cd)
 
   1. **Nodos** : los nodos del flujo de trabajo actual, por nombre e ID de nodo. Elige uno para referenciarlo en tu mensaje.
   2. **Flujos de trabajo** : tus otros flujos de trabajo abiertos y guardados, para comparar o reutilizar.
@@ -235,6 +246,8 @@ Comfy Agent está actualmente en beta. Estamos desarrollando nuevas funciones y 
 ## Enviar retroalimentación
 
 Reporta problemas o comparte tus impresiones.
+
+Última modificación el 24 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

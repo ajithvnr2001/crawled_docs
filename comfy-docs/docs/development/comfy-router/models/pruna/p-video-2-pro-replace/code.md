@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-replace/code/
 title: Use P Video 2 Pro Replace with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:28.754004+00:00
+fetched_at: 2026-12-25T14:35:52.331132+00:00
 ---
 
 # Use P Video 2 Pro Replace with Comfy Router - ComfyUI
@@ -134,7 +134,7 @@ object
 
 required
 
-P-Video-2-Pro Replace parameters. The job is billed per second of the returned video, measured from the returned file and rounded down to a whole second, at the rate for `resolution`. The safety filter is always on; an `enable_safety_filter` value in the request is ignored.
+P-Video-2-Pro Replace parameters. The job is billed per second of the returned video, measured from the returned file and rounded down to a whole second, at the rate for `resolution`.
 
 input.enable_copyright_filter
 
@@ -143,6 +143,14 @@ boolean
 default:"false"
 
 Refuse a request that shows or asks for a copyrighted character, a trademark, a logo or a real person’s likeness.
+
+input.enable_safety_filter
+
+boolean
+
+default:"true"
+
+Run the provider’s safety filter on this request. On unless set to false. Some categories are always enforced by the provider.
 
 input.ignore_audio
 
@@ -309,7 +317,7 @@ Model discovery, validation errors, retries, and billing.
 
 What Router does not do today, and what to use instead.
 
-Last modified on December 22, 2026
+Last modified on December 25, 2026
 
 Was this page helpful?
 

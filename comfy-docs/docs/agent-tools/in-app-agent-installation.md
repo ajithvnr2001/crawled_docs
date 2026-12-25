@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/agent-tools/in-app-agent-installation/
 title: Get Started with Comfy Agent - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:12.863045+00:00
+fetched_at: 2026-12-25T14:35:52.715500+00:00
 ---
 
 # Get Started with Comfy Agent - ComfyUI
@@ -56,8 +56,13 @@ You need a Comfy account.
 
   1. [Update Comfy Desktop](https://docs.comfy.org/installation/update_comfyui) to 1.2.4 or later.
   2. Select **Agent** at the top right.
-  3. Read the **Meet Comfy Agent** notice and select **Start**.
+  3. Read the **Meet Comfy Agent** notice and select **Agree and continue with sign in**.
   4. Sign in to your Comfy account.
+
+![Meet Comfy Agent notice: 1 Agree and continue with sign in, 2 Skip for now](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_consent.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=c6688a5d16a7574762ff91b28a800051)
+
+  1. **Agree and continue with sign in** : accept the notice and sign in to your Comfy account.
+  2. **Skip for now** : close the notice without signing in.
 
 The Agent is not yet available on Intel Macs, Windows on ARM, or Windows PCs with Smart App Control turned on. Older ComfyUI versions do not include it. Local Agent requests use your Comfy Credits. See [What it costs](https://docs.comfy.org/agent-tools/in-app-agent#what-it-costs).
 
@@ -85,7 +90,14 @@ Keep the `[go-nonfree]` extra. Without it, the Agent shows **Agent unavailable**
 
 ### Open the Agent
 
-Open a blank workflow, then select **Agent** at the far right of the tab bar, next to your avatar. Read and accept the consent notice if prompted. Use **Choose a workflow** in the Agent panel to select the blank workflow.
+Open a blank workflow, then select **Agent** at the far right of the tab bar, next to your avatar. Read and accept the consent notice if prompted. Use **Choose a workflow** in the Agent panel to select the blank workflow. ![Comfy Agent panel open next to an empty canvas: 1 Agent button, 2 message box, 3 Run permissions, 4 Send](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_panel_open.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=25e8e0f063cf6bf5a12a691f6e41594a)
+
+  1. **Agent** (top right, next to your avatar): opens the Agent panel.
+  2. **Message box** : describe what you want to build or change.
+  3. **Run permissions** : choose whether the Agent asks before running a workflow.
+  4. **Send** : send the request to the Agent.
+
+
 
 ### Build a workflow
 
@@ -97,7 +109,12 @@ The Agent builds the workflow on the canvas, fills in the prompt and model setti
 
 ### Generate the image
 
-Open **Run permissions** next to the message box, choose **Ask** , and select **Save changes** if you changed the setting. Send “Run this workflow.” When the Agent asks for approval, select **Run**. Select **Cancel** instead if you do not want to start that run. When generation finishes, the Agent returns the output in the conversation. The image also appears in the **Save Image** node. Right-click the image there to save it to your computer.
+Open **Run permissions** next to the message box and choose **Ask**. Select **Save changes** if it appears. ![Run permissions menu: 1 Ask before a workflow runs, 2 Auto-run without approval](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_run_permissions.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=45b4cb932b9fbfe3f2e7950a4dfd1aba)
+
+  1. **Ask before a workflow runs** : the Agent asks for approval before each run.
+  2. **Auto-run without approval** : the Agent runs workflows without asking.
+
+Send “Run this workflow.” When the Agent asks for approval, select **Run**. Select **Cancel** instead if you do not want to start that run. When generation finishes, the Agent returns the output in the conversation. The image also appears in the **Save Image** node. Right-click the image there to save it to your computer.
 
 ### Make a change
 
@@ -108,6 +125,12 @@ Send “Change the background to white and keep the model and other settings.”
   * **Comfy Desktop 1.2.5 or later:** Open [**Desktop settings**](https://docs.comfy.org/installation/desktop/usage/settings#preferences), and on the **Preferences** tab under **App behavior** , turn off **Comfy Agent**. The change takes effect the next time you start ComfyUI. Turn it back on the same way.
   * **Git or portable ComfyUI:** Start ComfyUI without `--enable-agent`.
   * **Comfy Cloud:** There is no off switch. The Agent only works when you send it a message.
+
+![Desktop settings on the Preferences tab: 1 Preferences, 2 App behavior, 3 Comfy Agent](https://mintcdn.com/dripart/IWV5s0YqavgW30CO/images/agent_tools/desktop_settings_agent_toggle.png?fit=max&auto=format&n=IWV5s0YqavgW30CO&q=85&s=103d96300309c3625910a58048cd415e)
+
+  1. **Desktop settings** : opens the settings window.
+  2. **Preferences** tab, **App behavior** section: where the Agent switch lives.
+  3. **Comfy Agent** : turn it off here; the change applies the next time ComfyUI starts.
 
 
 
@@ -144,6 +167,8 @@ Change prompts, models, or processing steps.
 Remember instructions for future requests.
 
 See [Data and privacy](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy) to learn where messages, files, and conversations are stored.
+
+Last modified on December 10, 2026
 
 Was this page helpful?
 

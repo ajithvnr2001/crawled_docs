@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/agent-tools/in-app-agent/
 title: Comfy Agent: Build and Run ComfyUI Workflows in Chat - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:08.554693+00:00
+fetched_at: 2026-12-25T14:35:52.671043+00:00
 ---
 
 # Comfy Agent: Build and Run ComfyUI Workflows in Chat - ComfyUI
@@ -24,6 +24,7 @@ Back to top
   * Build and edit workflows
   * Validate before running
   * Work with media
+  * Search the web
   * Reference nodes, workflows, and assets
   * Run permissions
   * What the Agent can use
@@ -59,6 +60,7 @@ Describe what you want right inside ComfyUI. It plans, builds, and runs workflow
   * Add, connect, configure, and remove nodes.
   * Validate a workflow before running it.
   * Inspect images and read video or audio properties.
+  * On Comfy Cloud, search the web for facts and reference images, and import a public image to use as a workflow input.
   * Run workflows and return their outputs.
   * Keep working on the canvas while the Agent responds — you don’t have to wait for it to finish, and it works from what you currently have open.
   * Create a skill in plain language, or ask the Agent to use one of Comfy’s public skills instead of only your own. See [Agent skills](https://docs.comfy.org/agent-tools/in-app-agent-skills).
@@ -93,7 +95,7 @@ Workflow errors have their own **Ask agent** buttons, described in [Right side p
 
 ## What it costs
 
-Comfy Agent charges the same Comfy Credits pool you already use for generations. You need a positive Comfy Credits balance to keep running the Agent, but you don’t necessarily need a subscription plan. See the [subscription and top-up plans](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent) for plan details. Comfy Cloud includes free initial credits so you can try a few Agent chats. Local ComfyUI has no free Agent credits. While running workflows on your own computer is free in Comfy Desktop, certain features like Partner Nodes and Comfy Agent use Comfy Credits since they run through Comfy’s online services.
+Comfy Agent charges the same Comfy Credits pool you already use for generations. You need a positive Comfy Credits balance to keep running the Agent, but you don’t necessarily need a subscription plan. See the [subscription and top-up plans](https://www.comfy.org/cloud/pricing?utm_source=comfy_docs&utm_medium=product&utm_campaign=agent) for plan details. Comfy Cloud includes free initial credits so you can try a few Agent chats. Local ComfyUI has no free Agent credits. While running workflows on your own computer is free in Comfy Desktop, certain features like Partner Nodes and Comfy Agent use Comfy Credits since they run through Comfy’s online services.
 
 ### Pricing per token
 
@@ -137,7 +139,7 @@ The Agent checks node connections, model names, required values, and output node
 
 ## Work with media
 
-The Agent can inspect the visible contents and dimensions of a still image. For video, it can read the duration, dimensions, frame rate, and format. For audio, it can read the duration, format, and audio tracks. Open the **Add to prompt** menu with the **+** button at the left of the message box, drag files into the conversation, or drag an asset in from the asset panel. Images, video, audio, 3D models, and text files can all be added. ![Comfy Agent Add to prompt menu: 1 Nodes, 2 Workflows, 3 Skills, 4 Upload images or files](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_add_to_prompt_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=4ff28aeabd1250637477ac3d4bc7f853)
+The Agent can inspect the visible contents and dimensions of a still image. For video, it can read the duration, dimensions, frame rate, and format. For audio, it can read the duration, format, and audio tracks. Open the **Add to prompt** menu with the **+** button at the left of the message box, drag files into the conversation, or drag an asset in from the asset panel. Images, video, audio, 3D models, and text files can all be added. ![Comfy Agent Add to prompt menu: 1 Nodes, 2 Workflows, 3 Skills, 4 Upload images or files](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_add_to_prompt_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=fc5f506305baad7ccf6f59ed9d5fd8b7)
 
   1. **Nodes** : click nodes on the canvas to add them to this message.
   2. **Workflows** : add another open or saved workflow so the Agent can read it.
@@ -155,6 +157,15 @@ A video and an audio file| “Add this audio to the video.”| A video with the 
   
 Media editing requires the media tools to be available in your installation. In Cloud, edited files are saved to your asset library. The Agent returns a preview or file link in the conversation.
 
+## Search the web
+
+On Comfy Cloud, the Agent can search the web when your own workflows, models, nodes, templates, and skills do not answer the question. It uses those first. For ComfyUI questions it searches the Comfy docs before the wider web.
+
+  * **Facts** : ask about a model, a product, or something you want in a prompt, for example “What does the new Seedream model support?”. The Agent tells you which pages it used.
+  * **Reference images** : ask for a picture of a specific thing, for example “Use a photo of a Shiba Inu as the reference”. The Agent shows a few results, imports one public image into your asset library under **Imported** , and connects it to the workflow input.
+
+Each message can run up to 3 searches and 3 image imports. Search uses strict safe search. Imported images must be PNG, JPEG, WebP, or GIF (a GIF becomes its first frame), up to 20 MB. Web search is not available on local ComfyUI. Check the license of any image you import before you publish work made with it.
+
 ## Reference nodes, workflows, and assets
 
 Type `@` in the message box to reference something by name instead of describing it:
@@ -163,7 +174,7 @@ Type `@` in the message box to reference something by name instead of describing
   * **Workflows** : pick another open or saved workflow to let the Agent read it for comparison or reuse. It does not load that workflow into your current tab.
   * **Assets** : pick an asset from the tray to reference it by name. You can reference the same asset as many times as you like.
 
-The **@** menu lists what you can reference by name: ![Comfy Agent @ menu: 1 Nodes, 2 Workflows](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_at_reference_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=6c1db64520b49fedbeefaa66335c21e6)
+The **@** menu lists what you can reference by name: ![Comfy Agent @ menu: 1 Nodes, 2 Workflows](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_at_reference_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=5eabf16a7d34a243757b6a8c27a590cd)
 
   1. **Nodes** : the nodes in the current workflow, by name and node ID. Choose one to reference it in your message.
   2. **Workflows** : your other open and saved workflows, to compare against or reuse.
@@ -235,6 +246,8 @@ Comfy Agent is currently in beta. We are actively developing new features and fi
 ## Send feedback
 
 Report bugs or share impressions.
+
+Last modified on December 24, 2026
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/submit-a-kling-40-text-to-video-task-in-klings-native-shape/
 title: Submit a Kling 4.0 text-to-video task in Kling's native shape. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:53.451792+00:00
+fetched_at: 2026-12-25T14:35:55.278184+00:00
 ---
 
 # Submit a Kling 4.0 text-to-video task in Kling's native shape. - ComfyUI

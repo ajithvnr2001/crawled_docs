@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/reference/
 title: Comfy Router API reference - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:52.809397+00:00
+fetched_at: 2026-12-25T14:35:54.282225+00:00
 ---
 
 # Comfy Router API reference - ComfyUI
@@ -851,7 +851,7 @@ default
 
 RouterErrorResponse
 
-A Router request-level failure, or the stored terminal failure of a queued request.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Refusal-Subject`
+A Router request-level failure, or the stored terminal failure of a queued request.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Refusal-Subject`, `X-Comfy-Refusal-Category`
 
 ### `PUT /v2/models/{provider}/{model}/requests/{request_id}/cancel`
 
@@ -2535,7 +2535,7 @@ refusal_category
 
 string
 
-Why a content-policy refusal was raised, as a Router-level closed vocabulary: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Present only when `error_type` is `content_policy_violation` and the provider named the reason with a machine-readable code; absent otherwise, including for a generic refusal that names no reason. Never provider text. Named today for BytePlus (`.PrivacyInformation` is `real_person`, `.PolicyViolation` is `copyright`) and Wan (`FaceDetectionSuspect` is `real_person`, `IPInfringementSuspect` is `copyright`) refusals; `sexual`, `violence` and `minor_safety` are reserved for providers whose codes name them. Sent on the synchronous route only, and only where the deployment enables it; a queued request’s result read does not carry it yet. When present, `detail` usually ends with one sentence naming the reason, but a more specific Router sentence can replace it, so read the reason from this field rather than from `detail`. It mirrors the `X-Comfy-Refusal-Category` header.
+Why a content-policy refusal was raised, as a Router-level closed vocabulary: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Present only when `error_type` is `content_policy_violation` and the provider named the reason with a machine-readable code; absent otherwise, including for a generic refusal that names no reason. Never provider text. Named today for BytePlus (`.PrivacyInformation` is `real_person`, `.PolicyViolation` is `copyright`) and Wan (`FaceDetectionSuspect` is `real_person`, `IPInfringementSuspect` is `copyright`) refusals; `sexual`, `violence` and `minor_safety` are reserved for providers whose codes name them. Sent by the synchronous route and by a queued request’s result read, and only where the deployment enables it. When present, `detail` usually ends with one sentence naming the reason, but a more specific Router sentence can replace it, so read the reason from this field rather than from `detail`. It mirrors the `X-Comfy-Refusal-Category` header.
 
 budget
 
@@ -3585,7 +3585,7 @@ required
 
 A human-readable explanation. Do not parse it.
 
-Last modified on December 24, 2026
+Last modified on December 25, 2026
 
 Was this page helpful?
 

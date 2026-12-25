@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/submit-a-kling-40-flash-omni-video-task-in-klings-native-shape/
 title: Submit a Kling 4.0 Flash omni-video task in Kling's native shape. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:56.010422+00:00
+fetched_at: 2026-12-25T14:35:56.476728+00:00
 ---
 
 # Submit a Kling 4.0 Flash omni-video task in Kling's native shape. - ComfyUI

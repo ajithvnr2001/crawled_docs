@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/price-a-model-call-before-running-it-without-running-it/
 title: Price a model call before running it, without running it. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:57.707533+00:00
+fetched_at: 2026-12-25T14:35:57.765694+00:00
 ---
 
 # Price a model call before running it, without running it. - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/models/pruna/p-video-2-pro-reference/code/
 title: P Video 2 Pro Reference mit Comfy Router verwenden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:15.442758+00:00
+fetched_at: 2026-12-25T14:35:53.358071+00:00
 ---
 
 # P Video 2 Pro Reference mit Comfy Router verwenden - ComfyUI
@@ -30,78 +30,17 @@ Pruna
 
 Seite kopierenSeite kopieren
 
-Rufen Sie pruna/p-video-2-pro-reference über Comfy Router auf: Endpoint, Anfrageform und die Antwort, die Router zurückgibt.
+Rufen Sie pruna/p-video-2-pro-reference über Comfy Router auf: Endpunkt, Anfrageform und die Antwort, die Router zurückgibt.
 
 Seite kopierenSeite kopieren
 
-API-Referenz für `pruna/p-video-2-pro-reference`, bereitgestellt von Comfy Router von Pruna. **Eingabe:** Text, Bild, Video, Audio · **Ausgabe:** Video + Audio
+API-Referenz für `pruna/p-video-2-pro-reference`, bereitgestellt über Comfy Router von Pruna. **Eingabe:** Text, Bild, Video, Audio · **Ausgabe:** Video + Audio
+
+Dieses Modell ist nur über die Warteschlange verfügbar. Senden Sie die Anfrage an `POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference/requests` ab und fragen Sie das Ergebnis ab, wie die Snippets unten zeigen. Die synchrone Route (`POST /v2/models/pruna/p-video-2-pro-reference`) antwortet mit `403` / `not_enabled`. [Lieferung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
 
 ## Schnellstart
 
-Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über rohes HTTP. **Modell-ID:** `pruna/p-video-2-pro-reference` **Endpunkt:** `POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference`
-
-  * Auf das Ergebnis warten
-
-  * In die Warteschlange einreihen und später abrufen
-
-
-
-
-Python
-
-TypeScript
-
-cURL
-    
-    
-    from comfy_sdk import Comfy
-    
-    # Liest COMFY_API_KEY aus der Umgebung.
-    # Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
-    with Comfy() as client:
-        result = client.models.run(
-            "pruna/p-video-2-pro-reference",
-            {
-                "input": {
-                    "duration": 5,
-                    "image": ["https://example.com/woman.png"],
-                    "mode": "speed",
-                    "prompt": "The woman from the image walks through the market.",
-                    "resolution": "768p",
-                },
-            },
-        )
-    
-    print(result)
-    
-    
-    
-    import { comfy } from "@comfyorg/sdk";
-    
-    // Liest COMFY_API_KEY aus der Umgebung.
-    // Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
-    const { data } = await comfy.models.run("pruna/p-video-2-pro-reference", {
-      input: {
-        duration: 5,
-        image: ["https://example.com/woman.png"],
-        mode: "speed",
-        prompt: "The woman from the image walks through the market.",
-        resolution: "768p",
-      },
-    });
-    
-    console.log(data);
-    
-    
-    
-    curl https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference \
-      -H "X-API-Key: $COMFY_API_KEY" \
-      -H "Idempotency-Key: $(uuidgen)" \
-      -H "Content-Type: application/json" \
-      -d "{\"input\": {\"duration\":5,\"image\":[\"https://example.com/woman.png\"],\"mode\":\"speed\",\"prompt\":\"The woman from the image walks through the market.\",\"resolution\":\"768p\"}}"
-    
-
-Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference/requests`. Router antwortet mit `201` und einer `request_id`, sobald der Lauf angenommen wurde, und das Ergebnis wird abgerufen, sobald es bereit ist, aus diesem Prozess oder einem anderen. Die [Zustellung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
+Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP. **Modell-ID:** `pruna/p-video-2-pro-reference` **Endpunkt:** `POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference/requests` Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird, sobald es bereit ist, von diesem oder einem anderen Prozess abgeholt.
 
 Python
 
@@ -114,7 +53,7 @@ cURL
     from comfy_sdk import AsyncComfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
+    # Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     async def main():
         async with AsyncComfy() as client:
             handle = await client.models.submit(
@@ -131,12 +70,12 @@ cURL
             )
             print("request_id:", handle.request_id)  # zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-            # Abfragen, bis die Anfrage abgeschlossen ist, und dabei die vom Server genannte Retry-After-Zeit abwarten.
+            # Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
-            # Die eigene Nutzlast des Anbieters, derselbe Wert, den models.run() zurückgibt.
-            # Eine Anfrage, die fehlgeschlagen oder abgebrochen wurde, löst hier den typisierten Router-Fehler aus.
+            # Die eigene Payload des Anbieters, derselbe Wert, den models.run() zurückgibt.
+            # Eine fehlgeschlagene oder abgebrochene Anfrage löst hier den typisierten Router-Fehler aus.
             result = await handle.get()
     
         print(result)
@@ -148,7 +87,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
+    // Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     const handle = await comfy.models.submit("pruna/p-video-2-pro-reference", {
       input: {
         duration: 5,
@@ -160,31 +99,31 @@ cURL
     });
     console.log("requestId:", handle.requestId); // zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-    // Abfragen, bis die Anfrage abgeschlossen ist, und dabei die vom Server genannte Retry-After-Zeit abwarten.
+    // Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
     
-    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine Anfrage, die fehlgeschlagen oder abgebrochen wurde, wird hier abgelehnt.
+    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine fehlgeschlagene oder abgebrochene Anfrage wird hier zurückgewiesen.
     const result = await handle.get();
     
     console.log(result.data);
     
     
     
-    # 1. Absenden. Router antwortet mit 201 und request_id, status_url, response_url und cancel_url.
+    # 1. Absenden. Der Router antwortet mit 201 sowie request_id, status_url, response_url und cancel_url.
     curl https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference/requests \
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
       -d "{\"input\": {\"duration\":5,\"image\":[\"https://example.com/woman.png\"],\"mode\":\"speed\",\"prompt\":\"The woman from the image walks through the market.\",\"resolution\":\"768p\"}}"
     
-    # 2. Abfragen, bis der Status COMPLETED ist, und dabei die in jeder Antwort genannten Retry-After-Sekunden abwarten.
+    # 2. Abfragen, bis der Status COMPLETED lautet; dabei jeweils die in der Antwort angegebenen Retry-After-Sekunden abwarten.
     REQUEST_ID="<request_id from the 201 body>"
     curl -i https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange es noch läuft.
+    # 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange die Ausführung noch läuft.
     curl https://api.comfy.org/v2/models/pruna/p-video-2-pro-reference/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -199,7 +138,7 @@ object
 
 erforderlich
 
-Parameter für P-Video-2-Pro Reference. Die Aufgabe wird pro Sekunde des zurückgegebenen Videos abgerechnet, gemessen an der zurückgegebenen Datei und auf eine ganze Sekunde abgerundet, zum Satz für `resolution` und `mode`. Jede Referenz wird ebenfalls abgerechnet: jedes Bild (`first_frame_image` und `last_frame_image` eingeschlossen) einmal, und jeder Video- und Audioclip pro Sekunde seiner tatsächlichen Länge, höchstens `duration` \+ 0.5 Sekunden pro Clip. Video- und Audio-Referenzen müssen öffentlich lesbare http(s)-URLs sein, da ihre Längen gelesen werden, bevor die Aufgabe gesendet wird. Der Sicherheitsfilter ist immer aktiv; ein Wert für `enable_safety_filter` in der Anfrage wird ignoriert.
+Referenzparameter für P-Video-2-Pro. Die Aufgabe wird pro Sekunde des zurückgegebenen Videos abgerechnet, gemessen an der zurückgegebenen Datei und auf eine ganze Sekunde abgerundet, zum Tarif für `resolution` und `mode`. Jede Referenz wird ebenfalls abgerechnet: jedes Bild (einschließlich `first_frame_image` und `last_frame_image`) einmal und jeder Video- und Audioclip pro Sekunde seiner tatsächlichen Länge, höchstens `duration` \+ 0.5 Sekunden pro Clip. Video- und Audioreferenzen müssen öffentlich lesbare http(s)-URLs sein, da ihre Längen ausgelesen werden, bevor die Aufgabe gesendet wird.
 
 input.aspect_ratio
 
@@ -207,7 +146,7 @@ string
 
 Standard:"\"16:9\""
 
-adaptive, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3 oder 1:1.
+adaptiv, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3 oder 1:1.
 
 input.audio
 
@@ -221,7 +160,15 @@ integer
 
 Standard:"5"
 
-Ausgabelänge in Sekunden.Bereich: `5` bis `15`
+Länge der Ausgabe in Sekunden.Bereich: `5` bis `15`
+
+input.enable_safety_filter
+
+boolean
+
+Standard:"true"
+
+Führt den Sicherheitsfilter des Anbieters für diese Anfrage aus. Aktiv, sofern nicht auf false gesetzt. Einige Kategorien werden vom Anbieter immer durchgesetzt.
 
 input.first_frame_image
 
@@ -233,7 +180,7 @@ input.image
 
 string[]
 
-Referenzbild-URIs. Höchstens 9, erstes und letztes Bild eingeschlossen.
+Referenzbild-URIs. Höchstens 9, erstes und letztes Frame enthalten.
 
 input.keep_audio
 
@@ -241,13 +188,13 @@ boolean
 
 Standard:"false"
 
-Verwendet die eine `audio`-Referenz als Tonspur des Videos. Erfordert genau eine Audio-Referenz, die weiterhin abgerechnet wird.
+Verwenden Sie die eine `audio`-Referenz als Soundtrack des Videos. Benötigt genau eine Audio-Referenz, die weiterhin abgerechnet wird.
 
 input.last_frame_image
 
 string
 
-URI des Endbilds. Wird als Referenzbild abgerechnet.
+URI des Bilds des letzten Frames. Wird als Referenzbild abgerechnet.
 
 input.mode
 
@@ -255,7 +202,7 @@ string
 
 Standard:"\"speed\""
 
-`speed` oder `cost`. Der Modus legt die Sätze fest.
+`speed` oder `cost`. Der Modus legt die Tarife fest.
 
 input.prompt
 
@@ -263,7 +210,7 @@ string
 
 erforderlich
 
-Text-Prompt. Zusätzlich ist mindestens eine Bild- oder Video-Referenz erforderlich.
+Text-Prompt. Mindestens eine Bild- oder Video-Referenz ist ebenfalls erforderlich.
 
 input.prompt_upsampler
 
@@ -279,21 +226,21 @@ string
 
 Standard:"\"768p\""
 
-Ausgabeauflösung: 480p, 768p, 1080p, 2k oder 4k. 1080p, 2k und 4k skalieren das 768p-Video hoch.
+Ausgabeauflösung: 480p, 768p, 1080p, 2k oder 4k. Mit 1080p, 2k und 4k wird das 768p-Video hochskaliert.
 
 input.seed
 
 integer
 
-Seed für eine reproduzierbare Generierung.
+Seed für reproduzierbare Generierung.
 
 input.video
 
 string[]
 
-Referenzvideo-URIs. Höchstens 3, je 2 bis 15 Sekunden, insgesamt 15 Sekunden.
+Referenzvideo-URIs. Höchstens 3, jeweils 2 bis 15 Sekunden, insgesamt 15 Sekunden.
 
-Generiert aus dem Schema, das Router unter `GET /v2/models/pruna/p-video-2-pro-reference/openapi.json` bereitstellt, demselben Dokument, gegen das ein Aufruf validiert wird, bevor die Anfrage den Anbieter erreicht.
+Generiert aus dem Schema, das Router unter `GET /v2/models/pruna/p-video-2-pro-reference/openapi.json` bereitstellt, demselben Dokument, gegen das Router einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
 
 ### Ausgaben
 
@@ -301,67 +248,67 @@ error
 
 string
 
-Fehlermeldung. Vorhanden, wenn der Status failed ist.
+Fehlermeldung. Vorhanden, wenn der Status fehlgeschlagen ist.
 
 generation_url
 
 string
 
-URL des fertigen Videos. Vorhanden, wenn der Status succeeded ist.
+URL des abgeschlossenen Videos. Vorhanden, wenn der Status `succeeded` ist.
 
 message
 
 string
 
-Für Menschen lesbare Fortschrittsmeldung.
+Menschlich lesbare Fortschrittsmeldung.
 
 moderation
 
 object
 
-Urteil der Sicherheitsprüfung von Pruna. Vorhanden bei einem failed-Status, wenn die Inhaltsmoderation die Vorhersage blockiert hat.
+Das Urteil des Safety-Checkers von Pruna. Bei einem Status Fehlgeschlagen vorhanden, wenn die Inhaltsmoderation die Vorhersage blockiert hat.
 
 moderation.blocked
 
 boolean
 
-Ob die Sicherheitsprüfung die Vorhersage blockiert hat.
+Ob der Safety-Checker die Vorhersage blockiert hat.
 
 moderation.can_disable
 
 boolean
 
-Ob der Block von einem Sicherheitsfilter stammt, den die Anfrage deaktivieren könnte.
+Ob die Blockierung von einem Sicherheitsfilter stammt, den die Anfrage deaktivieren könnte.
 
 moderation.categories
 
 string[]
 
-Inhaltsrichtlinien-Kategorien, die den Block ausgelöst haben, zum Beispiel sexual.
+Kategorien der Inhaltsrichtlinie, die die Blockierung ausgelöst haben, zum Beispiel sexual.
 
 moderation.message
 
 string
 
-Für Menschen lesbare Zusammenfassung des Blocks.
+Lesbare Zusammenfassung des Blocks.
 
 moderation.phase
 
 string
 
-Was geprüft wurde: input (die übermittelte Anfrage) oder output (das generierte Video).
+Was geprüft wurde: Eingabe (die übermittelte Anfrage) oder Ausgabe (das generierte Video).
 
 moderation.reason
 
 string
 
-Für Menschen lesbarer Grund für den Block.
+Ein für Menschen lesbarer Grund für die Blockierung.
 
 status
 
 string
 
-Status der Vorhersage: starting, processing, succeeded, failed oder canceled.
+Vorhersagestatus: wird gestartet, wird verarbeitet, erfolgreich, fehlgeschlagen oder gekündigt.
 
 ## Beispiele
 
@@ -392,7 +339,7 @@ Status der Vorhersage: starting, processing, succeeded, failed oder canceled.
 
 ## Bevor Sie live gehen
 
-Die SDKs erstellen einen `Idempotency-Key` und verwenden ihn bei automatischen Wiederholungsversuchen erneut. Bei manuellen Wiederholungsversuchen sollten Sie den ursprünglichen Schlüssel wiederverwenden. Router kann die Verbindung bis zu 10 Minuten lang offen halten. Wenn eine Anfrage fehlschlägt, sendet Router einen Response-Header `X-Comfy-Error-Type`, der den Grund erklärt. Ein `422` bedeutet, dass Router die Eingabe abgelehnt hat, bevor der Anbieter aufgerufen wurde, und ein `413` bedeutet, dass der Request-Body größer war, als Router akzeptiert. Laden Sie generierte Assets zeitnah herunter, da [Ergebnis-URLs ablaufen können](https://docs.comfy.org/de/development/comfy-router/reference#result-assets). Jede oben in einer Feldbeschreibung genannte Größenbeschränkung ist die eigene Obergrenze des Anbieters für dieses Feld, zitiert aus der Spezifikation des Anbieters. Router wendet eine separate Obergrenze auf den gesamten Request-Body an, gegen die auch base64-kodierte Medien zählen: siehe [Größe des Request-Bodys](https://docs.comfy.org/de/development/comfy-router/limitations#request-bodies-are-capped). Diese Seite dokumentiert ein Partner-Modell, das über Comfy Router aufgerufen wird. Dasselbe Paket `comfy-sdk` / `@comfyorg/sdk` enthält außerdem einen zweiten Client, mit dem Sie einen kompletten ComfyUI-Workflow-Graph auf Comfy Cloud ausführen: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, mit `client.workflows`, `client.assets` und `client.jobs`. Siehe [Comfy SDKs](https://docs.comfy.org/de/development/api-development/sdks).
+Die SDKs erstellen einen `Idempotency-Key` und verwenden ihn bei automatischen Wiederholungsversuchen erneut. Bei manuellen Wiederholungsversuchen sollten Sie den ursprünglichen Schlüssel wiederverwenden. Router kann die Verbindung bis zu 10 Minuten lang offen halten. Wenn eine Anfrage fehlschlägt, sendet Router einen Response-Header `X-Comfy-Error-Type`, der den Grund erklärt. Ein `422` bedeutet, dass Router die Eingabe abgelehnt hat, bevor der Anbieter aufgerufen wurde, und ein `413` bedeutet, dass der Request-Body größer war, als Router akzeptiert. Laden Sie generierte Assets zeitnah herunter, da [Ergebnis-URLs ablaufen können](https://docs.comfy.org/de/development/comfy-router/reference#result-assets). Jede oben in einer Feldbeschreibung genannte Größenbeschränkung ist die eigene Obergrenze des Anbieters für dieses Feld, zitiert aus der Spezifikation des Anbieters. Router wendet eine separate Obergrenze auf den gesamten Request-Body an, gegen die auch base64-kodierte Medien zählen: siehe [Größe des Request-Bodys](https://docs.comfy.org/de/development/comfy-router/limitations#request-bodies-are-capped). Diese Seite dokumentiert ein Partner-Modell, das über Comfy Router aufgerufen wird. Dasselbe Paket `comfy-sdk` / `@comfyorg/sdk` enthält außerdem einen zweiten Client, mit dem Sie einen kompletten ComfyUI-Workflow-Graph auf Comfy Cloud ausführen: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, mit `client.workflows`, `client.assets` und `client.jobs`. Siehe [Comfy SDKs](https://docs.comfy.org/de/development/api-development/sdks). Den Preis dieses Modells und den Vergleich mit anderen Modellen finden Sie unter [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -406,10 +353,12 @@ Modell-Erkennung, Validierungsfehler, Wiederholungsversuche und Abrechnung.
 
 Was Router heute nicht leistet und was Sie stattdessen verwenden sollten.
 
+Zuletzt geändert am 25. Dezember 2026
+
 War diese Seite hilfreich?
 
 JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/development/comfy-router/models/pruna/p-video-2-pro-reference/code.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/development/comfy-router/models/pruna/p-video-2-pro-reference/code)
 
-[P Video 2 Pro Avatar](https://docs.comfy.org/de/development/comfy-router/models/pruna/p-video-2-pro-avatar/code)[P Video 2](https://docs.comfy.org/de/development/comfy-router/models/pruna/p-video-2/code)
+[P Video 2 Pro Lipsync](https://docs.comfy.org/de/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code)[P Video 2 Pro Replace](https://docs.comfy.org/de/development/comfy-router/models/pruna/p-video-2-pro-replace/code)

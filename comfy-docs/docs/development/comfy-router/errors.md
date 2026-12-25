@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/errors/
 title: Comfy Router errors and retries - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:06.164969+00:00
+fetched_at: 2026-12-25T14:35:53.838773+00:00
 ---
 
 # Comfy Router errors and retries - ComfyUI
@@ -197,7 +197,7 @@ A new `Idempotency-Key` starts a new generation, which is billed if it completes
 
 Retry with a new `Idempotency-Key`.
 
-When the provider names what it refused, the `X-Comfy-Refusal-Subject` header and the body’s `refusal_subject` field say which side and medium, such as `input_text` or `output_video`. Where it is enabled, when the provider names why it refused, the `X-Comfy-Refusal-Category` header and the body’s `refusal_category` field say so, as one of `real_person`, `copyright`, `sexual`, `violence` or `minor_safety`, and `detail` usually ends with a sentence naming the reason (read the reason from the field, not from `detail`). Both are absent on a refusal that names no reason, and on a queued request’s result. A content policy refusal comes from a call that reached the provider, so Router records it against your `Idempotency-Key`. A retry with the same key returns the same refusal. Send changed input with a new key. Whether a refusal is charged depends on the model. Check the model’s `billing.charges_on_policy_rejection` before you call it, as [billing](https://docs.comfy.org/development/comfy-router/billing#check-whether-a-policy-refusal-is-charged) explains. Per-model prices are on [router.comfy.org/pricing](https://router.comfy.org/pricing/).
+When the provider names what it refused, the `X-Comfy-Refusal-Subject` header and the body’s `refusal_subject` field say which side and medium, such as `input_text` or `output_video`. Where it is enabled, when the provider names why it refused, the `X-Comfy-Refusal-Category` header and the body’s `refusal_category` field say so, as one of `real_person`, `copyright`, `sexual`, `violence` or `minor_safety`, and `detail` usually ends with a sentence naming the reason (read the reason from the field, not from `detail`). Both are absent on a refusal that names no reason. A queued request’s result read carries them too. A content policy refusal comes from a call that reached the provider, so Router records it against your `Idempotency-Key`. A retry with the same key returns the same refusal. Send changed input with a new key. Whether a refusal is charged depends on the model. Check the model’s `billing.charges_on_policy_rejection` before you call it, as [billing](https://docs.comfy.org/development/comfy-router/billing#check-whether-a-policy-refusal-is-charged) explains. Per-model prices are on [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Fix validation errors
 
@@ -315,7 +315,7 @@ To go further, see how Router bills failed calls, delivers long jobs, and names 
 
 
 
-Last modified on December 22, 2026
+Last modified on December 25, 2026
 
 Was this page helpful?
 

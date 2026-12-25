@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/router/comfy-router/read-one-partner-models-input-and-output-schemas-as-an-openapi-document/
 title: Read one partner model's input and output schemas as an OpenAPI document. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:55.691177+00:00
+fetched_at: 2026-12-25T14:35:55.974956+00:00
 ---
 
 # Read one partner model's input and output schemas as an OpenAPI document. - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/submit-a-partner-model-run-to-the-queue-and-return-immediately/
 title: Submit a partner model run to the queue and return immediately. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:02.425197+00:00
+fetched_at: 2026-12-25T14:36:00.247565+00:00
 ---
 
 # Submit a partner model run to the queue and return immediately. - ComfyUI

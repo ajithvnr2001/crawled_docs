@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request/
 title: Read the queue state of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:00.940886+00:00
+fetched_at: 2026-12-25T14:35:59.776073+00:00
 ---
 
 # Read the queue state of one submitted request. - ComfyUI

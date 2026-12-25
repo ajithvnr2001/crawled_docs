@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/in-app-agent-installation/
 title: Empezar con Comfy Agent - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:12.930406+00:00
+fetched_at: 2026-12-25T14:35:54.328142+00:00
 ---
 
 # Empezar con Comfy Agent - ComfyUI
@@ -56,8 +56,13 @@ Necesitas una cuenta de Comfy.
 
   1. [Actualiza Comfy Desktop](https://docs.comfy.org/es/installation/update_comfyui) a 1.2.4 o posterior.
   2. Selecciona **Agente** en la esquina superior derecha.
-  3. Lee el aviso **Conoce a Comfy Agent** y selecciona **Comenzar**.
+  3. Lee el aviso **Meet Comfy Agent** y selecciona **Agree and continue with sign in**.
   4. Inicia sesión en tu cuenta de Comfy.
+
+![Aviso Meet Comfy Agent: 1 Agree and continue with sign in, 2 Skip for now](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_consent.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=c6688a5d16a7574762ff91b28a800051)
+
+  1. **Agree and continue with sign in** : acepta el aviso e inicia sesión en tu cuenta de Comfy.
+  2. **Skip for now** : cierra el aviso sin iniciar sesión.
 
 El Agente aún no está disponible en Macs con Intel, en Windows on ARM ni en PCs con Windows que tengan Smart App Control activado. Las versiones anteriores de ComfyUI no lo incluyen. Las solicitudes del Agente local consumen tus créditos de Comfy. Consulta [Cuánto cuesta](https://docs.comfy.org/es/agent-tools/in-app-agent#cu%C3%A1nto-cuesta).
 
@@ -85,7 +90,14 @@ Mantén el extra `[go-nonfree]`. Sin él, el Agente muestra **Agent no disponibl
 
 ### Abrir el Agente
 
-Abre un flujo de trabajo en blanco y luego selecciona **Agent** en el extremo derecho de la barra de pestañas, junto a tu avatar. Lee y acepta el aviso de consentimiento si se te solicita. Usa **Elige un flujo de trabajo** en el panel del Agente para seleccionar el flujo de trabajo en blanco.
+Abre un flujo de trabajo en blanco y luego selecciona **Agent** en el extremo derecho de la barra de pestañas, junto a tu avatar. Lee y acepta el aviso de consentimiento si se te solicita. Usa **Elige un flujo de trabajo** en el panel del Agente para seleccionar el flujo de trabajo en blanco. ![Panel del Agente junto a un lienzo vacío: 1 botón Agent, 2 caja de mensaje, 3 Permisos de ejecución, 4 Enviar](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_panel_open.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=25e8e0f063cf6bf5a12a691f6e41594a)
+
+  1. **Agent** (arriba a la derecha, junto a tu avatar): abre el panel del Agente.
+  2. **Caja de mensaje** : describe el flujo de trabajo que quieres crear o cambiar.
+  3. **Permisos de ejecución** : decide si el Agente pide aprobación antes de ejecutar.
+  4. **Enviar** : envía la solicitud al Agente.
+
+
 
 ### Crear un flujo de trabajo
 
@@ -97,7 +109,12 @@ El Agente construye el flujo de trabajo en el lienzo, completa el prompt y la co
 
 ### Generar la imagen
 
-Abre **Permisos de ejecución** junto a la caja de mensaje, elige **Preguntar** y selecciona **Guardar cambios** si cambiaste la configuración. Envía “Ejecuta este flujo de trabajo.” Cuando el Agente solicite aprobación, selecciona **Run**. Selecciona **Cancelar** en su lugar si no quieres iniciar esa ejecución. Cuando termine la generación, el Agente devuelve el resultado en la conversación. La imagen también aparece en el nodo **Save Image**. Haz clic derecho sobre la imagen allí para guardarla en tu computadora.
+Abre **Permisos de ejecución** junto a la caja de mensaje y elige **Preguntar**. Selecciona **Guardar cambios** si aparece. ![Menú de permisos de ejecución: 1 Ask before a workflow runs, 2 Auto-run without approval](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_run_permissions.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=45b4cb932b9fbfe3f2e7950a4dfd1aba)
+
+  1. **Ask before a workflow runs** : el Agente pide aprobación antes de cada ejecución.
+  2. **Auto-run without approval** : ejecuta los flujos de trabajo sin preguntar.
+
+Envía “Ejecuta este flujo de trabajo.” Cuando el Agente solicite aprobación, selecciona **Run**. Selecciona **Cancelar** en su lugar si no quieres iniciar esa ejecución. Cuando termine la generación, el Agente devuelve el resultado en la conversación. La imagen también aparece en el nodo **Save Image**. Haz clic derecho sobre la imagen allí para guardarla en tu computadora.
 
 ### Hacer un cambio
 
@@ -108,6 +125,12 @@ Envía “Cambia el fondo a blanco y conserva el modelo y las demás configuraci
   * **Comfy Desktop 1.2.5 o posterior:** abre [**Desktop settings**](https://docs.comfy.org/es/installation/desktop/usage/settings#preferences) y, en la pestaña **Preferences** , en **App behavior** , desactiva **Comfy Agent**. El cambio se aplica la próxima vez que inicies ComfyUI. Puedes volver a activarlo de la misma forma.
   * **ComfyUI con Git o portable:** inicia ComfyUI sin `--enable-agent`.
   * **Comfy Cloud:** no hay un interruptor para desactivarlo. El agente solo actúa cuando le envías un mensaje.
+
+![Desktop settings en la pestaña Preferences: 1 Preferences, 2 App behavior, 3 Comfy Agent](https://mintcdn.com/dripart/IWV5s0YqavgW30CO/images/agent_tools/desktop_settings_agent_toggle.png?fit=max&auto=format&n=IWV5s0YqavgW30CO&q=85&s=103d96300309c3625910a58048cd415e)
+
+  1. **Desktop settings** : abre la ventana de ajustes.
+  2. Pestaña **Preferences** , sección **App behavior** : aquí está el interruptor del agente.
+  3. **Comfy Agent** : desactívalo aquí; el cambio se aplica la próxima vez que inicies ComfyUI.
 
 
 
@@ -144,6 +167,8 @@ Cambia los prompts, los modelos o los pasos de procesamiento.
 Recuerda instrucciones para futuras solicitudes.
 
 Consulta [Datos y privacidad](https://docs.comfy.org/es/agent-tools/in-app-agent-data-privacy) para obtener información sobre dónde se almacenan los mensajes, los archivos y las conversaciones.
+
+Última modificación el 10 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

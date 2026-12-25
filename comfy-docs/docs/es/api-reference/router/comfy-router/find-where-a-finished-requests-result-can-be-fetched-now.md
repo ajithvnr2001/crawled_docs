@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/find-where-a-finished-requests-result-can-be-fetched-now/
 title: Find where a finished request's result can be fetched now. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:58.463932+00:00
+fetched_at: 2026-12-25T14:35:58.549842+00:00
 ---
 
 # Find where a finished request's result can be fetched now. - ComfyUI
