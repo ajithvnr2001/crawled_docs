@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:28.729466+00:00
+fetched_at: 2026-12-25T14:58:20.760629+00:00
 ---
 
 # Types - Fish Audio
@@ -25,6 +25,7 @@ Back to top
   * Agent Objects
     * publication_state
     * restrict_origins
+    * overrides_allowed
     * avatar
     * template
   * AgentDisclosureConfig Objects
@@ -42,6 +43,7 @@ Back to top
     * voice_id
     * engine
     * live3_prompt
+    * live3_fallback
     * effect
     * background_sound
   * AgentAsrConfig Objects
@@ -181,6 +183,10 @@ Back to top
   * SessionCampaign Objects
     * attempt
     * callback
+  * AgentSessionInitWebhookIgnored Objects
+    * path
+    * reason
+    * message
   * AgentSessionSilenceWindow Objects
     * started_at
     * ended_at
@@ -218,6 +224,7 @@ Back to top
   * AgentSessionLlmFallback Objects
   * AgentSessionEngineRef Objects
   * AgentSessionEngineFallback Objects
+  * AgentSessionEngineRefusal Objects
   * AgentSessionLatencySummary Objects
     * eou_ms
     * llm_ms
@@ -239,7 +246,10 @@ Back to top
     * silence_saved_amount
     * deleted_at
     * campaign
+    * overrides
+    * init_webhook_ignored
     * silence_windows
+    * engine_refusal
     * turns
   * AgentSessionDeleteOutcome Objects
     * outcome
@@ -283,6 +293,7 @@ Back to top
     * voice_id
     * engine
     * live3_prompt
+    * live3_fallback
     * effect
     * background_sound
   * AgentAsrPatch Objects
@@ -580,21 +591,58 @@ Back to top
     * reason
     * timezone
   * Campaign Objects
+    * outcomes_judging
     * pause_reason
     * stop_reason
     * next_call
   * CampaignCall Objects
     * voicemail_message_left
+  * CampaignContactOutcome Objects
+    * id
+    * name
+  * CampaignContactAnalysis Objects
   * CampaignContact Objects
     * resolved_timezone
     * next_attempt_at
+    * outcome
+    * fields
   * CampaignContactSummary Objects
     * resolved_timezone
     * next_attempt_at
+    * outcome
+    * fields
   * CampaignContactRejection Objects
     * index
     * contact_id
     * variables
+  * CampaignOutcomesOutdated Objects
+    * calls
+    * rate_usd
+    * amount_usd
+  * CampaignCallResultCount Objects
+    * result
+  * CampaignAttemptCount Objects
+    * attempt
+    * conversations
+  * CampaignHourCount Objects
+    * hour
+    * conversations
+  * CampaignFunnelCounts Objects
+    * steps
+  * CampaignOutcomeCounts Objects
+    * other
+    * do_not_call
+    * outdated
+  * CampaignNotAnsweredCount Objects
+    * called
+  * CampaignReport Objects
+    * called
+    * answered
+    * call_results
+    * calls_by_attempt
+    * calls_by_hour
+    * analysis_fields
+    * not_answered
   * DoNotCallAddResult Objects
     * added
     * already_listed
@@ -728,6 +776,7 @@ Back to top
     * voice_id
     * engine
     * live3_prompt
+    * live3_fallback
     * effect
     * background_sound
   * AgentBackchannelPatchParam Objects
@@ -841,28 +890,18 @@ Back to top
     * color_2
   * AgentSessionContextParam Objects
     * current_time
-  * AgentSessionAsrOverridesParam Objects
-    * model
-  * AgentLLMCustomParam Objects
-    * api_key
-    * headers
-    * response_timeout_ms
-  * AgentLLMFallbackModelPayloadParam Objects
-    * custom
-    * ttft_timeout_ms
-    * total_timeout_ms
-    * parallel
-  * AgentLLMFallbackPayloadParam Objects
-    * models
-    * primary
-  * AgentSessionLlmOverridesParam Objects
-    * fallback
+  * AgentSessionToolsOverridesParam Objects
   * AgentSessionOverridesParam Objects
+    * prompt
+    * first_message
+    * first_message_prompt
     * first_message_start
     * first_message_max_wait_ms
     * first_message_interruptible
     * system_prompt
     * voice_id
+    * language
+    * conversation
   * AgentTestJudgeParam Objects
     * model
     * reasoning_level
@@ -887,6 +926,15 @@ Back to top
     * metadata
     * timezone
     * start_at
+  * CampaignOutcomeInputParam Objects
+    * id
+    * name
+    * prompt
+  * CampaignFunnelInputParam Objects
+    * steps
+  * CampaignOutcomesInputParam Objects
+    * funnels
+    * others
   * CampaignRetryParam Objects
     * after_seconds
   * ToolHeaderInputParam Objects
@@ -896,6 +944,11 @@ Back to top
     * messaging_enabled
     * audio_reply_enabled
     * typing_indicator_enabled
+    * AgentSessionAsrOverridesParam
+    * AgentLLMCustomParam
+    * AgentLLMFallbackModelPayloadParam
+    * AgentLLMFallbackPayloadParam
+    * AgentSessionLlmOverridesParam
   * fishaudio.types.agents
   * fishaudio.types.duplex
   * DuplexAudioConfig Objects
@@ -1067,6 +1120,10 @@ Template revision the agent was created from.
 
 Whether public access is limited to `allowed_origins`. When false, any origin can start a public session.
 
+#### overrides_allowed
+
+What a visitor without an API key may override when the agent is public: `voice_id` lets it pick the voice (`overrides.voice.voice_id`), `language` the language (`overrides.voice.speaking_language`). Sessions created with an API key are not limited by this list. `first_message`, `system_prompt`, `asr.model` and `llm.fallback` are deprecated: still accepted and returned, they no longer do anything.
+
 #### avatar
 
 Custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Null when using the built-in default avatar.
@@ -1144,6 +1201,10 @@ Speech engine. live3 (the default for new agents) puts the Fish full-duplex spee
 #### live3_prompt
 
 live3 only. The situation the speech model speaks in: P2 (phone support), DT (drive-thru) or AIR (airline). Empty: the default. Ignored on fish_tts.
+
+#### live3_fallback
+
+live3 only. What happens to a session live3 cannot speak. fish_tts (default): the session runs on Fish TTS in the agent’s voice, and the session lists why in engine_fallbacks. none: no Fish TTS. What can be known before the call is refused with 422: publishing, making an older version live, or creating a session (web or outbound call, the console test call too), when the language is not one live3 speaks (en, ja, zh, ko, es, fr, de, pt), when one of the speech model’s own voices meets a language other than English, or when the agent’s voice is not a Voice Library voice or clone the team can use. A session’s overrides are checked the same way, once laid over the config. Draft saves are not checked. An inbound call’s conversation-init webhook voice override that live3 cannot run is left out, and the call runs on the agent’s own voice and language. A session live3 still cannot run (an inbound call, or a voice the engine refuses when the call starts) ends with conversation_status error and end_reason internal_error, and the session’s engine_refusal says why. Ignored on fish_tts.
 
 #### effect
 
@@ -1821,6 +1882,26 @@ Which call to this contact this is, from 1.
 
 A call to this contact before this one asked to be called back.
 
+## AgentSessionInitWebhookIgnored Objects
+    
+    
+    class AgentSessionInitWebhookIgnored(APIModel)
+    
+
+Something the inbound call’s conversation-init webhook answered that the session left out. The call connected without it.
+
+#### path
+
+Where it was in the answer: `overrides.<section>` for an override (a section is left out whole), `dynamic_variables.<name>` for a variable, else the field’s name.
+
+#### reason
+
+invalid: the wrong shape, or refused as a session creation would refuse it. not_supported: a section a session cannot override. conflict: a deprecated field sent beside the section it belongs to. too_large: over its size limit.
+
+#### message
+
+Why, for people to read. Not a stable value.
+
 ## AgentSessionSilenceWindow Objects
     
     
@@ -2045,6 +2126,20 @@ One time the session did not speak with the speech engine or the voice its agent
 
 
 
+## AgentSessionEngineRefusal Objects
+    
+    
+    class AgentSessionEngineRefusal(APIModel)
+    
+
+Why the session ended without running: the agent’s `voice.engine` is live3 with `voice.live3_fallback` set to none, and live3 could not run the session. No text-to-speech model spoke in its place, so the session ended with conversation_status error and end_reason internal_error. `from` is what the session was set up to speak with. The fields read as an `engine_fallbacks` item’s.
+
+  * unsupported_language: live3 does not speak the session’s language, or the session is in another language than English and uses one of live3’s own voices. `detail` is the session’s language.
+  * invalid_config: live3 refused the agent’s voice. `detail` names the cause (for example no_clip, silent, too_short or not_found) and `message` is what the engine said.
+  * engine_unavailable: live3 does not offer the agent’s own voices to its workspace.
+
+
+
 ## AgentSessionLatencySummary Objects
     
     
@@ -2139,9 +2234,21 @@ When your team deleted the session, as an RFC 3339 timestamp in UTC. Null on a s
 
 The outbound campaign that placed this call and the contact it called. Null on every other session.
 
+#### overrides
+
+The overrides the session ran with, in the shape of `PATCH /v1/agent/agents/{agent_id}/config`: only what was overridden. Deprecated flat fields come back at their new paths. Credentials (`api_key`, `auth_password`, the custom LLM’s `headers`) are never returned. `{}` when nothing was overridden, null once the session’s content is deleted under its data retention.
+
+#### init_webhook_ignored
+
+What the agent’s conversation-init webhook answered that this inbound call left out, in order. Null when no webhook was asked, and once the session’s content is deleted under its data retention.
+
 #### silence_windows
 
 The stretches of the session that were billed at the silence rate, oldest first, never overlapping. Each lies inside the seconds billed at the agent rate. Their time adds up to silence_duration_seconds in whole seconds, except for a silence whose position was not recorded, which has no window. Empty when silence_duration_seconds is null.
+
+#### engine_refusal
+
+Why the session ended without running. Set only when the agent’s `voice.engine` is live3, its `voice.live3_fallback` is none and live3 could not run the session, which then ended with conversation_status error and end_reason internal_error. Null for every other session. Same fields as an `engine_fallbacks` item without `to`, since nothing spoke instead.
 
 #### turns
 
@@ -2307,7 +2414,7 @@ With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip
 
 #### system_prompt
 
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
+Limited to 64000 tokens (o200k_base), fewer on a model that lists a smaller `max_system_prompt_tokens` (`GET /v1/agent/llm-models`), 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
 
 #### first_message_start
 
@@ -2350,6 +2457,10 @@ Speech engine. live3 (the default for new agents) puts the Fish full-duplex spee
 #### live3_prompt
 
 live3 only. The situation the speech model speaks in: P2 (phone support), DT (drive-thru) or AIR (airline). Empty: the default. Ignored on fish_tts.
+
+#### live3_fallback
+
+live3 only. What happens to a session live3 cannot speak. fish_tts (default): the session runs on Fish TTS in the agent’s voice, and the session lists why in engine_fallbacks. none: no Fish TTS. What can be known before the call is refused with 422: publishing, making an older version live, or creating a session (web or outbound call, the console test call too), when the language is not one live3 speaks (en, ja, zh, ko, es, fr, de, pt), when one of the speech model’s own voices meets a language other than English, or when the agent’s voice is not a Voice Library voice or clone the team can use. A session’s overrides are checked the same way, once laid over the config. Draft saves are not checked. An inbound call’s conversation-init webhook voice override that live3 cannot run is left out, and the call runs on the agent’s own voice and language. A session live3 still cannot run (an inbound call, or a voice the engine refuses when the call starts) ends with conversation_status error and end_reason internal_error, and the session’s engine_refusal says why. Ignored on fish_tts.
 
 #### effect
 
@@ -2663,7 +2774,7 @@ Secret rotation. When `secret` replaces the stored secret, the replaced one keep
 
 #### timeout_seconds
 
-How long the platform waits for the endpoint before connecting the call without variables.
+How long the platform waits for the endpoint before connecting the call without its answer.
 
 ## PostCallWebhookPayload Objects
     
@@ -2687,7 +2798,7 @@ Secret rotation. When `secret` replaces the stored secret, the replaced one keep
 
 #### conversation_init
 
-Pre-call webhook for inbound phone calls: called while the call is being set up; the response’s dynamic_variables render into the published prompt before the agent speaks. An explicit null removes it. Takes effect after the next publish.
+Pre-call webhook for inbound phone calls: called while the call is being set up. The response’s `dynamic_variables` render into the published prompt before the agent speaks. It can also carry `overrides`, `end_user_id`, `metadata` and `llm_extra_body`, same names and shapes as on `POST /v1/agent/sessions`, as an API key with every scope would send them. A field the call cannot use is left out and the call still connects. An override is left out a section at a time (`voice`, `prompt`, …). On a live3 agent with `voice.live3_fallback` `none`, that includes a `voice` override live3 cannot run: the call runs on the agent’s own language and voice. The session detail’s `init_webhook_ignored` lists what was left out and why. An explicit null removes the webhook. Takes effect after the next publish.
 
 #### post_call
 
@@ -3579,19 +3690,19 @@ UTC with a `Z` suffix. The sessions API writes the same instant with an offset.
 
 #### id
 
-Use `session_id`.
+Deprecated: use `session_id`.
 
 #### branch_id
 
-Internal identifier.
+Deprecated: an internal identifier, safe to ignore.
 
 #### conversation_started_at
 
-Use `started_at`.
+Deprecated: use `started_at`.
 
 #### conversation_ended_at
 
-Use `ended_at`.
+Deprecated: use `ended_at`.
 
 ## WebhookAnalysis Objects
     
@@ -3743,6 +3854,10 @@ The IANA time zone(s) that govern the next call’s calling hours.
     class Campaign(APIModel)
     
 
+#### outcomes_judging
+
+Calls answered earlier are being sorted: the ones never sorted, after `outcomes` changed, or the ones agents.campaigns.rejudge_outcomes sorts again. The report moves until it is false.
+
 #### pause_reason
 
 Paused only: `manual`, or the reason a dial was refused with, as on the phone calls API.
@@ -3767,6 +3882,28 @@ One call to a contact. The values are the session’s.
 
 True when a voicemail answered and the agent said its voicemail message to it. False on a voicemail it hung up on and on every other answered call. Null on a call that was not answered or has not been read yet.
 
+## CampaignContactOutcome Objects
+    
+    
+    class CampaignContactOutcome(APIModel)
+    
+
+#### id
+
+The id of one of the campaign’s outcomes, `other` (the call fits none of them) or `do_not_call` (the person asked not to be called again).
+
+#### name
+
+Null for `other` and `do_not_call`.
+
+## CampaignContactAnalysis Objects
+    
+    
+    class CampaignContactAnalysis(APIModel)
+    
+
+The post-call analysis of the contact’s last call a person answered.
+
 ## CampaignContact Objects
     
     
@@ -3781,6 +3918,14 @@ The IANA time zone(s) this contact’s calling hours are read on.
 
 Pending only: the earliest instant of the next call, moved into the calling hours.
 
+#### outcome
+
+What the contact’s last call a person answered was sorted into. Null when nobody answered yet, the campaign has no outcomes and the person did not ask to be left alone, the call is not sorted yet, or its content is past its retention.
+
+#### fields
+
+The campaign’s `contact_fields` on that same call, by name.
+
 ## CampaignContactSummary Objects
     
     
@@ -3794,6 +3939,14 @@ The IANA time zone(s) this contact’s calling hours are read on.
 #### next_attempt_at
 
 Pending only: the earliest instant of the next call, moved into the calling hours.
+
+#### outcome
+
+What the contact’s last call a person answered was sorted into. Null when nobody answered yet, the campaign has no outcomes and the person did not ask to be left alone, the call is not sorted yet, or its content is past its retention.
+
+#### fields
+
+The campaign’s `contact_fields` on that same call, by name.
 
 ## CampaignContactRejection Objects
     
@@ -3812,6 +3965,140 @@ The row’s position in `contacts`, from 0.
 #### variables
 
 `missing_dynamic_variables`: the names.
+
+## CampaignOutcomesOutdated Objects
+    
+    
+    class CampaignOutcomesOutdated(APIModel)
+    
+
+Calls sorted under other outcomes than the campaign holds now. In a report: the ones that can be sorted again, and what that would cost. From agents.campaigns.rejudge_outcomes: the ones it sorts again, and what it charged.
+
+#### calls
+
+The number of these calls, at most one for each contact. 0 when there is none, once you had them sorted again, and once the outcomes are put back as they were when the calls were sorted.
+
+#### rate_usd
+
+USD for one call sorted again.
+
+#### amount_usd
+
+In a report, `calls` times `rate_usd`. From agents.campaigns.rejudge_outcomes, what was charged.
+
+## CampaignCallResultCount Objects
+    
+    
+    class CampaignCallResultCount(APIModel)
+    
+
+#### result
+
+`conversation`: a person answered. `voicemail_message`: a voicemail answered and the agent left its message. `voicemail`: a voicemail answered and the agent hung up. `no_conversation`: answered with nothing to read. `in_progress`: no result yet.
+
+## CampaignAttemptCount Objects
+    
+    
+    class CampaignAttemptCount(APIModel)
+    
+
+#### attempt
+
+Which call to its contact, from 1.
+
+#### conversations
+
+The calls a person answered.
+
+## CampaignHourCount Objects
+    
+    
+    class CampaignHourCount(APIModel)
+    
+
+#### hour
+
+The hour the calls started in, on each contact’s own clock.
+
+#### conversations
+
+The calls a person answered.
+
+## CampaignFunnelCounts Objects
+    
+    
+    class CampaignFunnelCounts(APIModel)
+    
+
+#### steps
+
+Each with the contacts at that step or a later one.
+
+## CampaignOutcomeCounts Objects
+    
+    
+    class CampaignOutcomeCounts(APIModel)
+    
+
+The contacts a person answered, by what their last such call was sorted into. Each is in one place.
+
+#### other
+
+Answered contacts in none of the campaign’s outcomes, the ones not sorted yet among them.
+
+#### do_not_call
+
+Answered contacts who asked not to be called again.
+
+#### outdated
+
+The calls sorted under other outcomes than the campaign holds now. agents.campaigns.rejudge_outcomes sorts them again.
+
+## CampaignNotAnsweredCount Objects
+    
+    
+    class CampaignNotAnsweredCount(APIModel)
+    
+
+#### called
+
+Whether a call was placed to them.
+
+## CampaignReport Objects
+    
+    
+    class CampaignReport(APIModel)
+    
+
+What a campaign’s calls reached and what came of its contacts. A removed contact leaves the contact counts. One removed after the content of its call was gone stays in them: what it was counted as cannot be taken out any more. The calls of a removed contact stay in the call counts.
+
+#### called
+
+Contacts called at least once.
+
+#### answered
+
+Contacts a person answered at least once, whatever their status now: one waiting for a callback and one who asked not to be called again are among them.
+
+#### call_results
+
+The calls by what they reached. A result no call has is left out.
+
+#### calls_by_attempt
+
+The calls by which call to their contact they were. Calls with no result yet are left out.
+
+#### calls_by_hour
+
+The calls by the hour they started in. Calls with no result yet, and hours with no call, are left out.
+
+#### analysis_fields
+
+The data fields of the agent’s published post-call analysis: what the campaign’s `contact_fields` can name.
+
+#### not_answered
+
+The contacts no person has answered, by whether a call was placed to them and by their status. With `answered` they are every contact of the campaign.
 
 ## DoNotCallAddResult Objects
     
@@ -4061,7 +4348,7 @@ The same on every endpoint and every retry of this event. Use it to drop duplica
 
 #### answered_by
 
-Answering-machine detection has been removed. `unknown` once the call is answered, null before.
+Nobody has spoken yet, so `unknown` on an answered call. Null when the call was not answered. `call.analyzed` carries the final value.
 
 ## WhatsAppSettings Objects
     
@@ -4353,7 +4640,7 @@ With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip
 
 #### system_prompt
 
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
+Limited to 64000 tokens (o200k_base), fewer on a model that lists a smaller `max_system_prompt_tokens` (`GET /v1/agent/llm-models`), 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
 
 #### first_message_start
 
@@ -4396,6 +4683,10 @@ Speech engine. live3 (the default for new agents) puts the Fish full-duplex spee
 #### live3_prompt
 
 live3 only. The situation the speech model speaks in: P2 (phone support), DT (drive-thru) or AIR (airline). Empty: the default. Ignored on fish_tts.
+
+#### live3_fallback
+
+live3 only. What happens to a session live3 cannot speak. fish_tts (default): the session runs on Fish TTS in the agent’s voice, and the session lists why in engine_fallbacks. none: no Fish TTS. What can be known before the call is refused with 422: publishing, making an older version live, or creating a session (web or outbound call, the console test call too), when the language is not one live3 speaks (en, ja, zh, ko, es, fr, de, pt), when one of the speech model’s own voices meets a language other than English, or when the agent’s voice is not a Voice Library voice or clone the team can use. A session’s overrides are checked the same way, once laid over the config. Draft saves are not checked. An inbound call’s conversation-init webhook voice override that live3 cannot run is left out, and the call runs on the agent’s own voice and language. A session live3 still cannot run (an inbound call, or a voice the engine refuses when the call starts) ends with conversation_status error and end_reason internal_error, and the session’s engine_refusal says why. Ignored on fish_tts.
 
 #### effect
 
@@ -4699,7 +4990,7 @@ Secret rotation. When `secret` replaces the stored secret, the replaced one keep
 
 #### timeout_seconds
 
-How long the platform waits for the endpoint before connecting the call without variables.
+How long the platform waits for the endpoint before connecting the call without its answer.
 
 ## PostCallWebhookParam Objects
     
@@ -4723,7 +5014,7 @@ Secret rotation. When `secret` replaces the stored secret, the replaced one keep
 
 #### conversation_init
 
-Pre-call webhook for inbound phone calls: called while the call is being set up; the response’s dynamic_variables render into the published prompt before the agent speaks. An explicit null removes it. Takes effect after the next publish.
+Pre-call webhook for inbound phone calls: called while the call is being set up. The response’s `dynamic_variables` render into the published prompt before the agent speaks. It can also carry `overrides`, `end_user_id`, `metadata` and `llm_extra_body`, same names and shapes as on `POST /v1/agent/sessions`, as an API key with every scope would send them. A field the call cannot use is left out and the call still connects. An override is left out a section at a time (`voice`, `prompt`, …). On a live3 agent with `voice.live3_fallback` `none`, that includes a `voice` override live3 cannot run: the call runs on the agent’s own language and voice. The session detail’s `init_webhook_ignored` lists what was left out and why. An explicit null removes the webhook. Takes effect after the next publish.
 
 #### post_call
 
@@ -4919,89 +5210,13 @@ Per-session overrides of the agent’s context switches (the config’s `context
 
 Whether the agent knows the current date and time in this session. Omit it to follow the agent’s `context.current_time`. `false` withholds both from this session, `true` injects them even when the agent has them off.
 
-## AgentSessionAsrOverridesParam Objects
+## AgentSessionToolsOverridesParam Objects
     
     
-    class AgentSessionAsrOverridesParam(TypedDict)
+    class AgentSessionToolsOverridesParam(TypedDict)
     
 
-Per-session subset of the agent config’s asr section, same field names.
-
-#### model
-
-Speech recognition model for this session, same values as the agent’s `asr.model`.
-
-## AgentLLMCustomParam Objects
-    
-    
-    class AgentLLMCustomParam(TypedDict)
-    
-
-Write model: full base_url policy + caps; stored values come only from here.
-
-#### api_key
-
-Sent to your endpoint as the Authorization bearer token; write-only, reads return null. Required when introducing `custom`; omit to keep the stored key when updating.
-
-#### headers
-
-Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
-
-#### response_timeout_ms
-
-Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
-
-## AgentLLMFallbackModelPayloadParam Objects
-    
-    
-    class AgentLLMFallbackModelPayloadParam(TypedDict)
-    
-
-One fallback, write model: `model` or `custom`, under the same rules as llm.model / llm.custom.
-
-#### custom
-
-A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` to keep the stored key of the fallback with the same `base_url` and `model`.
-
-#### ttft_timeout_ms
-
-Milliseconds the model gets to start its reply (first text or tool call). Past it, the reply moves to the next fallback model. Not set: defaults to 5000 ms (5 seconds).
-
-#### total_timeout_ms
-
-Milliseconds the model gets to finish its reply. Past it, a reply nothing of which was spoken yet moves to the next fallback model; one already being spoken fails like any failed reply. At least `ttft_timeout_ms` when both are set. Not set: no limit.
-
-#### parallel
-
-First entry only: request this model together with the agent’s own model. Both requests bill their tokens.
-
-## AgentLLMFallbackPayloadParam Objects
-    
-    
-    class AgentLLMFallbackPayloadParam(TypedDict)
-    
-
-Replaces the whole fallback: `mode` and `models` travel together.
-
-#### models
-
-Fallback models in order, 1 to 3. Only with mode `manual`.
-
-#### primary
-
-The agent’s own model’s timeouts. Only with mode `manual`.
-
-## AgentSessionLlmOverridesParam Objects
-    
-    
-    class AgentSessionLlmOverridesParam(TypedDict)
-    
-
-Per-session subset of the agent config’s llm section, same field names.
-
-#### fallback
-
-Replaces the agent’s `llm.fallback` for this session, same shape and rules. Each `custom` entry needs its `api_key`.
+The tools section of a session’s overrides: the built-in tools only.
 
 ## AgentSessionOverridesParam Objects
     
@@ -5009,27 +5224,47 @@ Replaces the agent’s `llm.fallback` for this session, same shape and rules. Ea
     class AgentSessionOverridesParam(TypedDict)
     
 
-Agent settings to change for this session only. The agent’s `overrides_allowed` must cover each override; if one is not covered, session creation fails with 400. Without an API key, only `language` and `voice_id` can be overridden.
+The agent config this session runs instead of the published one, with the shape and rules of `PATCH /v1/agent/agents/{agent_id}/config`: each section sent is laid over the published config, a field left out keeps the agent’s value. The flat fields from before (`system_prompt`, `first_message*`, `voice_id`, `language`) are deprecated aliases of their `prompt` and `voice` paths. A section and an alias of it in one request is a 422.
+
+#### prompt
+
+Replaces prompt fields for this session. Sending only `first_message` speaks it as a fixed opener and only `first_message_prompt` generates the opener, unless `first_message_mode` says otherwise. Both without a mode is a 422.
+
+#### first_message
+
+Deprecated: use `prompt.first_message`.
+
+#### first_message_prompt
+
+Deprecated: use `prompt.first_message_prompt`.
 
 #### first_message_start
 
-When the opener plays in this session instead of the agent’s `prompt.first_message_start`: `agent_first` or `wait_for_caller`. Rides the same `first_message` override switch. `wait_for_caller` is rejected with 422 when the agent’s opener is off and the session brings no `first_message` or `first_message_prompt`.
+Deprecated: use `prompt.first_message_start`.
 
 #### first_message_max_wait_ms
 
-Milliseconds (1000-5000) a `wait_for_caller` session waits before it speaks anyway, instead of the agent’s `prompt.first_message_max_wait_ms`.
+Deprecated: use `prompt.first_message_max_wait_ms`.
 
 #### first_message_interruptible
 
-Whether the caller can cut the opener off in this session, instead of the agent’s `prompt.first_message_interruptible`. `false` protects it: it always plays to the end and what the caller says meanwhile is dropped. Omit it or send `null` to keep the agent’s value.
+Deprecated: use `prompt.first_message_interruptible`.
 
 #### system_prompt
 
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime` (the agent’s), same budget as the configured prompt it replaces.
+Deprecated: use `prompt.system_prompt`.
 
 #### voice_id
 
-The voice this session speaks instead of the agent’s: a Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, …). A name on a session that runs on Fish TTS speaks the Voice Library counterpart of that voice. An id the agent’s workspace cannot use (not in the Voice Library, private to another workspace, taken down, or not a trained text-to-speech voice) is rejected with 422 `voice_unavailable`.
+Deprecated: use `voice.voice_id`.
+
+#### language
+
+Deprecated: use `voice.speaking_language`.
+
+#### conversation
+
+`keypad_menu` applies to inbound calls, `outbound` to outbound calls and `transfer_destinations` to phone calls.
 
 ## AgentTestJudgeParam Objects
     
@@ -5175,6 +5410,50 @@ The contact’s time zone, an IANA name.
 
 The contact’s earliest call, with an offset or Z.
 
+## CampaignOutcomeInputParam Objects
+    
+    
+    class CampaignOutcomeInputParam(TypedDict)
+    
+
+#### id
+
+Given by the server. Sent back, it keeps the outcome and the contacts counted under it. An outcome sent without an id of this campaign is a new one.
+
+#### name
+
+Up to 40 characters, different for each outcome of the campaign.
+
+#### prompt
+
+When a call counts for this outcome, in your own words, in up to 500 characters. Empty: the outcome is read from its name.
+
+## CampaignFunnelInputParam Objects
+    
+    
+    class CampaignFunnelInputParam(TypedDict)
+    
+
+#### steps
+
+One to three steps a contact goes through, first step first. A contact at a later step counts for the earlier ones too.
+
+## CampaignOutcomesInputParam Objects
+    
+    
+    class CampaignOutcomesInputParam(TypedDict)
+    
+
+What a call of the campaign can end with. Each call a person answered is sorted into one of them, or into none. It changes nothing about the calls, and may change in every status.
+
+#### funnels
+
+Up to three, the most important first: a call that fits steps of two funnels counts for the one listed first.
+
+#### others
+
+Up to ten outcomes that are no step of a funnel.
+
 ## CampaignRetryParam Objects
     
     
@@ -5220,6 +5499,26 @@ Reply with voice notes (`true`) or text (`false`).
 #### typing_indicator_enabled
 
 Show or hide the typing indicator.
+
+#### AgentSessionAsrOverridesParam
+
+Deprecated: use `AgentAsrPatchParam`.
+
+#### AgentLLMCustomParam
+
+Deprecated: use `AgentLLMCustomConfigParam`.
+
+#### AgentLLMFallbackModelPayloadParam
+
+Deprecated: use `AgentLLMFallbackModelParam`.
+
+#### AgentLLMFallbackPayloadParam
+
+Deprecated: use `AgentLLMFallbackParam`.
+
+#### AgentSessionLlmOverridesParam
+
+Deprecated: use `AgentLLMPatchParam`.
 
 # fishaudio.types.agents
 

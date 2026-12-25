@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/voice-language/
 title: Agent Voice & Language - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:49.857690+00:00
+fetched_at: 2026-12-25T14:58:14.797824+00:00
 ---
 
 # Agent Voice & Language - Fish Audio
@@ -117,7 +117,7 @@ The agent’s voice is a **voice model id** (`voice_id`): the same ids used as `
 
 ## Speaking language
 
-**Speaking language** sets the language for the agent’s conversations (`voice.speaking_language` on the wire). Every session converses in this language. Any of the 52 languages below can be chosen.
+**Speaking language** sets the language for the agent’s conversations (`voice.speaking_language` on the wire). Every session opens in this language. Any of the 52 languages below can be chosen. To have the agent speak more than one language, see [Multilingual agents](https://docs.fish.audio/agents/build/multilingual).
 
 All 52 supported languages and their codes
 
@@ -205,13 +205,13 @@ API (curl)
       }'
     
 
-To switch back, pick Drama 3 or S2.1 Pro in the selector, or set `voice.engine` to `fish_tts`. The `live3_*` settings are ignored while Live 3 is off.
+To switch back, pick Drama 3, S3 Pro, or S2.1 Pro in the selector, or set `voice.engine` to `fish_tts`. The `live3_*` settings are ignored while Live 3 is off.
 
-Live 3 speaks English, Japanese, Chinese, Korean, Spanish, French, German, and Portuguese. Outside English, it speaks in a Voice Library voice or one of your clones, so give the agent a voice in its language. Sessions in any other speaking language, including a per-session [language override](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides), speak through the agent’s text-to-speech model instead. The agent answers in its speaking language even when the caller switches language.
+Live 3 speaks English, Japanese, Chinese, Korean, Spanish, French, German, and Portuguese. Outside English, it speaks in a Voice Library voice or one of your clones, so give the agent a voice in its language. Sessions in any other speaking language, including a per-session [language override](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides), speak through the agent’s text-to-speech model instead. The agent answers in its speaking language even when the caller switches language, unless you give it [additional languages](https://docs.fish.audio/agents/build/multilingual#additional-languages).
 
 #### Live 3 voices
 
-An agent on Live 3 speaks either one of the voices that come with Live 3, or a voice from the Voice Library. Both are set in `voice.voice_id`. The voices that come with Live 3 exist only there and are not in the Voice Library. Set one by its name: `clara` (default), `nora`, `harper`, `patricia`, `owen`, `marco`, `milo`, or `jonah`. They speak English only. For another speaking language, use a Voice Library voice or one of your clones. For a Voice Library voice or one of your clones, set `voice.voice_id` to its id. Live 3 recreates the voice from a sample, so it sounds close to, but not exactly like, the same voice on Drama 3 or S2.1 Pro. If Live 3 can’t use the voice, the session speaks through the agent’s text-to-speech model.
+An agent on Live 3 speaks either one of the voices that come with Live 3, or a voice from the Voice Library. Both are set in `voice.voice_id`. The voices that come with Live 3 exist only there and are not in the Voice Library. Set one by its name: `clara` (default), `nora`, `harper`, `patricia`, `owen`, `marco`, `milo`, or `jonah`. They speak English only. For another speaking language, use a Voice Library voice or one of your clones. For a Voice Library voice or one of your clones, set `voice.voice_id` to its id. Live 3 recreates the voice from a sample, so it sounds close to, but not exactly like, the same voice on Drama 3, S3 Pro, or S2.1 Pro. If Live 3 can’t use the voice, the session speaks through the agent’s text-to-speech model.
 
 #### Situation prompt
 
@@ -226,7 +226,7 @@ empty (default)| Phone support, same as `P2`
   
 #### What else changes
 
-  * The speech recognition model, speaking speed, expressive mode, and pronunciation dictionaries apply only to Drama 3 and S2.1 Pro. Live 3 does its own listening and sets its own pacing and delivery.
+  * The speech recognition model, speaking speed, expressive mode, and pronunciation dictionaries apply only to Drama 3, S3 Pro, and S2.1 Pro. Live 3 does its own listening and sets its own pacing and delivery.
   * If Live 3 can’t start a session, or drops during one, the agent keeps talking through its text-to-speech model.
   * In a [warm transfer](https://docs.fish.audio/agents/telephony/transfers), the briefing to your team member is spoken by the text-to-speech model.
 
@@ -279,7 +279,7 @@ Which languages a caller can switch between depends on the speech recognition mo
 
 ## Strict language
 
-**Strict language** keeps the agent from understanding any language other than its speaking language. When speech recognition detects that the caller spoke another language, the agent receives `[unintelligible speech]` instead of the transcript and answers as if it did not catch what was said. It applies whether multilingual recognition is on or off. It is off by default. Turn it on via the API (`asr.strict_language`, default `false`):
+**Strict language** keeps the agent from understanding any language other than its speaking language and its [additional languages](https://docs.fish.audio/agents/build/multilingual#additional-languages). When speech recognition detects that the caller spoke another language, the agent receives `[unintelligible speech]` instead of the transcript and answers as if it did not catch what was said. It applies whether multilingual recognition is on or off. It is off by default. Turn it on via the API (`asr.strict_language`, default `false`):
 
 API (curl)
     
@@ -366,4 +366,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/voice-language.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/voice-language)
 
-[Create from Template](https://docs.fish.audio/agents/build/create-from-template)[Background Sound & Voice Effect](https://docs.fish.audio/agents/build/background-sound-voice-effect)
+[Create from Template](https://docs.fish.audio/agents/build/create-from-template)[Multilingual](https://docs.fish.audio/agents/build/multilingual)

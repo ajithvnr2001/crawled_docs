@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:26.521475+00:00
+fetched_at: 2026-12-25T14:58:17.420242+00:00
 ---
 
 # Client - Fish Audio
@@ -314,7 +314,7 @@ The default model, s3-pro, is billed. With no API credit, set Model: fishaudio.M
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.17.0" // x-release-please-version
+        Version = "1.18.0" // x-release-please-version
     )
     
 

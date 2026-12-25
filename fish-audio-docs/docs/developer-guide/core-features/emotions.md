@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/emotions/
 title: Emotion Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:42.671825+00:00
+fetched_at: 2026-12-25T14:58:14.206360+00:00
 ---
 
 # Emotion Control - Fish Audio
@@ -13,40 +13,21 @@ fetched_at: 2026-12-23T15:01:42.671825+00:00
 
 Back to top
 
-  * Overview
-  * How It Works
-  * Complete Emotion Reference
-    * Basic Emotions (24 expressions)
-    * Advanced Emotions (25 expressions)
-  * Sound & Delivery Markers
-    * Tone Markers (6 expressions)
-    * Audio Effects (11 expressions)
-    * Special Effects
-  * Usage Guidelines
-    * Placement Rules
-  * Advanced Techniques
-    * Combining Effects
-    * Emotion Transitions
-    * Background Effects
-    * Intensity Modifiers
-  * Language Support
-  * Best Practices
-    * Do’s
-    * Don’ts
-  * Common Use Cases
-    * Customer Service
-    * Storytelling
-    * Educational Content
-    * Marketing & Sales
-  * Troubleshooting
-    * Emotion Not Working?
-    * Unnatural Sound?
-    * Performance Notes
-  * Quick Reference Tables
-    * Emotion Intensity Scale
-    * Common Combinations
+  * Send a cue
+  * Place a cue
+  * Choose cues
+    * Set the intensity
+    * Combine cues
+    * Write a passage
+  * Check the result
+  * Cue list
+    * Basic emotions (24)
+    * Advanced emotions (25)
+    * Tones (6)
+    * Human sounds (11)
+    * Atmosphere and pauses (5)
   * S1 (legacy) syntax
-  * See Also
+  * See also
 
 
 
@@ -60,33 +41,186 @@ Add natural emotions and expressions to your AI-generated speech
 
 Copy pageCopy page
 
+Write a cue in `[square brackets]` where the delivery should change. The model reads it as a direction and doesn’t speak it. Use one of the 64+ cues in the cue list, or your own words, such as `[whispering nervously]`. Each line was sent on its own to `s3-pro` with the Voice Library voice Hannah.
+
+S3 Pro, Drama 3 and the S2 models read `[bracket]` cues. S3 Pro and Drama 3 also accept paired scoped tags that change only the words they wrap, such as `<whisper>Go on without me.</whisper>`: see [S3 Pro control](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#control). Tags in `(parentheses)` are the old S1 syntax: change each `(happy)` to `[happy]`. The old tags are listed under S1 (legacy) syntax.
+
+## Send a cue
+
+The cue is part of the text. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
+
+Python
+
+JavaScript
+
+API (curl)
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    audio = client.tts.convert(
+        text="[excited] Your order shipped today!",
+        reference_id="933563129e564b19a115bedd57b7406a",  # a Voice Library voice
+        model="s3-pro",
+    )
+    
+    with open("cue.mp3", "wb") as f:
+        f.write(audio)
+    
+    
+    
+    // Save as cue.mjs: top-level await needs an ES module
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "fs/promises";
+    
+    const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
+    
+    const audio = await client.textToSpeech.convert(
+      {
+        text: "[excited] Your order shipped today!",
+        reference_id: "933563129e564b19a115bedd57b7406a", // a Voice Library voice
+      },
+      "s3-pro"
+    );
+    
+    await writeFile("cue.mp3", Buffer.from(await new Response(audio).arrayBuffer()));
+    
+    
+    
+    curl --fail --request POST https://api.fish.audio/v1/tts \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "model: s3-pro" \
+      --data '{
+        "text": "[excited] Your order shipped today!",
+        "reference_id": "933563129e564b19a115bedd57b7406a"
+      }' \
+      --output cue.mp3
+    
+
 ## Try it live in the API playground
 
-Drop text with the markers below into the `text` field and send a real request to hear the emotion.
+Put text with cues in the `text` field and send a real request to hear them.
 
-## Overview
+## Place a cue
 
-Fish Audio models support 64+ emotional expressions and voice styles that can be controlled through text markers in your input. Add natural pauses, laughter, and other human-like elements to make speech more engaging and realistic.
-
-This page shows S2 usage with `[bracket]` cues. If you use the deprecated S1 model, wrap markers in parentheses instead; see S1 (legacy) syntax below for the full list, or [S2 natural language control](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#natural-language-control).
-
-S3 Pro and Drama 3 accept the same `[bracket]` cues, plus paired scoped tags that change only the words they wrap, such as `<whisper>Go on without me.</whisper>`. See [S3 Pro control](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#control).
-
-## How It Works
-
-Add emotional or stylistic cues in square brackets within your text:
+Cue| Where it goes  
+---|---  
+An emotion for a whole sentence| Usually works best at the start of that sentence  
+A tone, a sound or an effect| Anywhere in the text, where it should be heard  
+`[emphasis]`| Right before the word or phrase you want to stress  
+      
     
-    
-    [happy] What a beautiful day!
-    [sad] I'm sorry to hear that.
-    [excited] This is amazing news!
+    [happy] What a wonderful day!
+    What a [warm and happy] wonderful day!
+    This is [emphasis] really important.
+    No one answered. [sighing] Phew.
+    Everyone was having fun [background laughter]
     
 
-Each line above, sent on its own to `s3-pro` with the Voice Library voice Hannah: S2 and S3 Pro interpret these markers and adjust the voice accordingly.
+After a sound, add text that goes with it, such as “Ha ha” after `[laughing]`. For laughter you can also write “Ha,ha,ha” with no cue.
 
-## Complete Emotion Reference
+## Choose cues
 
-### Basic Emotions (24 expressions)
+  * **Match the words.** A cue works with the sentence, so don’t ask for `[excited]` on bad news.
+  * **Use one main emotion per sentence** , and leave plain sentences without a cue.
+  * **Keep your own descriptions short** , so that the text stays readable.
+  * **Space out emotional changes** to keep the speech realistic.
+
+
+
+### Set the intensity
+
+Add a modifier, such as `[slightly sad]`, `[very excited]` or `[extremely angry]`, or pick a stronger or weaker emotion:
+
+Base emotion| Mild| Moderate| Intense  
+---|---|---|---  
+Happy| satisfied| happy| delighted  
+Sad| disappointed| sad| depressed  
+Angry| frustrated| angry| furious  
+Scared| nervous| scared| terrified  
+Excited| interested| excited| ecstatic  
+  
+### Combine cues
+
+Put cues that fit together side by side. We recommend at most three per sentence:
+
+Scenario| Cues| Example  
+---|---|---  
+Whispered secret| `[mysterious][whispering]`| ”I have something to tell you…”  
+Angry shout| `[angry][shouting]`| ”Stop right there!”  
+Sad sigh| `[sad][sighing]`| ”I wish things were different. Sigh.”  
+Excited laugh| `[excited][laughing]`| ”We did it! Ha ha!”  
+Nervous question| `[nervous][uncertain]`| ”Are you sure about this?”  
+  
+### Write a passage
+
+Give each sentence its own cue when the emotion moves:
+
+Emotional change
+
+Customer service
+
+Storytelling
+
+Education
+
+Marketing
+    
+    
+    [happy] I got the promotion!
+    [uncertain] But... it means relocating.
+    [sad] I'll miss everyone here.
+    [hopeful] Though it's a great opportunity.
+    [determined] I'm going to make it work!
+    
+    
+    
+    [friendly] Hello! How can I help you today?
+    [empathetic] I understand your frustration.
+    [confident] I'll resolve this for you right away.
+    [grateful] Thank you for your patience!
+    
+    
+    
+    [narrator] Once upon a time...
+    [mysterious][whispering] The old house stood silent.
+    [scared] "Is anyone there?" she called out.
+    [relieved][sighing] No one answered. Phew.
+    
+    
+    
+    [enthusiastic] Welcome to today's lesson!
+    [curious] Have you ever wondered why?
+    [encouraging] That's a great question!
+    [proud] Excellent work!
+    
+    
+    
+    [excited] Introducing our newest product!
+    [confident] You won't find better quality anywhere.
+    [urgent] Limited time offer!
+    [satisfied] Join thousands of happy customers!
+    
+
+## Check the result
+
+Generate the same text with the same voice, once with the cue and once without, and compare.
+
+Problem| What to do  
+---|---  
+You hear no difference| Check that the cue is in square brackets and starts where the change should. Then try another cue or voice  
+The speech is unnatural| Remove cues, starting with those in short sentences. Lower the intensity, or try another voice  
+  
+Cues add no latency and are available on all pricing tiers.
+
+## Cue list
+
+For the languages each model supports, see [S3 Pro languages](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#supported-languages) and [S2 languages](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#supported-languages).
+
+### Basic emotions (24)
 
 Emotion| Tag| Description| Example Context  
 ---|---|---|---  
@@ -115,7 +249,7 @@ Grateful| `[grateful]`| Thankful, appreciative| Thanks, appreciation
 Curious| `[curious]`| Inquisitive, interested| Questions, exploration  
 Sarcastic| `[sarcastic]`| Ironic, mocking| Humor, criticism  
   
-### Advanced Emotions (25 expressions)
+### Advanced emotions (25)
 
 Emotion| Tag| Description| Example Context  
 ---|---|---|---  
@@ -145,17 +279,9 @@ Compassionate| `[compassionate]`| Showing deep care| Support, help
 Determined| `[determined]`| Resolved, decided| Goals, commitments  
 Resigned| `[resigned]`| Accepting defeat| Giving up, acceptance  
   
-## Sound & Delivery Markers
+### Tones (6)
 
-These markers aren’t emotions. They shape _how_ a line is delivered, add natural human sounds, or layer in ambient effects. Combine them with the emotion cues above.
-
-### Tone Markers (6 expressions)
-
-Control volume, intensity, and emphasis. Place `[emphasis]` right before the word or phrase you want to stress:
-    
-    
-    This is [emphasis] really important.
-    
+These control volume, intensity and emphasis.
 
 Tone| Tag| Description| When to Use  
 ---|---|---|---  
@@ -166,9 +292,7 @@ Whispering| `[whispering]`| Very soft, secretive| Secrets, quiet scenes
 Soft| `[soft tone]`| Gentle, quiet| Comfort, lullabies  
 Emphasis| `[emphasis]`| Stress a word/phrase| Highlighting key words  
   
-### Audio Effects (11 expressions)
-
-Add natural human sounds:
+### Human sounds (11)
 
 Effect| Tag| Description| Suggested Text  
 ---|---|---|---  
@@ -184,9 +308,7 @@ Yawning| `[yawning]`| Tired sound| yawn
 Snoring| `[snoring]`| Sleep sound| zzz  
 Clear Throat| `[clear throat]`| Throat-clearing sound| ahem  
   
-### Special Effects
-
-Additional markers for atmosphere and context:
+### Atmosphere and pauses (5)
 
 Effect| Tag| Description  
 ---|---|---  
@@ -195,185 +317,6 @@ Background Laughter| `[background laughter]`| Ambient laughter
 Crowd Laughter| `[crowd laughing]`| Large group laughing  
 Short Pause| `[break]`| Brief pause in speech  
 Long Pause| `[long-break]`| Extended pause in speech  
-  
-You can also use natural expressions like “Ha,ha,ha” for laughter without tags.
-
-## Usage Guidelines
-
-### Placement Rules
-
-**For S2:**
-
-  * Sentence-level emotion cues usually work best at the beginning of sentences
-  * Tone controls can go anywhere in the text
-  * Sound effects can go anywhere in the text
-  * Bracket cues can use natural language descriptions and are not limited to a fixed set of tags
-
-**Correct:**
-    
-    
-    [happy] What a wonderful day!
-    What a [warm and happy] wonderful day!
-    
-
-## Advanced Techniques
-
-### Combining Effects
-
-You can layer multiple emotions for complex expressions:
-    
-    
-    [sad][whispering] I miss you so much.
-    [angry][shouting] Get out of here now!
-    [excited][laughing] We won! Ha ha!
-    
-
-### Emotion Transitions
-
-Create natural emotional progressions:
-    
-    
-    [happy] I got the promotion!
-    [uncertain] But... it means relocating.
-    [sad] I'll miss everyone here.
-    [hopeful] Though it's a great opportunity.
-    [determined] I'm going to make it work!
-    
-
-### Background Effects
-
-Add atmospheric sounds:
-    
-    
-    The comedy show was amazing [audience laughing]
-    Everyone was having fun [background laughter]
-    The crowd loved it [crowd laughing]
-    
-
-### Intensity Modifiers
-
-Fine-tune emotional intensity with descriptive modifiers:
-    
-    
-    [slightly sad] I'm a bit disappointed.
-    [very excited] This is absolutely amazing!
-    [extremely angry] This is unacceptable!
-    
-
-## Language Support
-
-For sentence-level control, cues usually work best at the start of a sentence. For the languages each model supports, see [S3 Pro languages](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#supported-languages) and [S2 languages](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#supported-languages).
-
-## Best Practices
-
-### Do’s
-
-  * Use one primary emotion per sentence
-  * Test different emotion combinations
-  * Match emotions to context logically
-  * Add appropriate text after sound effects (e.g., “Ha ha” after laughing)
-  * Use natural expressions when possible
-  * Space out emotional changes for realism
-
-
-
-### Don’ts
-
-  * Don’t overuse emotion tags in short text
-  * Don’t mix conflicting emotions
-  * Don’t make bracket descriptions so long that they interrupt readability
-  * Don’t forget brackets
-  * Don’t place sentence-level emotion cues far from the sentence they control
-
-
-
-## Common Use Cases
-
-### Customer Service
-    
-    
-    [friendly] Hello! How can I help you today?
-    [empathetic] I understand your frustration.
-    [confident] I'll resolve this for you right away.
-    [grateful] Thank you for your patience!
-    
-
-### Storytelling
-    
-    
-    [narrator] Once upon a time...
-    [mysterious][whispering] The old house stood silent.
-    [scared] "Is anyone there?" she called out.
-    [relieved][sighing] No one answered. Phew.
-    
-
-### Educational Content
-    
-    
-    [enthusiastic] Welcome to today's lesson!
-    [curious] Have you ever wondered why?
-    [encouraging] That's a great question!
-    [proud] Excellent work!
-    
-
-### Marketing & Sales
-    
-    
-    [excited] Introducing our newest product!
-    [confident] You won't find better quality anywhere.
-    [urgent] Limited time offer!
-    [satisfied] Join thousands of happy customers!
-    
-
-## Troubleshooting
-
-### Emotion Not Working?
-
-  1. **Check placement** \- Put the cue where the emotion or effect should begin
-  2. **Keep wording clear** \- Use concise natural language descriptions
-  3. **Use the right syntax** \- S2 cues use square brackets; S1 cues must use parentheses
-
-
-
-### Unnatural Sound?
-
-  * Space out emotional changes
-  * Use appropriate intensity
-  * Test with different voices
-  * Add context text after sound effects
-
-
-
-### Performance Notes
-
-  * Emotion markers don’t count toward token limits
-  * No additional latency for emotion processing
-  * All emotions available on all pricing tiers
-  * Maximum of 3 combined emotions per sentence recommended
-
-
-
-## Quick Reference Tables
-
-### Emotion Intensity Scale
-
-Base Emotion| Mild| Moderate| Intense  
----|---|---|---  
-Happy| satisfied| happy| delighted  
-Sad| disappointed| sad| depressed  
-Angry| frustrated| angry| furious  
-Scared| nervous| scared| terrified  
-Excited| interested| excited| ecstatic  
-  
-### Common Combinations
-
-Scenario| Emotion Combo| Example  
----|---|---  
-Whispered Secret| `[mysterious][whispering]`| ”I have something to tell you…”  
-Angry Shout| `[angry][shouting]`| ”Stop right there!”  
-Sad Sigh| `[sad][sighing]`| ”I wish things were different. Sigh.”  
-Excited Laugh| `[excited][laughing]`| ”We did it! Ha ha!”  
-Nervous Question| `[nervous][uncertain]`| ”Are you sure about this?”  
   
 ## S1 (legacy) syntax
 
@@ -480,10 +423,12 @@ Crowd Laughter| `(crowd laughing)`| Large group laughing
 Short Pause| `(break)`| Brief pause in speech  
 Long Pause| `(long-break)`| Extended pause in speech  
   
-## See Also
+## See also
 
-  * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Implementation details
-  * [Text-to-Speech Guide and Best Practices](https://docs.fish.audio/features/text-to-speech)
+  * [Text to Speech Guide](https://docs.fish.audio/features/text-to-speech)
+  * [S2 natural language control](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#natural-language-control)
+  * [Text to Speech API reference](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech)
+  * [Get help](https://docs.fish.audio/resources/overview)
 
 
 

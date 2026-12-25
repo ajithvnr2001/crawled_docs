@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:29.732381+00:00
+fetched_at: 2026-12-25T14:58:22.111103+00:00
 ---
 
 # Resources - Fish Audio
@@ -120,6 +120,8 @@ Back to top
     * resume
     * stop
     * export
+    * get_report
+    * rejudge_outcomes
   * AsyncAgentsCampaignsClient Objects
     * list
     * create
@@ -131,6 +133,8 @@ Back to top
     * resume
     * stop
     * export
+    * get_report
+    * rejudge_outcomes
   * fishaudio.resources.agents.versions
   * AgentsVersionsClient Objects
     * list
@@ -703,6 +707,8 @@ Synchronous operations of `client.agents.campaigns.contacts`.
             str,
         ] = OMIT,
         to_number: str = OMIT,
+        outcome: str = OMIT,
+        funnel_step: str = OMIT,
         page_size: int = OMIT,
         cursor: str = OMIT,
         request_options: Optional[RequestOptions] = None
@@ -712,6 +718,8 @@ Synchronous operations of `client.agents.campaigns.contacts`.
 A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
 
   * `to_number` \- A whole number in E.164 or its first digits.
+  * `outcome` \- The `id` of one of the campaign’s outcomes, `other` or `do_not_call`. A name matches nothing: the result has no contacts, and there is no error.
+  * `funnel_step` \- The `id` of a funnel step: the contacts at that step or at a later one of its funnel. A name matches nothing: the result has no contacts, and there is no error.
   * `cursor` \- `next_cursor` of the page before.
   * `request_options` \- Request-level overrides
 
@@ -806,6 +814,8 @@ Asynchronous operations of `client.agents.campaigns.contacts`.
             str,
         ] = OMIT,
         to_number: str = OMIT,
+        outcome: str = OMIT,
+        funnel_step: str = OMIT,
         page_size: int = OMIT,
         cursor: str = OMIT,
         request_options: Optional[RequestOptions] = None
@@ -815,6 +825,8 @@ Asynchronous operations of `client.agents.campaigns.contacts`.
 A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
 
   * `to_number` \- A whole number in E.164 or its first digits.
+  * `outcome` \- The `id` of one of the campaign’s outcomes, `other` or `do_not_call`. A name matches nothing: the result has no contacts, and there is no error.
+  * `funnel_step` \- The `id` of a funnel step: the contacts at that step or at a later one of its funnel. A name matches nothing: the result has no contacts, and there is no error.
   * `cursor` \- `next_cursor` of the page before.
   * `request_options` \- Request-level overrides
 
@@ -2031,6 +2043,8 @@ Your team’s campaigns with their counts, newest first. **Arguments** :
                default_dynamic_variables: Optional[Mapping[str,
                                                            Union[str, int, float,
                                                                  bool]]] = OMIT,
+               outcomes: Optional[CampaignOutcomesInputParam] = OMIT,
+               contact_fields: Optional[Sequence[str]] = OMIT,
                idempotency_key: Optional[str] = None,
                request_options: Optional[RequestOptions] = None) -> Campaign
     
@@ -2042,6 +2056,8 @@ Create an outbound campaign as a draft. It calls nobody until it is started. The
   * `end_at` \- No call is placed after it, and the campaign stops.
   * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
   * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
+  * `outcomes` \- Omitted: none, and no call is sorted. The campaign returned has the `id` of each outcome. In a later agents.campaigns.update, send each existing outcome back with its `id`: one without an `id` becomes a new outcome, the contacts already sorted under the old one fall to `other`, and sorting them again is a paid agents.campaigns.rejudge_outcomes.
+  * `contact_fields` \- Up to two fields of the agent’s post-call analysis that the contact list returns for each contact, from its last call a person answered.
   * `idempotency_key` \- Your own key for this request. For 24 hours, the same key with the same body returns what the first request created instead of acting again; with a changed body it is refused (422, reason `idempotency_key_reuse`). So reuse it with the same arguments when you repeat the call yourself, for example after a timeout; after 24 hours, check whether the first request took effect before you send it again. By default each call gets a new one, which the SDK’s own retries share.
   * `request_options` \- Request-level overrides
 
@@ -2080,11 +2096,15 @@ One campaign with its counts. **Arguments** :
                default_dynamic_variables: Optional[Mapping[str,
                                                            Union[str, int, float,
                                                                  bool]]] = OMIT,
+               outcomes: Optional[CampaignOutcomesInputParam] = OMIT,
+               contact_fields: Optional[Sequence[str]] = OMIT,
                request_options: Optional[RequestOptions] = None) -> Campaign
     
 
-Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency`, `voicemail_message_on` and `calling_hours.excluded_dates`. A paused one also takes `agent_id`, `phone_number_ids`, `calling_hours` and `default_dynamic_variables`. **Arguments** :
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency`, `voicemail_message_on` and `calling_hours.excluded_dates`. A paused one also takes `agent_id`, `phone_number_ids`, `calling_hours` and `default_dynamic_variables`. `outcomes` and `contact_fields` can change in every status. **Arguments** :
 
+  * `outcomes` \- Replaced whole. Send each existing outcome back with its `id`: one without an `id` becomes a new outcome, also under the same name, and the contacts already sorted under the old one fall to `other`. Sorting them again is a paid agents.campaigns.rejudge_outcomes. Calls answered before the change that were never sorted are sorted now, as far as their content is still kept.
+  * `contact_fields` \- Replaced whole. Up to two fields of the agent’s post-call analysis that the contact list returns for each contact, from its last call a person answered.
   * `request_options` \- Request-level overrides
 
 
@@ -2164,10 +2184,57 @@ End the campaign for good: contacts still waiting are canceled, and calls in pro
     
     def export(campaign_id: str,
                *,
+               status: Union[
+                   Literal[
+                       "pending",
+                       "in_progress",
+                       "reached",
+                       "not_reached",
+                       "do_not_call",
+                       "invalid",
+                       "removed",
+                       "canceled",
+                   ],
+                   str,
+               ] = OMIT,
+               outcome: str = OMIT,
+               funnel_step: str = OMIT,
                request_options: Optional[RequestOptions] = None) -> str
     
 
-Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
+A CSV row per contact, every contact or the ones `status`, `outcome` and `funnel_step` narrow it to: its number, status, calls, next call and outcome, its own variables as `var.` columns, and the post-call analysis of its last call a person answered (else of its last answered call). **Arguments** :
+
+  * `outcome` \- The `id` of one of the campaign’s outcomes, `other` or `do_not_call`. A name matches nothing: the result has no contacts, and there is no error.
+  * `funnel_step` \- The `id` of a funnel step: the contacts at that step or at a later one of its funnel. A name matches nothing: the result has no contacts, and there is no error.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_report
+    
+    
+    def get_report(
+            campaign_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> CampaignReport
+    
+
+What a campaign’s calls reached (by result, by which call to the contact it was, by the hour it started) and what came of its contacts: the ones a person answered by the outcome their last such call was sorted into, the others by whether they were called and by status. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### rejudge_outcomes
+    
+    
+    def rejudge_outcomes(campaign_id: str,
+                         *,
+                         request_options: Optional[RequestOptions] = None
+                         ) -> CampaignOutcomesOutdated
+    
+
+Sort the campaign’s earlier calls again under its outcomes as they are now, and charge for each of them. These are the calls that kept their outcome when the campaign’s outcomes changed: `outcomes.outdated` of agents.campaigns.get_report has their number and price beforehand. Returns how many calls it sorts again in `calls` and what was charged for them in `amount_usd`. With no such call, `calls` is 0 and nothing is charged. The calls are sorted after the answer: the campaign’s `outcomes_judging` is true until that is done. Asked again for the same outcomes, it charges nothing more. 402 `insufficient_credit` when the balance does not cover it, 409 `outcomes_changed` when the outcomes changed while it ran, 503 `billing_maintenance` while billing is under maintenance: nothing is charged then. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -2224,6 +2291,8 @@ Your team’s campaigns with their counts, newest first. **Arguments** :
                                                  str] = OMIT,
                      default_dynamic_variables: Optional[Mapping[str, Union[
                          str, int, float, bool]]] = OMIT,
+                     outcomes: Optional[CampaignOutcomesInputParam] = OMIT,
+                     contact_fields: Optional[Sequence[str]] = OMIT,
                      idempotency_key: Optional[str] = None,
                      request_options: Optional[RequestOptions] = None) -> Campaign
     
@@ -2235,6 +2304,8 @@ Create an outbound campaign as a draft. It calls nobody until it is started. The
   * `end_at` \- No call is placed after it, and the campaign stops.
   * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
   * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
+  * `outcomes` \- Omitted: none, and no call is sorted. The campaign returned has the `id` of each outcome. In a later agents.campaigns.update, send each existing outcome back with its `id`: one without an `id` becomes a new outcome, the contacts already sorted under the old one fall to `other`, and sorting them again is a paid agents.campaigns.rejudge_outcomes.
+  * `contact_fields` \- Up to two fields of the agent’s post-call analysis that the contact list returns for each contact, from its last call a person answered.
   * `idempotency_key` \- Your own key for this request. For 24 hours, the same key with the same body returns what the first request created instead of acting again; with a changed body it is refused (422, reason `idempotency_key_reuse`). So reuse it with the same arguments when you repeat the call yourself, for example after a timeout; after 24 hours, check whether the first request took effect before you send it again. By default each call gets a new one, which the SDK’s own retries share.
   * `request_options` \- Request-level overrides
 
@@ -2272,11 +2343,15 @@ One campaign with its counts. **Arguments** :
                                                           str]] = OMIT,
                      default_dynamic_variables: Optional[Mapping[str, Union[
                          str, int, float, bool]]] = OMIT,
+                     outcomes: Optional[CampaignOutcomesInputParam] = OMIT,
+                     contact_fields: Optional[Sequence[str]] = OMIT,
                      request_options: Optional[RequestOptions] = None) -> Campaign
     
 
-Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency`, `voicemail_message_on` and `calling_hours.excluded_dates`. A paused one also takes `agent_id`, `phone_number_ids`, `calling_hours` and `default_dynamic_variables`. **Arguments** :
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency`, `voicemail_message_on` and `calling_hours.excluded_dates`. A paused one also takes `agent_id`, `phone_number_ids`, `calling_hours` and `default_dynamic_variables`. `outcomes` and `contact_fields` can change in every status. **Arguments** :
 
+  * `outcomes` \- Replaced whole. Send each existing outcome back with its `id`: one without an `id` becomes a new outcome, also under the same name, and the contacts already sorted under the old one fall to `other`. Sorting them again is a paid agents.campaigns.rejudge_outcomes. Calls answered before the change that were never sorted are sorted now, as far as their content is still kept.
+  * `contact_fields` \- Replaced whole. Up to two fields of the agent’s post-call analysis that the contact list returns for each contact, from its last call a person answered.
   * `request_options` \- Request-level overrides
 
 
@@ -2356,10 +2431,57 @@ End the campaign for good: contacts still waiting are canceled, and calls in pro
     
     async def export(campaign_id: str,
                      *,
+                     status: Union[
+                         Literal[
+                             "pending",
+                             "in_progress",
+                             "reached",
+                             "not_reached",
+                             "do_not_call",
+                             "invalid",
+                             "removed",
+                             "canceled",
+                         ],
+                         str,
+                     ] = OMIT,
+                     outcome: str = OMIT,
+                     funnel_step: str = OMIT,
                      request_options: Optional[RequestOptions] = None) -> str
     
 
-Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
+A CSV row per contact, every contact or the ones `status`, `outcome` and `funnel_step` narrow it to: its number, status, calls, next call and outcome, its own variables as `var.` columns, and the post-call analysis of its last call a person answered (else of its last answered call). **Arguments** :
+
+  * `outcome` \- The `id` of one of the campaign’s outcomes, `other` or `do_not_call`. A name matches nothing: the result has no contacts, and there is no error.
+  * `funnel_step` \- The `id` of a funnel step: the contacts at that step or at a later one of its funnel. A name matches nothing: the result has no contacts, and there is no error.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_report
+    
+    
+    async def get_report(
+            campaign_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> CampaignReport
+    
+
+What a campaign’s calls reached (by result, by which call to the contact it was, by the hour it started) and what came of its contacts: the ones a person answered by the outcome their last such call was sorted into, the others by whether they were called and by status. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### rejudge_outcomes
+    
+    
+    async def rejudge_outcomes(campaign_id: str,
+                               *,
+                               request_options: Optional[RequestOptions] = None
+                               ) -> CampaignOutcomesOutdated
+    
+
+Sort the campaign’s earlier calls again under its outcomes as they are now, and charge for each of them. These are the calls that kept their outcome when the campaign’s outcomes changed: `outcomes.outdated` of agents.campaigns.get_report has their number and price beforehand. Returns how many calls it sorts again in `calls` and what was charged for them in `amount_usd`. With no such call, `calls` is 0 and nothing is charged. The calls are sorted after the answer: the campaign’s `outcomes_judging` is true until that is done. Asked again for the same outcomes, it charges nothing more. 402 `insufficient_credit` when the balance does not cover it, 409 `outcomes_changed` when the outcomes changed while it ran, 503 `billing_maintenance` while billing is under maintenance: nothing is charged then. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -2450,7 +2572,7 @@ Make a published version the live one: the version new sessions run. The target 
   * `expected_live_version` switches only while that is the live version number. Take it from List Agent Versions. Otherwise the call returns 409 with `reason: "live_changed"` and `live_version_number`. Nothing is written.
   * `reason` is stored on the deployment record.
 
-409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. **Arguments** :
+409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. 422 with `reason: "live3_setup_unsupported"` means the target version’s `voice.engine` is `live3` with `voice.live3_fallback` `none` and live3 cannot run it: a language live3 does not speak, one of live3’s own voices with a language other than English, or a voice that is no longer a Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. The live version stays. **Arguments** :
 
   * `expected_live_version` \- Switch only while this is the live version number. Otherwise 409 with reason `live_changed` and nothing is written.
   * `reason` \- Why the live version is moving. Kept on the deployment record.
@@ -2540,7 +2662,7 @@ Make a published version the live one: the version new sessions run. The target 
   * `expected_live_version` switches only while that is the live version number. Take it from List Agent Versions. Otherwise the call returns 409 with `reason: "live_changed"` and `live_version_number`. Nothing is written.
   * `reason` is stored on the deployment record.
 
-409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. **Arguments** :
+409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. 422 with `reason: "live3_setup_unsupported"` means the target version’s `voice.engine` is `live3` with `voice.live3_fallback` `none` and live3 cannot run it: a language live3 does not speak, one of live3’s own voices with a language other than English, or a voice that is no longer a Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. The live version stays. **Arguments** :
 
   * `expected_live_version` \- Switch only while this is the live version number. Otherwise 409 with reason `live_changed` and nothing is written.
   * `reason` \- Why the live version is moving. Kept on the deployment record.
@@ -2656,7 +2778,7 @@ Update agent-level fields (name, description, status, public access and session-
   * `public_enabled` \- Allow keyless session creation from the browser SDK. Any origin can start a session unless restrict_origins is true.
   * `allowed_origins` \- Origins that may start public sessions while restrict_origins is true. Setting this without restrict_origins on an agent that never chose it turns the restriction on.
   * `restrict_origins` \- Limit public access to allowed_origins. With an empty list, every public request is rejected.
-  * `overrides_allowed` \- Which session-creation overrides callers may use. An empty list rejects all overrides.
+  * `overrides_allowed` \- What a visitor without an API key may override when the agent is public: `voice_id` lets it pick the voice (`overrides.voice.voice_id`), `language` the language (`overrides.voice.speaking_language`). Sessions created with an API key are not limited by this list. `first_message`, `system_prompt`, `asr.model` and `llm.fallback` are deprecated: still accepted and returned, they no longer do anything.
   * `avatar` \- Custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit to keep the current value; send null to reset to the default avatar.
   * `request_options` \- Request-level overrides
 
@@ -2749,7 +2871,7 @@ Publishing copies the draft as it is stored. It does not change any field. Write
   * With both, `expected_config_hash` is checked against the draft before `config` is applied.
   * `version_title` and `version_description` label a new version.
 
-**Arguments** :
+An agent whose `voice.engine` is `live3` with `voice.live3_fallback` `none` is not published when live3 cannot run its draft: 422 with `reason: "live3_setup_unsupported"` when the language is not one live3 speaks, one of live3’s own voices meets a language other than English, or the voice is no Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. Nothing is written. **Arguments** :
 
   * `version_title` \- Optional label shown in the version history.
   * `version_description` \- Optional longer note for audit and rollback context.
@@ -2865,7 +2987,7 @@ Update agent-level fields (name, description, status, public access and session-
   * `public_enabled` \- Allow keyless session creation from the browser SDK. Any origin can start a session unless restrict_origins is true.
   * `allowed_origins` \- Origins that may start public sessions while restrict_origins is true. Setting this without restrict_origins on an agent that never chose it turns the restriction on.
   * `restrict_origins` \- Limit public access to allowed_origins. With an empty list, every public request is rejected.
-  * `overrides_allowed` \- Which session-creation overrides callers may use. An empty list rejects all overrides.
+  * `overrides_allowed` \- What a visitor without an API key may override when the agent is public: `voice_id` lets it pick the voice (`overrides.voice.voice_id`), `language` the language (`overrides.voice.speaking_language`). Sessions created with an API key are not limited by this list. `first_message`, `system_prompt`, `asr.model` and `llm.fallback` are deprecated: still accepted and returned, they no longer do anything.
   * `avatar` \- Custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit to keep the current value; send null to reset to the default avatar.
   * `request_options` \- Request-level overrides
 
@@ -2958,7 +3080,7 @@ Publishing copies the draft as it is stored. It does not change any field. Write
   * With both, `expected_config_hash` is checked against the draft before `config` is applied.
   * `version_title` and `version_description` label a new version.
 
-**Arguments** :
+An agent whose `voice.engine` is `live3` with `voice.live3_fallback` `none` is not published when live3 cannot run its draft: 422 with `reason: "live3_setup_unsupported"` when the language is not one live3 speaks, one of live3’s own voices meets a language other than English, or the voice is no Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. Nothing is written. **Arguments** :
 
   * `version_title` \- Optional label shown in the version history.
   * `version_description` \- Optional longer note for audit and rollback context.
@@ -3486,7 +3608,7 @@ Synchronous operations of `client.agents.calls`.
                request_options: Optional[RequestOptions] = None) -> PhoneCall
     
 
-Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). **Arguments** :
+Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). `overrides` works as on `POST /v1/agent/sessions`: the agent config this call runs instead of the published one, in the shape of `PATCH /v1/agent/agents/{agent_id}/config`. Overriding `llm.custom`, `llm.fallback` or `conversation.transfer_destinations` needs the `agents:write` scope. An agent whose `voice.engine` is `live3` with `voice.live3_fallback` `none` answers 422 with `reason: "live3_setup_unsupported"` when live3 cannot run the call with its overrides applied: a language live3 does not speak, one of live3’s own voices with a language other than English, or a voice that is no Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. Nothing is dialed. **Arguments** :
 
   * `phone_number_id` \- The team-owned number to dial from (twilio provider only).
   * `to_number` \- Destination in E.164, e.g. +14155550123.
@@ -3522,7 +3644,7 @@ Asynchronous operations of `client.agents.calls`.
             request_options: Optional[RequestOptions] = None) -> PhoneCall
     
 
-Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). **Arguments** :
+Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). `overrides` works as on `POST /v1/agent/sessions`: the agent config this call runs instead of the published one, in the shape of `PATCH /v1/agent/agents/{agent_id}/config`. Overriding `llm.custom`, `llm.fallback` or `conversation.transfer_destinations` needs the `agents:write` scope. An agent whose `voice.engine` is `live3` with `voice.live3_fallback` `none` answers 422 with `reason: "live3_setup_unsupported"` when live3 cannot run the call with its overrides applied: a language live3 does not speak, one of live3’s own voices with a language other than English, or a voice that is no Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. Nothing is dialed. **Arguments** :
 
   * `phone_number_id` \- The team-owned number to dial from (twilio provider only).
   * `to_number` \- Destination in E.164, e.g. +14155550123.
@@ -3553,7 +3675,7 @@ Synchronous operations of `client.agents.integrations.providers`.
     ) -> Page[IntegrationProvider]
     
 
-List the third-party providers an agent can connect to (calendars today): how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects through OAuth in the dashboard. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
+List the third-party providers an agent can connect to: how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects in the dashboard, through OAuth or, for a remote MCP server (`auth_kind` `mcp`), by its address. An MCP server lists its own tools, so `tools` is empty for it here. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -3576,7 +3698,7 @@ Asynchronous operations of `client.agents.integrations.providers`.
     ) -> AsyncPager[IntegrationProvider]
     
 
-List the third-party providers an agent can connect to (calendars today): how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects through OAuth in the dashboard. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
+List the third-party providers an agent can connect to: how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects in the dashboard, through OAuth or, for a remote MCP server (`auth_kind` `mcp`), by its address. An MCP server lists its own tools, so `tools` is empty for it here. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4260,7 +4382,7 @@ Read the agent’s current draft configuration — the state the next publish wi
                request_options: Optional[RequestOptions] = None) -> AgentConfig
     
 
-Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, fewer on a model that lists a smaller `max_system_prompt_tokens` (see List LLM Models), and 32000 when the agent runs `realtime-1-mini` in realtime mode (422 beyond). Keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
 
   * Every field comes back. Omitted fields keep their value or default.
   * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
@@ -4332,7 +4454,7 @@ Read the agent’s current draft configuration — the state the next publish wi
             request_options: Optional[RequestOptions] = None) -> AgentConfig
     
 
-Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, fewer on a model that lists a smaller `max_system_prompt_tokens` (see List LLM Models), and 32000 when the agent runs `realtime-1-mini` in realtime mode (422 beyond). Keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
 
   * Every field comes back. Omitted fields keep their value or default.
   * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
@@ -4814,12 +4936,13 @@ List your team’s sessions, newest first. Filter by agent, status, conversation
             request_options: Optional[RequestOptions] = None) -> AgentSessionToken
     
 
-Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `language` (and `overrides.language`) accepts `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`, `pt`, `it`, `nl`; anything else is 422. Omit it to use the agent’s configured speaking language. `overrides.asr.model` picks the speech recognition model for this session, nested like the agent config’s `asr` section and with the same values as `asr.model`. It needs an API key. `overrides.llm.fallback` replaces the agent’s `llm.fallback` for this session, with the same shape and rules; each `custom` model needs its `api_key`. It needs an API key and `llm.fallback` in the agent’s `overrides_allowed`. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. When the session has no voice it can speak the answer is 422 with `code: voice_unavailable`: the agent’s voice was deleted from the Voice Library or taken down since it was saved, or `overrides.voice_id` names a voice the agent’s workspace cannot use. Select another voice. **Arguments** :
+Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `overrides` is the agent config this session runs instead of the published one, in the shape of `PATCH /v1/agent/agents/{agent_id}/config` with the same rules: each section sent is laid over the published config, and a field left out keeps the agent’s value. A session can override `prompt`, `voice`, `asr`, `conversation`, `guardrails`, `context`, `llm` and `tools.system_tools`. `variables`, `analysis`, `webhooks`, `knowledge_base` and the other `tools` fields are a 422: code that runs after the call reads them from the published version. Sending only `prompt.first_message` speaks it as a fixed opener, only `prompt.first_message_prompt` generates the opener. With an API key every section is open. Overriding `llm.custom`, `llm.fallback` or `conversation.transfer_destinations` also needs the `agents:write` scope, else 403. Without credentials only `voice.voice_id` and `voice.speaking_language` can be overridden, each while the agent’s `overrides_allowed` has `voice_id` or `language`, and `record_audio` and `llm_extra_body` are a 400. The flat fields from before (`system_prompt`, `first_message*`, `voice_id`, `language`) and the top-level `timezone`, `record_audio` and `context` are deprecated and still accepted. One of them sent with the section it belongs to is a 422. The session detail returns the overrides the session ran with. An agent whose `voice.engine` is `live3` with `voice.live3_fallback` `none` answers 422 with `reason: "live3_setup_unsupported"` when live3 cannot run the session with its overrides applied: a language live3 does not speak, one of live3’s own voices with a language other than English, or a voice that is no Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. Nothing is started. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. When the session has no voice it can speak the answer is 422 with `code: voice_unavailable`: the agent’s voice was deleted from the Voice Library or taken down since it was saved, or `overrides.voice.voice_id` names a voice the agent’s workspace cannot use. Select another voice. **Arguments** :
 
-  * `timezone` \- IANA timezone (like `Asia/Tokyo`) for the agent’s sense of local date and time in this session. Overrides the agent’s configured timezone, which defaults to UTC. Invalid names are rejected with 422.
+  * `timezone` \- IANA timezone (like `Asia/Tokyo`) for this session. Invalid names are rejected with 422. Deprecated: use `overrides.conversation.timezone`.
   * `client_timezone` \- The end user’s device timezone as an IANA name (like `Asia/Tokyo`), used as a fallback hint: it applies only when neither `timezone` nor the agent’s configured timezone is set, and invalid values are ignored rather than rejected. The Web SDK fills it automatically from the browser for public agents. When your backend creates the session, forward the value from your client.
-  * `context` \- Per-session overrides of the agent’s context switches (`context.current_time` in the agent config). A switch you leave out follows the agent.
+  * `context` \- Deprecated: use `overrides.context`.
   * `end_user_id` \- Your identifier for the end user, stored verbatim. Returned on session reads and webhooks, and filterable with `GET /v1/agent/sessions?end_user_id=`.
+  * `record_audio` \- Deprecated: use `overrides.conversation.record_audio`.
   * `request_options` \- Request-level overrides
 
 
@@ -4990,12 +5113,13 @@ List your team’s sessions, newest first. Filter by agent, status, conversation
             request_options: Optional[RequestOptions] = None) -> AgentSessionToken
     
 
-Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `language` (and `overrides.language`) accepts `en`, `ja`, `zh`, `ko`, `es`, `fr`, `de`, `pt`, `it`, `nl`; anything else is 422. Omit it to use the agent’s configured speaking language. `overrides.asr.model` picks the speech recognition model for this session, nested like the agent config’s `asr` section and with the same values as `asr.model`. It needs an API key. `overrides.llm.fallback` replaces the agent’s `llm.fallback` for this session, with the same shape and rules; each `custom` model needs its `api_key`. It needs an API key and `llm.fallback` in the agent’s `overrides_allowed`. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. When the session has no voice it can speak the answer is 422 with `code: voice_unavailable`: the agent’s voice was deleted from the Voice Library or taken down since it was saved, or `overrides.voice_id` names a voice the agent’s workspace cannot use. Select another voice. **Arguments** :
+Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request `Origin` must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before `expires_at` ends as `failed`. `overrides` is the agent config this session runs instead of the published one, in the shape of `PATCH /v1/agent/agents/{agent_id}/config` with the same rules: each section sent is laid over the published config, and a field left out keeps the agent’s value. A session can override `prompt`, `voice`, `asr`, `conversation`, `guardrails`, `context`, `llm` and `tools.system_tools`. `variables`, `analysis`, `webhooks`, `knowledge_base` and the other `tools` fields are a 422: code that runs after the call reads them from the published version. Sending only `prompt.first_message` speaks it as a fixed opener, only `prompt.first_message_prompt` generates the opener. With an API key every section is open. Overriding `llm.custom`, `llm.fallback` or `conversation.transfer_destinations` also needs the `agents:write` scope, else 403. Without credentials only `voice.voice_id` and `voice.speaking_language` can be overridden, each while the agent’s `overrides_allowed` has `voice_id` or `language`, and `record_audio` and `llm_extra_body` are a 400. The flat fields from before (`system_prompt`, `first_message*`, `voice_id`, `language`) and the top-level `timezone`, `record_audio` and `context` are deprecated and still accepted. One of them sent with the section it belongs to is a 422. The session detail returns the overrides the session ran with. An agent whose `voice.engine` is `live3` with `voice.live3_fallback` `none` answers 422 with `reason: "live3_setup_unsupported"` when live3 cannot run the session with its overrides applied: a language live3 does not speak, one of live3’s own voices with a language other than English, or a voice that is no Voice Library voice or clone of the workspace. `mismatches` lists each one as `{reason, detail, message}`. Nothing is started. When every concurrent line of your team is in use the answer is 429 with `code: concurrency_limit_exceeded`, a `retry_after` in seconds and a `Retry-After` header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it. When the session has no voice it can speak the answer is 422 with `code: voice_unavailable`: the agent’s voice was deleted from the Voice Library or taken down since it was saved, or `overrides.voice.voice_id` names a voice the agent’s workspace cannot use. Select another voice. **Arguments** :
 
-  * `timezone` \- IANA timezone (like `Asia/Tokyo`) for the agent’s sense of local date and time in this session. Overrides the agent’s configured timezone, which defaults to UTC. Invalid names are rejected with 422.
+  * `timezone` \- IANA timezone (like `Asia/Tokyo`) for this session. Invalid names are rejected with 422. Deprecated: use `overrides.conversation.timezone`.
   * `client_timezone` \- The end user’s device timezone as an IANA name (like `Asia/Tokyo`), used as a fallback hint: it applies only when neither `timezone` nor the agent’s configured timezone is set, and invalid values are ignored rather than rejected. The Web SDK fills it automatically from the browser for public agents. When your backend creates the session, forward the value from your client.
-  * `context` \- Per-session overrides of the agent’s context switches (`context.current_time` in the agent config). A switch you leave out follows the agent.
+  * `context` \- Deprecated: use `overrides.context`.
   * `end_user_id` \- Your identifier for the end user, stored verbatim. Returned on session reads and webhooks, and filterable with `GET /v1/agent/sessions?end_user_id=`.
+  * `record_audio` \- Deprecated: use `overrides.conversation.record_audio`.
   * `request_options` \- Request-level overrides
 
 
@@ -5137,13 +5261,15 @@ List your team’s integration connections across all workspaces, newest first. 
             provider_key: str,
             name: Optional[str] = OMIT,
             options: Optional[Mapping[str, Any]] = OMIT,
+            workspace_id: Optional[str] = OMIT,
             request_options: Optional[RequestOptions] = None
     ) -> IntegrationConnection
     
 
-Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in the default workspace of the API key’s owner and comes back without the token. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
+Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in `workspace_id`, or in the default workspace of the API key’s owner when you leave it out, and comes back without the token. A `workspace_id` that is not one of your team’s returns 404. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
 
   * `provider_key` \- `calcom` or `calendly`. `google_calendar` connects through OAuth in the dashboard.
+  * `workspace_id` \- The workspace the connection is created in. Defaults to the default workspace of the API key’s owner.
   * `request_options` \- Request-level overrides
 
 
@@ -5288,13 +5414,15 @@ List your team’s integration connections across all workspaces, newest first. 
             provider_key: str,
             name: Optional[str] = OMIT,
             options: Optional[Mapping[str, Any]] = OMIT,
+            workspace_id: Optional[str] = OMIT,
             request_options: Optional[RequestOptions] = None
     ) -> IntegrationConnection
     
 
-Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in the default workspace of the API key’s owner and comes back without the token. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
+Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in `workspace_id`, or in the default workspace of the API key’s owner when you leave it out, and comes back without the token. A `workspace_id` that is not one of your team’s returns 404. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
 
   * `provider_key` \- `calcom` or `calendly`. `google_calendar` connects through OAuth in the dashboard.
+  * `workspace_id` \- The workspace the connection is created in. Defaults to the default workspace of the API key’s owner.
   * `request_options` \- Request-level overrides
 
 

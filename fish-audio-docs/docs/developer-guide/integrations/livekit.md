@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/
 title: LiveKit - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.029778+00:00
+fetched_at: 2026-12-25T14:58:16.362899+00:00
 ---
 
 # LiveKit - Fish Audio
@@ -34,7 +34,7 @@ Build real-time voice AI agents with Fish Audio and LiveKit
 
 Copy pageCopy page
 
-[LiveKit Agents](https://github.com/livekit/agents) is an open source framework for building real-time voice and multimodal AI agents. It handles streaming audio pipelines, turn detection, interruptions, and LLM orchestration so you can focus on your agent’s behavior. Fish Audio integrates with LiveKit through the `fishaudio` plugin, providing text-to-speech synthesis with support for both chunked and real-time WebSocket streaming modes. The Python plugin also has speech to text: `STT()` in `AgentSession(stt=...)`, on `transcribe-stream-2` by default since 1.9.1. To choose between them in your own pipeline, the Duplex API and Fish Realtime, see [Choose how to build a voice agent](https://docs.fish.audio/features/choose-voice-agent).
+[LiveKit Agents](https://github.com/livekit/agents) is an open source framework for building real-time voice and multimodal AI agents. It handles streaming audio pipelines, turn detection, interruptions, and LLM orchestration so you can focus on your agent’s behavior. Fish Audio integrates with LiveKit through the `fishaudio` plugin, providing text-to-speech synthesis with support for both chunked and real-time WebSocket streaming modes. The Python plugin also has speech to text: `STT()` in `AgentSession(stt=...)`, on `transcribe-stream-2` by default since 1.9.1. To choose between them in your own pipeline, the Duplex API and Fish Realtime, see [Choose how to build a voice agent](https://docs.fish.audio/features/choose-voice-agent). To keep the agent from hearing itself, see [Echo Cancellation](https://docs.fish.audio/features/echo-cancellation).
 
 ## Prerequisites
 

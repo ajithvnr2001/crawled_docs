@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/pipecat/
 title: Pipecat - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.985924+00:00
+fetched_at: 2026-12-25T14:58:16.182496+00:00
 ---
 
 # Pipecat - Fish Audio
@@ -33,7 +33,7 @@ Build voice AI agents with Fish Audio and Pipecat
 
 Copy pageCopy page
 
-[Pipecat](https://github.com/pipecat-ai/pipecat) is an open source framework for building voice and multimodal conversational AI. It handles the orchestration of audio, AI services, and conversation pipelines so you can focus on what makes your agent unique. Fish Audio integrates with Pipecat through `FishAudioTTSService`, which provides real-time text-to-speech synthesis using WebSocket streaming for low-latency conversational applications. For the other ways to build a voice agent with Fish Audio, see [Choose how to build a voice agent](https://docs.fish.audio/features/choose-voice-agent).
+[Pipecat](https://github.com/pipecat-ai/pipecat) is an open source framework for building voice and multimodal conversational AI. It handles the orchestration of audio, AI services, and conversation pipelines so you can focus on what makes your agent unique. Fish Audio integrates with Pipecat through `FishAudioTTSService`, which provides real-time text-to-speech synthesis using WebSocket streaming for low-latency conversational applications. For the other ways to build a voice agent with Fish Audio, see [Choose how to build a voice agent](https://docs.fish.audio/features/choose-voice-agent). To keep the agent from hearing itself, see [Echo Cancellation](https://docs.fish.audio/features/echo-cancellation).
 
 ## Prerequisites
 
@@ -118,4 +118,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/pipecat.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/pipecat)
 
-[Going to Production](https://docs.fish.audio/developer-guide/best-practices/going-to-production)[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)
+[Brand Guidelines](https://docs.fish.audio/developer-guide/resources/brand)[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)

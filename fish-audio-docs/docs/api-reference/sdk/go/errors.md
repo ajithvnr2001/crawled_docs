@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.832610+00:00
+fetched_at: 2026-12-25T14:58:16.574195+00:00
 ---
 
 # Errors - Fish Audio
@@ -193,7 +193,7 @@ Unwrap lets errors.As match the embedded *APIError.
 
 ## type ConflictError
 
-ConflictError is raised when the request conflicts with the state of a resource (409), such as a session for an agent that is not published, or a call whose idempotency key belongs to a request still in progress. Reason tells them apart.
+ConflictError is raised when the request conflicts with the state of a resource (409), such as a session for an agent that is not published, or a call whose idempotency key belongs to a request still in progress. Reason says which, when the API sends one: agent_not_published for a call. For a session it sends none: Reason is empty, and Message is “Agent has no published version”.
     
     
     type ConflictError struct {

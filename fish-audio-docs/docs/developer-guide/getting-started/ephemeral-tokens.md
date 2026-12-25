@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens/
 title: One-Time Ephemeral Tokens - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.259364+00:00
+fetched_at: 2026-12-25T14:58:15.271774+00:00
 ---
 
 # One-Time Ephemeral Tokens - Fish Audio
@@ -263,7 +263,7 @@ During the WebSocket handshake, the edge gateway extracts the `ek-fish-` token a
 
 ### Browser HTTP `fetch` (TTS, STT, Voice Design)
 
-Inference endpoints served through the edge gateway handle browser CORS preflights (`OPTIONS`), set `Vary: Origin`, and expose Fish Audio diagnostic headers (`x-fish-trace-id`, `x-fish-error-code`, `x-fish-error-source`, `x-fish-free-model`, `x-fish-required-scope`, `ratelimit-limit-concurrency`, `ratelimit-current-concurrency`, `retry-after`). Send the ephemeral token in the standard `Authorization: Bearer` header (you can also set the `model` header normally):
+Inference endpoints served through the edge gateway handle browser CORS preflights (`OPTIONS`), set `Vary: Origin`, and expose Fish Audio diagnostic headers (`x-fish-trace-id`, `x-fish-error-code`, `x-fish-error-source`, `x-fish-free-model`, `x-fish-required-scope`, `ratelimit-limit-concurrency`, `ratelimit-current-concurrency`, `ratelimit-scope`, `retry-after`). Send the ephemeral token in the standard `Authorization: Bearer` header (you can also set the `model` header normally):
 
 Browser
     

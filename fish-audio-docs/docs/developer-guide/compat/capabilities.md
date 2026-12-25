@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:29.658956+00:00
+fetched_at: 2026-12-25T14:58:15.326297+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -265,7 +265,7 @@ Time to first response byte| 5 min| 502 (streaming bodies are not time-capped)
 The 32 MiB frame limit bounds one WebSocket message, not a session. On a Realtime socket, item-borne audio and `input_audio_buffer` bytes share the same 100 MiB budget.
 
   * **Billing** : Like native usage, against your key. Billable requests are never retried automatically.
-  * **Rate limits** : The Compatible APIs add none of their own today; a 429 means you reached your account’s concurrency limit, the same one native calls count against. Every 429 carries a `Retry-After` header.
+  * **Rate limits** : The Compatible APIs add none of their own today; a 429 means you reached the [concurrency limit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits) of that product, the same one native calls count against. Every 429 carries a `Retry-After` header.
   * **Truncation is an error** : A stream that fails mid-response returns an error frame or 502, never a truncated 200.
   * Every synthesis or transcription response carries an `X-Generation-Id` header; include it in support requests.
   * During service incidents, requests may return 503; back off exponentially.

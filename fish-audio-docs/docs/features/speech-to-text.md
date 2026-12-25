@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.069712+00:00
+fetched_at: 2026-12-25T14:58:16.027203+00:00
 ---
 
 # Speech to Text Guide - Fish Audio
@@ -396,7 +396,7 @@ With `false`, words are only removed, never reworded or replaced. Meaningful wor
 
 ### Key terms
 
-Send `keyterms` to list up to 128 words or short phrases that may be spoken in the recording, such as names, products, and technical terms, so the transcript spells them as you list them. List only terms that are likely to occur: a listed term that is never said can occasionally appear in the transcript. Key terms have been tested on short clips in Chinese, Japanese, English, Korean, Spanish, French, German, Portuguese, and Italian.
+Send `keyterms` to list up to 128 words or short phrases that may be spoken in the recording, such as names, products, and technical terms, so the transcript spells them as you list them. List only terms that are likely to occur: a listed term that is never said can occasionally appear in the transcript. Use key terms with speech in Chinese, Japanese, English, Korean, Spanish, French, German, Portuguese, or Italian.
 
   * In multipart forms, repeat the `keyterms` field once per term. In MessagePack, send an array of strings.
   * Each term is at most 50 characters and 8 words. It cannot contain an ASCII comma (`,`), any of `\ < > [ ] { }`, or line breaks; full-width punctuation such as `，` and `、` is accepted.
@@ -727,4 +727,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/speech-to-text.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/speech-to-text)
 
-[Japanese Phoneme Control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/japanese)[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)
+[Echo Cancellation](https://docs.fish.audio/features/echo-cancellation)[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/voices/
 title: Find, design, and clone voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.180187+00:00
+fetched_at: 2026-12-25T14:58:17.723730+00:00
 ---
 
 # Find, design, and clone voices - Fish Audio
@@ -78,7 +78,7 @@ Use a recording you have permission to clone. Supply its exact transcript or omi
     fa voice create --audio sample.wav --text "The exact words in the sample." --title "Studio voice" --wait --json
     
 
-Use the returned `id` with `fa tts --voice`. The `--wait` option checks training for up to 120 seconds by default. Set `--timeout` in seconds to change the limit. A scoped key needs both `models:write` to create and `models:read` to check training. If `--wait` reports an error after creation, read `error.code` and `error.voice_id` from stderr with `--json`. If you lost the ID, check `fa voice list --mine --query "Studio voice"` before creating anything else. For `training_failed`, training has stopped. Waiting again cannot restart it. Check the recording and transcript before starting a new training job. For a timeout or temporary connection error, resume the check with the same workspace and credentials. Do not repeat the create request.
+`fa voice create` uploads the files as multipart form data. For a raw `fa api call POST /model`, use one `--file voices=sample.wav` per clip and supply text fields with `--field`. A 415 means creation did not start. Correct the encoding before submitting again. Use the returned `id` with `fa tts --voice`. The `--wait` option checks training for up to 120 seconds by default. Set `--timeout` in seconds to change the limit. A scoped key needs both `models:write` to create and `models:read` to check training. If `--wait` reports an error after creation, read `error.code` and `error.voice_id` from stderr with `--json`. If you lost the ID, check `fa voice list --mine --query "Studio voice"` before creating anything else. For `training_failed`, training has stopped. Waiting again cannot restart it. Check the recording and transcript before starting a new training job. For a timeout or temporary connection error, resume the check with the same workspace and credentials. Do not repeat the create request.
     
     
     fa voice wait VOICE_ID --timeout 300 --json

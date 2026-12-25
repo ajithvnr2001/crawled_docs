@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:29.978473+00:00
+fetched_at: 2026-12-25T14:58:14.533594+00:00
 ---
 
 # Streaming Speech to Text - Fish Audio
@@ -315,7 +315,7 @@ So do not stop your agent on `speech_start` or on a `draft`: noise opens turns a
 
 ## Smart Turn Detection
 
-In the default `auto` mode, the server’s turn detection decides when a turn ends, from what was said and how, not from silence alone.
+In the default `auto` mode, the server’s turn detection decides when a turn ends, from what was said and how, not from silence alone. Smart Turn Detection also works in [LiveKit Agents](https://docs.fish.audio/developer-guide/integrations/livekit) (Python): use the plugin’s `fishaudio.STT()` and pass `turn_handling=TurnHandlingOptions(turn_detection="stt")` (from `livekit.agents`) to `AgentSession`.
 
 ### Eager end of turn
 
@@ -360,7 +360,7 @@ Smart Turn Detection, including eager end of turn, backchannel detection and bac
 
 ## Latency
 
-Measured on the production service (`transcribe-stream-1`) with synthetic speech; see [Transcribe 2 benchmarks](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#benchmarks) for `transcribe-stream-2`:
+For `transcribe-stream-2`, see [Transcribe 2 benchmarks](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#benchmarks). Typical times on `transcribe-stream-1`:
 
   * The first text, a `draft` (with `results.drafts: true`), arrives about 0.5 seconds after speech starts.
   * `eager_end_of_turn` arrives about 0.6 seconds after the speaker stops.
@@ -372,7 +372,7 @@ Your network and how you send audio add to these times. Each result also waits f
 
 ### Audio
 
-Send 16-bit little-endian PCM, mono, at 8000, 12000, 16000, 22050, 24000, 32000, 44100 or 48000 Hz. The server converts the sample rate, so you never need to resample. It refuses any other `audio.format`, and reads every byte you send as PCM: MP3 or Opus bytes sent as PCM give no usable transcript and no error, so decode compressed audio to PCM first, as in the Quick start.
+Send 16-bit little-endian PCM, mono, at 8000, 12000, 16000, 22050, 24000, 32000, 44100 or 48000 Hz. The server converts the sample rate, so you never need to resample. It refuses any other `audio.format`, and reads every byte you send as PCM: MP3 or Opus bytes sent as PCM give no usable transcript and no error, so decode compressed audio to PCM first, as in the Quick start. If your app plays a voice through a loudspeaker, [remove its echo](https://docs.fish.audio/features/echo-cancellation) before you send the microphone audio.
 
 ### Speakers
 
@@ -396,7 +396,7 @@ Without `?model=`, the session runs on `transcribe-stream-1`. See [Connect from 
 
 ### Limits
 
-A session lasts up to 3 hours and a turn up to 60 seconds (past 50 seconds of turn length, the server may cut at a brief pause to avoid splitting a word). A session on an `ek-fish-` token also ends when the token’s `max_session_duration_seconds` runs out (close 4008), 3,600 seconds by default: mint the token with `max_session_duration_seconds` above `10800`, for example `14400`, to use the full 3 hours ([why](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#errors-and-close-codes)). Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio; see [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). See [Limits](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#limits) for the full list.
+A session lasts up to 3 hours and a turn up to 60 seconds (past 50 seconds of turn length, the server may cut at a brief pause to avoid splitting a word). A session on an `ek-fish-` token also ends when the token’s `max_session_duration_seconds` runs out (close 4008), 3,600 seconds by default: mint the token with `max_session_duration_seconds` above `10800`, for example `14400`, to use the full 3 hours ([why](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#errors-and-close-codes)). Each open connection counts against your speech-to-text concurrency limit, together with your `/v1/asr` requests, from the moment it opens until it closes, even while you send no audio; see [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). See [Limits](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#limits) for the full list.
 
 ### Pricing
 
@@ -406,7 +406,7 @@ Sessions are billed per second of session duration (the time the connection is o
   * **Pro speaker diarization (`results.diarization_mode: "pro"` on `transcribe-stream-2`)**: +$0.06 / session hour add-on, billed per second as a separate Realtime ASR line item (`diarization-pro`) while Pro diarization is active.
   * **`transcribe-stream-1`** : $0.36 / session hour.
 
-See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models). Before you go live, read [Streaming speech to text in production](https://docs.fish.audio/features/speech-to-text/production).
 
 ## Going further
 
@@ -432,4 +432,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/speech-to-text/realtime.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/speech-to-text/realtime)
 
-[Overview](https://docs.fish.audio/features/speech-to-text)[Choose a voice agent](https://docs.fish.audio/features/choose-voice-agent)
+[Overview](https://docs.fish.audio/features/speech-to-text)[Streaming in Production](https://docs.fish.audio/features/speech-to-text/production)

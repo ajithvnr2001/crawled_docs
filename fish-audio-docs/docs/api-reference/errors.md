@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.764382+00:00
+fetched_at: 2026-12-25T14:58:15.463254+00:00
 ---
 
 # Errors - Fish Audio
@@ -53,7 +53,7 @@ The saved audio file is tiny or won’t play| The request failed and its JSON er
 `402` although your account has credits| The API spends API credit (and the subscription credit of an API plan), not the credits of a fish.audio app subscription (`insufficient_balance`). Or the key reached its own spend limit (`api_key_spend_limit_exceeded`)| Add API credit on [API Billing](https://fish.audio/app/developers/billing/), or raise the key’s limit on [API Keys](https://fish.audio/app/api-keys).  
 `400` `Reference not found`| The `reference_id` does not name a voice the API can find| Copy the id again: on [My Voices](https://fish.audio/app/my-voices/), open the voice’s menu and choose **Copy Model Id**.  
 `400` `Failed to parse json request body: unknown variant ...`| A field has a value that is not allowed, for example `"format": "xyz"`| The message lists the allowed values.  
-`429` with only a few requests running| Every open request and WebSocket connection holds a slot of your [concurrency limit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits) until it ends (`concurrency_exceeded`)| Close connections you no longer use, then retry with backoff.  
+`429` with only a few requests running| Every request in progress and every open speech-to-text, Realtime or Duplex connection holds a slot of its product’s [concurrency limit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits) until it ends; a text-to-speech WebSocket holds one while it synthesizes (`concurrency_exceeded`)| Close connections you no longer use, then retry with backoff.  
 A WebSocket connection fails at once, or closes| The upgrade was refused with an HTTP status, or the session ended with a close code| See WebSocket errors.  
   
 ## Status codes
@@ -76,7 +76,7 @@ Status| Meaning| What to do
   
 ## Response shapes
 
-On `POST /v1/tts` and the voice model endpoints, a body that can’t be parsed, such as malformed JSON or MessagePack, returns `400` in the shape above, with a `message` that says what failed to parse. Other endpoints can answer a body they can’t parse with `422`. Some endpoints add fields. For example, `transcribe-1-pro` and `transcribe-2-pro` speech-to-text errors also include `code` and `request_id`; see [Speech to Text errors](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors). Some errors are not JSON: responses from the network edge in front of the API, such as some `413` or `5xx`. Check the response’s `Content-Type` before you decode the body as JSON. The endpoints in this table answer their own errors in another shape:
+`POST /model` accepts only `multipart/form-data`. Send each clip as a binary `voices` part and let your HTTP client set the boundary. If your client previously sent MessagePack, move each binary clip to a separate `voices` file part and send the matching `texts` fields in the same order. JSON, URL-encoded forms and MessagePack now return `415` with `{"status":415,"message":"Unsupported Media Type"}` before creation. Fix the encoding before resubmitting. If the connection times out and the outcome is unknown, check your voices before retrying. On `POST /v1/tts`, a body that can’t be parsed, such as malformed JSON or MessagePack, returns `400` in the shape above, with a `message` that says what failed to parse. Other endpoints can answer a body they can’t parse with `422`. Some endpoints add fields. For example, `transcribe-1-pro` and `transcribe-2-pro` speech-to-text errors also include `code` and `request_id`; see [Speech to Text errors](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors). Some errors are not JSON: responses from the network edge in front of the API, such as some `413` or `5xx`. Check the response’s `Content-Type` before you decode the body as JSON. The endpoints in this table answer their own errors in another shape:
 
 Where| Error body  
 ---|---  
@@ -106,7 +106,7 @@ Status and code| Message| Cause and what to do
 `402` `api_key_spend_limit_exceeded`| `API key spend limit exceeded for the current reset window`| The key, or the parent key of a token, reached its USD spend limit. Raise or reset it on [API Keys](https://fish.audio/app/api-keys), or wait for the reset.  
 `403` `insufficient_scope`| `this API key or ephemeral token does not have the required scope for this endpoint`| The scoped key or token lacks the scope named in `x-fish-required-scope`. Add it to the key, or mint the token with it. See [scopes](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes).  
 `403` `origin_not_allowed`| `request Origin is not allowed for this ephemeral token`| The token was minted with `allowed_origins` and the request’s `Origin` is missing or not in the list. Native apps send no `Origin`: mint their tokens without `allowed_origins`.  
-`429` `concurrency_exceeded`| Starts with `Too many requests. You have exceeded your current concurrency limit.`| Your account is at its [concurrency limit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). Retry with backoff, or raise the limit.  
+`429` `concurrency_exceeded`| Starts with `Too many requests. You have exceeded your current concurrency limit.`| Your account is at the [concurrency limit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits) of the product you called (named in `ratelimit-scope` when the header is present). Retry with backoff, or raise the limit.  
 `502` `upstream_connect_failed`, `504` `upstream_timeout`| `failed to reach upstream`, `upstream connect timed out`| The service behind the gateway could not be reached in time. Retry with backoff.  
 `503` `ephemeral_auth_unavailable`, `overloaded`, `shutting_down`, `region_unavailable`, `no_available_upstream`, `service_off`| A short message that ends in `retry` for the first three| Temporarily unavailable. Retry with backoff; `overloaded`, `shutting_down` and `region_unavailable` send `Retry-After: 1`.  
   

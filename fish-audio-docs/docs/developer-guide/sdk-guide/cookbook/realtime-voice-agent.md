@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent/
 title: Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.244583+00:00
+fetched_at: 2026-12-25T14:58:16.424607+00:00
 ---
 
 # Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
@@ -350,7 +350,7 @@ The server uses the conversation to recognize names and follow-ups:
 
 ## Capture audio well
 
-  * **Keep echo cancellation on.** Without it, the agent’s own voice reaches the microphone, opens turns and can be taken for the user. In a browser, request `echoCancellation: true` from `getUserMedia`. Some echo can remain even with echo cancellation. It is usually committed as a non-user turn, but it still opens turns (`speech_start`) while your agent speaks, which is why ducks need a cap. If the start of most replies is ducked, echo is leaking: check echo cancellation, or test with headphones.
+  * **Keep echo cancellation on.** Without it, the agent’s own voice reaches the microphone, opens turns and can be taken for the user. In a browser, request `echoCancellation: true` from `getUserMedia`. Some echo can remain even with echo cancellation. It is usually committed as a non-user turn, but it still opens turns (`speech_start`) while your agent speaks, which is why ducks need a cap. If the start of most replies is ducked, echo is leaking: check echo cancellation, or test with headphones. For apps, devices and phone calls, see [Echo Cancellation](https://docs.fish.audio/features/echo-cancellation).
   * **Turn automatic gain control off where you can** (`autoGainControl: false` in a browser), so quiet background sound is not amplified between phrases.
   * **Test with headphones first.** They keep the agent’s voice out of the microphone, so you can check turn-taking before you tune echo cancellation.
   * **Send audio as you capture it** , mono 16-bit PCM in 20–40 ms messages, at the device’s own rate if it is one of the supported rates. The server converts the rate, so do not resample. Telephony audio at 8 kHz is supported; decode μ-law or A-law call audio to 16-bit PCM first.
@@ -382,4 +382,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/sdk-guide/cookbook/realtime-voice-agent.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/sdk-guide/cookbook/realtime-voice-agent)
 
-[Build a voice agent loop: speech in, reply, speech out](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop)[Discover and reuse a Voice Library voice](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice)
+[Build a voice agent loop from a recorded file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop)[Discover and reuse a Voice Library voice](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice)

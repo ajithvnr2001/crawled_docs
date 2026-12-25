@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/tools/
 title: MCP Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.549942+00:00
+fetched_at: 2026-12-25T14:58:17.689524+00:00
 ---
 
 # MCP Tools - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * Voices
   * Speech and transcription
+    * Adjust speech speed and volume
     * Transcribe a file with multiple speakers
     * Share live speech with your assistant
     * Word timestamps for generated speech
@@ -67,6 +68,12 @@ Tool| What it does| Read-only| Charges credits
 `realtime_transcription`| Start a live microphone transcription.| | Yes  
 `get_transcription`| Read a paged file transcript or the latest shared live transcript on this connection, without running inference again.| Yes|   
   
+### Adjust speech speed and volume
+
+With `text_to_speech`, choose `s2.1-pro`, `s3-pro` or `drama-3`. Set `speed` from 0.5 to 2 (default 1) and `volume` from −20 to +20 dB (default 0). Negative values make the voice quieter. Changing either setting requires a paid plan or API credit. You can ask for a free quote before generating audio.
+
+> Use `text_to_speech` with `speed: 0.9`, `volume: -3` and `dry_run: true` for “The blue fish swims.” Show the estimate and stop there.
+
 ### Transcribe a file with multiple speakers
 
 Ask your assistant to transcribe an interview and identify the speakers. For example, pass these options to `speech_to_text` with the uploaded file’s `audio_url`.
@@ -128,7 +135,7 @@ Tool| What it does| Read-only| Charges credits
   
 ## Images and video
 
-Check the [model list and reference prices](https://docs.fish.audio/overview/mcp/models) for model IDs, supported operations, output sizes, counts, and durations. Ask your assistant for a fresh estimate before generating. Jobs run in the background, and finished results also appear in your [image and video history](https://fish.audio/app/image-video/history/). The agent can use a result from the same workspace as the input to another generation, for example to animate an image it made or to lip-sync a video to `text_to_speech` audio, without downloading it. For a talking avatar, set the `sourceAudio` input’s `object_key` to the `audio_url` returned by `text_to_speech` in the same workspace. Pass the portrait as `ref`. Use the same inputs for your estimate and the generation request.
+Check the [model list and reference prices](https://docs.fish.audio/overview/mcp/models) for model IDs, supported operations, output sizes, counts, and durations. Ask your assistant for a fresh estimate before generating. Jobs run in the background, and finished results also appear in your [image and video history](https://fish.audio/app/image-video/history/). The agent can use a result from the same workspace as the input to another generation, for example to animate an image it made or to lip-sync a video to `text_to_speech` audio, without downloading it. To transfer motion to a character, run `extract_video_depth` and poll `get_video_depth_extraction`. In the same workspace, call `generate_video` with model `happy-wan` and capability `reference`. Pass `depth_video.object_key` as `videoRef` and the character images as `ref`. Use `reference_video` only when supplying a video alone. For a talking avatar, set the `sourceAudio` input’s `object_key` to the `audio_url` returned by `text_to_speech` in the same workspace. Pass the portrait as `ref`. Use the same inputs for your estimate and the generation request.
 
 Tool| What it does| Read-only| Charges credits  
 ---|---|---|---  

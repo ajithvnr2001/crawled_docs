@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1/
 title: Migrate from S1 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.114423+00:00
+fetched_at: 2026-12-25T14:58:14.427770+00:00
 ---
 
 # Migrate from S1 - Fish Audio
@@ -46,7 +46,7 @@ S1 is deprecated and will be retired on December 31, 2026. After that date, requ
 
 After December 31, 2026, requests that specify `model: s1` are automatically served by `s3-pro` and billed as `s3-pro`. Both models have the same list price, $15.00 / M UTF-8 bytes. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). Your audio can still change, because S3 Pro treats some input and defaults differently than S1:
 
-  * S1-style `(happy)` emotion tags are not interpreted as tags, and the API does not convert them.
+  * Emotion tags use `[brackets]`. The API does not convert S1-style `(happy)` tags.
   * Loudness normalization is applied to the output.
   * Sampling and chunking parameters, such as `repetition_penalty`, are managed automatically by the service.
 
@@ -112,7 +112,7 @@ After (S3 Pro)
 
 ### Convert emotion tags
 
-S1 uses `(parenthesis)` tags, such as `(happy)`. S3 Pro and the S2 models use `[bracket]` tags, such as `[happy]`, and accept free-form natural language, such as `[whispers sweetly]`. The API does not convert old tags. S1-style `(happy)` text sent to S3 Pro is not interpreted as a tag, so replace each `(tag)` in your text with `[tag]`:
+S1 uses `(parenthesis)` tags, such as `(happy)`. S3 Pro and the S2 models use `[bracket]` tags, such as `[happy]`, and accept free-form natural language, such as `[whispers sweetly]`. The API does not convert old tags. S3 Pro still reacts to some of them, such as `(whispering)`, but `[brackets]` are its documented syntax, so replace each `(tag)` in your text with `[tag]`:
     
     
     S1: (happy) What a beautiful day! (laughing) I did not expect that.

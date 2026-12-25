@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/whatsapp/
 title: WhatsApp Business Calling - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.147402+00:00
+fetched_at: 2026-12-25T14:58:15.020146+00:00
 ---
 
 # WhatsApp Business Calling - Fish Audio
@@ -232,7 +232,7 @@ Response
           "whatsapp_account_id": "b2d4f6a8c0e24a6c8e0f1a3b5c7d9e1f",
           "whatsapp_settings": {
             "calling_enabled": true,
-            "messaging_enabled": true,
+            "messaging_enabled": false,
             "audio_reply_enabled": false,
             "typing_indicator_enabled": true
           }

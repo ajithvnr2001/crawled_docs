@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
 title: Speech to Text API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.323846+00:00
+fetched_at: 2026-12-25T14:58:16.145078+00:00
 ---
 
 # Speech to Text API - Fish Audio
@@ -420,7 +420,7 @@ With `transcribe-2-pro`, `verbatim` controls filler words and disfluencies, for 
 
 ### Key terms
 
-With `transcribe-2-pro`, send `keyterms` to list words or short phrases that may be spoken in the recording, such as names, products, and technical terms, so the transcript spells them as you list them. List only terms that are likely to occur: a listed term that is never said can occasionally appear in the transcript. Key terms have been tested on short clips in Chinese, Japanese, English, Korean, Spanish, French, German, Portuguese, and Italian.
+With `transcribe-2-pro`, send `keyterms` to list words or short phrases that may be spoken in the recording, such as names, products, and technical terms, so the transcript spells them as you list them. List only terms that are likely to occur: a listed term that is never said can occasionally appear in the transcript. Use key terms with speech in Chinese, Japanese, English, Korean, Spanish, French, German, Portuguese, or Italian.
 
   * **Encoding:** in multipart forms, repeat the `keyterms` field once per term. In MessagePack, send an array of strings.
   * **Count:** at most 128 terms per request, repeated terms included.

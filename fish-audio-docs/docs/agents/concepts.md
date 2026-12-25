@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/concepts/
 title: Voice Agents Core Concepts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:58.715959+00:00
+fetched_at: 2026-12-25T14:58:22.414787+00:00
 ---
 
 # Voice Agents Core Concepts - Fish Audio
@@ -128,14 +128,14 @@ Except [preview calls](https://docs.fish.audio/agents/test/preview-calls), which
 
 An agent talks with callers in one of two ways, set by its [speech model](https://docs.fish.audio/agents/build/voice-language#text-to-speech-model). In both, what the agent says comes from your prompt, tools, and knowledge sources. They differ in how the agent listens and speaks.
 
-  * **Cascade** (Drama 3, S2.1 Pro): three models in a chain. Speech recognition transcribes the caller, the LLM writes the reply, and a text-to-speech model speaks it. The agent listens while the caller talks and speaks once they finish.
+  * **Cascade** (Drama 3, S3 Pro, S2.1 Pro): three models in a chain. Speech recognition transcribes the caller, the LLM writes the reply, and a text-to-speech model speaks it. The agent listens while the caller talks and speaks once they finish.
   * **Full duplex** ([Live 3](https://docs.fish.audio/agents/build/voice-language#live-3-full-duplex)): one speech model listens while it speaks and decides when to talk. It backchannels naturally while the caller talks and acknowledges when they finish, then speaks the reply.
 
 
 
 | Cascade| Full duplex  
 ---|---|---  
-Models| Drama 3, S2.1 Pro| Live 3  
+Models| Drama 3, S3 Pro, S2.1 Pro| Live 3  
 Turn-taking| Takes turns: listens, then speaks| Listens while it speaks, and acknowledges the caller  
 Languages| All 52 speaking languages| English, Japanese, Chinese, Korean, Spanish, French, German, Portuguese. Sessions in other languages use the cascade  
 Voices| Any Voice Library voice, including your clones| Live 3’s own voices, or a Voice Library voice  

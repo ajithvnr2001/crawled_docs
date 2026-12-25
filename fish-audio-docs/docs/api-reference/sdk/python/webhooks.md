@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/webhooks/
 title: Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.120380+00:00
+fetched_at: 2026-12-25T14:58:16.471908+00:00
 ---
 
 # Webhooks - Fish Audio
@@ -20,6 +20,10 @@ Back to top
   * WebhookEvent Objects
   * InboundCallResponse Objects
     * dynamic_variables
+    * overrides
+    * end_user_id
+    * metadata
+    * llm_extra_body
     * unwrap
     * verify
 
@@ -86,11 +90,27 @@ A verified webhook or inbound-call request. **Attributes** :
     class InboundCallResponse(TypedDict)
     
 
-What to answer to a `call.inbound` request, as JSON with status 200.
+What to answer to a `call.inbound` request, as JSON with status 200. Every field is optional and sets something for this call only. The platform leaves out what it cannot use and still connects the call; `init_webhook_ignored` of the session (`client.agents.sessions.get()`) lists what it left out and why.
 
 #### dynamic_variables
 
-Values for the `{{placeholders}}` in the agent’s prompt.
+Values for the `{{placeholders}}` in the agent’s prompt and first message.
+
+#### overrides
+
+Changes to the agent’s config for this call, in the shape of `overrides` in `client.agents.sessions.create()`, such as `{"prompt": {"first_message": "Welcome back."}}`. A section with a value that is not valid is left out whole.
+
+#### end_user_id
+
+Your identifier for the caller, up to 256 characters. Find the caller’s sessions with `client.agents.sessions.list(end_user_id=...)`.
+
+#### metadata
+
+Your own key-value object, kept with the session, up to 16 KB.
+
+#### llm_extra_body
+
+A JSON object, up to 16 KB, forwarded to your custom LLM endpoint.
 
 #### unwrap
     

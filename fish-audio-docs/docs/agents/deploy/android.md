@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/android/
 title: Voice Agents Android SDK - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T18:05:12.036791+00:00
+fetched_at: 2026-12-25T14:58:22.172598+00:00
 ---
 
 # Voice Agents Android SDK - Fish Audio
@@ -33,7 +33,7 @@ Back to top
 
 
 
-Deploy
+Mobile
 
 # Voice Agents Android SDK
 
@@ -60,10 +60,6 @@ Create session tokens on your backend.
 ## Web SDK reference
 
 Events, session options, and error codes.
-
-## Source and example app
-
-The library and a one-screen example.
 
 ## Requirements
 
@@ -142,7 +138,7 @@ Show the call from the flows:
     conversation.messages.collect { messages -> /* the chat log, streaming entries included */ }
     
 
-Hang up with `conversation.endSession()`. The [example app](https://github.com/fishaudio/fish-agent-android/tree/main/example) is one screen that does all of this.
+Hang up with `conversation.endSession()`.
 
 ## The microphone permission
 
@@ -332,4 +328,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/deploy/android.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/deploy/android)
 
-[React Native Widget](https://docs.fish.audio/agents/deploy/react-native-widget)[Wire Protocol](https://docs.fish.audio/agents/deploy/protocol)
+[iOS SDK](https://docs.fish.audio/agents/deploy/ios)[Wire Protocol](https://docs.fish.audio/agents/deploy/protocol)

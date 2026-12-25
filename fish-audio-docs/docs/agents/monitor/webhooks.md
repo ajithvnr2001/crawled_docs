@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:50.453376+00:00
+fetched_at: 2026-12-25T14:58:15.145762+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio
@@ -466,7 +466,7 @@ Field| Webhook-specific behavior
 `caller_number`, `dialed_number`| Empty strings (`""`) on web sessions (where the sessions API returns `null`). On outbound calls, `caller_number` is the dialed party. `caller_number` is `""` when withheld.  
 `caller_id_withheld`| `true` when hidden, `false` on shown phone/WhatsApp, outbound, and older calls, `null` on web and non-call sessions. Sent on `call.ended`, `call.analyzed`, and `phone_call.dial_finished`.  
 `sip_call_id`| Empty string (`""`) on web sessions and unanswered outbound dials. See [Match calls with your SIP records](https://docs.fish.audio/agents/telephony/byo-sip#match-calls-with-your-sip-records).  
-`call_sid`| Matches the inbound call webhook on Twilio inbound calls. Empty string (`""`) on web, outbound, and BYO SIP calls.  
+`call_sid`| Twilio’s CallSid on calls through a Twilio number. On inbound calls it matches the inbound call webhook. Empty string (`""`) on web and BYO SIP calls and on unanswered outbound dials.  
 `campaign`| The [campaign](https://docs.fish.audio/agents/telephony/campaigns#follow-a-campaign) that placed the call, with `id`, `contact_id`, `attempt` and `callback`. `null` on every other session.  
 `batch_call_id`| Deprecated, always `null`. See `campaign`.  
   

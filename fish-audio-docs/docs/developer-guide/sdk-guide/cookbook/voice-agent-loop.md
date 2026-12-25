@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
-title: Build a voice agent loop: speech in, reply, speech out - Fish Audio
+title: Build a voice agent loop from a recorded file - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.134533+00:00
+fetched_at: 2026-12-25T14:58:20.843716+00:00
 ---
 
-# Build a voice agent loop: speech in, reply, speech out - Fish Audio
+# Build a voice agent loop from a recorded file - Fish Audio
 
 > Source: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 
@@ -22,7 +22,7 @@ Back to top
 
 Realtime
 
-# Build a voice agent loop: speech in, reply, speech out
+# Build a voice agent loop from a recorded file
 
 Copy pageCopy page
 

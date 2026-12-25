@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime/
 title: WebSocket Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:56.982605+00:00
+fetched_at: 2026-12-25T14:58:15.797549+00:00
 ---
 
 # WebSocket Realtime Speech to Text - Fish Audio
@@ -14,313 +14,313 @@ Messages
 Configure the Session
     
     
-    {
-      "type": "config",
-      "audio": {
-        "format": "pcm_s16le",
-        "sample_rate": 16000,
-        "channels": 1
-      },
-      "turn_detection": {
-        "mode": "auto",
-        "eager": true
-      },
-      "context": {
-        "terms": [
-          "Fish Audio"
-        ]
-      }
+    {  
+      "type": "config",  
+      "audio": {  
+        "format": "pcm_s16le",  
+        "sample_rate": 16000,  
+        "channels": 1  
+      },  
+      "turn_detection": {  
+        "mode": "auto",  
+        "eager": true  
+      },  
+      "context": {  
+        "terms": [  
+          "Fish Audio"  
+        ]  
+      }  
     }
 
 Send Audio
     
     
-    {
-      "type": "audio",
-      "data": "<binary PCM audio>"
+    {  
+      "type": "audio",  
+      "data": "<binary PCM audio>"  
     }
 
 Commit the Current Turn
     
     
-    {
-      "type": "finalize"
+    {  
+      "type": "finalize"  
     }
 
 Change Settings
     
     
-    {
-      "type": "configure",
-      "turn_detection": {
-        "mode": "vad",
-        "silence_timeout_ms": 900
-      }
+    {  
+      "type": "configure",  
+      "turn_detection": {  
+        "mode": "vad",  
+        "silence_timeout_ms": 900  
+      }  
     }
 
 Add Conversation Context
     
     
-    {
-      "type": "context_add",
-      "items": [
-        {
-          "role": "assistant",
-          "text": "Sure. Which day works for you?"
-        }
-      ]
+    {  
+      "type": "context_add",  
+      "items": [  
+        {  
+          "role": "assistant",  
+          "text": "Sure. Which day works for you?"  
+        }  
+      ]  
     }
 
 Keep the Session Open
     
     
-    {
-      "type": "keepalive"
+    {  
+      "type": "keepalive"  
     }
 
 End of Audio
     
     
-    {
-      "type": "audio_done"
+    {  
+      "type": "audio_done"  
     }
 
 Agent Speaking State
     
     
-    {
-      "type": "agent_speaking",
-      "speaking": true
+    {  
+      "type": "agent_speaking",  
+      "speaking": true  
     }
 
 Session Started
     
     
-    {
-      "type": "session_started",
-      "seq": 0,
-      "session_id": "s_ab12cd34",
-      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",
-      "config": {
-        "protocol_version": 1,
-        "model": "transcribe-stream-2",
-        "audio": {
-          "format": "pcm_s16le",
-          "sample_rate": 16000,
-          "channels": 1
-        },
-        "language_hints": [
-          "en"
-        ],
-        "turn_detection": {
-          "mode": "auto",
-          "eager": true,
-          "silence_timeout_ms": 5000
-        },
-        "results": {
-          "drafts": true,
-          "ignore_timestamps": true,
-          "diarize": true,
-          "tag_audio_events": true,
-          "speaker_turns": false,
-          "text_format": "written",
-          "verbatim": true,
-          "primary_speaker": false,
-          "diarization_mode": "standard",
-          "vad_events": false,
-          "eot_events": false
-        }
-      },
-      "limits": {
-        "max_session_ms": 10800000,
-        "max_turn_ms": 60000,
-        "max_frame_bytes": 1048576
-      }
+    {  
+      "type": "session_started",  
+      "seq": 0,  
+      "session_id": "s_ab12cd34",  
+      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",  
+      "config": {  
+        "protocol_version": 1,  
+        "model": "transcribe-stream-2",  
+        "audio": {  
+          "format": "pcm_s16le",  
+          "sample_rate": 16000,  
+          "channels": 1  
+        },  
+        "language_hints": [  
+          "en"  
+        ],  
+        "turn_detection": {  
+          "mode": "auto",  
+          "eager": true,  
+          "silence_timeout_ms": 5000  
+        },  
+        "results": {  
+          "drafts": true,  
+          "ignore_timestamps": true,  
+          "diarize": true,  
+          "tag_audio_events": true,  
+          "speaker_turns": false,  
+          "text_format": "written",  
+          "verbatim": true,  
+          "primary_speaker": false,  
+          "diarization_mode": "standard",  
+          "vad_events": false,  
+          "eot_events": false  
+        }  
+      },  
+      "limits": {  
+        "max_session_ms": 10800000,  
+        "max_turn_ms": 60000,  
+        "max_frame_bytes": 1048576  
+      }  
     }
 
 Turn Opened
     
     
-    {
-      "type": "speech_start",
-      "seq": 1,
-      "turn_index": 0,
-      "audio_ms": 300
+    {  
+      "type": "speech_start",  
+      "seq": 1,  
+      "turn_index": 0,  
+      "audio_ms": 300  
     }
 
 User Took the Turn
     
     
-    {
-      "type": "user_turn_taken",
-      "seq": 3,
-      "turn_index": 0,
-      "audio_ms": 1280
+    {  
+      "type": "user_turn_taken",  
+      "seq": 3,  
+      "turn_index": 0,  
+      "audio_ms": 1280  
     }
 
 Draft Transcript
     
     
-    {
-      "type": "draft",
-      "seq": 4,
-      "turn_index": 0,
-      "text": "what's the weather like",
-      "settled_text": "",
-      "language": "English",
-      "language_code": "en",
-      "audio_ms": 1800,
-      "audio_received_ms": 1900,
-      "audio_processed_ms": 1800,
-      "audio_committed_ms": 0
+    {  
+      "type": "draft",  
+      "seq": 4,  
+      "turn_index": 0,  
+      "text": "what's the weather like",  
+      "settled_text": "",  
+      "language": "English",  
+      "language_code": "en",  
+      "audio_ms": 1800,  
+      "audio_received_ms": 1900,  
+      "audio_processed_ms": 1800,  
+      "audio_committed_ms": 0  
     }
 
 Eager End of Turn
     
     
-    {
-      "type": "eager_end_of_turn",
-      "seq": 5,
-      "turn_index": 0,
-      "text": "What's the weather like?",
-      "language": "English",
-      "language_code": "en",
-      "audio_ms": 2240
+    {  
+      "type": "eager_end_of_turn",  
+      "seq": 5,  
+      "turn_index": 0,  
+      "text": "What's the weather like?",  
+      "language": "English",  
+      "language_code": "en",  
+      "audio_ms": 2240  
     }
 
 Turn Resumed
     
     
-    {
-      "type": "turn_resumed",
-      "seq": 6,
-      "turn_index": 0
+    {  
+      "type": "turn_resumed",  
+      "seq": 6,  
+      "turn_index": 0  
     }
 
 User Backchannel
     
     
-    {
-      "type": "user_backchannel",
-      "seq": 8,
-      "turn_index": 1,
-      "audio_ms": 3840
+    {  
+      "type": "user_backchannel",  
+      "seq": 8,  
+      "turn_index": 1,  
+      "audio_ms": 3840  
     }
 
 Committed Turn
     
     
-    {
-      "type": "committed",
-      "seq": 6,
-      "turn_index": 0,
-      "text": "What's the weather like?",
-      "language": "English",
-      "language_code": "en",
-      "audio_start_ms": 300,
-      "audio_end_ms": 2880,
-      "reason": "eot",
-      "degraded": false,
-      "user_turn": true,
-      "turn_kind": "user",
-      "audio_received_ms": 3000,
-      "audio_processed_ms": 2900,
-      "audio_committed_ms": 2880
+    {  
+      "type": "committed",  
+      "seq": 6,  
+      "turn_index": 0,  
+      "text": "What's the weather like?",  
+      "language": "English",  
+      "language_code": "en",  
+      "audio_start_ms": 300,  
+      "audio_end_ms": 2880,  
+      "reason": "eot",  
+      "degraded": false,  
+      "user_turn": true,  
+      "turn_kind": "user",  
+      "audio_received_ms": 3000,  
+      "audio_processed_ms": 2900,  
+      "audio_committed_ms": 2880  
     }
 
 Voice Activity
     
     
-    {
-      "type": "vad",
-      "seq": 12,
-      "audio_ms": 1100,
-      "score": 0.93
+    {  
+      "type": "vad",  
+      "seq": 12,  
+      "audio_ms": 1100,  
+      "score": 0.93  
     }
 
 End-of-Turn Likelihood
     
     
-    {
-      "type": "eot_prob",
-      "seq": 13,
-      "turn_index": 0,
-      "audio_ms": 2200,
-      "prob": 0.42
+    {  
+      "type": "eot_prob",  
+      "seq": 13,  
+      "turn_index": 0,  
+      "audio_ms": 2200,  
+      "prob": 0.42  
     }
 
 Configure Result
     
     
-    {
-      "type": "configured",
-      "seq": 1,
-      "ok": false,
-      "config": {
-        "protocol_version": 1,
-        "model": "transcribe-stream-2",
-        "audio": {
-          "format": "pcm_s16le",
-          "sample_rate": 16000,
-          "channels": 1
-        },
-        "turn_detection": {
-          "mode": "auto",
-          "eager": false,
-          "silence_timeout_ms": 5000
-        },
-        "results": {
-          "drafts": false,
-          "ignore_timestamps": true,
-          "diarize": true,
-          "tag_audio_events": true,
-          "speaker_turns": false,
-          "text_format": "written",
-          "verbatim": true,
-          "primary_speaker": false,
-          "diarization_mode": "standard",
-          "vad_events": false,
-          "eot_events": false
-        }
-      },
-      "message": "turn_detection.silence_timeout_ms must be between 3000 and 60000 in auto mode"
+    {  
+      "type": "configured",  
+      "seq": 1,  
+      "ok": false,  
+      "config": {  
+        "protocol_version": 1,  
+        "model": "transcribe-stream-2",  
+        "audio": {  
+          "format": "pcm_s16le",  
+          "sample_rate": 16000,  
+          "channels": 1  
+        },  
+        "turn_detection": {  
+          "mode": "auto",  
+          "eager": false,  
+          "silence_timeout_ms": 5000  
+        },  
+        "results": {  
+          "drafts": false,  
+          "ignore_timestamps": true,  
+          "diarize": true,  
+          "tag_audio_events": true,  
+          "speaker_turns": false,  
+          "text_format": "written",  
+          "verbatim": true,  
+          "primary_speaker": false,  
+          "diarization_mode": "standard",  
+          "vad_events": false,  
+          "eot_events": false  
+        }  
+      },  
+      "message": "turn_detection.silence_timeout_ms must be between 3000 and 60000 in auto mode"  
     }
 
 Progress
     
     
-    {
-      "type": "progress",
-      "seq": 30,
-      "audio_received_ms": 12000,
-      "audio_processed_ms": 12000,
-      "audio_committed_ms": 9600
+    {  
+      "type": "progress",  
+      "seq": 30,  
+      "audio_received_ms": 12000,  
+      "audio_processed_ms": 12000,  
+      "audio_committed_ms": 9600  
     }
 
 Error
     
     
-    {
-      "type": "error",
-      "seq": 1,
-      "code": 400,
-      "error_type": "unsupported_audio",
-      "message": "audio.sample_rate must be one of 8000, 12000, 16000, 22050, 24000, 32000, 44100, 48000",
-      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",
-      "recoverable": false
+    {  
+      "type": "error",  
+      "seq": 1,  
+      "code": 400,  
+      "error_type": "unsupported_audio",  
+      "message": "audio.sample_rate must be one of 8000, 12000, 16000, 22050, 24000, 32000, 44100, 48000",  
+      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",  
+      "recoverable": false  
     }
 
 Session Done
     
     
-    {
-      "type": "session_done",
-      "seq": 12,
-      "stats": {
-        "audio_ms": 8960,
-        "turns": 3,
-        "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c"
-      }
+    {  
+      "type": "session_done",  
+      "seq": 12,  
+      "stats": {  
+        "audio_ms": 8960,  
+        "turns": 3,  
+        "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c"  
+      }  
     }
 
 ASR (v1)
@@ -407,7 +407,7 @@ A browser cannot see why an upgrade was refused: the `WebSocket` fires `error`, 
 
 ### Sessions and billing
 
-Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as Realtime ASR. `transcribe-stream-2` is billed at a launch promotion price of $0.12 / session hour through December 31, 2026, and $0.26 / session hour from January 1, 2027 (08:00 UTC); `transcribe-stream-1` is $0.36 / session hour. On `transcribe-stream-2`, setting `results.diarization_mode: "pro"` adds $0.06 / session hour, billed per second while Pro diarization is active (see Diarization mode). See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+Each open connection counts against your speech-to-text concurrency limit, together with your `/v1/asr` requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as Realtime ASR. `transcribe-stream-2` is billed at a launch promotion price of $0.12 / session hour through December 31, 2026, and $0.26 / session hour from January 1, 2027 (08:00 UTC); `transcribe-stream-1` is $0.36 / session hour. On `transcribe-stream-2`, setting `results.diarization_mode: "pro"` adds $0.06 / session hour, billed per second while Pro diarization is active (see Diarization mode). See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
 ### Refused connections
 
@@ -618,7 +618,7 @@ For voice agents in `auto` mode: tell the server when your agent’s reply is in
   * **Timing:** it applies at the point in the audio where it arrives: after the audio you sent before it. Send it on the same connection as your audio, at the moment the reply starts or stops.
   * **Other modes:** in `vad` and `manual` mode it is accepted and remembered, and has no effect. After a switch to `auto`, the remembered value applies.
   * `speaking` must be a boolean. Anything else, or a message without it, is a recoverable `invalid_request` and changes nothing.
-  * Keep acoustic echo cancellation on. Without it, the agent’s own voice can reach the microphone, open turns, and be taken for the user.
+  * Keep acoustic echo cancellation on. Without it, the agent’s own voice can reach the microphone, open turns, and be taken for the user. See [Echo Cancellation](https://docs.fish.audio/features/echo-cancellation).
 
 
 
@@ -818,7 +818,7 @@ With `results.speaker_turns: true` (and `diarize` not `false`), `draft`, `eager_
   * **`eager_end_of_turn`** : `{ "speaker", "text", "confidence"?, "new" }` (never `start` or `end`).
   * **`committed`** : `{ "speaker", "text", "start"?, "end"?, "confidence"?, "new" }`.
 
-`speaker` is `"speaker:N"`. `text` is that speaker’s segment (trimmed, with tags removed and whitespace collapsed). `start` and `end` are seconds (three decimals) matching the aligned `words` for that segment; both are present only on a `committed` with `ignore_timestamps: false` when words fall in that segment, and absent otherwise. `confidence` is a number in `[0, 1]` (three decimals) indicating the server’s confidence in that speaker number, omitted when unscored. `new` is `true` the first time that speaker number appears in any text of the session. `speaker_turns` is omitted when `diarize` is `false` or on a degraded `committed`. Like `diarize`, `results.speaker_turns` is snapshotted when each turn opens and echoed in `session_started.config.results` and `configured.config.results`.
+`speaker` is `"speaker:N"`. `text` is that speaker’s segment (trimmed, with tags removed and whitespace collapsed). `start` and `end` are seconds (three decimals) matching the aligned `words` for that segment; both are present only on a `committed` with `ignore_timestamps: false` when words fall in that segment, and absent otherwise. `confidence` is a number in `[0, 1]` (three decimals) indicating the server’s confidence in that speaker number, omitted when unscored. `new` is `true` the first time that speaker number appears in any text of the session; a `committed` repeats the `new` of its turn’s last `eager_end_of_turn` if no `turn_resumed` followed it. `speaker_turns` is omitted when `diarize` is `false` or on a degraded `committed`. Like `diarize`, `results.speaker_turns` is snapshotted when each turn opens and echoed in `session_started.config.results` and `configured.config.results`.
 
 ### Primary speaker
 
@@ -972,313 +972,313 @@ Messages
 Configure the Session
     
     
-    {
-      "type": "config",
-      "audio": {
-        "format": "pcm_s16le",
-        "sample_rate": 16000,
-        "channels": 1
-      },
-      "turn_detection": {
-        "mode": "auto",
-        "eager": true
-      },
-      "context": {
-        "terms": [
-          "Fish Audio"
-        ]
-      }
+    {  
+      "type": "config",  
+      "audio": {  
+        "format": "pcm_s16le",  
+        "sample_rate": 16000,  
+        "channels": 1  
+      },  
+      "turn_detection": {  
+        "mode": "auto",  
+        "eager": true  
+      },  
+      "context": {  
+        "terms": [  
+          "Fish Audio"  
+        ]  
+      }  
     }
 
 Send Audio
     
     
-    {
-      "type": "audio",
-      "data": "<binary PCM audio>"
+    {  
+      "type": "audio",  
+      "data": "<binary PCM audio>"  
     }
 
 Commit the Current Turn
     
     
-    {
-      "type": "finalize"
+    {  
+      "type": "finalize"  
     }
 
 Change Settings
     
     
-    {
-      "type": "configure",
-      "turn_detection": {
-        "mode": "vad",
-        "silence_timeout_ms": 900
-      }
+    {  
+      "type": "configure",  
+      "turn_detection": {  
+        "mode": "vad",  
+        "silence_timeout_ms": 900  
+      }  
     }
 
 Add Conversation Context
     
     
-    {
-      "type": "context_add",
-      "items": [
-        {
-          "role": "assistant",
-          "text": "Sure. Which day works for you?"
-        }
-      ]
+    {  
+      "type": "context_add",  
+      "items": [  
+        {  
+          "role": "assistant",  
+          "text": "Sure. Which day works for you?"  
+        }  
+      ]  
     }
 
 Keep the Session Open
     
     
-    {
-      "type": "keepalive"
+    {  
+      "type": "keepalive"  
     }
 
 End of Audio
     
     
-    {
-      "type": "audio_done"
+    {  
+      "type": "audio_done"  
     }
 
 Agent Speaking State
     
     
-    {
-      "type": "agent_speaking",
-      "speaking": true
+    {  
+      "type": "agent_speaking",  
+      "speaking": true  
     }
 
 Session Started
     
     
-    {
-      "type": "session_started",
-      "seq": 0,
-      "session_id": "s_ab12cd34",
-      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",
-      "config": {
-        "protocol_version": 1,
-        "model": "transcribe-stream-2",
-        "audio": {
-          "format": "pcm_s16le",
-          "sample_rate": 16000,
-          "channels": 1
-        },
-        "language_hints": [
-          "en"
-        ],
-        "turn_detection": {
-          "mode": "auto",
-          "eager": true,
-          "silence_timeout_ms": 5000
-        },
-        "results": {
-          "drafts": true,
-          "ignore_timestamps": true,
-          "diarize": true,
-          "tag_audio_events": true,
-          "speaker_turns": false,
-          "text_format": "written",
-          "verbatim": true,
-          "primary_speaker": false,
-          "diarization_mode": "standard",
-          "vad_events": false,
-          "eot_events": false
-        }
-      },
-      "limits": {
-        "max_session_ms": 10800000,
-        "max_turn_ms": 60000,
-        "max_frame_bytes": 1048576
-      }
+    {  
+      "type": "session_started",  
+      "seq": 0,  
+      "session_id": "s_ab12cd34",  
+      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",  
+      "config": {  
+        "protocol_version": 1,  
+        "model": "transcribe-stream-2",  
+        "audio": {  
+          "format": "pcm_s16le",  
+          "sample_rate": 16000,  
+          "channels": 1  
+        },  
+        "language_hints": [  
+          "en"  
+        ],  
+        "turn_detection": {  
+          "mode": "auto",  
+          "eager": true,  
+          "silence_timeout_ms": 5000  
+        },  
+        "results": {  
+          "drafts": true,  
+          "ignore_timestamps": true,  
+          "diarize": true,  
+          "tag_audio_events": true,  
+          "speaker_turns": false,  
+          "text_format": "written",  
+          "verbatim": true,  
+          "primary_speaker": false,  
+          "diarization_mode": "standard",  
+          "vad_events": false,  
+          "eot_events": false  
+        }  
+      },  
+      "limits": {  
+        "max_session_ms": 10800000,  
+        "max_turn_ms": 60000,  
+        "max_frame_bytes": 1048576  
+      }  
     }
 
 Turn Opened
     
     
-    {
-      "type": "speech_start",
-      "seq": 1,
-      "turn_index": 0,
-      "audio_ms": 300
+    {  
+      "type": "speech_start",  
+      "seq": 1,  
+      "turn_index": 0,  
+      "audio_ms": 300  
     }
 
 User Took the Turn
     
     
-    {
-      "type": "user_turn_taken",
-      "seq": 3,
-      "turn_index": 0,
-      "audio_ms": 1280
+    {  
+      "type": "user_turn_taken",  
+      "seq": 3,  
+      "turn_index": 0,  
+      "audio_ms": 1280  
     }
 
 Draft Transcript
     
     
-    {
-      "type": "draft",
-      "seq": 4,
-      "turn_index": 0,
-      "text": "what's the weather like",
-      "settled_text": "",
-      "language": "English",
-      "language_code": "en",
-      "audio_ms": 1800,
-      "audio_received_ms": 1900,
-      "audio_processed_ms": 1800,
-      "audio_committed_ms": 0
+    {  
+      "type": "draft",  
+      "seq": 4,  
+      "turn_index": 0,  
+      "text": "what's the weather like",  
+      "settled_text": "",  
+      "language": "English",  
+      "language_code": "en",  
+      "audio_ms": 1800,  
+      "audio_received_ms": 1900,  
+      "audio_processed_ms": 1800,  
+      "audio_committed_ms": 0  
     }
 
 Eager End of Turn
     
     
-    {
-      "type": "eager_end_of_turn",
-      "seq": 5,
-      "turn_index": 0,
-      "text": "What's the weather like?",
-      "language": "English",
-      "language_code": "en",
-      "audio_ms": 2240
+    {  
+      "type": "eager_end_of_turn",  
+      "seq": 5,  
+      "turn_index": 0,  
+      "text": "What's the weather like?",  
+      "language": "English",  
+      "language_code": "en",  
+      "audio_ms": 2240  
     }
 
 Turn Resumed
     
     
-    {
-      "type": "turn_resumed",
-      "seq": 6,
-      "turn_index": 0
+    {  
+      "type": "turn_resumed",  
+      "seq": 6,  
+      "turn_index": 0  
     }
 
 User Backchannel
     
     
-    {
-      "type": "user_backchannel",
-      "seq": 8,
-      "turn_index": 1,
-      "audio_ms": 3840
+    {  
+      "type": "user_backchannel",  
+      "seq": 8,  
+      "turn_index": 1,  
+      "audio_ms": 3840  
     }
 
 Committed Turn
     
     
-    {
-      "type": "committed",
-      "seq": 6,
-      "turn_index": 0,
-      "text": "What's the weather like?",
-      "language": "English",
-      "language_code": "en",
-      "audio_start_ms": 300,
-      "audio_end_ms": 2880,
-      "reason": "eot",
-      "degraded": false,
-      "user_turn": true,
-      "turn_kind": "user",
-      "audio_received_ms": 3000,
-      "audio_processed_ms": 2900,
-      "audio_committed_ms": 2880
+    {  
+      "type": "committed",  
+      "seq": 6,  
+      "turn_index": 0,  
+      "text": "What's the weather like?",  
+      "language": "English",  
+      "language_code": "en",  
+      "audio_start_ms": 300,  
+      "audio_end_ms": 2880,  
+      "reason": "eot",  
+      "degraded": false,  
+      "user_turn": true,  
+      "turn_kind": "user",  
+      "audio_received_ms": 3000,  
+      "audio_processed_ms": 2900,  
+      "audio_committed_ms": 2880  
     }
 
 Voice Activity
     
     
-    {
-      "type": "vad",
-      "seq": 12,
-      "audio_ms": 1100,
-      "score": 0.93
+    {  
+      "type": "vad",  
+      "seq": 12,  
+      "audio_ms": 1100,  
+      "score": 0.93  
     }
 
 End-of-Turn Likelihood
     
     
-    {
-      "type": "eot_prob",
-      "seq": 13,
-      "turn_index": 0,
-      "audio_ms": 2200,
-      "prob": 0.42
+    {  
+      "type": "eot_prob",  
+      "seq": 13,  
+      "turn_index": 0,  
+      "audio_ms": 2200,  
+      "prob": 0.42  
     }
 
 Configure Result
     
     
-    {
-      "type": "configured",
-      "seq": 1,
-      "ok": false,
-      "config": {
-        "protocol_version": 1,
-        "model": "transcribe-stream-2",
-        "audio": {
-          "format": "pcm_s16le",
-          "sample_rate": 16000,
-          "channels": 1
-        },
-        "turn_detection": {
-          "mode": "auto",
-          "eager": false,
-          "silence_timeout_ms": 5000
-        },
-        "results": {
-          "drafts": false,
-          "ignore_timestamps": true,
-          "diarize": true,
-          "tag_audio_events": true,
-          "speaker_turns": false,
-          "text_format": "written",
-          "verbatim": true,
-          "primary_speaker": false,
-          "diarization_mode": "standard",
-          "vad_events": false,
-          "eot_events": false
-        }
-      },
-      "message": "turn_detection.silence_timeout_ms must be between 3000 and 60000 in auto mode"
+    {  
+      "type": "configured",  
+      "seq": 1,  
+      "ok": false,  
+      "config": {  
+        "protocol_version": 1,  
+        "model": "transcribe-stream-2",  
+        "audio": {  
+          "format": "pcm_s16le",  
+          "sample_rate": 16000,  
+          "channels": 1  
+        },  
+        "turn_detection": {  
+          "mode": "auto",  
+          "eager": false,  
+          "silence_timeout_ms": 5000  
+        },  
+        "results": {  
+          "drafts": false,  
+          "ignore_timestamps": true,  
+          "diarize": true,  
+          "tag_audio_events": true,  
+          "speaker_turns": false,  
+          "text_format": "written",  
+          "verbatim": true,  
+          "primary_speaker": false,  
+          "diarization_mode": "standard",  
+          "vad_events": false,  
+          "eot_events": false  
+        }  
+      },  
+      "message": "turn_detection.silence_timeout_ms must be between 3000 and 60000 in auto mode"  
     }
 
 Progress
     
     
-    {
-      "type": "progress",
-      "seq": 30,
-      "audio_received_ms": 12000,
-      "audio_processed_ms": 12000,
-      "audio_committed_ms": 9600
+    {  
+      "type": "progress",  
+      "seq": 30,  
+      "audio_received_ms": 12000,  
+      "audio_processed_ms": 12000,  
+      "audio_committed_ms": 9600  
     }
 
 Error
     
     
-    {
-      "type": "error",
-      "seq": 1,
-      "code": 400,
-      "error_type": "unsupported_audio",
-      "message": "audio.sample_rate must be one of 8000, 12000, 16000, 22050, 24000, 32000, 44100, 48000",
-      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",
-      "recoverable": false
+    {  
+      "type": "error",  
+      "seq": 1,  
+      "code": 400,  
+      "error_type": "unsupported_audio",  
+      "message": "audio.sample_rate must be one of 8000, 12000, 16000, 22050, 24000, 32000, 44100, 48000",  
+      "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c",  
+      "recoverable": false  
     }
 
 Session Done
     
     
-    {
-      "type": "session_done",
-      "seq": 12,
-      "stats": {
-        "audio_ms": 8960,
-        "turns": 3,
-        "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c"
-      }
+    {  
+      "type": "session_done",  
+      "seq": 12,  
+      "stats": {  
+        "audio_ms": 8960,  
+        "turns": 3,  
+        "request_id": "0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c"  
+      }  
     }
 
 Security Schemes

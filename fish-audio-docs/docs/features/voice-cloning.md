@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.816471+00:00
+fetched_at: 2026-12-25T14:58:14.386090+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -27,7 +27,7 @@ Back to top
 
 
 
-Core Features
+Voices
 
 # Voice Cloning
 
@@ -284,9 +284,9 @@ Use `reference_id` in any generation.
 
 List, update, and delete your voice models.
 
-## Cloning best practices
+## Record a voice sample
 
-Get the most natural results from your samples.
+The room, the microphone, and what to say.
 
 ## Create Model API
 

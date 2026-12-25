@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/phone-numbers/
 title: Phone Numbers for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:32.310134+00:00
+fetched_at: 2026-12-25T14:58:14.965341+00:00
 ---
 
 # Phone Numbers for Voice Agents - Fish Audio
@@ -180,7 +180,7 @@ A `whatsapp` number has four switches, returned as `whatsapp_settings`:
 Switch| Default| Description  
 ---|---|---  
 `calling_enabled`| `true`| Whether the number takes WhatsApp calls.  
-`messaging_enabled`| `true`| Whether the number answers WhatsApp text messages.  
+`messaging_enabled`| `false`| Whether the number answers WhatsApp text messages (off by default).  
 `audio_reply_enabled`| `false`| Reply to messages with a voice note instead of text.  
 `typing_indicator_enabled`| `true`| Show the typing indicator while the agent prepares a reply.  
   

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.149927+00:00
+fetched_at: 2026-12-25T14:58:14.901801+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -20,6 +20,7 @@ Back to top
   * Connect with an SDK
   * Handle a conversation
     * 1\. Start the session and audio clock
+    * Tune backchannels
     * Apply the session’s spoken-text rules
     * 2\. Prepare a response during a pause
     * 3\. Execute tools at the right time
@@ -37,7 +38,7 @@ Back to top
 
 
 
-Core Features
+Build a Voice Agent
 
 # Duplex API
 
@@ -92,7 +93,7 @@ Fill in `config.toml` with your Fish Audio API key and Vertex AI credentials pat
 
 ## Connect with an SDK
 
-The Python, JavaScript, and Go SDKs open the connection for you: `client.duplex.converse()` in `fish-audio-sdk` 1.16.0 or later, `fishAudio.duplex.converse()` in `fish-audio` 0.15.0 or later (Node.js only), and `client.Duplex.Converse()` in `fish-audio-go` 1.10.0 or later. The SDK sends `session.start`, encodes every frame as MessagePack, starts sending your audio after `session.started`, and sends silence when your audio falls behind real time, so the session’s audio clock keeps running. This program is one complete turn. The caller’s question is read from `question.pcm` (16-bit mono PCM at 16 kHz) at real-time pace, the agent answers with your text, all of the agent’s audio, silence included, is saved to `agent.pcm`, and the call ends after the answer’s `reply.done`. To make `question.pcm` from a recording of one short spoken question, run `ffmpeg -i question.wav -ac 1 -ar 16000 -f s16le question.pcm`.
+The Python, JavaScript, and Go SDKs open the connection for you: `client.duplex.converse()` in `fish-audio-sdk` 1.16.0 or later, `fishAudio.duplex.converse()` in `fish-audio` 0.15.0 or later (Node.js only), and `client.Duplex.Converse()` in `fish-audio-go` 1.10.0 or later. The SDK sends `session.start`, encodes every frame as MessagePack, starts sending your audio after `session.started`, and sends silence when your audio falls behind real time, so the session’s audio clock keeps running. Install the SDK first: `pip install --upgrade fish-audio-sdk`, `npm install fish-audio`, or, in a Go module, `go get github.com/fishaudio/fish-audio-go`. This program is one complete turn. The caller’s question is read from `question.pcm` (16-bit mono PCM at 16 kHz) at real-time pace, the agent answers with your text, all of the agent’s audio, silence included, is saved to `agent.pcm`, and the call ends after the answer’s `reply.done`. To make `question.pcm` from a recording of one short spoken question, run `ffmpeg -i question.wav -ac 1 -ar 16000 -f s16le question.pcm`.
 
 Python
 
@@ -337,7 +338,11 @@ Send `session.start` once, immediately after connecting, as the first binary Mes
     }
     
 
-See Choose a voice for Clara and the other preset reference IDs. Omitting `voice` selects the service’s default. A voice may need preparation, so use `session.started` as the readiness signal. The agent speaks English by default. See Choose a language to change it. The optional keyterms help Fish recognize menu items in the caller’s speech. Send audio continuously in real time in 20–100 ms chunks, including silence. The caller audio stream drives the session clock. Each WebSocket frame must contain one MessagePack map; `audio.data` is raw MessagePack binary, not base64 or an array of integers. For `pcm_s16le`, silence is zero-valued samples. Set `audio.noise_cancellation: true` to request server-side denoising of caller audio. It is off by default in the API; the starter requests it by default. Check `session.started.noise_cancellation.on` to confirm it is active and `delay_ms` for the added listening delay. If the service does not offer denoising, the session continues with `on: false`. It does not change the agent’s output audio. Use the current field name: the old `audio.noise_cancel` spelling is rejected with `invalid_session_start` and close code `4400`. The Duplex API does not cancel echo, even with noise cancellation on. Send caller audio with the agent’s own voice already removed; otherwise the agent can interrupt or answer itself. In a browser, request `echoCancellation: true` from `getUserMedia`. On a call over the phone network, the caller’s phone and the network usually remove the echo. If the agent still interrupts or answers itself, cancel the remaining echo in your client, telephony setup, or backend. Read the negotiated input and output rates from `session.started.audio`, and configure playback using `output_sample_rate`. Use `session.started.limits` for the current message, text, held-reply, idle, and session limits. If you buffer speaker audio, set `playback.delay_ms` to reflect that delay so interruption alignment can account for it. You can also tune autonomous backchannels with `backchannel.strength` (`1`–`10`) or enable caller speech boundary events with `turns.speech_started: true`. See the [Converse reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse) for all fields and supported audio formats.
+See Choose a voice for Clara and the other preset reference IDs. Omitting `voice` selects the service’s default. A voice may need preparation, so use `session.started` as the readiness signal. The agent speaks English by default. See Choose a language to change it. The optional keyterms help Fish recognize menu items in the caller’s speech. Send audio continuously in real time in 20–100 ms chunks, including silence. The caller audio stream drives the session clock. Each WebSocket frame must contain one MessagePack map; `audio.data` is raw MessagePack binary, not base64 or an array of integers. For `pcm_s16le`, silence is zero-valued samples. Set `audio.noise_cancellation: true` to request server-side denoising of caller audio. It is off by default in the API; the starter requests it by default. Check `session.started.noise_cancellation.on` to confirm it is active and `delay_ms` for the added listening delay. If the service does not offer denoising, the session continues with `on: false`. It does not change the agent’s output audio. Use the current field name: the old `audio.noise_cancel` spelling is rejected with `invalid_session_start` and close code `4400`. The Duplex API does not cancel echo, even with noise cancellation on. Send caller audio with the agent’s own voice already removed; otherwise the agent can interrupt or answer itself. In a browser, request `echoCancellation: true` from `getUserMedia`. On a phone call, the phone network does not remove the echo of a caller’s speakerphone. See [Echo Cancellation](https://docs.fish.audio/features/echo-cancellation) for code and phone calls. Read the negotiated input and output rates from `session.started.audio`, and configure playback using `output_sample_rate`. Use `session.started.limits` for the current message, text, held-reply, idle, and session limits. If you buffer speaker audio, set `playback.delay_ms` to reflect that delay so interruption alignment can account for it. You can also enable caller speech boundary events with `turns.speech_started: true`. See the [Converse reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse) for all fields and supported audio formats.
+
+#### Tune backchannels
+
+Backchannels are the short “mm-hmm” or “okay” the agent says while the caller talks. To set how readily it says them, send `backchannel.strength` in `session.start`: a whole number from `1` to `10`, lower for fewer. Leave it out for the service’s default.
 
 #### Apply the session’s spoken-text rules
 
@@ -726,7 +731,7 @@ Track model time to first token, turn commit to first audio, tool duration, and 
 
 ## Pricing
 
-The Duplex API (`live-3`) costs **$1.00 / session hour** , billed per session second from `session.started` until close (including silence and `listen.pause` time) and rounded up to the nearest second. Maximum session duration is 30 minutes (`1,800` seconds, or at most $0.50 per session). Connections that fail or close before `session.started` are not billed. Each open Duplex WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#duplex-api) and [Concurrent Request Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits).
+The Duplex API (`live-3`) costs **$1.00 / session hour** , billed per session second from `session.started` until close (including silence and `listen.pause` time) and rounded up to the nearest second. Maximum session duration is 30 minutes (`1,800` seconds, or at most $0.50 per session). Connections that fail or close before `session.started` are not billed. Each open Duplex WebSocket session holds one concurrency slot from the moment it opens until it closes. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#duplex-api) and [Concurrent Request Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits).
 
 ## Protocol reference
 
@@ -740,4 +745,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/duplex-api.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/duplex-api)
 
-[Choose a voice agent](https://docs.fish.audio/features/choose-voice-agent)[Fish Realtime](https://docs.fish.audio/features/fish-realtime)
+[Realtime in a browser](https://docs.fish.audio/features/fish-realtime-browser)[Echo Cancellation](https://docs.fish.audio/features/echo-cancellation)

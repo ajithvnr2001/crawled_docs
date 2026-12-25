@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/tts/
 title: Generate and play speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.356749+00:00
+fetched_at: 2026-12-25T14:58:20.798260+00:00
 ---
 
 # Generate and play speech - Fish Audio
@@ -37,7 +37,7 @@ To synthesize speech, [sign in or set a team key](https://docs.fish.audio/cli/au
 
 ## Choose a model and a voice
 
-`--model` selects the synthesis engine (default `s3-pro`). `--voice` selects the speaker. Omit it to use the service default. Use `fa models` to compare TTS and ASR engines, or narrow the list by task. Inspect a model with `get` to see its parameters and usage.
+`--model` selects the synthesis engine (default `s3-pro`). `--voice` selects the speaker. Omit it to use the service default. For `s3-pro-free` and `s2.1-pro-free`, omit `--speed` and `--volume` or use the defaults `--speed 1 --volume 0`. Starting in CLI 0.5.1, changing either value by more than 0.000001 returns `invalid_input` before any request, including when streaming over WebSocket. Use `fa models` to compare TTS and ASR engines, or narrow the list by task. Inspect a model with `get` to see its parameters and usage.
     
     
     fa tts models

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/choose-voice-agent/
 title: Choose how to build a voice agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.662713+00:00
+fetched_at: 2026-12-25T14:58:15.856156+00:00
 ---
 
 # Choose how to build a voice agent - Fish Audio
@@ -22,7 +22,7 @@ Back to top
 
 
 
-Core Features
+Build a Voice Agent
 
 # Choose how to build a voice agent
 
@@ -63,7 +63,7 @@ Compare| Agent Platform| Fish Realtime| Duplex API| Your own pipeline
 ---|---|---|---|---  
 Hears tone of voice| Only in realtime mode¹| Yes (Realtime1-Mini)| If your own model reads the audio| No: a transcript  
 You can replace| LLM¹, voice, speech recognition¹| Voice| LLM, voice, speech recognition| Every part, turn-taking included  
-Languages| 52¹| Evaluated on English calls only| 8| 52 language hints for speech to text, 68 for text to speech  
+Languages| 52¹| [Evaluated on English calls only](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#language)| 8| 52 language hints for speech to text, 68 for text to speech  
 Price| From [$0.0325 / min](https://docs.fish.audio/agents/pricing) through Dec 31, 2026| [$1.20 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#fish-realtime)| [$1.00 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#duplex-api) \+ your LLM| [$0.12 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#api-pricing) speech to text through Dec 31, 2026, + text to speech and your LLM  
   
 ¹ Agent Platform: the default, Live 3, listens itself and speaks 8 languages; a text-to-speech voice (the cascade) speaks the others and listens through speech recognition, Deepgram Nova-3 by default. [Realtime mode](https://docs.fish.audio/agents/build/realtime-mode) runs Realtime1-Mini alone, without your LLM or speech recognition, evaluated on English calls only; picked as the LLM of a pipeline, it reads the transcript.
@@ -180,7 +180,7 @@ Price| From [$0.0325 / min](https://docs.fish.audio/agents/pricing) through Dec 
 
   * **LiveKit, through LiveKit Inference:** `AgentSession(llm="fishaudio/realtime-1-mini")`, with LiveKit credentials (Python, `livekit-agents` 1.9.4 or later).
   * **LiveKit, with your Fish Audio key:** `AgentSession(llm=fishaudio.realtime.RealtimeModel())` after `from livekit.plugins import fishaudio` (`livekit-plugins-fishaudio` 1.9.3 or later; Node.js: `@livekit/agents-plugin-fishaudio` 1.12.1 or later).
-  * **Pipecat:** no Realtime API service; [Chat Completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions) works through `OpenAILLMService(base_url="https://api.fish.audio/v1", settings=OpenAILLMService.Settings(model="realtime-1-mini"))` from `pipecat.services.openai.llm` (tested with text replies, `pipecat-ai` 1.19.0).
+  * **Pipecat:** no Realtime API service; [Chat Completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions) works through `OpenAILLMService(base_url="https://api.fish.audio/v1", settings=OpenAILLMService.Settings(model="realtime-1-mini"))` from `pipecat.services.openai.llm` (text replies, `pipecat-ai` 1.19.0 or later).
   * **Price:** Chat Completions is billed by tokens ([Fish Realtime pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#fish-realtime)).
   * [Quickstart →](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#quickstart)
 
@@ -341,4 +341,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/choose-voice-agent.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/choose-voice-agent)
 
-[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)[Duplex API](https://docs.fish.audio/features/duplex-api)
+[Web App](https://docs.fish.audio/overview/platform)[Fish Realtime](https://docs.fish.audio/features/fish-realtime)

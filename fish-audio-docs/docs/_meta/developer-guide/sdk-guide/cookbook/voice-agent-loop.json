@@ -1,7 +1,7 @@
 {
   "url": "https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/",
   "file": "developer-guide/sdk-guide/cookbook/voice-agent-loop.md",
-  "title": "Build a voice agent loop: speech in, reply, speech out - Fish Audio",
+  "title": "Build a voice agent loop from a recorded file - Fish Audio",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-12-23T15:01:43.135014+00:00"
+  "fetched_at": "2026-12-25T14:58:20.843966+00:00"
 }

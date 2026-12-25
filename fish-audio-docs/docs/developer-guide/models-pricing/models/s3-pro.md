@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro/
 title: S3 Pro - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.003867+00:00
+fetched_at: 2026-12-25T14:58:14.467187+00:00
 ---
 
 # S3 Pro - Fish Audio
@@ -125,7 +125,7 @@ Bare URLs, numbered lists, tables, code blocks, `[bracket]` directions, and `<|�
 
 ### Reserved tokens
 
-The `<|…|>` tokens you can write in your text are speaker tags (`<|speaker:0|>`) and [phoneme markers](https://docs.fish.audio/developer-guide/core-features/fine-grained-control) (`<|phoneme_start|>`, `<|phoneme_end|>`). The model’s other reserved tokens in that form are removed before synthesis, with no error. Text with nothing to read, such as an empty string, only punctuation (`...`), or only reserved tokens, is not an error either: `POST /v1/tts` returns `200` with no speech. A `wav` response holds only the file header, and an `mp3` response holds a few frames of silence.
+The `<|…|>` tokens you can write in your text are speaker tags (`<|speaker:0|>`) and [phoneme markers](https://docs.fish.audio/developer-guide/core-features/fine-grained-control) (`<|phoneme_start|>`, `<|phoneme_end|>`). The model’s other reserved tokens in that form are removed before synthesis, with no error as long as other text remains. Text with nothing to read, such as an empty string, only punctuation (`...`), or only speaker tags or removed tokens, is an error: `POST /v1/tts` returns `400` with the message `Text contains no speakable content`.
 
 ## Generation settings
 

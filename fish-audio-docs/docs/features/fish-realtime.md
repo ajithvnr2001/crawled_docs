@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.829454+00:00
+fetched_at: 2026-12-25T14:58:16.322811+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -22,7 +22,7 @@ Back to top
 
 
 
-Core Features
+Build a Voice Agent
 
 # Fish Realtime
 
@@ -36,7 +36,7 @@ Compare| Realtime API Like a phone call: the line stays open, and the caller can
 ---|---|---  
 Use it when| Your app streams the live call to the model; so does the Fish Audio plugin for LiveKit| Your voice agent tool already decides turns: LiveKit Agents, Pipecat or Vapi through their OpenAI-compatible LLM; Retell through your custom LLM server  
 Who decides the caller has finished turn detection| The model (by default); the caller can interrupt| You or your voice agent tool  
-Who remembers the conversation| Fish Audio, during the call| You: resend the conversation each request  
+Who remembers the conversation| Fish Audio, during the call; you can’t choose where an added message goes| You: resend the conversation each request; you can insert memory between earlier turns  
 Audio| Both directions at once| A recording of the caller in; speech or text back  
 Connection for developers| One WebSocket, open for the whole call `wss://api.fish.audio/v1/realtime?model=realtime-1-mini`| One HTTP request per reply `POST /v1/chat/completions`  
 Price| $1.20 per hour connected| By usage (tokens of text and audio), about $1.20 per hour of a typical multi-turn call  
@@ -118,6 +118,8 @@ Fish Audio does it You do it
         f.write(base64.b64decode(audio.data))
     
 
+To speak with it yourself, [talk to Fish Realtime in a browser](https://docs.fish.audio/features/fish-realtime-browser): one page and one small server.
+
 ## Capabilities
 
 Capability| Realtime API| Chat Completions  
@@ -125,6 +127,7 @@ Capability| Realtime API| Chat Completions
 Direct audio understanding| Caller audio goes straight to the model; no transcription step.  
 Turn detection and barge-in| Hears when the caller is done, lets them talk over the agent (barge-in), ignores “mm-hm” (backchannels). Manual: `turn_detection: null`.| —  
 Custom Fish Audio voices (32-hex ID, cloned and designed included)| In `session.update`| In `audio.voice`, required; an OpenAI voice name plays the default voice  
+System prompt (stored memory can go here)| `instructions` in `session.update`| A `system` message at the start of `messages`  
 Function calling (JSON-schema tools)| In `session.update`; reply with `function_call_output`. Forced `tool_choice` acts as `"auto"`.| Standard `tools`; reply with a `tool` message next request. Forced `tool_choice`: `400`.  
 Protocol| OpenAI Realtime GA event names; existing clients need minimal changes| OpenAI Chat Completions; some parameters [refused or ignored](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions#request-parameters)  
 Audio in| Raw PCM16, 8–48 kHz; phone-line G.711 μ-law / A-law, 8 kHz| WAV files, 8–192 kHz; 0.1 s minimum per clip, 300 s per request  
@@ -176,4 +179,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/fish-realtime.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/fish-realtime)
 
-[Duplex API](https://docs.fish.audio/features/duplex-api)[Voice Design](https://docs.fish.audio/features/voice-design)
+[Choose a voice agent](https://docs.fish.audio/features/choose-voice-agent)[Realtime in a browser](https://docs.fish.audio/features/fish-realtime-browser)

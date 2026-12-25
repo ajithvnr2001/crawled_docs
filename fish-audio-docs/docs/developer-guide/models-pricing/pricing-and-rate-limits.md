@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:41.182984+00:00
+fetched_at: 2026-12-25T14:58:15.203369+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -24,6 +24,7 @@ Back to top
     * Voice Design
   * Rate Limits
     * Concurrent Request Limits
+    * What holds a slot
     * Convert Concurrency to QPS or QPM
   * Support
 
@@ -86,7 +87,7 @@ English| About 9,300 to 10,900 words| $0.77 to $0.87 (51,200 to 57,700 bytes)
 Chinese| About 16,000 characters| $0.73 (48,500 bytes)  
 Japanese| About 22,000 characters| $1.01 (67,000 bytes)  
   
-These estimates extrapolate short samples of everyday prose generated with `s3-pro`, its default voice, and the default speed: two English passages, and one Chinese and one Japanese passage, each recording repeated and averaged. Across the voices we measured, English runs at about 145 to 210 words per minute. Another voice, a slower or faster pace, or text with many numbers or symbols changes them. To estimate the cost of your own text, count its bytes before you send it:
+These estimates are for everyday prose with `s3-pro`, its default voice, and the default speed. English runs at about 145 to 210 words per minute, depending on the voice. Another voice, a slower or faster pace, or text with many numbers or symbols changes them. To estimate the cost of your own text, count its bytes before you send it:
 
 Python
 
@@ -141,7 +142,7 @@ Model Name| Price (USD)
   * Charges are based on session duration from `session.started` until close (including silence and `listen.pause` time), billed per second at $1.00 / session hour, once per session (rounded up to the nearest second)
   * Maximum session duration is 30 minutes (`1,800` seconds, or at most $0.50 per session)
   * Connections that fail or close before `session.started` are not billed
-  * Each open Duplex WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests; see Concurrent Request Limits
+  * Each open Duplex WebSocket session holds one concurrency slot from the moment it opens until it closes; see Concurrent Request Limits
 
 See [Duplex API](https://docs.fish.audio/features/duplex-api) and the [Converse WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse).
 
@@ -157,7 +158,7 @@ Model Name| Price (USD)
 
   * Charges are based on session duration from `session.created` until close (including silence), billed per second at $1.20 / session hour, once per session (rounded up to the nearest second)
   * Connections that end before `session.created` are not billed
-  * Each open Realtime WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests; see Concurrent Request Limits
+  * Each open Realtime WebSocket session holds one concurrency slot from the moment it opens until it closes; see Concurrent Request Limits
 
 See the [Fish Realtime WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/realtime).
 
@@ -201,7 +202,7 @@ These limits help us ensure fair usage and maintain service quality for all user
 
 Limit| At the limit  
 ---|---  
-API concurrent requests, per team: HTTP requests in progress, open speech-to-text, Duplex API, and Fish Realtime WebSocket connections, and text-to-speech WebSocket sessions while they synthesize| `429` with the header `x-fish-error-code: concurrency_exceeded`  
+API concurrent requests, per team and per product (text to speech, speech to text, Realtime, Voice Design): HTTP requests in progress, open speech-to-text, Duplex API, and Fish Realtime WebSocket connections, and text-to-speech WebSocket sessions while they synthesize| `429` with the header `x-fish-error-code: concurrency_exceeded`  
 [Agents concurrent calls](https://docs.fish.audio/agents/pricing#concurrent-calls) (lines), per team: voice agent conversations in progress| New sessions and outbound calls get `429` with `concurrency_limit_exceeded`; inbound calls wait or are declined  
 [Ephemeral token mints](https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token), per team: 600 `POST /v1/auth/tokens` calls per minute| `429` with `rate_limit_exceeded` and `Retry-After: 60`  
 [Billing usage reads](https://docs.fish.audio/api-reference/endpoint/billing/get-billing-usage), per team: 60 `GET /v1/billing/usage` calls per minute| `429` with `rate_limit_exceeded` and `Retry-After: 60`  
@@ -211,23 +212,33 @@ The API and Agents concurrency limits are separate limits, each with its own num
 
 ### Concurrent Request Limits
 
-Your concurrency limit follows your plan. The same plans also set how many voice agent calls your team can run at once.
+Your concurrency limit follows your plan, and each product has the full limit to itself: at 5 requests, you can run 5 text-to-speech and 5 speech-to-text requests at the same time. The same plans also set how many voice agent calls your team can run at once.
 
 Plan| API Concurrent Requests| Agents Concurrent Calls  
 ---|---|---  
-Pay as you go ($0)| 5 requests| 10 calls  
-Starter ($20 / month)| 10 requests| 10 calls  
-Growth ($100 / month)| 15 requests| 30 calls  
-Scale ($500 / month)| 50 requests| 100 calls  
+Pay as you go ($0)| 5 per product| 10 calls  
+Starter ($20 / month)| 10 per product| 10 calls  
+Growth ($100 / month)| 15 per product| 30 calls  
+Scale ($500 / month)| 50 per product| 100 calls  
 Enterprise (custom)| Custom limits| Custom limits  
   
-A team that has never topped up or paid for a plan has 5 API concurrent requests and 3 Agents concurrent calls. Agents lines you can add, and burst above the limit, are on [Agents Pricing & Limits](https://docs.fish.audio/agents/pricing#concurrent-calls).
+A team that has never topped up or paid for a plan has 5 API concurrent requests per product and 3 Agents concurrent calls. Agents lines you can add, and burst above the limit, are on [Agents Pricing & Limits](https://docs.fish.audio/agents/pricing#concurrent-calls).
 
 Topping up adds API credit but does not raise your API concurrency limit. To get more API concurrency, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/). An upgrade applies as soon as the payment succeeds. If your account already has a higher limit, you keep it.
 
-Speech-to-text requests count against the same concurrency limit as your other API requests, shared by all API keys on your account. Each `/v1/asr` request holds one slot until its response is returned, which for long recordings can be several minutes. Each open `/v1/duplex/converse` WebSocket session likewise holds one concurrency slot from the moment it opens until it closes, shared with your other API requests. API responses report your limit and how many of your slots were in use when the request took its slot (the `/v1/asr/realtime` upgrade response omitted these headers in our tests):
+#### What holds a slot
+
+Product| `ratelimit-scope`| One slot is held by  
+---|---|---  
+Text to speech| `tts`| Each HTTP request until its audio is complete, and each WebSocket session while it synthesizes  
+Speech to text| `stt`| Each `/v1/asr` request until its response is returned, which for long recordings can be several minutes, and each `/v1/asr/realtime` connection while it is open  
+Realtime| `realtime`| Each `/v1/realtime` and `/v1/duplex/converse` connection while it is open, and each `/v1/chat/completions` request until it completes  
+Voice Design| `voice_design`| Each request until its response is returned  
+  
+All API keys on your account share these limits. API responses show which limit the request counted against (`ratelimit-scope`), its size, and how many of its slots were in use when the request took its slot (successful WebSocket upgrades and the [Compatible APIs](https://docs.fish.audio/developer-guide/compat/capabilities) don’t send these headers):
     
     
+    ratelimit-scope: tts
     ratelimit-limit-concurrency: 5
     ratelimit-current-concurrency: 1
     
@@ -239,6 +250,7 @@ When you are at the limit, the [native API](https://docs.fish.audio/api-referenc
     content-type: application/json
     x-fish-error-code: concurrency_exceeded
     x-fish-error-source: gateway
+    ratelimit-scope: tts
     ratelimit-limit-concurrency: 5
     ratelimit-current-concurrency: 5
     
@@ -302,4 +314,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/models-pricing/pricing-and-rate-limits.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/models-pricing/pricing-and-rate-limits)
 
-[Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1)
+[Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1)[Scopes & Spend Limits](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes)

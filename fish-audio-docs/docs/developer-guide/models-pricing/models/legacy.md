@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/legacy/
 title: Legacy Models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:13.096490+00:00
+fetched_at: 2026-12-25T14:58:14.579927+00:00
 ---
 
 # Legacy Models - Fish Audio
@@ -127,7 +127,7 @@ S1 supports text-to-speech generation in 13 languages with full emotional expres
 
 S1 voice styles and emotions
 
-S1 supports 64+ emotional expressions using `(parenthesis)` syntax. S3 Pro and the S2 models do not interpret these tags, so convert them to `[bracket]` syntax when you [migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1#convert-emotion-tags).**Basic emotions (24 expressions)**
+S1 supports 64+ emotional expressions using `(parenthesis)` syntax. S3 Pro and the S2 models use `[bracket]` syntax, so convert these tags when you [migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1#convert-emotion-tags).**Basic emotions (24 expressions)**
     
     
     (angry) (sad) (excited) (surprised) (satisfied) (delighted)

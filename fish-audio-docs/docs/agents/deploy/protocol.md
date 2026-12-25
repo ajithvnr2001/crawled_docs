@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/protocol/
 title: Voice Agents Wire Protocol - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.577678+00:00
+fetched_at: 2026-12-25T14:58:13.872821+00:00
 ---
 
 # Voice Agents Wire Protocol - Fish Audio
@@ -17,11 +17,14 @@ Back to top
   * Connect to a session
     * Echo cancellation
   * Channels
+  * Readiness
+    * Microphone details
   * Agent events: agent-event
     * client_tool.call
     * Tool lifecycle: tool.started, tool.completed, tool.failed
     * error
     * session.ended
+    * Detect the end of a call
   * Client events: client-event
   * Transcription and agent state
   * Compatibility rules
@@ -41,11 +44,11 @@ Copy pageCopy page
 
 Everything the SDKs do rides a small, versioned wire protocol: two JSON message channels, plus the transport’s standard transcription and state mechanisms. The transport is WebRTC, built on LiveKit: audio travels as WebRTC [media tracks](https://docs.livekit.io/home/client/tracks/), the message channels ride LiveKit’s reliable [data channels](https://docs.livekit.io/home/client/data/messages/), and any platform with a [LiveKit client SDK](https://docs.livekit.io/home/client/connect/) can implement it. This page documents that contract for consumers that cannot use the SDKs: custom native stacks or ports to new platforms.
 
-This is an escape hatch. For web and React apps, use the [Web SDK](https://docs.fish.audio/agents/deploy/web-sdk) or [React SDK](https://docs.fish.audio/agents/deploy/react-sdk) instead. They implement everything below (connection, reconnection, message parsing, tool dispatch) and stay current as the protocol evolves.
+This is an escape hatch. For web and React apps, use the [Web SDK](https://docs.fish.audio/agents/deploy/web-sdk) or [React SDK](https://docs.fish.audio/agents/deploy/react-sdk) instead. For mobile apps, use the [iOS](https://docs.fish.audio/agents/deploy/ios), [Android](https://docs.fish.audio/agents/deploy/android) or [React Native](https://docs.fish.audio/agents/deploy/react-native) SDK. They implement everything below (connection, reconnection, message parsing, tool dispatch) and stay current as the protocol evolves.
 
 ## The protocol package
 
-Every message shape on this page is published as TypeScript definitions in `@fishaudio/agent-protocol`, with zero runtime dependencies. This page documents the protocol as of package version **0.1.0**. The package is the source of truth for shapes; this page fixes the semantics.
+Every message shape on this page is published as TypeScript definitions in `@fishaudio/agent-protocol`, with zero runtime dependencies. This page documents the protocol as of package version **1.2.1**. The package is the source of truth for shapes; this page fixes the semantics.
 
 npm
     
@@ -85,7 +88,7 @@ If you receive a `transport` value you don’t recognize, fail with an explicit 
 
 ### Echo cancellation
 
-Enable echo cancellation on the microphone track before publishing it. Without it, the agent’s playback bleeds into the microphone and triggers false barge-ins or self-replies.
+Enable echo cancellation on the microphone track before publishing it. Without it, the agent’s playback bleeds into the microphone and triggers false barge-ins or self-replies. For complete code and a way to test it, see [Echo Cancellation](https://docs.fish.audio/features/echo-cancellation).
 
   * **Web (`livekit-client`)**: pass `audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }` to `new Room(...)` (see the example below) or to `createLocalAudioTrack`.
   * **Web (`getUserMedia`)**: pass `{ echoCancellation: true, noiseSuppression: true, autoGainControl: true }` in the `audio` constraints.
@@ -101,9 +104,12 @@ Channel| Direction| Carries
 ---|---|---  
 Audio tracks| both| Your microphone up, the agent’s speech down  
 `agent-event` topic| agent → client| Control events: client tool calls, tool lifecycle, errors, session end  
-`client-event` topic| client → agent| Text turns, activity, interrupts, hangup, tool results  
+`client-event` topic| client → agent| Text turns, activity, interrupts, hangup, tool results, audio readiness  
 `lk.transcription` text streams| agent → client| Streaming transcripts for both sides  
 `lk.agent.state` participant attribute| agent → client| Agent pipeline state (sticky)  
+`fish.agent.ready` participant attribute| agent → client| The agent can receive your events (sticky)  
+`fish.client.audio_ready` participant attribute| client → agent| Whether the agent’s audio can play on your side (sticky)  
+`fish.client.audio_input` participant attribute| client → agent| Optional microphone details (sticky)  
   
 Data-channel message fields are camelCase; REST bodies are snake_case. Each channel maps to a standard LiveKit client mechanism:
 
@@ -111,13 +117,14 @@ Data-channel message fields are camelCase; REST bodies are snake_case. Each chan
   * **`agent-event` (receiving)**: listen for the [`DataReceived`](https://docs.livekit.io/home/client/data/messages/) room event and keep only packets whose topic is `agent-event`; decode each payload as one JSON object.
   * **Transcription** : register a handler for the `lk.transcription` topic with [`registerTextStreamHandler`](https://docs.livekit.io/home/client/data/text-streams/). Segment semantics are described below.
   * **Agent state** : read `lk.agent.state` from the agent participant’s [attributes](https://docs.livekit.io/home/client/state/participant-attributes/) and subscribe to the `AttributesChanged` event for updates.
+  * **Readiness** : read `fish.agent.ready` the same way, and set your own attributes with `setAttributes`. See Readiness.
 
-The complete wiring in the JS SDK (`livekit-client`) looks like this; every LiveKit SDK has equivalent APIs:
+The channel wiring in the JS SDK (`livekit-client`) looks like this; every LiveKit SDK has equivalent APIs. For hangups and dropped calls, see Detect the end of a call.
 
 Connect and wire up all channels
     
     
-    import { Room, RoomEvent } from 'livekit-client';
+    import { Room, RoomEvent, Track } from 'livekit-client';
     
     const room = new Room({
       audioCaptureDefaults: {
@@ -128,7 +135,7 @@ Connect and wire up all channels
     });
     
     // Register all handlers BEFORE connecting: the agent may already be
-    // speaking when you join, and `lk.agent.state` is delivered on join.
+    // speaking when you join, and its attributes are delivered on join.
     
     // Agent events: reliable data packets on the `agent-event` topic
     room.on(RoomEvent.DataReceived, (payload, participant, kind, topic) => {
@@ -140,26 +147,83 @@ Connect and wire up all channels
     // Transcription: text streams on the `lk.transcription` topic
     room.registerTextStreamHandler('lk.transcription', async (reader, participant) => {
       const segmentId = reader.info.attributes?.['lk.segment_id'];
-      const isFinal = reader.info.attributes?.['lk.transcription_final'] === 'true';
-      const text = await reader.readAll();
-      // participant.identity tells you whether this is the user's or the agent's segment
-    });
-    
-    // Agent state: sticky `lk.agent.state` participant attribute
-    room.on(RoomEvent.ParticipantAttributesChanged, (changed, participant) => {
-      if ('lk.agent.state' in changed) {
-        console.log(participant.attributes['lk.agent.state']);
+      const isUser = participant.identity === room.localParticipant.identity;
+      let text = '';
+      let complete = true;
+      try {
+        for await (const chunk of reader) text += chunk;
+      } catch {
+        complete = false; // the stream was cut off; keep what arrived
       }
+      // An agent segment is final once its stream closes; a user segment carries a flag
+      const flagged = reader.info.attributes?.['lk.transcription_final'] === 'true';
+      const isFinal = !isUser || (complete && flagged);
     });
     
-    // Agent speech: attach the agent's audio track when it arrives
-    room.on(RoomEvent.TrackSubscribed, (track) => {
-      document.body.appendChild(track.attach());
+    // Agent state and readiness: sticky participant attributes
+    let markAgentReady = () => {};
+    let failAgentReady = (error: Error) => {};
+    const agentReady = new Promise<void>((resolve, reject) => {
+      markAgentReady = resolve;
+      failAgentReady = reject;
+    });
+    agentReady.catch(() => {}); // the `await` below still throws
+    let agentSeen = false;
+    let readyFallback: ReturnType<typeof setTimeout> | undefined;
+    
+    function readAgentAttributes(attributes: Record<string, string>) {
+      agentSeen = true;
+      if (attributes['fish.agent.ready']) markAgentReady();
+      if (attributes['lk.agent.state']) {
+        console.log(attributes['lk.agent.state']);
+        readyFallback ??= setTimeout(markAgentReady, 8000);
+      }
+    }
+    room.on(RoomEvent.ParticipantConnected, (p) => readAgentAttributes(p.attributes));
+    room.on(RoomEvent.ParticipantAttributesChanged, (changed, participant) => {
+      if (!participant.isLocal) readAgentAttributes(changed);
+    });
+    room.on(RoomEvent.Disconnected, () => failAgentReady(new Error('The call has ended')));
+    
+    // Audio readiness: 'pending' until the agent's speech plays, then a timestamp
+    let audioReadyAt: number | undefined;
+    function reportAudioReadiness() {
+      room.localParticipant
+        .setAttributes({ 'fish.client.audio_ready': String(audioReadyAt ?? 'pending') })
+        .catch(console.warn);
+      if (audioReadyAt) {
+        send({ type: 'client.audio_ready', at: audioReadyAt }).catch(console.warn);
+      }
+    }
+    room.on(RoomEvent.Reconnected, reportAudioReadiness);
+    
+    // Agent speech: attach every audio track; the microphone-source one is the voice
+    room.on(RoomEvent.TrackSubscribed, (track, publication) => {
+      const element = track.attach();
+      document.body.appendChild(element);
+      if (publication.source !== Track.Source.Microphone) return;
+      element.addEventListener(
+        'playing',
+        () => {
+          if (audioReadyAt) return; // report once, also after a reconnect
+          audioReadyAt = Date.now();
+          reportAudioReadiness();
+        },
+        { once: true },
+      );
+    });
+    room.on(RoomEvent.TrackUnsubscribed, (track) => {
+      track.detach().forEach((element) => element.remove());
     });
     
     // Now connect, using `livekit_url` and `token` from the
     // session-creation response above, and publish your microphone
     await room.connect(livekitUrl, token);
+    if (!audioReadyAt) reportAudioReadiness();
+    room.remoteParticipants.forEach((p) => readAgentAttributes(p.attributes));
+    setTimeout(() => {
+      if (!agentSeen) room.disconnect(); // no agent joined
+    }, 15000);
     await room.localParticipant.setMicrophoneEnabled(true);
     
     // Client events: publish JSON on the `client-event` topic
@@ -170,9 +234,40 @@ Connect and wire up all channels
       );
     }
     
+    await agentReady; // an event sent before this can be lost
     await send({ type: 'user.message', text: "What's my balance?" });
     
 
+## Readiness
+
+Two sticky attributes tell each side when the other is ready. Timestamps are in epoch milliseconds. **`fish.agent.ready`** is set by the agent once it can receive your events. Queue everything you publish on `client-event` until then, except `client.audio_ready`: a message sent before it can be lost. Show the call as connected on this signal too. `lk.agent.state` appears first and only shows that the agent joined. If the state is there but `fish.agent.ready` has not followed after 8 seconds, treat the agent as ready. If no agent joins within 15 seconds, end the call. **`fish.client.audio_ready`** is set by you, so the agent does not speak its opening line before the user can hear it:
+
+  1. Set it to `pending` as soon as the room is connected. On Android, wait for the `Connected` event: an attribute set before it is dropped. The agent then holds its opening line for a limited time.
+  2. When the agent’s microphone-source track is playing, set it to the current time and send `client.audio_ready` with the same value. If the browser blocks playback, call `room.startAudio()` from a click handler. In a native app, report as soon as the track is subscribed.
+  3. After a reconnect, set the attribute again to the same value, because a full reconnect drops the attributes you set. Read the agent’s attributes again too.
+
+Send both forms. LiveKit delays attribute updates from a participant that has not published a track, such as a session with the microphone off, while the message arrives at once.
+
+### Microphone details
+
+You can describe the microphone by setting `fish.client.audio_input` to a JSON string. Update it when the microphone changes, and set it again after a reconnect. Never put the raw device label in it.
+
+fish.client.audio_input
+    
+    
+    {
+      "micClass": "headset",
+      "echoCancellation": true,
+      "sampleRate": 48000
+    }
+    
+
+Field| Type| Notes  
+---|---|---  
+`micClass`| string| Required. `headset`, `bluetooth`, `builtin`, `webcam`, `speakerphone`, `external`, `virtual`, or `unknown`  
+`echoCancellation`, `noiseSuppression`, `autoGainControl`, `voiceIsolation`| boolean| Optional. The capture settings in effect  
+`sampleRate`, `channelCount`| number| Optional. The capture format  
+  
 ## Agent events: `agent-event`
 
 ### `client_tool.call`
@@ -191,7 +286,7 @@ client_tool.call
     }
     
 
-Run the tool, then publish a `client_tool.result` with the same `callId`. While `expectsResponse` is `true`, the agent suspends the model’s tool call until your result arrives or the tool’s configured timeout elapses (default 30 seconds, configurable from 1 to 120). When `expectsResponse` is `false`, the call is fire-and-forget: the agent continues immediately and any result you send is ignored.
+Run the tool, then publish a `client_tool.result` with the same `callId`. This `callId` is separate from the one in the tool lifecycle events for the same call. While `expectsResponse` is `true`, the agent suspends the model’s tool call until your result arrives or the tool’s configured timeout elapses (default 30 seconds, configurable from 1 to 120). When `expectsResponse` is `false`, the call is fire-and-forget: the agent continues immediately and any result you send is ignored.
 
 ### Tool lifecycle: `tool.started`, `tool.completed`, `tool.failed`
 
@@ -202,9 +297,10 @@ Field| Type| Notes
 `callId`| string| Correlates a start with its terminal message  
 `toolName`| string| The tool name as the model sees it  
 `toolSource`| string| Where the tool runs: `client`, `webhook`, `mcp`, `builtin`, `background`, or `unknown`; treat as an open set  
-`input` / `output`| string| JSON-serialized payload, truncated at the source at 4 KB  
+`input` / `output`| string| `input` on `tool.started`, `output` on `tool.completed`. JSON-serialized, truncated at the source at 4 KB  
 `inputTruncated` / `outputTruncated`| boolean| Present when the payload was truncated  
 `error`| string| `tool.failed` only  
+`httpStatus`| number| `tool.failed` only: the HTTP status, when the tool’s endpoint answered. Absent when no response arrived, and for client and MCP tools  
   
 These events are on by default and their payloads travel to the end user’s client. Pass `tool_events: false` when creating the session to keep tool data off the wire: the session then receives none of the three.
 
@@ -213,10 +309,22 @@ These events are on by default and their payloads travel to the end user’s cli
 error
     
     
-    { "type": "error", "code": "provider_error" }
+    {
+      "type": "error",
+      "code": "provider_error",
+      "stage": "llm",
+      "recovered": false
+    }
     
 
 `code` is a coarse category only: `provider_error` (an upstream model or voice provider failed) or `internal_error` (the runtime failed). The message deliberately carries no raw error detail.
+
+Field| Type| Notes  
+---|---|---  
+`stage`| string| Optional. What failed: `llm`, `stt`, `tts`, or `runtime` (the platform’s own code)  
+`recovered`| boolean| Optional. `true`: the agent still answers this turn by itself, so a light “retrying” hint is enough. `false`: the turn is lost and the user has to say it again  
+  
+An `error` never means the session has ended. See Detect the end of a call.
 
 ### `session.ended`
 
@@ -226,7 +334,17 @@ session.ended
     { "type": "session.ended", "reason": "conversation_timeout" }
     
 
-Sent once, right before the server ends the call (before the agent leaves the room or the room is deleted), so a client learns the cause instead of inferring it from the disconnect. `reason` is `user_hangup` (the user hung up, or a backend ended the session through the API), `agent_hangup` (the agent hung up or the workflow reached an end node), `conversation_timeout` (the session reached its maximum duration), `escalated` (the call was transferred to a human), or `internal_error` (from 1.0.0: the runtime itself failed and closed the session, for example its process was stopped for exceeding its memory limit). The values match `end_reason` on the [session record](https://docs.fish.audio/agents/monitor/conversation-history#status-and-end-reason); treat the set as open, per the compatibility rules. A call that drops without this message has no announced reason: the SDKs report `connection_lost` once reconnection fails.
+Sent once, right before the server ends the call (before the agent leaves the room or the room is deleted), so a client learns the cause instead of inferring it from the disconnect. `reason` is `user_hangup` (the user hung up, or a backend ended the session through the API, which the session record shows as `api_hangup`), `agent_hangup` (the agent hung up or the workflow reached an end node), `conversation_timeout` (the session reached its maximum duration), `escalated` (the call was transferred to a human), `llm_endpoint_failure` (from 0.4.0: a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) failed repeatedly and the agent hung up), or `internal_error` (from 1.0.0: the runtime itself failed and closed the session, for example its process was stopped for exceeding its memory limit). The other values match `end_reason` on the [session record](https://docs.fish.audio/agents/monitor/conversation-history#status-and-end-reason). The set is open: if you don’t recognize a `reason`, ignore the message and rely on the disconnect. The message can be missing, for example after a runtime crash or an end through the API.
+
+### Detect the end of a call
+
+  * **You hang up** : send `user.hangup`, then leave the room. The connection can close before `session.ended` arrives, so don’t wait for it. The reason is `user_hangup`.
+  * **`session.ended` arrives**: keep its `reason`. The room usually closes right after. Leave it yourself if it is still open after 10 seconds.
+  * **The agent leaves, or the room is deleted or closed, with no`session.ended`**: end the call. The SDKs report `agent_hangup`. A full reconnect also makes the agent look gone, so wait a moment (one tick in JavaScript), then end the call only if the room is still connected and the agent is still missing.
+  * **The agent is missing after`Reconnected`**: it hung up while you were away, so end the call. On native SDKs, wait a moment before you check, because the participant list can arrive late.
+  * **The connection drops and cannot be restored** : the SDKs report `connection_lost`.
+
+
 
 ## Client events: `client-event`
 
@@ -238,12 +356,19 @@ Type| Effect
 `user.activity`| Signals user activity (typing); suppresses idle re-engagement  
 `user.interrupt`| Explicitly interrupts the agent’s current speech  
 `user.hangup`| Ends the session gracefully  
+`client.audio_ready`| Reports that the agent’s audio can play; see Readiness  
 `client_tool.result`| Settles a pending `client_tool.call`  
   
 user.message
     
     
     { "type": "user.message", "text": "What's my balance?" }
+    
+
+client.audio_ready
+    
+    
+    { "type": "client.audio_ready", "at": 1767225600000 }
     
 
 client_tool.result
@@ -257,15 +382,15 @@ client_tool.result
     
 
   * `user.message` gets **no server echo** : you already hold the text, so render the bubble locally. Add `"audio": false` to have the agent answer that turn in text only: no speech is synthesized and the reply arrives over transcription. When the field is absent the agent speaks as usual; note the web SDK’s `sendUserMessage` sends `"audio": false` unless called with `audio: true`.
-  * `client_tool.result` may carry `result` (any JSON value) or `"isError": true` to report the tool as failed to the model. Results for unknown or already-settled `callId`s are ignored.
+  * `client_tool.result` may carry `result` (any JSON value). Add `"isError": true` to report the tool as failed to the model, with a short reason in `result`. Results for unknown or already-settled `callId`s are ignored. Keep the serialized message under about 60 KB: the data channel rejects larger packets. If a result is too large, report it as an error instead.
 
 
 
 ## Transcription and agent state
 
-These ride the transport’s built-in mechanisms rather than custom messages. **Transcription** arrives as [text streams](https://docs.livekit.io/home/client/data/text-streams/) on the `lk.transcription` topic. Segments are identified by the `lk.segment_id` stream attribute; `lk.transcription_final: "true"` marks a segment as final. Roles are distinguished by sender identity: the user’s segments are sent under the user’s own participant identity, the agent’s under the agent participant.
+These ride the transport’s built-in mechanisms rather than custom messages. **Transcription** arrives as [text streams](https://docs.livekit.io/home/client/data/text-streams/) on the `lk.transcription` topic. Segments are identified by the `lk.segment_id` stream attribute; `lk.transcription_final: "true"` marks a user segment as final, and an agent segment is final when its stream closes. Each update of a user segment is a new stream with the same segment id. Ignore streams without `lk.segment_id`. Roles are distinguished by sender identity: the user’s segments are sent under the user’s own participant identity, the agent’s under the agent participant.
 
-  * Agent segments stream incrementally, paced to audio playback. An interrupted segment closes containing only the words actually spoken; there is no residual text.
+  * Agent segments stream incrementally, usually paced to audio playback. Text-only replies and fixed lines can arrive all at once. An interrupted segment closes containing only the words actually spoken; there is no residual text.
   * User segments are interim until final; each interim update **replaces the entire segment text** under the same segment id.
 
 **Agent state** is published as the sticky `lk.agent.state` [participant attribute](https://docs.livekit.io/home/client/state/participant-attributes/) with values `initializing`, `idle`, `listening`, `thinking`, and `speaking`. Sticky means a client that connects late or reconnects reads the current value immediately. The SDKs derive their three public modes from this attribute plus transcript segment open/close.
