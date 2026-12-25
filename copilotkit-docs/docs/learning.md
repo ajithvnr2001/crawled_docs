@@ -2,165 +2,149 @@
 url: https://docs.copilotkit.ai/learning/
 title: Automatic Learning
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:13:58.691069+00:00
+fetched_at: 2026-12-25T10:09:55.850478+00:00
 ---
 
 # Automatic Learning
 
 > Source: https://docs.copilotkit.ai/learning/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[Skill delivery](https://docs.copilotkit.ai/intelligence/learned-skills)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Automatic Learning
-
-IntelligenceFeaturesAutomatic Learning
+Features/Automatic Learning
 
 # Automatic Learning
 
 Turn real use of your app into skills you can review and publish.
 
-## Overview#
+Copy MarkdownOpen
 
-Automatic Learning turns patterns from real agent runs into skills you can publish. It reads completed conversations in [AG-UI Streams](https://docs.copilotkit.ai/threads), writes insights, and proposes instructions you review before you publish them.
+Not offered on current plans
+
+Automatic Learning is not offered on current CopilotKit Intelligence plans, cloud-hosted or self-hosted. Skills you already published keep reaching your agent. See [Skill delivery](https://docs.copilotkit.ai/intelligence/learned-skills).
+
+## OverviewCopy Anchor Link
+
+Automatic Learning turns patterns from real agent runs into skills you can publish. It reads completed conversations in [AG-UI Streams](https://docs.copilotkit.ai/AG-UI-Streams), writes insights, and proposes instructions you review before you publish them.
 
 The video also shows [User Memory](https://docs.copilotkit.ai/intelligence/memories), then an expense-review workflow that becomes a skill.
 
-## Start with your coding agent#
+## Start with your coding agentCopy Anchor Link
 
-Copy this prompt into your coding agent to inspect your existing app and configure Automatic Learning for one focused workflow. Prefer to work through the setup yourself? Follow the manual steps below.
+The setup prompt reports that Automatic Learning is not offered right now. It changes nothing in your project.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
-## How Automatic Learning works#
+## How Automatic Learning worksCopy Anchor Link
 
-Learning starts with a container, which groups Threads from the same kind of work. Intelligence analyzes completed runs in that container and summarizes recurring patterns as Insights.
+Learning starts with a Learning Space, which groups [Threads](https://docs.copilotkit.ai/intelligence/threads-explained) from the same kind of work. The API and CLI call a Learning Space a container. [Intelligence](https://docs.copilotkit.ai/intelligence/overview) analyzes completed runs in that Space and summarizes recurring patterns as Insights.
 
 When a pattern can be reused, Learning proposes a Skill. You review the supporting Threads and decide whether to publish it. A published Skill is a versioned set of instructions that you load into your agent; Learning does not change the model itself.
 
-Automatic Learning checks eligible containers on a daily schedule. After you approve a skill, [skill delivery](https://docs.copilotkit.ai/intelligence/learned-skills) makes it available to connected agents. A scheduled run does not approve skills. Turning on delivery does not connect your agent for you.
+Automatic Learning checks eligible Learning Spaces on a daily schedule. After you approve a skill, [skill delivery](https://docs.copilotkit.ai/intelligence/learned-skills) makes it available to connected agents. A scheduled run does not approve skills. Turning on delivery does not connect your agent for you.
 
 To record what people do in your app around the agent, such as clicks in a tool's UI and page changes, see [Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions).
 
-## Collect runs and deliver Skills#
+## Collect runs and deliver SkillsCopy Anchor Link
 
-The learning loop has two connections. Run ingestion collects evidence in a Learning container. Skill delivery loads published instructions into an agent.
+The learning loop has two connections. Run ingestion collects evidence in a Learning Space. Skill delivery loads published instructions into an agent.
 
 Connection| Configuration| Result  
 ---|---|---  
 Runtime to Automatic Learning| `CopilotKitIntelligence.getLearningContainerId`| Assigns selected Threads to a container for analysis.  
+Browser activity to Automatic Learning| `CopilotKitIntelligence.getTrajectoryLearningContainerIds`| Assigns captured Trajectories to existing Learning Spaces.  
 Learning to agent| An Intelligence SDK adapter for your framework| Makes published Skills available during agent invocations.  
   
-When an agent must learn from its own workflow, use the same project and container for both connections. The SDK adapters also work with native agents outside a CopilotKit frontend, but they do not collect those agents' runs automatically.
+When an agent must learn from its own workflow, use the same project and Learning Space for both connections. The SDK adapters also work with native agents outside a CopilotKit frontend, but they do not collect those agents' runs automatically.
 
-For agent setup, use the [Mastra](https://docs.copilotkit.ai/intelligence/learned-skills#mastra), [LangGraph TypeScript](https://docs.copilotkit.ai/intelligence/learned-skills#langgraph-typescript), or [LangGraph Python](https://docs.copilotkit.ai/intelligence/learned-skills#langgraph-python) example. The delivery guide also covers [Google ADK](https://docs.copilotkit.ai/intelligence/learned-skills#google-adk), [BuiltInAgent](https://docs.copilotkit.ai/intelligence/learned-skills#builtinagent), and [Microsoft Agent Framework](https://docs.copilotkit.ai/intelligence/learned-skills#microsoft-agent-framework).
+For agent setup, use the [Mastra](https://docs.copilotkit.ai/intelligence/learned-skills#mastra), [LangChain (JavaScript)](https://docs.copilotkit.ai/intelligence/learned-skills#langchain-javascript), or [LangChain (Python)](https://docs.copilotkit.ai/intelligence/learned-skills#langchain-python) example. The delivery guide also covers [Google ADK](https://docs.copilotkit.ai/intelligence/learned-skills#google-adk), [BuiltInAgent](https://docs.copilotkit.ai/intelligence/learned-skills#builtinagent), and [Microsoft Agent Framework](https://docs.copilotkit.ai/intelligence/learned-skills#microsoft-agent-framework).
 
-## Set up Automatic Learning manually#
+## Assign browser activity to a Learning SpaceCopy Anchor Link
 
-When you are done, your Runtime will send selected Threads to a Learning container, ready to be analyzed and turned into reviewed Skills.
+Read this section only if your app captures browser activity as Trajectories. If you only send Threads, go to Set up Automatic Learning manually.
 
-### Connect CopilotKit Intelligence#
+For capture connected to Intelligence, select existing Learning Spaces in your Runtime's server configuration:
 
-Complete the [Intelligence quickstart](https://docs.copilotkit.ai/intelligence/quickstart). That page signs you in with the CLI and selects the project. Then send a message and make sure that it appears in [AG-UI Streams](https://docs.copilotkit.ai/threads). Open your project in [CopilotKit Intelligence](https://dashboard.operations.copilotkit.ai/) and make sure that Learning is available.
+Copy Text
+    
+    
+    const intelligence = new CopilotKitIntelligence({
+      apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,
+      getTrajectoryLearningContainerIds: ({ trajectoryId, user }) =>
+        ["expense-review"],
+    });
 
-### Create a Learning container#
+Create the Space before capture starts. The callback receives the Trajectory ID chosen by the browser and the application user verified by your Runtime. It does not require a Thread or an agent conversation. Browser-supplied Space IDs are ignored. A linked Thread's Space does not add the Trajectory; to show a Trajectory's chat during analysis, also assign its Threads to the same Space with `getLearningContainerId`.
 
-In your Intelligence project, open **Learning** and choose **Create Learning container**. Give the container a stable ID, a descriptive name, and optional guidance about what good work looks like.
+Return `[]` to request no new assignments explicitly. Return `null` or `undefined` to omit assignments from the connect request. Each connect adds memberships and never removes existing ones, so keep the selection stable across reconnects. A membership removed in Intelligence stays removed.
 
-Keep each container focused on one kind of work, such as expense review, support quality, or customer onboarding. Stable IDs contain 1–64 lowercase letters, numbers, or single hyphens; for example, `expense-review`.
+Assignment problems never stop capture:
 
-### Assign Threads from your Runtime#
+  * A selected Space does not exist in the project: the Runtime logs a warning with the Trajectory and Space IDs. It connects the Trajectory without any assignments, including the Spaces that exist.
+  * The callback throws, returns invalid IDs, or runs past its five-second deadline: the Runtime logs the error and connects the Trajectory without assignments.
 
-Return the container's stable ID from `getLearningContainerId` on the CopilotKit runtime you already run. Keep your agents as they are. The callback is the same for every agent framework.
+
+
+If Trajectories do not appear in a Space, check your Runtime logs.
+
+The optional second argument of the callback is an `AbortSignal`. It cancels when the request ends or the deadline expires. Your Intelligence backend must support Trajectory inputs for Automatic Learning. Assignment alone does not start an analysis or guarantee an insight.
+
+## Set up Automatic Learning manuallyCopy Anchor Link
+
+When you are done, your Runtime will send selected Threads to a Learning Space, ready to be analyzed and turned into reviewed Skills.
+
+### Connect CopilotKit IntelligenceCopy Anchor Link
+
+  1. Complete the [Intelligence quickstart](https://docs.copilotkit.ai/intelligence/quickstart). That page signs you in with the CLI and selects the project.
+  2. Send a message and make sure that it appears in [AG-UI Streams](https://docs.copilotkit.ai/AG-UI-Streams).
+  3. Open your project in [CopilotKit Intelligence](https://dashboard.operations.copilotkit.ai/) and make sure that **Automatic Learning** is available. Current plans do not include it.
+
+
+
+### Create a Learning SpaceCopy Anchor Link
+
+In your Intelligence project, open **Automatic Learning** and choose **Create learning space**. Give the Space a descriptive name and a stable **Space ID**. You can also add an **Automatic Learning focus** that says what good work looks like.
+
+Keep each Space focused on one kind of work, such as expense review, support quality, or customer onboarding. A Space ID contains 1 to 64 lowercase letters, numbers, or single hyphens, for example `expense-review`.
+
+You can also use the [CLI](https://docs.copilotkit.ai/cli), which calls a Learning Space a container. Run these commands in the folder where you selected the project. First, list the containers that already exist:
+
+Terminal
+
+Copy Text
+    
+    
+    npx copilotkit@latest learning containers list
+
+If a container for this kind of work exists, reuse its ID. Do not create a second container for the same work.
+
+If no container fits, print the default container ID for your project. The CLI makes this ID from your project slug. It does not check whether the container exists.
+
+Terminal
+
+Copy Text
+    
+    
+    npx copilotkit@latest learning containers default-id
+
+Then create the container with that ID and a name:
+
+Terminal
+
+Copy Text
+    
+    
+    npx copilotkit@latest learning containers create --id <container-id> --name "<container name>"
+
+To give guidance about what good work looks like, you can also add `--prompt-context` with a text value, for example `--prompt-context "Use approved answers."`.
+
+### Assign Threads from your RuntimeCopy Anchor Link
+
+Return the Space ID from `getLearningContainerId` on the CopilotKit runtime you already run. Keep your agents as they are. The callback is the same for every agent framework.
 
 Your CopilotKit runtime
+
+Copy Text
     
     
     import {
@@ -180,63 +164,163 @@ Your CopilotKit runtime
       identifyUser,
     });
 
-Return `null` or `undefined` when a run should not participate. You can use the callback's user, surface, agent, and run input to route different workflows to different containers.
+Return `null` or `undefined` when a run should not participate. You can use the callback's user, surface, agent, and run input to route different workflows to different Spaces.
+
+If the ID is not 1 to 64 lowercase letters, numbers, and single hyphens, the run request fails with status 500. The Runtime sends the ID when it creates the Thread and when it locks each run.
 
 Keep a Thread's assignment stable
 
-Assign a Thread before its first agent run and return the same container ID for every later run. Existing evidence is not backfilled, and a Thread cannot move between containers.
+Assign a Thread before its first agent run and return the same Space ID for every later run. Existing evidence is not backfilled, and a Thread cannot move between Spaces.
 
-### Collect examples#
+### Collect examplesCopy Anchor Link
 
 Use the application normally and complete several related workflows. Corrections, tool calls, and application interactions all help Learning understand what a good result looks like.
 
-The container shows how many eligible Threads are ready and how many more are needed. By default, Automatic Learning requires **15 eligible Threads** for both the first run and each run after a success. Use the count shown in your container if your deployment has a different threshold.
+The Learning Space shows how many eligible Threads are ready and how many more are needed. By default, Automatic Learning requires **15 eligible Threads** for both the first run and each run after a success. Use the count shown in your Space if your deployment has a different threshold.
 
-### Choose the daily schedule#
+### Choose the daily scheduleCopy Anchor Link
 
-In the container, select **Edit schedule**. Under **This project** , keep **Use organization schedule** or choose **Custom project schedule** , set the daily time and time zone, and save. The schedule applies to all containers in the project.
+In the Learning Space, select **Edit schedule**. Under **This project** , the default is **Use organization schedule**. To set a time for this project, choose **Custom project schedule**. Set the daily time and time zone. Then save. The schedule applies to all Learning Spaces in the project.
 
-Organizations start with a daily default of **02:00 UTC**. The **Organization default** tab changes the schedule for every project without an override and asks you to confirm that scope. Projects with a custom schedule keep it; choosing **Use organization schedule** again restores inheritance, including future changes to the default.
+Organizations start with a daily default of **02:00 UTC**.
 
-When the container is eligible, **Next scheduled run** shows a countdown and the scheduled time in your local zone and UTC. This is the next eligibility check: reaching the Thread threshold does not start a run immediately. An active analysis, a failure block, or disabled Automatic Learning can prevent a run. Saving a schedule does not start or cancel an analysis.
+When the Space is eligible, **Next scheduled run** shows a countdown and the scheduled time in your local zone and UTC. This is the next eligibility check: reaching the Thread threshold does not start a run immediately. An active analysis, a failure block, or disabled Automatic Learning can prevent a run. Saving a schedule does not start or cancel an analysis.
 
-### Run Learning and review#
+### Run Learning and reviewCopy Anchor Link
 
 Wait for the scheduled run, or select **Start manual run now** to analyze available evidence without waiting for the daily schedule or automatic Thread threshold. Follow its progress under **Analysis results**.
 
 Review the resulting Insights and their source Threads, then approve or reject each proposed Skill. Approved revisions appear under **Skills**. Automatic runs use the same review process; only published Skills are available for delivery.
 
+To review Skills inside your own app, see Manage Learning from your server.
+
+Organization schedule
+
+The **Organization default** tab changes the schedule for every project without an override and asks you to confirm that scope. Projects with a custom schedule keep it. Choosing **Use organization schedule** again restores inheritance, including future changes to the default.
+
 See this in Inspector
 
-Open Inspector on localhost. Go to **Automatic Learning**. Review published Skills, their supporting Insights, and the Thread evidence behind each pattern. Inspector also shows when new Threads are ready for a Learning run; start runs and review Skill candidates in the Intelligence web app.
+Open Inspector on localhost. Go to **Automatic Learning**. On current plans, the pane shows that Automatic Learning is not offered. With Automatic Learning, review published Skills, their supporting Insights, and the Thread evidence behind each pattern. Inspector also shows when new Threads are ready for a Learning run; start runs and review Skill candidates in the Intelligence web app.
 
 More detail: [Inspector](https://docs.copilotkit.ai/inspector).
 
-## Use published Skills#
+## Manage Learning from your serverCopy Anchor Link
 
-### Set up skill delivery#
+Read this section if you want reviewers to start runs and approve Skills inside your own app. If you review in the Intelligence dashboard, go to Use published Skills.
+
+`CopilotKitIntelligence` can list containers, start manual runs, and review proposed Skills from your application server. The experimental Learning management methods require an Intelligence deployment with the runtime Learning management API. Their SDK contracts can change before release. They use the project API key from the existing client configuration.
+
+Keep the key on your server. Authorize each application user before you call these methods. A project key can read evidence and publish Skills across that project. It does not represent the person who clicked a control in your application.
+
+### Select a container and start a runCopy Anchor Link
+
+Application server
+
+Copy Text
+    
+    
+    import { CopilotKitIntelligence } from "@copilotkit/runtime/v2";
+    
+    const intelligence = new CopilotKitIntelligence({
+      apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,
+    });
+    
+    const page = await intelligence.experimental.learning.listLearningContainers();
+    // Use page.nextCursor to request another page when it is not null.
+    const container = await intelligence.experimental.learning.getLearningContainer({
+      containerId: "expense-review",
+    });
+    
+    // Call only after the authorized user requests a manual run.
+    const admittedRun = await intelligence.experimental.learning.startLearningRun({
+      containerId: container.id,
+    });
+    const runs = await intelligence.experimental.learning.listLearningRuns({
+      containerId: container.id,
+    });
+    const progress = runs.find((run) => run.id === admittedRun.id);
+
+A successful start response confirms admission, not completion. `listLearningRuns` returns the latest 100 runs, including their status and failure code. A manual run analyzes eligible evidence across the selected container, including evidence from other applications that share it. These methods do not upload workspace files, move Threads, or change their assignments.
+
+### Review a proposed SkillCopy Anchor Link
+
+Application server
+
+Copy Text
+    
+    
+    const candidates = await intelligence.experimental.learning.listLearningCandidates({
+      containerId: "expense-review",
+    });
+    const pending = candidates.find((item) => item.status === "pending_review");
+    if (pending) {
+      const candidate = await intelligence.experimental.learning.getLearningCandidate({
+        containerId: "expense-review",
+        candidateId: pending.id,
+      });
+      const evidence = await Promise.all(
+        candidate.supportingInsights.map((insight) =>
+          intelligence.experimental.learning.getLearningInsightEvidence({
+            containerId: "expense-review",
+            insightId: insight.id,
+          }),
+        ),
+      );
+      // Show candidate.bundle.files and evidence to the authorized reviewer.
+    }
+
+`listLearningCandidates` returns the latest 500 candidates, including completed reviews. Evidence includes availability fields for missing Threads and Trajectories.
+
+After the reviewer explicitly chooses **Approve** or **Reject** , call `reviewLearningCandidate` from your authorized server handler:
+
+Authorized review handler
+
+Copy Text
+    
+    
+    const review = await intelligence.experimental.learning.reviewLearningCandidate({
+      containerId: "expense-review",
+      candidateId, // The candidate the reviewer inspected.
+      action: "approve", // Use "reject" for an explicit rejection.
+    });
+
+Approval publishes the proposed change to the shared container. Rejection does not publish it. Published Skill content remains available through [Skill delivery](https://docs.copilotkit.ai/intelligence/learned-skills).
+
+### Handle errors and cancellationCopy Anchor Link
+
+All management methods accept an optional `signal: AbortSignal` and have a 30-second request deadline. Cancellation stops the request; it does not undo a run or review that the server already accepted. The SDK does not retry these requests automatically.
+
+HTTP errors use the exported `PlatformRequestError` with `status`, `retryable`, and an optional backend `code`. Error messages omit raw backend details. Invalid responses fail instead of returning partial data. If a write response is lost, read the current runs or candidate before you offer another action.
+
+## Use published SkillsCopy Anchor Link
+
+### Set up skill deliveryCopy Anchor Link
 
 Once you have published a Skill, connect the agent that should use it:
 
-#### Enable delivery for the container
+#### Enable delivery for the Learning SpaceCopy Anchor Link
 
-Open the container's **Skills** tab and check that **Skill delivery** shows **Delivery enabled**. This controls new requests for published Skills from this container.
+Open the Space's **Skills** tab and check that **Skill delivery** shows **Delivery enabled**. This controls new requests for published Skills from this Space.
 
-#### Connect your agent
+#### Connect your agentCopy Anchor Link
 
-Select **Set up skill delivery** , then **Copy setup prompt** , and paste it into your coding agent. The prompt includes your container ID and asks the coding agent to inspect your framework, preserve existing agent behavior, and configure the supported native adapter.
+Select **Set up skill delivery** , then **Copy setup prompt** , and paste it into your coding agent. The prompt includes your Space ID and asks the coding agent to inspect your framework, preserve existing agent behavior, and configure the supported native adapter.
 
-For manual setup, follow the [framework adapter examples](https://docs.copilotkit.ai/intelligence/learned-skills#native-setup). Pick the adapter for the agent you already run. Configure that adapter in the agent server environment with the same project key and container ID used above.
+For manual setup, follow the [framework adapter examples](https://docs.copilotkit.ai/intelligence/learned-skills#native-setup). Pick the adapter for the agent you already run. Configure that adapter in the agent server environment with the same project key and Space ID used above.
 
 If that server does not already have the key, sign in and select the project from its directory:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest login
     npx copilotkit@latest project select
 
 Agent server environment
+
+Copy Text
     
     
     CPK_INTELLIGENCE_API_KEY=cpk-...
@@ -244,7 +328,7 @@ Agent server environment
 
 Keep the key server-side. Leave `CPK_INTELLIGENCE_SKILLS_REVISION` unset to follow the latest published Skills. See [container configuration](https://docs.copilotkit.ai/intelligence/learned-skills#configure-one-container) for self-hosted endpoints and exact revision pins.
 
-#### Verify delivery in a new invocation
+#### Verify delivery in a new invocationCopy Anchor Link
 
 Initialize the adapter and start a new agent invocation. Confirm that the published Skill appears in its catalog, `copilotkit_load_skill` can load its `SKILL.md`, and `copilotkit_read_skill_file` can read a supporting file if the Skill has one. Copying the setup prompt or enabling the toggle alone does not verify the connection.
 
@@ -254,13 +338,15 @@ Pausing delivery is separate from Learning
 
 Turning off **Skill delivery** does not stop Learning runs or revoke published revisions. Once an adapter checks delivery and receives the denial, it blocks new invocations; invocations already in progress keep their captured Skills. Pausing Learning runs likewise does not stop delivery of published Skills.
 
-### Download Skills manually#
+### Download Skills manuallyCopy Anchor Link
 
 Use the CLI for offline inspection or frameworks without a supported adapter. If you switch an agent from downloaded Skills to automatic delivery, remove the old manual loading for that container to avoid loading the same Skills twice.
 
 From the agent directory, sign in and select the same Intelligence project. Then download the container's published Skills:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest login
@@ -269,29 +355,21 @@ Terminal
 
 The output contains a directory and `SKILL.md` for each published Skill. Configure your agent environment to load `./learned-skills` before expecting the new behavior in a run.
 
-## Troubleshooting#
+## TroubleshootingCopy Anchor Link
 
 Problem| What to check  
 ---|---  
-A Thread never appears in the container| Confirm the callback returned an existing stable ID before the Thread's first run and that the run reached a terminal state.  
+A Thread never appears in the Space| Confirm the callback returned an existing stable ID before the Thread's first run and that the run reached a terminal state.  
 The Runtime reports a container conflict| The selector returned a different ID for an already-bound Thread. Restore the original mapping or start a new Thread.  
 A run has no new evidence| Runs created before assignment, still in progress, or already included in an earlier Learning run are not new input.  
-An automatic run has not started| Check the container's readiness count, daily schedule, and active or failed analysis. If it shows **Automatic learning is off** , scheduling is disabled for the deployment; editing the time does not enable it. Manual runs remain available.  
+An automatic run has not started| Check the Space's readiness count, daily schedule, and active or failed analysis. If it shows **Automatic learning is off** , scheduling is off for the deployment, and editing the time does not turn it on. Ask the administrator of your Intelligence deployment to turn on Automatic Learning. Until then, use **Start manual run now**.  
 Learning is waiting after a failed run| Inspect the failure under **Analysis results**. Automatic Learning waits for additional eligible Threads before retrying that evidence; you can also start a manual run.  
 A run succeeds without a Skill candidate| Inspect the Insights. The evidence may be useful without supporting a reusable procedural Skill.  
-An approved Skill does not affect the agent| Confirm delivery is enabled, the adapter uses the correct project and container, and a new invocation can load the Skill. Check for an exact revision pin. For manual loading, download the latest bundle and confirm your agent loads its directory.  
+An approved Skill does not affect the agent| Confirm delivery is enabled, the adapter uses the correct project and Space ID, and a new invocation can load the Skill. Check for an exact revision pin. For manual loading, download the latest bundle and confirm your agent loads its directory.  
 Delivery status is unavailable| Select **Retry delivery status**. For self-hosted deployments, verify the delivery endpoint and migration are installed before relying on an adapter. See [deployment requirements](https://docs.copilotkit.ai/intelligence/learned-skills#deployment-requirements).  
   
-## Related guides#
+How is this guide?
 
-  * [CopilotKit Intelligence overview](https://docs.copilotkit.ai/intelligence/overview)
-  * [Connect CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/quickstart)
-  * [AG-UI Streams](https://docs.copilotkit.ai/threads)
-  * [AG-UI Streams & Framework Threads](https://docs.copilotkit.ai/intelligence/threads-explained)
-  * [CopilotKit CLI](https://docs.copilotkit.ai/cli)
+GoodBad
 
-
-
-### On this page
-
-OverviewStart with your coding agentHow Automatic Learning worksCollect runs and deliver SkillsSet up Automatic Learning manuallyUse published SkillsSet up skill deliveryDownload Skills manuallyTroubleshootingRelated guides
+[Previous PageStreams & Framework Threads](https://docs.copilotkit.ai/intelligence/threads-explained)[Next PageSkill delivery](https://docs.copilotkit.ai/intelligence/learned-skills)

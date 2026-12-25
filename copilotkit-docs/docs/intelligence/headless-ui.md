@@ -2,259 +2,318 @@
 url: https://docs.copilotkit.ai/intelligence/headless-ui/
 title: Headless UI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:02.949910+00:00
+fetched_at: 2026-12-25T10:09:57.823324+00:00
 ---
 
 # Headless UI
 
 > Source: https://docs.copilotkit.ai/intelligence/headless-ui/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-On this page
-
-[CopilotKit's Built-in Agent](https://docs.copilotkit.ai/)Intelligence
-
 # Headless UI
 
-Fully customize your Copilot's UI from the ground up using headless UI
+Build the chat UI yourself with the `useCopilotChatHeadless_c` hook.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+[Headless UI requires a CopilotKit Intelligence license keySign up for a free account to get a public license key and unlock the headless hooks.Create a free account](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_intelligence_headless_ui&utm_frontend=react)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+## OverviewCopy Anchor Link
 
-## What is this?#
+To build the chat UI yourself, use the `useCopilotChatHeadless_c` hook. You build the chat UI. CopilotKit still runs threads, generative UI, suggestions, and interrupts.
 
-A headless UI gives you full control over the chat experience — you bring your own components, layout, and styling while CopilotKit handles agent communication, message management, and streaming. This is built on top of the same primitives (`useAgent` and `useCopilotKit`) covered in Programmatic Control.
+**This hook needs a public license key.** Self-hosted and open-source projects use that key. A cloud-hosted project uses `CPK_INTELLIGENCE_API_KEY` and does not include this hook. If the CopilotKit CLI created your project, build the UI with the v2 primitives in [Headless UI](https://docs.copilotkit.ai/built-in-agent/custom-look-and-feel/headless-ui).
 
-## When should I use this?#
+## NavigationCopy Anchor Link
 
-Use headless UI when the slot system isn't enough — for example, when you need a completely different layout, want to embed the chat into an existing UI, or are building a non-chat interface that still communicates with an agent.
+Getting startedBuild a Headless UI chat from the ground up to get started.Generative UILearn how to work with generative UI to render tools and other UI elements.SuggestionsLearn how to work with suggestions to provide your users with a list of generated or static options to operate the chat with.Human-in-the-loopLearn how to work with human-in-the-loop to pause the chat and wait for a human to respond.### [ReferenceReference documentation for the useCopilotChatHeadless_c hook.](https://docs.copilotkit.ai/reference/v1/hooks/useCopilotChatHeadless_c)
 
-## Implementation#
+## Getting startedCopy Anchor Link
 
-### Access the agent and CopilotKit#
+### Create a new applicationCopy Anchor Link
 
-Use `useAgent` to get the agent instance (messages, state, execution status) and `useCopilotKit` to run the agent.
+Create a CopilotKit app that runs its own [Copilot Runtime](https://docs.copilotkit.ai/backend/copilot-runtime). Do not scaffold it with `npx copilotkit@latest create`, because that command creates a cloud-hosted project with no license key.
 
-components/custom-chat.tsx
+Then get a free public license key from the sign-up card at the top of this page.
+
+### Wire your CopilotKit provider with a license keyCopy Anchor Link
+
+Wrap your root layout with `CopilotKit` and pass in your public license key:
+
+src/app/layout.tsx
+
+Copy Text
     
     
-    import { useAgent } from "@copilotkit/react-core/v2";
-    import { useCopilotKit } from "@copilotkit/react-core/v2";
-    import { randomUUID } from "@copilotkit/shared";
-    
-    export function CustomChat() {
-      const { agent } = useAgent();
-      const { copilotkit } = useCopilotKit();
-    
-      return <div>{/* Your custom UI */}</div>;
-    }
+    <CopilotKit publicLicenseKey="your-free-public-license-key">
+      {children}
+    </CopilotKit>
 
-### Display messages#
+### Build a headless chat componentCopy Anchor Link
 
-The agent's messages are available via `agent.messages`. Each message has an `id`, `role` (`"user"` or `"assistant"`), and `content`.
+Use `useCopilotChatHeadless_c` to access messages, a send function, and loading state, then wire them to your own UI:
 
-components/custom-chat.tsx
-    
-    
-    export function CustomChat() {
-      const { agent } = useAgent();
-      const { copilotkit } = useCopilotKit();
-    
-      return (
-        <div className="flex flex-col h-full">
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {agent.messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={
-                  msg.role === "user"
-                    ? "ml-auto bg-blue-100 rounded-lg p-3 max-w-md"
-                    : "bg-gray-100 rounded-lg p-3 max-w-md"
-                }
-              >
-                <p className="text-sm font-medium">{msg.role}</p>
-                <p>{msg.content}</p>
-              </div>
-            ))}
-            {agent.isRunning && <div className="text-gray-400">Thinking...</div>}
-          </div>
-        </div>
-      );
-    }
+src/app/page.tsx
 
-### Send messages and run the agent#
-
-Add a message to the agent's conversation, then call `copilotkit.runAgent()` to trigger execution. This is the same method CopilotKit's built-in `<CopilotChat />` uses internally.
-
-components/custom-chat.tsx
+Copy Text
     
     
-    import { useState, useCallback } from "react";
+    "use client";
+    import { useState } from "react";
+    import { useCopilotChatHeadless_c } from "@copilotkit/react-core";
     
-    export function CustomChat() {
-      const { agent } = useAgent();
-      const { copilotkit } = useCopilotKit();
+    export default function Home() {
+      const { messages, sendMessage, isLoading } = useCopilotChatHeadless_c();
       const [input, setInput] = useState("");
     
-      const sendMessage = useCallback(async () => {
-        if (!input.trim()) return;
-    
-        agent.addMessage({
-          id: randomUUID(),
-          role: "user",
-          content: input,
-        });
-    
-        setInput("");
-    
-        await copilotkit.runAgent({ agent });
-      }, [input, agent, copilotkit]);
+      const handleSend = () => {
+        if (input.trim()) {
+          sendMessage({
+            id: Date.now().toString(),
+            role: "user",
+            content: input,
+          });
+          setInput("");
+        }
+      };
     
       return (
-        <div className="flex flex-col h-full">
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {agent.messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={
-                  msg.role === "user"
-                    ? "ml-auto bg-blue-100 rounded-lg p-3 max-w-md"
-                    : "bg-gray-100 rounded-lg p-3 max-w-md"
-                }
-              >
-                <p>{msg.content}</p>
+        <div>
+          <h1>My Headless Chat</h1>
+    
+          <div>
+            {messages.map((message) => (
+              <div key={message.id}>
+                <strong>{message.role === "user" ? "You" : "Assistant"}:</strong>
+                <p>{message.content}</p>
               </div>
             ))}
-            {agent.isRunning && <div className="text-gray-400">Thinking...</div>}
+            {isLoading && <p>Assistant is typing...</p>}
           </div>
     
-          <form
-            className="border-t p-4 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              sendMessage();
-            }}
-          >
+          <div>
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type a message..."
-              className="flex-1 border rounded-lg px-3 py-2"
+              onKeyDown={(e) => e.key === "Enter" && handleSend()}
+              placeholder="Type your message here..."
             />
-            <button type="submit" disabled={agent.isRunning}>
+            <button onClick={handleSend} disabled={isLoading}>
               Send
             </button>
-          </form>
+          </div>
         </div>
       );
     }
 
-### Stop the agent#
+## Working with generative UICopy Anchor Link
 
-Use `copilotkit.stopAgent()` to cancel a running agent:
+You can render generative UI either via `useFrontendTool` / `useComponent`, or by reading tools and rendering them directly.
 
-components/custom-chat.tsx
+### With `useFrontendTool`Copy Anchor Link
+
+Register a frontend tool and attach a render function. CopilotKit inserts your component wherever that tool call appears in the message stream:
+
+src/app/components/chat.tsx
+
+Copy Text
     
     
-    const stopAgent = useCallback(() => {
-      copilotkit.stopAgent({ agent });
-    }, [agent, copilotkit]);
+    import { useCopilotChatHeadless_c } from "@copilotkit/react-core";
+    import { useFrontendTool } from "@copilotkit/react-core/v2";
     
-    // In your JSX:
-    {
-      agent.isRunning && (
-        <button onClick={stopAgent} className="text-red-500">
-          Stop
-        </button>
+    export const Chat = () => {
+      const { messages } = useCopilotChatHeadless_c();
+    
+      useFrontendTool({
+        name: "showCustomComponent",
+        handler: async () => "Foo, Bar, Baz",
+        render: ({ result, args, status }) => (
+          <div
+            style={{
+              backgroundColor: "red",
+              padding: "10px",
+              borderRadius: "5px",
+            }}
+          >
+            <p>Custom component</p>
+            <p>Result: {result}</p>
+            <p>Args: {JSON.stringify(args)}</p>
+            <p>Status: {status}</p>
+          </div>
+        ),
+      });
+    
+      return (
+        <div>
+          {messages.map((message) => (
+            <div key={message.id}>
+              {message.role === "user" ? "User: " : "Assistant: "}
+              {message.content}
+              {message.role === "assistant" && message.generativeUI?.()}
+            </div>
+          ))}
+        </div>
       );
-    }
+    };
 
-### On this page
+### With raw tool-call dataCopy Anchor Link
 
-What is this?When should I use this?ImplementationAccess the agent and CopilotKitDisplay messagesSend messages and run the agentStop the agent
+If you don't want to use `useFrontendTool`, render the raw data directly:
+
+src/app/components/chat.tsx
+
+Copy Text
+    
+    
+    import { useCopilotChatHeadless_c } from "@copilotkit/react-core";
+    
+    export const Chat = () => {
+      const { messages } = useCopilotChatHeadless_c();
+    
+      return (
+        <div>
+          {messages.map((message) => (
+            <div key={message.id}>
+              {message.role === "assistant" &&
+                message.toolCalls?.map((toolCall) => (
+                  <p key={toolCall.id}>
+                    {toolCall.function.name}: {toolCall.function.arguments}
+                  </p>
+                ))}
+            </div>
+          ))}
+        </div>
+      );
+    };
+
+## Working with suggestionsCopy Anchor Link
+
+CopilotKit's suggestions give users a list of generated or static prompts. The headless hook exposes full control over the lifecycle.
+
+### Generating suggestionsCopy Anchor Link
+
+Use `useCopilotChatSuggestions` to generate and display prompt suggestions in your headless UI:
+
+src/app/components/chat.tsx
+
+Copy Text
+    
+    
+    import {
+      useCopilotChatHeadless_c,
+      useCopilotChatSuggestions,
+    } from "@copilotkit/react-core";
+    import { useEffect } from "react";
+    
+    export const Chat = () => {
+      useCopilotChatSuggestions({
+        instructions:
+          "Suggest 5 interesting activities for programmers to do on their next vacation",
+        maxSuggestions: 5,
+      });
+    
+      const { suggestions, generateSuggestions, sendMessage } =
+        useCopilotChatHeadless_c();
+    
+      useEffect(() => {
+        generateSuggestions();
+      }, []);
+    
+      return (
+        <div>
+          {suggestions.map((s, i) => (
+            <button
+              key={i}
+              onClick={() =>
+                sendMessage({
+                  id: Date.now().toString(),
+                  role: "user",
+                  content: s.message,
+                })
+              }
+            >
+              {s.title}
+            </button>
+          ))}
+        </div>
+      );
+    };
+
+### Programmatic suggestionsCopy Anchor Link
+
+If you want deterministic control, set suggestions manually:
+
+Copy Text
+    
+    
+    const { suggestions, setSuggestions } = useCopilotChatHeadless_c();
+    
+    useEffect(() => {
+      setSuggestions([
+        { title: "Suggestion 1", message: "The actual message for suggestion 1" },
+        { title: "Suggestion 2", message: "The actual message for suggestion 2" },
+      ]);
+    }, []);
+
+## Working with human-in-the-loopCopy Anchor Link
+
+Human-in-the-loop (HITL) pauses the chat and waits for the user's input. It comes in two flavors: **tool-based** and **interrupt-based** (certain frameworks only). This section shows the tool-based flow. For interrupt-based HITL, read the `interrupt` value in the [`useCopilotChatHeadless_c` reference](https://docs.copilotkit.ai/reference/v1/hooks/useCopilotChatHeadless_c).
+
+### Tool-basedCopy Anchor Link
+
+Tool-based HITL pauses tool execution until the user responds. The response becomes the tool's result.
+
+src/app/components/chat.tsx
+
+Copy Text
+    
+    
+    import { useState } from "react";
+    import { useCopilotChatHeadless_c } from "@copilotkit/react-core";
+    import { ToolCallStatus, useHumanInTheLoop } from "@copilotkit/react-core/v2";
+    
+    const NameForm = ({ defaultName, onSubmit }) => {
+      const [name, setName] = useState(defaultName || "");
+    
+      return (
+        <div>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Enter your name"
+          />
+          <button onClick={() => onSubmit?.(name)}>Submit</button>
+        </div>
+      );
+    };
+    
+    export const Chat = () => {
+      const { messages } = useCopilotChatHeadless_c();
+    
+      useHumanInTheLoop({
+        name: "getName",
+        render: ({ respond, args, status }) => {
+          if (status === ToolCallStatus.Complete) return <div>Name retrieved…</div>;
+    
+          // `respond` resolves the pending tool call, so call it only on submit.
+          // Editing the field must not complete the turn on the first keystroke.
+          return <NameForm defaultName={args.name} onSubmit={respond} />;
+        },
+      });
+    
+      return (
+        <>
+          {messages.map((message) => (
+            <div key={message.id}>
+              {message.role === "user" ? "User: " : "Assistant: "}
+              {message.content}
+              {message.role === "assistant" && message.generativeUI?.()}
+            </div>
+          ))}
+        </>
+      );
+    };
+
+How is this guide?
+
+GoodBad

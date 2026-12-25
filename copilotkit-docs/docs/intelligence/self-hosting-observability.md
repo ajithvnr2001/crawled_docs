@@ -2,118 +2,26 @@
 url: https://docs.copilotkit.ai/intelligence/self-hosting-observability/
 title: Monitor self-hosted Intelligence with OpenTelemetry
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:05.032024+00:00
+fetched_at: 2026-12-25T10:09:57.021703+00:00
 ---
 
 # Monitor self-hosted Intelligence with OpenTelemetry
 
 > Source: https://docs.copilotkit.ai/intelligence/self-hosting-observability/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-On this page
-
-Intelligence
-
 # Monitor self-hosted Intelligence with OpenTelemetry
 
 Send traces, metrics, product events, and logs from a self-hosted CopilotKit Intelligence deployment to your own OpenTelemetry collector, and read installation health from them.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## OverviewCopy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Overview#
-
-A self-hosted CopilotKit Intelligence deployment can send its telemetry to an OpenTelemetry collector that you run. From there, you forward it to the tracing and logging tools that your team already uses. This page lists each stream, what it contains, how to turn it on, and which signals show that the installation is healthy.
+A self-hosted CopilotKit Intelligence deployment can send its telemetry to an OpenTelemetry collector that you run. From there, you forward it to the tracing and logging tools that your team already uses.
 
 Intelligence does not install a collector. The streams on this page go only to the endpoints that you configure, and each stream is off until you configure one.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
   * You self-host Intelligence with the [Helm chart](https://docs.copilotkit.ai/intelligence/self-hosting) or the [ECS bundle](https://docs.copilotkit.ai/intelligence/self-hosting-ecs).
   * You want request traces, errors, and logs from Intelligence in your own observability tools.
@@ -123,7 +31,7 @@ Intelligence does not install a collector. The streams on this page go only to t
 
 Cloud-hosted Intelligence does not export these streams to customers.
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
   * A running self-hosted Intelligence deployment.
   * An OpenTelemetry Collector (the `otel/opentelemetry-collector-contrib` distribution) that the Intelligence services can reach over HTTP. Intelligence sends OTLP over HTTP only. It does not use gRPC.
@@ -131,7 +39,7 @@ Cloud-hosted Intelligence does not export these streams to customers.
 
 
 
-## The streams#
+## The streamsCopy Anchor Link
 
 Stream| Signal| Sent by| Turned on by| Status  
 ---|---|---|---|---  
@@ -146,11 +54,13 @@ Product events are a preview
 
 The names and attributes of the `eip.*` product events can change between releases. Build dashboards on traces and logs if you need a stable contract.
 
-## Send traces and metrics#
+## Send traces and metricsCopy Anchor Link
 
-### Helm#
+### HelmCopy Anchor Link
 
 Set a full OTLP/HTTP traces endpoint. The path must end in `/v1/traces`.
+
+Copy Text
     
     
     observability:
@@ -166,9 +76,11 @@ Set a full OTLP/HTTP traces endpoint. The path must end in `/v1/traces`.
 
 
 
-### ECS#
+### ECSCopy Anchor Link
 
 Set `otlpEndpoint` to the base URL of your collector, without a path.
+
+Copy Text
     
     
     {
@@ -182,7 +94,7 @@ Set `otlpEndpoint` to the base URL of your collector, without a path.
 
 
 
-### What every span carries#
+### What every span carriesCopy Anchor Link
 
 Each span has these resource attributes:
 
@@ -216,9 +128,11 @@ Spans still identify clients
 
 Server spans keep `client.address` (the client IP address) and `user_agent.original`. If your policy does not allow IP addresses in your tracing tool, delete them in the collector.
 
-## Send product events#
+## Send product eventsCopy Anchor Link
 
 Product events are OTLP log records that describe product actions, for example a thread that was created or a skill that was approved. Use them to build your own usage reports.
+
+Copy Text
     
     
     appApi:
@@ -234,6 +148,8 @@ Product events are OTLP log records that describe product actions, for example a
   * To send other headers, set `headers` to a literal `key=value,key=value` string. If both are set, the token wins for `Authorization`.
   * This stream has no ECS equivalent.
 
+
+
 Event| Sent when  
 ---|---  
 `eip.thread.created`| A thread is created  
@@ -246,9 +162,11 @@ Event| Sent when
 `eip.learning.skill_approved`| A reviewer approves a skill  
 `eip.learning.skill_pulled`| A runtime pulls a skill  
   
+Product Analytics shows the same usage inside Intelligence. See [Product Analytics](https://docs.copilotkit.ai/intelligence/analytics).
+
 Every attribute name starts with `copilotkit.`. The key that you use to remove duplicates after a retry is different for each event family:
 
-  * **Thread and Learning events:** `copilotkit.event_id`, in the form `<event>:<organization>:<project>:<resource>`. On `eip.learning.skill_pulled`, the resource part is a new random ID for each pull. Two pulls of the same skill are two events.
+  * **Thread and Automatic Learning events:** `copilotkit.event_id`, in the form `<event>:<organization>:<project>:<resource>`. On `eip.learning.skill_pulled`, the resource part is a new random ID for each pull. Two pulls of the same skill are two events.
   * **`eip.channel.inbound`:** `copilotkit.channel_event_id`, the ID of the inbound message event.
   * **`eip.channel.created` and `eip.channel.attached`:** no event ID. Do not remove duplicates of these events by an ID.
 
@@ -256,7 +174,7 @@ Every attribute name starts with `copilotkit.`. The key that you use to remove d
 
 Product events never contain message content, raw provider payloads, credentials, Channel names, thread names, skill text, or insight text. They do contain identifiers: organization, project, thread, run, and API key IDs, and the ID of the signed-in user. `eip.channel.created` and `eip.channel.attached` can also carry `copilotkit.principal_email`, the email address of the user who made the change.
 
-## Collect application logs#
+## Collect application logsCopy Anchor Link
 
 The app API, the realtime gateway, the thread compaction worker, the connector outbox, and the thread culler write one JSON object per line to stdout. Two services write plain text:
 
@@ -276,9 +194,11 @@ For the JSON services:
 
 On Kubernetes, read the logs with the collector's `filelog` receiver on `/var/log/pods`. On ECS, the logs are in the CloudWatch log groups `/ecs/<deploymentName>/...`.
 
-## Configure the collector#
+## Configure the collectorCopy Anchor Link
 
 This configuration receives all OTLP streams, reads pod logs, and forwards everything to your backend. Replace the exporter with the one for your tool.
+
+Copy Text
     
     
     receivers:
@@ -349,9 +269,9 @@ This configuration receives all OTLP streams, reads pod logs, and forwards every
 
 
 
-## Check installation health#
+## Check installation healthCopy Anchor Link
 
-### Probes#
+### ProbesCopy Anchor Link
 
 Service| Liveness| Readiness| What readiness checks  
 ---|---|---|---  
@@ -361,7 +281,7 @@ app frontend| `/healthz`| `/healthz`| The web server only
   
 With the marketplace build, the app API uses `/api/health/live` and `/api/health/ready`.
 
-### Signals to watch#
+### Signals to watchCopy Anchor Link
 
   * **Error rate:** error spans, `http.server.request.completed` lines with `http.status_code` 500 or higher, and frontend Nginx access lines with a 5xx status.
   * **Database:** app API `app-api health check failed` log lines, and failed `postgresql.*` spans.
@@ -371,21 +291,13 @@ With the marketplace build, the app API uses `/api/health/live` and `/api/health
 
 
 
-### What is not checked#
+### What is not checkedCopy Anchor Link
 
   * No probe checks Redis, object storage, or the connection between the app API and the realtime gateway. A Redis failure shows up only as request errors and error spans.
   * No service exports health metrics or connection counts. Use the signals above in your own tools.
 
 
 
-## Next steps#
+How is this guide?
 
-  * [Self-host on Kubernetes](https://docs.copilotkit.ai/intelligence/self-hosting) has the full Helm configuration reference.
-  * [Self-host on ECS](https://docs.copilotkit.ai/intelligence/self-hosting-ecs) has the full ECS configuration.
-  * [Product Analytics](https://docs.copilotkit.ai/intelligence/analytics) shows usage inside Intelligence.
-
-
-
-### On this page
-
-OverviewWhen should I use this?PrerequisitesThe streamsSend traces and metricsHelmECSWhat every span carriesSend product eventsCollect application logsConfigure the collectorCheck installation healthProbesSignals to watchWhat is not checkedNext steps
+GoodBad

@@ -2,129 +2,49 @@
 url: https://docs.copilotkit.ai/backend/custom-ag-ui-agent/
 title: Write your own AG-UI agent
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:52:15.556617+00:00
+fetched_at: 2026-12-25T10:09:59.610112+00:00
 ---
 
 # Write your own AG-UI agent
 
 > Source: https://docs.copilotkit.ai/backend/custom-ag-ui-agent/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
 Runtime
-
-[Copilot Runtime](https://docs.copilotkit.ai/backend/copilot-runtime)[Runtime HTTP endpoints](https://docs.copilotkit.ai/backend/runtime-endpoints)[Use any model router](https://docs.copilotkit.ai/backend/custom-agent)[Write your own AG-UI agent](https://docs.copilotkit.ai/backend/custom-ag-ui-agent)[AgentRunner and persistence](https://docs.copilotkit.ai/backend/agent-runner)[Message history](https://docs.copilotkit.ai/backend/message-history)[Self-managed agents](https://docs.copilotkit.ai/backend/self-managed-agents)[Connect AG-UI agents](https://docs.copilotkit.ai/backend/ag-ui)[Deploy to any runtime](https://docs.copilotkit.ai/runtime-server-adapter)[Authentication](https://docs.copilotkit.ai/auth)
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Write your own AG-UI agent
-
-BackendRuntime
 
 # Write your own AG-UI agent
 
 Extend AG-UI's AbstractAgent, register it in the Copilot Runtime, and keep its fields across the runtime's per-request clone.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-The Copilot Runtime's `agents` map takes AG-UI `AbstractAgent` instances. The framework adapters and `HttpAgent` are subclasses of it, and you can write your own. Use this when your agent logic lives in the same process as the runtime and is not built on a framework that CopilotKit already integrates with.
+Your agent logic runs in the same process as the runtime, and it is not built on a framework that CopilotKit integrates with. Subclass AG-UI's `AbstractAgent` and register the instance in the runtime's `agents` map. The framework adapters and `HttpAgent` are subclasses of `AbstractAgent` too.
 
 If you only want to call a model with your own code, [`BuiltInAgent` factory mode](https://docs.copilotkit.ai/backend/custom-agent) is shorter: it emits the run lifecycle events for you. If your agent is a separate service that already speaks AG-UI over HTTP, use `HttpAgent` instead.
 
-## Install#
-    
-    
-    npm install @copilotkit/runtime @ag-ui/client@1.0.2 rxjs
+## InstallCopy Anchor Link
 
-Your `@ag-ui/client` must be the version your `@copilotkit/runtime` depends on, so the app has one copy of it. Run `npm ls @ag-ui/client`: it should show a single, deduped version. If it shows two, reinstall `@ag-ui/client` at the version listed under `@copilotkit/runtime`.
+Your `@ag-ui/client` must be the version your `@copilotkit/runtime` depends on, so the app has one copy of it.
 
-## A minimal agent#
+  1. Install the packages:
+
+Copy Text
+         
+         npm install @copilotkit/runtime @ag-ui/client@1.0.5 rxjs
+
+  2. Run `npm ls @ag-ui/client`. It shows one deduped version.
+
+  3. If it shows two versions, reinstall `@ag-ui/client` at the version listed under `@copilotkit/runtime`.
+
+
+
+
+## A minimal agentCopy Anchor Link
 
 A subclass implements `run`. It receives the AG-UI `RunAgentInput` (messages, tools, context, state, `threadId`, `runId`) and returns an RxJS `Observable` of AG-UI events. Start with `RUN_STARTED`, end with `RUN_FINISHED`, and stream the reply in between:
 
 lib/echo-agent.ts
+
+Copy Text
     
     
     import {
@@ -155,11 +75,13 @@ lib/echo-agent.ts
 
 Tool calls, state updates, and reasoning are more events on the same stream. See the [AG-UI event reference](https://docs.ag-ui.com/concepts/events).
 
-## Register it in the runtime#
+## Register it in the runtimeCopy Anchor Link
 
 Pass an instance in the `agents` map. The key is the agent ID the frontend uses. The chat components use `default` when you do not name an agent.
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import {
@@ -186,15 +108,19 @@ app/api/copilotkit/[[...slug]]/route.ts
 
 The agent runs inside the route handler's process. There is no separate agent server and no URL to configure. The frontend setup is the same as in the [quickstart](https://docs.copilotkit.ai/quickstart).
 
-## Override `clone` when the agent has its own fields#
+Open the chat and send `hello`. The agent replies `You said: hello`.
 
-The runtime does not run the instance you registered. For every request it calls `agent.clone()` and runs the copy, so per-request changes never touch the original.
+## Override `clone` when the agent has its own fieldsCopy Anchor Link
+
+The runtime does not run the instance you registered. For every request it calls `agent.clone()` and runs the copy, so per-request changes never touch the original. See [how agents slot into the runtime](https://docs.copilotkit.ai/backend/ag-ui#how-agents-slot-into-the-runtime).
 
 The base `AbstractAgent.clone()` copies only the fields `AbstractAgent` itself defines, such as the agent ID, thread ID, messages, state, subscribers, and middleware. It does not call your constructor. A field that your subclass sets in its constructor, such as an API client, a URL, or a config object, is `undefined` on the copy.
 
 `EchoAgent` above has no fields of its own, so the base `clone` is enough. An agent that takes a client in its constructor needs to copy it:
 
 lib/support-agent.ts
+
+Copy Text
     
     
     import {
@@ -245,26 +171,30 @@ lib/support-agent.ts
       }
     }
 
-Start from `super.clone()` and add your fields to it, the same way `HttpAgent` copies its `url` and `headers`. Do not return `new SupportAgent(this.client)`: a new instance starts with no middleware, so anything you attached with `agent.use(...)` at startup silently stops running.
+Start from `super.clone()` and add your fields to it, the same way `HttpAgent` copies its `url` and `headers`. Do not return `new SupportAgent(this.client)`: a new instance starts with no middleware, so anything you attached with [`agent.use(...)`](https://docs.copilotkit.ai/agentic-protocols/ag-ui-middleware) at startup silently stops running.
 
 You only need to copy fields that hold configuration. A field that `run` resets at the start of every run holds per-run scratch state, and losing it on the copy changes nothing.
 
 The function returned inside the `Observable` is its teardown. It runs when the run completes, fails, or is unsubscribed, so it is the place to cancel in-flight work.
 
-### The symptom when `clone` is missing#
+### The symptom when `clone` is missingCopy Anchor Link
 
 The registration succeeds and `/info` lists the agent, but every run fails as soon as `run` touches the missing field. The server logs:
+
+Copy Text
     
     
     Agent execution failed: TypeError: Cannot read properties of undefined (reading 'answer')
 
 With `InMemoryAgentRunner`, the run's event stream ends with a `RUN_ERROR` event that carries the same message and the code `INCOMPLETE_STREAM`. If the error names one of your own constructor fields, add a `clone` override that copies it.
 
-## Remote agents: use `HttpAgent`#
+## Remote agents: use `HttpAgent`Copy Anchor Link
 
 If the agent runs as its own service and serves AG-UI over HTTP, do not write a subclass. Register an `HttpAgent` that points at the service:
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import { HttpAgent } from "@ag-ui/client";
@@ -277,14 +207,8 @@ app/api/copilotkit/[[...slug]]/route.ts
 
 `HttpAgent` already overrides `clone`. The URL is the agent service's own endpoint, not the runtime's. See [Copilot Runtime](https://docs.copilotkit.ai/backend/copilot-runtime#agents).
 
-## Related#
+How is this guide?
 
-  * [How agents slot into the runtime](https://docs.copilotkit.ai/backend/ag-ui#how-agents-slot-into-the-runtime): the request path every registered agent goes through.
-  * [Use any model router](https://docs.copilotkit.ai/backend/custom-agent): `BuiltInAgent` factory mode, which handles lifecycle events for you.
-  * [AG-UI middleware](https://docs.copilotkit.ai/agentic-protocols/ag-ui-middleware): attach behavior to any agent with `agent.use(...)`.
+GoodBad
 
-
-
-### On this page
-
-InstallA minimal agentRegister it in the runtimeOverride clone when the agent has its own fieldsThe symptom when clone is missingRemote agents: use HttpAgentRelated
+[Previous PageUse any model router](https://docs.copilotkit.ai/backend/custom-agent)[Next PageAgentRunner and persistence](https://docs.copilotkit.ai/backend/agent-runner)

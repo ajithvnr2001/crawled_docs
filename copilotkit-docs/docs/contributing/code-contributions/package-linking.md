@@ -2,133 +2,47 @@
 url: https://docs.copilotkit.ai/contributing/code-contributions/package-linking/
 title: Advanced: Package Linking
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:55:50.272939+00:00
+fetched_at: 2026-12-25T10:10:04.037716+00:00
 ---
 
 # Advanced: Package Linking
 
 > Source: https://docs.copilotkit.ai/contributing/code-contributions/package-linking/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-On this page
-
-ContributingCode Contributions
-
 # Advanced: Package Linking
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Link your local CopilotKit packages into your own project. Then `pnpm run dev` in the monorepo updates your project as you edit.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-In this guide, we'll teach you how to link the CopilotKit packages to your own project to test your changes. This way, you can run `pnpm run dev` in the CopilotKit monorepo, and see changes in your own project immediately.
-
-## Global Package Linking With `pnpm`#
+## Global Package Linking With `pnpm`Copy Anchor Link
 
 We will use pnpm's [global linking feature](https://pnpm.io/cli/link#pnpm-link---global) to link the CopilotKit packages to your own project.
 
-### In The CopilotKit Monorepo#
+### In The CopilotKit MonorepoCopy Anchor Link
 
-Assuming you followed all steps in the contribution guide, you should have everything set up properly and ready to go.
+First, set up the monorepo with the [code contribution guide](https://docs.copilotkit.ai/contributing/code-contributions).
 
 Navigate to the CopilotKit monorepo and run the following command to link the packages globally:
+
+Copy Text
     
     
     pnpm exec nx run-many -t link:global
 
-### In Your Project#
+### In Your ProjectCopy Anchor Link
 
-In your project, ensure you have pnpm configured. This will not prevent you from using npm or yarn as well. But for the purpose of global linking, you must use pnpm.
+In your project, make sure that you have pnpm configured. This will not prevent you from using npm or yarn as well. But for the purpose of global linking, you must use pnpm.
+
+Copy Text
     
     
     cd your-project
     pnpm i
 
 Next, link the desired package in your project:
+
+Copy Text
     
     
     # For example, to link the @copilotkit/react-core package:
@@ -136,24 +50,28 @@ Next, link the desired package in your project:
 
 You can run this for all packages, or just the ones you need. Your changes will now be synced.
 
-### Unlinking#
+### UnlinkingCopy Anchor Link
 
 Once you are done, you can undo the global linking by running the following command in the CopilotKit monorepo:
+
+Copy Text
     
     
     pnpm exec nx run-many -t unlink:global
 
 And then in your project:
+
+Copy Text
     
     
     pnpm install
 
-That's it, everything is now back to normal!
+That's it, everything is now back to normal.
 
-## Need help?#
+## Need help?Copy Anchor Link
 
 If you need help with anything, please don't hesitate to reach out to us on [Discord](https://discord.gg/6dffbvGU3D). We have a dedicated [#contributing](https://discord.com/channels/1122926057641742418/1183863183149117561) channel.
 
-### On this page
+How is this guide?
 
-Global Package Linking With pnpmNeed help?
+GoodBad

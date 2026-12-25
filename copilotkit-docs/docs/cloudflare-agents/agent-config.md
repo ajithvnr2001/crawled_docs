@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/agent-config/
 title: Agent Config
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:24.608055+00:00
+fetched_at: 2026-12-25T10:10:07.237906+00:00
 ---
 
 # Agent Config

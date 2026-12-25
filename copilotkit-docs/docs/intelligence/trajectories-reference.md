@@ -2,122 +2,28 @@
 url: https://docs.copilotkit.ai/intelligence/trajectories-reference/
 title: Trajectories API reference
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:50.900843+00:00
+fetched_at: 2026-12-25T10:09:56.056125+00:00
 ---
 
 # Trajectories API reference
 
 > Source: https://docs.copilotkit.ai/intelligence/trajectories-reference/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Quickstart](https://docs.copilotkit.ai/intelligence/trajectories-quickstart)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[API reference](https://docs.copilotkit.ai/intelligence/trajectories-reference)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-API reference
-
-IntelligenceFeaturesTrajectories
+Features/Trajectories
 
 # Trajectories API reference
 
 Options and methods for capturing Trajectories in CopilotKit Intelligence from React, Core, and the Runtime.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Overview#
+## OverviewCopy Anchor Link
 
 This page lists the `learning` prop, the Core methods, and the `CopilotKitIntelligence` options that control Trajectory capture. To set up capture, see [Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions); for the fields in each event, see [Captured data](https://docs.copilotkit.ai/intelligence/captured-data).
 
-## `learning` prop on `CopilotKitProvider`#
+## `learning` prop on `CopilotKitProvider`Copy Anchor Link
+
+Copy Text
     
     
     <CopilotKitProvider
@@ -137,10 +43,14 @@ Type
 
 `learning?`boolean | object
 
-## Core methods#
+## Core methodsCopy Anchor Link
 
 Read these from `copilotkit`, returned by `useCopilotKit()`.
+
+Copy Text
     
+    
+    import { useCopilotKit } from "@copilotkit/react-core/v2";
     
     const { copilotkit } = useCopilotKit();
     
@@ -153,25 +63,13 @@ Type
 
 `trajectoryId?`string | null
 
-Prop
-
-Type
-
 `startTrajectory(options?): Promise<StartResult>?`method
-
-Prop
-
-Type
 
 `stopTrajectory(): void?`method
 
-Prop
-
-Type
-
 `emitTrajectoryEvent(name: string, value?: JsonValue): void?`method
 
-### Error codes#
+### Error codesCopy Anchor Link
 
 `startTrajectory()` returns these codes in `StartResult`, and `onError` receives them, except where noted.
 
@@ -197,6 +95,7 @@ Code| Meaning| Action
 `MARKETPLACE_LICENSE_REQUIRED`| The project has no CopilotKit license for capture.| Ask our engineering team to check the license.  
 `RATE_LIMIT_EXCEEDED`| Intelligence rate-limited the connection request.| Try again later.  
 `TRAJECTORY_APP_USER_CONFLICT`| Intelligence refused this Trajectory ID for this user.| Start with a new UUID.  
+`TRAJECTORY_CLOSED`| Intelligence sealed this Trajectory, usually after a disconnect longer than the reconnect window. Only an ID that you chose ends this way; a generated ID continues on a new Trajectory.| Start with a new UUID.  
 `CONNECTION_LOST`| The connection closed, or the browser went offline.| None after start: Core reconnects. Before start, start again.  
 `CAPTURE_FAILED`| Browser listeners could not start. Capture ends.| Start again.  
 `UNAUTHORIZED`, `TRAJECTORY_MISMATCH`| Intelligence refused a batch for this connection. Capture ends.| Start a new Trajectory.  
@@ -217,9 +116,11 @@ Code| Meaning| Action
   
 See [Batches](https://docs.copilotkit.ai/intelligence/captured-data#batches) for delivery limits.
 
-## Trajectory options on `CopilotKitIntelligence`#
+## Trajectory options on `CopilotKitIntelligence`Copy Anchor Link
 
 Set these on the server, in `@copilotkit/runtime/v2`. Capture also needs `identifyUser` on `CopilotRuntime`.
+
+Copy Text
     
     
     import { CopilotKitIntelligence } from "@copilotkit/runtime/v2";
@@ -237,6 +138,8 @@ Type
 
 For self-hosted Intelligence, capture connects to the client socket derived from `wsUrl`. Set `apiUrl` and `wsUrl` for the same deployment.
 
-### On this page
+How is this guide?
 
-Overviewlearning prop on CopilotKitProviderCore methodsError codesTrajectory options on CopilotKitIntelligence
+GoodBad
+
+[Previous PageCaptured data](https://docs.copilotkit.ai/intelligence/captured-data)[Next PageStandalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)

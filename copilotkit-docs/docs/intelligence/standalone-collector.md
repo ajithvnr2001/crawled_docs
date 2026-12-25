@@ -2,129 +2,43 @@
 url: https://docs.copilotkit.ai/intelligence/standalone-collector/
 title: Standalone collector
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:07.393912+00:00
+fetched_at: 2026-12-25T10:09:56.446432+00:00
 ---
 
 # Standalone collector
 
 > Source: https://docs.copilotkit.ai/intelligence/standalone-collector/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
 Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Standalone collector
-
-IntelligenceFeatures
 
 # Standalone collector
 
 Capture clicks, form edits, page changes, and network requests as AG-UI events in any web app, without CopilotKit.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## OverviewCopy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Overview#
-
-`@copilotkit/learning` captures clicks, form edits, page changes, and network requests as AG-UI `CUSTOM` events. It sends batches to a sink you provide. This standalone integration is experimental and self-hosted.
+`@copilotkit/learning` captures clicks, form edits, page changes, and network requests as AG-UI `CUSTOM` events. It sends batches to a sink you provide. This standalone integration is experimental. You host the endpoint that receives the events.
 
 Capture retains browser-visible text, values, headers, bounded body snapshots, and full URLs by default. See [Captured data](https://docs.copilotkit.ai/intelligence/captured-data) for fields, limits, and explicit exclusions.
 
 When you are done, your app sends batches of events to your own endpoint. You can also add events for the outcomes that matter to you.
 
-## Capture events#
+## Capture eventsCopy Anchor Link
 
-### Install the package#
+### Install the packageCopy Anchor Link
+
+Copy Text
     
     
     npm install @copilotkit/learning
 
-### Create a collector and start it#
+### Create a collector and start itCopy Anchor Link
 
 src/capture.ts
+
+Copy Text
     
     
     import { createCollector, httpSink } from "@copilotkit/learning";
@@ -137,16 +51,20 @@ src/capture.ts
 
 Before `start()`, the collector installs nothing. Call `start()` only after the person allows capture.
 
-### Add events for outcomes#
+### Add events for outcomesCopy Anchor Link
 
 Clicks show what a person did. They do not show whether it worked. Emit an event when the outcome is known:
+
+Copy Text
     
     
     collector.emit("report.exported", { format: "csv", rows: 120 });
 
 Use your own names. Built-in names such as `click` are reserved.
 
-### Stop when the session ends#
+### Stop when the session endsCopy Anchor Link
+
+Copy Text
     
     
     collector.stop();
@@ -155,9 +73,11 @@ Use your own names. Built-in names such as `click` are reserved.
 
 Your endpoint now receives batches such as `{ "trajectoryId": "...", "events": [...], "dropped": 0 }`.
 
-## Send events somewhere else#
+## Send events somewhere elseCopy Anchor Link
 
 A sink is a function that receives each batch. Use it to forward events to your own service:
+
+Copy Text
     
     
     import { createCollector } from "@copilotkit/learning";
@@ -177,9 +97,11 @@ A sink is a function that receives each batch. Use it to forward events to your 
 
 Add your sink's URL to `ignoreUrls`, so the collector does not record its own requests. `httpSink` does this for you.
 
-## Add context to clicks#
+## Add context to clicksCopy Anchor Link
 
 `enrich` adds fields to each click from the element that was clicked:
+
+Copy Text
     
     
     const collector = createCollector({
@@ -193,6 +115,8 @@ Capture already includes element text, attributes, and live control values. Use 
 
 For every field and control, see [Captured data](https://docs.copilotkit.ai/intelligence/captured-data). With CopilotKit, use the [`learning` prop](https://docs.copilotkit.ai/intelligence/capture-interactions) instead.
 
-### On this page
+How is this guide?
 
-OverviewCapture eventsSend events somewhere elseAdd context to clicks
+GoodBad
+
+[Previous PageAPI reference](https://docs.copilotkit.ai/intelligence/trajectories-reference)[Next PageProduct Analytics](https://docs.copilotkit.ai/intelligence/analytics)

@@ -2,126 +2,38 @@
 url: https://docs.copilotkit.ai/intelligence/threads-explained/
 title: AG-UI Streams & Framework Threads
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:07.277610+00:00
+fetched_at: 2026-12-25T10:09:56.135892+00:00
 ---
 
 # AG-UI Streams & Framework Threads
 
 > Source: https://docs.copilotkit.ai/intelligence/threads-explained/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Overview](https://docs.copilotkit.ai/threads)[Bring your own thread system](https://docs.copilotkit.ai/intelligence/bring-your-own-thread-system)[Add to Existing Threads](https://docs.copilotkit.ai/threads-import)[Thread & History Lifecycle](https://docs.copilotkit.ai/threads-lifecycle)[Streams & Framework Threads](https://docs.copilotkit.ai/intelligence/threads-explained)
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Streams & Framework Threads
-
-IntelligenceFeaturesAG-UI Streams
+Features/AG-UI Streams
 
 # AG-UI Streams & Framework Threads
 
 Understand how Intelligence’s AG-UI streams deliver conversation history, catch-up, and reconnection alongside framework-managed agent context.
 
+Copy MarkdownOpen
+
 ## Conversations that never lose context.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
 CopilotKit Intelligence AG-UI Streams keep messages, generative UI, and tool activity available across sessions and devices. Build a new agent or bring one you already have. Any frontend, any backend. 
 
-## Overview#
+## OverviewCopy Anchor Link
 
-Start with the [AG-UI Streams overview](https://docs.copilotkit.ai/threads) to understand what AG-UI Streams provide and choose between the prebuilt Drawer and a custom headless UI. This page explains the persistence and replay architecture beneath both paths. For the client-side lifecycle (minting a `threadId`, hydrating history on load, and switching or starting threads), see [Thread & History Lifecycle](https://docs.copilotkit.ai/threads-lifecycle).
+Intelligence records each conversation as AG-UI events. A user can reopen a thread, catch up after a disconnect, and see the same thread list in every tab. To choose between the prebuilt Drawer and a custom headless UI, start with the [AG-UI Streams overview](https://docs.copilotkit.ai/AG-UI-Streams).
 
-## What are threads?#
+## What are threads?Copy Anchor Link
 
 Framework threads manage an agent’s conversation and model context. Intelligence’s **AG-UI streams** record and deliver the interaction to your users.
 
-A CopilotKit `threadId` identifies the conversation whose AG-UI events Intelligence stores and replays. Use `useThreads` or `CopilotThreadsDrawer` to list and select conversations, then pass the selected `threadId` to your chat.
+A CopilotKit `threadId` identifies the conversation whose AG-UI events Intelligence stores and replays. Use [`useThreads`](https://docs.copilotkit.ai/reference/hooks/useThreads) or `CopilotThreadsDrawer` to list and select conversations, then pass the selected `threadId` to your chat.
 
 Concept| Responsibility  
 ---|---  
@@ -131,23 +43,23 @@ Channel thread| The native Slack or Microsoft Teams conversation.
   
 Model-context compaction and user-visible history serve different purposes. Intelligence records the AG-UI events delivered through it independently of the framework’s context store. Replay uses those recorded events; this separation does not imply unlimited retention or recovery of history that was never recorded.
 
-## How threads work with framework storage#
+## How threads work with framework storageCopy Anchor Link
 
 Starting fresh? CopilotKit Intelligence provides conversation persistence: it stores interaction events so users can reopen rich conversations across sessions and devices, reconnect to active runs, and manage their threads.
 
 Keep your existing thread system when you connect Intelligence. As conversations run through your connected CopilotKit runtime, Intelligence automatically records its own copy of the supported AG-UI interaction history. Your framework continues managing the original conversation and agent state. Keep your [durable LangGraph checkpointer or deployment](https://docs.langchain.com/oss/python/langgraph/persistence) configured. For ADK, keep your [durable session service](https://google.github.io/adk-docs/sessions/session/) configured. Replaying recorded AG-UI history does not resume framework execution from a checkpoint. Your framework still handles that recovery.
 
-Keep the same thread ID, or a stable mapping to the native thread or session ID, when you continue a conversation. [Bring your own thread system](https://docs.copilotkit.ai/intelligence/bring-your-own-thread-system) explains what Intelligence records and shows an existing LangGraph app example.
+Keep the same thread ID, or a stable mapping to the native thread or session ID, when you continue a conversation. [Bring your own thread system](https://docs.copilotkit.ai/intelligence/bring-your-own-thread-system) explains what Intelligence records and shows an existing LangChain app example.
 
 Historical import is optional. It copies supported history and does not create a general replication link between databases. Intelligence rename, archive, and delete actions affect only its own records.
 
-## Key concepts#
+## Key conceptsCopy Anchor Link
 
-### Thread vs. Run#
+### Thread vs. RunCopy Anchor Link
 
 A **thread** is the durable container. A **run** is a single agent execution within that thread. One thread can have many runs. Each time the user sends a message and the agent responds, that is a new run, and the thread accumulates events across all of its runs.
 
-### How the pieces fit together#
+### How the pieces fit togetherCopy Anchor Link
 
 From a developer's perspective, threads involve three things:
 
@@ -161,13 +73,29 @@ You interact with the first two. The runtime and platform handle persistence and
 
 To wire these pieces into a custom chat UI, follow [Headless Threads](https://docs.copilotkit.ai/headless-threads).
 
-### Auto-naming#
+### Auto-namingCopy Anchor Link
 
-When a new thread is created and the first run completes, the runtime automatically generates a short name (2–5 words) using the LLM. This runs asynchronously, so it doesn't block thread creation or the agent's response. The generated name appears through the frontend thread API via realtime sync.
+When the first run creates a thread, the runtime gives the thread a name. By default, the name is the first user message, cut to 8 words. No model runs for this.
 
-Auto-naming is enabled by default. Disable it with `generateThreadNames: false` on the runtime. Users can always override the generated name via `renameThread()`.
+For a short summary title (2 to 5 words), give the runtime a model:
 
-### Archive vs. delete#
+Copy Text
+    
+    
+    const runtime = new CopilotRuntime({
+      agents,
+      intelligence,
+      identifyUser: async (request) => resolveUser(request),
+      generateThreadNames: { model: "openai/gpt-5-mini" },
+    });
+
+The runtime calls this model once per new thread, with no tools. If the call fails, the runtime uses the first user message. The runtime never runs your agent to name a thread, because your agent's own tools could run and change app data.
+
+Naming runs asynchronously, so it does not block thread creation or the agent's response. The name appears through the frontend thread API via realtime sync.
+
+Auto-naming is on by default. Turn it off with `generateThreadNames: false` on the runtime. Users can always change the name with `renameThread()`.
+
+### Archive vs. deleteCopy Anchor Link
 
 Threads support two removal operations with different semantics:
 
@@ -178,50 +106,49 @@ Threads support two removal operations with different semantics:
 
 Neither operation has a built-in confirmation dialog, so your application should implement its own if needed.
 
-## How it works#
+## How it worksCopy Anchor Link
 
-The client-side steps (minting a `threadId`, hydrating history on load, and switching or starting threads) live in [Thread & History Lifecycle](https://docs.copilotkit.ai/threads-lifecycle). This section covers what the platform does underneath: persisting runs, replaying them, and keeping every connected client in sync.
+The client-side steps (minting a `threadId`, hydrating history on load, and switching or starting threads) live in [Thread & History Lifecycle](https://docs.copilotkit.ai/threads-lifecycle).
 
-### Persistence and replay#
+### Persistence and replayCopy Anchor Link
 
 As an agent runs, the runtime writes each event (messages, tool calls, and state updates) to the thread in CopilotKit Intelligence. Intelligence persists AG-UI events and constructs a replay for returning clients. A reconnecting client can use its replay cursor to catch up on missed events.
 
-When a client opens an existing thread, the Runtime provides connection credentials. The frontend joins the event stream and receives the recorded history. If a run is active, new events continue over the same connection after replay. Replayed history is followed by live updates when a run is active. If a tool call from a previous thread completes while the client is switching away, its result is discarded rather than inserted into the new thread, so stale output never leaks between conversations.
+When a client opens an existing thread, the Runtime provides connection credentials. The frontend joins the event stream and receives the recorded history. If a run is active, new events continue over the same connection after replay. If a tool call from a previous thread completes while the client is switching away, its result is discarded rather than inserted into the new thread, so stale output never leaks between conversations.
 
-### Background execution#
+### Background executionCopy Anchor Link
 
 A browser disconnect does not by itself stop the authoritative agent run. While your Runtime and agent remain running, execution can continue and Intelligence records its events. Reopening the conversation lets the user catch up. This does not replace the framework’s checkpoint recovery or recover a run after a Runtime failure.
 
-### Realtime sync#
+### Realtime syncCopy Anchor Link
 
 The frontend thread client maintains a WebSocket subscription for thread metadata changes. When any client creates, renames, archives, or deletes a thread, the update is pushed to all connected clients automatically. This is how a thread created on one tab appears in the sidebar on another tab without polling.
 
-### Pessimistic updates#
+### Optimistic updatesCopy Anchor Link
 
-Thread mutations (`rename`, `archive`, `delete`) use a pessimistic update model: the client waits for the server to confirm via WebSocket before updating the thread list. This means:
+Thread mutations (`rename`, `archive`, `unarchive`, `delete`) update the thread list at once, before the server answers:
 
-  * The thread list doesn't change until the server confirms the operation.
-  * If the server rejects the mutation, the UI never shows an incorrect state.
-  * The returned promise resolves only after server confirmation, or rejects on failure.
+  * If the server rejects a delete, the thread comes back in the list and the error is set.
+  * Rename, archive, and unarchive do not roll back. A realtime update or the next list fetch shows the server state.
+  * The returned promise resolves when the server accepts the request, and rejects on failure.
 
 
 
-## Error handling#
+## Error handlingCopy Anchor Link
 
-### Mutation failures#
+### Mutation failuresCopy Anchor Link
 
 All mutation methods (`renameThread`, `archiveThread`, `deleteThread`) return promises that reject with an `Error` if the server cannot complete the operation. Common causes:
 
   * **Network failure.** The client can't reach the runtime.
   * **Thread not found.** Another client deleted the thread before your mutation arrived.
   * **Authorization failure.** The user doesn't have permission to modify the thread.
-  * **Timeout.** The server didn't respond within 15 seconds.
 
 
 
 The thread client exposes the most recent list or mutation error and clears it after the next successful operation.
 
-### WebSocket disconnection#
+### WebSocket disconnectionCopy Anchor Link
 
 If the WebSocket connection drops (network change, server restart, laptop sleep):
 
@@ -230,7 +157,7 @@ If the WebSocket connection drops (network change, server restart, laptop sleep)
 
 
 
-### Thread locked#
+### Thread lockedCopy Anchor Link
 
 If a thread already has an active run and another client tries to start a new run on the same thread, the request is rejected with a **409 Conflict**. This prevents two agent runs from interleaving events on the same thread. The existing run must complete or be stopped before a new one can begin.
 
@@ -240,13 +167,13 @@ Option| Default| Max| Description
 ---|---|---|---  
 `lockTtlSeconds`| `20`| `3600` (1 hour)| How long the lock is held before it expires automatically.  
 `lockHeartbeatIntervalSeconds`| `15`| `3000` (50 min)| How often the runtime renews the lock during a run. The heartbeat always runs; you only need to adjust the interval.  
-`lockKeyPrefix`| —| —| Custom Redis key prefix for the thread lock. Useful when multiple apps share a Redis instance.  
+`lockKeyPrefix`| None| None| Custom Redis key prefix for the thread lock. Useful when multiple apps share a Redis instance.  
   
 If a run completes normally, the lock is released immediately. The TTL is a safety net for cases where the runtime crashes without releasing the lock.
 
-## Design decisions#
+## Design decisionsCopy Anchor Link
 
-### Why event replay instead of message snapshots?#
+### Why event replay instead of message snapshots?Copy Anchor Link
 
 Intelligence records AG-UI events rather than relying only on the framework’s current message list. This enables:
 
@@ -255,26 +182,17 @@ Intelligence records AG-UI events rather than relying only on the framework’s 
 
 
 
-The trade-off is that replay is more complex than loading a message array. The platform handles this complexity so your application doesn't have to.
+The trade-off is that replay is more complex than loading a message array.
 
-### When threads are the wrong tool#
+### When threads are the wrong toolCopy Anchor Link
 
   * **Ephemeral interactions.** If your users don't need conversation history (e.g., a one-shot Q&A widget), threads add unnecessary complexity. Use `CopilotChat` without a `threadId`.
   * **Client-only state.** If you need local-only chat history without server persistence, manage messages in frontend state or localStorage instead.
 
 
 
-## Next steps#
+How is this guide?
 
-  * **Client lifecycle:** [Thread & History Lifecycle](https://docs.copilotkit.ai/threads-lifecycle) — how a `threadId` is minted, hydrated, and switched on the client
-  * **Overview:** [AG-UI Streams](https://docs.copilotkit.ai/threads) — understand the feature and choose an implementation path
-  * **Step-by-step guide:** [Headless Threads](https://docs.copilotkit.ai/headless-threads) — build a custom thread-management UI
+GoodBad
 
-
-  * **API reference:** [useThreads](https://docs.copilotkit.ai/reference/hooks/useThreads) — parameters, return values, types
-
-
-
-### On this page
-
-OverviewWhat are threads?How threads work with framework storageKey conceptsThread vs. RunHow the pieces fit togetherAuto-namingArchive vs. deleteHow it worksPersistence and replayBackground executionRealtime syncPessimistic updatesError handlingMutation failuresWebSocket disconnectionThread lockedDesign decisionsWhy event replay instead of message snapshots?When threads are the wrong toolNext steps
+[Previous PageThread & History Lifecycle](https://docs.copilotkit.ai/threads-lifecycle)[Next PageOverview](https://docs.copilotkit.ai/learning)

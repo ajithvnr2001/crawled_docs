@@ -2,166 +2,79 @@
 url: https://docs.copilotkit.ai/agentic-protocols/a2a/
 title: A2A
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:45:51.605192+00:00
+fetched_at: 2026-12-25T10:10:06.968166+00:00
 ---
 
 # A2A
 
 > Source: https://docs.copilotkit.ai/agentic-protocols/a2a/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Architecture](https://docs.copilotkit.ai/concepts/architecture)[Generative UI](https://docs.copilotkit.ai/concepts/generative-ui-overview)[Which Hook for Which Job](https://docs.copilotkit.ai/concepts/which-hook)[Open source vs Intelligence](https://docs.copilotkit.ai/concepts/oss-vs-enterprise)
-
-[Agentic Protocols](https://docs.copilotkit.ai/agentic-protocols)
-
-[AG-UI](https://docs.copilotkit.ai/agentic-protocols/ag-ui)[AG-UI Middleware](https://docs.copilotkit.ai/agentic-protocols/ag-ui-middleware)[MCP](https://docs.copilotkit.ai/agentic-protocols/mcp)[A2A](https://docs.copilotkit.ai/agentic-protocols/a2a)
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-A2A
-
-LearnConceptsAgentic Protocols
+Concepts/[Agentic Protocols](https://docs.copilotkit.ai/agentic-protocols)
 
 # A2A
 
 Bring your A2A agents to your users through AG-UI and CopilotKit.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## What is the A2A Protocol?Copy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+You have agents that talk over [A2A](https://a2a-protocol.org/latest/), the Agent2Agent protocol, and you want users to reach them from your app's chat.
 
-## What is the A2A Protocol?#
-
-A2A, or the Agent2Agent protocol, is a protocol introduced by Google for AI agents to interact and collaborate securely in a framework agnostic manner.
-
-CopilotKit fully supports the A2A protocol, connecting directly to A2A supporting agents or meshes with no modification of the agent needed.
+Your A2A agents need no changes. An AG-UI orchestrator agent, wrapped in the A2A middleware, sends messages to them, and CopilotKit talks to the orchestrator.
 
 ![CopilotKit with Agentic Protocols](https://docs.copilotkit.ai/images/any-agentic-backend-light.png)![CopilotKit with Agentic Protocols](https://docs.copilotkit.ai/images/any-agentic-backend-dark.png)
 
 A2A is one of three prominent [agentic protocols](https://docs.copilotkit.ai/agentic-protocols) CopilotKit supports to connect agents to user-facing frontends
 
-## How CopilotKit uses A2A agents#
+## How CopilotKit uses A2A agentsCopy Anchor Link
 
-CopilotKit uses a middleware to expose A2A agents to an AG-UI compatible coordinator. This allows you to expose your A2A agents to your users through the AG-UI protocol.
+CopilotKit uses a middleware to expose A2A agents to an AG-UI orchestrator agent. This lets you expose your A2A agents to your users through the AG-UI protocol.
 
-  * **Flexibility and Interoperability** : By making a2a agents available over the AG-UI standard, any A2A agents can work seamless with CopilotKit components.
+  * **Flexibility and Interoperability** : By making a2a agents available over the AG-UI standard, any A2A agent can work with CopilotKit components.
   * **Unified Communication** : While A2A agents are enabled to communicate with each other over the A2A protocol, AG-UI adds the missing tooling to expose them cleanly to the front end.
 
 
 
 To learn more, check out the [A2A](https://a2a-protocol.org/latest/) website.
 
-## How to use A2A agents with CopilotKit#
+## How to use A2A agents with CopilotKitCopy Anchor Link
 
 To use A2A agents with CopilotKit, you need to first install the CopilotKit middleware.
 
-### Run and Connect Your Agent to CopilotKit#
+### Run and Connect Your Agent to CopilotKitCopy Anchor Link
 
 You'll need to run your agent and connect it to CopilotKit before proceeding.
 
-#### I already have an AG-UI agent to use as a coordinator.
+If you already have an AG-UI agent to act as the orchestrator, go to the next step.
 
-Excellent! You can move on to the next step.
-
-#### I want to start from scratch
+#### I want to start from scratchCopy Anchor Link
 
 Run the following command to create a brand new project with a pre-configured AG-UI agent and some A2A agents:
+
+Copy Text
     
     
     npx copilotkit@latest create -f a2a
 
 This will create a new project with a pre-configured ADK AG-UI agent, but you can use any AG-UI agent you want.
 
-### Install the A2A middleware This is already installed for you in the#
+### Install the A2A middlewareCopy Anchor Link
 
-project, but if you're adding the middleware to an existing agent, you can install it with the following command: `bash npm install @ag-ui/a2a-middleware `
+This is already installed for you in the project, but if you're adding the middleware to an existing agent, you can install it with the following command:
 
-### Configure the A2A middleware#
+Copy Text
+    
+    
+    npm install @ag-ui/a2a-middleware@0.0.2
+
+This version speaks the A2A protocol before v1.0, so your A2A agents must use a pre-1.0 A2A SDK.
+
+### Configure the A2A middlewareCopy Anchor Link
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import {
@@ -246,12 +159,19 @@ app/api/copilotkit/[[...slug]]/route.ts
     export const GET = handler;
     export const POST = handler;
 
-### Add a `useFrontendTool` to your Frontend#
+### Add a `useFrontendTool` to your FrontendCopy Anchor Link
 
 Inside the chat component, we'll display the messages between the orchestrator and the a2a agents using the `useFrontendTool` hook. The tool the middleware provides for communication is called `send_message_to_a2a_agent`.
 
 components/chat.tsx
+
+Copy Text
     
+    
+    import { useFrontendTool } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+    import { MessageToA2A } from "./a2a/MessageToA2A";
+    import { MessageFromA2A } from "./a2a/MessageFromA2A";
     
     function YourMainContent() {
       // ...
@@ -259,19 +179,13 @@ components/chat.tsx
       useFrontendTool({
         name: "send_message_to_a2a_agent",
         description: "Sends a message to an A2A agent",
-        available: "frontend",
-        parameters: [
-          {
-            name: "agentName",
-            type: "string",
-            description: "The name of the A2A agent to send the message to",
-          },
-          {
-            name: "task",
-            type: "string",
-            description: "The message to send to the A2A agent",
-          },
-        ],
+        available: true,
+        parameters: z.object({
+          agentName: z
+            .string()
+            .describe("The name of the A2A agent to send the message to"),
+          task: z.string().describe("The message to send to the A2A agent"),
+        }),
         render: (actionRenderProps) => {
           return (
             <>
@@ -286,10 +200,42 @@ components/chat.tsx
       // ...
     }
 
-Now we define the rendering for a message sent from the orchestrator to the a2a agents. Notice that the status can be `executing` or `complete`. When it's executing, the orchestrator has sent a message to the a2a agent, but not received a response yet. When it's complete, the orchestrator has received a response from the a2a agent. In both cases, we render the message. If status is "inProgress", we've been informed that a message will be sent, but it hasn't finished sending yet, so we don't render anything.
+Both renderers use two small helpers. Save them next to the renderers. The starter's [`agent-styles.ts`](https://github.com/CopilotKit/CopilotKit/blob/main/examples/integrations/a2a-middleware/components/a2a/agent-styles.ts) also gives each agent its own colors.
+
+components/a2a/agent-styles.ts
+
+Copy Text
+    
+    
+    export function getAgentStyle(_agentName: string) {
+      return {
+        bgColor: "bg-gray-100",
+        textColor: "text-gray-700",
+        borderColor: "border-gray-300",
+        icon: "🤖",
+        framework: "",
+      };
+    }
+    
+    export function truncateTask(text: string, maxLength: number = 50): string {
+      if (text.length <= maxLength) return text;
+      return text.substring(0, maxLength) + "...";
+    }
+
+Now we define the rendering for a message sent from the orchestrator to the A2A agents. The renderer handles each status:
+
+  * `inProgress`: the arguments are still streaming. Render nothing.
+  * `executing`: the orchestrator sent the message and waits for an answer. Render the message.
+  * `complete`: the A2A agent answered. Render the message.
+
+
 
 components/a2a/MessageToA2A.tsx
+
+Copy Text
     
+    
+    import { getAgentStyle, truncateTask } from "./agent-styles";
     
     type MessageActionRenderProps = {
       status: string;
@@ -308,7 +254,7 @@ components/a2a/MessageToA2A.tsx
           return null;
       }
     
-    if (!args.agentName || !args.task) {
+      if (!args.agentName || !args.task) {
         return null;
       }
     
@@ -348,10 +294,20 @@ components/a2a/MessageToA2A.tsx
       );
     };
 
-Last we define the rendering for a a response from the A2A agent to the orchestrator. This time, we only render when status is complete, since that means we have a response. In any other state, we don't have a response yet. If you wanted to, you could render a loading state when status is `executing`, but you likely wouldn't when status is `inProgress`, since we haven't even sent the message yet.
+Last, we define the rendering for a response from the A2A agent to the orchestrator. The renderer handles each status:
 
-components/a2a/MessageToA2A.tsx
+  * `inProgress`: the message is not sent yet. Render nothing.
+  * `executing`: the orchestrator waits for an answer. Render nothing, or a loading state.
+  * `complete`: the A2A agent answered. Render the response.
+
+
+
+components/a2a/MessageFromA2A.tsx
+
+Copy Text
     
+    
+    import { getAgentStyle } from "./agent-styles";
     
     type MessageActionRenderProps = {
       status: string;
@@ -408,10 +364,12 @@ components/a2a/MessageToA2A.tsx
       );
     };
 
-### Give it a try!#
+### Give it a tryCopy Anchor Link
 
 Try asking your agent to research a topic, like "Please research quantum computing". You'll see that it will send messages to the research agent and the analysis agent. Then, it will present the complete research and analysis to the user.
 
-### On this page
+How is this guide?
 
-What is the A2A Protocol?How CopilotKit uses A2A agentsHow to use A2A agents with CopilotKit
+GoodBad
+
+[Previous PageMCP](https://docs.copilotkit.ai/agentic-protocols/mcp)[Next PageCookbook](https://docs.copilotkit.ai/cookbook)

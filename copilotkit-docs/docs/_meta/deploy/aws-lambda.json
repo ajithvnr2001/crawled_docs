@@ -3,8 +3,5 @@
   "file": "deploy/aws-lambda.md",
   "title": "AWS Lambda",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:01:53.613573+00:00",
-  "html_len": 472113,
-  "md_len": 21652,
-  "depth": 0
+  "fetched_at": "2026-12-25T10:09:58.469654+00:00"
 }

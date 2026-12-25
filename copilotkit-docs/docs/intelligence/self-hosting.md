@@ -2,112 +2,20 @@
 url: https://docs.copilotkit.ai/intelligence/self-hosting/
 title: Self-host CopilotKit Intelligence
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:07.612863+00:00
+fetched_at: 2026-12-25T10:09:56.841083+00:00
 ---
 
 # Self-host CopilotKit Intelligence
 
 > Source: https://docs.copilotkit.ai/intelligence/self-hosting/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
 Hosting
-
-[Cloud-hosted](https://docs.copilotkit.ai/intelligence/managed-intelligence-platform)[Self-hosted](https://docs.copilotkit.ai/intelligence/self-hosting)[AWS ECS/Fargate](https://docs.copilotkit.ai/intelligence/self-hosting-ecs)[Local evaluation](https://docs.copilotkit.ai/intelligence/self-hosting-local)
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Self-hosted
-
-IntelligenceHosting
 
 # Self-host CopilotKit Intelligence
 
-Deploy CopilotKit Intelligence to your own Kubernetes cluster with the copilot-intelligence Helm chart — install, configure, and operate the app-api, app-frontend, and realtime-gateway services with your own Postgres, Redis, ingress, and OIDC provider.
+Deploy CopilotKit Intelligence to your own Kubernetes cluster with the copilot-intelligence Helm chart. Install, configure, and operate the app-api, app-frontend, and realtime-gateway services with your own Postgres, Redis, ingress, and OIDC provider.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 Deploying on AWS ECS/Fargate?
 
@@ -117,17 +25,26 @@ Just evaluating?
 
 To try Intelligence on your own Mac first, [evaluate it locally](https://docs.copilotkit.ai/intelligence/self-hosting-local) (preview). The CLI runs it in Docker Desktop; you do not need a cluster.
 
-## Overview#
+## OverviewCopy Anchor Link
 
-CopilotKit Intelligence — the platform that powers threads, shared state, and the inspector — can be self-hosted on your own Kubernetes cluster using the `copilot-intelligence` Helm chart. You run the control plane and data plane inside your own network boundary; the chart leaves you in charge of identity, storage, and secrets.
+If your organization must run CopilotKit Intelligence inside its own network, install it on your Kubernetes cluster with the `intelligence` Helm chart. You keep control of identity, storage, and secrets.
+
+Self-host when:
+
+  * Your organization requires CopilotKit Intelligence to run inside your own VPC or data center for compliance, data residency, or security reasons
+  * You want to connect CopilotKit Intelligence to internal databases, identity providers, or secret stores that are not reachable from the cloud-hosted version
+  * You need to operate the platform under your existing Kubernetes tooling, CI/CD, and monitoring stack
+  * You have a CopilotKit Intelligence license and the platform-engineering capacity to run a production Kubernetes workload
+
+
 
 **What you bring:**
 
-  * Postgres and Redis — your own, or the bundled Bitnami subcharts
+  * Postgres and Redis: your own, or the bundled Bitnami subcharts
   * An OIDC provider for identity
   * Secrets via External Secrets Operator, direct Kubernetes Secrets, or chart-managed credentials
 
-[Planning a self-hosted CopilotKit Intelligence deployment?Self-hosting is available on the Team self-hosted plan or a custom Enterprise plan for VPC, on-prem, and data-residency deployments.Talk to an engineer](https://copilotkit.ai/talk-to-an-engineer?utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_intelligence_self_hosting_intro&utm_frontend=react&utm_backend=built-in-agent)
+
 
 **What the chart deploys:**
 
@@ -137,34 +54,9 @@ Component| Role| Port
 `app-frontend`| Web UI| 8080  
 `realtime-gateway` _(optional)_|  WebSocket service for realtime sync| 4401  
   
-Plus a `database-migrations` Job, a `thread-culler` CronJob, and the usual supporting resources (Services, Ingress, HPAs, PodDisruptionBudgets, ConfigMaps, and — when ESO is enabled — ExternalSecret resources).
+With `migrations.enabled: true`, the chart also runs a `database-migrations` Job. With `threadCuller.enabled: true`, it also adds a `thread-culler` CronJob. The chart also deploys the usual supporting resources (Services, Ingress, HPAs, PodDisruptionBudgets, ConfigMaps, and ExternalSecret resources when ESO is enabled).
 
-## When should I use this?#
-
-  * Your organization requires CopilotKit Intelligence to run inside your own VPC or data center for compliance, data residency, or security reasons
-  * You want to connect CopilotKit Intelligence to internal databases, identity providers, or secret stores that are not reachable from the cloud-hosted version
-  * You need to operate the platform under your existing Kubernetes tooling, CI/CD, and monitoring stack
-  * You have a CopilotKit Intelligence license and the platform-engineering capacity to run a production Kubernetes workload
-
-
-
-Validate locally before committing to a real cluster
-
-The chart installs the same way against a local Docker Desktop or k3d cluster as against a production one, so walk this guide end-to-end on your laptop first. Two local paths are supported:
-
-  * **Bundled overlay** — install with the `values-quickstart-local.yaml` overlay shipped in the chart. It enables in-cluster Postgres, Redis, and (optionally) Keycloak; you drive the install yourself, following this guide.
-  * **One-shot script** — `scripts/local-demo.sh` spins up a disposable k3d cluster, installs the released chart from GHCR, and brings up bundled Keycloak in one command:
-
-
-
-Terminal
-    
-    
-    ./scripts/local-demo.sh --version <chart-version>
-
-Both paths use the same install commands described below — pick whichever fits.
-
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
 Before starting, make sure the following are in place. [CopilotKit Intelligence architecture](https://docs.copilotkit.ai/intelligence/intelligence-platform) explains the application/runtime/platform layers in more depth.
 
@@ -186,17 +78,17 @@ Before starting, make sure the following are in place. [CopilotKit Intelligence 
 
 **Platform prerequisites (cluster-wide, installed once):**
 
-  * An ingress controller — either `nginx-ingress` or the AWS Load Balancer Controller
+  * An ingress controller: either `nginx-ingress` or the AWS Load Balancer Controller
   * `cert-manager` (or a cloud-managed certificate alternative such as AWS ACM) for TLS on the public hostnames
-  * `External Secrets Operator` if you plan to sync secrets from AWS Secrets Manager, HashiCorp Vault, or GCP Secret Manager (recommended for production, but not required — see Secrets)
+  * `External Secrets Operator` if you plan to sync secrets from AWS Secrets Manager, HashiCorp Vault, or GCP Secret Manager (recommended for production, but not required). See Secrets.
 
 
 
 **External dependencies (reachable from the cluster):**
 
-  * PostgreSQL ≥ 14 — managed (Amazon RDS, Aurora, Cloud SQL) or operator-deployed in-cluster
+  * PostgreSQL ≥ 14: managed (Amazon RDS, Aurora, Cloud SQL) or operator-deployed in-cluster
   * Redis ≥ 7 (or a Valkey-compatible service such as Amazon ElastiCache)
-  * An OIDC identity provider — Keycloak, Okta, Azure AD, Auth0, Google Workspace, or equivalent
+  * An OIDC identity provider: Keycloak, Okta, Azure AD, Auth0, Google Workspace, or equivalent
 
 
 
@@ -205,15 +97,17 @@ Before starting, make sure the following are in place. [CopilotKit Intelligence 
   * Amazon OpenSearch (only when analytics features are in use)
   * An S3-compatible object store (only when the realtime gateway is configured to persist AG-UI events)
 
+[Planning a self-hosted CopilotKit Intelligence deployment?Self-hosting is available on the Team self-hosted plan or a custom Enterprise plan for VPC, on-prem, and data-residency deployments.Talk to an engineer](https://copilotkit.ai/talk-to-an-engineer?utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_intelligence_self_hosting_intro&utm_frontend=react)
 
+## ImplementationCopy Anchor Link
 
-## Implementation#
+### Prepare your Kubernetes clusterCopy Anchor Link
 
-### Prepare your Kubernetes cluster#
-
-Ensure `kubectl` points to the cluster that will run CopilotKit Intelligence.
+Make sure that `kubectl` points to the cluster that will run CopilotKit Intelligence.
 
 Terminal
+
+Copy Text
     
     
     kubectl config current-context
@@ -221,13 +115,15 @@ Terminal
 
 Confirm the context names your target cluster and that the permission check returns `yes`. If not, fix your kubeconfig before proceeding.
 
-### Install platform prerequisites#
+### Install platform prerequisitesCopy Anchor Link
 
 These components are cluster-wide and installed once per cluster, independently of the application chart.
 
 AWS (EKS)On-prem / genericLocal (Docker Desktop / k3d)
 
 Terminal
+
+Copy Text
     
     
     # AWS Load Balancer Controller (kube-system)
@@ -247,36 +143,9 @@ Terminal
     helm install external-secrets external-secrets/external-secrets \
       -n external-secrets --create-namespace
 
-Terminal
-    
-    
-    # NGINX Ingress Controller
-    helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-    helm install ingress-nginx ingress-nginx/ingress-nginx \
-      -n ingress-nginx --create-namespace
-    
-    # cert-manager
-    helm repo add jetstack https://charts.jetstack.io
-    helm install cert-manager jetstack/cert-manager \
-      -n cert-manager --create-namespace \
-      --set installCRDs=true
-
-Terminal
-    
-    
-    # NGINX Ingress Controller as ClusterIP — you will reach it via
-    # `kubectl port-forward` later, so no LoadBalancer service is needed.
-    helm upgrade --install ingress-nginx ingress-nginx \
-      --repo https://kubernetes.github.io/ingress-nginx \
-      --namespace ingress-nginx --create-namespace \
-      --set controller.service.type=ClusterIP \
-      --wait
-
-cert-manager and External Secrets Operator are not required for a local validation pass — TLS is terminated outside the cluster and secrets are managed by the chart (Path C below) or pre-created by hand (Path B).
-
 After each controller is running, its pods should be `Ready` in their respective namespaces.
 
-### Provision external dependencies#
+### Provision external dependenciesCopy Anchor Link
 
 Intelligence needs Postgres, Redis, and an OIDC issuer. You can either point the chart at managed services you already run, or enable the bundled Bitnami subcharts for in-cluster Postgres and Redis (appropriate for evaluation and small self-hosted installs).
 
@@ -292,13 +161,24 @@ Intelligence needs Postgres, Redis, and an OIDC issuer. You can either point the
 
 Set `postgresql.enabled: true` and `redis-subchart.enabled: true` in your values file (covered in the next step). A matching `StorageClass` must exist in the cluster. The bundled Keycloak subchart is available via `keycloak.enabled: true` if you also need a quick OIDC provider for evaluation; do not use the bundled Keycloak for production workloads. See Bundled Keycloak (eval only) for the realm and credentials it creates.
 
-The chart already ships a tested overlay for this shape — `values-quickstart-local.yaml` — which enables bundled Postgres + Redis, sets `migrations.enabled: true`, sizes resources for a laptop, and creates disposable secrets so the install runs end-to-end with no manual prep. Layer your own overlay on top of it (see the next step) to plug in your IdP and ingress.
+The chart ships a tested overlay for this shape: `values-quickstart-local.yaml`. The overlay:
 
-### Create a values file#
+  * Enables bundled Postgres and Redis.
+  * Sets `migrations.enabled: true`.
+  * Sizes resources for a laptop.
+  * Creates disposable secrets, so the install runs with no manual prep.
+
+
+
+Put your own overlay on top of it for your IdP and ingress (see the next step).
+
+### Create a values fileCopy Anchor Link
 
 The released chart ships several example values files for the common deployment shapes. Pick the one closest to your environment and copy it into a working overlay you can edit. Pull and untar the chart so you have local copies to diff against:
 
 Terminal
+
+Copy Text
     
     
     helm pull oci://ghcr.io/copilotkit/charts/intelligence --version <chart-version> --untar
@@ -308,48 +188,47 @@ Terminal
     
     # Or on-prem-flavored (nginx, manual Kubernetes Secrets)
     cp intelligence/values-onprem-example.yaml my-values.yaml
-    
-    # Or self-hosted eval (bundled Keycloak + in-cluster Postgres/Redis)
-    cp intelligence/values-self-hosted-eval.yaml.example my-values.yaml
 
-The chart untars into a directory named `intelligence/` (the published chart name on GHCR; the chart's `nameOverride` keeps release-prefixed resources named `cpki-*`).
+The chart untars into a directory named `intelligence/`.
 
 Edit `my-values.yaml` to set at minimum:
 
-  * `database.host`, `database.port`, `database.name` — your Postgres connection (`name` defaults to `intelligence`)
-  * `redis.host`, `redis.port`, `redis.tls` — your Redis connection (TLS is on by default; managed Redis requires it)
-  * `auth.issuer` — your OIDC provider's issuer URL
-  * `auth.existingSecret` — name of the Kubernetes Secret containing `auth-secret`, `auth-client-id`, `auth-client-secret` (or use one of the alternate paths in Secrets)
-  * `ingress.ui.host` — the hostname users will load the Intelligence UI on (for example `intelligence.example.com`)
-  * `ingress.api.host` — optional dedicated API hostname. When omitted, the `ui.host` rule routes `/api` and `/auth` paths to `app-api`, so a single hostname is fine for most installs.
-  * `ingress.tls` — TLS configuration for the hosts above
-  * `migrations.enabled: true` — **required for first install** ; defaults to `false`. Without it the database schema is never applied and `app-api` will crashloop. (The eval overlay `values-quickstart-local.yaml` sets this for you when you layer on top of it.)
+  * `database.host`, `database.port`, `database.name`: your Postgres connection (`name` defaults to `intelligence`)
+  * `redis.host`, `redis.port`, `redis.tls`: your Redis connection (TLS is on by default; managed Redis requires it)
+  * `auth.issuer`: your OIDC provider's issuer URL
+  * `auth.existingSecret`: name of the Kubernetes Secret containing `auth-secret`, `auth-client-id`, `auth-client-secret` (or use one of the alternate paths in Secrets)
+  * `ingress.ui.host`: the hostname users will load the Intelligence UI on (for example `intelligence.example.com`)
+  * `ingress.api.host`: optional dedicated API hostname. When omitted, the `ui.host` rule routes `/api` and `/auth` paths to `app-api`, so a single hostname is fine for most installs.
+  * `ingress.tls`: TLS configuration for the hosts above
+  * `migrations.enabled: true`: **required for first install** ; defaults to `false`. Without it the database schema is never applied and `app-api` will crashloop. (The eval overlay `values-quickstart-local.yaml` sets this for you when you layer on top of it.)
 
 
 
-OIDC issuer URL — trailing slash matters
+OIDC issuer URL: trailing slash matters
 
 Some providers (Auth0 in particular) only accept the issuer URL with a trailing slash (e.g. `https://your-tenant.auth0.com/`). A missing or extra slash produces an opaque "issuer mismatch" failure at login time. Match the value exactly to what your provider's discovery endpoint advertises.
 
 See the Configuration reference section for the full set of values.
 
-### Create secrets#
+### Create secretsCopy Anchor Link
 
 The chart supports three paths for secrets management. Pick exactly one.
 
-**Path A — External Secrets Operator (recommended for production):**
+**Path A: External Secrets Operator (recommended for production)**
 
-  1. Ensure your secret backend (AWS Secrets Manager, Vault, etc.) has entries for the database URL, Redis URL, and auth credentials.
+  1. Make sure that your secret backend (AWS Secrets Manager, Vault, etc.) has entries for the database URL, Redis URL, and auth credentials.
   2. Create a `ClusterSecretStore` (or `SecretStore`) that references that backend.
   3. In `my-values.yaml`, set `externalSecrets.enabled: true`, `externalSecrets.store.kind`, and `externalSecrets.store.name` to match. The chart then generates `ExternalSecret` resources that sync those entries into Kubernetes Secrets at the names `app-api` expects.
 
 
 
-**Path B — Direct Kubernetes Secrets (you manage the rotations):**
+**Path B: Direct Kubernetes Secrets (you manage the rotations)**
 
 Leave `externalSecrets.enabled: false` (the default) and create the Secrets manually before installing:
 
 Terminal
+
+Copy Text
     
     
     kubectl create namespace copilot-intelligence
@@ -370,11 +249,13 @@ Terminal
 
 Reference these names in your values file via `database.existingSecret`, `redis.existingSecret`, and `auth.existingSecret`. The Secret keys are lowercase-hyphenated (`auth-secret`, `database-url`, `runner-auth-secret`); the workloads consume them as the corresponding uppercase env vars (`AUTH_SECRET`, `DATABASE_URL`, `RUNNER_AUTH_SECRET`).
 
-**Path C — Chart-managed self-hosted secrets (simplest BYOC):**
+**Path C: Chart-managed self-hosted secrets (simplest BYOC)**
 
 Useful when you do not run a secret manager and prefer Helm to create the Kubernetes Secrets directly from values you provide at install time. Set `selfHostedSecrets.enabled: true` and supply the credentials inline:
 
 my-values.yaml
+
+Copy Text
     
     
     selfHostedSecrets:
@@ -398,11 +279,13 @@ my-values.yaml
 
 The chart auto-generates `auth.secret`, the realtime-gateway runner/key-base, and the BEAM cookie when those fields are empty, so you only need to provide what you actually have.
 
-### Install the chart#
+### Install the chartCopy Anchor Link
 
-The release can be installed directly from the GHCR OCI registry — no local untar is required for the install itself. Use `helm upgrade --install` so the same command works for first-time installs and upgrades.
+The release can be installed directly from the GHCR OCI registry. No local untar is required for the install itself. Use `helm upgrade --install` so the same command works for first-time installs and upgrades.
 
 Terminal
+
+Copy Text
     
     
     helm upgrade --install copilot-intelligence \
@@ -417,6 +300,8 @@ Terminal
 Layering multiple values files is supported and is the recommended pattern for evaluation: combine the chart's bundled `values-quickstart-local.yaml` (in-cluster Postgres/Redis, eval-sized resources, `migrations.enabled: true`, disposable secrets) with your own overlay (IdP, ingress, anything cluster-specific). Pull the chart first so you have a local copy of `values-quickstart-local.yaml` to reference:
 
 Terminal
+
+Copy Text
     
     
     helm upgrade --install copilot-intelligence \
@@ -433,26 +318,32 @@ When the migrations Job runs
 
 The migrations Job runs as a **pre-install/pre-upgrade** hook (weight `-5`) when secrets are pre-created (Path A or Path B above), so the schema is ready before app pods start. It runs as a **post-install/post-upgrade** hook (weight `5`) when secrets are managed by Helm (Path C, or when using `postgresql.enabled: true`), because the Secret resources don't exist until Helm has created them.
 
-### Verify the install#
+### Verify the installCopy Anchor Link
 
 Check that every pod is `Running` and the ingress is ready:
 
 Terminal
+
+Copy Text
     
     
     kubectl get pods -n copilot-intelligence
     kubectl get ingress -n copilot-intelligence
 
-You should see `app-api`, `app-frontend`, and — if enabled — `realtime-gateway` pods running. The migrations `Job` will appear as `Completed`.
+You should see `app-api`, `app-frontend`, and (if enabled) `realtime-gateway` pods running. The migrations `Job` will appear as `Completed`.
 
 Confirm the API health check reports `ok`:
 
 Terminal
-    
-    
-    curl https://<ingress.api.host>/api/health
 
-The endpoint returns `200 OK` only when the database is reachable — a failed health check is almost always a database connectivity problem.
+Copy Text
+    
+    
+    curl https://<ingress.ui.host>/api/health
+
+If you set `ingress.api.host`, use that host in the command.
+
+The endpoint returns `200 OK` only when the database is reachable. A failed health check is almost always a database connectivity problem.
 
 Service-specific health endpoints, useful when port-forwarding to an individual pod:
 
@@ -464,22 +355,28 @@ Service| Path
   
 Finally, browse to `https://<ingress.ui.host>` and log in via your OIDC provider. A successful login confirms end-to-end wiring.
 
-Local validation — port-forward the ingress controller
+To send traces and logs to your own collector, see [Monitor with OpenTelemetry](https://docs.copilotkit.ai/intelligence/self-hosting-observability).
+
+Local validation: port-forward the ingress controller
 
 On a local cluster (Docker Desktop, k3d) without a public DNS name, port-forward the **ingress controller** rather than the frontend service so the UI host rule still routes `/api` and `/auth` to `app-api`. Set `ingress.ui.host: "localhost"` in your overlay, then leave this terminal open for as long as you're using the app:
 
 Terminal
+
+Copy Text
     
     
     kubectl -n ingress-nginx port-forward svc/ingress-nginx-controller 8080:80
 
 Browse to `http://localhost:8080`. Port-forwarding the `app-frontend` service directly bypasses the ingress and breaks `/api` and `/auth` routing.
 
-### Upgrade and uninstall#
+### Upgrade and uninstallCopy Anchor Link
 
-**Upgrade** — bump the version in your install command and re-run it. Because the install command already uses `helm upgrade --install`, the same invocation works for both fresh installs and upgrades:
+**Upgrade** : bump the version in your install command and re-run it. Because the install command already uses `helm upgrade --install`, the same invocation works for both fresh installs and upgrades:
 
 Terminal
+
+Copy Text
     
     
     helm upgrade --install copilot-intelligence \
@@ -491,16 +388,18 @@ Terminal
 
 Before upgrading, regenerate the example values for the target version (`helm pull ... --version <new-chart-version> --untar`) and diff against your overlay to catch new keys.
 
-**Uninstall** — releases leave PersistentVolumes in place by default if you enabled bundled subcharts; delete them manually if you intend to tear down state.
+**Uninstall** : If you enabled the bundled subcharts, `helm uninstall` leaves their PersistentVolumes in place. To remove the stored data too, delete those volumes.
 
 Terminal
+
+Copy Text
     
     
     helm uninstall copilot-intelligence -n copilot-intelligence
 
-## Bundled Keycloak (eval only)#
+## Bundled Keycloak (eval only)Copy Anchor Link
 
-When `keycloak.enabled: true`, the chart deploys the Bitnami Keycloak subchart with a pre-seeded realm and demo user. This is for evaluation and demos — not production. The realm import creates:
+When `keycloak.enabled: true`, the chart deploys the Bitnami Keycloak subchart with a pre-seeded realm and demo user. This is for evaluation and demos, not production. The realm import creates:
 
   * **Realm:** `cpk-dev`
   * **OIDC client:** `cpk-self-hosted` with secret `cpk-self-hosted-secret` (override via `auth.keycloakClient.clientId` / `auth.keycloakClient.clientSecret`)
@@ -513,11 +412,11 @@ The chart auto-wires `auth.issuer` to the in-cluster Keycloak service, so leavin
 
 For production self-hosted deployments, leave `keycloak.enabled: false` and point `auth.issuer` at your own IdP.
 
-## Configuration reference#
+## Configuration referenceCopy Anchor Link
 
 The tables below summarize the most common values. For every option, see `values.yaml` in the pulled chart.
 
-### Global#
+### GlobalCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -526,7 +425,7 @@ Key| Description| Default
 `global.imagePullSecrets`| Image pull secrets for private registries| `[]`  
 `global.storageClass`| StorageClass override for bundled subcharts| `""`  
   
-### Database#
+### DatabaseCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -536,7 +435,7 @@ Key| Description| Default
 `database.existingSecret`| Pre-existing Secret with `database-url`| `""`  
 `database.secretKeys.url`| Key inside the Secret holding the connection string| `database-url`  
   
-### Redis#
+### RedisCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -546,7 +445,7 @@ Key| Description| Default
 `redis.existingSecret`| Pre-existing Secret with `redis-url`| `""`  
 `redis.secretKeys.url`| Key inside the Secret holding the connection URL| `redis-url`  
   
-### OpenSearch (optional)#
+### OpenSearch (optional)Copy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -555,7 +454,7 @@ Key| Description| Default
 `openSearch.tls`| Require TLS| `true`  
 `openSearch.existingSecret`| Pre-existing Secret with `opensearch-url`| `""`  
   
-### Authentication#
+### AuthenticationCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -567,35 +466,49 @@ Key| Description| Default
 `auth.providerName`| Display name shown in the UI| `Enterprise SSO`  
 `auth.trustHost`| Trust the `X-Forwarded-Host` header (set behind a reverse proxy)| `"true"`  
   
-### Ingress#
+### IngressCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
 `ingress.enabled`| Create Ingress resources| `true`  
 `ingress.className`| `nginx` or `alb`| `nginx`  
 `ingress.ui.host`| UI hostname; the rule for this host routes `/api` and `/auth` to `app-api` and `/` to `app-frontend`| `""` (required)  
-`ingress.api.host`| Optional dedicated API hostname. When set, this hostname routes `/` to `app-api`. When empty, no separate API rule is created — the UI host already serves the API.| `""`  
+`ingress.api.host`| Optional dedicated API hostname. When set, this hostname routes `/` to `app-api`. When empty, no separate API rule is created. The UI host already serves the API.| `""`  
 `ingress.realtimePlane.host`| Optional dedicated realtime hostname (only used when `realtimeGateway.enabled: true`)| `""`  
 `ingress.tls`| TLS configuration| `[]`  
 `ingress.websocket.enabled`| Add WebSocket-friendly annotations (auto-enabled when realtime-gateway is enabled with nginx)| `false`  
 `ingress.annotations`| Additional ingress annotations| `{}`  
   
-### Services (`appApi`, `appFrontend`, `realtimeGateway`)#
+### Services (`appApi`, `appFrontend`, `realtimeGateway`)Copy Anchor Link
 
-Key| Description| Default (`appApi`)| Default (`appFrontend`)| Default (`realtimeGateway`)  
----|---|---|---|---  
-`<svc>.enabled`| Enable the service| `true`| `true`| `false`  
-`<svc>.replicaCount`| Replicas| `2`| `2`| `2`  
-`<svc>.image.repository`| Image repository (published chart fully-qualifies these to `ghcr.io/copilotkit/intelligence/<svc>`)| `intelligence/app-api`| `intelligence/app-frontend`| `intelligence/realtime-gateway`  
-`<svc>.image.tag`| Image tag (defaults to chart `appVersion`)| `""`| `""`| `""`  
-`<svc>.resources`| CPU/memory requests| `250m` / `512Mi`| `100m` / `128Mi`| `500m` / `512Mi`  
-`<svc>.autoscaling.enabled`| Enable HPA| `true`| `false`| `true`  
-`<svc>.autoscaling.minReplicas`| HPA minimum| `2`| `2`| `2`  
-`<svc>.autoscaling.maxReplicas`| HPA maximum| `10`| `4`| `10`  
-`<svc>.serviceAccount.annotations`| Annotations on the ServiceAccount (IRSA, workload identity)| `{}`| `{}`| `{}`  
-`<svc>.podAnnotations`| Pod template annotations (e.g. for Stakater Reloader on ESO secret rotation)| `{}`| n/a| `{}`  
+Key| Description| Default  
+---|---|---  
+`<svc>.enabled`| Enable the service| appApi: `true`  
+appFrontend: `true`  
+realtimeGateway: `false`  
+`<svc>.replicaCount`| Replicas| `2` for all three  
+`<svc>.image.repository`| Image repository| appApi: `intelligence/app-api`  
+appFrontend: `intelligence/app-frontend`  
+realtimeGateway: `intelligence/realtime-gateway`  
+`<svc>.image.tag`| Image tag (defaults to chart `appVersion`)| `""` for all three  
+`<svc>.resources`| CPU/memory requests| appApi: `250m` / `512Mi`  
+appFrontend: `100m` / `128Mi`  
+realtimeGateway: `500m` / `512Mi`  
+`<svc>.autoscaling.enabled`| Enable HPA| appApi: `true`  
+appFrontend: `false`  
+realtimeGateway: `true`  
+`<svc>.autoscaling.minReplicas`| HPA minimum| `2` for all three  
+`<svc>.autoscaling.maxReplicas`| HPA maximum| appApi: `10`  
+appFrontend: `4`  
+realtimeGateway: `10`  
+`<svc>.serviceAccount.annotations`| Annotations on the ServiceAccount (IRSA, workload identity)| `{}` for all three  
+`<svc>.podAnnotations`| Pod template annotations (e.g. for Stakater Reloader on ESO secret rotation)| appApi: `{}`  
+appFrontend: n/a  
+realtimeGateway: `{}`  
   
-### Realtime gateway (additional keys)#
+The published chart fully qualifies the image repositories to `ghcr.io/copilotkit/intelligence/<svc>`.
+
+### Realtime gateway (additional keys)Copy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -605,9 +518,9 @@ Key| Description| Default
 `realtimeGateway.beam.clustering.enabled`| BEAM clustering across replicas| `true`  
 `realtimeGateway.beam.cookieSecret.name`| Secret containing the BEAM cookie| `cpki-beam-cookie`  
   
-Enabling the realtime gateway requires that either `realtimeGateway.existingSecret` is set, or that `externalSecrets.secrets.realtimeGateway.enabled` or `selfHostedSecrets.enabled` is `true` — the chart fails validation otherwise.
+Enabling the realtime gateway requires that either `realtimeGateway.existingSecret` is set, or that `externalSecrets.secrets.realtimeGateway.enabled` or `selfHostedSecrets.enabled` is `true`. Otherwise, the chart fails validation.
 
-### External Secrets Operator integration#
+### External Secrets Operator integrationCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -615,9 +528,9 @@ Key| Description| Default
 `externalSecrets.store.kind`| `ClusterSecretStore` or `SecretStore`| `ClusterSecretStore`  
 `externalSecrets.store.name`| SecretStore name| `""` (required when enabled)  
 `externalSecrets.refreshInterval`| How often ESO syncs| `1h`  
-`externalSecrets.secrets.*`| Per-secret mappings — see `values.yaml`| —  
+`externalSecrets.secrets.*`| Per-secret mappings (see `values.yaml`)| None  
   
-### Self-hosted (chart-managed) secrets#
+### Self-hosted (chart-managed) secretsCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -626,10 +539,10 @@ Key| Description| Default
 `selfHostedSecrets.redis.url`| Redis connection URL| `""` (required when enabled)  
 `selfHostedSecrets.auth.clientId` / `clientSecret`| OIDC client credentials| `""` (required when enabled)  
 `selfHostedSecrets.auth.secret`| Internal auth signing secret| auto-generated when empty  
-`selfHostedSecrets.realtimeGateway.runnerAuthSecret` / `secretKeyBase`| Runtime gateway secrets| auto-generated when empty  
+`selfHostedSecrets.realtimeGateway.runnerAuthSecret` / `secretKeyBase`| Realtime gateway secrets| auto-generated when empty  
 `selfHostedSecrets.beam.releaseCookie`| BEAM clustering cookie| auto-generated when empty  
   
-### Bundled subcharts (evaluation only)#
+### Bundled subcharts (evaluation only)Copy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -639,7 +552,7 @@ Key| Description| Default
 `redis-subchart.auth.password`| Redis password| `""`  
 `keycloak.enabled`| Deploy bundled Keycloak for quick eval| `false`  
   
-### Object storage (realtime gateway event persistence)#
+### Object storage (realtime gateway event persistence)Copy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -650,18 +563,18 @@ Key| Description| Default
 `objectStorage.forcePathStyle`| Force path-style addressing (required for MinIO)| `false`  
 `objectStorage.existingSecret`| Secret with static access keys (optional if using IRSA)| `""`  
   
-### Database migrations#
+### Database migrationsCopy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
-`migrations.enabled`| Run the migrations Job. **Required for first install** — defaults to `false`.| `false`  
+`migrations.enabled`| Run the migrations Job. **Required for first install**. Defaults to `false`.| `false`  
 `migrations.image.repository`| Migrations image repository| `intelligence/db-migrations`  
 `migrations.activeDeadlineSeconds`| Job deadline| `1800`  
 `migrations.backoffLimit`| Retry count before failing| `3`  
   
 The migrations Job runs as a **pre-install/pre-upgrade** Helm hook (weight `-5`) when secrets are pre-created (External Secrets path or manual `existingSecret`) and as a **post-install/post-upgrade** hook (weight `5`) when secrets are managed by Helm itself (`selfHostedSecrets.enabled` or `postgresql.enabled`).
 
-### Thread culler (CronJob)#
+### Thread culler (CronJob)Copy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -672,7 +585,7 @@ Key| Description| Default
 `appApi.licenseSecret.existingSecret`| Existing Secret that supplies `COPILOTKIT_LICENSE_TOKEN` to App API and Thread Culler.| `""`  
 `appApi.licenseSecret.key`| Key that holds the token in the existing Secret.| `license-token`  
   
-### Shared config (CORS, logging)#
+### Shared config (CORS, logging)Copy Anchor Link
 
 Key| Description| Default  
 ---|---|---  
@@ -682,19 +595,12 @@ Key| Description| Default
 `config.publicAppOrigin`| Public UI origin used by server-side callbacks when distinct from `appFrontendOrigin`| `""`  
 `config.allowedOrigins`| Additional CORS allowlist (comma-separated). Entries are exact origins (`https://app.example.com`) or Phoenix-style `//host` patterns| `""`  
   
-### Pod-level controls#
+### Pod-level controlsCopy Anchor Link
 
 Per-service keys `podDisruptionBudget`, `podAntiAffinity`, and `networkPolicy` are available for high-availability and traffic-isolation requirements. See `values.yaml` for full shapes.
 
-## Next steps#
+How is this guide?
 
-  * **Platform architecture:** [CopilotKit Intelligence architecture](https://docs.copilotkit.ai/intelligence/intelligence-platform) — runtime/platform architecture, project boundaries, threads, and realtime sync
-  * **CopilotKit Intelligence overview:** [CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/overview) — features, hosting options, and where to go next
-  * **Monitor the deployment:** [Monitor with OpenTelemetry](https://docs.copilotkit.ai/intelligence/self-hosting-observability) — send traces, product events, and logs to your own collector
-  * **Use threads in your app:** [Threads](https://docs.copilotkit.ai/threads) — the persistent-conversation surface powered by CopilotKit Intelligence you just deployed
+GoodBad
 
-
-
-### On this page
-
-OverviewWhen should I use this?PrerequisitesImplementationBundled Keycloak (eval only)Configuration referenceGlobalDatabaseRedisOpenSearch (optional)AuthenticationIngressServices (appApi, appFrontend, realtimeGateway)Realtime gateway (additional keys)External Secrets Operator integrationSelf-hosted (chart-managed) secretsBundled subcharts (evaluation only)Object storage (realtime gateway event persistence)Database migrationsThread culler (CronJob)Shared config (CORS, logging)Pod-level controlsNext steps
+[Previous PageCloud-hosted](https://docs.copilotkit.ai/intelligence/managed-intelligence-platform)[Next PageAWS ECS/Fargate](https://docs.copilotkit.ai/intelligence/self-hosting-ecs)

@@ -2,118 +2,22 @@
 url: https://docs.copilotkit.ai/intelligence/trajectories/
 title: Trajectories
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T09:45:50.729105+00:00
+fetched_at: 2026-12-25T10:09:56.186541+00:00
 ---
 
 # Trajectories
 
 > Source: https://docs.copilotkit.ai/intelligence/trajectories/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Quickstart](https://docs.copilotkit.ai/intelligence/trajectories-quickstart)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[API reference](https://docs.copilotkit.ai/intelligence/trajectories-reference)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Overview
-
-IntelligenceFeaturesTrajectories
+Features/Trajectories
 
 # Trajectories
 
 See user behavior in your app before, during, and after an agent conversation.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Overview#
+## OverviewCopy Anchor Link
 
 A Trajectory records a session in your app. It can include clicks, form edits, page changes, and network requests.
 
@@ -125,7 +29,7 @@ Trajectories are in early access for proofs of concept with our engineering team
 
 Start with the [quickstart](https://docs.copilotkit.ai/intelligence/trajectories-quickstart) to record your first session in self-hosted Intelligence.
 
-## Choose a guide#
+## Choose a guideCopy Anchor Link
 
 Guide| What you will do  
 ---|---  
@@ -134,7 +38,7 @@ Guide| What you will do
 [Captured data](https://docs.copilotkit.ai/intelligence/captured-data)| Review the recorded fields, redaction limits, and controls that exclude data.  
 [API reference](https://docs.copilotkit.ai/intelligence/trajectories-reference)| Look up `learning` options, Core methods, and capture error codes.  
   
-## How Trajectories relate to Automatic Learning#
+## How Trajectories relate to Automatic LearningCopy Anchor Link
 
 Trajectories provide evidence about how people use your app. [Automatic Learning](https://docs.copilotkit.ai/learning) analyzes evidence and proposes Skills for you to review.
 
@@ -144,6 +48,8 @@ After you review and publish a Skill, [Skill delivery](https://docs.copilotkit.a
 
 [User Memory](https://docs.copilotkit.ai/intelligence/memories) stores facts about a person across conversations. It is a separate feature. You do not need User Memory or Automatic Learning to record and inspect a Trajectory.
 
-### On this page
+How is this guide?
 
-OverviewChoose a guideHow Trajectories relate to Automatic Learning
+GoodBad
+
+[Previous PageUser Memories](https://docs.copilotkit.ai/intelligence/memories)[Next PageQuickstart](https://docs.copilotkit.ai/intelligence/trajectories-quickstart)

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/agent-config/
 title: Agent Config
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:03.874244+00:00
+fetched_at: 2026-12-25T10:10:03.851109+00:00
 ---
 
 # Agent Config

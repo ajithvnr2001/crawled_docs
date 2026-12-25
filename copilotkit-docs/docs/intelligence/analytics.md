@@ -2,112 +2,22 @@
 url: https://docs.copilotkit.ai/intelligence/analytics/
 title: Product Analytics
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:00.288357+00:00
+fetched_at: 2026-12-25T10:09:58.039994+00:00
 ---
 
 # Product Analytics
 
 > Source: https://docs.copilotkit.ai/intelligence/analytics/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
 Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Product Analytics
-
-IntelligenceFeatures
 
 # Product Analytics
 
 See how people use your agent, how reliable it is, and what it costs, from the runs Intelligence already records.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Overview#
+## OverviewCopy Anchor Link
 
 Product Analytics shows what people do with your agent, how reliable it is, and what it costs, from the agent runs Intelligence already records. There is nothing extra to instrument.
 
@@ -115,35 +25,35 @@ Product Analytics shows what people do with your agent, how reliable it is, and 
 
 Which tools does the agent call? How many people use it? How often does a run fail? The Activity, Reliability, Tokens, and Memory tabs answer those questions for one project and one time range.
 
-Product Analytics is available as a limited trial on Developer. Full Product Analytics is part of Enterprise. The project sidebar shows the features available to your plan; see the [pricing page](https://docs.copilotkit.ai/intelligence/plans#overview) for current usage limits.
+Product Analytics is available as a limited trial on Developer. Full Product Analytics is part of Enterprise. The project sidebar shows the features available to your plan; see [pricing](https://dashboard.operations.copilotkit.ai/pricing) for current usage limits.
 
-## See your first metrics#
+## See your first metricsCopy Anchor Link
 
-### Connect your app#
+### Connect your appCopy Anchor Link
 
 Follow the [quickstart](https://docs.copilotkit.ai/intelligence/quickstart). It signs you in with the CLI, selects a project, and writes the project key to `.env`. Product Analytics only counts runs that reach Intelligence through that key.
 
-### Send a few messages#
+### Send a few messagesCopy Anchor Link
 
-Use your app the way a person would: ask a question, trigger a tool, finish a conversation. Each run becomes a set of runtime events in the project. Confirm the run landed by opening the thread in [AG-UI Streams](https://docs.copilotkit.ai/threads) or in the Inspector.
+Use your app the way a person would: ask a question, trigger a tool, finish a conversation. Each run becomes a set of runtime events in the project. Make sure that the run landed: open **Threads** in the project and find the thread, or open it in the Inspector.
 
-### Open Product Analytics#
+### Open Product AnalyticsCopy Anchor Link
 
 Open your project in [cloud-hosted Intelligence](https://docs.copilotkit.ai/intelligence/managed-intelligence-platform) and select **Product Analytics** in the sidebar. The status pill in the top right reads **Loading metrics** , then **Metrics loaded**.
 
 If it reads **No project metrics yet** , no run has reached the project. The page shows a demo dashboard until one does.
 
-### Pick a time range#
+### Pick a time rangeCopy Anchor Link
 
 Select **1 hour** , **1 day** , **3 days** , or **7 days**. Select **Custom** for a start and end time of your own. The range you choose applies to every tab. A range with no runs reads **No data in this range**.
 
-### Read the Activity tab#
+### Read the Activity tabCopy Anchor Link
 
 **Activity** opens first. Four tiles summarize the range, and three charts show how it changed over time. The next section explains each one.
 
-## How Product Analytics works#
+## How Product Analytics worksCopy Anchor Link
 
-### What gets counted#
+### What gets countedCopy Anchor Link
 
 Every agent run that goes through Intelligence produces runtime events: the run starts, messages stream, tools are called, the model responds, the run finishes or fails. Intelligence writes those events to a time-series store a moment after each run is accepted. Product Analytics queries that store for your project.
 
@@ -156,7 +66,7 @@ Two things are not counted:
 
 Runtime events are kept for **90 days**. A range that starts earlier than that returns what is still stored.
 
-### Buckets#
+### BucketsCopy Anchor Link
 
 Every chart groups events into buckets. The bucket size follows the range:
 
@@ -169,7 +79,7 @@ Custom, longer than 3 days| Daily
   
 Tiles that say **latest bucket** or **busiest bucket** refer to those groups. The small percentage on a tile compares the last bucket in the range with the first one. A rising error rate is shown as a negative trend even though the number went up.
 
-### Tabs#
+### TabsCopy Anchor Link
 
 Tab| Tiles| Charts  
 ---|---|---  
@@ -188,7 +98,7 @@ A few definitions:
 
 
 
-### Status messages#
+### Status messagesCopy Anchor Link
 
 The page says| What it means| What to do  
 ---|---|---  
@@ -200,11 +110,13 @@ The page says| What it means| What to do
   
 A tile that could not load shows **N/A** and a **Retry** button. Other tiles keep working.
 
-## Self-hosted deployments#
+## Self-hosted deploymentsCopy Anchor Link
 
 On cloud-hosted Intelligence, CopilotKit runs the analytics pipeline for you. A [self-hosted](https://docs.copilotkit.ai/intelligence/self-hosting) deployment runs it inside your network. Turn it on in the Helm values:
 
 values.yaml
+
+Copy Text
     
     
     analytics:
@@ -221,20 +133,21 @@ values.yaml
 
 The chart passes the TimescaleDB URL to the app API and the realtime gateway and runs the schema migration as a Job. Your license must include analytics. Events are recorded for the whole deployment as soon as the pipeline is on, so the history is there when you open the page. The rest of the install is in the [self-hosting guide](https://docs.copilotkit.ai/intelligence/self-hosting).
 
-## Export to your own tools#
+## Export to your own toolsCopy Anchor Link
 
 Product Analytics is a view inside Intelligence. The charts themselves are not exported.
 
 A self-hosted deployment can send traces and product events, such as a thread created or a run requested, to an OpenTelemetry collector you run. Product events never contain message content. [Monitor with OpenTelemetry](https://docs.copilotkit.ai/intelligence/self-hosting-observability) lists each stream, what it contains, and how to turn it on.
 
-## Next steps#
+## Next stepsCopy Anchor Link
 
   * Open a thread in the [cloud-hosted project](https://docs.copilotkit.ai/intelligence/managed-intelligence-platform) to see the events behind one number.
-  * [Automatic Learning](https://docs.copilotkit.ai/learning) turns the same runs into Skills you review and publish.
   * [Plans](https://docs.copilotkit.ai/intelligence/plans) shows the limits that apply to your project.
 
 
 
-### On this page
+How is this guide?
 
-OverviewSee your first metricsHow Product Analytics worksWhat gets countedBucketsTabsStatus messagesSelf-hosted deploymentsExport to your own toolsNext steps
+GoodBad
+
+[Previous PageStandalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Next PageChannels](https://docs.copilotkit.ai/intelligence/channels)

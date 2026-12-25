@@ -2,134 +2,42 @@
 url: https://docs.copilotkit.ai/intelligence/learned-skills/
 title: Skill delivery
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:03.170788+00:00
+fetched_at: 2026-12-25T10:09:57.972550+00:00
 ---
 
 # Skill delivery
 
 > Source: https://docs.copilotkit.ai/intelligence/learned-skills/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[Skill delivery](https://docs.copilotkit.ai/intelligence/learned-skills)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Skill delivery
-
-IntelligenceFeaturesAutomatic Learning
+Features/Automatic Learning
 
 # Skill delivery
 
 Keep published skills available to agents, with verified snapshots and exact revision pins.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## OverviewCopy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Skill delivery makes published skills from one or more Learning Spaces available to an agent without another CLI download or process restart. A framework adapter adds an alphabetical catalog and two tools.
 
-## Overview#
-
-Skill delivery makes published skills from one or more Learning containers available to an agent without another CLI download or process restart. A framework adapter adds an alphabetical catalog and two tools.
-
-![The Skills tab of a Learning container in cloud-hosted Intelligence. The Skill delivery toggle is on, and skill candidates wait for review.](https://docs.copilotkit.ai/images/cloud-hosted/cloud-hosted-skill-delivery.png)
+![The Skills tab of a Learning Space in cloud-hosted Intelligence. The Skill delivery toggle is on, and skill candidates wait for review.](https://docs.copilotkit.ai/images/cloud-hosted/cloud-hosted-skill-delivery.png)
 
 The model decides when to load and follow a skill.
 
-Developer instructions retain precedence. Skills cannot override the agent's role, safety rules, tool restrictions, or application policy.
+The catalog tells the model that your instructions take precedence over skill content. The adapter does not enforce this rule. Review each Skill before you publish it, and enforce hard limits in your tools and server code. Skills cannot add tools: the adapter adds only `copilotkit_load_skill` and `copilotkit_read_skill_file`.
 
-Start with [Automatic Learning](https://docs.copilotkit.ai/learning) to collect threads, configure daily runs, and review skills. Before connecting an adapter, check that **Skill delivery** is enabled in the container's **Skills** tab. For guided setup, select **Set up skill delivery** there and copy the prompt into your coding agent.
+Automatic Learning is not offered on current CopilotKit Intelligence plans, cloud-hosted or self-hosted. Skills you already published keep reaching your agent. Before connecting an adapter, check that **Skill delivery** is enabled in the container's **Skills** tab. For guided setup, select **Set up skill delivery** there and copy the prompt into your coding agent.
 
-## Before you start#
+## Before you startCopy Anchor Link
 
 The Intelligence SDK adapters load published Skills into your agent automatically. They add a catalog and tools that read skill instructions during a run.
 
 Complete these steps before you run an example:
 
-  1. Create a Learning container in your Intelligence project.
+  1. Create a Learning Space in your Intelligence project.
   2. Publish a Skill and enable **Skill delivery** in the container's **Skills** tab.
-  3. Configure the agent with your project key and Learning container ID.
+  3. Configure the agent with your project key and Learning Space ID. The API calls a Learning Space a container (`containerId`).
 
 
 
@@ -138,6 +46,8 @@ For one container, you can set the container and revision **in code or with envi
 For example, this environment configuration supplies the project key and container:
 
 Agent server environment
+
+Copy Text
     
     
     export CPK_INTELLIGENCE_API_KEY="your-project-key"
@@ -150,13 +60,13 @@ To follow the latest published Skills, omit the revision parameter in code and l
 
 Skill delivery does not send native agent runs to Automatic Learning. To collect new evidence, also [assign your Runtime's Threads to a container](https://docs.copilotkit.ai/learning#assign-threads-from-your-runtime).
 
-## Choose an adapter#
+## Choose an adapterCopy Anchor Link
 
 Framework| Package| Native extension  
 ---|---|---  
 BuiltInAgent| `@copilotkit/runtime/v2`| `learnedSkills` configuration  
-LangGraph Python| `copilotkit-intelligence-langgraph`| `create_skill_registry_middleware`  
-LangGraph TypeScript| `@copilotkit/intelligence-langgraph`| `createSkillRegistryMiddleware`  
+LangChain (Python)| `copilotkit-intelligence-langgraph`| `create_skill_registry_middleware`  
+LangChain (JavaScript)| `@copilotkit/intelligence-langgraph`| `createSkillRegistryMiddleware`  
 Mastra| `@copilotkit/intelligence-mastra`| `createSkillRegistryProcessor`  
 Google ADK| `copilotkit-intelligence-adk`| `SkillRegistry` and `SkillToolset`  
 Microsoft Agent Framework| `CopilotKit.Intelligence.AgentFramework`| `SkillRegistryContextProvider` and `AddCopilotKitIntelligenceSkills`  
@@ -165,26 +75,25 @@ Attach an adapter to the agents that need skills. Adapters do not inspect or reb
 
 TypeScript uses the canonical client from `@copilotkit/runtime/v2`. Python uses `copilotkit-intelligence-runtime`. These dependencies include Runtime features beyond skill delivery. The .NET adapter targets `net9.0` and uses `CopilotKit.Intelligence`.
 
-## Native setup#
+## Native setupCopy Anchor Link
 
-These adapters require the server and canonical client releases described below.
+Follow only the section for your framework. The Choose an adapter table links to each one.
 
 Each example shows an optional revision pin. Replace `"exact-revision-id"` with a published revision ID, or remove that parameter to use the environment fallback. If neither code nor environment specifies a revision, the adapter follows the latest published Skills. The SDK does not support `"auto"` as a special value.
 
-### BuiltInAgent#
+### BuiltInAgentCopy Anchor Link
 
 Configure `learnedSkills` directly on `BuiltInAgent`. No wrapper or separate adapter package is required.
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     import { BuiltInAgent } from "@copilotkit/runtime/v2";
     
     const agent = new BuiltInAgent({
-      model: "openai/gpt-4o",
+      model: "openai/gpt-6-luna",
       prompt: "Follow the application's support policy.",
       learnedSkills: {
-        // Set these here, or omit them to use environment variables (linked above).
         containerId: "support-learning",
         revision: "exact-revision-id", // Optional: pin a published revision.
       },
@@ -194,11 +103,11 @@ Set `CPK_INTELLIGENCE_API_KEY` for skill delivery and your model provider's key 
 
 Classic mode adds the catalog and both executable skill tools before the model call. When skills are available, the default step limit is 10 so the model can load and use guidance. An explicit `maxSteps` takes precedence. Without available skills, the existing default step limit remains unchanged.
 
-#### Factory mode
+#### Factory modeCopy Anchor Link
 
 BuiltInAgent fetches the snapshot before it calls your factory. Connect the catalog and tools to your model call:
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     import {
@@ -211,13 +120,12 @@ Set the container and revision in code below, **or** omit those parameters and u
     const agent = new BuiltInAgent({
       type: "aisdk",
       learnedSkills: {
-        // Set these here, or omit them to use environment variables (linked above).
         containerId: "support-learning",
         revision: "exact-revision-id", // Optional: pin a published revision.
       },
       factory: ({ input, abortSignal, learnedSkills }) =>
         streamText({
-          model: openai("gpt-4o"),
+          model: openai("gpt-6-luna"),
           system: [
             "Follow the application's support policy.",
             learnedSkills.catalog,
@@ -237,14 +145,16 @@ Each run, including a resume, acquires one snapshot before factory or model work
 
 Reserve `copilotkit_load_skill` and `copilotkit_read_skill_file` for delivery. Classic mode rejects conflicting client, configuration, or MCP tool names. Factory code must avoid overwriting these names when it combines tool maps.
 
-### LangGraph Python#
+### LangChain (Python)Copy Anchor Link
 
 Use Python 3.11 or later with native asynchronous agents from `langchain.agents.create_agent`.
+
+Copy Text
     
     
     pip install copilotkit-intelligence-langgraph
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     import asyncio
@@ -255,7 +165,6 @@ Set the container and revision in code below, **or** omit those parameters and u
     
     async def main():
         skills = create_skill_registry_middleware(
-            # Set these here, or omit them to use environment variables (linked above).
             container_id="support-learning",
             revision="exact-revision-id",  # Optional: pin a published revision.
         )  # Uses the environment above for the project key.
@@ -278,11 +187,13 @@ Set the container and revision in code below, **or** omit those parameters and u
 
 Use `ainvoke` or `astream`; synchronous execution is unsupported. The adapter supports LangChain `>=1.2.16,<2` and LangGraph `>=1.1.10,<2`. Attach middleware explicitly to each agent that needs skills. Arbitrary compiled graphs are outside this integration.
 
-### LangGraph TypeScript#
+### LangChain (JavaScript)Copy Anchor Link
 
 Use Node.js 20.19 or later with native LangChain agents.
 
 Terminal
+
+Copy Text
     
     
     npm install @copilotkit/intelligence-langgraph langchain @langchain/core @langchain/langgraph zod
@@ -290,7 +201,7 @@ Terminal
 
 Save this example as `agent.mts`. Run it with `npx tsx agent.mts`:
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     import { createAgent } from "langchain";
@@ -300,7 +211,6 @@ Set the container and revision in code below, **or** omit those parameters and u
     } from "@copilotkit/intelligence-langgraph";
     
     const registry = new SkillRegistry({
-      // Set these here, or omit them to use environment variables (linked above).
       containerId: "support-learning",
       revision: "exact-revision-id", // Optional: pin a published revision.
     }); // Uses the environment above for the project key.
@@ -318,19 +228,19 @@ Set the container and revision in code below, **or** omit those parameters and u
     });
     console.log(result.messages.at(-1)?.content);
 
-The wrapper is currently required because affected LangChain/LangGraph versions cannot keep private transient middleware state correctly. Use the wrapped agent for `invoke`, `stream`, and `streamEvents`, including native `Command` resumes. `withConfig` retains the wrapper. Apply default cancellation signals with `agent.withConfig` after wrapping, or pass the signal to each invocation. Stream objects, readers, and native cancellation remain available. Calling the middleware without its wrapper returns `INVALID_CONFIG`.
-
-After the native framework fix passes the same lifecycle tests, middleware-only setup will become the default. The wrapper will be optional, and existing wrapped agents will continue to work.
+Wrap the agent with `skills.wrapAgent`. Use the wrapped agent for `invoke`, `stream`, and `streamEvents`, including native `Command` resumes. `withConfig` retains the wrapper. Apply default cancellation signals with `agent.withConfig` after wrapping, or pass the signal to each invocation. Stream objects, readers, and native cancellation remain available. Calling the middleware without its wrapper returns `INVALID_CONFIG`.
 
 Attach this middleware and its wrapper to each selected agent. Several agents can share one registry, but each wrapped invocation captures its own snapshot. Skills do not propagate automatically to arbitrary subagents. The wrapper supports the native agent's graph execution entry points for integrations that access `.graph`; graph batching and arbitrary compiled graph adaptation are outside this integration.
 
 The supported dependency ranges are LangChain `>=1.5.11,<2`, LangGraph `>=1.4.14,<2`, and LangChain core `>=1.2.10,<2`. The registry owns in-memory snapshots and performs no filesystem writes. Your application retains ownership of an injected canonical client.
 
-### Mastra#
+### MastraCopy Anchor Link
 
 Use Node.js 22.13 or later with `@mastra/core>=1.0.0,<2`.
 
 Terminal
+
+Copy Text
     
     
     npm install @copilotkit/intelligence-mastra @mastra/core zod
@@ -338,7 +248,7 @@ Terminal
 
 Save this example as `agent.mts`. Run it with `npx tsx agent.mts`. Register the processor and its tools on the native `Agent`:
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     import { Agent } from "@mastra/core/agent";
@@ -348,7 +258,6 @@ Set the container and revision in code below, **or** omit those parameters and u
     } from "@copilotkit/intelligence-mastra";
     
     const registry = new SkillRegistry({
-      // Set these here, or omit them to use environment variables (linked above).
       containerId: "support-learning",
       revision: "exact-revision-id", // Optional: pin a published revision.
     }); // Uses the environment above for the project key.
@@ -358,7 +267,7 @@ Set the container and revision in code below, **or** omit those parameters and u
       new Agent({
         id: "support",
         name: "Support",
-        model: "openai/gpt-4.1",
+        model: "openai/gpt-6-luna",
         instructions: "Follow the application's support policy.",
         inputProcessors: [skills],
         tools: { ...skills.tools },
@@ -374,14 +283,16 @@ Register the processor and tools, and wrap each selected agent. Several agents c
 
 Pass `abortSignal` in the invocation options to cancel both the delivery wait and native execution. A signal set only in the agent's `defaultOptions` applies to native execution, but cannot cancel the delivery wait that runs before it. Cancelling one invocation does not cancel a registry refresh shared with other callers.
 
-### Google ADK#
+### Google ADKCopy Anchor Link
 
 Use Python 3.11 or later and add `SkillToolset` to a standard ADK `LlmAgent`.
+
+Copy Text
     
     
     pip install copilotkit-intelligence-adk
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     import asyncio
@@ -395,7 +306,6 @@ Set the container and revision in code below, **or** omit those parameters and u
     
     async def main():
         registry = SkillRegistry(
-            # Set these here, or omit them to use environment variables (linked above).
             container_id="support-learning",
             revision="exact-revision-id",  # Optional: pin a published revision.
         )
@@ -428,11 +338,11 @@ Set the container and revision in code below, **or** omit those parameters and u
 
 The adapter supports `google-adk>=1.17,<2`. Several selected agents can share one registry. Closing a toolset does not close that shared registry. Native resumed runs receive a fresh invocation pin; session state contains no snapshot or lock.
 
-### Microsoft Agent Framework#
+### Microsoft Agent FrameworkCopy Anchor Link
 
 Use the provider's native agent factory with your application's `IChatClient`:
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     using CopilotKit.Intelligence.AgentFramework;
@@ -440,7 +350,6 @@ Set the container and revision in code below, **or** omit those parameters and u
     
     using var skills = new SkillRegistryContextProvider(new SkillRegistryOptions
     {
-        // Set these here, or omit them to use environment variables (linked above).
         ContainerId = "support-learning",
         Revision = "exact-revision-id", // Optional: pin a published revision.
     });
@@ -454,15 +363,17 @@ Set the container and revision in code below, **or** omit those parameters and u
 
 The adapter targets .NET 9 and Agent Framework `>=1.0.0,<2.0.0`. `AddCopilotKitIntelligenceSkills` also registers a keyed provider and native agent through dependency injection. Use this extension or `CreateAgent` for complete invocation checks. Background responses and continuation tokens are unsupported because the framework bypasses context providers for those calls.
 
-## Configure several containers#
+## Configure several containersCopy Anchor Link
 
-Use `containers` to combine Skills from several Learning containers in the same project. Each entry has an `id` and an optional `revision` pin. An entry without a revision follows that container's latest published Skills.
+Use `containers` to combine Skills from several Learning Spaces in the same project. Each entry has an `id` and an optional `revision` pin. An entry without a revision follows that container's latest published Skills.
 
 BuiltInAgent accepts the list inside `learnedSkills`:
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai/gpt-4o",
+      model: "openai/gpt-6-luna",
       learnedSkills: {
         containers: [
           { id: "support", revision: "revision-123" },
@@ -471,7 +382,9 @@ BuiltInAgent accepts the list inside `learnedSkills`:
       },
     });
 
-Mastra and LangGraph TypeScript accept the same list in `SkillRegistry`:
+Mastra and LangChain TypeScript accept the same list in `SkillRegistry`:
+
+Copy Text
     
     
     const registry = new SkillRegistry({
@@ -482,7 +395,9 @@ Mastra and LangGraph TypeScript accept the same list in `SkillRegistry`:
     });
     await registry.initialize();
 
-LangGraph Python accepts the list in its middleware factory:
+LangChain Python accepts the list in its middleware factory:
+
+Copy Text
     
     
     skills = create_skill_registry_middleware(
@@ -493,6 +408,8 @@ LangGraph Python accepts the list in its middleware factory:
     )
 
 Google ADK accepts the same Python list in `SkillRegistry(containers=[...])`. For Microsoft Agent Framework, use typed container entries:
+
+Copy Text
     
     
     var options = new SkillRegistryOptions
@@ -504,37 +421,39 @@ Google ADK accepts the same Python list in `SkillRegistry(containers=[...])`. Fo
         },
     };
 
-The list must contain 1–50 entries, with unique, nonempty IDs. Credentials, timeouts, and the freshness window apply to every entry. All selected containers must belong to the project that the client key identifies.
+The list must contain 1 to 50 entries, with unique, nonempty IDs. Credentials, timeouts, and the freshness window apply to every entry. All selected containers must belong to the project that the client key identifies.
 
-Do not combine `containers` with the old `containerId` or top-level `revision` fields. The SDK rejects this combination, including the corresponding Python and .NET fields. TypeScript also rejects the combination at compile time.
+Do not combine `containers` with the single-container `containerId` or top-level `revision` fields. The SDK rejects this combination, including the corresponding Python and .NET fields. TypeScript also rejects the combination at compile time.
 
-An explicit `containers` list ignores `CPK_INTELLIGENCE_LEARNING_CONTAINER_ID` and `CPK_INTELLIGENCE_SKILLS_REVISION`. Connection environment variables still apply. The single-container interface and its environment defaults remain supported unchanged.
+An explicit `containers` list ignores `CPK_INTELLIGENCE_LEARNING_CONTAINER_ID` and `CPK_INTELLIGENCE_SKILLS_REVISION`. Connection environment variables still apply. The single-container configuration reads its environment defaults.
 
-### One request for several containers#
+### One request for several containersCopy Anchor Link
 
 The SDK sends one batch request for all containers that need a refresh. Each entry includes its container ID, optional revision pin, and cached ETag. The response carries a snapshot, an unchanged result, or an error for each container. Fresh cached containers need no request. An explicit `containers` list uses this endpoint even when it contains one entry.
 
-The new interface requires an Intelligence server that supports `POST /api/v1/learning/skills/batch`. For self-hosted Intelligence, update the server before you enable `containers`. The SDK does not fall back to separate requests on older servers. The original single-container interface keeps its existing endpoint.
+Multi-container configuration requires an Intelligence server that supports `POST /api/v1/learning/skills/batch`. For self-hosted Intelligence, update the server before you enable `containers`. The SDK does not fall back to separate requests on older servers. Single-container configuration uses a separate endpoint.
 
-### Skill names and failures#
+### Skill names and failuresCopy Anchor Link
 
-The new interface prefixes every Skill name with its container ID, even for a list with one entry. For example, `support/refund-policy` and `company-wide/refund-policy` remain separate Skills. The SDK URI-encodes the container ID in this prefix. Tool calls use the exact name from the catalog. The old interface keeps its original, unprefixed names.
+Multi-container configuration prefixes every Skill name with its container ID, even for a list with one entry. For example, `support/refund-policy` and `company-wide/refund-policy` remain separate Skills. The SDK URI-encodes the container ID in this prefix. Tool calls use the exact name from the catalog. Single-container configuration keeps unprefixed names.
 
 Each container keeps its own revision, cache, and refresh state. An invocation captures the complete combined catalog before model work starts. It keeps those Skills for all its tool calls, even after a later refresh.
 
 If any container cannot load its first snapshot, the invocation fails. A warm container can use its cached Skills after a transient failure. A confirmed access denial or revoked revision blocks the whole invocation. The SDK never silently supplies only part of the selected catalog.
 
-For the new interface, each entry in `status.containers` reports its container's revision and refresh status. .NET exposes the entries through `MultiSkillRegistryStatus.Containers`. The aggregate status has no server revision to pin. Its mode is `pinned` only when every container has a revision pin.
+With multi-container configuration, each entry in `status.containers` reports its container's revision and refresh status. .NET exposes the entries through `MultiSkillRegistryStatus.Containers`. The aggregate status has no server revision to pin. Its mode is `pinned` only when every container has a revision pin.
 
-## Configure one container#
+## Configure one containerCopy Anchor Link
 
-The original interface selects one Learning container. Set `containerId` in TypeScript, `container_id` in Python, or `ContainerId` in .NET, as shown above. BuiltInAgent uses `learnedSkills.containerId`.
+Single-container configuration selects one Learning Space. Set `containerId` in TypeScript, `container_id` in Python, or `ContainerId` in .NET, as shown above. BuiltInAgent uses `learnedSkills.containerId`.
 
 The singular fields accept one stable container ID. To combine containers, use the separate `containers` interface above. Several agents can share a registry.
 
 An injected canonical Intelligence client supplies its existing project key, endpoint, and HTTP lifecycle. Your application retains ownership of that client. The adapter does not construct a second authenticated transport.
 
 Environment-based setup uses these variables. `npx copilotkit@latest project select` writes the project key. If the CLI has no session, run `npx copilotkit@latest login` first. If the agent server is a different directory, copy the key into this environment.
+
+Copy Text
     
     
     CPK_INTELLIGENCE_API_KEY=cpk-...
@@ -548,11 +467,11 @@ Explicit configuration overrides environment values. An injected client override
 
 Initialization can run during application startup. A valid empty container initializes successfully. Initialization failures are catchable and retryable; the adapter never terminates the process. Model work cannot start until a verified snapshot exists.
 
-### Reuse an Intelligence SDK client#
+### Reuse an Intelligence SDK clientCopy Anchor Link
 
 If your server already creates an Intelligence client, pass that client to the registry. This reuses its project key and endpoint.
 
-Set the container and revision in code below, **or** omit those parameters and use environment variables. Code values take precedence.
+Copy Text
     
     
     import { CopilotKitIntelligence } from "@copilotkit/runtime/v2";
@@ -564,15 +483,14 @@ Set the container and revision in code below, **or** omit those parameters and u
     });
     const registry = new SkillRegistry({
       client: intelligence,
-      // Set these here, or omit them to use environment variables (linked above).
       containerId: "support-learning",
       revision: "exact-revision-id", // Optional: pin a published revision.
     });
     await registry.initialize();
 
-For LangGraph TypeScript, import `SkillRegistry` from `@copilotkit/intelligence-langgraph` and use the same configuration. Then pass the registry to the framework adapter shown above.
+For LangChain TypeScript, import `SkillRegistry` from `@copilotkit/intelligence-langgraph` and use the same configuration. Then pass the registry to the framework adapter shown above.
 
-## Make sure delivery works#
+## Make sure delivery worksCopy Anchor Link
 
 For framework adapters, this check requires automatic updates. Remove `revision` (or `Revision` in .NET) from the example and unset `CPK_INTELLIGENCE_SKILLS_REVISION`. A pinned adapter continues to use its selected revision after you publish a newer one.
 
@@ -584,11 +502,11 @@ For framework adapters, this check requires automatic updates. Remove `revision`
 
 
 
-For the original single-container interface, read `registry.status.revision` in TypeScript, `skills.status.revision` for LangGraph Python, `registry.status.revision` for ADK, or `skills.Status.Revision` in .NET. BuiltInAgent does not expose a public registry status; inspect the loaded Skill's content in the tool result for your published change. A valid empty container can initialize successfully, so initialization alone does not prove that a Skill exists.
+For single-container configuration, read `registry.status.revision` in TypeScript, `skills.status.revision` for LangChain Python, `registry.status.revision` for ADK, or `skills.Status.Revision` in .NET. BuiltInAgent does not expose a public registry status; inspect the loaded Skill's content in the tool result for your published change. A valid empty container can initialize successfully, so initialization alone does not prove that a Skill exists.
 
 The model chooses whether to call the skill tools. A run without a skill tool call does not prove that delivery failed. Inspect the catalog and registry status too.
 
-## Refresh and invocation behavior#
+## Refresh and invocation behaviorCopy Anchor Link
 
 Before an invocation, the registry evaluates the freshness window for each selected container. When a check is due, that invocation waits for it. With `containers`, concurrent invocations share one batch request for the containers due for refresh, with no internal retry. An unchanged response resets the freshness window without transferring the ZIP again.
 
@@ -601,7 +519,7 @@ Exact revision| Keep the selected complete skill set while continuing authorizat
   
 Published revisions have no automatic expiry. A revoked revision cannot be used by new invocations once the adapter receives that denial. An invocation already in progress finishes with its captured snapshot.
 
-## Read tools#
+## Read toolsCopy Anchor Link
 
 The framework adapters keep both tools registered even when the snapshot is empty. BuiltInAgent omits both tools for an empty snapshot; its factory receives `tools: {}`. With available skills, the tools are:
 
@@ -612,7 +530,7 @@ The framework adapters keep both tools registered even when the snapshot is empt
 
 Lookups match the invocation's manifest. Unknown names, unknown paths, and unsupported content use the framework's tool-error behavior. The adapter never executes scripts or writes skill files to disk.
 
-## Failures and status#
+## Failures and statusCopy Anchor Link
 
 A cold registry returns a typed error when it cannot load a valid snapshot. After a successful load, a network failure, timeout, unavailable server, or unreadable replacement keeps the previous snapshot and marks it stale.
 
@@ -620,23 +538,27 @@ There is no maximum stale age. A network-isolated process can retain its last ve
 
 The read-only status contains `initialized`, `revision`, `mode`, `lastCheckedAt`, `stale`, and `lastError`. Errors expose a stable `code`, safe `message`, `retryable`, and `cause`. Debug mode uses the normal language logger and excludes credentials, prompts, skill bodies, and file contents.
 
-## Migrate from downloaded skills#
+## Migrate from downloaded skillsCopy Anchor Link
 
 Remove the old manual Learning-directory wiring when you enable an adapter for the same container. Keep unrelated static or hand-authored skills as needed. The adapter does not scan, change, or delete downloaded files.
 
 `copilotkit skills download` remains supported for inspection, offline use, and unsupported frameworks. Pass several container IDs to download them together:
+
+Copy Text
     
     
     copilotkit skills download support company-wide --output ./skills
 
 The command writes each container under its own directory, such as `./skills/support/refund-policy/SKILL.md`. It creates the destination only after every bundle passes validation. The destination must not already exist. A single container keeps the original flat output, such as `./skills/refund-policy/SKILL.md`. See the [Automatic Learning guide](https://docs.copilotkit.ai/learning) for the manual workflow.
 
-## Deployment requirements#
+## Deployment requirementsCopy Anchor Link
 
-Cloud-hosted and self-hosted Intelligence use the same delivery contract. The server migration and v1 delivery endpoint must deploy before adapters rely on them. Each adapter also requires a published canonical client version with the learned-snapshot operation.
+Cloud-hosted and self-hosted Intelligence use the same delivery API. For self-hosted, upgrade Intelligence to a release that serves the delivery endpoints before you enable an adapter.
 
-Pausing new Learning runs does not stop delivery. Entitlement, explicit delivery disablement, and revision revocation control access to published snapshots separately.
+Pausing new Automatic Learning runs does not stop delivery. Entitlement, explicit delivery disablement, and revision revocation control access to published snapshots separately.
 
-### On this page
+How is this guide?
 
-OverviewBefore you startChoose an adapterNative setupBuiltInAgentLangGraph PythonLangGraph TypeScriptMastraGoogle ADKMicrosoft Agent FrameworkConfigure several containersOne request for several containersSkill names and failuresConfigure one containerReuse an Intelligence SDK clientMake sure delivery worksRefresh and invocation behaviorRead toolsFailures and statusMigrate from downloaded skillsDeployment requirements
+GoodBad
+
+[Previous PageOverview](https://docs.copilotkit.ai/learning)[Next PageUser Memories](https://docs.copilotkit.ai/intelligence/memories)

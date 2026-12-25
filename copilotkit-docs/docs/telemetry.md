@@ -2,112 +2,16 @@
 url: https://docs.copilotkit.ai/telemetry/
 title: Open-source Telemetry
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T10:48:44.477274+00:00
+fetched_at: 2026-12-25T10:10:01.845144+00:00
 ---
 
 # Open-source Telemetry
 
 > Source: https://docs.copilotkit.ai/telemetry/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Open-source telemetry
-
-Other
-
 # Open-source Telemetry
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 CopilotKit uses metadata-only product telemetry to learn how to improve the open-source packages.
 
@@ -117,9 +21,15 @@ CopilotKit uses metadata-only product telemetry to learn how to improve the open
 
 
 
+## How to opt out of open-source telemetryCopy Anchor Link
+
+Set `COPILOTKIT_TELEMETRY_DISABLED=true` in your runtime environment. This disables telemetry for both the CopilotRuntime and Inspector. We also respect [Do Not Track (DNT)](https://consoledonottrack.com/).
+
+## Telemetry identityCopy Anchor Link
+
 Runtime uses the first nonblank telemetry identity that is valid in an HTTP header, in this order: explicit `telemetryId`, `CPK_TELEMETRY_ID`, then the identity carried by `COPILOTKIT_LICENSE_TOKEN`.
 
-`CPK_TELEMETRY_ID` is optional and non-secret. The CopilotKit CLI does not create or write `CPK_TELEMETRY_ID`, and a value you choose does not automatically link Runtime events to a CLI scaffold event. Setting it does not enable telemetry, grant product access, or replace the project's Intelligence API key.
+`CPK_TELEMETRY_ID` is optional and non-secret. When CLI telemetry is on and you select a cloud-hosted project, the CopilotKit CLI writes `CPK_TELEMETRY_ID` to `.env`. A value that you choose yourself does not link Runtime events to a CLI scaffold event. Setting it does not enable telemetry, grant product access, or replace the project's Intelligence API key.
 
 Cloud-hosted Intelligence starters use `CPK_INTELLIGENCE_API_KEY` for platform access. The project API key is not a telemetry identity.
 
@@ -127,7 +37,7 @@ Cloud-hosted setup does not issue `COPILOTKIT_LICENSE_TOKEN`. That token is only
 
 The Inspector stores a random browser ID in local storage and sends it directly with feature-use events. CopilotKit signup links can carry that ID so we can measure the path from Inspector use to signup. Inspector delivery does not depend on `CPK_TELEMETRY_ID`.
 
-## Inspector metadata events#
+## Inspector metadata eventsCopy Anchor Link
 
 The Inspector sends coarse events when trusted project-context modules become visible and when a user follows a plan action:
 
@@ -138,18 +48,39 @@ Event| Feature-specific properties
   
 `module` is `identity`, `plan`, or `action`. `action_kind` is `manage_plan`, `renew`, or `enable_intelligence`. `license_bucket` is `valid`, `none`, `expired`, or `unknown`.
 
-An **Enable Intelligence** click keeps the existing `oss.inspector.threads_intelligence_signup_clicked` event so existing reports stay continuous. The same click does not also send `oss.inspector.metadata_action_clicked`.
+An **Enable Intelligence** click sends `oss.inspector.threads_intelligence_signup_clicked`. It does not send `oss.inspector.metadata_action_clicked`.
 
-The feature-specific payload never includes organization, project, account, or user names; account, organization, project, user, thread, run, or message IDs; action or runtime URLs; usage values, limits, or counts; or conversation and tool content. Metadata usage impressions are not sent. The standard anonymous telemetry envelope includes package identity, anonymous distinct IDs, and an event timestamp.
+The feature-specific payload never includes:
 
-## How to opt out of open-source telemetry#
+  * Organization, project, account, or user names.
+  * Account, organization, project, user, thread, run, or message IDs.
+  * Action or runtime URLs.
+  * Usage values, limits, or counts.
+  * Conversation or tool content.
 
-Set `COPILOTKIT_TELEMETRY_DISABLED=true` in your runtime environment. This disables telemetry for both the CopilotRuntime and Inspector. We also respect [Do Not Track (DNT)](https://consoledonottrack.com/).
 
-## Get in touch#
+
+Metadata usage impressions are not sent. The standard anonymous telemetry envelope includes package identity, anonymous distinct IDs, and an event timestamp.
+
+## Agent framework eventCopy Anchor Link
+
+The first time each agent runs, Runtime sends `oss.runtime.agent_identified` for that agent. It sends the event once per agent for each server process, so a restart or a new serverless instance sends it again. It tells us which agent frameworks people use, so we know which integrations to keep current.
+
+Property| Value  
+---|---  
+`framework`| The framework the agent's adapter declares, such as `mastra` or `langgraph`. A value we do not list is sent as `other`. An agent that declares nothing is sent as `undeclared`.  
+`adapter_version`| The version of the adapter package, when the adapter declares one.  
+`via_http_agent`| `true` when the agent is a generic AG-UI `HttpAgent`.  
+`source`| Always `declared`.  
+  
+The event never includes agent names, descriptions, URLs, or any other text that you write.
+
+## Get in touchCopy Anchor Link
 
 Send telemetry questions to [hello@copilotkit.ai](mailto:hello@copilotkit.ai).
 
-### On this page
+How is this guide?
 
-Inspector metadata eventsHow to opt out of open-source telemetryGet in touch
+GoodBad
+
+[Previous PageHook Explorer](https://docs.copilotkit.ai/troubleshooting/hook-explorer)[Next PageCommunity frameworks](https://docs.copilotkit.ai/community-frameworks)

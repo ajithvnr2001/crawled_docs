@@ -104,7 +104,7 @@
 {"url": "https://docs.copilotkit.ai/ag2/migrate/1.8.2", "file": "ag2/migrate/1.8.2.md", "title": "Migrate to 1.8.2", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/migrate/1.10.X", "file": "ag2/migrate/1.10.X.md", "title": "Migrate to 1.10.X", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/multimodal-attachments/", "file": "ag2/multimodal-attachments.md", "title": "Multimodal Attachments", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ag2/multi-agent/subagents/", "file": "ag2/multi-agent/subagents.md", "title": "Subagents", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ag2/multi-agent/subagents/", "file": "ag2/multi-agent/subagents.md", "title": "Sub-Agents", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/migrate/v2/", "file": "ag2/migrate/v2.md", "title": "Migrate from v1 to v2", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/prebuilt-components/", "file": "ag2/prebuilt-components.md", "title": "Prebuilt Components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/prebuilt-components/chat-controls/", "file": "ag2/prebuilt-components/chat-controls.md", "title": "Open, close, and feedback", "method": "scrapling+scrapegraph"}
@@ -477,7 +477,7 @@
 {"url": "https://docs.copilotkit.ai/backend/runtime-endpoints/", "file": "backend/runtime-endpoints.md", "title": "Runtime HTTP endpoints", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/build-with-agents/", "file": "build-with-agents.md", "title": "Build with agents", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/claude-sdk-python/", "file": "claude-sdk-python.md", "title": "Claude Agent SDK (Python)", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/backend/custom-agent/", "file": "backend/custom-agent.md", "title": "Use any model router", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/backend/custom-agent/", "file": "backend/custom-agent.md", "title": "Use your own LLM backend (factory mode)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/claude-sdk-python/agent-spec/", "file": "claude-sdk-python/agent-spec.md", "title": "Open Agent Spec", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/claude-sdk-python/agent-spec/langgraph/", "file": "claude-sdk-python/agent-spec/langgraph.md", "title": "Agent Spec LangGraph Integration with AG-UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/claude-sdk-python/agent-config/", "file": "claude-sdk-python/agent-config.md", "title": "Agent Config", "method": "scrapling+scrapegraph"}
@@ -1135,7 +1135,7 @@
 {"url": "https://docs.copilotkit.ai/deploy/agentcore/", "file": "deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/frontend-tools/", "file": "frontend-tools.md", "title": "Frontend Tools", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/deploy/aws-lambda/", "file": "deploy/aws-lambda.md", "title": "AWS Lambda", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/deploy/langsmith/", "file": "deploy/langsmith.md", "title": "LangSmith Platform", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/deploy/langsmith/", "file": "deploy/langsmith.md", "title": "LangSmith Deployment", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/generative-ui/a2ui/", "file": "generative-ui/a2ui.md", "title": "A2UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/generative-ui/", "file": "generative-ui.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/generative-ui/a2ui/dynamic-schema/", "file": "generative-ui/a2ui/dynamic-schema.md", "title": "Dynamic Schema A2UI", "method": "scrapling+scrapegraph"}

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/intelligence/server-side-runs/
 title: Server-side runs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:53.946645+00:00
+fetched_at: 2026-12-25T10:09:56.645846+00:00
 ---
 
 # Server-side runs

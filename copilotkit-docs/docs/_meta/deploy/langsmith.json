@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/deploy/langsmith/",
   "file": "deploy/langsmith.md",
-  "title": "LangSmith Platform",
+  "title": "LangSmith Deployment",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:01:53.992992+00:00",
-  "html_len": 408410,
-  "md_len": 6610,
-  "depth": 0
+  "fetched_at": "2026-12-25T10:09:58.346136+00:00"
 }

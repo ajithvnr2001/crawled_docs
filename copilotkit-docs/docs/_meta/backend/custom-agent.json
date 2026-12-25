@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/backend/custom-agent/",
   "file": "backend/custom-agent.md",
-  "title": "Use any model router",
+  "title": "Use your own LLM backend (factory mode)",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T08:52:25.561619+00:00",
-  "html_len": 566962,
-  "md_len": 22285,
-  "depth": 0
+  "fetched_at": "2026-12-25T10:10:00.013222+00:00"
 }

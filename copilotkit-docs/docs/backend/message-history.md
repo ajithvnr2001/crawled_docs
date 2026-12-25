@@ -2,129 +2,37 @@
 url: https://docs.copilotkit.ai/backend/message-history/
 title: Message history
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:52:22.095346+00:00
+fetched_at: 2026-12-25T10:09:59.333765+00:00
 ---
 
 # Message history
 
 > Source: https://docs.copilotkit.ai/backend/message-history/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
 Runtime
-
-[Copilot Runtime](https://docs.copilotkit.ai/backend/copilot-runtime)[Runtime HTTP endpoints](https://docs.copilotkit.ai/backend/runtime-endpoints)[Use any model router](https://docs.copilotkit.ai/backend/custom-agent)[Write your own AG-UI agent](https://docs.copilotkit.ai/backend/custom-ag-ui-agent)[AgentRunner and persistence](https://docs.copilotkit.ai/backend/agent-runner)[Message history](https://docs.copilotkit.ai/backend/message-history)[Self-managed agents](https://docs.copilotkit.ai/backend/self-managed-agents)[Connect AG-UI agents](https://docs.copilotkit.ai/backend/ag-ui)[Deploy to any runtime](https://docs.copilotkit.ai/runtime-server-adapter)[Authentication](https://docs.copilotkit.ai/auth)
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Message history
-
-BackendRuntime
 
 # Message history
 
 Trim the conversation history CopilotKit forwards to an agent that already stores its own.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+CopilotKit forwards the whole message history on every run. The frontend holds the transcript, and each run sends it to your agent as `input.messages`. A stateless agent needs that message history, because it has no other record of the conversation.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-CopilotKit forwards the whole conversation on every run. The frontend holds the transcript, and each run carries it to your agent as `input.messages`. A stateless agent needs that, because the transcript is the only record of the conversation.
-
-An agent that stores its own history does not need it. If your backend keeps a LangGraph checkpointer, Mastra memory, an AWS Strands `SessionManager`, or a Microsoft Agent Framework chat-history provider, then two copies of the conversation exist. This page shows how to forward less.
+An agent that stores its own history does not need it. If your backend keeps a LangGraph checkpointer, Mastra memory, an AWS Strands `SessionManager`, or a Microsoft Agent Framework chat-history provider, then two copies of the message history exist. This page shows how to forward less.
 
 Most applications need one prop: `messageFilter` on the provider. The rest of this page covers the cases it does not reach, which are trimming inside the runtime and trimming an agent you construct yourself.
 
-## When to trim#
+## When to trimCopy Anchor Link
 
-Trim the forwarded history if your agent stores the conversation itself. Two symptoms point here:
+Trim the forwarded message history if your agent stores its own copy. Two symptoms point here:
 
-  * **Duplicated history.** Your agent merges the messages CopilotKit sends with the messages it already stored, so the model receives every turn twice. Token cost doubles. The merge can also separate a tool call from its result. A backend whose stored history ends with a pending tool call appends the forwarded copy after that call. The call is then no longer followed by its result, and Anthropic rejects the run. This is the human-in-the-loop failure reported on [#1482](https://github.com/CopilotKit/CopilotKit/issues/1482#issuecomment-4555989351).
-  * **Large requests.** The request body grows with the conversation. Long threads raise latency on every turn, and a proxy can reject the request with HTTP 413.
+  * **Duplicated history.** Your agent merges the messages CopilotKit sends with the messages it already stored, so the model receives every turn twice. Token cost doubles. The merge can also separate a tool call from its result. A backend whose stored history ends with a pending tool call appends the forwarded copy after that call. The call is then no longer followed by its result, and Anthropic rejects the run.
+  * **Large requests.** The request body grows with the message history. Long threads raise latency on every turn, and a proxy can reject the request with HTTP 413.
 
 
 
-Do not trim if your agent is stateless. A stateless agent reads the conversation only from `input.messages`, so a trimmed payload erases its memory of the thread.
+Do not trim if your agent is stateless. A stateless agent reads the message history only from `input.messages`, so a trimmed payload erases its memory of the thread.
 
 Keep tool calls and tool results together
 
@@ -132,11 +40,13 @@ Every tool result you forward must reach the model with its tool call, and the c
 
 `messageFilter` repairs the pair for you, so the browser recipe below is safe however blunt your rule is. A middleware filter has to do it itself, which is what `lastTurnOnly` is for.
 
-## Trim from the browser#
+## Trim from the browserCopy Anchor Link
 
 `messageFilter` on the provider decides what each run puts on the wire. Return the messages to send:
 
 app/page.tsx
+
+Copy Text
     
     
     import { CopilotKit } from "@copilotkit/react-core/v2";
@@ -148,30 +58,34 @@ app/page.tsx
       <YourApp />
     </CopilotKit>;
 
-This is the shortest fix for both symptoms at once. The request body shrinks, and your agent stops merging a second copy of the conversation into its own store. It reaches the agents CopilotKit discovers from `runtimeUrl`, which is the case most applications have.
+Send two messages, then open the network tab. The body of the second run holds only the last message, and the chat still shows both.
 
-A rule this blunt is safe here. CopilotKit repairs broken tool-call pairs before the request goes out, and the repair restores rather than discards: a forwarded tool result gets its call put back directly in front of it, and a forwarded call gets its result back. `slice(-1)` therefore cannot strand a human-in-the-loop approval.
+This is the shortest fix for both symptoms at once. The request body shrinks, and your agent stops merging a second copy of the message history into its own store. It reaches the agents CopilotKit discovers from `runtimeUrl`, which is the case most applications have.
+
+A rule this blunt is safe here. CopilotKit repairs broken tool-call pairs before it sends the request. A forwarded tool result gets its call back, directly in front of it. A forwarded call gets its result back. `slice(-1)` therefore cannot strand a human-in-the-loop approval.
 
 Four things the filter does not touch:
 
   * **The chat UI.** It rewrites the request body only. The transcript renders in full.
-  * **Agents you pass in yourself** through `selfManagedAgents`. Those instances are yours, so use a middleware on them — see below.
+  * **Agents you pass in yourself** through `selfManagedAgents`. Those instances are yours, so use a middleware on them (see below).
   * **CopilotKit Intelligence runs.** That runtime is the store of record for the thread, so the client does not get to truncate what reaches it.
   * **Suggestion runs.** A suggestion runs on a fresh thread, so the messages sent with it are the only context the provider has.
 
 
 
-If the filter throws or returns something that is not an array, CopilotKit warns and sends the full thread. Trimming is an optimization, so a bug in it does not fail the run.
+If the filter throws or returns something that is not an array, CopilotKit warns and sends the full message history. Trimming is an optimization, so a bug in it does not fail the run.
 
 Prefer a stable reference, such as `useCallback` in React. An inline arrow re-registers the filter on every render, which is harmless but needless.
 
-## Write a filter for middleware#
+## Write a filter for middlewareCopy Anchor Link
 
 Use this instead when you trim inside the runtime, or on an agent you construct yourself. There is no repair pass on those paths, so the filter has to keep the pairs valid on its own. It needs two pieces: a filter that chooses the messages, and an [AG-UI middleware](https://docs.copilotkit.ai/agentic-protocols/ag-ui-middleware) that applies it. Put both in one module.
 
-The filter below keeps the final turn, which is the last user message and everything after it. A tool call and its result normally sit inside one turn, so the pair survives. The rest covers the exception. A human-in-the-loop run can leave a tool call in an earlier turn, so the filter pulls that call back in. It pulls back only the calls that a forwarded result answers, because an assistant message can hold several tool calls and forwarding a call whose result you dropped recreates the error you are trying to avoid. It also puts each rescued call directly in front of the result that answers it, because a provider expects a tool call to be answered by the message right after it.
+The filter keeps the last user message and everything after it. If a kept tool result answers a call from an earlier turn, the filter puts only that call back, directly in front of the result.
 
 trim-history.ts
+
+Copy Text
     
     
     import {
@@ -256,11 +170,13 @@ trim-history.ts
 
 Adapt the rule to what your backend stores. If your agent keeps the last ten turns, forward the same window.
 
-### Check it on a turn with two tool calls#
+### Check it on a turn with two tool callsCopy Anchor Link
 
 One assistant message can hold several tool calls, and the kept turn can carry the result for only one of them. The rescue pass must forward that one call and drop the other, because a forwarded call whose result you dropped is the broken pair this page is about. Run this against your own filter:
 
 check-trim-history.ts
+
+Copy Text
     
     
     import { strict as assert } from "node:assert";
@@ -334,11 +250,13 @@ check-trim-history.ts
     
     console.log("trim-history: forwarded only the answered call, next to its result");
 
-## Trim inside the runtime#
+## Trim inside the runtimeCopy Anchor Link
 
 The middleware rewrites `input.messages` before the run reaches your agent. It runs server-side, inside the runtime, so the browser cannot change it. Attach it to the agent before you register the agent with the runtime:
 
 app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import { HttpAgent } from "@ag-ui/client";
@@ -356,13 +274,15 @@ app/api/copilotkit/[[...slug]]/route.ts
 
 The runtime clones a registered agent for every run, and a clone keeps its middleware. One `.use()` call at startup therefore covers every run.
 
-This placement fixes duplicated history. It does not shrink the request the browser sends, because the browser still posts the full transcript to your runtime. Use `messageFilter` for that, and note that it makes this placement redundant for most applications: reach for the runtime when the trimming rule has to be server-side, for example when it must hold whatever the frontend sends.
+This placement fixes duplicated history. It does not shrink the request the browser sends, because the browser still posts the full message history to your runtime. To shrink the request, use `messageFilter`. Use the runtime placement only if the trimming rule must hold whatever the frontend sends.
 
-## Trim an agent you construct yourself#
+## Trim an agent you construct yourselfCopy Anchor Link
 
 The same middleware shrinks the request body when you attach it to an agent instance you construct yourself, through [`selfManagedAgents` or the local development option](https://docs.copilotkit.ai/backend/self-managed-agents). The filtered messages become the HTTP body, and the transcript in the UI stays whole. `selfManagedAgents` belongs to the Enterprise plan, so production use needs a `publicLicenseKey`.
 
 app/page.tsx
+
+Copy Text
     
     
     import { HttpAgent } from "@ag-ui/client";
@@ -376,24 +296,18 @@ app/page.tsx
       <YourApp />
     </CopilotKit>;
 
-Use this only for agents you construct. CopilotKit owns the agents it discovers from `runtimeUrl`: a change to the runtime URL or the transport replaces one, and the replacement carries over the thread, the state and the messages, but not anything you attached yourself. `messageFilter` is the supported option for those, and it survives the replacement because CopilotKit re-applies it.
+Use this only for agents you construct. CopilotKit owns the agents it discovers from `runtimeUrl`. A change to the runtime URL or the transport replaces the agent. The replacement keeps the thread, the state, and the messages. It does not keep middleware that you attached. `messageFilter` is the supported option for those agents, and it survives the replacement because CopilotKit re-applies it.
 
-## What trimming does not change#
+## What trimming does not changeCopy Anchor Link
 
-  * **The chat UI.** Trimming rewrites the payload of one run. The agent keeps its own message list, and the transcript renders in full.
-  * **Runtime persistence.** A runtime that stores threads records the events of each run, so earlier turns stay in the thread.
-  * **Agent state.** Neither mechanism touches `input.state`, `input.tools`, or `input.context`. Only the message list changes.
-
-
-
-## Related#
-
-  * [AG-UI Middleware](https://docs.copilotkit.ai/agentic-protocols/ag-ui-middleware): the middleware lifecycle and the `Middleware` base class.
-  * [Self-managed agents](https://docs.copilotkit.ai/backend/self-managed-agents): passing your own agent instances to the frontend provider.
-  * [AgentRunner and persistence](https://docs.copilotkit.ai/backend/agent-runner): where the runtime keeps thread history.
+  * **The chat UI.** Trimming rewrites the payload of one run. The agent keeps the full message history, and the transcript renders in full.
+  * **Runtime persistence.** A runtime that stores threads records the events of each run, so earlier turns stay in the thread. See [AgentRunner and persistence](https://docs.copilotkit.ai/backend/agent-runner).
+  * **Agent state.** Neither mechanism touches `input.state`, `input.tools`, or `input.context`. Only the forwarded messages change.
 
 
 
-### On this page
+How is this guide?
 
-When to trimTrim from the browserWrite a filter for middlewareCheck it on a turn with two tool callsTrim inside the runtimeTrim an agent you construct yourselfWhat trimming does not changeRelated
+GoodBad
+
+[Previous PageAgentRunner and persistence](https://docs.copilotkit.ai/backend/agent-runner)[Next PageSelf-managed agents](https://docs.copilotkit.ai/backend/self-managed-agents)

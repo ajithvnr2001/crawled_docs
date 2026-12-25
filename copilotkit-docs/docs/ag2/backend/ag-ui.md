@@ -2,114 +2,28 @@
 url: https://docs.copilotkit.ai/ag2/backend/ag-ui/
 title: Connect AG-UI agents
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:43:26.864920+00:00
+fetched_at: 2026-12-25T10:10:00.442429+00:00
 ---
 
 # Connect AG-UI agents
 
 > Source: https://docs.copilotkit.ai/ag2/backend/ag-ui/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAG2
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ag2)[Quickstart](https://docs.copilotkit.ai/ag2/quickstart)[Build with agents](https://docs.copilotkit.ai/ag2/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ag2/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ag2/webmcp)
-
-Agent capabilities
-
-AG2
-
-[Sub-agents](https://docs.copilotkit.ai/ag2/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ag2/learning)
-
-[User Memories](https://docs.copilotkit.ai/ag2/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ag2/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ag2/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ag2/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ag2/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ag2/intelligence/channels)
-
-Hosting
-
-Backend
-
 Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ag2/telemetry)[Community frameworks](https://docs.copilotkit.ai/ag2/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-On this page
-
-[AG2](https://docs.copilotkit.ai/ag2)Runtime
 
 # Connect AG-UI agents
 
 How CopilotKit connects any supported frontend and agent framework through AG-UI.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+You can read every event that your agent streams, and you can connect any agent that speaks AG-UI. CopilotKit uses the [AG-UI protocol](https://ag-ui.com) for this. Agents send messages, state updates, tool calls, and lifecycle events to your app as Server-Sent Events (SSE).
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-CopilotKit is built on the [AG-UI protocol](https://ag-ui.com), a lightweight, event-based standard that defines how AI agents communicate with user-facing applications over Server-Sent Events (SSE).
-
-Messages, state updates, tool calls, and agent lifecycle events all flow through AG-UI. Understanding this layer helps you debug and extend any CopilotKit integration.
-
-## Accessing your agent with `useAgent`#
+## Accessing your agent with `useAgent`Copy Anchor Link
 
 `useAgent` returns the AG-UI `AbstractAgent` behind your copilot:
+
+Copy Text
     
     
     import { useAgent } from "@copilotkit/react-core/v2";
@@ -124,9 +38,11 @@ Messages, state updates, tool calls, and agent lifecycle events all flow through
 
 The resolved agent is a standard AG-UI `AbstractAgent`. You can read its state, invoke protocol methods, and subscribe to its event stream.
 
-### Subscribing to AG-UI events#
+### Subscribing to AG-UI eventsCopy Anchor Link
 
 Subscribe in an effect and unsubscribe when the component unmounts:
+
+Copy Text
     
     
     import { useEffect } from "react";
@@ -164,11 +80,13 @@ Messages| `onMessagesSnapshotEvent`
 Custom| `onCustomEvent`, `onRawEvent`  
 High-level changes| `onMessagesChanged`, `onStateChanged`  
   
-## The proxy pattern#
+## The proxy patternCopy Anchor Link
 
 When you use CopilotKit with a runtime, your frontend does not talk directly to the backend agent. CopilotKit discovers agents through the runtime's `/info` endpoint and represents each one with a proxy that implements the same `AbstractAgent` interface.
 
 What your component sees
+
+Copy Text
     
     
     const { agent } = useAgent();
@@ -177,6 +95,8 @@ What your component sees
     agent.subscribe({ /* … */ });
 
 What happens underneath
+
+Copy Text
     
     
     // useAgent() → registry checks /info → resolves a proxy agent
@@ -184,9 +104,23 @@ What happens underneath
 
 This indirection lets the runtime provide authentication, middleware, agent routing, and CopilotKit Intelligence without changing how the frontend interacts with agents.
 
-## How agents slot into the runtime#
+## How agents slot into the runtimeCopy Anchor Link
 
-On the server, `CopilotRuntime` accepts a map of AG-UI `AbstractAgent` instances. A framework adapter, an `HttpAgent` pointing at a remote server, and a custom implementation all use the same request path:
+On the server, `CopilotRuntime` accepts a map of AG-UI `AbstractAgent` instances. For example, register an agent that runs on a remote AG-UI server:
+
+Copy Text
+    
+    
+    import { CopilotRuntime } from "@copilotkit/runtime/v2";
+    import { HttpAgent } from "@ag-ui/client";
+    
+    const runtime = new CopilotRuntime({
+      agents: {
+        my_agent: new HttpAgent({ url: "http://localhost:8000/" }),
+      },
+    });
+
+A framework adapter, an `HttpAgent` pointing at a remote server, and a custom implementation all use the same request path:
 
   1. The runtime resolves the target agent by ID.
   2. It clones the agent for request isolation and supplies messages, state, and thread context.
@@ -197,8 +131,48 @@ On the server, `CopilotRuntime` accepts a map of AG-UI `AbstractAgent` instances
 
 The backend framework can change without forcing a corresponding change to the frontend AG-UI contract.
 
-To write the custom implementation yourself, and keep its own fields through the clone in step 2, see [Write your own AG-UI agent](https://docs.copilotkit.ai/ag2/backend/custom-ag-ui-agent).
+To write your own agent class, see [Write your own AG-UI agent](https://docs.copilotkit.ai/ag2/backend/custom-ag-ui-agent). That page also shows how to keep your custom fields when the runtime clones the agent in step 2.
 
-### On this page
+### Serve an AG2 agent over AG-UICopy Anchor Link
 
-Accessing your agent with useAgentSubscribing to AG-UI eventsThe proxy patternHow agents slot into the runtime
+On the AG2 side, `AGUIStream` (from the `ag2.ag_ui` module, AG2 1.1.2+) exposes any agent as an AG-UI endpoint that CopilotKit consumes directly. See the [quickstart](https://docs.copilotkit.ai/ag2/quickstart) and the [AG2 AG-UI integration docs](https://docs.ag2.ai/docs/user-guide/ag-ui/).
+
+### Serve the capabilities documentCopy Anchor Link
+
+If you wrote your own `@app.post("/chat")` route, a `GET` to that endpoint returns 405. AG-UI clients use that `GET` to read what your agent supports. In AG2 1.1.2+, `stream.build_asgi()` answers it with a **capabilities** document (`stream.capabilities()`). With your own route, you add the `GET` route yourself.
+
+The CopilotKit runtime does not request this document from an `HttpAgent`, so your CopilotKit app works without the `GET` route.
+
+The document holds:
+
+  * The agent identity.
+  * Support for client-provided tools.
+  * Support for state snapshots.
+  * The named sub-agents.
+  * Support for interrupts.
+
+
+
+AG2 reads the document off the agent before any run starts. If AG2 does not know a value, it leaves that group out. AG-UI reads a missing group as "unknown". See the [AG2 capabilities reference](https://docs.ag2.ai/docs/user-guide/ag-ui/overview#capabilities).
+
+Add a route that returns the document:
+
+run_ag_ui.py
+
+Copy Text
+    
+    
+    from fastapi.responses import JSONResponse
+    
+    @app.get("/chat")
+    async def capabilities() -> JSONResponse:
+        # The same serialization `build_asgi()` uses: camelCase keys, unset groups left out.
+        return JSONResponse(stream.capabilities().model_dump(by_alias=True, exclude_none=True))
+
+If the `/chat` route checks a token, apply the same check to this route, so it does not describe your agent to anonymous callers.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageSelf-managed agents](https://docs.copilotkit.ai/ag2/backend/self-managed-agents)[Next PageDeploy to any runtime](https://docs.copilotkit.ai/ag2/runtime-server-adapter)

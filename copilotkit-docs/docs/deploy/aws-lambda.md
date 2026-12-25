@@ -2,139 +2,57 @@
 url: https://docs.copilotkit.ai/deploy/aws-lambda/
 title: AWS Lambda
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:01:53.613364+00:00
+fetched_at: 2026-12-25T10:09:58.468855+00:00
 ---
 
 # AWS Lambda
 
 > Source: https://docs.copilotkit.ai/deploy/aws-lambda/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
 Deployment
-
-[AWS AgentCore](https://docs.copilotkit.ai/deploy/agentcore)[AWS Lambda](https://docs.copilotkit.ai/deploy/aws-lambda)[LangSmith Platform](https://docs.copilotkit.ai/deploy/langsmith)
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-AWS Lambda
-
-BackendDeployment
 
 # AWS Lambda
 
 Run the CopilotKit runtime on AWS Lambda, including the response-streaming setup a chat UI requires.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+The CopilotKit runtime is a [Fetch handler](https://docs.copilotkit.ai/runtime-server-adapter), so it runs on Lambda without a server. The one thing that needs care is **streaming**. Chat responses stream as Server-Sent Events. If something in front of Lambda buffers them, the chat shows a long pause and then the whole reply at once.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-The CopilotKit runtime is a Fetch handler, so it runs on Lambda without a server. The one thing that needs care is **streaming** : chat responses are served as Server-Sent Events, and a front door that buffers turns a live conversation into a long pause followed by the whole reply at once.
-
-## Start here: pick the right front door#
+## Start here: pick the right front doorCopy Anchor Link
 
 Front door| Streams SSE?| Use it when  
 ---|---|---  
 **Lambda Function URL** with `InvokeMode: RESPONSE_STREAM`| Yes| The default. Nothing sits between the browser and the function.  
-**API Gateway REST API** with `responseTransferMode: STREAM`| Yes| You need REST API features in front of the runtime — WAF, usage plans, a custom authorizer, or an existing REST API to extend.  
-API Gateway **HTTP** API| No| Response streaming is REST-only. Buffered: 10 MB cap, 29-second timeout.  
+**API Gateway REST API** with `responseTransferMode: STREAM`| Yes| You need REST API features in front of the runtime: WAF, usage plans, a custom authorizer, or an existing REST API to extend.  
+API Gateway **HTTP** API| No| Response streaming is REST-only. Buffered: 6 MB cap, 29-second timeout.  
 Application Load Balancer| No| ALB has no streaming path for Lambda targets.  
   
 Streaming is opt-in on every path
 
-Both streaming front doors default to buffering — a Function URL to `BUFFERED` invoke mode, an API Gateway integration to `responseTransferMode: BUFFERED`. Deploy either without flipping the switch and chat appears to hang for the length of the agent run, then dumps the entire reply in one piece.
+Both streaming front doors default to buffering: a Function URL to `BUFFERED` invoke mode, an API Gateway integration to `responseTransferMode: BUFFERED`. Deploy either without flipping the switch and chat appears to hang for the length of the agent run, then dumps the entire reply in one piece.
+
+Each front door has its own section below. Read only the section for your front door. To run agents on AWS without operating Lambda yourself, see [AWS AgentCore](https://docs.copilotkit.ai/deploy/agentcore).
 
 The handler code below is the same for both streaming paths; only the event shape and the infrastructure config differ.
 
-## Function URL with response streaming#
+## Function URL with response streamingCopy Anchor Link
 
-Response streaming requires three things: a Function URL with its invoke mode set to `RESPONSE_STREAM`, a handler wrapped in `awslambda.streamifyResponse`, and a Node.js managed runtime of version 20 or later. AWS supports response streaming from Node.js 18, but `@copilotkit/runtime` requires Node.js 20.
+Response streaming needs three things:
 
-### 1\. The handler#
+  * A Function URL with its invoke mode set to `RESPONSE_STREAM`.
+  * A handler wrapped in `awslambda.streamifyResponse`.
+  * A Node.js managed runtime of version 20 or later. AWS supports response streaming from Node.js 18, but `@copilotkit/runtime` requires Node.js 20.
+
+
+
+### 1\. The handlerCopy Anchor Link
 
 Lambda Function URLs deliver events in payload format 2.0. Convert that into a `Request`, hand it to the CopilotKit handler, then pipe the `Response` body into the Lambda response stream.
 
 src/handler.ts
+
+Copy Text
     
     
     import { Readable } from "node:stream";
@@ -149,7 +67,7 @@ src/handler.ts
     // Created once per container, reused across warm invocations.
     const runtime = new CopilotRuntime({
       agents: {
-        default: new BuiltInAgent({ model: "openai/gpt-4o-mini" }),
+        default: new BuiltInAgent({ model: "openai/gpt-6-luna" }),
       },
     });
     
@@ -201,6 +119,8 @@ src/handler.ts
 `awslambda` is a global injected by the managed Node.js runtime, so TypeScript needs to be told it exists:
 
 src/awslambda.d.ts
+
+Copy Text
     
     
     import type { Writable } from "node:stream";
@@ -222,11 +142,13 @@ src/awslambda.d.ts
     
     export {};
 
-### 2\. Set the invoke mode#
+### 2\. Set the invoke modeCopy Anchor Link
 
-Streaming is off by default. The Function URL must be created with `InvokeMode: RESPONSE_STREAM` — flipping it later requires updating the URL config, not the function.
+Streaming is off by default. The Function URL must be created with `InvokeMode: RESPONSE_STREAM`. Flipping it later requires updating the URL config, not the function.
 
 AWS CLIAWS CDKAWS SAM
+
+Copy Text
     
     
     aws lambda create-function-url-config \
@@ -235,92 +157,36 @@ AWS CLIAWS CDKAWS SAM
       --invoke-mode RESPONSE_STREAM \
       --cors '{"AllowOrigins":["https://myapp.com"],"AllowHeaders":["content-type","authorization"],"AllowMethods":["GET","POST"]}'
 
-lib/stack.ts
-    
-    
-    import { NodejsFunction } from "aws-cdk-lib/aws-lambda-nodejs";
-    import { Runtime, FunctionUrlAuthType, InvokeMode } from "aws-cdk-lib/aws-lambda";
-    import { Duration } from "aws-cdk-lib";
-    
-    const fn = new NodejsFunction(this, "CopilotKitRuntime", {
-      entry: "src/handler.ts",
-      runtime: Runtime.NODEJS_22_X,
-      // Long enough for a full agent run; Lambda's ceiling is 15 minutes.
-      timeout: Duration.minutes(5),
-      memorySize: 1024,
-      environment: {
-        OPENAI_API_KEY: process.env.OPENAI_API_KEY!,
-      },
-    });
-    
-    fn.addFunctionUrl({
-      authType: FunctionUrlAuthType.NONE,
-      invokeMode: InvokeMode.RESPONSE_STREAM,
-      cors: {
-        allowedOrigins: ["https://myapp.com"],
-        allowedHeaders: ["content-type", "authorization"],
-      },
-    });
-
-template.yaml
-    
-    
-    Resources:
-      CopilotKitRuntime:
-        Type: AWS::Serverless::Function
-        Properties:
-          CodeUri: ./
-          Handler: dist/handler.handler
-          Runtime: nodejs22.x
-          Timeout: 300
-          MemorySize: 1024
-          Environment:
-            Variables:
-              OPENAI_API_KEY: !Ref OpenAiApiKey
-          FunctionUrlConfig:
-            AuthType: NONE
-            InvokeMode: RESPONSE_STREAM
-            Cors:
-              AllowOrigins: ["https://myapp.com"]
-              AllowHeaders: ["content-type", "authorization"]
-        Metadata:
-          BuildMethod: esbuild
-          BuildProperties:
-            Target: node22
-            Bundle: true
-            EntryPoints: [src/handler.ts]
-
-### 3\. Point the frontend at it#
+### 3\. Point the frontend at itCopy Anchor Link
 
 The Function URL is the origin; `basePath` is appended to it.
+
+Copy Text
     
     
     <CopilotKit
       runtimeUrl="https://<url-id>.lambda-url.<region>.on.aws/api/copilotkit"
-      useSingleEndpoint={false}
     >
       <YourApp />
     </CopilotKit>
 
-About the explicit useSingleEndpoint
-
-The Function URL handler above serves multi-route, the default. Both `<CopilotKit>` and `<CopilotKitProvider>` negotiate the transport when the prop is omitted, so this `{false}` is optional: it pins the multi-route REST routes rather than probing for them. Drop the prop if you took the buffered front door below and mounted the handler with `mode: "single-route"`. See [Provider and handler pairs](https://docs.copilotkit.ai/backend/runtime-endpoints#provider-and-handler-pairs).
-
 Verify streaming actually works
 
-`curl -N` on the run endpoint should print SSE events progressively. If the whole body arrives at once, streaming is not active — check that the Function URL's invoke mode is `RESPONSE_STREAM`, and that nothing buffering (an HTTP API, an ALB, a CloudFront distribution without streaming configured) sits in front of it.
+`curl -N` on the run endpoint should print SSE events progressively. If the whole body arrives at once, streaming is not active. Check that the Function URL's invoke mode is `RESPONSE_STREAM`, and that nothing buffering (an HTTP API, an ALB, a CloudFront distribution without streaming configured) sits in front of it.
 
-## API Gateway REST API with response streaming#
+## API Gateway REST API with response streamingCopy Anchor Link
 
-REST APIs gained response streaming in November 2025. It is per-integration and off by default: setting `responseTransferMode` to `STREAM` makes API Gateway invoke the function through [`InvokeWithResponseStream`](https://docs.aws.amazon.com/lambda/latest/api/API_InvokeWithResponseStream.html) and forward bytes as they arrive, which also lifts the 10 MB response cap and the 29-second integration timeout that apply to buffered integrations.
+Streaming on a REST API is set per integration and is off by default. Set `responseTransferMode` to `STREAM`. API Gateway then invokes the function through [`InvokeWithResponseStream`](https://docs.aws.amazon.com/lambda/latest/api/API_InvokeWithResponseStream.html) and forwards bytes as they arrive. This also removes the 10 MB response cap and the 29-second integration timeout that apply to buffered integrations.
 
 Use this path when you want REST API features in front of the runtime. If you don't, the Function URL above is less to configure.
 
-### 1\. Adapt the handler to payload format 1.0#
+### 1\. Adapt the handler to payload format 1.0Copy Anchor Link
 
-The streaming half of the handler is unchanged — `awslambda.streamifyResponse` and `HttpResponseStream.from` emit exactly the metadata-plus-delimiter format API Gateway expects. What changes is the event: a REST proxy integration delivers payload format 1.0, not the 2.0 shape a Function URL sends.
+The streaming half of the handler is unchanged: `awslambda.streamifyResponse` and `HttpResponseStream.from` emit exactly the metadata-plus-delimiter format API Gateway expects. What changes is the event: a REST proxy integration delivers payload format 1.0, not the 2.0 shape a Function URL sends.
 
 src/handler.ts
+
+Copy Text
     
     
     import type { APIGatewayProxyEvent } from "aws-lambda";
@@ -361,13 +227,21 @@ src/handler.ts
 
 The `awslambda.streamifyResponse(...)` block from the Function URL section works as-is on top of this.
 
-### 2\. Configure the integration#
+### 2\. Configure the integrationCopy Anchor Link
 
-Three settings matter: a Lambda **proxy** (`AWS_PROXY`) integration, a URI ending in `/response-streaming-invocations`, and `responseTransferMode: STREAM`. Streaming is not supported on non-proxy integration types.
+Three settings matter:
+
+  * A Lambda **proxy** (`AWS_PROXY`) integration. Streaming is not supported on non-proxy integration types.
+  * A URI ending in `/response-streaming-invocations`.
+  * `responseTransferMode: STREAM`.
+
+
 
 AWS CLIAWS CDKAWS SAM
 
 On an existing integration, patch the URI and the transfer mode together, then redeploy the stage:
+
+Copy Text
     
     
     aws apigateway update-integration \
@@ -382,50 +256,14 @@ On an existing integration, patch the URI and the transfer mode together, then r
     
     aws apigateway create-deployment --rest-api-id a1b2c3 --stage-name prod
 
-Note the API version in the URI path: `2021-11-15/.../response-streaming-invocations`, not the `2015-03-31/.../invocations` a buffered Lambda proxy integration uses. The permission is unchanged — `InvokeWithResponseStream` authorizes against `lambda:InvokeFunction`, so an existing `add-permission` grant still applies.
+Note the API version in the URI path: `2021-11-15/.../response-streaming-invocations`, not the `2015-03-31/.../invocations` a buffered Lambda proxy integration uses. The permission is unchanged: `InvokeWithResponseStream` authorizes against `lambda:InvokeFunction`, so an existing `add-permission` grant still applies.
 
-lib/stack.ts
-    
-    
-    import { LambdaIntegration, ResponseTransferMode, RestApi, EndpointType } from "aws-cdk-lib/aws-apigateway";
-    import { Duration } from "aws-cdk-lib";
-    
-    const api = new RestApi(this, "CopilotKitApi", {
-      // Regional gets a 5-minute idle timeout; edge-optimized gets 30 seconds.
-      endpointConfiguration: { types: [EndpointType.REGIONAL] },
-    });
-    
-    api.root.addResource("api").addResource("copilotkit").addResource("{proxy+}").addMethod(
-      "ANY",
-      new LambdaIntegration(fn, {
-        responseTransferMode: ResponseTransferMode.STREAM,
-        timeout: Duration.minutes(15),
-      }),
-    );
+### 3\. Plan around the streaming constraintsCopy Anchor Link
 
-`responseTransferMode` needs a recent `aws-cdk-lib`; the construct sets the streaming invocation URI for you.
-
-template.yaml
-    
-    
-    CopilotKitMethod:
-      Type: AWS::ApiGateway::Method
-      Properties:
-        RestApiId: !Ref CopilotKitApi
-        ResourceId: !Ref CopilotKitProxyResource
-        HttpMethod: ANY
-        AuthorizationType: NONE
-        Integration:
-          Type: AWS_PROXY
-          IntegrationHttpMethod: POST
-          ResponseTransferMode: STREAM
-          TimeoutInMillis: 900000
-          Uri: !Sub arn:aws:apigateway:${AWS::Region}:lambda:path/2021-11-15/functions/${CopilotKitRuntime.Arn}/response-streaming-invocations
-
-### 3\. Plan around the streaming constraints#
+AWS sets these limits and can change them. Check the current values in the API Gateway guide to [response streaming with Lambda](https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode-lambda.html).
 
   * **Pick a Regional endpoint.** Streams are subject to an idle timeout: 5 minutes for Regional and private endpoints, but **30 seconds for edge-optimized ones**. An agent that thinks for longer than 30 seconds between SSE events will have its stream cut on an edge-optimized API. Fronting a Regional API with your own CloudFront distribution and raising its response timeout is the way to keep an edge cache.
-  * **Raise the integration timeout.** It still defaults to 29 seconds. With `STREAM` you can take it up to 15 minutes on Regional and private APIs — match it to the Lambda timeout.
+  * **Raise the integration timeout.** It still defaults to 29 seconds. With `STREAM` you can take it up to 15 minutes on Regional and private APIs. Match it to the Lambda timeout.
   * **`STREAM` disables buffered-only features** on that integration: endpoint caching, content encoding, and VTL response transformation. Compress inside the integration if you need it.
   * **Bandwidth.** The first 10 MB of each streamed response is uncapped; beyond that API Gateway throttles to 2 MB/s.
   * **A client timeout doesn't stop the function.** When API Gateway closes the connection, the Lambda keeps running and billing until it finishes or hits its own timeout.
@@ -436,14 +274,18 @@ The console test tab always buffers
 
 `TestInvokeMethod` and the console's **Test** tab buffer the stream and return it in one piece, so a correctly configured integration still looks buffered there. Verify against a deployed stage with `curl -i --no-buffer` instead.
 
-## Buffered fallback: HTTP APIs and ALB#
+## Buffered fallback: HTTP APIs and ALBCopy Anchor Link
 
 Behind an HTTP API or an Application Load Balancer there is no streaming path, so `serverless-http` adapting the Express handler is as good as it gets. Chat still functions end to end, but every response arrives in one piece at the end of the run.
+
+Copy Text
     
     
     npm install express serverless-http @copilotkit/runtime
 
 src/handler.ts
+
+Copy Text
     
     
     import express from "express";
@@ -453,7 +295,7 @@ src/handler.ts
     
     const runtime = new CopilotRuntime({
       agents: {
-        default: new BuiltInAgent({ model: "openai/gpt-4o-mini" }),
+        default: new BuiltInAgent({ model: "openai/gpt-6-luna" }),
       },
     });
     
@@ -471,12 +313,14 @@ src/handler.ts
 
 Two constraints to plan around:
 
-  * **10 MB response cap.** A long agent run with large tool results can exceed it, and the request fails rather than truncating.
+  * **6 MB response cap.** Lambda caps a buffered response at 6 MB. A long agent run with large tool results can exceed it, and the request fails rather than truncating.
   * **29-second integration timeout.** Agent runs longer than that return a 504 even though the Lambda keeps executing. On an HTTP API this ceiling is fixed; both limits are what `responseTransferMode: STREAM` lifts on a REST API.
 
 
 
 Single-route mode pairs well here, since it collapses the runtime to one `POST` and avoids configuring a catch-all proxy resource:
+
+Copy Text
     
     
     createCopilotExpressHandler({
@@ -486,9 +330,11 @@ Single-route mode pairs well here, since it collapses the runtime to one `POST` 
       cors: true,
     });
 
-## Authentication#
+## AuthenticationCopy Anchor Link
 
 Use the runtime's `onRequest` hook to reject unauthenticated calls before any routing happens. It works identically on every front door above.
+
+Copy Text
     
     
     const copilotHandler = createCopilotRuntimeHandler({
@@ -506,28 +352,22 @@ Use the runtime's `onRequest` hook to reject unauthenticated calls before any ro
       },
     });
 
-For AWS-native auth instead, set the Function URL's `AuthType` to `AWS_IAM` and have callers sign requests with SigV4. That moves the check into IAM, but the browser can no longer call the URL directly — you need a signing proxy in between.
+For AWS-native auth instead, set the Function URL's `AuthType` to `AWS_IAM` and have callers sign requests with SigV4. That moves the check into IAM, but then the browser cannot call the URL directly. You need a signing proxy in between.
 
 See [Authentication](https://docs.copilotkit.ai/auth) for forwarding user identity through to your agent.
 
-## Operational notes#
+## Operational notesCopy Anchor Link
 
   * **Bundle your dependencies.** `@copilotkit/runtime` is not in any AWS-managed layer. Use `NodejsFunction` (CDK), `BuildMethod: esbuild` (SAM), or your own bundler.
   * **Construct the runtime outside the handler.** Putting `new CopilotRuntime(...)` at module scope means warm invocations reuse it rather than rebuilding it per request.
   * **Set the timeout to cover a full agent run.** Lambda's maximum is 15 minutes; the default of 3 seconds will cut off almost anything.
   * **Cold starts are visible in chat.** Provisioned concurrency is the usual fix if first-token latency matters.
-  * **Streaming has its own limits.** A streamed response can reach 200 MB against the 6 MB buffered ceiling, but Lambda throttles to 2 MB/s past the first 6 MB (API Gateway, past the first 10 MB). Streaming also incurs cost, and a streamed run is billed for the full function duration even if the client disconnects.
+  * **Streaming has its own limits.** A streamed response can reach 200 MB against the 6 MB buffered ceiling, but Lambda throttles to 2 MB/s past the first 6 MB (API Gateway, past the first 10 MB). Streaming also incurs cost, and a streamed run is billed for the full function duration even if the client disconnects. See [Lambda response streaming](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html) for the current limits.
 
 
 
-## Related#
+How is this guide?
 
-  * [Deploy to any runtime](https://docs.copilotkit.ai/runtime-server-adapter) — the adapter reference these examples build on
-  * [AWS AgentCore](https://docs.copilotkit.ai/deploy/agentcore) — a managed AWS runtime for AG-UI agents, if you'd rather not operate Lambda yourself
-  * [Authentication](https://docs.copilotkit.ai/auth)
+GoodBad
 
-
-
-### On this page
-
-Start here: pick the right front doorFunction URL with response streaming1\. The handler2\. Set the invoke mode3\. Point the frontend at itAPI Gateway REST API with response streaming1\. Adapt the handler to payload format 1.02\. Configure the integration3\. Plan around the streaming constraintsBuffered fallback: HTTP APIs and ALBAuthenticationOperational notesRelated
+[Previous PageAWS AgentCore](https://docs.copilotkit.ai/deploy/agentcore)[Next PageLangSmith Deployment](https://docs.copilotkit.ai/deploy/langsmith)

@@ -2,114 +2,22 @@
 url: https://docs.copilotkit.ai/intelligence/self-hosting-local/
 title: Evaluate Intelligence locally
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:04.955577+00:00
+fetched_at: 2026-12-25T10:09:56.929909+00:00
 ---
 
 # Evaluate Intelligence locally
 
 > Source: https://docs.copilotkit.ai/intelligence/self-hosting-local/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
 Hosting
-
-[Cloud-hosted](https://docs.copilotkit.ai/intelligence/managed-intelligence-platform)[Self-hosted](https://docs.copilotkit.ai/intelligence/self-hosting)[AWS ECS/Fargate](https://docs.copilotkit.ai/intelligence/self-hosting-ecs)[Local evaluation](https://docs.copilotkit.ai/intelligence/self-hosting-local)
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Local evaluation
-
-IntelligenceHosting
 
 # Evaluate Intelligence locally
 
-Run CopilotKit Intelligence in Docker on your own machine with the CopilotKit CLI. Connect a new or existing app, sign in to the local dashboard, configure Automatic Learning, and manage the local stack.
+Run CopilotKit Intelligence in Docker on your own machine with the CopilotKit CLI. Connect a new or existing app, sign in to the local dashboard, and manage the local stack.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Overview#
+## OverviewCopy Anchor Link
 
 The CopilotKit CLI can run CopilotKit Intelligence in Docker on your own machine. You connect an app to it, sign in to a local dashboard, and try Intelligence with your own data and model. You do not need Kubernetes experience, a cloud account, or a Team Self-hosted plan.
 
@@ -117,16 +25,16 @@ Preview: supported on macOS
 
 Local evaluation is a preview supported on macOS with Docker Desktop. The CLI also accepts Linux with rootful Docker Engine, but Linux runtime evaluation has not been verified and is outside the supported preview scope. Use it to try Intelligence on one machine. It is not a production installation. To run Intelligence for your team, use the [Kubernetes guide](https://docs.copilotkit.ai/intelligence/self-hosting) or the [AWS ECS guide](https://docs.copilotkit.ai/intelligence/self-hosting-ecs).
 
-## What runs on your machine#
+## What runs on your machineCopy Anchor Link
 
 The CLI creates one local stack for each app folder. Each stack has its own data, ports, and dashboard sign-in.
 
 Included| Not included  
 ---|---  
 Intelligence's AG-UI streams (saved threads)| User Memory  
-Automatic Learning| Product Analytics  
-Channels (Slack and Microsoft Teams)| A model or model credentials  
-The Intelligence dashboard and local sign-in|   
+Channels (Slack and Microsoft Teams)| Automatic Learning, which current plans do not include  
+The Intelligence dashboard and local sign-in| Product Analytics  
+| A model or model credentials  
   
 After installation, the stack runs without internet access while its license is valid. These tasks still need the internet:
 
@@ -137,45 +45,51 @@ After installation, the stack runs without internet access while its license is 
 
 
 
-## Before you start#
+## Before you startCopy Anchor Link
 
   * **Operating system:** macOS on Apple silicon or Intel, with Docker Desktop. The CLI refuses other Docker engines on macOS, such as Colima, OrbStack, and Rancher Desktop, and it does not run on Windows.
   * **Docker resources:** at least 4 CPUs, 12 GiB RAM, and 40 GiB free storage for each stack. The CLI checks what Docker has left after your other containers, and stops if it is not enough.
   * **Node.js:** version 22 or newer is recommended for local sign-in. The CLI declares a minimum version of 20.9.0.
   * **A CopilotKit account:** the CLI uses it to get your evaluation license. The Developer plan qualifies.
-  * **Model access (optional):** an OpenAI or Anthropic API key, or an OpenAI-compatible endpoint, for Automatic Learning.
+  * **Model access (optional):** an OpenAI or Anthropic API key, or an OpenAI-compatible endpoint, for Automatic Learning. Current plans do not include Automatic Learning.
 
 
 
 You install Docker yourself. The CLI never installs or updates Docker. It downloads its own copies of the tools it needs to manage the stack.
 
-## Set up a local stack#
+## Set up a local stackCopy Anchor Link
 
 Run these steps in your app's folder. If you don't have an app yet, create one with `npx copilotkit@latest init` first.
 
-### Sign in#
+### Sign inCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest login
 
 The local stack uses the organization you choose here. Setup does not copy cloud-hosted projects or data.
 
-### Install the stack#
+### Install the stackCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local setup
 
-The CLI checks Docker before asking for an Automatic Learning model, which you can add later, and whether to add sample conversations. For a new stack, it then picks the latest release, gets your license, and installs the stack.
+The CLI checks Docker first. Then it asks for an Automatic Learning model, which you can add later. Then it asks whether to add sample conversations. For a new stack, it then picks the latest release, gets your license, and installs the stack.
 
 While it works, the CLI shows each step with its time. The image download shows how many images are done, the size so far, and the speed. When setup finishes, it opens the dashboard and signs you in.
 
-### Connect your app#
+### Connect your appCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local connect
@@ -183,6 +97,8 @@ Terminal
 This shows the connection changes without making them. To apply them, run:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local connect --approve-connection
@@ -190,6 +106,8 @@ Terminal
 The CLI writes these values to the app's `.env`:
 
 .env
+
+Copy Text
     
     
     INTELLIGENCE_API_URL=http://localhost:<port>
@@ -197,9 +115,30 @@ The CLI writes these values to the app's `.env`:
     CPK_INTELLIGENCE_API_KEY=cpk-...
     SL_ENABLED=true
 
-### Run the app#
+### Pass the values to your runtimeCopy Anchor Link
+
+The runtime does not read these URLs from the environment. Pass them to the Intelligence client in your TypeScript runtime:
+
+Your CopilotKit runtime
+
+Copy Text
+    
+    
+    import { CopilotKitIntelligence } from "@copilotkit/runtime/v2";
+    
+    const intelligence = new CopilotKitIntelligence({
+      apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,
+      apiUrl: process.env.INTELLIGENCE_API_URL!,
+      wsUrl: process.env.INTELLIGENCE_GATEWAY_WS_URL!,
+    });
+
+If your runtime does not pass `intelligence` yet, follow [Connect your runtime](https://docs.copilotkit.ai/intelligence/quickstart#connect-your-runtime).
+
+### Run the appCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     npm run dev
@@ -211,6 +150,8 @@ Before it changes anything, the CLI saves your previous settings. The CLI refuse
 To go back to your previous settings, run:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local cancel
@@ -220,16 +161,20 @@ Terminal
 For scripts, give every answer as a flag:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local setup --defer-model --no-samples --json
     npx copilotkit@latest local connect --approve-connection --json
 
-## Sign in to the local dashboard#
+## Sign in to the local dashboardCopy Anchor Link
 
 The local dashboard does not use your CopilotKit account. The CLI runs a small sign-in service in the background, and your terminal approves each sign-in.
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local login
@@ -250,13 +195,19 @@ Any process that can read your CLI files can approve a sign-in, including coding
 
 `local credentials` prints the dashboard URL and both sign-in commands. It prints no password.
 
-## Configure Automatic Learning#
+## Configure Automatic LearningCopy Anchor Link
+
+Not offered on current plans
+
+Automatic Learning is not offered on current CopilotKit Intelligence plans, cloud-hosted or self-hosted. The local evaluation license does not include it.
 
 The stack does not include a model. You supply model access for each stack, and every app that shares the stack uses it.
 
 To set it up with prompts, run this from the app folder:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local setup
@@ -266,6 +217,8 @@ Choose OpenAI, Anthropic, or an OpenAI-compatible endpoint. Enter the API key, t
 For scripts, put the settings in a JSON file outside source control:
 
 model.json
+
+Copy Text
     
     
     {
@@ -275,6 +228,8 @@ model.json
     }
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local setup --model-config /path/to/model.json
@@ -282,6 +237,8 @@ Terminal
 To use a model on your own machine, point `baseUrl` at an OpenAI-compatible server. The API key is optional:
 
 model.json
+
+Copy Text
     
     
     {
@@ -294,17 +251,17 @@ The CLI rewrites loopback model URLs, including `localhost`, to `host.k3d.intern
 
 On a healthy, running stack, switching from one model to another restarts only the Automatic Learning service. Adding the first model or removing it with `local setup --defer-model` also restarts app-api, which enables or disables Automatic Learning runs. Running `local setup` again with the same model choice changes nothing. Saving a configuration does not prove the model works. A real Automatic Learning run does.
 
-Until a model is connected, Learning runs are off. Threads, Learning Spaces, and saved results still work. The dashboard shows **No AI model connected** and the command that fixes it.
+Until a model is connected, Automatic Learning runs are off. Threads, Learning Spaces, and saved results still work. The dashboard shows **No AI model connected** and the command that fixes it.
 
-### Add sample conversations#
+### Add sample conversationsCopy Anchor Link
 
 Setup offers 16 sample conversations with recurring mistakes and corrections for Automatic Learning to find. It asks on every interactive `local setup` until the stack has them. They go into a separate Learning Space named **Sample conversations** , so they never mix with your app's threads. You can also add them with `npx copilotkit@latest local samples`.
 
-## Connect Slack or Microsoft Teams#
+## Connect Slack or Microsoft TeamsCopy Anchor Link
 
 [Channels](https://docs.copilotkit.ai/intelligence/channels) setup works the same way on a local stack. Slack and Microsoft Teams must reach your machine through a public HTTPS address, such as a tunnel your network allows. You arrange that address; the CLI does not install or manage tunnels. Without it, the rest of the stack still works.
 
-## Manage the stack#
+## Manage the stackCopy Anchor Link
 
 Run these from the app folder, or add `--stack <id>` elsewhere. `local list` shows every stack and its ID.
 
@@ -329,16 +286,18 @@ Signing out of the CLI does not remove a stack. If setup fails, it keeps the sta
 
 A copy of an app folder can share the original stack when you add `--share-stack` to `local setup`. `local delete` lists every app folder that uses the stack and asks before it deletes anything; **No, keep it** is the default. Scripts confirm with `local delete --stack <id> --confirm-delete <id>`. It never deletes your app's source files.
 
-### Update to a new release#
+### Update to a new releaseCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest local update
 
-`local update` finds the latest release and moves the stack to it, keeping your threads, Learning results, project, and credentials. It shows its progress like setup does. If the stack already runs the latest release, it says so and changes nothing. If a release cannot update the stack's database in place, the CLI says so and leaves your data unchanged.
+`local update` finds the latest release and moves the stack to it, keeping your threads, Automatic Learning results, project, and credentials. It shows its progress like setup does. If the stack already runs the latest release, it says so and changes nothing. If a release cannot update the stack's database in place, the CLI says so and leaves your data unchanged.
 
-## License and renewal#
+## License and renewalCopy Anchor Link
 
 Your evaluation license follows your organization's current plan:
 
@@ -348,12 +307,14 @@ Your evaluation license follows your organization's current plan:
 
 
 
-To renew, run `npx copilotkit@latest local renew`. Renewal needs internet access and a CopilotKit sign-in, and it runs the same plan checks. It keeps your data and does not restart Learning jobs already accepted. If the stack is stopped, `local start` applies the saved renewal.
+To renew, run `npx copilotkit@latest local renew`. Renewal needs internet access and a CopilotKit sign-in, and it runs the same plan checks. It keeps your data and does not restart Automatic Learning jobs already accepted. If the stack is stopped, `local start` applies the saved renewal.
 
-When the license expires, new Learning runs stop. Saved threads and Learning results stay readable, and the dashboard explains how to renew.
+When the license expires, new Automatic Learning runs stop. Saved threads and Automatic Learning results stay readable, and the dashboard explains how to renew.
 
 The license is tied to the organization you chose at sign-in. Renewal cannot move a stack to a different organization.
 
-### On this page
+How is this guide?
 
-OverviewWhat runs on your machineBefore you startSet up a local stackSign in to the local dashboardConfigure Automatic LearningAdd sample conversationsConnect Slack or Microsoft TeamsManage the stackUpdate to a new releaseLicense and renewal
+GoodBad
+
+[Previous PageAWS ECS/Fargate](https://docs.copilotkit.ai/intelligence/self-hosting-ecs)[Next PageCopilot Runtime](https://docs.copilotkit.ai/backend/copilot-runtime)

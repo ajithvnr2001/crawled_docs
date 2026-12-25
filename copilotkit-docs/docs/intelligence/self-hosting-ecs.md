@@ -2,114 +2,22 @@
 url: https://docs.copilotkit.ai/intelligence/self-hosting-ecs/
 title: Self-host Intelligence on AWS ECS/Fargate
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:04:05.173771+00:00
+fetched_at: 2026-12-25T10:09:56.567432+00:00
 ---
 
 # Self-host Intelligence on AWS ECS/Fargate
 
 > Source: https://docs.copilotkit.ai/intelligence/self-hosting-ecs/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
 Hosting
-
-[Cloud-hosted](https://docs.copilotkit.ai/intelligence/managed-intelligence-platform)[Self-hosted](https://docs.copilotkit.ai/intelligence/self-hosting)[AWS ECS/Fargate](https://docs.copilotkit.ai/intelligence/self-hosting-ecs)[Local evaluation](https://docs.copilotkit.ai/intelligence/self-hosting-local)
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-AWS ECS/Fargate
-
-IntelligenceHosting
 
 # Self-host Intelligence on AWS ECS/Fargate
 
 Deploy the versioned CopilotKit Intelligence ECS bundle with CloudFormation, your own AWS services, and OIDC. Configure, deploy, verify, upgrade, and roll back.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Overview#
+## OverviewCopy Anchor Link
 
 Deploy CopilotKit Intelligence in your AWS account with the versioned ECS/Fargate bundle and its `cpki-ecs` command. You start with your own network, databases, secrets, and OIDC provider. You finish with the Intelligence dashboard behind HTTPS, an authenticated session, and a runtime connected to your deployment.
 
@@ -117,7 +25,7 @@ Choose your deployment path
 
 This page covers ECS/Fargate. For a Kubernetes deployment, use the [Helm guide](https://docs.copilotkit.ai/intelligence/self-hosting). To evaluate ECS before preparing production resources, use the reference environment.
 
-## What the bundle deploys#
+## What the bundle deploysCopy Anchor Link
 
 The bundle uses the same released Intelligence service images as the Helm chart. It pins each first-party task image to a digest from `release-manifest.json`.
 
@@ -126,6 +34,7 @@ Stack| Resources
 `<deploymentName>-foundation`| ECS cluster, HTTPS Application Load Balancer, security groups, private Cloud Map discovery, KMS-encrypted CloudWatch log groups, IAM roles, and scheduler dead-letter queue.  
 `<deploymentName>-release`| Task definitions for app API, frontend, realtime gateway, embeddings, migrations, bootstrap, and thread culling.  
 `<deploymentName>-services`| Four running services, ALB routing, CPU autoscaling, and a disabled thread-culler schedule.  
+  
 Service| Container port| Public route  
 ---|---|---  
 `app-api`| 4201| `/api`, `/api/*`, `/auth`, and `/auth/*` on the UI host.  
@@ -133,19 +42,19 @@ Service| Container port| Public route
 `realtime-gateway`| 4401| All paths on the realtime host, including WebSocket routes and `/health`.  
 `embeddings`| 8080| Private Cloud Map endpoint; no public route.  
   
-All four services run in private subnets with public IP assignment disabled. The embeddings service runs even when the deployment has no Memory entitlement; app API requires its provider configuration at startup. The composite image is not an ECS task in this bundle.
+All four services run in private subnets with public IP assignment disabled. The embeddings service runs even when the deployment has no User Memory entitlement; app API requires its provider configuration at startup. The composite image is not an ECS task in this bundle.
 
 The three stacks do not create your VPC, PostgreSQL, Redis, OIDC provider, certificate, KMS keys, secret values, or application DNS records.
 
-## Before you start#
+## Before you startCopy Anchor Link
 
-### Release access and tools#
+### Release access and toolsCopy Anchor Link
 
 Obtain `copilot-intelligence-ecs-<version>.tar.gz` and `release-manifest.json` from the **same release**. The [Intelligence GitHub releases](https://github.com/CopilotKit/Intelligence/releases) require repository access. If you do not have access, [contact your CopilotKit account team](https://copilotkit.ai/talk-to-an-engineer) for the release bundle.
 
 Install AWS CLI v2, Bash, `jq`, `curl`, `tar`, and Python 3 on the deployment machine. Use AWS credentials that can create CloudFormation stacks and their IAM roles, pass the generated task roles, and add ingress rules to the database and Redis security groups. Configuration validation uses read-only AWS APIs; deployment requires write access.
 
-### AWS resources#
+### AWS resourcesCopy Anchor Link
 
 Resource| Required configuration  
 ---|---  
@@ -155,11 +64,22 @@ HTTPS and DNS| An issued ACM certificate covering both `uiHostName` and `realtim
 Identity| An HTTPS OIDC issuer and client. Register `https://<uiHostName>/auth/callback/<authProviderId>` as the callback. The default provider ID is `enterprise-sso`.  
 Encryption| Two distinct, enabled, customer-managed symmetric KMS keys in the deployment account and region: `kmsKeyArn` for logs and `secretKmsKeyArn` for secrets. Supply full key ARNs, not aliases.  
   
-The log key policy must allow the regional CloudWatch Logs service (`logs.<region>.amazonaws.com`) to use `kms:Encrypt`, `kms:Decrypt`, `kms:ReEncrypt*`, `kms:GenerateDataKey*`, and `kms:Describe*`, scoped to the encryption context for `/ecs/<deploymentName>/*`. The secret key policy must allow account IAM permissions so the task execution roles' `kms:Decrypt` grants take effect. The reference environment's `substrate.yaml` contains both policies.
+The log key policy must allow the regional CloudWatch Logs service (`logs.<region>.amazonaws.com`) to use these actions: `kms:Encrypt`, `kms:Decrypt`, `kms:ReEncrypt*`, `kms:GenerateDataKey*`, and `kms:Describe*`. Scope the grant to the encryption context for `/ecs/<deploymentName>/*`. The secret key policy must allow account IAM permissions so the task execution roles' `kms:Decrypt` grants take effect. The reference environment's `substrate.yaml` contains both policies.
 
-The configurator calls `sts:GetCallerIdentity`, EC2 describe APIs for the supplied VPC, subnets, routes, and security groups, `acm:DescribeCertificate`, `kms:DescribeKey`, and `secretsmanager:DescribeSecret`. If you configure object storage, it also needs `s3:GetBucketLocation`. It checks the OIDC discovery document over HTTPS. It does not read secret values or test database credentials.
+The configurator calls these read-only APIs:
 
-### Secrets#
+  * `sts:GetCallerIdentity`
+  * EC2 describe APIs for the supplied VPC, subnets, routes, and security groups
+  * `acm:DescribeCertificate`
+  * `kms:DescribeKey`
+  * `secretsmanager:DescribeSecret`
+  * `s3:GetBucketLocation`, only if you configure object storage
+
+
+
+The configurator also checks the OIDC discovery document over HTTPS. It does not read secret values or test database credentials.
+
+### SecretsCopy Anchor Link
 
 Create a separate Secrets Manager secret for each required field below. Encrypt every secret with the exact `secretKmsKeyArn` you will supply to the configurator. Configuration files contain ARNs; the tasks receive the secret values when they start.
 
@@ -184,13 +104,15 @@ Optional field| When to supply it
 `timescaleUrlSecretArn`| Restricted runtime TimescaleDB URL for analytics.  
 `timescaleMigratorUrlSecretArn`| Schema-owner TimescaleDB URL for analytics migrations.  
   
-Analytics defaults to disabled. To enable it, set `analyticsEnabled` to `true` and supply **both** Timescale secret ARNs. The migration task receives the owner URL and the runtime URL; app API and realtime receive only the runtime URL. Both runtime services and the migration task must reach TimescaleDB.
+Product Analytics defaults to disabled. To enable it, set `analyticsEnabled` to `true` and supply **both** Timescale secret ARNs. The migration task receives the owner URL and the runtime URL; app API and realtime receive only the runtime URL. Both runtime services and the migration task must reach TimescaleDB.
 
-### First-install organization access#
+### First-install organization accessCopy Anchor Link
 
 An OIDC login does not grant organization access. Prepare a bootstrap file using the bundle's `config/bootstrap.example.json`. The following example creates one organization and grants membership to users whose OIDC `groups` claim contains the exact, case-sensitive value `intelligence-users`:
 
 bootstrap.json
+
+Copy Text
     
     
     {
@@ -216,21 +138,25 @@ Replace the organization and claim values with yours. Your IdP must emit the mat
 Base64-encode your file and store the resulting text as a Secrets Manager secret under the same secret KMS key:
 
 Terminal
+
+Copy Text
     
     
     base64 < bootstrap.json | tr -d '\n' > bootstrap.b64
 
 Supply that secret's ARN as `bootstrapConfigSecretArn`. Deployment runs bootstrap after migrations. If no organization or access mapping exists, the UI reports that the deployment has not been bootstrapped. If the signed-in user matches no mapping, it reports that the user is not assigned to an organization.
 
-## Deploy and verify#
+## Deploy and verifyCopy Anchor Link
 
 Run the following commands in Bash. Keep the same shell open so the paths set in the first step remain available.
 
-### Unpack one release#
+### Unpack one releaseCopy Anchor Link
 
 Put the two release assets in an empty working directory. Set `CPKI_VERSION` to the version you obtained; `0.12.9` is an example published release.
 
 Terminal
+
+Copy Text
     
     
     export CPKI_VERSION=0.12.9
@@ -246,11 +172,13 @@ Terminal
 
 `cmp` must report no difference between the bundled manifest and the downloaded manifest. Offline validation checks required bundle files and the manifest contract. It does not contact AWS or validate your account resources.
 
-### Generate your configuration#
+### Generate your configurationCopy Anchor Link
 
 Run the guided configurator with the IDs, ARNs, host names, and issuer prepared above:
 
 Terminal
+
+Copy Text
     
     
     ./bin/cpki-ecs configure --interactive --output "$CPKI_CONFIG"
@@ -262,6 +190,8 @@ If you use a named AWS profile, select it for the entire shell with `AWS_PROFILE
 For a prepared JSON file, copy the supplied example outside the bundle, replace its placeholders, and validate it:
 
 Alternative: prepared JSON
+
+Copy Text
     
     
     cp ./config/example.parameters.json "$CPKI_DEPLOY_DIR/draft.parameters.json"
@@ -284,9 +214,11 @@ Thread culling| Keep `threadCullerState` set to `DISABLED`. This task deletes da
   
 With the example's API and realtime maximum counts of 10 and pool sizes of 10, the rollout budget is `20 × 10 + 20 × 10 = 400` connections. Set `databaseMaxConnections` to your server's limit; adjust counts and pools if 400 exceeds 70% of that limit.
 
-### Deploy the stacks and migrations#
+### Deploy the stacks and migrationsCopy Anchor Link
 
 Terminal
+
+Copy Text
     
     
     ./bin/cpki-ecs deploy \
@@ -297,11 +229,13 @@ The command applies foundation and release, runs product migrations, runs analyt
 
 A failed migration or bootstrap stops the deployment before the service update. Read the task diagnostics and the component's CloudWatch logs before trying again.
 
-### Set DNS and check health#
+### Set DNS and check healthCopy Anchor Link
 
 Read the foundation outputs:
 
 Terminal
+
+Copy Text
     
     
     export AWS_REGION="$(jq -r '.region' "$CPKI_CONFIG")"
@@ -319,6 +253,8 @@ Create DNS records for both hosts using `LoadBalancerDnsName` and, for Route53 a
 Once both names resolve to the ALB, verify the release and health routes:
 
 Terminal
+
+Copy Text
     
     
     ./bin/cpki-ecs verify \
@@ -331,13 +267,15 @@ Terminal
 
 `verify` checks stack state, stable service counts, completed rollouts, and the requested task definitions and image digests. It does not perform an OIDC login or prove that a browser can open a WebSocket.
 
-### Sign in and connect your runtime#
+### Sign in and connect your runtimeCopy Anchor Link
 
 Open the UI host in a browser and sign in through your OIDC provider with a user who matches your bootstrap access mapping. Select the organization, select or create a project, and create a project API key in that deployment.
 
 Follow [Connect your runtime](https://docs.copilotkit.ai/intelligence/quickstart#self-hosted-deployments), using both of your deployment's base URLs:
 
 Intelligence client in your server-side runtime
+
+Copy Text
     
     
     import { CopilotKitIntelligence } from "@copilotkit/runtime/v2";
@@ -356,7 +294,7 @@ The `0.12.9` release template sets realtime `CHECK_ORIGIN` to `https://<uiHostNa
 
 Send a message from your app. Confirm the realtime connection upgrades to a WebSocket, the response streams, and the thread appears in your self-hosted project. Reload the app and reopen that thread to check persistence. These checks exercise the user path beyond the three HTTP health probes.
 
-## Evaluate with the reference environment#
+## Evaluate with the reference environmentCopy Anchor Link
 
 The Intelligence source repository provides an AWS evaluation environment under `deploy/ecs/examples/reference-environment/`. The bundle root's `README.md` contains the full **Quickstart: reference environment** commands, including output-to-parameter wiring.
 
@@ -367,6 +305,8 @@ The published `0.12.9` ECS archive does not contain `examples/reference-environm
 After the unpack step above, you can retrieve the source with the GitHub CLI authenticated to an account that has Intelligence repository access:
 
 Terminal
+
+Copy Text
     
     
     gh release download "v${CPKI_VERSION}" \
@@ -395,19 +335,21 @@ Use your own domain and evaluation-only credentials
 
 Supply your own Route53 hosted zone and host names. Override the substrate's `WildcardDomain` parameter: its default is a CopilotKit domain. The certificate must cover the UI, realtime, and Keycloak hosts. The imported realm includes `demo` / `Passw0rd!`; use the reference environment for evaluation only. Production uses your own identity provider and managed resources.
 
-The reference environment does not add a TimescaleDB instance. Leave analytics disabled unless you supply one and both analytics secret ARNs.
+The reference environment does not add a TimescaleDB instance. Leave Product Analytics disabled unless you supply one and both analytics secret ARNs.
 
 The reference realm also does not define organization claim mappings. Its demo login can verify OIDC, but project access still needs a supported claim from the IdP and the bootstrap mapping above.
 
-## Operate the deployment#
+## Operate the deploymentCopy Anchor Link
 
-### Upgrade or roll back#
+### Upgrade or roll backCopy Anchor Link
 
 Keep the previous bundle, manifest, and configuration. Back up the database under your recovery policy and check migration compatibility before upgrading. Obtain the new bundle and matching manifest, unpack them in a new directory, and run its `deploy` command with your configuration. Repeat the health, sign-in, and runtime checks above.
 
 To roll application tasks back, run from the retained prior bundle with its manifest:
 
 Terminal
+
+Copy Text
     
     
     ./bin/cpki-ecs rollback \
@@ -416,11 +358,13 @@ Terminal
 
 Rollback registers the prior task definitions, updates services, and verifies their release. **It does not reverse database migrations.** The ECS deployment circuit breaker also rolls back failed service deployments; it does not reverse migrations or foundation changes.
 
-### Rotate secrets or change capacity#
+### Rotate secrets or change capacityCopy Anchor Link
 
 After changing a secret value, start a new deployment for every service that consumes it. For example, after rotating an app API secret:
 
 Terminal
+
+Copy Text
     
     
     aws ecs update-service \
@@ -431,7 +375,7 @@ Terminal
 
 Running tasks do not receive new environment-secret values until they restart. To change service counts, validate an updated configuration and run `deploy` with the same manifest. API, frontend, and realtime use CPU target tracking through `targetCpuUtilization`.
 
-### Inspect a failed rollout#
+### Inspect a failed rolloutCopy Anchor Link
 
 Use ECS service events, stopped-task reasons, and `/ecs/<deploymentName>/...` CloudWatch log groups. Container Insights defaults to enabled. Set `otlpEndpoint` to the base URL of your OTLP collector to receive traces. The bundle does not install an observability backend. See [Monitor with OpenTelemetry](https://docs.copilotkit.ai/intelligence/self-hosting-observability).
 
@@ -441,13 +385,15 @@ Configuration is rejected| The named resource, account/region, NAT route, certif
 Migration or bootstrap fails| The stopped task and its component log group. Services do not update until each required task exits zero.  
 ALB health fails| `/api/health`, `/healthz`, or `/health` on the correct host; task access to PostgreSQL and Redis.  
 OIDC redirect is rejected| The exact `https://<uiHostName>/auth/callback/<authProviderId>` registered at your IdP.  
-Realtime discovery fails| Cloud Map records and runtime security-group rules for EPMD 4369 and BEAM distribution 9000–9010.  
+Realtime discovery fails| Cloud Map records and runtime security-group rules for EPMD 4369 and BEAM distribution 9000 to 9010.  
   
-### Remove the deployment#
+### Remove the deploymentCopy Anchor Link
 
 Remove application DNS records first. From the bundle directory, delete the three Intelligence stacks:
 
 Terminal — removes the deployment
+
+Copy Text
     
     
     ./bin/cpki-ecs teardown \
@@ -458,10 +404,12 @@ The confirmation must exactly match `deploymentName`. This disables ALB deletion
 
 For the reference environment, follow the bundle README's full teardown order: application DNS, bundle stacks, Keycloak, secrets, then substrate. `cpki-ecs teardown` alone does not remove those additional stacks.
 
-## Implementation references#
+## Implementation referencesCopy Anchor Link
 
 The release bundle's `README.md`, `config/example.parameters.json`, and `bin/cpki-ecs configure --help` travel with the version you deploy. For source review, the [CLI and configuration validators](https://github.com/CopilotKit/Intelligence/tree/main/deploy/ecs/bin) and [CloudFormation templates](https://github.com/CopilotKit/Intelligence/tree/main/deploy/ecs/cloudformation) require Intelligence repository access.
 
-### On this page
+How is this guide?
 
-OverviewWhat the bundle deploysBefore you startRelease access and toolsAWS resourcesSecretsFirst-install organization accessDeploy and verifyEvaluate with the reference environmentOperate the deploymentUpgrade or roll backRotate secrets or change capacityInspect a failed rolloutRemove the deploymentImplementation references
+GoodBad
+
+[Previous PageSelf-hosted](https://docs.copilotkit.ai/intelligence/self-hosting)[Next PageLocal evaluation](https://docs.copilotkit.ai/intelligence/self-hosting-local)
