@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-24",
-  "at": "2026-12-24T16:53:45.682650+00:00",
+  "date": "2026-12-25",
+  "at": "2026-12-25T16:54:04.687736+00:00",
   "new": 0,
-  "stale_total": 160,
-  "refreshed_stale": 160,
+  "stale_total": 0,
+  "refreshed_stale": 0,
   "manifest_urls": 1160,
   "no_lastmod_pool": 275,
   "rotated": 275,
   "linked_new": 0,
   "aliases_recorded": 3,
-  "targets": 435,
+  "targets": 275,
   "total_index": 1342
 }
