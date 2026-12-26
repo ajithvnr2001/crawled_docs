@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/discover-models/
 title: Modelle des Comfy Router entdecken - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:06.301210+00:00
+fetched_at: 2026-12-26T14:00:37.645067+00:00
 ---
 
 # Modelle des Comfy Router entdecken - ComfyUI
@@ -68,7 +68,7 @@ Eine Antwort mit `401` und `unauthorized` im Header `X-Comfy-Error-Type` bedeute
   * **`id`** : Die Modell-ID, bei der `provider` und `model` durch `/` verbunden sind. Verwenden Sie sie im Pfad von `POST /v2/models/{provider}/{model}`.
   * **`provider`** und **`model`** : Die beiden Pfadsegmente der ID, sodass Sie den Pfad aufbauen können, ohne `id` aufzuteilen.
   * **`billing`** : Abrechnungsangaben, die Sie prüfen können, bevor Sie das Modell aufrufen, kein Preis. Das Feld `charges_on_policy_rejection` ist `yes`, `no` oder `unknown`. Es gibt an, ob Router einen Aufruf berechnet, den das Modell aus Gründen der Inhaltsrichtlinie ablehnt. 
-    * [Prüfen, ob eine Richtlinienablehnung berechnet wird](https://docs.comfy.org/de/development/comfy-router/billing#pr%C3%BCfen-ob-eine-ablehnung-aus-richtlinengr%C3%BCnden-abgerechnet-wird) erklärt jeden Wert.
+    * [Prüfen, ob eine Richtlinienablehnung berechnet wird](https://docs.comfy.org/de/development/comfy-router/billing#pr%C3%BCfen-ob-eine-ablehnung-aus-richtliniengr%C3%BCnden-abgerechnet-wird) erklärt jeden Wert.
     * Preise pro Modell finden Sie unter [router.comfy.org/pricing](https://router.comfy.org/pricing/).
   * **`schema_etag`** : Der aktuelle `ETag` des Schema-Dokuments des Modells. Vergleichen Sie ihn mit dem Wert, den Sie zuletzt gesehen haben, um zu erkennen, welche Modellschemas sich geändert haben, ohne jedes Schema abzurufen. Wenn es fehlt, rufen Sie das Schema des Modells ab, um dessen aktuelles Tag zu erhalten.
   * **`realtime`** : Nur bei einem Echtzeitmodell vorhanden. `POST /v2/models/{provider}/{model}` führt kein Echtzeitmodell aus und antwortet mit `model_not_found`. Öffnen Sie stattdessen eine Sitzung unter der `connect_url` im Feld `realtime`.
@@ -281,7 +281,7 @@ Nachdem Sie eine Modell-ID gefunden haben, lesen Sie deren Schema und durchsuche
 
 
 
-Zuletzt geändert am 19. Dezember 2026
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

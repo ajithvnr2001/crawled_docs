@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/build-duplicate-and-remove/
 title: \u0414\u0443\u0431\u043b\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0438\u043b\u0438 \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0441\u0431\u043e\u0440\u043a\u0443 \u0432 Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:09.356770+00:00
+fetched_at: 2026-12-26T14:00:36.505153+00:00
 ---
 
 # Дублировать или удалить сборку в Comfy Desktop - ComfyUI
@@ -44,7 +44,7 @@ fetched_at: 2026-12-03T08:49:09.356770+00:00
   2. В окне **Duplicate build** введите имя копии.
   3. Нажмите **Duplicate**.
 
-Comfy Desktop создаёт копию рядом с оригиналом. Когда копия готова, Comfy Desktop открывает страницу сборки копии. Чтобы скопировать сборку и изменить её за один шаг, используйте **Copy & update** в разделе [Обновить ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfyui) или **Copy & change PyTorch** в разделе [Изменить PyTorch](https://docs.comfy.org/ru/installation/desktop/usage/build-management#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-pytorch).
+Comfy Desktop создаёт копию рядом с оригиналом. Когда копия готова, Comfy Desktop открывает страницу сборки копии. Чтобы скопировать сборку и изменить её за один шаг, используйте **Duplicate & update** в разделе [Обновить ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) или **Duplicate & change PyTorch** в разделе [Изменить PyTorch](https://docs.comfy.org/ru/installation/desktop/usage/build-management#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-pytorch).
 
 ## Удалить сборку
 
@@ -66,7 +66,9 @@ Comfy Desktop создаёт копию рядом с оригиналом. Ко
   1. В меню быстрых действий выберите **Cancel**.
   2. Нажмите **Stop uninstalling**.
 
-Сборка остаётся в списке ваших сборок. Восстановить файлы, которые Comfy Desktop уже удалил, нельзя, поэтому удалите сборку снова, чтобы завершить процесс. Если удаление завершается ошибкой, см. раздел [Fix a build that fails](https://docs.comfy.org/ru/installation/desktop/usage/build-troubleshooting#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D1%83-%D0%BF%D1%80%D0%B8-%D1%81%D0%B1%D0%BE%D0%B5).
+Сборка остаётся в списке ваших сборок. Восстановить файлы, которые Comfy Desktop уже удалил, нельзя, поэтому удалите сборку снова, чтобы завершить процесс. Если удаление завершается ошибкой, см. раздел [Fix a build that fails](https://docs.comfy.org/ru/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
+
+Последнее изменение 25 декабря 2026 г.
 
 Была ли эта страница полезной?
 

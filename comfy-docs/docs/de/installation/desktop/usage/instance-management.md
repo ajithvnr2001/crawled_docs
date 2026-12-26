@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/instance-management/
 title: Builds in Comfy Desktop: ComfyUI-Build installieren, ausf\u00fchren und starten - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:07.831701+00:00
+fetched_at: 2026-12-26T14:00:37.486434+00:00
 ---
 
 # Builds in Comfy Desktop: ComfyUI-Build installieren, ausführen und starten - ComfyUI
@@ -101,10 +101,10 @@ Klicken Sie mit der rechten Maustaste auf einen Build in der **Seitenleiste** od
   5. **Rename** , das die Seite des Builds mit dem Build-Namen zum Bearbeiten öffnet.
   6. **Duplicate**.
   7. **Show in Finder** , **Show in Explorer** oder **Show in folder**.
-  8. **Export snapshot**. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#snapshots-speichern-und-wiederherstellen).
-  9. **Restore snapshot**. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#snapshots-speichern-und-wiederherstellen).
-  10. **Forget** , das den Build aus Comfy Desktop entfernt und seinen Ordner behält. Siehe [Einen Build entfernen](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#build-entfernen).
-  11. **Uninstall**. Siehe [Einen Build entfernen](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#build-entfernen).
+  8. **Export snapshot**. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
+  9. **Restore snapshot**. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
+  10. **Forget** , das den Build aus Comfy Desktop entfernt und seinen Ordner behält. Siehe [Einen Build entfernen](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#remove-a-build).
+  11. **Uninstall**. Siehe [Einen Build entfernen](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#remove-a-build).
 
 Wenn Sie in einem Workspace angemeldet sind, erscheint außerdem **Deploy to Cloud** , nach **Restore snapshot**. Siehe [Team-Builds](https://docs.comfy.org/de/installation/desktop/usage/workspaces-and-builds). **Auto start** , **Restart** und **View logs** gibt es nur in diesem Menü. Alles andere finden Sie auch auf der Seite des Builds, **Deploy to Cloud** eingeschlossen. Wenn ein Eintrag ausgegraut ist, halten Sie den Zeiger darüber, um den Grund zu lesen, etwa **Stop the running build first.**
 
@@ -188,7 +188,7 @@ Klicken Sie im Dialog auf **View logs** , um die Ausgabe der Installation anzuze
 
 Die Installation wird beendet, und Comfy Desktop löscht die heruntergeladenen Dateien.
 
-Wenn die Installation abgeschlossen ist, verschwindet der Spinner in der **Seitenleiste** , und der Build zeigt sein Laptop-Symbol. Zu **Auto start** siehe Einen Build starten, wenn Comfy Desktop geöffnet wird. Wenn die Installation fehlschlägt, siehe [Einen fehlerhaften Build beheben](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fehlgeschlagenen-build-beheben).
+Wenn die Installation abgeschlossen ist, verschwindet der Spinner in der **Seitenleiste** , und der Build zeigt sein Laptop-Symbol. Zu **Auto start** siehe Einen Build starten, wenn Comfy Desktop geöffnet wird. Wenn die Installation fehlschlägt, siehe [Einen fehlerhaften Build beheben](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
 
 ## Ein vorhandenes ComfyUI hinzufügen
 
@@ -210,7 +210,7 @@ So fügen Sie den Build hinzu:
   5. Prüfen Sie bei einem **Git clone** die Angaben **Version** , **Repository** und **Branch**. **Virtual environment** zeigt den Ordner `.venv`, `venv`, `.env` oder `env`, den Comfy Desktop gefunden hat. Klicken Sie daneben auf **Browse** , um einen anderen Ordner auszuwählen.
   6. Klicken Sie auf **Add build**.
 
-Der Build erscheint in der **Seitenleiste** und auf der Seite **Builds**. Trägt ein anderer Build bereits den von Ihnen eingegebenen Namen, steht unter **Name** : **A build named ”…” already exists. Please choose a different name.** Um einen Build aus einer Snapshot-Datei zu erstellen, wählen Sie **Load snapshot** unter **More build options**. Siehe [Einen Build aus einer Snapshot-Datei erstellen](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#build-aus-einer-snapshot-datei-erstellen).
+Der Build erscheint in der **Seitenleiste** und auf der Seite **Builds**. Trägt ein anderer Build bereits den von Ihnen eingegebenen Namen, steht unter **Name** : **A build named ”…” already exists. Please choose a different name.** Um einen Build aus einer Snapshot-Datei zu erstellen, wählen Sie **Load snapshot** unter **More build options**. Siehe [Einen Build aus einer Snapshot-Datei erstellen](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#create-a-build-from-a-snapshot-file).
 
 ## Mit einem ComfyUI-Server verbinden
 
@@ -231,7 +231,7 @@ So verbinden Sie:
   5. Geben Sie unter **ComfyUI URL** die Adresse des Servers ein. Das Feld zeigt `http://localhost:8188` als Beispiel.
   6. Klicken Sie auf **Connect**.
 
-Der Build erscheint in der **Seitenleiste** und auf der Seite **Builds** ; außerdem kommt im Filter **Where it runs** **Remote** hinzu. Wenn die Adresse keine URL ist, erscheint im Dialog die Meldung **Enter a valid URL (e.g.`http://localhost:8188`).** Um die Adresse später zu ändern, siehe [Die URL eines Remote-Builds ändern](https://docs.comfy.org/de/installation/desktop/usage/build-management#die-url-eines-remote-builds-%C3%A4ndern).
+Der Build erscheint in der **Seitenleiste** und auf der Seite **Builds** ; außerdem kommt im Filter **Where it runs** **Remote** hinzu. Wenn die Adresse keine URL ist, erscheint im Dialog die Meldung **Enter a valid URL (e.g.`http://localhost:8188`).** Um die Adresse später zu ändern, siehe [Die URL eines Remote-Builds ändern](https://docs.comfy.org/de/installation/desktop/usage/build-management#change-a-remote-builds-url).
 
 ## Einen Build starten, stoppen und neu starten
 
@@ -306,7 +306,7 @@ Kopieren Sie einen Build, vergessen Sie ihn, oder deinstallieren Sie ihn samt se
 
 Gehen Sie eine Installation durch, die nicht abgeschlossen wurde, einen Absturz, ein Ordnerproblem oder einen Portkonflikt.
 
-Zuletzt geändert am 21. Dezember 2026
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

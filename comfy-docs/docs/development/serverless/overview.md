@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/serverless/overview/
 title: Manage Comfy Cloud Deployments and Build Versions - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:06:50.351020+00:00
+fetched_at: 2026-12-26T14:00:37.305789+00:00
 ---
 
 # Manage Comfy Cloud Deployments and Build Versions - ComfyUI
@@ -794,6 +794,8 @@ Prepare a Workflow JSON for an API request, or troubleshoot its inputs and outpu
 ## Get started with comfy-cli
 
 Install comfy-cli and sign in to Comfy Cloud with `comfy cloud login`.
+
+Last modified on December 19, 2026
 
 Was this page helpful?
 

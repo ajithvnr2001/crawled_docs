@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/delete-a-publisher/
 title: Delete a publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:00:26.201979+00:00
+fetched_at: 2026-12-26T14:00:39.694449+00:00
 ---
 
 # Delete a publisher - ComfyUI

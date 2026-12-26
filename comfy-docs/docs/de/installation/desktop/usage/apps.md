@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/apps/
 title: Comfy Desktop Apps: fertige Tools ausf\u00fchren - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:34.100889+00:00
+fetched_at: 2026-12-26T14:00:37.585197+00:00
 ---
 
 # Comfy Desktop Apps: fertige Tools ausführen - ComfyUI
@@ -189,7 +189,7 @@ Die App zeigt eine dieser Meldungen an:
   * **Fügen Sie einen lokalen Build in Comfy Desktop hinzu, um Apps auf diesem Computer auszuführen.** [Installieren Sie einen Build](https://docs.comfy.org/de/installation/desktop/usage/instance-management#install-a-new-build), oder führen Sie die App in Comfy Cloud aus.
   * **Diese App benötigt ComfyUI oder neuer. Aktualisieren Sie einen lokalen Build in Comfy Desktop.** [ComfyUI aktualisieren](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) in einem Build.
   * **wird noch installiert. Versuchen Sie es erneut, sobald der Vorgang abgeschlossen ist.** Warten Sie die Installation auf **Home** ab, und führen Sie die App dann erneut aus.
-  * **Comfy Desktop konnte nicht starten.** Siehe [Einen Build reparieren, der fehlschlägt](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fehlgeschlagenen-build-beheben).
+  * **Comfy Desktop konnte nicht starten.** Siehe [Einen Build reparieren, der fehlschlägt](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
 
 
 
@@ -197,7 +197,7 @@ Die Suche findet nichts
 
 Auf der Seite steht **Keine Treffer**. Versuchen Sie ein anderes Wort, oder klicken Sie auf **Suche leeren**. Um eine App anzufragen, die es noch nicht gibt, klicken Sie auf **App anfragen**.
 
-Zuletzt geändert am 21. Dezember 2026
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

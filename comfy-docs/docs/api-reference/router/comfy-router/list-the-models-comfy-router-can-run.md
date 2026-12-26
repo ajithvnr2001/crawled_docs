@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/list-the-models-comfy-router-can-run/
 title: List the models Comfy Router can run. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:03.029875+00:00
+fetched_at: 2026-12-26T14:00:35.670615+00:00
 ---
 
 # List the models Comfy Router can run. - ComfyUI

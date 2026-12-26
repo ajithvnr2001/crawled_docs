@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/agent-tools/in-app-agent-skills/
 title: \u041d\u0430\u0432\u044b\u043a\u0438 Comfy Agent - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:06.505504+00:00
+fetched_at: 2026-12-26T14:00:35.946623+00:00
 ---
 
 # Навыки Comfy Agent - ComfyUI
@@ -50,7 +50,14 @@ Comfy Agent
 
 ## Управлять навыками из панели агента
 
-В меню **+** в поле сообщения есть подменю **Skills** : ваши навыки и публичные перечислены отдельно. ![Меню + в Comfy Agent с открытым подменю Skills: 1 Ваши навыки, 2 Навыки Comfy](https://mintcdn.com/dripart/_3LLIxHQ69Pid9Qi/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=_3LLIxHQ69Pid9Qi&q=85&s=3817f5e2c932a51edb2f25ebe7c136b4)
+Кнопка **Skills** на панели инструментов поля сообщения открывает список навыков напрямую: ![Меню Skills в Comfy Agent, открытое кнопкой Skills на панели инструментов поля сообщения: 1 Кнопка Skills, 2 Ваши навыки, 3 Навыки Comfy, 4 Manage skills](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_button_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=1bb66c3f4269a775578f70962ff135c9)
+
+  1. **Skills** : кнопка на панели инструментов поля сообщения. В её меню ваши навыки и публичные.
+  2. **Ваши навыки** : то, что вы сохранили сами. При первой установке здесь указано **No skills yet**.
+  3. **Навыки Comfy** : публичные навыки, например **character-design** и **comfy-director**.
+  4. **Manage skills** : открывает экран Skills, где можно добавлять, редактировать и удалять навыки.
+
+В меню **+** в поле сообщения есть подменю **Skills** , которое показывает те же навыки: ![Меню + в Comfy Agent с открытым подменю Skills: 1 Ваши навыки, 2 Навыки Comfy](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=2ae4ac6726b2f55c1e3a56a397c536d7)
 
   1. **Ваши навыки** : то, что вы сохранили сами. При первой установке здесь указано **No skills yet**.
   2. **Навыки Comfy** : публичные навыки, например **character-design** и **comfy-director**.
@@ -75,7 +82,7 @@ Comfy Agent
 
 > Используйте мой навык предметной съёмки, чтобы создать рабочий процесс студийной съёмки красного кроссовка.
 
-Агент также может автоматически выбрать навык, если ваш запрос соответствует его описанию. Чтобы выбрать навык из вашего списка, введите `/` в поле сообщения и выберите его в разделе **Skills** меню. ![Меню / в Comfy Agent: 1 Навыки Comfy, 2 character-design](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=c88c42b9c53f0b46e0f6f301fe759b10)
+Агент также может автоматически выбрать навык, если ваш запрос соответствует его описанию. Чтобы выбрать навык самостоятельно, введите `/` в поле сообщения и выберите его в разделе **Ваши навыки** или **Навыки Comfy** меню. ![Меню / в Comfy Agent: 1 Навыки Comfy, 2 character-design](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=9d3975fd30de792e9908cad3f15d6bea)
 
   1. **Навыки Comfy** : публичные навыки, которые можно прикрепить через `/`.
   2. **character-design** : выберите пункт, чтобы прикрепить этот навык к сообщению.
@@ -105,6 +112,8 @@ Comfy Agent
 ## Встроенные рекомендации и навыки для агентов программирования
 
 Comfy Agent включает рекомендации по созданию рабочих процессов и выбору моделей. Личные и публичные навыки добавляют инструкции для повторяющихся задач поверх этих рекомендаций. [Навыки для агентов программирования](https://docs.comfy.org/ru/agent-tools/skills) устанавливаются отдельно в таких инструментах, как Claude Code. Установка такого навыка там не добавляет его в Comfy Agent. Не указывайте API-ключи, пароли и токены доступа в инструкциях навыков. Сведения об обработке данных см. в разделе [Данные и конфиденциальность](https://docs.comfy.org/ru/agent-tools/in-app-agent-data-privacy#%D0%BD%D0%B0%D0%B2%D1%8B%D0%BA%D0%B8-%D0%B8-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8).
+
+Последнее изменение 25 декабря 2026 г.
 
 Была ли эта страница полезной?
 

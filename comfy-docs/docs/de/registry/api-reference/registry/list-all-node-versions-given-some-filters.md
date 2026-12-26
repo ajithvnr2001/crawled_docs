@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/list-all-node-versions-given-some-filters/
 title: List all node versions given some filters. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:00:29.044514+00:00
+fetched_at: 2026-12-26T14:00:41.415579+00:00
 ---
 
 # List all node versions given some filters. - ComfyUI

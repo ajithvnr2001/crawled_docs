@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/models/kling/kling-4-5-preview/code/
 title: Kling 4.5 Preview mit Comfy Router verwenden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:29.941197+00:00
+fetched_at: 2026-12-26T14:00:35.389655+00:00
 ---
 
 # Kling 4.5 Preview mit Comfy Router verwenden - ComfyUI
@@ -34,11 +34,11 @@ Rufen Sie kling/kling-4.5-preview über Comfy Router auf: Endpunkt, Anfrageform 
 
 Seite kopierenSeite kopieren
 
-API-Referenz für `kling/kling-4.5-preview`, bereitgestellt von Kling über Comfy Router. **Eingabe:** Text, Bild · **Ausgabe:** Video
+API-Referenz für `kling/kling-4.5-preview`, bereitgestellt über Comfy Router von Kling. **Eingabe:** Text, Bild · **Ausgabe:** Video
 
 ## Schnellstart
 
-Erstellen Sie einen Schlüssel in [Ihrem Comfy Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über rohes HTTP. **Modell-ID:** `kling/kling-4.5-preview` **Endpunkt:** `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview`
+Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP. **Modell-ID:** `kling/kling-4.5-preview` **Endpunkt:** `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview`
 
   * Auf das Ergebnis warten
 
@@ -97,7 +97,7 @@ cURL
       -d "{\"prompt\": \"A lighthouse keeper climbs the stairs at dusk and lights the lamp.\", \"settings\": {\"duration\":5,\"resolution\":\"480p\"}}"
     
 
-Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests`. Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird abgerufen, sobald es bereit ist, aus diesem Prozess oder einem anderen. [Zustellung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
+Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests`. Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird, sobald es bereit ist, von diesem oder einem anderen Prozess abgeholt. [Lieferung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
 
 Python
 
@@ -110,7 +110,7 @@ cURL
     from comfy_sdk import AsyncComfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
+    # Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     async def main():
         async with AsyncComfy() as client:
             handle = await client.models.submit(
@@ -125,12 +125,12 @@ cURL
             )
             print("request_id:", handle.request_id)  # zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-            # Abfragen, bis die Anfrage abgeschlossen ist, und dabei die vom Server genannte Retry-After-Zeit abwarten.
+            # Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
-            # Die eigene Nutzlast des Anbieters, derselbe Wert, den models.run() zurückgibt.
-            # Eine Anfrage, die fehlgeschlagen ist oder abgebrochen wurde, löst hier den typisierten Router-Fehler aus.
+            # Die eigene Payload des Anbieters, derselbe Wert, den models.run() zurückgibt.
+            # Eine fehlgeschlagene oder abgebrochene Anfrage löst hier den typisierten Router-Fehler aus.
             result = await handle.get()
     
         print(result)
@@ -142,7 +142,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
+    // Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     const handle = await comfy.models.submit("kling/kling-4.5-preview", {
       prompt: "A lighthouse keeper climbs the stairs at dusk and lights the lamp.",
       settings: {
@@ -152,31 +152,31 @@ cURL
     });
     console.log("requestId:", handle.requestId); // zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-    // Abfragen, bis die Anfrage abgeschlossen ist, und dabei die vom Server genannte Retry-After-Zeit abwarten.
+    // Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
     
-    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine Anfrage, die fehlgeschlagen ist oder abgebrochen wurde, wird hier abgelehnt.
+    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine fehlgeschlagene oder abgebrochene Anfrage wird hier zurückgewiesen.
     const result = await handle.get();
     
     console.log(result.data);
     
     
     
-    # 1. Absenden. Router antwortet mit 201, request_id, status_url, response_url und cancel_url.
+    # 1. Absenden. Der Router antwortet mit 201 sowie request_id, status_url, response_url und cancel_url.
     curl https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests \
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
       -d "{\"prompt\": \"A lighthouse keeper climbs the stairs at dusk and lights the lamp.\", \"settings\": {\"duration\":5,\"resolution\":\"480p\"}}"
     
-    # 2. Abfragen, bis der Status COMPLETED ist, und dabei die von jeder Antwort genannten Retry-After-Sekunden abwarten.
+    # 2. Abfragen, bis der Status COMPLETED lautet; dabei jeweils die in der Antwort angegebenen Retry-After-Sekunden abwarten.
     REQUEST_ID="<request_id from the 201 body>"
     curl -i https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange es noch läuft.
+    # 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange die Ausführung noch läuft.
     curl https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -189,13 +189,19 @@ contents
 
 object[]
 
-Der Prompt und die Frame-Bilder für Bild zu Video. Der Typ jedes Elements ist “prompt”, “first_frame” oder “last_frame”. Ein nicht leeres `contents` wählt Bild zu Video aus.
+Der Prompt und die Bilder für Bild zu Video. Der type jedes Elements ist “prompt”, “first_frame”, “last_frame” oder “refer_image”. Ein nicht leeres `contents` wählt Bild zu Video aus.
+
+contents[].id
+
+string
+
+Vom Aufrufer gewählte Referenz-ID für dieses Bild, die der Prompt als @id verwendet. Muss innerhalb der Aufgabe eindeutig sein. Erforderlich für “refer_image”.
 
 contents[].text
 
 string
 
-Text-Prompt, wenn der Typ “prompt” ist. Bis zu 52,000 englische Zeichen oder 22,000 nicht-englische Zeichen.
+Text-Prompt, wenn type “prompt” ist. Bis zu 52.000 englische Zeichen oder 22.000 nicht-englische Zeichen. Bei Referenzbildern erforderlich. Verweisen Sie auf ein Referenzbild, indem Sie @ gefolgt von dessen `id` schreiben.
 
 contents[].type
 
@@ -203,55 +209,55 @@ string
 
 erforderlich
 
-Eingabetyp. Einer von “prompt”, “first_frame” oder “last_frame”. Senden Sie ein erstes Frame, ein letztes Frame oder beide.Mögliche Werte: `prompt`, `first_frame`, `last_frame`
+Eingabetyp. Einer von “prompt”, “first_frame”, “last_frame” oder “refer_image”. Senden Sie ein erstes Bild, ein erstes und ein letztes Bild oder 1 bis 9 Referenzbilder. Kling lehnt ein letztes Bild ohne erstes Bild ab und lehnt Referenzbilder zusammen mit einem ersten oder letzten Bild ab.Mögliche Werte: `prompt`, `first_frame`, `last_frame`, `refer_image`
 
 contents[].url
 
 string
 
-Bild-URL oder Base64-Daten, wenn der Typ “first_frame” oder “last_frame” ist.
+Bild-URL oder Base64-Daten, wenn type “first_frame”, “last_frame” oder “refer_image” ist.
 
 draft_id
 
 string
 
-Die Video-ID eines abgeschlossenen 480p-Entwurfs, `data[].outputs[].id` seiner Aufgabe. Wählt Entwurf zu Video aus. Nur ein Entwurf, den dieses Konto in den letzten 14 Tagen generiert hat, wird akzeptiert.
+Die Video-ID eines abgeschlossenen 480p-Entwurfs, `data[].outputs[].id` seines Tasks. Wählt die Umwandlung von Entwurf zu Video aus. Nur ein Entwurf, den dieses Konto in den letzten 14 Tagen generiert hat, wird akzeptiert.
 
 options
 
 object
 
-Allgemeine Konfiguration wie Wasserzeichenoptionen. `options.callback_url` und `options.external_task_id` werden auf Kling 4.0 nicht unterstützt; Comfy Router lehnt eine Anfrage ab, die eines davon innerhalb von `options` setzt. Ein `callback_url` oder `external_task_id` auf oberster Ebene ist nicht Teil dieses Schemas und wird entfernt, bevor die Anfrage Kling erreicht.
+Allgemeine Konfiguration wie Wasserzeichenoptionen. `callback_url` und `external_task_id` werden nicht unterstützt. `/v2/models` lehnt eine Anfrage ab, die eines der beiden in `options` setzt; `/v2/native` und `/proxy` entfernen beide, bevor die Anfrage Kling erreicht.
 
 options.watermark_info
 
 object
 
-Ob gleichzeitig Ergebnisse mit Wasserzeichen generiert werden sollen. Benutzerdefinierte Wasserzeichen werden nicht unterstützt. Ein explizites null wird als nicht vorhanden behandelt, wie es die /proxy-Prüfung für Kling 4.0 und Kling tun.
+Ob gleichzeitig Ergebnisse mit Wasserzeichen generiert werden sollen. Benutzerdefinierte Wasserzeichen werden nicht unterstützt. Ein explizites null wird als nicht vorhanden behandelt, wie bei der /proxy Kling 4.0-Prüfung und bei Kling.
 
 options.watermark_info.enabled
 
 boolean
 
-true bedeutet, ein Ergebnis mit Wasserzeichen zu generieren, false bedeutet, keines zu generieren. Standard: false.
+wahr bedeutet, ein Ergebnis mit Wasserzeichen zu generieren, falsch bedeutet, nicht zu generieren. Standard: falsch.
 
 prompt
 
 string
 
-Prompt für Text zu Video. Bis zu 52,000 englische Zeichen oder 22,000 nicht-englische Zeichen.
+Prompt für Text zu Video. Bis zu 52,000 englische Zeichen oder 22,000 Zeichen in anderen Sprachen.
 
 settings
 
 object
 
-Ausgabekonfiguration wie Auflösung, Seitenverhältnis und Dauer. Wird mit `draft_id` nicht verwendet.
+Ausgabekonfiguration wie Auflösung, Seitenverhältnis und Dauer. Wird nicht mit `draft_id` verwendet.
 
 settings.aspect_ratio
 
 string
 
-Seitenverhältnis (Breite:Höhe) einer Text-zu-Video-Generierung. Standard “16:9”. Bild zu Video folgt den Bildern. Ein explizites null wird als nicht vorhanden behandelt.Mögliche Werte: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`
+Seitenverhältnis (Breite:Höhe) eines Videos, das aus einem Prompt oder aus Referenzbildern erstellt wird. Standardwert ist “adaptive”: Dabei wird das im Prompt angegebene Seitenverhältnis verwendet oder 16:9, wenn keines angegeben ist. Bei einem ersten Bild ignoriert Kling dieses Feld, weil das Video diesem Bild folgt. Ein explizites null wird als nicht vorhanden behandelt.Mögliche Werte: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `adaptive`
 
 settings.duration
 
@@ -263,15 +269,15 @@ settings.prompt_mode
 
 string
 
-Prompt-Modus. “director” (Standard) erweitert den Prompt zu Shots; “precision” folgt dem Prompt exakt und ist nur für Konten offen, die Kling auf die Allowlist setzt.Mögliche Werte: `director`, `precision`
+Prompt-Modus. `director` (Standard) erweitert den Prompt zu Shots; `precision` folgt dem Prompt exakt und ist nur für Konten verfügbar, die Kling freigibt.Mögliche Werte: `director`, `precision`
 
 settings.resolution
 
 string
 
-Auflösung des generierten Videos. Eines von “480p” (ein Entwurf) oder “1080p”.Mögliche Werte: `480p`, `1080p`
+Auflösung des generierten Videos. Einer von “480p” (ein Entwurf) oder “1080p”.Mögliche Werte: `480p`, `1080p`
 
-Generiert aus dem Schema, das Router unter `GET /v2/models/kling/kling-4.5-preview/openapi.json` bereitstellt, demselben Dokument, gegen das er einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
+Generiert aus dem Schema, das Router unter `GET /v2/models/kling/kling-4.5-preview/openapi.json` bereitstellt, demselben Dokument, gegen das Router einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
 
 ### Ausgaben
 
@@ -285,7 +291,7 @@ data
 
 object[]
 
-Aufgaben, die der Abfrage entsprechen.
+Aufgaben, die der Suchanfrage entsprechen.
 
 data[].create_time
 
@@ -297,19 +303,19 @@ data[].external_id
 
 string
 
-Die benutzerdefinierte Aufgaben-ID für diese Aufgabe, falls vorhanden.
+Die benutzerdefinierte Task-ID für diese Aufgabe, sofern eine vorhanden ist.
 
 data[].id
 
 string
 
-Die Aufgaben-ID.
+Die Task-ID.
 
 data[].message
 
 string
 
-Statusinformationen zur Aufgabe, die bei fehlgeschlagener Aufgabe den Fehlergrund anzeigen.
+Statusinformationen zur Aufgabe, die bei einem Fehlschlag der Aufgabe den Grund dafür anzeigen.
 
 data[].outputs
 
@@ -327,13 +333,13 @@ data[].outputs[].group_id
 
 string
 
-Gruppierungsmarkierung, nur bei gruppierten Bildern vorhanden.
+Gruppierungsmarker, nur bei gruppierten Bildern vorhanden.
 
 data[].outputs[].id
 
 string
 
-Vom System generierte Ausgangs-ID.
+Vom System generierte Ausgabe-ID.
 
 data[].outputs[].mp3_duration
 
@@ -345,7 +351,7 @@ data[].outputs[].mp3_url
 
 string
 
-MP3-URL des generierten Audios (Hotlink-geschützt).
+MP3-URL des generierten Audios (gegen Hotlinking geschützt).
 
 data[].outputs[].name
 
@@ -357,19 +363,19 @@ data[].outputs[].owned_by
 
 string
 
-Quelle des Materials. “kling” bezeichnet die offizielle Bibliothek; Zahlen sind Ersteller-IDs.
+Quelle des Materials. „kling“ bezeichnet die offizielle Bibliothek; Zahlen sind Creator-IDs.
 
 data[].outputs[].status
 
 string
 
-Status des Materials. Entweder “succeeded” oder “deleted”.
+Status des Materials. Einer von „succeeded“ oder „deleted“.
 
 data[].outputs[].type
 
 string
 
-Inhaltstyp des Ausgangs. Entweder “video”, “image”, “audio”, “voice” oder “element”.
+Ausgabetyp des Inhalts. Einer der Werte „video“, „image“, „audio“, „voice“ oder „element“.
 
 data[].outputs[].url
 
@@ -399,13 +405,13 @@ data[].status
 
 string
 
-Aufgabenstatus. Entweder “submitted”, “processing”, “succeeded” oder “failed”.
+Aufgabenstatus. Einer von “submitted”, “processing”, “succeeded” oder “failed”.
 
 data[].update_time
 
 integer
 
-Aktualisierungszeit der Aufgabe. Unix-Zeitstempel in Millisekunden.Format: `int64`
+Zeit der Aufgabenaktualisierung. Unix-Zeitstempel in Millisekunden.Format: `int64`
 
 message
 
@@ -475,6 +481,8 @@ Modell-Erkennung, Validierungsfehler, Wiederholungsversuche und Abrechnung.
 ## Einschränkungen
 
 Was Router heute nicht leistet und was Sie stattdessen verwenden sollten.
+
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

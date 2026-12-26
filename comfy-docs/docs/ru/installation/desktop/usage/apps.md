@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/apps/
 title: \u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f Comfy Desktop: \u0433\u043e\u0442\u043e\u0432\u044b\u0435 \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:32.491086+00:00
+fetched_at: 2026-12-26T14:00:36.738923+00:00
 ---
 
 # Приложения Comfy Desktop: готовые инструменты - ComfyUI
@@ -187,9 +187,9 @@ Comfy добавляет приложения со временем, поэто�
 Приложение показывает одно из следующих сообщений:
 
   * **Add a local build in Comfy Desktop to run apps on this computer.** [Установите сборку](https://docs.comfy.org/ru/installation/desktop/usage/instance-management#install-a-new-build) или запустите приложение в Comfy Cloud.
-  * **This app needs ComfyUI or newer. Update a local build in Comfy Desktop.** [Обновите ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfyui) в сборке.
+  * **This app needs ComfyUI or newer. Update a local build in Comfy Desktop.** [Обновите ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) в сборке.
   * **is still installing. Try again once it finishes.** Дождитесь завершения установки на странице **Home** и снова запустите приложение.
-  * **Comfy Desktop could not start .** См. [Исправление сборки, которая не работает](https://docs.comfy.org/ru/installation/desktop/usage/build-troubleshooting#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D1%83-%D0%BF%D1%80%D0%B8-%D1%81%D0%B1%D0%BE%D0%B5).
+  * **Comfy Desktop could not start .** См. [Исправление сборки, которая не работает](https://docs.comfy.org/ru/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
 
 
 
@@ -197,7 +197,7 @@ Comfy добавляет приложения со временем, поэто�
 
 На странице отображается **Nothing matches**. Попробуйте другое слово или нажмите **Clear search**. Чтобы запросить приложение, которого ещё нет, нажмите **Ask for an app**.
 
-Последнее изменение 21 декабря 2026 г.
+Последнее изменение 25 декабря 2026 г.
 
 Была ли эта страница полезной?
 

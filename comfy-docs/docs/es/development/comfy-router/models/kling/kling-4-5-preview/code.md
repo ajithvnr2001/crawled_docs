@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-5-preview/code/
 title: Usa Kling 4.5 Preview con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:33.733932+00:00
+fetched_at: 2026-12-26T14:00:35.266598+00:00
 ---
 
 # Usa Kling 4.5 Preview con Comfy Router - ComfyUI
@@ -30,15 +30,15 @@ Kling
 
 Copiar páginaCopiar página
 
-Llama a kling/kling-4.5-preview mediante Comfy Router: endpoint, forma de la solicitud y respuesta que devuelve Router.
+Llama a kling/kling-4.5-preview mediante Comfy Router: endpoint, forma de la solicitud y la respuesta que devuelve Router.
 
 Copiar páginaCopiar página
 
-Referencia de API para `kling/kling-4.5-preview`, ofrecido por Comfy Router de Kling. **Entrada:** Texto, Imagen · **Salida:** Video
+Referencia de API para `kling/kling-4.5-preview`, ofrecida por Comfy Router desde Kling. **Entrada:** Texto, Imagen · **Salida:** Video
 
 ## Inicio rápido
 
-Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada por HTTP sin procesar. **ID del modelo:** `kling/kling-4.5-preview` **Endpoint:** `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview`
+Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada mediante HTTP sin procesar. **ID del modelo:** `kling/kling-4.5-preview` **Endpoint:** `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview`
 
   * Esperar el resultado
 
@@ -57,7 +57,7 @@ cURL
     from comfy_sdk import Comfy
     
     # Lee COMFY_API_KEY del entorno.
-    # El SDK crea automáticamente una clave de idempotencia y la reutiliza para reintentos automáticos.
+    # El SDK crea automáticamente una clave de idempotencia y la reutiliza en los reintentos automáticos.
     with Comfy() as client:
         result = client.models.run(
             "kling/kling-4.5-preview",
@@ -77,7 +77,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Lee COMFY_API_KEY del entorno.
-    // El SDK crea automáticamente una clave de idempotencia y la reutiliza para reintentos automáticos.
+    // El SDK crea automáticamente una clave de idempotencia y la reutiliza en los reintentos automáticos.
     const { data } = await comfy.models.run("kling/kling-4.5-preview", {
       prompt: "A lighthouse keeper climbs the stairs at dusk and lights the lamp.",
       settings: {
@@ -97,7 +97,7 @@ cURL
       -d "{\"prompt\": \"A lighthouse keeper climbs the stairs at dusk and lights the lamp.\", \"settings\": {\"duration\":5,\"resolution\":\"480p\"}}"
     
 
-El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests`. Router responde `201` con un `request_id` en cuanto admite la ejecución, y puedes recoger el resultado cuando esté listo, ya sea desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) describe el estado, la cancelación y la recogida.
+El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests`. Router responde `201` con un `request_id` en cuanto se admite la ejecución, y el resultado se recoge cuando está listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) explica el estado, la cancelación y la recolección del resultado.
 
 Python
 
@@ -110,7 +110,7 @@ cURL
     from comfy_sdk import AsyncComfy
     
     # Lee COMFY_API_KEY del entorno.
-    # Cada llamada a submit() genera su propia Idempotency-Key y la reutiliza para reintentos automáticos.
+    # Cada llamada a submit() genera su propia Idempotency-Key y la reutiliza en los reintentos automáticos.
     async def main():
         async with AsyncComfy() as client:
             handle = await client.models.submit(
@@ -123,14 +123,14 @@ cURL
                     },
                 },
             )
-            print("request_id:", handle.request_id)  # junto con el ID del modelo, es todo lo que necesita otro proceso
+            print("request_id:", handle.request_id)  # con el ID del modelo, todo lo que necesita otro proceso
     
-            # Sondea hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
+            # Consulta hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
-            # El payload propio del proveedor, el mismo valor que devuelve models.run().
-            # Una solicitud fallida o cancelada lanza aquí el error tipado de Router.
+            # La carga útil propia del proveedor, el mismo valor que devuelve models.run().
+            # Una solicitud que falló o se canceló lanza aquí el error tipado de Router.
             result = await handle.get()
     
         print(result)
@@ -142,7 +142,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Lee COMFY_API_KEY del entorno.
-    // Cada llamada a submit() genera su propia Idempotency-Key y la reutiliza para reintentos automáticos.
+    // Cada llamada a submit() genera su propia Idempotency-Key y la reutiliza en los reintentos automáticos.
     const handle = await comfy.models.submit("kling/kling-4.5-preview", {
       prompt: "A lighthouse keeper climbs the stairs at dusk and lights the lamp.",
       settings: {
@@ -150,14 +150,14 @@ cURL
         resolution: "480p",
       },
     });
-    console.log("requestId:", handle.requestId); // junto con el ID del modelo, es todo lo que necesita otro proceso
+    console.log("requestId:", handle.requestId); // con el ID del modelo, todo lo que necesita otro proceso
     
-    // Sondea hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
+    // Consulta hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
     
-    // El mismo resultado que devuelve models.run(). Una solicitud fallida o cancelada provoca un rechazo aquí.
+    // El mismo resultado que devuelve models.run(). Una solicitud que falló o se canceló provoca un rechazo aquí.
     const result = await handle.get();
     
     console.log(result.data);
@@ -171,7 +171,7 @@ cURL
       -H "Content-Type: application/json" \
       -d "{\"prompt\": \"A lighthouse keeper climbs the stairs at dusk and lights the lamp.\", \"settings\": {\"duration\":5,\"resolution\":\"480p\"}}"
     
-    # 2. Sondea hasta que el estado sea COMPLETED, esperando los segundos de Retry-After que indica cada respuesta.
+    # 2. Consulta hasta que el estado sea COMPLETED, esperando los segundos de Retry-After que indica cada respuesta.
     REQUEST_ID="<request_id from the 201 body>"
     curl -i https://api.comfy.org/v2/models/kling/kling-4.5-preview/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
@@ -189,13 +189,19 @@ contents
 
 object[]
 
-El prompt y las imágenes de fotogramas para imagen a video. El tipo de cada elemento es “prompt”, “first_frame” o “last_frame”. Un `contents` no vacío selecciona imagen a video.
+El prompt y las imágenes para imagen a video. El type de cada elemento es “prompt”, “first_frame”, “last_frame” o “refer_image”. Un `contents` no vacío selecciona imagen a video.
+
+contents[].id
+
+string
+
+ID de referencia para esta imagen, elegido por quien realiza la llamada, que el prompt usa como @id. Debe ser único dentro de la tarea. Requerido para “refer_image”.
 
 contents[].text
 
 string
 
-Prompt de texto, cuando el tipo es “prompt”. Hasta 52,000 caracteres en inglés o 22,000 caracteres en otros idiomas.
+Prompt de texto, cuando type es “prompt”. Hasta 52,000 caracteres en inglés o 22,000 caracteres en otros idiomas. Requerido con imágenes de referencia. Para referirte a una imagen de referencia, escribe @ seguido de su `id`.
 
 contents[].type
 
@@ -203,37 +209,37 @@ string
 
 requerido
 
-Tipo de entrada. Uno de “prompt”, “first_frame” o “last_frame”. Envía un primer fotograma, un último fotograma o ambos.Valores posibles: `prompt`, `first_frame`, `last_frame`
+Tipo de entrada. Uno de “prompt”, “first_frame”, “last_frame” o “refer_image”. Envía un primer fotograma, un primer y un último fotograma, o de 1 a 9 imágenes de referencia. Kling rechaza un último fotograma sin un primer fotograma, y rechaza las imágenes de referencia junto con un primer o último fotograma.Posibles valores: `prompt`, `first_frame`, `last_frame`, `refer_image`
 
 contents[].url
 
 string
 
-URL de la imagen o datos Base64, cuando el tipo es “first_frame” o “last_frame”.
+URL de la imagen o datos Base64, cuando type es “first_frame”, “last_frame” o “refer_image”.
 
 draft_id
 
 string
 
-El ID de video de un borrador 480p finalizado, `data[].outputs[].id` de su tarea. Selecciona borrador a video. Solo se acepta un borrador que esta cuenta haya generado en los últimos 14 días.
+El id de video de un borrador de 480p finalizado, `data[].outputs[].id` de su tarea. Selecciona draft-to-video. Solo se acepta un borrador que esta cuenta haya generado en los últimos 14 días.
 
 options
 
 object
 
-Configuración general, como las opciones de marca de agua. `options.callback_url` y `options.external_task_id` no son compatibles con Kling 4.0; Comfy Router rechaza una solicitud que establezca cualquiera de ellos dentro de `options`. Un `callback_url` o `external_task_id` de nivel superior no forma parte de este esquema y se elimina antes de que la solicitud llegue a Kling.
+Configuración general, como las opciones de marca de agua. `callback_url` y `external_task_id` no son admitidos. `/v2/models` rechaza cualquier solicitud que establezca cualquiera de los dos dentro de `options`; `/v2/native` y `/proxy` eliminan ambos antes de que la solicitud llegue a Kling.
 
 options.watermark_info
 
 object
 
-Si se generan resultados con marca de agua al mismo tiempo. Las marcas de agua personalizadas no son compatibles. Un null explícito se trata como ausente, tal como lo hacen la comprobación de /proxy Kling 4.0 y Kling.
+Indica si se deben generar resultados con marca de agua de forma simultánea. No se admiten marcas de agua personalizadas. Un null explícito se trata como ausente, tal como lo hacen la comprobación de Kling 4.0 de /proxy y Kling.
 
 options.watermark_info.enabled
 
 boolean
 
-true significa generar el resultado con marca de agua; false significa no generarlo. Valor predeterminado: false.
+`true` significa generar el resultado con marca de agua; `false` significa no generarlo. Valor predeterminado: `false`.
 
 prompt
 
@@ -251,27 +257,27 @@ settings.aspect_ratio
 
 string
 
-Relación de aspecto (ancho:alto) de una generación de texto a video. Valor predeterminado: “16:9”. La imagen a video sigue a las imágenes. Un null explícito se trata como ausente.Valores posibles: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`
+Relación de aspecto (ancho:alto) de un video creado a partir de un prompt o de imágenes de referencia. El valor predeterminado es “adaptive”, que usa la relación de aspecto que indica el prompt, o 16:9 si no indica ninguna. Kling ignora este campo cuando hay un primer fotograma, porque el video sigue ese fotograma. Un null explícito se trata como ausente.Posibles valores: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `adaptive`
 
 settings.duration
 
 integer
 
-Duración del video en segundos, de 3 a 45.Alcance: `3` a `45`
+Duración del video en segundos, de 3 a 45.Rango: `3` a `45`
 
 settings.prompt_mode
 
 string
 
-Modo de prompt. “director” (predeterminado) amplía el prompt en planos; “precision” sigue el prompt exactamente y está disponible solo para cuentas que Kling incluya en su lista de permitidos.Valores posibles: `director`, `precision`
+Modo de prompt. “director” (predeterminado) expande el prompt en tomas; “precision” sigue el prompt exactamente y está disponible solo para las cuentas que Kling incluya en su lista de permitidos.Posibles valores: `director`, `precision`
 
 settings.resolution
 
 string
 
-Resolución del video generado. Una de “480p” (un borrador) o “1080p”.Valores posibles: `480p`, `1080p`
+Resolución del video generado. Puede ser “480p” (un borrador) o “1080p”.Posibles valores: `480p`, `1080p`
 
-Generado a partir del esquema que Router sirve en `GET /v2/models/kling/kling-4.5-preview/openapi.json`, el mismo documento con el que valida una llamada antes de que la solicitud llegue al proveedor.
+Generado a partir del esquema que el Router sirve en `GET /v2/models/kling/kling-4.5-preview/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
 
 ### Salida
 
@@ -297,7 +303,7 @@ data[].external_id
 
 string
 
-El ID personalizado de esta tarea, si existe.
+El ID de tarea personalizado para esta tarea, si existe.
 
 data[].id
 
@@ -309,7 +315,7 @@ data[].message
 
 string
 
-Información del estado de la tarea, que muestra el motivo del fallo cuando la tarea falla.
+Información del estado de la tarea; muestra el motivo del error cuando la tarea falla.
 
 data[].outputs
 
@@ -327,7 +333,7 @@ data[].outputs[].group_id
 
 string
 
-Marcador de agrupación, presente solo para imágenes agrupadas.
+Marcador de agrupación, presente solo en imágenes agrupadas.
 
 data[].outputs[].id
 
@@ -339,13 +345,13 @@ data[].outputs[].mp3_duration
 
 string
 
-Duración del audio MP3 generado en segundos.
+Duración del audio MP3 generado, en segundos.
 
 data[].outputs[].mp3_url
 
 string
 
-URL del MP3 del audio generado (protegida contra hotlinking).
+URL MP3 del audio generado (protegido contra hotlinking).
 
 data[].outputs[].name
 
@@ -357,7 +363,7 @@ data[].outputs[].owned_by
 
 string
 
-Fuente del material. “kling” indica la biblioteca oficial; los números son IDs de creador.
+Fuente del material. “kling” hace referencia a la biblioteca oficial; los números son IDs de creador.
 
 data[].outputs[].status
 
@@ -369,13 +375,13 @@ data[].outputs[].type
 
 string
 
-Tipo de contenido de la salida. Uno de “video”, “image”, “audio”, “voice” o “element”.
+Tipo de contenido de salida. Uno de “video”, “image”, “audio”, “voice” o “element”.
 
 data[].outputs[].url
 
 string
 
-URL del resultado generado (protegida contra hotlinking). Se borra después de 30 días.
+URL del resultado generado (protegido contra hotlinking). Se borra después de 30 días.
 
 data[].outputs[].watermark_url
 
@@ -475,6 +481,8 @@ Descubrimiento de modelos, errores de validación, reintentos y facturación.
 ## Limitaciones
 
 Lo que Router no hace hoy y qué usar en su lugar.
+
+Última modificación el 25 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

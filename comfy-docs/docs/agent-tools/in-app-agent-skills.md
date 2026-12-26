@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/agent-tools/in-app-agent-skills/
 title: Comfy Agent Skills - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:08.185453+00:00
+fetched_at: 2026-12-26T14:00:36.219853+00:00
 ---
 
 # Comfy Agent Skills - ComfyUI
@@ -50,7 +50,14 @@ The Agent saves the skill for future messages. A new or updated skill takes effe
 
 ## Manage skills from the agent panel
 
-The **+** menu in the message box has a **Skills** submenu. It lists your own skills separately from the public ones: ![Comfy Agent + menu with the Skills submenu open: 1 Your skills, 2 Comfy skills](https://mintcdn.com/dripart/_3LLIxHQ69Pid9Qi/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=_3LLIxHQ69Pid9Qi&q=85&s=3817f5e2c932a51edb2f25ebe7c136b4)
+The **Skills** button in the message box toolbar opens the skills list directly: ![Comfy Agent Skills menu opened from the Skills button in the message box toolbar: 1 Skills button, 2 Your skills, 3 Comfy skills, 4 Manage skills](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_button_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=1bb66c3f4269a775578f70962ff135c9)
+
+  1. **Skills** : the button in the message box toolbar. Its menu lists your own skills and the public ones.
+  2. **Your skills** : the skills you saved. A fresh install shows **No skills yet**.
+  3. **Comfy skills** : the public skills, such as **character-design** and **comfy-director**.
+  4. **Manage skills** : opens the Skills screen, where you can add, edit, and delete skills.
+
+The **+** menu in the message box has a **Skills** submenu that lists the same skills: ![Comfy Agent + menu with the Skills submenu open: 1 Your skills, 2 Comfy skills](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=2ae4ac6726b2f55c1e3a56a397c536d7)
 
   1. **Your skills** : the skills you saved. A fresh install shows **No skills yet**.
   2. **Comfy skills** : the public skills, such as **character-design** and **comfy-director**.
@@ -75,7 +82,7 @@ Ask for a skill by name:
 
 > Use my product-shot skill to create a studio photo workflow for a red sneaker.
 
-The Agent can also select a skill automatically when your request matches its description. To pick one from your list, type `/` in the message box and choose it from the **Skills** section of the menu. ![Comfy Agent slash menu: 1 Comfy skills, 2 character-design](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=c88c42b9c53f0b46e0f6f301fe759b10)
+The Agent can also select a skill automatically when your request matches its description. To pick a skill yourself, type `/` in the message box and choose it from the **Your skills** or **Comfy skills** section of the menu. ![Comfy Agent slash menu: 1 Comfy skills, 2 character-design](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=9d3975fd30de792e9908cad3f15d6bea)
 
   1. **Comfy skills** : the public skills you can attach with `/`.
   2. **character-design** : select an entry to attach that skill to your message.
@@ -105,6 +112,8 @@ Public skills are shared skills anyone can use, not just the ones you created. A
 ## Built-in guidance and coding-agent skills
 
 Comfy Agent includes guidance for building workflows and choosing models. Personal and public skills add instructions for repeated tasks on top of that guidance. [Skills for coding agents](https://docs.comfy.org/agent-tools/skills) are installed separately in tools such as Claude Code. Installing one there does not add it to Comfy Agent. Keep API keys, passwords, and access tokens out of skill instructions. For data handling, see [Data and privacy](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy#skills-and-guidance).
+
+Last modified on December 25, 2026
 
 Was this page helpful?
 

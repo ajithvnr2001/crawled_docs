@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting/
 title: Fehlgeschlagenen Build in Comfy Desktop beheben - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:34.250797+00:00
+fetched_at: 2026-12-26T14:00:37.428322+00:00
 ---
 
 # Fehlgeschlagenen Build in Comfy Desktop beheben - ComfyUI
@@ -95,7 +95,7 @@ Wählen Sie im Menü für Schnellaktionen **View error** , um die Meldung und de
 
 Uninstall didn't finish
 
-Auf der Build-Seite wird **Uninstall didn’t finish** mit dem Grund angezeigt. Wenn eine Datei verwendet wird, nennt der Grund das Programm, das sie belegt, oder es wird angegeben, dass Comfy Desktop es nicht identifizieren konnte. Schließen Sie dieses Programm, und klicken Sie anschließend auf **Try again**. Klicken Sie auf **Dismiss** , um die Meldung zu schließen.Wenn eine frühere Deinstallation unterbrochen wurde, zeigt der Build **Uninstall interrupted** an: **A previous uninstall of this build was interrupted. Open it to resume or retry the uninstall.** Öffnen Sie die Build-Seite, und [deinstallieren](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#build-entfernen) Sie den Build erneut.
+Auf der Build-Seite wird **Uninstall didn’t finish** mit dem Grund angezeigt. Wenn eine Datei verwendet wird, nennt der Grund das Programm, das sie belegt, oder es wird angegeben, dass Comfy Desktop es nicht identifizieren konnte. Schließen Sie dieses Programm, und klicken Sie anschließend auf **Try again**. Klicken Sie auf **Dismiss** , um die Meldung zu schließen.Wenn eine frühere Deinstallation unterbrochen wurde, zeigt der Build **Uninstall interrupted** an: **A previous uninstall of this build was interrupted. Open it to resume or retry the uninstall.** Öffnen Sie die Build-Seite, und [deinstallieren](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#remove-a-build) Sie den Build erneut.
 
 Port already in use
 
@@ -129,7 +129,7 @@ Another ComfyUI is using this build's database
 
 Ein anderes ComfyUI verwendet die Datenbank dieses Builds, sodass ComfyUI für diesen Build nicht starten kann. Schließen Sie das andere ComfyUI oder die App, die es gestartet hat, und starten Sie den Build erneut. Um beide gleichzeitig auszuführen, weisen Sie einem von ihnen mit dem Startargument `--database-url` einen eigenen Datenbankspeicherort zu.
 
-Zuletzt geändert am 21. Dezember 2026
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

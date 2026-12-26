@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/troubleshooting/custom-node-issues/
 title: \u0414\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0430 \u043f\u0440\u043e\u0431\u043b\u0435\u043c \u0441 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u043a\u0438\u043c\u0438 \u0443\u0437\u043b\u0430\u043c\u0438 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:24.169065+00:00
+fetched_at: 2026-12-26T14:00:36.278658+00:00
 ---
 
 # Диагностика проблем с пользовательскими узлами - ComfyUI
@@ -475,6 +475,8 @@ fetched_at: 2026-12-03T08:49:24.169065+00:00
 
 
 По общим вопросам установки, моделей или производительности см. страницы [обзор устранения неполадок](https://docs.comfy.org/ru/troubleshooting/overview) и [проблемы с моделями](https://docs.comfy.org/ru/troubleshooting/model-issues).
+
+Последнее изменение 25 декабря 2026 г.
 
 Была ли эта страница полезной?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove/
 title: Ein Build in Comfy Desktop duplizieren oder entfernen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.598376+00:00
+fetched_at: 2026-12-26T14:00:37.346228+00:00
 ---
 
 # Ein Build in Comfy Desktop duplizieren oder entfernen - ComfyUI
@@ -44,7 +44,7 @@ Ein Duplikat ist eine Kopie eines Builds, die Sie ändern können, ohne das Orig
   2. Geben Sie unter **Duplicate build** einen Namen für die Kopie ein.
   3. Klicken Sie auf **Duplicate**.
 
-Comfy Desktop erstellt die Kopie neben dem Original. Wenn die Kopie bereit ist, öffnet Comfy Desktop die Build-Seite der Kopie. Um einen Build in einem Schritt zu kopieren und zu ändern, verwenden Sie **Copy & update** unter [ComfyUI aktualisieren](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) oder **Copy & change PyTorch** unter [PyTorch ändern](https://docs.comfy.org/de/installation/desktop/usage/build-management#pytorch-%C3%A4ndern).
+Comfy Desktop erstellt die Kopie neben dem Original. Wenn die Kopie bereit ist, öffnet Comfy Desktop die Build-Seite der Kopie. Um einen Build in einem Schritt zu kopieren und zu ändern, verwenden Sie **Duplicate & update** unter [ComfyUI aktualisieren](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) oder **Duplicate & change PyTorch** unter [PyTorch ändern](https://docs.comfy.org/de/installation/desktop/usage/build-management#change-pytorch).
 
 ## Build entfernen
 
@@ -66,7 +66,9 @@ Der Build zeigt **Uninstalling** und den Prozentwert. Wenn der Vorgang abgeschlo
   1. Wählen Sie im Schnellaktionsmenü **Cancel**.
   2. Klicken Sie auf **Stop uninstalling**.
 
-Der Build bleibt in Ihren Builds erhalten. Sie können Dateien, die Comfy Desktop bereits entfernt hat, nicht wiederherstellen; deinstallieren Sie den Build daher erneut, um den Vorgang abzuschließen. Wenn die Deinstallation fehlschlägt, lesen Sie [Fehlerhaften Build reparieren](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fehlgeschlagenen-build-beheben).
+Der Build bleibt in Ihren Builds erhalten. Sie können Dateien, die Comfy Desktop bereits entfernt hat, nicht wiederherstellen; deinstallieren Sie den Build daher erneut, um den Vorgang abzuschließen. Wenn die Deinstallation fehlschlägt, lesen Sie [Fehlerhaften Build reparieren](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
+
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

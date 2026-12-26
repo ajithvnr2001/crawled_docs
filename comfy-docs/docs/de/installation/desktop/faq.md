@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/faq/
 title: Comfy Desktop: H\u00e4ufige Fragen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:34.595823+00:00
+fetched_at: 2026-12-26T14:00:37.693291+00:00
 ---
 
 # Comfy Desktop: Häufige Fragen - ComfyUI
@@ -107,7 +107,7 @@ Modelle werden standardmäßig von allen Builds gemeinsam genutzt. Gemeinsame Or
 
 Wie funktionieren Snapshots?
 
-Comfy Desktop erstellt Snapshots automatisch bei wichtigen Ereignissen: bei jedem Start und Neustart, vor und nach einem Update sowie nach einer Wiederherstellung. Ein Snapshot zeichnet die ComfyUI-Version des Builds, die Custom Nodes mit ihren Versionen und alle pip-Pakete in der Umgebung auf. Modelldateien, Eingaben und Ausgaben sind nicht Teil eines Snapshots.Sie können Snapshots im Tab **Snapshots** des Builds durchsuchen, wiederherstellen, exportieren und teilen. Weitere Informationen finden Sie unter [Snapshots speichern und wiederherstellen](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#snapshots-speichern-und-wiederherstellen).
+Comfy Desktop erstellt Snapshots automatisch bei wichtigen Ereignissen: bei jedem Start und Neustart, vor und nach einem Update sowie nach einer Wiederherstellung. Ein Snapshot zeichnet die ComfyUI-Version des Builds, die Custom Nodes mit ihren Versionen und alle pip-Pakete in der Umgebung auf. Modelldateien, Eingaben und Ausgaben sind nicht Teil eines Snapshots.Sie können Snapshots im Tab **Snapshots** des Builds durchsuchen, wiederherstellen, exportieren und teilen. Weitere Informationen finden Sie unter [Snapshots speichern und wiederherstellen](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
 
 ### Comfy Desktop stoppen und beenden
 
@@ -197,7 +197,7 @@ Kann ich Comfy Desktop im Headless- oder Servermodus ausführen?
 
 Nein. Comfy Desktop ist als lokale GUI-Anwendung konzipiert und unterstützt keine Headless-, reinen Server- oder Remotebetriebsmodi. Es benötigt eine grafische Desktopumgebung, um ComfyUI-Instanzen zu starten und zu verwalten.Für Headless- oder Server-Bereitstellungen verwenden Sie stattdessen eine **manuelle ComfyUI-Installation** oder den **Windows Portable** -Build.
 
-Zuletzt geändert am 21. Dezember 2026
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

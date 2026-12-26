@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/build-management/
 title: Einen Build in Comfy Desktop verwalten: Build-Seite, Updates und PyTorch - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.654926+00:00
+fetched_at: 2026-12-26T14:00:37.391428+00:00
 ---
 
 # Einen Build in Comfy Desktop verwalten: Build-Seite, Updates und PyTorch - ComfyUI
@@ -37,7 +37,7 @@ Jeder Build hat eine eigene Seite, und auf dieser Seite verwalten Sie einen Buil
   * Klicken Sie in der **Seitenleiste** unter **Builds** auf den Build.
   * Wählen Sie in den [Schnellaktionen](https://docs.comfy.org/de/installation/desktop/usage/instance-management#quick-actions-from-the-build-list) **Manage** aus.
 
-![Build-Seite eines Standalone-Builds namens ComfyUI, nummeriert: 1 der Tab „Overview“, 2 „Folders“, 3 „Startup arguments“, 4 „Snapshots“, 5 „Terminal“, 6 die Schaltfläche „Start“, 7 die Schaltfläche „More“](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-manage-build.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=c01cbb0514570264a2338c02a60871fd)
+![Build-Seite eines Standalone-Builds namens ComfyUI, nummeriert: 1 der Tab „Overview“, 2 „Folders“, 3 „Startup arguments“, 4 „Snapshots“, 5 „Terminal“, 6 die Schaltfläche „Start“, 7 die Schaltfläche „More“](https://mintcdn.com/dripart/e-g2GNQTFpapu9vW/images/desktop/usage/comfy-desktop-manage-build.png?fit=max&auto=format&n=e-g2GNQTFpapu9vW&q=85&s=e4cc1c4f4a991dc3f8288587d64e9724)
 
   1. **Overview**
   2. **Folders**
@@ -74,8 +74,8 @@ Tab| Was Sie dort tun| Abschnitt
 **Overview**|  Sehen, was der Build ausführt, ComfyUI aktualisieren, den Update-Kanal wechseln, PyTorch ändern, die URL eines Remote-Builds ändern| ComfyUI aktualisieren  
 **Folders**|  Modell-, Eingabe- und Ausgabeordner wählen| [Ordner wählen, die der Build verwendet](https://docs.comfy.org/de/installation/desktop/usage/build-folders#festlegen-welche-ordner-der-build-verwendet)  
 **Startup arguments**|  Flags, ComfyUI Manager-Richtlinie, Fenster, Port und Umgebungsvariablen festlegen| [Startargumente festlegen](https://docs.comfy.org/de/installation/desktop/usage/build-startup-arguments#startargumente-festlegen)  
-**Snapshots**|  Einrichtung des Builds speichern und wiederherstellen| [Snapshots speichern und wiederherstellen](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#snapshots-speichern-und-wiederherstellen)  
-**Terminal**|  Befehle in der Python-Umgebung des Builds ausführen| [Befehle im Terminal ausführen](https://docs.comfy.org/de/installation/desktop/usage/build-terminal#befehle-im-terminal-ausf%C3%BChren)  
+**Snapshots**|  Einrichtung des Builds speichern und wiederherstellen| [Snapshots speichern und wiederherstellen](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#save-and-restore-snapshots)  
+**Terminal**|  Befehle in der Python-Umgebung des Builds ausführen| [Befehle im Terminal ausführen](https://docs.comfy.org/de/installation/desktop/usage/build-terminal#run-commands-in-the-terminal)  
 **Storage** (Comfy Cloud)| Browsercache und Downloads von Ausgaben| [Ausgabeoptionen festlegen](https://docs.comfy.org/de/installation/desktop/usage/build-folders#ausgabeoptionen-f%C3%BCr-remote-und-comfy-cloud-builds-festlegen)  
   
 ## Das Menü „Mehr“ verwenden
@@ -86,8 +86,8 @@ Die Schaltfläche **Mehr** (**⋯**) neben **Start** oder **Öffnen** enthält A
   * **Umbenennen** , wodurch der Name in der Kopfzeile ausgewählt wird.
   * **Duplizieren**. Siehe [Ein Build duplizieren](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#build-duplizieren).
   * **Im Finder anzeigen** , **Im Explorer anzeigen** oder **Im Ordner anzeigen** , benannt nach Ihrem Betriebssystem.
-  * **Snapshot exportieren**. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#snapshots-speichern-und-wiederherstellen).
-  * **Vergessen** und **Deinstallieren**. Siehe [Ein Build entfernen](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#build-entfernen).
+  * **Snapshot exportieren**. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#save-and-restore-snapshots).
+  * **Vergessen** und **Deinstallieren**. Siehe [Ein Build entfernen](https://docs.comfy.org/de/installation/desktop/usage/build-duplicate-and-remove#remove-a-build).
 
 Bei einem Remote-Build listet sie **Umbenennen** und **Vergessen** auf, außerdem **Stopp** , während er läuft. Bei einem Build in Comfy Cloud ist die Schaltfläche **Mehr** ausgegraut.
 
@@ -98,7 +98,7 @@ Bei einem Remote-Build listet sie **Umbenennen** und **Vergessen** auf, außerde
   * **PyTorch** : die installierte PyTorch-Version, die Zielhardware und ein Menü **Ändern**. Siehe PyTorch ändern.
   * **Auf dem Datenträger** : der Speicherplatz, den der Build belegt, mit `{size} free` darunter.
   * **Python** : die Python-Version und der Build-Typ.
-  * Eine Detailkachel: der **Speicherort** des Builds, mit Schaltflächen zum Öffnen des Ordners und zum **Pfad kopieren** , sowie der Port, solange der Build läuft. Ein von einem anderen Build kopierter Build zeigt außerdem seine Herkunft an, etwa **Kopiert von**.
+  * Eine Detailkachel: der **Speicherort** des Builds, mit Schaltflächen zum Öffnen des Ordners und zum **Pfad kopieren** , sowie der Port, solange der Build läuft. Ein von einem anderen Build kopierter Build zeigt außerdem seine Herkunft an, etwa **Duplicated from**.
 
 Bei anderen Builds listet die **Übersicht** die Fakten des Builds in Gruppen auf: **Build-Details** , **Ausführungsdetails** (solange der Build läuft), **Speicherort & Speicher** (nur bei lokalen Builds) und **Herkunft** (bei Builds, die von einem anderen kopiert wurden). Beim Aktualisieren wird der Build auf die neueste ComfyUI-Version seines Kanals gebracht. Ein Punkt am Tab **Übersicht** bedeutet, dass ein Update verfügbar ist. Die Zeile am unteren Rand der **ComfyUI** -Karte zeigt, wo der Build steht:
 
@@ -113,10 +113,10 @@ So aktualisieren Sie den Build:
   1. Klicken Sie in der **Übersicht** auf **Aktualisieren**. Sie können **Aktualisieren** auch im [Menü für Schnellaktionen](https://docs.comfy.org/de/installation/desktop/usage/instance-management#quick-actions-from-the-build-list) auswählen.
   2. Prüfen Sie im Dialog **ComfyUI aktualisieren** die Versionen, zwischen denen der Build wechselt, und alle **Versionshinweise** , und klicken Sie dann auf **Jetzt aktualisieren**.
 
-Während das Update läuft, ersetzt eine Fortschrittskarte die Tabs. Schlägt es fehl, bietet die Karte **Erneut versuchen** und **Schließen** an. Comfy Desktop speichert vor dem Aktualisieren einen Snapshot. Wenn das Update einen Custom Node beschädigt, stellen Sie diesen Snapshot im Tab **Snapshots** wieder her. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#snapshots-speichern-und-wiederherstellen). Um eine neue Version auszuprobieren, ohne diesen Build zu verändern, aktualisieren Sie stattdessen eine Kopie:
+Während das Update läuft, ersetzt eine Fortschrittskarte die Tabs. Schlägt es fehl, bietet die Karte **Erneut versuchen** und **Schließen** an. Comfy Desktop speichert vor dem Aktualisieren einen Snapshot. Wenn das Update einen Custom Node beschädigt, stellen Sie diesen Snapshot im Tab **Snapshots** wieder her. Siehe [Snapshots](https://docs.comfy.org/de/installation/desktop/usage/build-snapshots#save-and-restore-snapshots). Um eine neue Version auszuprobieren, ohne diesen Build zu verändern, aktualisieren Sie stattdessen eine Kopie:
 
-  1. Klicken Sie auf den Pfeil neben **Aktualisieren** (**Weitere Update-Optionen**) und wählen Sie **Kopieren & aktualisieren**.
-  2. Geben Sie einen Namen für die Kopie ein und klicken Sie auf **Kopieren & aktualisieren**.
+  1. Klicken Sie auf den Pfeil neben **Aktualisieren** (**Weitere Update-Optionen**) und wählen Sie **Duplicate & update**.
+  2. Geben Sie einen Namen für die Kopie ein und klicken Sie auf **Duplicate & update**.
 
 
 
@@ -149,7 +149,7 @@ Ein Wechsel zu einer Version ohne torchaudio entfernt torchaudio, und Custom Nod
   2. Halten Sie den Zeiger über die gewünschte Version.
   3. Wählen Sie eine der folgenden Optionen: 
      * **PyTorch ändern** : ändert diesen Build. Der Dialog **PyTorch ändern** zeigt die Änderung und bei einem Bundle deren Download-Größe. Comfy Desktop sichert die aktuelle Umgebung während der Änderung und stellt sie wieder her, wenn etwas fehlschlägt.
-     * **Kopieren & PyTorch ändern**: führt die Änderung an einer Kopie dieses Builds durch und lässt das Original unverändert. Geben Sie einen Namen für die Kopie ein und klicken Sie auf **Kopieren & PyTorch ändern**.
+     * **Duplicate & change PyTorch**: führt die Änderung an einer Kopie dieses Builds durch und lässt das Original unverändert. Geben Sie einen Namen für die Kopie ein und klicken Sie auf **Duplicate & change PyTorch**.
 
 Im Menü **Ändern** sind die Versionen nach Backend gruppiert, und die installierte Version zeigt **In Verwendung**. Nightly-Versionen stehen unter einer Überschrift, die mit **Nightly (unstable)** endet, und ältere Nightly-Versionen fallen aus dem Menü heraus.
 
@@ -161,6 +161,8 @@ Ein Remote-Build verbindet sich über eine URL mit einem ComfyUI-Server. So rich
   2. Geben Sie die neue Adresse ein und drücken Sie dann `Enter` oder klicken Sie an eine andere Stelle.
 
 Wenn Sie das Schema weglassen, verwendet Comfy Desktop `http://`. Wenn Comfy Desktop die Adresse nicht lesen kann, behält es die vorherige bei. Solange der Build verbunden ist, zeigt die Zeile **Zum Übernehmen neustarten** , und die laufende Sitzung behält die alte Adresse, bis Sie neu starten.
+
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

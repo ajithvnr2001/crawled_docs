@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/manager/install/
 title: \u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c ComfyUI-Manager - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:12.617992+00:00
+fetched_at: 2026-12-26T14:00:36.324807+00:00
 ---
 
 # Установить ComfyUI-Manager - ComfyUI
@@ -62,7 +62,7 @@ Comfy Desktop устанавливает ComfyUI-Manager вместе с каж�
 
 ## Пользователи портативной версии
 
-Если вы используете версию [Windows Portable](https://docs.comfy.org/ru/installation/comfyui_portable_windows), новый ComfyUI-Manager встроен в ядро ComfyUI, но его нужно включить.
+Если вы используете версию [Windows Portable](https://docs.comfy.org/ru/installation/comfyui_portable_windows), новый ComfyUI-Manager встроен в ядро ComfyUI, но его нужно включить. Выполните эти команды в папке `ComfyUI_windows_portable`, где находятся `python_embeded` и `ComfyUI`.
 
   1. Установите зависимости менеджера:
          
@@ -76,7 +76,7 @@ Comfy Desktop устанавливает ComfyUI-Manager вместе с каж�
          
 
 
-
+Чтобы менеджер оставался включённым, добавьте `--enable-manager` в файл `run_*.bat`, который вы обычно открываете двойным щелчком. Стандартный лаунчер запускает ComfyUI без этого флага.
 
 ## Пользователи ручной установки
 
@@ -150,7 +150,7 @@ ComfyUI-Manager поставляется как отдельный Python-пак
 
 
 
-Desktop включает Менеджер и обновляет его вместе с Comfy Desktop. Обновите движок ComfyUI на [панели управления](https://docs.comfy.org/ru/installation/desktop/usage/build-management#%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfyui).
+Desktop включает Менеджер и обновляет его вместе с Comfy Desktop. Обновите движок ComfyUI на [панели управления](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui).
 
 Обновление ComfyUI может не затронуть установленный пакет Менеджера. Установите требования Менеджера в окружении, из которого вы запускаете ComfyUI, затем перезапустите ComfyUI с `--enable-manager`:
     
@@ -247,6 +247,8 @@ comfy-cli предоставляет различные возможности �
   * Не устанавливайте в пути вида `ComfyUI/custom_nodes/ComfyUI-Manager/ComfyUI-Manager` или `ComfyUI/custom_nodes/ComfyUI-Manager-main`
 
 
+
+Последнее изменение 25 декабря 2026 г.
 
 Была ли эта страница полезной?
 

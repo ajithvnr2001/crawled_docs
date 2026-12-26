@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-4-5-preview/code/
 title: Use Kling 4.5 Preview with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:09.884135+00:00
+fetched_at: 2026-12-26T14:00:34.990831+00:00
 ---
 
 # Use Kling 4.5 Preview with Comfy Router - ComfyUI
@@ -189,13 +189,19 @@ contents
 
 object[]
 
-The prompt and the frame images for image-to-video. Each item’s type is “prompt”, “first_frame” or “last_frame”. A non-empty `contents` selects image-to-video.
+The prompt and the images for image-to-video. Each item’s type is “prompt”, “first_frame”, “last_frame” or “refer_image”. A non-empty `contents` selects image-to-video.
+
+contents[].id
+
+string
+
+Reference ID for this image, chosen by the caller, that the prompt uses as @id. Must be unique within the task. Required for “refer_image”.
 
 contents[].text
 
 string
 
-Text prompt, when type is “prompt”. Up to 52,000 English characters or 22,000 non-English characters.
+Text prompt, when type is “prompt”. Up to 52,000 English characters or 22,000 non-English characters. Required with reference images. Refer to a reference image by writing @ followed by its `id`.
 
 contents[].type
 
@@ -203,13 +209,13 @@ string
 
 required
 
-Input type. One of “prompt”, “first_frame” or “last_frame”. Send a first frame, a last frame, or both.Possible values: `prompt`, `first_frame`, `last_frame`
+Input type. One of “prompt”, “first_frame”, “last_frame” or “refer_image”. Send a first frame, a first and a last frame, or 1 to 9 reference images. Kling refuses a last frame without a first frame, and refuses reference images together with a first or last frame.Possible values: `prompt`, `first_frame`, `last_frame`, `refer_image`
 
 contents[].url
 
 string
 
-Image URL or Base64 data, when type is “first_frame” or “last_frame”.
+Image URL or Base64 data, when type is “first_frame”, “last_frame” or “refer_image”.
 
 draft_id
 
@@ -251,7 +257,7 @@ settings.aspect_ratio
 
 string
 
-Aspect ratio (width:height) of a text-to-video generation. Default “16:9”. Image-to-video follows the images. An explicit null is treated as absent.Possible values: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`
+Aspect ratio (width:height) of a video made from a prompt or from reference images. Default “adaptive”, which uses the aspect ratio that the prompt states, or 16:9 when it states none. Kling ignores this field with a first frame, because the video follows that frame. An explicit null is treated as absent.Possible values: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `adaptive`
 
 settings.duration
 
@@ -475,6 +481,8 @@ Model discovery, validation errors, retries, and billing.
 ## Limitations
 
 What Router does not do today, and what to use instead.
+
+Last modified on December 25, 2026
 
 Was this page helpful?
 

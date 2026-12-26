@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/settings/
 title: \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:32.018449+00:00
+fetched_at: 2026-12-26T14:00:36.601040+00:00
 ---
 
 # Настройки Comfy Desktop - ComfyUI
@@ -91,7 +91,7 @@ Comfy Desktop запускает ваши сборки ComfyUI, а **Настр�
 
 ## Обновить Comfy Desktop
 
-Comfy Desktop проверяет обновления для себя через 2 секунды после запуска, а затем каждые 10 минут. В Comfy Desktop нельзя выбрать канал обновлений. Канал обновлений на странице сборки относится к ComfyUI в этой сборке: см. [Обновить ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfyui).
+Comfy Desktop проверяет обновления для себя через 2 секунды после запуска, а затем каждые 10 минут. В Comfy Desktop нельзя выбрать канал обновлений. Канал обновлений на странице сборки относится к ComfyUI в этой сборке: см. [Обновить ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui).
 
 В Linux способ обновления Comfy Desktop зависит от того, что вы установили: пакет `.deb`, AppImage или сборку из исходного кода. См. [Обновление в Linux](https://docs.comfy.org/ru/installation/desktop/install#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfy-desktop-%D0%B4%D0%BB%D1%8F-%D0%B2%D0%B0%D1%88%D0%B5%D0%B9-%D0%BE%D1%81).
 
@@ -180,7 +180,7 @@ Comfy Desktop перезапускается с обновлением. Обно
 
 В папке хранится `app.log` текущего сеанса. При каждом запуске, а также когда размер `app.log` превышает 5 МБ, Comfy Desktop переименовывает старый файл в `app.log_<timestamp>.log` и хранит до 50 таких файлов. Выберите файл из сеанса, в котором произошла проблема.
 
-Последнее изменение 21 декабря 2026 г.
+Последнее изменение 25 декабря 2026 г.
 
 Была ли эта страница полезной?
 

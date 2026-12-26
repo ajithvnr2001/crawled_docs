@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/api-development/sdks/
 title: Comfy SDKs: Python- und TypeScript-Clients f\u00fcr ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:06.924595+00:00
+fetched_at: 2026-12-26T14:00:37.795716+00:00
 ---
 
 # Comfy SDKs: Python- und TypeScript-Clients für ComfyUI - ComfyUI
@@ -587,7 +587,7 @@ Die andere Oberfläche im selben Paket: `comfy.models.run` für Partnermodelle w
 
 Melden Sie, was umständlich ist, was Sie erwartet und nicht gefunden haben und was Sie umgehen mussten. Der Kanal `#developer-platform` in [unserem Discord](https://discord.com/invite/comfyorg) ist der richtige Ort dafür. Wenn Sie ein First-Party-SDK in einer anderen Sprache wünschen, sagen Sie es dort. Beide SDKs basieren auf demselben dokumentierten HTTP-Vertrag, daher kann heute jede Sprache mit der API kommunizieren, aber wir möchten lieber wissen, wo die Nachfrage besteht.
 
-Zuletzt geändert am 19. Dezember 2026
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/in-app-agent-skills/
 title: Comfy Agent Skills - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:07.385652+00:00
+fetched_at: 2026-12-26T14:00:35.985853+00:00
 ---
 
 # Comfy Agent Skills - ComfyUI
@@ -50,7 +50,14 @@ Der Agent speichert den Skill für zukünftige Nachrichten. Ein neuer oder aktua
 
 ## Skills im Agent-Panel verwalten
 
-Das **+** -Menü im Nachrichtenfeld enthält ein Untermenü **Skills** , das Ihre eigenen Skills getrennt von den öffentlichen auflistet: ![+ Menü von Comfy Agent mit geöffnetem Skills-Untermenü: 1 Ihre Skills, 2 Comfy-Skills](https://mintcdn.com/dripart/_3LLIxHQ69Pid9Qi/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=_3LLIxHQ69Pid9Qi&q=85&s=3817f5e2c932a51edb2f25ebe7c136b4)
+Die Schaltfläche **Skills** in der Werkzeugleiste des Nachrichtenfelds öffnet die Liste direkt: ![Skills-Menü von Comfy Agent, geöffnet über die Schaltfläche Skills in der Werkzeugleiste des Nachrichtenfelds: 1 Schaltfläche Skills, 2 Ihre Skills, 3 Comfy-Skills, 4 Skills verwalten](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_button_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=1bb66c3f4269a775578f70962ff135c9)
+
+  1. **Skills** : die Schaltfläche in der Werkzeugleiste des Nachrichtenfelds. Ihr Menü zeigt Ihre eigenen und die öffentlichen Skills.
+  2. **Ihre Skills** : die Skills, die Sie gespeichert haben. Bei einer frischen Installation steht hier **No skills yet**.
+  3. **Comfy-Skills** : die öffentlichen Skills, etwa **character-design** und **comfy-director**.
+  4. **Skills verwalten** : öffnet die Skills-Ansicht, in der Sie Skills hinzufügen, bearbeiten und löschen können.
+
+Das **+** -Menü im Nachrichtenfeld enthält ein Untermenü **Skills** , das dieselben Skills auflistet: ![+ Menü von Comfy Agent mit geöffnetem Skills-Untermenü: 1 Ihre Skills, 2 Comfy-Skills](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=2ae4ac6726b2f55c1e3a56a397c536d7)
 
   1. **Ihre Skills** : die Skills, die Sie gespeichert haben. Bei einer frischen Installation steht hier **No skills yet**.
   2. **Comfy-Skills** : die öffentlichen Skills, etwa **character-design** und **comfy-director**.
@@ -75,7 +82,7 @@ Fragen Sie einen Skill über seinen Namen an:
 
 > Verwenden Sie meinen Product-Shot-Skill, um einen Studiofoto-Workflow für einen roten Sneaker zu erstellen.
 
-Der Agent kann außerdem automatisch einen Skill auswählen, wenn Ihre Anfrage seiner Beschreibung entspricht. Um einen Skill aus Ihrer Liste auszuwählen, geben Sie `/` im Nachrichtenfeld ein und wählen Sie ihn im Abschnitt **Skills** des Menüs aus. ![Comfy Agent / Menü: 1 Comfy-Skills, 2 character-design](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=c88c42b9c53f0b46e0f6f301fe759b10)
+Der Agent kann außerdem automatisch einen Skill auswählen, wenn Ihre Anfrage seiner Beschreibung entspricht. Um einen Skill selbst auszuwählen, geben Sie `/` im Nachrichtenfeld ein und wählen Sie ihn im Abschnitt **Ihre Skills** oder **Comfy-Skills** des Menüs aus. ![Comfy Agent / Menü: 1 Comfy-Skills, 2 character-design](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=9d3975fd30de792e9908cad3f15d6bea)
 
   1. **Comfy-Skills** : öffentliche Skills, die Sie mit `/` anhängen können.
   2. **character-design** : Wählen Sie einen Eintrag, um diesen Skill an Ihre Nachricht anzuhängen.
@@ -105,6 +112,8 @@ Fügen Sie den Inhalt Ihrer `SKILL.md`-Datei in den Chat ein und bitten Sie den 
 ## Integrierte Guidance und Coding-Agent-Skills
 
 Comfy Agent enthält Guidance zum Erstellen von Workflows und zur Auswahl von Modellen. Persönliche und öffentliche Skills ergänzen diese Guidance um Anweisungen für wiederkehrende Aufgaben. [Skills für Coding-Agenten](https://docs.comfy.org/de/agent-tools/skills) werden separat in Tools wie Claude Code installiert. Wenn Sie dort einen Skill installieren, wird dieser dadurch nicht zu Comfy Agent hinzugefügt. Halten Sie API-Schlüssel, Passwörter und Zugriffstoken aus Skill-Anweisungen heraus. Informationen zum Umgang mit Daten finden Sie unter [Daten und Datenschutz](https://docs.comfy.org/de/agent-tools/in-app-agent-data-privacy#skills-und-guidance).
+
+Zuletzt geändert am 25. Dezember 2026
 
 War diese Seite hilfreich?
 

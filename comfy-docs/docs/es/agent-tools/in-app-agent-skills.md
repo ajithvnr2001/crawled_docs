@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/in-app-agent-skills/
 title: Habilidades de Comfy Agent - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:07.005647+00:00
+fetched_at: 2026-12-26T14:00:35.903334+00:00
 ---
 
 # Habilidades de Comfy Agent - ComfyUI
@@ -50,7 +50,14 @@ El Agente guarda la habilidad para mensajes futuros. Una habilidad nueva o actua
 
 ## Gestionar habilidades desde el panel del Agente
 
-El menú **+** del cuadro de mensaje tiene un submenú **Habilidades** , que separa tus habilidades de las públicas: ![Menú + de Comfy Agent con el submenú Habilidades abierto: 1 Tus habilidades, 2 Habilidades de Comfy](https://mintcdn.com/dripart/_3LLIxHQ69Pid9Qi/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=_3LLIxHQ69Pid9Qi&q=85&s=3817f5e2c932a51edb2f25ebe7c136b4)
+El botón **Habilidades** de la barra de herramientas del cuadro de mensaje abre la lista directamente: ![Menú de habilidades de Comfy Agent abierto desde el botón Habilidades de la barra de herramientas del cuadro de mensaje: 1 Botón Habilidades, 2 Tus habilidades, 3 Habilidades de Comfy, 4 Administrar habilidades](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_button_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=1bb66c3f4269a775578f70962ff135c9)
+
+  1. **Habilidades** : el botón de la barra de herramientas del cuadro de mensaje. Su menú muestra tus habilidades y las públicas.
+  2. **Tus habilidades** : las que has guardado tú. En una instalación nueva muestra **No skills yet**.
+  3. **Habilidades de Comfy** : las habilidades públicas, como **character-design** y **comfy-director**.
+  4. **Administrar habilidades** : abre la pantalla de habilidades, donde puedes añadir, editar y eliminar habilidades.
+
+El menú **+** del cuadro de mensaje tiene un submenú **Habilidades** que muestra las mismas habilidades: ![Menú + de Comfy Agent con el submenú Habilidades abierto: 1 Tus habilidades, 2 Habilidades de Comfy](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=2ae4ac6726b2f55c1e3a56a397c536d7)
 
   1. **Tus habilidades** : las que has guardado tú. En una instalación nueva muestra **No skills yet**.
   2. **Habilidades de Comfy** : las habilidades públicas, como **character-design** y **comfy-director**.
@@ -75,7 +82,7 @@ Pide una habilidad por su nombre:
 
 > Usa mi habilidad product-shot para crear un flujo de trabajo de fotografía de estudio para una zapatilla roja.
 
-El Agente también puede seleccionar una habilidad automáticamente cuando tu solicitud coincide con su descripción. Para elegir una de tu lista, escribe `/` en el cuadro de mensaje y selecciónala en la sección **Habilidades** del menú. ![Menú / de Comfy Agent: 1 Habilidades de Comfy, 2 character-design](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=c88c42b9c53f0b46e0f6f301fe759b10)
+El Agente también puede seleccionar una habilidad automáticamente cuando tu solicitud coincide con su descripción. Para elegir una habilidad tú mismo, escribe `/` en el cuadro de mensaje y selecciónala en la sección **Tus habilidades** o **Habilidades de Comfy** del menú. ![Menú / de Comfy Agent: 1 Habilidades de Comfy, 2 character-design](https://mintcdn.com/dripart/v88Xazxcam8csYfZ/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=v88Xazxcam8csYfZ&q=85&s=9d3975fd30de792e9908cad3f15d6bea)
 
   1. **Habilidades de Comfy** : habilidades públicas que puedes adjuntar con `/`.
   2. **character-design** : elige una entrada para adjuntar esa habilidad a tu mensaje.
@@ -105,6 +112,8 @@ Las habilidades públicas son habilidades compartidas que cualquiera puede usar,
 ## Orientación integrada y habilidades para agentes de programación
 
 Comfy Agent incluye orientación para crear flujos de trabajo y elegir modelos. Las habilidades personales y públicas añaden instrucciones para tareas repetitivas sobre esa orientación. Las [habilidades para agentes de programación](https://docs.comfy.org/es/agent-tools/skills) se instalan por separado en herramientas como Claude Code. Instalar una allí no la agrega a Comfy Agent. No incluyas claves de API, contraseñas ni tokens de acceso en las instrucciones de las habilidades. Para saber cómo se manejan los datos, consulta [Datos y privacidad](https://docs.comfy.org/es/agent-tools/in-app-agent-data-privacy#habilidades-y-orientaci%C3%B3n).
+
+Última modificación el 25 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

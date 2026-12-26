@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-prompt-guide/
-title: \u0420\u0443\u043a\u043e\u0432\u043e\u0434\u0441\u0442\u0432\u043e \u043f\u043e \u043f\u0440\u043e\u043c\u043f\u0442\u0430\u043c MiniMax H3 \u0432 ComfyUI: \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0440\u0443\u043a\u043e\u0432\u043e\u0434\u0441\u0442\u0432\u0430, \u0441\u043e\u0432\u0435\u0442\u044b \u0438 \u044d\u043c\u0431\u0435\u0434\u0434\u0438\u043d\u0433\u0438 \u043f\u0440\u043e\u043c\u043f\u0442\u043e\u0432 - ComfyUI
+title: MiniMax H3 \u0432 ComfyUI: \u043f\u0440\u043e\u043c\u043f\u0442\u044b, \u043f\u043b\u0430\u043d\u044b \u0438 \u0434\u0438\u0430\u043b\u043e\u0433\u0438 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:44.642413+00:00
+fetched_at: 2026-12-26T14:00:37.534613+00:00
 ---
 
-# Руководство по промптам MiniMax H3 в ComfyUI: официальные руководства, советы и эмбеддинги промптов - ComfyUI
+# MiniMax H3 в ComfyUI: промпты, планы и диалоги - ComfyUI
 
 > Source: https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-prompt-guide/
 
@@ -26,11 +26,11 @@ fetched_at: 2026-12-03T08:49:44.642413+00:00
 
 MiniMax H3
 
-# Руководство по промптам MiniMax H3 в ComfyUI: официальные руководства, советы и эмбеддинги промптов
+# MiniMax H3 в ComfyUI: промпты, планы и диалоги
 
 Копировать страницуКопировать страницу
 
-Пишите более качественные промпты MiniMax H3 в ComfyUI: официальные руководства MiniMax, общие советы, правила диалогов и говорящих, стилевые эмбеддинги.
+Пишите видеопромпты MiniMax H3 в ComfyUI: официальные руководства, правила планов и склеек, реплики, размер холста и стили.
 
 Копировать страницуКопировать страницу
 
@@ -41,7 +41,7 @@ H3 ожидает кадры, камеру, диалоги и SFX в одном 
   * [Базовые режимы](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) (T2VA, I2VA, FL2VA, L2VA): тайминги кадров, камера, аудио
   * [Режим с полным референсом](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md) (R2V): структура переписывания, подписи референсов, маркеры сохранения
 
-Устанавливаемые [навыки H3](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills) упаковывают всё это для агентов. Применено в шаблонах: [T2V/I2V](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-native), [R2V](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-native#minimax-h3-%D1%80%D0%B5%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%81-%D0%B2-%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE-r2v), [Multiframe](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-multiframe#%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8E-%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%BE%D0%B2), [Fun ControlNet](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-fun-controlnet#%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%8B-%D0%BF%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%BE%D0%B2).
+Устанавливаемые [навыки H3](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills) упаковывают всё это для агентов. Применено в шаблонах: [T2V/I2V](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-native), [R2V](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-native#minimax-h3-reference-to-video-r2v), [Multiframe](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-multiframe#%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BF%D0%BE-%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8E-%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%BE%D0%B2), [Fun ControlNet](https://docs.comfy.org/ru/tutorials/video/minimax/minimax-h3-fun-controlnet#%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%8B-%D0%BF%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%BE%D0%B2).
 
 ## Общие советы
 
@@ -171,6 +171,8 @@ Embedding| Эффект (по названию)
 `minimaxh3_storm_magic`| Штормовая магия  
 `minimaxh3_truman_show`| Стиль «Шоу Трумана»  
   
+Последнее изменение 25 декабря 2026 г.
+
 Была ли эта страница полезной?
 
 ДаНет

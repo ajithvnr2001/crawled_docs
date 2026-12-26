@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/migrate/
 title: \u041c\u0438\u0433\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0441 \u043a\u043b\u0430\u0441\u0441\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0432\u0435\u0440\u0441\u0438\u0438 Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:09.925831+00:00
+fetched_at: 2026-12-26T14:00:36.693779+00:00
 ---
 
 # Мигрировать с классической версии Desktop - ComfyUI
@@ -81,12 +81,22 @@ ComfyUI| Миграция помещает код ComfyUI в новую папк
 
 ## Мигрировать на экране настройки
 
-Когда при первом запуске Comfy Desktop обнаруживает Legacy Desktop, экран настройки предлагает выполнить миграцию. Об остальных частях экрана настройки см. [Подтвердить экран настройки](https://docs.comfy.org/ru/installation/desktop/overview#%D0%BF%D0%BE%D0%B4%D1%82%D0%B2%D0%B5%D1%80%D0%B4%D0%B8%D1%82%D1%8C-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8).
+Когда при первом запуске Comfy Desktop обнаруживает Legacy Desktop, экран настройки предлагает выполнить миграцию. Об остальных частях экрана настройки см. [Подтвердить экран настройки](https://docs.comfy.org/ru/installation/desktop/install#%D0%BF%D0%BE%D0%B4%D1%82%D0%B2%D0%B5%D1%80%D0%B4%D0%B8%D1%82%D1%8C-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8). ![Экран настройки с заголовком Install ComfyUI on this Mac и установленным флажком Bring over workflows, models and settings from ComfyUI Desktop, с нумерацией: 1 флажок миграции, 2 кнопка Migrate](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-setup-migrate.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=43ceff9e5a364d4b27058b535136278d)
+
+  1. **Bring over workflows, models and settings from ComfyUI Desktop** : флажок миграции, уже установлен.
+  2. **Migrate** : открывает экран **Migrate to Standalone** вместо запуска установки.
+
+Чтобы мигрировать с экрана настройки:
 
   1. Оставьте флажок **Bring over workflows, models and settings from ComfyUI Desktop** установленным. По умолчанию он установлен, а на кнопке рядом указано **Migrate** , а не **Install**.
   2. Установите флажок **I agree to the EULA and Terms of Service.**
   3. Нажмите **Migrate**. Откроется экран **Migrate to Standalone**.
   4. Прочитайте список **Migration will:** и затем нажмите **Start migration**. Чтобы вернуться на экран настройки, нажмите **Cancel**.
+
+![Экран Migrate to Standalone со списком того, что миграция использует повторно, с нумерацией: 1 список Migration will, 2 кнопка Start migration](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/installation/comfy-desktop-migrate-confirm.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=3af44ab74418f46f37086f86f069aa77)
+
+  1. **Migration will:** что миграция использует повторно на месте.
+  2. **Start migration** : кнопка, запускающая миграцию.
 
 Экран настройки закрывается, и запускается миграция. По её завершении Comfy Desktop запускает перенесённую сборку. См. Продолжить после миграции. Comfy Desktop отмечает настройку как завершённую, когда начинается миграция. Если миграция прерывается, при следующем запуске Comfy Desktop откроет **Home** вместо экрана настройки. Чтобы попробовать снова, мигрируйте позже. Пока флажок установлен, экран настройки не проверяет свободное место на диске и не блокирует неподдерживаемое оборудование. Чтобы вместо этого установить новую сборку, снимите флажок. На кнопке снова отображается **Install** , а **ComfyUI Legacy Desktop** останется в вашем списке сборок, чтобы вы могли мигрировать позже. Если на этом компьютере есть другие сборки помимо Legacy Desktop и Comfy Cloud, экран настройки также показывает **Use my builds** , что позволяет пропустить установку.
 
@@ -152,7 +162,7 @@ ComfyUI| Миграция помещает код ComfyUI в новую папк
 
 ### Обновить ComfyUI
 
-Перенесённая сборка остаётся на той версии ComfyUI, которую установила миграция. Чтобы перейти на более новую версию, см. [Обновить ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-comfyui).
+Перенесённая сборка остаётся на той версии ComfyUI, которую установила миграция. Чтобы перейти на более новую версию, см. [Обновить ComfyUI](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui).
 
 ### Оставить Legacy Desktop как запасной вариант
 
@@ -194,6 +204,8 @@ Comfy Desktop ищет Legacy Desktop при запуске. Устранив п
   3. Если папка отсутствует, выберите **Manage shared directories in Desktop settings** в меню общей папки. В разделе **Shared folders** нажмите **Add models folder** и выберите папку.
 
 См. [Выбор папок, которые использует сборка](https://docs.comfy.org/ru/installation/desktop/usage/build-folders#%D0%B2%D1%8B%D0%B1%D0%B5%D1%80%D0%B8%D1%82%D0%B5-%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5-%D0%BF%D0%B0%D0%BF%D0%BA%D0%B8-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B5%D1%82-%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B0).
+
+Последнее изменение 25 декабря 2026 г.
 
 Была ли эта страница полезной?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/mcp/
 title: Comfy MCP: conecta agentes de IA con ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:02:08.878063+00:00
+fetched_at: 2026-12-26T14:00:36.082999+00:00
 ---
 
 # Comfy MCP: conecta agentes de IA con ComfyUI - ComfyUI
@@ -699,14 +699,14 @@ Herramienta| Propósito
 `server_info()`| Si hay un ComfyUI local en ejecución, dónde está y con qué espacio de trabajo. **Llámala primero.**  
 `run_workflow(workflow_path, wait=True)`| Ejecuta un flujo de trabajo JSON; `wait=False` lo envía de forma asíncrona y devuelve un `prompt_id`.  
 `job(action=...)`| Una sola herramienta para un trabajo enviado: `status`, `wait`, `watch` (progreso en streaming; requiere comfy-cli 1.16.0 o posterior), `error` (un fallo normalizado que indica el nodo que falló) o `cancel`. `queue` lista los trabajos conocidos.  
-`fetch_outputs(prompt_id, out_dir)`| Copia las salidas de un trabajo finalizado en `out_dir`.  
+`fetch_outputs(prompt_id, out_dir)`| Copia las salidas de un trabajo finalizado en `out_dir`. Pasa `inline_images=True` para devolver también las imágenes y los clips de audio cortos en línea y mostrarlos en tu cliente.  
 `nodes(action=...)`| Busca (`search`), lee un esquema (`get`), filtra (`list`), recorre conexiones (`upstream`, `downstream`, `path`) o lista tipos de conexión (`types`) y categorías (`categories`). Lee el catálogo **local activo** , incluidos los nodos personalizados.  
 `workflow_deps(workflow_path)`| Asigna las clases de nodo de un flujo de trabajo a los paquetes de nodos que las proporcionan.  
 `workflow_models(workflow_path)`| Enumera los archivos de modelo que necesita un flujo de trabajo y que faltan en esta instalación, con la carpeta de modelos y un enlace de descarga cuando el flujo de trabajo lo incluye. Requiere comfy-cli 1.31.0 o posterior; un `ready: true` en una llamada repetida confirma que ComfyUI encuentra los archivos.  
 `search_models`| Lista los archivos de modelo en el disco.  
 `validate_workflow`| Verifica previamente un flujo de trabajo contra el `object_info` activo antes de una ejecución lenta.  
-`install_comfyui(gpu="auto", confirm_install=False)`| Instala ComfyUI en una máquina que no lo tiene: envuelve `comfy install`, pregunta antes y se niega si ya existe un espacio de trabajo (usa `update_comfyui` en su lugar). Llama a `launch_comfyui` cuando termine. Solo local: se niega si `COMFYUI_URL` o `COMFYUI_HOST` está definido.  
-`install_node` / `update_comfyui`| Instala paquetes de nodos personalizados (pregunta antes) o actualiza el núcleo de ComfyUI o comfy-cli. `install_node` es solo local y se niega si `COMFYUI_URL` o `COMFYUI_HOST` está definido. En las actualizaciones, solo `target="all"` pide confirmación.  
+`install_comfyui(gpu="auto", confirm_install=False)`| Instala ComfyUI en una máquina que no lo tiene: envuelve `comfy install`, pregunta antes y se niega si ya existe un espacio de trabajo (usa `update_comfyui` en su lugar). Llama a `launch_comfyui` cuando termine. Solo local: se niega si `COMFYUI_URL`, `COMFYUI_HOST` o `COMFY_LOCAL_URL` está definido.  
+`install_node` / `update_comfyui`| Instala paquetes de nodos personalizados (pregunta antes) o actualiza el núcleo de ComfyUI o comfy-cli. `install_node` es solo local y se niega si `COMFYUI_URL`, `COMFYUI_HOST` o `COMFY_LOCAL_URL` está definido. En las actualizaciones, solo `target="all"` pide confirmación.  
 `get_logs(tail)`| Lee el final del registro del ComfyUI local: la forma más rápida de ver por qué murió una ejecución.  
 `launch_comfyui` / `stop_comfyui` / `restart_comfyui`| Inicia, detiene o reinicia el ComfyUI local. Iniciar con `--listen` fuera de loopback o con `--enable-cors-header` pide confirmación antes, igual que reiniciar sobre un proceso no rastreado.  
 `search_templates(query, runnable_only=False)`| Busca una plantilla integrada por texto, etiqueta, tipo de medio o modelo. `runnable_only` deja solo las plantillas cuyos pesos ya están en esta instalación (requiere comfy-cli 1.27.0 o posterior; la primera llamada puede tardar varios minutos).  
@@ -822,6 +822,8 @@ En cualquier caso, puedes simplemente preguntar en lenguaje natural («genera un
 El inicio de sesión no abrió un navegador.
 
 En Claude Code, ejecuta `/mcp`, selecciona **comfy-cloud** y elige **Authenticate**. En Claude Desktop, vuelve a abrir el conector desde **Personalizar → Conectores** y activa el inicio de sesión.
+
+Última modificación el 25 de diciembre de 2026
 
 ¿Esta página le ayudó?
 
