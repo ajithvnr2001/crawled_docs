@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/observability/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:56.757573+00:00
+fetched_at: 2026-12-26T08:21:32.941836+00:00
 ---
 
 # Troubleshooting · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:56.757573+00:00
 
 # Troubleshooting
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDebuggingCommon errors Exceeded the account's spending cap for Durable Objects No event handlers were registered. This script does nothing. Cannot apply --delete-class migration to class. Durable Object is overloaded. Your account is generating too much load on Durable Objects. Please back off and try again later. Durable Object reset because its code was updated. Durable Object storage operation exceeded timeout which caused object to be reset. Your account is doing too many concurrent storage operations. Please back off and try again later.
 
@@ -42,7 +42,9 @@ In your Wrangler file, make sure the `dir` and `main` entries point to the corre
 
 ### Cannot apply `--delete-class` migration to class.
 
-When deleting a migration using `npx wrangler deploy --delete-class <ClassName>`, you may encounter this error: `"Cannot apply --delete-class migration to class <ClassName> without also removing the binding that references it"`. You should remove the corresponding binding under `[durable_objects]` in the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) before attempting to apply `--delete-class` again.
+When you deploy a delete-class migration (`deleted_classes`) with `npx wrangler deploy`, you may encounter this error: `"Cannot apply --delete-class migration to class <ClassName> without also removing the binding that references it"`.
+
+Remove the corresponding binding from `durable_objects.bindings` in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/), then run `npx wrangler deploy` again.
 
 ### Durable Object is overloaded.
 

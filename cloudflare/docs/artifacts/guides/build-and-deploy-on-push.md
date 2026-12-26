@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/
 title: Build and deploy Artifacts repos \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:01.526765+00:00
+fetched_at: 2026-12-26T08:21:33.028996+00:00
 ---
 
 # Build and deploy Artifacts repos · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:01.526765+00:00
 
 # Build and deploy Artifacts repos
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it works Run the CI WorkflowStart a build when code changes View build statusDeploy the applicationRun one workflow for every repo in a namespace
 
@@ -236,7 +236,7 @@ cloudflare.config.tsts
       	name: "<worker-name>",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-25",
       	compatibilityFlags: ["nodejs_compat"],
       	env: {
       		ARTIFACTS: bindings.artifacts({
@@ -286,7 +286,7 @@ Wrangler
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-25",
       "compatibility_flags": ["nodejs_compat"],
       "artifacts": [
         {
@@ -361,7 +361,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-25"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[artifacts]]
@@ -430,7 +430,7 @@ Wrangler
 
 To deploy a Worker, pass `wrangler deploy` to your final `runner()` step, for example `deps.runner({ name: "deploy", command: "wrangler deploy" })`.
 
-To deploy a User Worker, pass `wrangler deploy --dispatch_namespace <DISPATCH_NAMESPACE>` to your final `runner()` step.
+To deploy a User Worker, pass `wrangler deploy --dispatch-namespace <DISPATCH_NAMESPACE>` to your final `runner()` step.
 
 ## Run one workflow for every repo in a namespace
 
@@ -483,7 +483,7 @@ cloudflare.config.tsts
       	name: "<worker-name>",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-25",
       	exports: {
       		CI: exports.workflow({
       			name: "ci-workflow",

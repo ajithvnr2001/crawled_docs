@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/external-evaluation/
 title: External Evaluation rules \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:33.009631+00:00
+fetched_at: 2026-12-26T08:21:33.131905+00:00
 ---
 
 # External Evaluation rules · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:33.009631+00:00
 
 # External Evaluation rules
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up external API and key with Cloudflare Workers Prerequisites 1\. Create a new Worker 2\. Program your business logic 3\. Generate a key 4\. Create an External Evaluation rule Troubleshooting the Worker
 
@@ -81,7 +81,7 @@ The command will output the binding name and KV namespace ID, for example
       "name": "my-worker",
       "workers_dev": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-25",
       "main": "index.js",
       "upload_source_maps": true,
       "kv_namespaces": [
@@ -101,7 +101,7 @@ The command will output the binding name and KV namespace ID, for example
     name = "my-worker"
     workers_dev = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-25"
     main = "index.js"
     upload_source_maps = true
     
@@ -194,7 +194,7 @@ To debug your External Evaluation rule:
 
   4. Next, start a session to output realtime logs from your Worker.
          
-         wrangler tail -f pretty
+         wrangler tail --format pretty
 
   5. Log in to your Access application.
 
