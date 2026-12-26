@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/hermes-agent/
 title: Hermes Agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:30.442811+00:00
+fetched_at: 2026-12-26T14:21:29.232801+00:00
 ---
 
 # Hermes Agent - Fish Audio
@@ -27,13 +27,13 @@ Back to top
 
 
 
-Integrations
+Use with AI agents
 
 # Hermes Agent
 
 Copy pageCopy page
 
-Give Hermes Agent a Fish Audio voice with expressive text-to-speech, live dictation, voice cloning, and voice design
+Add Fish Audio text to speech (TTS), live dictation and voice cloning to Hermes Agent with the official plugin.
 
 Copy pageCopy page
 
@@ -54,7 +54,7 @@ Install and enable the latest release from GitHub:
     hermes plugins install fishaudio/fish-audio-hermes --enable --yes-deps
     
 
-`--yes-deps` installs the plugin’s Python dependencies without prompting. Hermes 0.21.5 installs dependencies automatically and does not accept `--yes-deps`, so omit the flag on 0.21.5. You can also install from the [Hermes plugin catalog](https://hermes-agent.nousresearch.com/docs/plugins/fish-audio):
+The plugin adds no Python packages from version 1.17.1; `--yes-deps` installs those of older versions without prompting. Hermes 0.21.5 does not accept the flag, so omit it there. You can also install from the [Hermes plugin catalog](https://hermes-agent.nousresearch.com/docs/plugins/fish-audio):
     
     
     hermes plugins install fish-audio --enable --yes-deps
@@ -64,11 +64,11 @@ The catalog installs the release pinned in the Hermes catalog, which may lag beh
 
 ### Hermes Desktop
 
-When Hermes Desktop runs on the same computer as your agent, it picks up the desktop interface automatically after a CLI install. Open **Capabilities** > **Plugins** > **Fish Audio** , switch on **Desktop** , and restart the gateway once. If Desktop is connected to an agent on another machine, install directly in Desktop:
+When Hermes Desktop runs on the same computer as your agent, it picks up the desktop interface automatically after a CLI install. Open **Capabilities** > **Plugins** > **Fish Audio** and switch on **Desktop**. If Desktop is connected to an agent on another machine, install directly in Desktop:
 
   1. Open **Capabilities** > **Plugins** > **Install from Git** and enter `https://github.com/fishaudio/fish-audio-hermes`.
   2. Select **Review repository** , then **Install** (with **Enable after install** checked; on Desktop older than 0.21.7, also switch on **Desktop** under **Capabilities** > **Plugins** > **Fish Audio**).
-  3. Restart the agent’s gateway once so Hermes mounts the plugin’s desktop routes.
+  3. Open **Fish Audio · Setup** from the command palette and choose **Check again** if needed. If the gateway still cannot find the plugin, restart it and retry.
 
 
 
@@ -212,4 +212,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/hermes-agent.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/hermes-agent)
 
-[SLNG](https://docs.fish.audio/developer-guide/integrations/slng)[Anam](https://docs.fish.audio/developer-guide/integrations/anam)
+[OpenClaw](https://docs.fish.audio/developer-guide/integrations/openclaw)[Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)

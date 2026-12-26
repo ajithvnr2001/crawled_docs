@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/n8n/
 title: n8n - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.593967+00:00
+fetched_at: 2026-12-26T14:21:29.134029+00:00
 ---
 
 # n8n - Fish Audio
@@ -15,8 +15,11 @@ Back to top
 
   * Installation
   * Configuration
-  * Features
+  * Text to speech
+  * Speech to text
   * Workflow templates
+  * When a request fails
+  * Versions
   * Resources
 
 
@@ -27,11 +30,20 @@ Integrations
 
 Copy pageCopy page
 
-Automate workflows with Fish Audio and n8n
+Add text to speech, speech to text and voice cloning to your n8n workflows with the Fish Audio community node.
 
 Copy pageCopy page
 
-[n8n](https://n8n.io/) is a fair-code licensed workflow automation platform. The Fish Audio community node brings text-to-speech, speech-to-text, and voice cloning capabilities to your n8n workflows.
+The Fish Audio community node adds text to speech to your [n8n](https://n8n.io/) workflows. It also transcribes recordings and manages your voices.
+
+Resource| Operation| What it does  
+---|---|---  
+**Speech**|  Generate| Turns text into an audio file  
+**Speech**|  Transcribe| Turns an audio file into text  
+**Voice Model**|  List, Get, Create, Delete| Finds voices, and clones one from a recording  
+**Account**|  Get Credits| Shows your API credit balance  
+  
+n8n’s AI Agent can use the node as a tool.
 
 ## Installation
 
@@ -52,22 +64,80 @@ The package was previously published as `n8n-nodes-fishaudio`. Workflows that us
   2. Search for “Fish Audio API”
   3. Enter your API key from [fish.audio/app/api-keys](https://fish.audio/app/api-keys)
 
+n8n checks the key when you save.
 
+## Text to speech
 
-## Features
+1
 
-The node supports:
+Add the node
 
-  * **Text-to-Speech** : Generate audio from text using any voice model. Choose the model: from package 0.6.0 (node version 1.3), new nodes use `s3-pro`, and `s3-pro-free` and `drama-3` are also in the list. Nodes already in your workflows keep their model when you upgrade from 0.5.x to 0.6.0. Before 0.5.0 the node had a single version, so a node saved with no model chosen follows the package: it sent `s1` on 0.3.1 and sends `s2-pro` from 0.4.0 on. Under **Additional Options** , **Language** sets the language used to read out numbers, dates, units and symbols while **Normalize Text** is on; see [Supported normalization languages](https://docs.fish.audio/features/text-to-speech#supported-normalization-languages).
-  * **Speech-to-Text** : Transcribe audio files. From package 0.7.0 (node version 1.4), new nodes default to `transcribe-2-pro`. Nodes already in your workflows keep their model when you upgrade the package in place: a model you chose stays selected, and a node added on 0.5.0 or 0.6.0 (node versions 1.2 and 1.3) that kept the default stays on `transcribe-1-pro`. A node you add again, as when you move from the old package name, is a version 1.4 node that defaults to `transcribe-2-pro`, so select the model the old node used. On 0.4.0 and earlier the node sends no model, so requests run on `transcribe-1`, and it sends no `ignore_timestamps`, so the API returns no timestamps even with **Include Timestamps** on (the default). From 0.5.0 the node asks for timestamps unless **Include Timestamps** is off, so to keep the output of a node from 0.4.0 or earlier after you upgrade or replace it, also turn **Include Timestamps** off. `transcribe-2-pro` is in the list from package 0.6.0.
-  * **Voice Models** : List, get, create, and delete custom voices
-  * **Account** : Check credit balance
+In a workflow, open the nodes panel, search for **Fish Audio** and select **Generate speech from text**.
 
-The node is also available as an AI tool for use with n8n’s AI Agent nodes. When a request fails and stops the workflow, the error’s description shows the Fish Audio trace ID and error code if the API returned them. Include them when you contact support. With **Continue On Fail** , the `error` field of the output item includes these details from package 0.7.2; before, it carried only the error message. Older n8n versions that drop the API response from the error do not show these details. The `drama-3` and `s2.1-pro` model choices, the **Language** option, and the trace ID in errors require version 0.5.0 or later of the node; `s3-pro`, `s3-pro-free` and `transcribe-2-pro` require 0.6.0; the **Low** latency mode requires 0.7.0.
+2
+
+Enter the text and choose a voice
+
+**Voice** lists your own voices first, then the public library. For any other voice, switch to **By ID** and paste its 32-character ID from the [voice library](https://fish.audio/discovery/). Leave it empty for the default voice.
+
+3
+
+Run it
+
+The audio is an MP3 file in the output field `data`. Connect the next node, such as an email, a chat message or a file upload.
+
+To direct the delivery, write [cues in square brackets](https://docs.fish.audio/developer-guide/core-features/emotions) in the text, such as `[excited]` or `[whispering]`.
+
+Setting| Choices  
+---|---  
+**Model**| `s3-pro` (default), `s3-pro-free`, `drama-3`, `s2.1-pro` and older models  
+**Output Format**|  MP3, WAV, PCM or Opus  
+**Additional Options** > **Language**| [How numbers, dates and units are read](https://docs.fish.audio/features/text-to-speech#supported-normalization-languages) while **Normalize Text** is on, such as `es-MX`  
+  
+## Speech to text
+
+Select **Transcribe audio to text** , and name the input field that holds the audio, `data` by default. New nodes use `transcribe-2-pro`. The output has the text and, unless you turn off **Include Timestamps** , the time of each segment. `transcribe-2-pro` and `transcribe-1-pro` also mark who speaks: `<|speaker:0|>` in `text`, and `speaker_turns` when timestamps are on.
 
 ## Workflow templates
 
-The node’s repository has [workflow templates](https://github.com/fishaudio/fish-audio-n8n#workflow-templates) you can import: a text-to-speech webhook, a form that transcribes an uploaded recording, and a form that re-voices a recording. They need `@fishaudio/n8n-nodes-fishaudio` 0.5.0 or later.
+Download a file from the node’s repository and [import it](https://github.com/fishaudio/fish-audio-n8n#workflow-templates) into a new workflow:
+
+  * [Text to speech API](https://github.com/fishaudio/fish-audio-n8n/blob/main/templates/text-to-speech-api.json): a webhook that takes text and returns an MP3 file
+  * [Transcribe an uploaded audio file](https://github.com/fishaudio/fish-audio-n8n/blob/main/templates/transcribe-audio-form.json): a form that shows the transcript
+  * [Re-voice a recording](https://github.com/fishaudio/fish-audio-n8n/blob/main/templates/revoice-recording-form.json): a form that returns the same words in another voice
+
+They need `@fishaudio/n8n-nodes-fishaudio` 0.5.0 or later.
+
+## When a request fails
+
+The error’s description gives the API’s reason, the Fish Audio trace ID and the error code, if the API returned them. Include them when you contact support. With **Continue On Fail** , all of it is in the `error` field of the output item. Text that is empty or only spaces fails that item, with “Text is empty”. If the text is an expression, check that the field it reads has a value. Older n8n versions that drop the API response from the error do not show these details.
+
+## Versions
+
+Update the node in **Settings** > **Community Nodes** to get these. From 0.5.1, versions are published only as `@fishaudio/n8n-nodes-fishaudio`: to go past 0.5.0 from `n8n-nodes-fishaudio`, [move to the new package](https://github.com/fishaudio/fish-audio-n8n#move-from-n8n-nodes-fishaudio).
+
+From version| You get  
+---|---  
+0.7.2| Your own voices first in the list, the failed item’s full `error`, and an error for empty text  
+0.7.0| The **Low** latency mode, and `transcribe-2-pro` as the default  
+0.6.0| `s3-pro` as the default, `s3-pro-free` and `transcribe-2-pro`  
+0.5.0| `drama-3`, `s2.1-pro`, **Language** , timestamps in transcripts, and the trace ID in errors  
+  
+When you update the package, a node already in a workflow keeps the model you chose. If you never chose one, it uses the default for the version that added it:
+
+Node added on| Generate| Transcribe  
+---|---|---  
+0.7.0 or later| `s3-pro`| `transcribe-2-pro`  
+0.6.0| `s3-pro`| `transcribe-1-pro`  
+0.5.x| `s2.1-pro`| `transcribe-1-pro`  
+0.4.0 or earlier| `s2-pro`| `transcribe-1`  
+  
+Two things change when you update a node from an early version:
+
+  * **From 0.3.1 or earlier:** Generate with no model chosen switches from `s1` to `s2-pro`.
+  * **From 0.4.0 or earlier:** Transcribe starts to return timestamps. To keep the old output, turn **Include Timestamps** off.
+
+A node you add again, as when you move to the new package, starts with the newest defaults. Select the model the old node used.
 
 ## Resources
 
@@ -83,4 +153,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/n8n.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/n8n)
 
-[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)[Telnyx](https://docs.fish.audio/developer-guide/integrations/telnyx)
+[Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat)[Anam](https://docs.fish.audio/developer-guide/integrations/anam)

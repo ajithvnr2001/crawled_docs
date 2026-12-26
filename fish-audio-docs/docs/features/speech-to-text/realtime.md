@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.533594+00:00
+fetched_at: 2026-12-26T14:21:30.652764+00:00
 ---
 
 # Streaming Speech to Text - Fish Audio
@@ -315,7 +315,7 @@ So do not stop your agent on `speech_start` or on a `draft`: noise opens turns a
 
 ## Smart Turn Detection
 
-In the default `auto` mode, the server’s turn detection decides when a turn ends, from what was said and how, not from silence alone. Smart Turn Detection also works in [LiveKit Agents](https://docs.fish.audio/developer-guide/integrations/livekit) (Python): use the plugin’s `fishaudio.STT()` and pass `turn_handling=TurnHandlingOptions(turn_detection="stt")` (from `livekit.agents`) to `AgentSession`.
+In the default `auto` mode, the server’s turn detection decides when a turn ends, from what was said and how, not from silence alone. Smart Turn Detection also works in [LiveKit Agents](https://docs.fish.audio/developer-guide/integrations/livekit/turns-and-interruptions) (Python): use the plugin’s `fishaudio.STT()` and pass `turn_handling=TurnHandlingOptions(turn_detection="stt")` (from `livekit.agents`) to `AgentSession`.
 
 ### Eager end of turn
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/choose-voice-agent/
 title: Choose how to build a voice agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.856156+00:00
+fetched_at: 2026-12-26T14:21:30.457049+00:00
 ---
 
 # Choose how to build a voice agent - Fish Audio
@@ -179,8 +179,8 @@ Price| From [$0.0325 / min](https://docs.fish.audio/agents/pricing) through Dec 
     
 
   * **LiveKit, through LiveKit Inference:** `AgentSession(llm="fishaudio/realtime-1-mini")`, with LiveKit credentials (Python, `livekit-agents` 1.9.4 or later).
-  * **LiveKit, with your Fish Audio key:** `AgentSession(llm=fishaudio.realtime.RealtimeModel())` after `from livekit.plugins import fishaudio` (`livekit-plugins-fishaudio` 1.9.3 or later; Node.js: `@livekit/agents-plugin-fishaudio` 1.12.1 or later).
-  * **Pipecat:** no Realtime API service; [Chat Completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions) works through `OpenAILLMService(base_url="https://api.fish.audio/v1", settings=OpenAILLMService.Settings(model="realtime-1-mini"))` from `pipecat.services.openai.llm` (text replies, `pipecat-ai` 1.19.0 or later).
+  * **[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit), with your Fish Audio key:** `AgentSession(llm=fishaudio.realtime.RealtimeModel())` after `from livekit.plugins import fishaudio` (`livekit-plugins-fishaudio` 1.9.3 or later; Node.js: `@livekit/agents-plugin-fishaudio` 1.12.1 or later).
+  * **[Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat):** no Realtime API service; [Chat Completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions) works through `OpenAILLMService(api_key=os.environ["FISH_API_KEY"], base_url="https://api.fish.audio/v1", settings=OpenAILLMService.Settings(model="realtime-1-mini"))` from `pipecat.services.openai.llm` (text replies, `pipecat-ai` 1.19.0 or later).
   * **Price:** Chat Completions is billed by tokens ([Fish Realtime pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#fish-realtime)).
   * [Quickstart →](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#quickstart)
 
@@ -264,8 +264,8 @@ Live 3 (`live-3`) is the model, also on the Agent Platform; the Duplex API is th
     
 
   * **Audio-only turns:** with `turns.transcription: false`, Fish Audio marks each turn in the audio instead of transcribing it, for your own recognizer or an LLM that reads audio (Python 1.18.0, JavaScript 0.17.0, Go v1.12.0 or later).
-  * **LiveKit:** `AgentSession(llm=fishaudio.realtime.ConverseModel(llm=...))` after `from livekit.plugins import fishaudio`, with your Fish Audio key (Python, `livekit-plugins-fishaudio` 1.9.2 or later). It always transcribes the caller: your LLM gets text.
-  * **Pipecat:** no Duplex API service yet.
+  * **[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit):** `AgentSession(llm=fishaudio.realtime.ConverseModel(llm=...))` after `from livekit.plugins import fishaudio`, with your Fish Audio key (Python, `livekit-plugins-fishaudio` 1.9.2 or later). It always transcribes the caller: your LLM gets text.
+  * **[Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat):** no Duplex API service yet.
   * **Price:** [Duplex API pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#duplex-api).
   * [Quickstart →](https://docs.fish.audio/features/duplex-api#connect-with-an-sdk)
 
@@ -329,8 +329,8 @@ Live 3 (`live-3`) is the model, also on the Agent Platform; the Duplex API is th
     	ctx, text, tts, nil)
     
 
-  * **LiveKit:** `AgentSession(stt="fishaudio/transcribe-stream-2", llm=..., tts="fishaudio/s3-pro")` through LiveKit Inference (no Fish Audio key; Python, `livekit-agents` 1.9.4 or later). With your Fish Audio key: `fishaudio.STT()` (Python only) and `fishaudio.TTS()` from `livekit.plugins`, which use these models by default since `livekit-plugins-fishaudio` 1.9.1.
-  * **Pipecat:** `FishAudioTTSService` speaks (`pipecat-ai[fish]`, `s3-pro` by default since `pipecat-ai` 1.19.0); no Fish Speech to Text service yet.
+  * **[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit):** `AgentSession(stt="fishaudio/transcribe-stream-2", llm=..., tts="fishaudio/s3-pro")` through LiveKit Inference (no Fish Audio key; Python, `livekit-agents` 1.9.4 or later). With your Fish Audio key: `fishaudio.STT()` (Python only) and `fishaudio.TTS()` from `livekit.plugins`, which use these models by default since `livekit-plugins-fishaudio` 1.9.1.
+  * **[Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat):** `FishAudioTTSService` speaks (`pipecat-ai[fish]`, `s3-pro` by default since `pipecat-ai` 1.19.0); no Fish Speech to Text service yet.
   * [Quickstart →](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent)
 
 

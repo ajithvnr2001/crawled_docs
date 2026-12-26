@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.901801+00:00
+fetched_at: 2026-12-26T14:21:30.038278+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -93,7 +93,7 @@ Fill in `config.toml` with your Fish Audio API key and Vertex AI credentials pat
 
 ## Connect with an SDK
 
-The Python, JavaScript, and Go SDKs open the connection for you: `client.duplex.converse()` in `fish-audio-sdk` 1.16.0 or later, `fishAudio.duplex.converse()` in `fish-audio` 0.15.0 or later (Node.js only), and `client.Duplex.Converse()` in `fish-audio-go` 1.10.0 or later. The SDK sends `session.start`, encodes every frame as MessagePack, starts sending your audio after `session.started`, and sends silence when your audio falls behind real time, so the session’s audio clock keeps running. Install the SDK first: `pip install --upgrade fish-audio-sdk`, `npm install fish-audio`, or, in a Go module, `go get github.com/fishaudio/fish-audio-go`. This program is one complete turn. The caller’s question is read from `question.pcm` (16-bit mono PCM at 16 kHz) at real-time pace, the agent answers with your text, all of the agent’s audio, silence included, is saved to `agent.pcm`, and the call ends after the answer’s `reply.done`. To make `question.pcm` from a recording of one short spoken question, run `ffmpeg -i question.wav -ac 1 -ar 16000 -f s16le question.pcm`.
+Building on LiveKit Agents in Python? Use `ConverseModel` from the [Fish Audio plugin for LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit) instead: it opens the connection and calls your LLM. The Python, JavaScript, and Go SDKs open the connection for you: `client.duplex.converse()` in `fish-audio-sdk` 1.16.0 or later, `fishAudio.duplex.converse()` in `fish-audio` 0.15.0 or later (Node.js only), and `client.Duplex.Converse()` in `fish-audio-go` 1.10.0 or later. The SDK sends `session.start`, encodes every frame as MessagePack, starts sending your audio after `session.started`, and sends silence when your audio falls behind real time, so the session’s audio clock keeps running. Install the SDK first: `pip install --upgrade fish-audio-sdk`, `npm install fish-audio`, or, in a Go module, `go get github.com/fishaudio/fish-audio-go`. This program is one complete turn. The caller’s question is read from `question.pcm` (16-bit mono PCM at 16 kHz) at real-time pace, the agent answers with your text, all of the agent’s audio, silence included, is saved to `agent.pcm`, and the call ends after the answer’s `reply.done`. To make `question.pcm` from a recording of one short spoken question, run `ffmpeg -i question.wav -ac 1 -ar 16000 -f s16le question.pcm`.
 
 Python
 
@@ -415,7 +415,7 @@ To use your own speech recognizer, or an LLM that reads caller audio directly, s
     
 
   * **`turns.transcription`** (default `true`): When `false`, Fish emits the same turn lifecycle: `turn.committed` and `turn.dropped` need no flag, and the other events come only when you turn them on, as in transcribed mode: `turn.eager` and `turn.resumed` with `turns.eager`, `turn.backchannel` with `turns.backchannel`, and `turn.speech_started` and `turn.speech_ended` with `turns.speech_started`. These flags default to `false`. `turn.eager` and `turn.committed` carry `text: null` and `language: null`, and `turn.backchannel` carries `text: null`. `turn.interim` is not emitted (even if `turns.interim: true`), `turn.committed.kind` is always `"turn"`, and `turn.dropped` only fires on `asr_lost`.
-  * **`turns.eagerness`** (`"default"` or `"low"`, optional): Accepted only when `turns.transcription` is `false` (sending `eagerness` with `transcription: true` fails with `invalid_session_start`). `"default"` favors lower turn-end latency; `"low"` waits longer before ending a turn.
+  * **`turns.eagerness`** (`"default"` or `"low"`, optional): For audio-only turns, with `turns.transcription` set to `false`. With transcription on, the session still starts, but don’t rely on `eagerness` to change when a turn ends. `"default"` favors lower turn-end latency; `"low"` waits longer before ending a turn.
   * **`audio_start_ms` and `audio_end_ms`**: Integer offsets on `turn.eager` and `turn.committed` (and `audio_start_ms` on `turn.speech_started`), measured in milliseconds from sample 0 of the `audio` frames sent to the server — including frames sent before `session.started`, audio sent during `listen.pause`, and any silence frames inserted by an SDK, while excluding server-generated keepalives. (When `turns.transcription` is `true`, these fields are `null`.)
 
 Keep a copy of every `audio` frame you send, silence included, and turn off the silence the SDK adds: `silence_fill=False` in Python, `silenceFill: false` in JavaScript, `DisableSilenceFill: true` in Go. Send silence yourself while the caller is quiet: the session closes after 30 seconds without audio (300 during `listen.pause`). Slice `[audio_start_ms, audio_end_ms)` when `turn.eager` or `turn.committed` arrives, pass that audio slice to your recognizer or audio-in LLM, and stream the reply text back over `reply.text` (with `for: eager_id` during speculative eager turns). Cancel in-flight speculative generation on `turn.resumed`, and reconcile interrupted replies using `reply.done.heard_text` as in transcribed mode.

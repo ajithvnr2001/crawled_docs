@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.463254+00:00
+fetched_at: 2026-12-26T14:21:30.808619+00:00
 ---
 
 # Errors - Fish Audio
@@ -42,7 +42,7 @@ Most Fish Audio errors come back as JSON with a `message` and a `status` (other 
     { "message": "Invalid Token", "status": 401 }
     
 
-Log the `x-fish-trace-id` header of text-to-speech and speech-to-text responses, and include it when you contact support. Voice Agents API (`/v1/agent/*`) errors are listed in [Agent errors](https://docs.fish.audio/api-reference/agent-errors).
+Log the `x-fish-trace-id` header of text-to-speech and speech-to-text responses, and include it when you contact support. Voice Agents API (`/v1/agent/*`) errors are listed in [Agent errors](https://docs.fish.audio/api-reference/agent-errors). No error, but your voice agent behaves badly on the call? See [Fix a bad call](https://docs.fish.audio/features/fix-a-bad-call).
 
 ## Find your error
 

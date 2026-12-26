@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/echo-cancellation/
 title: Echo Cancellation - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.141508+00:00
+fetched_at: 2026-12-26T14:21:29.705602+00:00
 ---
 
 # Echo Cancellation - Fish Audio
@@ -48,7 +48,7 @@ Cancel echo on the device that records and plays, before you send the audio. The
   * The transcript shows the agent’s words as the user’s.
   * On a phone call, the agent is slow to respond after a short answer.
 
-Put on headphones. If this stops, the cause was echo; if not, look at [background sound and turn settings](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent#handle-interruptions-and-backchannels).
+Put on headphones. If this stops, the cause was echo. If not, find what you hear in [Fix a bad call](https://docs.fish.audio/features/fix-a-bad-call), or look at [background sound and turn settings](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent#handle-interruptions-and-backchannels) in your own pipeline.
 
 ## Find your setup
 
@@ -58,8 +58,8 @@ Web page or app: Browser, iOS, Android| Add the code for your platform
 Python on a laptop, kiosk or robot| Add one file, `echo_free_audio.py`  
 Node.js on a laptop, kiosk or robot| Record and play in a browser page  
 Agent Platform, with a Fish Audio Agents SDK| Nothing: on by default ([web, React Native](https://github.com/fishaudio/fish-agent-sdk/blob/main/packages/client/src/transport/livekit.ts), [iOS](https://github.com/fishaudio/fish-agent-ios/blob/main/docs/ios.md), [Android](https://github.com/fishaudio/fish-agent-android/blob/main/docs/android.md#echo-cancellation))  
-LiveKit agent, web or mobile client| Nothing: on by default in the JavaScript, Swift and Android clients  
-Pipecat agent, web client| Nothing with [Daily](https://docs.daily.co/docs/guides/features/dial-in-dial-out#echo-cancellation-and-noise-suppression-on-phone-and-sip-audio) or SmallWebRTC. WebSocket plays at a forced rate: test it in Firefox  
+[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit) agent, web or mobile client| Nothing: on by default in the JavaScript, Swift and Android clients  
+[Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat) agent, web client| Nothing with [Daily](https://docs.daily.co/docs/guides/features/dial-in-dial-out#echo-cancellation-and-noise-suppression-on-phone-and-sip-audio) or SmallWebRTC. WebSocket plays at a forced rate: test it in Firefox  
 Pipecat agent, mobile client| Test it; do not add a second microphone  
 LiveKit or Pipecat agent, client you wrote yourself| Add the code for your platform to the client  
 Pipecat with `LocalAudioTransport`| It has none: mute while the agent talks  
@@ -519,7 +519,7 @@ The phone network removes echo made by its own lines. It does not remove the age
   2. **Listen to the caller’s side alone.** On the Agent Platform, download the [`user` track](https://docs.fish.audio/agents/monitor/conversation-history#download-recordings) of the call. In your own backend, save the audio you receive from the phone provider.
   3. **Any agent voice in it is echo.** Ask callers to hold the phone to their ear, ask your phone provider about _acoustic_ echo cancellation (line echo cancellation does not help here), or use the settings below.
 
-LiveKit Agents and Pipecat do not remove phone echo before the audio reaches Fish Audio. With either one, ask your phone provider for acoustic echo cancellation, or mute while the agent talks. Their mute ends soon after the agent stops, so the end of a late echo can still get through. No echo, but still slow? On the Duplex API, turn on `turns.eager`, which is off by default, and [prepare the reply during the pause](https://docs.fish.audio/features/duplex-api#2-prepare-a-response-during-a-pause).
+[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit) and [Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat) agents do not remove phone echo before the audio reaches Fish Audio. With either one, ask your phone provider for acoustic echo cancellation, or mute while the agent talks. Their mute ends soon after the agent stops, so the end of a late echo can still get through. No echo, but still slow? On the Duplex API, turn on `turns.eager`, which is off by default, and [prepare the reply during the pause](https://docs.fish.audio/features/duplex-api#2-prepare-a-response-during-a-pause).
 
 ## Check that the echo is gone
 
@@ -600,4 +600,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/echo-cancellation.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/echo-cancellation)
 
-[Duplex API](https://docs.fish.audio/features/duplex-api)[Overview](https://docs.fish.audio/features/speech-to-text)
+[Duplex API](https://docs.fish.audio/features/duplex-api)[Fix a bad call](https://docs.fish.audio/features/fix-a-bad-call)

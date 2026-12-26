@@ -338,3 +338,8 @@
 {"url": "https://docs.fish.audio/features/fish-realtime-browser/", "file": "features/fish-realtime-browser.md", "title": "Talk to Fish Realtime in a browser - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/features/voice-cloning/record-a-sample/", "file": "features/voice-cloning/record-a-sample.md", "title": "Record a Voice Sample - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/features/echo-cancellation/", "file": "features/echo-cancellation.md", "title": "Echo Cancellation - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/overview/ai-agents/", "file": "overview/ai-agents.md", "title": "Connect your agent - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/integrations/livekit/plugin-options/", "file": "developer-guide/integrations/livekit/plugin-options.md", "title": "LiveKit: plugin options - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/integrations/livekit/turns-and-interruptions/", "file": "developer-guide/integrations/livekit/turns-and-interruptions.md", "title": "LiveKit: turns and interruptions - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/features/fix-a-bad-call/", "file": "features/fix-a-bad-call.md", "title": "Fix a bad call - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/integrations/openclaw/", "file": "developer-guide/integrations/openclaw.md", "title": "OpenClaw - Fish Audio", "method": "scrapling+scrapegraph"}

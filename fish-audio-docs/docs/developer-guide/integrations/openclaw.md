@@ -1,0 +1,95 @@
+---
+url: https://docs.fish.audio/developer-guide/integrations/openclaw/
+title: OpenClaw - Fish Audio
+method: scrapling+scrapegraph
+fetched_at: 2026-12-26T14:21:28.976052+00:00
+---
+
+# OpenClaw - Fish Audio
+
+> Source: https://docs.fish.audio/developer-guide/integrations/openclaw/
+
+## On this page
+
+Back to top
+
+  * Installation
+  * Configuration
+  * Choose a voice
+
+
+
+Use with AI agents
+
+# OpenClaw
+
+Copy pageCopy page
+
+Give your OpenClaw agent a Fish Audio voice.
+
+Copy pageCopy page
+
+[OpenClaw](https://github.com/openclaw/openclaw) is an open source personal agent that you talk to in your chat apps, and its Fish Audio plugin lets it answer in a voice you choose.
+
+## Installation
+
+You need a running OpenClaw Gateway, version 2026.12.21 or later, and a [Fish Audio API key](https://fish.audio/app/api-keys).
+    
+    
+    openclaw plugins install @openclaw/fish-audio-speech
+    
+
+Add your key to `~/.openclaw/.env` on the machine that runs the Gateway, then restart the Gateway:
+
+~/.openclaw/.env
+    
+    
+    FISH_API_KEY=your_api_key_here
+    
+
+## Configuration
+
+Merge this block into `~/.openclaw/openclaw.json`:
+
+~/.openclaw/openclaw.json
+    
+    
+    {
+      tts: {
+        // "inbound" speaks only after you send a voice message
+        auto: "always",
+        provider: "fish-audio",
+        providers: {
+          "fish-audio": {
+            model: "s3-pro",
+            // Sarah
+            speakerVoiceId: "933563129e564b19a115bedd57b7406a",
+          },
+        },
+      },
+    }
+    
+
+Keep the `model` line: without it, the plugin uses `s2.1-pro`. To hear it, send `/tts audio Hello from OpenClaw.` to your agent, or make a file on the Gateway’s machine:
+    
+    
+    openclaw infer tts convert --text "Hello from OpenClaw." --output ./hello.mp3
+    
+
+## Choose a voice
+
+Set `speakerVoiceId` to the ID of a voice from the [Fish Audio library](https://fish.audio/discovery/) or one of your own. The API calls it `reference_id`. To list your own voices and popular public ones with their IDs:
+    
+    
+    openclaw infer tts voices --provider fish-audio
+    
+
+For every other setting, see [Fish Audio in OpenClaw’s documentation](https://docs.openclaw.ai/providers/fish-audio).
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/openclaw.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/openclaw)
+
+[Coding Assistants](https://docs.fish.audio/developer-guide/resources/coding-agents)[Hermes Agent](https://docs.fish.audio/developer-guide/integrations/hermes-agent)

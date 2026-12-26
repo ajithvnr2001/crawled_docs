@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:16.322811+00:00
+fetched_at: 2026-12-26T14:21:29.509931+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -34,7 +34,7 @@ Copy pageCopy page
 
 Compare| Realtime API Like a phone call: the line stays open, and the caller can talk over the agent| Chat Completions Like trading voice messages: your app sends what the caller said, one reply comes back  
 ---|---|---  
-Use it when| Your app streams the live call to the model; so does the Fish Audio plugin for LiveKit| Your voice agent tool already decides turns: LiveKit Agents, Pipecat or Vapi through their OpenAI-compatible LLM; Retell through your custom LLM server  
+Use it when| Your app streams the live call to the model; so does the [Fish Audio plugin for LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)| Your voice agent tool already decides turns: LiveKit Agents, [Pipecat](https://docs.fish.audio/features/choose-voice-agent#fish-realtime) or Vapi through their OpenAI-compatible LLM; Retell through your custom LLM server  
 Who decides the caller has finished turn detection| The model (by default); the caller can interrupt| You or your voice agent tool  
 Who remembers the conversation| Fish Audio, during the call; you can’t choose where an added message goes| You: resend the conversation each request; you can insert memory between earlier turns  
 Audio| Both directions at once| A recording of the caller in; speech or text back  

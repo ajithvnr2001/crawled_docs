@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.494826+00:00
+fetched_at: 2026-12-26T14:21:28.906362+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -41,6 +41,8 @@ The Fish Audio Account MCP server lets your AI assistant browse the voice librar
 For agent drafts, call analytics, publishing and phone calls, add the separate [Voice Agents connection](https://docs.fish.audio/overview/mcp/voice-agents). You can use either connection on its own.
 
 ## Connect
+
+In Claude Code and Codex, the [Fish Audio plugin](https://docs.fish.audio/overview/ai-agents#plugin-for-claude-code-and-codex) adds this server together with the Fish Audio skills.
 
   * Claude Code
 
@@ -106,13 +108,15 @@ With the Gateway running, add the server in your terminal and sign in through yo
     openclaw mcp login fish-audio
     
 
-On a shared Gateway, review [OpenClaw’s credential sharing settings](https://docs.openclaw.ai/cli/mcp/transports) before signing in.
+On a shared Gateway, review [OpenClaw’s credential sharing settings](https://docs.openclaw.ai/cli/mcp/transports) before signing in.To make OpenClaw itself speak with Fish Audio, install the [OpenClaw speech plugin](https://docs.fish.audio/developer-guide/integrations/openclaw).
 
 Run this command, finish browser sign-in, and select the tools to enable.
     
     
     hermes mcp add fish-audio --url https://api.fish.audio/mcp --auth oauth
     
+
+To make Hermes itself speak and listen with Fish Audio, install the [Hermes Agent plugin](https://docs.fish.audio/developer-guide/integrations/hermes-agent).
 
 Go to `Settings → Cascade → MCP Servers → View raw config` (`~/.codeium/windsurf/mcp_config.json`) and add:
     
@@ -190,4 +194,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/mcp.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/mcp)
 
-[Voice Design](https://docs.fish.audio/overview/platform/create-voice/voice-design)[Tools](https://docs.fish.audio/overview/mcp/tools)
+[Connect your agent](https://docs.fish.audio/overview/ai-agents)[Tools](https://docs.fish.audio/overview/mcp/tools)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/pipecat/
 title: Pipecat - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:16.182496+00:00
+fetched_at: 2026-12-26T14:21:29.413691+00:00
 ---
 
 # Pipecat - Fish Audio
@@ -13,10 +13,9 @@ fetched_at: 2026-12-25T14:58:16.182496+00:00
 
 Back to top
 
-  * Prerequisites
   * Installation
-  * Configuration
-  * Basic usage
+  * Run a complete agent
+  * Text to speech
     * Key parameters
     * Prosody controls
   * Resources
@@ -29,38 +28,148 @@ Integrations
 
 Copy pageCopy page
 
-Build voice AI agents with Fish Audio and Pipecat
+Run a complete Pipecat agent with a Fish Audio voice, then choose its voice, model and pace.
 
 Copy pageCopy page
 
-[Pipecat](https://github.com/pipecat-ai/pipecat) is an open source framework for building voice and multimodal conversational AI. It handles the orchestration of audio, AI services, and conversation pipelines so you can focus on what makes your agent unique. Fish Audio integrates with Pipecat through `FishAudioTTSService`, which provides real-time text-to-speech synthesis using WebSocket streaming for low-latency conversational applications. For the other ways to build a voice agent with Fish Audio, see [Choose how to build a voice agent](https://docs.fish.audio/features/choose-voice-agent). To keep the agent from hearing itself, see [Echo Cancellation](https://docs.fish.audio/features/echo-cancellation).
+[Pipecat](https://github.com/pipecat-ai/pipecat) is an open source framework for voice agents. `FishAudioTTSService` gives your Pipecat agent a Fish Audio voice.
 
-## Prerequisites
-
-  * A [Fish Audio account](https://fish.audio) with an API key
-  * Python 3.11 or higher (current `pipecat-ai` releases require it)
-
-
+Part of Fish Audio| In Pipecat  
+---|---  
+[Text to speech](https://docs.fish.audio/features/text-to-speech/realtime)| `FishAudioTTSService`, on this page  
+[Fish Realtime](https://docs.fish.audio/features/fish-realtime)| As your LLM, with text replies: [use `OpenAILLMService`](https://docs.fish.audio/features/choose-voice-agent#fish-realtime)  
+[Duplex API](https://docs.fish.audio/features/duplex-api)| Not a Pipecat service. Connect [with an SDK](https://docs.fish.audio/features/duplex-api#connect-with-an-sdk) instead, or use [LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)  
+[Speech to text](https://docs.fish.audio/features/speech-to-text/realtime)| Not a Pipecat service. Use another provider’s, as in the agent below  
+  
+Not sure what to build on? [Choose how to build a voice agent](https://docs.fish.audio/features/choose-voice-agent).
 
 ## Installation
 
-Install Pipecat with Fish Audio support:
+You need a [Fish Audio API key](https://fish.audio/app/api-keys), an OpenAI API key for the sample, and Python 3.11 or later.
     
     
-    pip install "pipecat-ai[fish]"
-    
-
-## Configuration
-
-Set your Fish Audio API key as an environment variable:
-    
-    
+    pip install "pipecat-ai[fish,openai,webrtc,runner]>=1.19.0"
     export FISH_API_KEY=your_api_key_here
+    export OPENAI_API_KEY=your_openai_key
     
 
-## Basic usage
+In a project that already has the other parts, `pipecat-ai[fish]` is enough.
 
-Add `FishAudioTTSService` to your Pipecat pipeline:
+## Run a complete agent
+
+OpenAI listens and thinks, Fish Audio speaks. Save this file as `bot.py`:
+
+bot.py
+    
+    
+    import os
+    
+    from pipecat.frames.frames import LLMRunFrame
+    from pipecat.pipeline.pipeline import Pipeline
+    from pipecat.pipeline.worker import PipelineWorker
+    from pipecat.processors.aggregators.llm_context import LLMContext
+    from pipecat.processors.aggregators.llm_response_universal import (
+        LLMContextAggregatorPair,
+    )
+    from pipecat.runner.types import RunnerArguments
+    from pipecat.runner.utils import create_transport
+    from pipecat.services.fish.tts import FishAudioTTSService
+    from pipecat.services.openai.llm import OpenAILLMService
+    from pipecat.services.openai.stt import OpenAISTTService
+    from pipecat.workers.runner import WorkerRunner
+    
+    
+    async def bot(runner_args: RunnerArguments):
+        transport = await create_transport(runner_args)
+    
+        # Listen
+        stt = OpenAISTTService(api_key=os.environ["OPENAI_API_KEY"])
+    
+        # Think
+        llm = OpenAILLMService(
+            api_key=os.environ["OPENAI_API_KEY"],
+            settings=OpenAILLMService.Settings(
+                model="gpt-6.1-terra",
+                system_instruction=(
+                    "You are a friendly voice assistant. "
+                    "Answer in one or two short sentences, "
+                    "unless you are asked for a story."
+                ),
+            ),
+        )
+    
+        # Speak
+        tts = FishAudioTTSService(
+            api_key=os.environ["FISH_API_KEY"],
+            settings=FishAudioTTSService.Settings(
+                voice="933563129e564b19a115bedd57b7406a",  # Sarah
+            ),
+        )
+    
+        context = LLMContext()
+        user, assistant = LLMContextAggregatorPair(context)
+    
+        worker = PipelineWorker(
+            Pipeline(
+                [
+                    transport.input(),
+                    stt,
+                    user,
+                    llm,
+                    tts,
+                    transport.output(),
+                    assistant,
+                ]
+            )
+        )
+        runner = WorkerRunner(handle_sigint=runner_args.handle_sigint)
+        await runner.add_workers(worker)
+    
+        @transport.event_handler("on_client_connected")
+        async def greet(transport, client):
+            context.add_message(
+                {"role": "user", "content": "Greet me and offer your help."}
+            )
+            await worker.queue_frames([LLMRunFrame()])
+    
+        @transport.event_handler("on_client_disconnected")
+        async def hang_up(transport, client):
+            await runner.cancel()
+    
+        await runner.run()
+    
+    
+    if __name__ == "__main__":
+        from pipecat.runner.run import main
+    
+        main()
+    
+
+1
+
+Start it
+    
+    
+    python bot.py
+    
+
+2
+
+Talk to it
+
+Open <http://localhost:7860>, select **Connect** and allow the microphone. The agent greets you.
+
+3
+
+Interrupt it
+
+Ask for a story, then talk over it. The agent stops and answers you.
+
+Pipecat decides when the caller has finished; [its turn settings](https://docs.pipecat.ai/pipecat/learn/speech-input) change that. If the agent hears itself, [cancel the echo](https://docs.fish.audio/features/echo-cancellation).
+
+## Text to speech
+
+Choose the voice and the model of `FishAudioTTSService`:
     
     
     import os
@@ -98,8 +207,8 @@ To change how the voice speaks, set these fields in the `settings` of the sample
     
     settings=FishAudioTTSService.Settings(
         latency="balanced",      # "normal", "balanced" or "low"
-        prosody_speed=1.2,       # 0.5 to 2.0
-        prosody_volume=0,        # Volume adjustment in dB
+        prosody_speed=1.2,       # 0.5 to 2.0, normal is 1.0
+        prosody_volume=0,        # In dB, above 0 is louder
         normalize=True,          # Text normalization (numbers, dates)
     )
     
@@ -118,4 +227,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/pipecat.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/pipecat)
 
-[Brand Guidelines](https://docs.fish.audio/developer-guide/resources/brand)[LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit)
+[Telnyx](https://docs.fish.audio/developer-guide/integrations/telnyx)[n8n](https://docs.fish.audio/developer-guide/integrations/n8n)
