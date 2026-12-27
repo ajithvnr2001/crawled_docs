@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/builder/create-a-build-from-a-comfyui-desktop-snapshot/
 title: Create a build from a ComfyUI Desktop snapshot - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:59.163334+00:00
+fetched_at: 2026-12-27T14:17:49.195969+00:00
 ---
 
 # Create a build from a ComfyUI Desktop snapshot - ComfyUI

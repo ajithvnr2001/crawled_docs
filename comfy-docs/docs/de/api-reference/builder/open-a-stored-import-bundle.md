@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/open-a-stored-import-bundle/
 title: Open a stored import bundle - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:43.993029+00:00
+fetched_at: 2026-12-27T14:17:54.496731+00:00
 ---
 
 # Open a stored import bundle - ComfyUI

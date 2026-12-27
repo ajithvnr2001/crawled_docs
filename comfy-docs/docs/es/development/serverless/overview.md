@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/serverless/overview/
 title: Gestionar despliegues de Comfy Cloud y versiones de Build - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:06:50.516943+00:00
+fetched_at: 2026-12-27T14:17:45.720928+00:00
 ---
 
 # Gestionar despliegues de Comfy Cloud y versiones de Build - ComfyUI
@@ -438,7 +438,7 @@ Envía el nombre, el tamaño y el hash SHA-256 del archivo. `kind` siempre es `m
       -d "{\"kind\": \"model\", \"filename\": \"$FILE\", \"sizeBytes\": $SIZE, \"sha256\": \"$SHA256\"}"
     
 
-La respuesta contiene el `blobId` de la subida, un `uploadUrl` y `expiresAt`, el momento en que el enlace deja de funcionar:
+Para una subida nueva, la respuesta incluye `blobId`, `uploadUrl` y `expiresAt`, el momento en que caduca el enlace:
     
     
     {
@@ -449,11 +449,13 @@ La respuesta contiene el `blobId` de la subida, un `uploadUrl` y `expiresAt`, el
     }
     
 
+Builder intenta reutilizar una subida del mismo espacio de trabajo, aunque el nombre del archivo sea distinto. Comprueba primero `deduplicated`. Si es `true`, no hay `uploadUrl`: omite la subida y usa el `blobId` devuelto para añadir el modelo al despliegue. Para forzar una subida nueva, añade `"reuse": false` a la solicitud.
+
 2
 
 Subir el archivo
 
-Haz un PUT del archivo a `uploadUrl` antes de `expiresAt`. El enlace solo acepta un cuerpo del tamaño que declaraste y necesita la cabecera `x-goog-if-generation-match: 0`:
+Si `deduplicated` es `false`, haz un PUT del archivo a `uploadUrl` antes de `expiresAt`. El enlace solo acepta un cuerpo del tamaño declarado y requiere la cabecera `x-goog-if-generation-match: 0`:
     
     
     curl -sS -X PUT "<uploadUrl>" \
@@ -508,7 +510,7 @@ Lista los modelos del despliegue:
     }
     
 
-Si no recibiste respuesta a una adición, envía la misma adición otra vez. Mientras el archivo muestra `adding`, la misma subida, carpeta y nombre devuelven la misma entrada.**Subir un archivo grande por partes.** Para un archivo grande, pide la subida por partes, para que un enlace caducado o una conexión perdida no reinicien el archivo entero. Añade `"parts": true` a la solicitud de subida. La respuesta contiene entonces una lista `parts` en lugar de un solo `uploadUrl`. Un archivo se divide en 32 partes como máximo, de al menos 64 MiB cada una, y puede llegar a 128 GiB.
+Si no recibiste respuesta a una adición, envía la misma adición otra vez. Mientras el archivo muestra `adding`, la misma subida, carpeta y nombre devuelven la misma entrada.**Subir un archivo grande por partes.** Añade `"parts": true` para que un enlace caducado o una conexión interrumpida no obliguen a reiniciar toda la subida. Comprueba primero `deduplicated`. Si es `true`, la respuesta no incluye ni `parts` ni `uploadUrl`: omite todos los pasos siguientes, incluido `/complete`, y añade el modelo con `blobId`. De lo contrario, la respuesta incluye una lista `parts` en lugar de un solo `uploadUrl`. El archivo puede ocupar hasta 128 GiB y se divide en un máximo de 32 partes (una sola si ocupa menos de 128 MiB).
 
   1. Haz un PUT de los bytes de cada parte, desde `offsetBytes` durante `sizeBytes` bytes del archivo, al `uploadUrl` de esa parte, con la misma cabecera `x-goog-if-generation-match: 0`.
   2. Si los enlaces caducan antes de que estén todas las partes, envía `POST https://platformapi.comfy.org/builder/v1/blobs/<blobId>/parts` para obtener enlaces nuevos de las partes aún no almacenadas.
@@ -794,6 +796,8 @@ Prepara un JSON de flujo de trabajo para una solicitud a la API o diagnostica su
 ## Empezar con comfy-cli
 
 Instala comfy-cli e inicia sesión en Comfy Cloud con `comfy cloud login`.
+
+Última modificación el 27 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

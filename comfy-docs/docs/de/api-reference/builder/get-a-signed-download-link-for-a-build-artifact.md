@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/get-a-signed-download-link-for-a-build-artifact/
 title: Get a signed download link for a build artifact - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:43.056619+00:00
+fetched_at: 2026-12-27T14:17:50.601458+00:00
 ---
 
 # Get a signed download link for a build artifact - ComfyUI

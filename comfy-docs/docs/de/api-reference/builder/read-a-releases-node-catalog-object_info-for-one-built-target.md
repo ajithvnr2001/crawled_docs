@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/read-a-releases-node-catalog-object_info-for-one-built-target/
 title: Read a release's node catalog (object_info) for one built target - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:44.437646+00:00
+fetched_at: 2026-12-27T14:17:51.175797+00:00
 ---
 
 # Read a release's node catalog (object_info) for one built target - ComfyUI

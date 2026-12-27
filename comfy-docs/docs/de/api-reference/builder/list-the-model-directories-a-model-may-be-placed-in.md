@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/list-the-model-directories-a-model-may-be-placed-in/
 title: List the model directories a model may be placed in - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:43.462700+00:00
+fetched_at: 2026-12-27T14:17:54.014818+00:00
 ---
 
 # List the model directories a model may be placed in - ComfyUI

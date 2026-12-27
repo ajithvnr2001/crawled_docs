@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/builder/read-the-custom-node-packs-a-release-built-without-for-one-built-target/
 title: Read the custom node packs a release built without, for one built target - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:51.370641+00:00
+fetched_at: 2026-12-27T14:17:55.235507+00:00
 ---
 
 # Read the custom node packs a release built without, for one built target - ComfyUI

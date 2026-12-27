@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/builder/read-a-releases-full-build-log/
 title: Read a release's full build log - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:01.920078+00:00
+fetched_at: 2026-12-27T14:17:47.033653+00:00
 ---
 
 # Read a release's full build log - ComfyUI

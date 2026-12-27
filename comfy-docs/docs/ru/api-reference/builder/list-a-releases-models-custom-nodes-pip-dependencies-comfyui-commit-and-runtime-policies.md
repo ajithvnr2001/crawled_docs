@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/builder/list-a-releases-models-custom-nodes-pip-dependencies-comfyui-commit-and-runtime-policies/
 title: List a release's models, custom nodes, pip dependencies, ComfyUI commit and runtime policies - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:01.050193+00:00
+fetched_at: 2026-12-27T14:17:47.326292+00:00
 ---
 
 # List a release's models, custom nodes, pip dependencies, ComfyUI commit and runtime policies - ComfyUI

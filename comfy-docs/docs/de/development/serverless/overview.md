@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/serverless/overview/
 title: Comfy Cloud Deployments und Build-Versionen verwalten - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:06:51.538120+00:00
+fetched_at: 2026-12-27T14:17:46.425947+00:00
 ---
 
 # Comfy Cloud Deployments und Build-Versionen verwalten - ComfyUI
@@ -438,7 +438,7 @@ Senden Sie den Dateinamen, die Größe und den SHA-256-Hash. `kind` ist immer `m
       -d "{\"kind\": \"model\", \"filename\": \"$FILE\", \"sizeBytes\": $SIZE, \"sha256\": \"$SHA256\"}"
     
 
-Die Antwort enthält die `blobId` des Uploads, eine `uploadUrl` und `expiresAt`, den Zeitpunkt, zu dem der Link nicht mehr funktioniert:
+Bei einem neuen Upload enthält die Antwort `blobId`, `uploadUrl` und `expiresAt`, den Zeitpunkt, zu dem der Link abläuft:
     
     
     {
@@ -449,11 +449,13 @@ Die Antwort enthält die `blobId` des Uploads, eine `uploadUrl` und `expiresAt`,
     }
     
 
+Builder versucht, einen bestehenden Upload im selben Workspace wiederzuverwenden, auch wenn der Dateiname anders ist. Prüfen Sie zuerst `deduplicated`. Ist der Wert `true`, gibt es keine `uploadUrl`. Überspringen Sie den Upload und verwenden Sie die zurückgegebene `blobId`, um das Modell zum Deployment hinzuzufügen. Um einen neuen Upload zu erzwingen, fügen Sie der Anfrage `"reuse": false` hinzu.
+
 2
 
 Datei hochladen
 
-Senden Sie die Datei mit PUT vor `expiresAt` an `uploadUrl`. Der Link akzeptiert nur einen Body in der von Ihnen angegebenen Größe und benötigt den Header `x-goog-if-generation-match: 0`:
+Wenn `deduplicated` den Wert `false` hat, senden Sie die Datei per PUT vor `expiresAt` an `uploadUrl`. Der Link akzeptiert nur einen Request-Body mit der angegebenen Größe und benötigt den Header `x-goog-if-generation-match: 0`:
     
     
     curl -sS -X PUT "<uploadUrl>" \
@@ -508,7 +510,7 @@ Listen Sie die Modelle des Deployments auf:
     }
     
 
-Wenn Sie keine Antwort auf eine Anfrage zum Hinzufügen erhalten haben, senden Sie dieselbe Anfrage erneut. Solange für die Datei `adding` angezeigt wird, liefern derselbe Upload, derselbe Ordner und derselbe Name denselben Eintrag.**Eine große Datei in Teilen hochladen.** Fragen Sie bei einer großen Datei den Upload in Teilen an, damit ein abgelaufener Link oder eine unterbrochene Verbindung nicht die ganze Datei neu startet. Fügen Sie `"parts": true` zur Upload-Anfrage hinzu. Die Antwort enthält dann eine `parts`-Liste statt einer einzelnen `uploadUrl`. Eine Datei wird in höchstens 32 Teile von mindestens je 64 MiB aufgeteilt und kann bis zu 128 GiB groß sein.
+Wenn Sie keine Antwort auf eine Anfrage zum Hinzufügen erhalten haben, senden Sie dieselbe Anfrage erneut. Solange für die Datei `adding` angezeigt wird, liefern derselbe Upload, derselbe Ordner und derselbe Name denselben Eintrag.**Eine große Datei in Teilen hochladen.** Fügen Sie `"parts": true` hinzu, damit ein abgelaufener Link oder eine unterbrochene Verbindung nicht den gesamten Upload neu startet. Prüfen Sie zuerst `deduplicated`. Ist der Wert `true`, enthält die Antwort weder `parts` noch `uploadUrl`. Überspringen Sie alle folgenden Schritte einschließlich `/complete` und fügen Sie das Modell mit `blobId` hinzu. Andernfalls enthält die Antwort eine `parts`-Liste statt einer einzelnen `uploadUrl`. Die Datei kann bis zu 128 GiB groß sein und wird in höchstens 32 Teile aufgeteilt (unter 128 MiB in nur einen Teil).
 
   1. Senden Sie die Bytes jedes Teils, beginnend bei `offsetBytes` für `sizeBytes` Bytes der Datei, per PUT an die `uploadUrl` des jeweiligen Teils, mit demselben Header `x-goog-if-generation-match: 0`.
   2. Wenn Links ablaufen, bevor alle Teile angekommen sind, senden Sie `POST https://platformapi.comfy.org/builder/v1/blobs/<blobId>/parts`, um frische Links für die noch nicht gespeicherten Teile zu erhalten.
@@ -794,6 +796,8 @@ Ein Workflow-JSON für eine API-Anfrage vorbereiten oder bei seinen Eingängen u
 ## Loslegen mit comfy-cli
 
 comfy-cli installieren und sich mit `comfy cloud login` bei Comfy Cloud anmelden.
+
+Zuletzt geändert am 27. Dezember 2026
 
 War diese Seite hilfreich?
 

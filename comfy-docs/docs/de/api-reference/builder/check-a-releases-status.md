@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/check-a-releases-status/
 title: Check a release's status - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.892751+00:00
+fetched_at: 2026-12-27T14:17:51.799685+00:00
 ---
 
 # Check a release's status - ComfyUI

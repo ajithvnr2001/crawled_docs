@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/delete-a-private-upload/
 title: Delete a private upload - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:42.546832+00:00
+fetched_at: 2026-12-27T14:17:50.411197+00:00
 ---
 
 # Delete a private upload - ComfyUI

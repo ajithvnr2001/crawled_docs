@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/get-fresh-links-for-the-pieces-of-an-upload-not-landed-yet/
 title: Get fresh links for the pieces of an upload not landed yet - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:43.245490+00:00
+fetched_at: 2026-12-27T14:17:50.785367+00:00
 ---
 
 # Get fresh links for the pieces of an upload not landed yet - ComfyUI

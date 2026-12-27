@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/builder/build-an-additional-target-for-a-cut-release/
 title: Build an additional target for a cut release - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:59.254838+00:00
+fetched_at: 2026-12-27T14:17:46.831539+00:00
 ---
 
 # Build an additional target for a cut release - ComfyUI

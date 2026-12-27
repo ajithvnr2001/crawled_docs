@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/builder/name-releases-by-their-build-and-version/
 title: Name releases by their build and version - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:51.910894+00:00
+fetched_at: 2026-12-27T14:17:56.876217+00:00
 ---
 
 # Name releases by their build and version - ComfyUI

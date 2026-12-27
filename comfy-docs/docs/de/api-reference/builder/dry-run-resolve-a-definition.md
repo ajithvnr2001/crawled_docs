@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/dry-run-resolve-a-definition/
 title: Dry-run resolve a definition - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:42.485931+00:00
+fetched_at: 2026-12-27T14:17:51.486279+00:00
 ---
 
 # Dry-run resolve a definition - ComfyUI

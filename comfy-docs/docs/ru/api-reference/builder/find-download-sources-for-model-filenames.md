@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/builder/find-download-sources-for-model-filenames/
 title: Find download sources for model filenames - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:00.644286+00:00
+fetched_at: 2026-12-27T14:17:49.490771+00:00
 ---
 
 # Find download sources for model filenames - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/list-the-curated-base-images-a-build-may-build-on/
 title: List the curated base images a build may build on - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:43.655590+00:00
+fetched_at: 2026-12-27T14:17:53.725428+00:00
 ---
 
 # List the curated base images a build may build on - ComfyUI

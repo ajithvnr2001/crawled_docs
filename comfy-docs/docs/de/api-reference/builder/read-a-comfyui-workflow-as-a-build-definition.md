@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/read-a-comfyui-workflow-as-a-build-definition/
 title: Read a ComfyUI workflow as a build definition - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:43.783343+00:00
+fetched_at: 2026-12-27T14:17:52.760944+00:00
 ---
 
 # Read a ComfyUI workflow as a build definition - ComfyUI

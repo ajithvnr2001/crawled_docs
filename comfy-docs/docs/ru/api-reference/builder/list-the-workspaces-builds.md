@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/builder/list-the-workspaces-builds/
 title: List the workspace's builds - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:01.441449+00:00
+fetched_at: 2026-12-27T14:17:49.301548+00:00
 ---
 
 # List the workspace's builds - ComfyUI

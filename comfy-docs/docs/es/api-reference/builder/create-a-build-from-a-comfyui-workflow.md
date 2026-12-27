@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/builder/create-a-build-from-a-comfyui-workflow/
 title: Create a build from a ComfyUI workflow - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:48.914103+00:00
+fetched_at: 2026-12-27T14:17:56.534437+00:00
 ---
 
 # Create a build from a ComfyUI workflow - ComfyUI

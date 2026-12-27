@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/builder/read-a-comfyui-desktop-snapshot-as-a-build-definition/
 title: Read a ComfyUI Desktop snapshot as a build definition - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:01.998776+00:00
+fetched_at: 2026-12-27T14:17:49.986745+00:00
 ---
 
 # Read a ComfyUI Desktop snapshot as a build definition - ComfyUI

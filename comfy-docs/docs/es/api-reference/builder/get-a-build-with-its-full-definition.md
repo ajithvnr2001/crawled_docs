@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/builder/get-a-build-with-its-full-definition/
 title: Get a build with its full definition - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:50.346926+00:00
+fetched_at: 2026-12-27T14:17:56.083200+00:00
 ---
 
 # Get a build with its full definition - ComfyUI

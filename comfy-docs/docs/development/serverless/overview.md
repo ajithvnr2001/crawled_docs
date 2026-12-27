@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/serverless/overview/
 title: Manage Comfy Cloud Deployments and Build Versions - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:00:37.305789+00:00
+fetched_at: 2026-12-27T14:17:45.516166+00:00
 ---
 
 # Manage Comfy Cloud Deployments and Build Versions - ComfyUI
@@ -438,7 +438,7 @@ Send the file’s name, size, and SHA-256 hash. `kind` is always `model`:
       -d "{\"kind\": \"model\", \"filename\": \"$FILE\", \"sizeBytes\": $SIZE, \"sha256\": \"$SHA256\"}"
     
 
-The answer holds the upload’s `blobId`, an `uploadUrl`, and `expiresAt`, the time the link stops working:
+For a fresh upload, the response includes `blobId`, `uploadUrl`, and `expiresAt`, the time the link stops working:
     
     
     {
@@ -449,11 +449,13 @@ The answer holds the upload’s `blobId`, an `uploadUrl`, and `expiresAt`, the t
     }
     
 
+Builder tries to reuse an existing upload in the same workspace, even under a different filename. Check `deduplicated` first. If it is `true`, there is no `uploadUrl`: skip the upload step and use the returned `blobId` to add the model to the deployment. To force a fresh upload, add `"reuse": false` to the request.
+
 2
 
 Upload the file
 
-PUT the file to `uploadUrl` before `expiresAt`. The link takes only a body of the size you declared, and it needs the `x-goog-if-generation-match: 0` header:
+If `deduplicated` is `false`, PUT the file to `uploadUrl` before `expiresAt`. The link takes only a body of the size you declared, and it needs the `x-goog-if-generation-match: 0` header:
     
     
     curl -sS -X PUT "<uploadUrl>" \
@@ -508,7 +510,7 @@ List the deployment’s models:
     }
     
 
-If you didn’t get an answer to an add, send the same add again. While the file reads `adding`, the same upload, folder, and name return the same entry.**Upload a large file in pieces.** For a large file, ask for the upload in pieces, so an expired link or a dropped connection doesn’t restart the whole file. Add `"parts": true` to the upload request. The answer then holds a `parts` list instead of one `uploadUrl`. A file is split into at most 32 pieces of at least 64 MiB each, and can be up to 128 GiB.
+If you didn’t get an answer to an add, send the same add again. While the file reads `adding`, the same upload, folder, and name return the same entry.**Upload a large file in pieces.** Add `"parts": true` so an expired link or a dropped connection does not restart the whole upload. Check `deduplicated` first. If it is `true`, the response has no `parts` or `uploadUrl`: skip all the steps below, including `/complete`, and add the model using `blobId`. Otherwise the response carries a `parts` list instead of one `uploadUrl`. A file is split into at most 32 pieces (one piece below 128 MiB) and can be up to 128 GiB.
 
   1. PUT each piece’s bytes, from `offsetBytes` for `sizeBytes` bytes of the file, to that piece’s `uploadUrl`, with the same `x-goog-if-generation-match: 0` header.
   2. If links expire before every piece is in, send `POST https://platformapi.comfy.org/builder/v1/blobs/<blobId>/parts` for fresh links to the pieces not stored yet.
@@ -795,7 +797,7 @@ Prepare a Workflow JSON for an API request, or troubleshoot its inputs and outpu
 
 Install comfy-cli and sign in to Comfy Cloud with `comfy cloud login`.
 
-Last modified on December 19, 2026
+Last modified on December 27, 2026
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/builder/delete-a-build/
 title: Delete a build - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:42.625496+00:00
+fetched_at: 2026-12-27T14:17:52.283257+00:00
 ---
 
 # Delete a build - ComfyUI

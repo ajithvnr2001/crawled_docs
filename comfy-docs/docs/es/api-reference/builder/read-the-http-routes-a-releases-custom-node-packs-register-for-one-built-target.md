@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/builder/read-the-http-routes-a-releases-custom-node-packs-register-for-one-built-target/
 title: Read the HTTP routes a release's custom node packs register, for one built target - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:51.114517+00:00
+fetched_at: 2026-12-27T14:17:55.056639+00:00
 ---
 
 # Read the HTTP routes a release's custom node packs register, for one built target - ComfyUI
