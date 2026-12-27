@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:30.038278+00:00
+fetched_at: 2026-12-27T14:43:44.388576+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -48,7 +48,7 @@ Build your own voice agent with continuous audio, turn detection, interruption h
 
 Copy pageCopy page
 
-The **Fish Audio Duplex API** provides the voice layer for an application you build and operate. You bring your own language model, conversation logic, and business tools. The API receives caller audio, detects conversational turns, generates speech from your model’s text, and reports what was spoken when a caller interrupts. Use it when you want direct control of your backend and voice interaction. The Duplex API runs **Live 3** (`live-3`), our full-duplex speech model. For an overview of the model, see the [Fish Audio Live 3 page](https://fish.audio/live3/).
+The **Fish Audio Duplex API** provides the voice layer for an application you build and operate. You bring your own language model, conversation logic, and business tools. The API receives caller audio, detects conversational turns, generates speech from your model’s text, and reports what was spoken when a caller interrupts. Use it when you want direct control of your backend and voice interaction. The Duplex API runs **Live 3** (`live-3`), our full-duplex speech model. For an overview of the model, see the [Fish Audio Live 3 page](https://fish.audio/live3/?utm_source=docs&utm_medium=content&utm_content=duplex-api).
 
 ## What you can build
 
@@ -713,7 +713,7 @@ Handle an HTTP refusal during the WebSocket upgrade separately from a close afte
 WebSocket close code| Meaning and next step  
 ---|---  
 `1000`| Normal closure. End the local call cleanly.  
-`1002` / `4400`| Protocol or message error. Check binary MessagePack framing, fields, types, and the initial `session.start` before retrying.  
+`1002` / `4400`| Protocol or message error. `4400` follows an invalid `session.start`, or 20 invalid messages within 10 seconds; rejected `session.keyterms` updates do not count. Before closing with `4400`, the server sends an `error` event with `recoverable: false`. Check binary MessagePack framing, fields, and types before retrying.  
 `1009`| Message too large. Reduce frame sizes and respect the session limits.  
 `1012`| Server restarting. Release the old connection and reconnect with backoff.  
 `4002`| API key spend limit reached mid-session (`api_key_spend_limit_exceeded`). Raise or reset the key’s spend limit before reconnecting.  

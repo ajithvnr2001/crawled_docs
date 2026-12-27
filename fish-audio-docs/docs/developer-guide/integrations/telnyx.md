@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/telnyx/
 title: Telnyx - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.672758+00:00
+fetched_at: 2026-12-27T14:43:44.791111+00:00
 ---
 
 # Telnyx - Fish Audio
@@ -42,7 +42,7 @@ Copy pageCopy page
 
 ## Voices
 
-Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery/) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s3-pro`, `s2.1-pro` (Telnyx’s default), or `s2-pro`:
+Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=telnyx) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s3-pro`, `s2.1-pro` (Telnyx’s default), or `s2-pro`:
     
     
     FishAudio.s2.1-pro.933563129e564b19a115bedd57b7406a
@@ -127,7 +127,7 @@ The response streams back audio bytes. Set `output_type` to `base64_output` or `
   * [Telnyx Fish Audio provider reference](https://developers.telnyx.com/docs/voice/tts/providers/fishaudio)
   * [Telnyx WebSocket streaming examples](https://developers.telnyx.com/docs/voice/tts/websocket-streaming/examples)
   * [Telnyx REST API examples](https://developers.telnyx.com/docs/voice/tts/rest-api/examples)
-  * [Fish Audio Voice Library](https://fish.audio/discovery/)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=telnyx)
 
 
 
@@ -137,4 +137,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/telnyx.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/telnyx)
 
-[n8n](https://docs.fish.audio/developer-guide/integrations/n8n)[Vobiz](https://docs.fish.audio/developer-guide/integrations/vobiz)
+[Plugin options](https://docs.fish.audio/developer-guide/integrations/livekit/plugin-options)[Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat)

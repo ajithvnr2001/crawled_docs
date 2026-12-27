@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/voices/
 title: Find, design, and clone voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:17.723730+00:00
+fetched_at: 2026-12-27T14:43:49.915249+00:00
 ---
 
 # Find, design, and clone voices - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:16.027203+00:00
+fetched_at: 2026-12-27T14:43:43.953861+00:00
 ---
 
 # Speech to Text Guide - Fish Audio
@@ -116,7 +116,7 @@ Make audio and video content readable.
 
 ## Quick start
 
-Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and set `FISH_API_KEY` in your environment. For the Python examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`. The examples below also request timestamps. Install the Python SDK first: `pip install --upgrade "fish-audio-sdk>=1.5.0"`. Download a 10-second sample clip to run the examples as written, or use your own file:
+Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and set `FISH_API_KEY` in your environment. For the Python and JavaScript examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`. The examples below also request timestamps. Install the SDK first: `pip install --upgrade "fish-audio-sdk>=1.9.0"` or `npm install "fish-audio@>=0.6.0"`. Download a 10-second sample clip to run the examples as written, or use your own file:
     
     
     curl -fO https://docs.fish.audio/samples/sample-speech.mp3
@@ -157,29 +157,23 @@ JavaScript (Node.js 20+)
     
     
     // Save as transcribe.mjs: top-level await needs an ES module
+    import { FishAudioClient } from "fish-audio";
     import { readFile } from "node:fs/promises";
     
-    const form = new FormData();
-    form.append("audio", new Blob([await readFile("sample-speech.mp3")]), "sample-speech.mp3");
-    form.append("ignore_timestamps", "false");
+    const client = new FishAudioClient(); // reads FISH_API_KEY
     
-    const response = await fetch("https://api.fish.audio/v1/asr", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.FISH_API_KEY}`,
-        model: "transcribe-2-pro",
-      },
-      body: form,
+    const audio = await readFile("sample-speech.mp3");
+    const result = await client.speechToText.convert({
+      audio: new File([audio], "sample-speech.mp3"),
+      model: "transcribe-2-pro",
+      ignore_timestamps: false,
     });
-    
-    if (!response.ok) throw new Error(await response.text());
-    const result = await response.json();
     console.log(result.text);
     
 
 The response contains `text`, `duration` (seconds), `segments`, and `request_id`, plus `speaker_turns` when timestamps are requested, and `language_code` and `language` when the language is known. Do not depend on the order of keys in the JSON. If you use `transcribe-1`, rely on `text`, `duration`, `segments`, and the language fields. The Python SDK returns these fields on the result, for example `result.request_id` and `result.language_code` (`fish-audio-sdk` 1.4.0 or later; earlier versions keep only `text`, `duration`, and `segments`).
 
-In the Python SDK, `model="transcribe-2-pro"` sends the `model` header. The argument requires `fish-audio-sdk` 1.5.0 or later; on earlier versions, pass `request_options=RequestOptions(additional_headers={"model": "transcribe-2-pro"})` instead. `asr.transcribe()` sends the Pro model fields, such as `diarize` and `keyterms`, from `fish-audio-sdk` 1.9.0. The JavaScript example calls the REST API directly; with the JavaScript SDK, pass `model: "transcribe-2-pro"` to `speechToText.convert()` (`fish-audio` 0.2.0 or later). For multipart uploads, let your HTTP client set `Content-Type` and its boundary.
+In the Python SDK, `model="transcribe-2-pro"` sends the `model` header. The argument requires `fish-audio-sdk` 1.5.0 or later; on earlier versions, pass `request_options=RequestOptions(additional_headers={"model": "transcribe-2-pro"})` instead. `asr.transcribe()` sends the Pro model fields, such as `diarize` and `keyterms`, from `fish-audio-sdk` 1.9.0. In the JavaScript SDK, `speechToText.convert()` takes `model` from `fish-audio` 0.2.0 and the Pro model fields from 0.6.0. If you call the API directly, let your HTTP client set `Content-Type` and its boundary for multipart uploads.
 
 ## Read the timestamps
 
@@ -217,7 +211,7 @@ API (curl)
 
 For captions, group consecutive segments into caption-sized cues instead of writing one cue per word. The [captions cookbook](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions) shows how.
 
-In the Python and JavaScript SDKs, segment timestamps are **on by default**. In Python, pass `include_timestamps=False` to skip them. That’s the _inverse_ of the API/JavaScript flag `ignore_timestamps`. In JavaScript, pass `ignore_timestamps: true`.
+In the Python SDK, and in the JavaScript SDK from `fish-audio` 0.10.0, segment timestamps are **on by default**. In Python, pass `include_timestamps=False` to skip them. That’s the _inverse_ of the API/JavaScript flag `ignore_timestamps`. In JavaScript, pass `ignore_timestamps: true` to skip them; before 0.10.0, pass `false` to get them.
 
 ## Multi-speaker conversations
 
@@ -323,32 +317,28 @@ These Pro model fields control speaker identification:
 
 Speaker counts are integers of 1 or more. Speaker-count hints cannot be sent with `diarize=false`. Invalid values return 400 with the code `invalid_parameter`. For example, to transcribe an interview with two speakers and print each turn:
 
-Python (httpx)
+Python
 
 API (curl)
     
     
-    import os
+    from fishaudio import FishAudio
+    from fishaudio.core import RequestOptions
     
-    import httpx
+    client = FishAudio()  # reads FISH_API_KEY
     
     with open("interview.mp3", "rb") as f:
-        resp = httpx.post(
-            "https://api.fish.audio/v1/asr",
-            headers={
-                "Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
-                "model": "transcribe-2-pro",
-            },
-            files={"audio": ("interview.mp3", f)},
-            data={"ignore_timestamps": "false", "num_speakers": "2"},
-            # Long recordings can take several minutes to process.
-            timeout=httpx.Timeout(900.0, connect=10.0),
+        result = client.asr.transcribe(
+            audio=f.read(),
+            model="transcribe-2-pro",
+            include_timestamps=True,
+            num_speakers=2,
+            # long recordings can take several minutes
+            request_options=RequestOptions(timeout=900),
         )
-    resp.raise_for_status()
-    result = resp.json()
     
-    for turn in result.get("speaker_turns", []):
-        print(f"[{turn['start']:7.2f}s] {turn['speaker']}: {turn['text']}")
+    for turn in result.speaker_turns or []:
+        print(f"[{turn.start:7.2f}s] {turn.speaker}: {turn.text}")
     
     
     
@@ -406,34 +396,30 @@ Send `keyterms` to list up to 128 words or short phrases that may be spoken in t
 
 For example, to transcribe an English earnings call with a language hint and two key terms:
 
-Python (httpx)
+Python
 
 API (curl)
 
 JavaScript (Node.js 20+)
     
     
-    import os
+    from fishaudio import FishAudio
+    from fishaudio.core import RequestOptions
     
-    import httpx
+    client = FishAudio()  # reads FISH_API_KEY
     
     with open("earnings-call.mp3", "rb") as f:
-        resp = httpx.post(
-            "https://api.fish.audio/v1/asr",
-            headers={
-                "Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
-                "model": "transcribe-2-pro",
-            },
-            files={"audio": ("earnings-call.mp3", f)},
-            data={
-                "language": "en",
-                "keyterms": ["Kubernetes", "Fish Audio"],  # one field per term
-            },
-            # Long recordings can take several minutes to process.
-            timeout=httpx.Timeout(900.0, connect=10.0),
+        result = client.asr.transcribe(
+            audio=f.read(),
+            model="transcribe-2-pro",
+            language="en",
+            keyterms=["Kubernetes", "Fish Audio"],
+            include_timestamps=False,
+            # long recordings can take several minutes
+            request_options=RequestOptions(timeout=900),
         )
-    resp.raise_for_status()
-    print(resp.json()["text"])
+    
+    print(result.text)
     
     
     
@@ -448,30 +434,22 @@ JavaScript (Node.js 20+)
     
     
     // Save as transcribe.mjs: top-level await needs an ES module
+    import { FishAudioClient } from "fish-audio";
     import { readFile } from "node:fs/promises";
     
-    const form = new FormData();
-    form.append(
-      "audio",
-      new Blob([await readFile("earnings-call.mp3")]),
-      "earnings-call.mp3"
-    );
-    form.append("language", "en");
-    for (const term of ["Kubernetes", "Fish Audio"]) {
-      form.append("keyterms", term); // one field per term
-    }
+    const client = new FishAudioClient(); // reads FISH_API_KEY
     
-    const response = await fetch("https://api.fish.audio/v1/asr", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.FISH_API_KEY}`,
+    const audio = await readFile("earnings-call.mp3");
+    const result = await client.speechToText.convert(
+      {
+        audio: new File([audio], "earnings-call.mp3"),
         model: "transcribe-2-pro",
+        language: "en",
+        keyterms: ["Kubernetes", "Fish Audio"],
+        ignore_timestamps: true,
       },
-      body: form,
-    });
-    
-    if (!response.ok) throw new Error(await response.text());
-    const result = await response.json();
+      { timeoutInSeconds: 300 } // Node.js's own fetch waits this long for response headers by default
+    );
     console.log(result.text);
     
 
@@ -609,7 +587,7 @@ Status| `code`| What to do
 429| | Usually your account is at its concurrency limit. Retry with backoff.  
 5xx| For example `upstream_unavailable`, `upstream_timeout`, `diarization_failed`| The service is temporarily unavailable or could not finish. Retry with backoff.  
   
-Retry 429 and 5xx responses with exponential backoff; 429 responses have no `Retry-After` header. Do not retry other 4xx responses; change the request first. New `code` values may be added; handle unknown codes by HTTP status. See the [API reference](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors) for every status and code. With the Python SDK, a failed request raises `APIError` (`RateLimitError` for 429, `ServerError` for 5xx; since `fish-audio-sdk` 1.10.0 also `BadRequestError` for 400, and `e.trace_id` and `e.error_code` for support). A request that gets no response raises `APIConnectionError` since 1.10.0 (httpx’s own error before). `e.status` is the HTTP status, `e.error_code` the `code` of a Pro model error (since 1.22.0), and `e.request_id` its `request_id` (since 1.13.0); each is `None` when the error has none:
+Retry 429 and 5xx responses with exponential backoff; 429 responses have no `Retry-After` header. The JavaScript SDK already sends the request again up to two times after a 408, 429, or 5xx; to turn that off, pass `{ maxRetries: 0 }` as the second argument of `convert()`. Do not retry other 4xx responses; change the request first. New `code` values may be added; handle unknown codes by HTTP status. See the [API reference](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors) for every status and code. With the Python SDK, a failed request raises `APIError` (`RateLimitError` for 429, `ServerError` for 5xx; since `fish-audio-sdk` 1.10.0 also `BadRequestError` for 400, and `e.trace_id` and `e.error_code` for support). A request that gets no response raises `APIConnectionError` since 1.10.0 (httpx’s own error before). `e.status` is the HTTP status, `e.error_code` the `code` of a Pro model error (since 1.22.0), and `e.request_id` its `request_id` (since 1.13.0); each is `None` when the error has none:
     
     
     from fishaudio.exceptions import APIError
@@ -727,4 +705,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/speech-to-text.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/speech-to-text)
 
-[Echo Cancellation](https://docs.fish.audio/features/echo-cancellation)[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)
+[Fix a bad call](https://docs.fish.audio/features/fix-a-bad-call)[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/utils/
 title: Utils - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:17.286886+00:00
+fetched_at: 2026-12-27T14:43:50.635518+00:00
 ---
 
 # Utils - Fish Audio

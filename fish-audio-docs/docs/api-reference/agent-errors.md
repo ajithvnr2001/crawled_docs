@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/agent-errors/
 title: Voice Agents API Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:49.729806+00:00
+fetched_at: 2026-12-27T14:43:46.763884+00:00
 ---
 
 # Voice Agents API Errors - Fish Audio
@@ -78,7 +78,7 @@ Some errors differ from that shape:
 Status| Meaning| What to do  
 ---|---|---  
 `400`| The body isn’t valid JSON, or the request is semantically wrong| Read the `message`: it is `Request body is not valid JSON`, or it names the field or rule. Endpoints whose body is optional, such as [publish](https://docs.fish.audio/api-reference/endpoint/agent/publish-agent), answer invalid JSON with `422` instead.  
-`401`| Missing, invalid, or expired API key| Send `Authorization: Bearer <key>`; check it on [API Keys](https://fish.audio/app/api-keys). The `message` is `Unauthorized` when the header is missing or malformed, and says what is wrong with the key otherwise (`Invalid token`, `Token expired`). Session creation treats a missing or malformed header as anonymous instead, but a wrong or expired key still gets `401`. The widget endpoint takes no key.  
+`401`| Missing, invalid, or expired API key| Send `Authorization: Bearer <key>`; check it on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=agent-errors). The `message` is `Unauthorized` when the header is missing or malformed, and says what is wrong with the key otherwise (`Invalid token`, `Token expired`). Session creation treats a missing or malformed header as anonymous instead, but a wrong or expired key still gets `401`. The widget endpoint takes no key.  
 `402`| Out of API credit| Top up. See Billing and rate limits.  
 `403`| The action is not allowed for this caller| See 403 causes below.  
 `404`| The resource doesn’t exist, or isn’t yours| Cross-team access returns the same `404` as a missing id, so treat both identically.  

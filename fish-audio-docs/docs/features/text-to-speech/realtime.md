@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/realtime/
 title: Streaming Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.279827+00:00
+fetched_at: 2026-12-27T14:43:47.377596+00:00
 ---
 
 # Streaming Text to Speech - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech/
 title: Realtime: LLM tokens \u2192 speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.643761+00:00
+fetched_at: 2026-12-27T14:43:48.305257+00:00
 ---
 
 # Realtime: LLM tokens → speech - Fish Audio
@@ -138,4 +138,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech)
 
-[One-shot vs persistent cloning: pick the right approach](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/oneshot-vs-persistent-cloning)[Build a voice agent loop: speech in, reply, speech out](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop)
+[One-shot vs persistent cloning: pick the right approach](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/oneshot-vs-persistent-cloning)[Build a voice agent loop from a recorded file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop)

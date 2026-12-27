@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openai/
 title: Migrate from OpenAI TTS to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:28.758204+00:00
+fetched_at: 2026-12-27T14:43:49.580460+00:00
 ---
 
 # Migrate from OpenAI TTS to Fish Audio - Fish Audio
@@ -125,7 +125,7 @@ Differences from OpenAI:
   * **`instructions` is refused with a 400.** Use `X-Fish-*` headers [per request](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests) or `provider.options` for delivery control instead.
   * **`stream_format` must be `audio`.** `stream_format: "sse"` is a first-class parameter in current OpenAI SDKs and is refused with a 400 here; the response is always the raw audio stream.
 
-`speed` works as on OpenAI. `sample_rate` (Hz) triggers a real resample, but each codec accepts only certain rates and asking for one it doesn’t take is a **400, not a silent fallback** ; the per-codec rate table is in [Audio formats](https://docs.fish.audio/developer-guide/compat/capabilities#audio-formats). One asymmetry between the two SDKs: `sample_rate` is not a first-class parameter in the OpenAI **Python** SDK, so passing it to `create()` raises `TypeError`. Send it through `extra_body`. The Node SDK is more permissive and accepts it inline in the request object.
+`speed` works as on OpenAI, except that `fish-audio/s3-pro-free` and `fish-audio/s2.1-pro-free` accept only 1.0. `sample_rate` (Hz) triggers a real resample, but each codec accepts only certain rates and asking for one it doesn’t take is a **400, not a silent fallback** ; the per-codec rate table is in [Audio formats](https://docs.fish.audio/developer-guide/compat/capabilities#audio-formats). One asymmetry between the two SDKs: `sample_rate` is not a first-class parameter in the OpenAI **Python** SDK, so passing it to `create()` raises `TypeError`. Send it through `extra_body`. The Node SDK is more permissive and accepts it inline in the request object.
     
     
     with client.audio.speech.with_streaming_response.create(
@@ -303,4 +303,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/compat/migrate-from-openai.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/compat/migrate-from-openai)
 
-[Anam](https://docs.fish.audio/developer-guide/integrations/anam)[From OpenRouter](https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter)
+[SLNG](https://docs.fish.audio/developer-guide/integrations/slng)[From OpenRouter](https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter)

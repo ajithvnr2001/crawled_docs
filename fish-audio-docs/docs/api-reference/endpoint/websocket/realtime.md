@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:30.326627+00:00
+fetched_at: 2026-12-27T14:43:46.551919+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -55,7 +55,7 @@ Copy pageCopy page
   * The model decides when to speak: when the caller has finished, when they interrupt, and which sounds (such as “mm-hm” while the agent talks) are not an interruption.
   * The protocol is the OpenAI Realtime API protocol with the GA event names. Client code written for it needs few changes; see Differences from OpenAI Realtime.
 
-To see how Realtime1-Mini compares with other speech-to-speech models, the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/) has its independent benchmark results, where it is the only open-weight model on the Artificial Analysis Speech to Speech chart, and example calls you can try in Agent Builder.
+To see how Realtime1-Mini compares with other speech-to-speech models, the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/?utm_source=docs&utm_medium=content&utm_content=realtime-api) has its independent benchmark results, where it is the only open-weight model on the Artificial Analysis Speech to Speech chart, and example calls you can try in Agent Builder.
 
 This is a different endpoint from the [Duplex API](https://docs.fish.audio/features/duplex-api) (`/v1/duplex/converse`), where you bring your own language model, and from the [OpenAI-compatible Realtime endpoint](https://docs.fish.audio/developer-guide/compat/realtime-protocol) (`/compat/v1/realtime`), which offers text to speech and transcription without an agent or turn detection.
 

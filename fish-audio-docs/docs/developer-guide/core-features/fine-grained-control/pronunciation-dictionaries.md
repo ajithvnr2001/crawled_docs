@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries/
 title: Pronunciation Dictionaries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.258192+00:00
+fetched_at: 2026-12-27T14:43:45.992675+00:00
 ---
 
 # Pronunciation Dictionaries - Fish Audio
@@ -41,7 +41,7 @@ Copy pageCopy page
 
 ## Overview
 
-Pronunciation dictionaries are available in the [Fish Audio web app](https://fish.audio/app/pronunciation-dictionary) and the [TTS API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Use them when the same names, brands, acronyms, or technical terms appear across many requests and you want consistent pronunciation without adding phoneme tags to every script, or when a term should always be read as different text. Create and publish a dictionary in the web app or with the API, then reference its dictionary ID and version ID in your TTS requests. For rules that only apply to one request, send an inline dictionary instead.
+Pronunciation dictionaries are available in the [Fish Audio web app](https://fish.audio/app/pronunciation-dictionary?utm_source=docs&utm_medium=content&utm_content=pronunciation-dictionaries) and the [TTS API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Use them when the same names, brands, acronyms, or technical terms appear across many requests and you want consistent pronunciation without adding phoneme tags to every script, or when a term should always be read as different text. Create and publish a dictionary in the web app or with the API, then reference its dictionary ID and version ID in your TTS requests. For rules that only apply to one request, send an inline dictionary instead.
 
 ## Open pronunciation dictionaries
 
@@ -61,7 +61,7 @@ Avoid broad entries for common words unless every occurrence should be read the 
 
 ## Create and Publish a Dictionary
 
-  1. Sign in to [Pronunciation dictionary](https://fish.audio/app/pronunciation-dictionary) and select **New Dictionary**. Enter a name and an optional description, then select **Create Dictionary**.
+  1. Sign in to [Pronunciation dictionary](https://fish.audio/app/pronunciation-dictionary?utm_source=docs&utm_medium=content&utm_content=pronunciation-dictionaries) and select **New Dictionary**. Enter a name and an optional description, then select **Create Dictionary**.
   2. Select **Add a new rule**. Enter the written word or phrase in **Input**. Choose the rule type: **Phoneme** to enter its phoneme pronunciation in **Output** , or **Alias** to enter the replacement text that should be spoken instead. Turn on **Case sensitive** if capitalization should affect matching.
   3. Select a voice and model, then use **Play preview** on a rule to hear its pronunciation. Previewing a rule does not publish your edits.
   4. Select **Publish New Version** to save the rules as an immutable version.
@@ -185,7 +185,7 @@ After publishing a dictionary, pass its dictionary ID and version ID in `pronunc
       --output speech.mp3
     
 
-`reference_id` selects the voice; it is separate from the dictionary ID. Find a voice ID in the [Voice Library](https://fish.audio/app/voice-library). Always send an explicit `version`. Use the copied version ID, not the display number such as `V1` or the string `latest`. Publishing a new version does not automatically update existing requests.
+`reference_id` selects the voice; it is separate from the dictionary ID. Find a voice ID in the [Voice Library](https://fish.audio/app/voice-library?utm_source=docs&utm_medium=content&utm_content=pronunciation-dictionaries). Always send an explicit `version`. Use the copied version ID, not the display number such as `V1` or the string `latest`. Publishing a new version does not automatically update existing requests.
 
 ## Inline Dictionaries
 

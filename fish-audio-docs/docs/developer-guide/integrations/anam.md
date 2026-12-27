@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/anam/
 title: Anam - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:20.463577+00:00
+fetched_at: 2026-12-27T14:43:45.378547+00:00
 ---
 
 # Anam - Fish Audio
@@ -39,7 +39,7 @@ Copy pageCopy page
 
 ## Prerequisites
 
-  * A [Fish Audio account](https://fish.audio) with an [API key](https://fish.audio/app/api-keys)
+  * A [Fish Audio account](https://fish.audio?utm_source=docs&utm_medium=content&utm_content=anam) with an [API key](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=anam)
   * An [Anam API key](https://lab.anam.ai/api-keys?utm_source=fishaudio&utm_medium=referral&utm_content=anam_integration_docs)
   * A [LiveKit Cloud](https://cloud.livekit.io) project with Inference and billing enabled for the LLM
   * Python 3.11
@@ -68,7 +68,7 @@ Set your API keys and LiveKit credentials as environment variables:
     export LIVEKIT_API_SECRET=your_livekit_api_secret
     
 
-The example defaults to Mia (stock Anam avatar) and Sarah (female American English voice). To choose a different [Fish Audio voice](https://fish.audio/discovery) or [Anam avatar](https://lab.anam.ai/avatars?utm_source=fishaudio&utm_medium=referral&utm_content=anam_integration_docs), optionally set these overrides:
+The example defaults to Mia (stock Anam avatar) and Sarah (female American English voice). To choose a different [Fish Audio voice](https://fish.audio/discovery?utm_source=docs&utm_medium=content&utm_content=anam) or [Anam avatar](https://lab.anam.ai/avatars?utm_source=fishaudio&utm_medium=referral&utm_content=anam_integration_docs), optionally set these overrides:
     
     
     export FISH_VOICE_ID=your_fish_audio_voice_id  # Default: Sarah, female American English (933563129e564b19a115bedd57b7406a).
@@ -219,7 +219,7 @@ If the worker reports `ws_url is required, or set LIVEKIT_URL environment variab
   * [Anam integration guide](https://anam.ai/docs/integrations/fish-audio/overview?utm_source=fishaudio&utm_medium=referral&utm_content=anam_integration_docs)
   * [Anam LiveKit plugin reference](https://docs.livekit.io/agents/models/avatar/plugins/anam/)
   * [Fish Audio LiveKit plugin reference](https://docs.livekit.io/agents/models/tts/fishaudio/#plugin)
-  * [Fish Audio Voice Library](https://fish.audio/discovery)
+  * [Fish Audio Voice Library](https://fish.audio/discovery?utm_source=docs&utm_medium=content&utm_content=anam)
 
 
 
@@ -229,4 +229,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/anam.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/anam)
 
-[Hermes Agent](https://docs.fish.audio/developer-guide/integrations/hermes-agent)[From OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai)
+[n8n](https://docs.fish.audio/developer-guide/integrations/n8n)[Vobiz](https://docs.fish.audio/developer-guide/integrations/vobiz)

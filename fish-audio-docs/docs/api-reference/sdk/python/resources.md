@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:22.111103+00:00
+fetched_at: 2026-12-27T14:43:51.883349+00:00
 ---
 
 # Resources - Fish Audio

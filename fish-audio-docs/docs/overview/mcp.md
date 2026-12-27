@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:28.906362+00:00
+fetched_at: 2026-12-27T14:43:43.532423+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -32,10 +32,10 @@ Connect Claude, Cursor, or another MCP client to your Fish Audio account for voi
 
 Copy pageCopy page
 
-The Fish Audio Account MCP server lets your AI assistant browse the voice library, clone voices, generate speech, transcribe audio, generate or edit images and videos, and produce multi-speaker [Audiobooks](https://fish.audio/app/audiobooks) projects. The MCP shortcuts in the **Copy page** menu connect to [Docs MCP](https://docs.fish.audio/developer-guide/resources/coding-agents#docs-mcp) for documentation searches. To create media in your account, use the connection options below.
+The Fish Audio Account MCP server lets your AI assistant browse the voice library, clone voices, generate speech, transcribe audio, generate or edit images and videos, and produce multi-speaker [Audiobooks](https://fish.audio/app/audiobooks?utm_source=docs&utm_medium=content&utm_content=mcp) projects. The MCP shortcuts in the **Copy page** menu connect to [Docs MCP](https://docs.fish.audio/developer-guide/resources/coding-agents#docs-mcp) for documentation searches. To create media in your account, use the connection options below.
 
   * Connect to `https://api.fish.audio/mcp` over Streamable HTTP.
-  * Sign in with your Fish Audio account through OAuth in the browser and choose the team the connection can access.
+  * Sign in with your Fish Audio account through OAuth in the browser and choose the team the connection can access. After you press **Allow** , Fish Audio may ask you to verify it’s you, usually with a 6-digit code sent to your account email. Finish within a few minutes; if the sign-in times out, start it again from your client.
   * Check the selected team’s credits before you start. File transcription uses plan credits first. Live transcription always uses API credit.
 
 For agent drafts, call analytics, publishing and phone calls, add the separate [Voice Agents connection](https://docs.fish.audio/overview/mcp/voice-agents). You can use either connection on its own.
@@ -50,7 +50,7 @@ In Claude Code and Codex, the [Fish Audio plugin](https://docs.fish.audio/overvi
 
   * ChatGPT
 
-  * Cursor
+  * Grok Build
 
   * Codex CLI
 
@@ -69,13 +69,13 @@ In Claude Code and Codex, the [Fish Audio plugin](https://docs.fish.audio/overvi
     claude mcp add --transport http fish-audio https://api.fish.audio/mcp
     
 
-Run `/mcp` inside Claude Code to sign in.
+Run `/mcp` inside Claude Code to sign in. See [Set up Claude Code](https://docs.fish.audio/overview/ai-agents/claude#claude-code) for every step.
 
-[Add Fish Audio to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Fish+Audio&connectorUrl=https%3A%2F%2Fapi.fish.audio%2Fmcp) and review the server address. To enter it yourself, go to **Customize → Connectors → Add custom connector** and paste `https://api.fish.audio/mcp`.
+[Add Fish Audio to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Fish+Audio&connectorUrl=https%3A%2F%2Fapi.fish.audio%2Fmcp) and check that the server URL is `https://api.fish.audio/mcp`.See [Set up Claude](https://docs.fish.audio/overview/ai-agents/claude#claude-on-the-web-or-desktop) for every step, including Team and Enterprise plans.
 
-In [ChatGPT Plugins](https://chatgpt.com/plugins), open **+** and select **Add custom MCP server**. Enter **Fish Audio** and `https://api.fish.audio/mcp`, then choose OAuth. Create and install the plugin, sign in, and select your team. This option requires permission to add a custom server in your ChatGPT workspace.
+In [ChatGPT Plugins](https://chatgpt.com/plugins), add `https://api.fish.audio/mcp` as a custom MCP server with OAuth. Your ChatGPT workspace must let you add custom servers.See [Set up ChatGPT](https://docs.fish.audio/overview/ai-agents/chatgpt#chatgpt-on-the-web) for every step and the plans that include it.
 
-[Add Fish Audio to Cursor](https://cursor.com/install-mcp?name=fish-audio&config=eyJ1cmwiOiJodHRwczovL2FwaS5maXNoLmF1ZGlvL21jcCJ9) and review the server URL before installing.To configure it manually, open the command palette (`Cmd/Ctrl+Shift+P`), choose **Open MCP settings** , then **Add custom MCP** , and add:
+Cursor is now [Grok Build](https://grok.com/news/cursor-is-now-grok-build).[Add Fish Audio to Grok Build](https://cursor.com/install-mcp?name=fish-audio&config=eyJ1cmwiOiJodHRwczovL2FwaS5maXNoLmF1ZGlvL21jcCJ9) and review the server URL before installing.To configure it manually, add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in one project:
     
     
     {
@@ -85,21 +85,19 @@ In [ChatGPT Plugins](https://chatgpt.com/plugins), open **+** and select **Add c
     }
     
 
-Cursor prompts you to sign in on first use.
+Save the file, restart Grok Build, and follow the sign-in prompt. The server is listed under **Customize → MCPs**.
     
     
     codex mcp add fish-audio --url https://api.fish.audio/mcp
     
 
-Codex opens the browser sign-in when it adds the server. If it doesn’t, run `codex mcp login fish-audio`. Verify with `codex mcp list`.
-
-[Install Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli). If you haven’t signed in to Google yet, run `agy login`. Then add Fish Audio in your terminal.
+Codex opens the browser sign-in. If it doesn’t, run `codex mcp login fish-audio`. See [Set up Codex CLI](https://docs.fish.audio/overview/ai-agents/chatgpt#codex-cli) for every step.
     
     
     agy mcp add --type http fish-audio https://api.fish.audio/mcp
     
 
-Start `agy` and enter `/mcp`. Select `fish-audio`, press Enter, and choose **Authenticate**. In your browser, select your Fish Audio team and approve access. If prompted, paste the authorization code into the CLI’s authorization prompt.
+Start `agy`, enter `/mcp`, select `fish-audio`, and choose **Authenticate**. After you approve access in the browser, paste the authorization code it shows into the CLI. See [Set up Antigravity](https://docs.fish.audio/overview/ai-agents/antigravity-cli) for every step.
 
 With the Gateway running, add the server in your terminal and sign in through your browser.
     
@@ -130,7 +128,7 @@ Go to `Settings → Cascade → MCP Servers → View raw config` (`~/.codeium/wi
 
 ## Check the connection
 
-Ask your assistant to “Run `list_my_workspaces` on Fish Audio. Report the team, workspaces, roles, and default workspace. Do nothing else.” This check is free. Compare the result with the team you chose at sign-in. Copying a command or opening a client does not establish a connection. If the tool is missing, check the server URL, finish OAuth sign-in, and refresh the client’s tool list. To change teams, disconnect and sign in again with the new team. To revoke access for **all connected apps** , choose **Sign out of all devices** in your Fish profile. This also signs out your other devices. Your current device stays signed in and API keys keep working.
+Ask your assistant to “Run `list_my_workspaces` on Fish Audio. Report the team, workspaces, roles, and default workspace. Do nothing else.” This check uses no credits. Compare the result with the team you chose at sign-in. Copying a command or opening a client does not establish a connection. If the tool is missing, check the server URL, finish OAuth sign-in, and refresh the client’s tool list. To change teams, disconnect and sign in again with the new team. To revoke access for **all connected apps** , choose **Sign out of all devices** in your Fish profile. This also signs out your other devices. Your current device stays signed in and API keys keep working.
 
 ## Try it
 
@@ -158,7 +156,7 @@ The tools the server exposes, with the exact tool names and what each one does.
 
 ## Credits
 
-Workspace checks and estimates are free. Ask your assistant to run `get_credit_balance` and get your approval before each paid step. Generation and **file transcription** use the selected team’s plan credits first. If you don’t have a Creative seat or the team doesn’t have enough plan credits, speech synthesis and file transcription can use [API credit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) for the entire request. **[Live microphone transcription](https://docs.fish.audio/overview/mcp/tools#share-live-speech-with-your-assistant)** always uses the team’s API credit, even when you have plan credits. Opening the microphone link is free.
+Workspace checks and estimates are free. Ask your assistant to run `get_credit_balance` and get your approval before each paid step. Generation and **file transcription** use the selected team’s plan credits first. If you don’t have a Creative seat or the team doesn’t have enough plan credits, speech synthesis and file transcription can use [API credit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) for the entire request. Without a paid plan, `text_to_speech` with a custom `speed` or `volume` always uses API credit, even when you have plan credits. **[Live microphone transcription](https://docs.fish.audio/overview/mcp/tools#share-live-speech-with-your-assistant)** always uses the team’s API credit, even when you have plan credits. Opening the microphone link is free.
 
 Tool or area| Cost  
 ---|---  
@@ -178,7 +176,7 @@ In UTF-8, English letters, digits, and basic punctuation are one byte each, and 
   * The agent asks you to approve an image or video estimate before it generates; if the credit price changes before it submits, nothing is charged and the agent asks you again.
   * The tools you see depend on the connection. The server checks permissions and plan requirements when you use a tool.
   * Video (including lip sync and talking avatars) needs a Plus plan or higher, and Audiobooks export needs a paid plan.
-  * Free plans limit how many images you can generate, and your [plan](https://fish.audio/app/billing) sets how many private or unlisted voices you can keep.
+  * Free plans limit how many images you can generate, and your [plan](https://fish.audio/app/billing?utm_source=docs&utm_medium=content&utm_content=mcp) sets how many private or unlisted voices you can keep.
   * The estimate or quote tells you when a request is over your plan, before anything is charged.
   * New voice clones are unlisted by default, so anyone with the voice ID can use them.
   * Generated audio, images, and videos are returned as permanent links that anyone with the link can open.
@@ -194,4 +192,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/mcp.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/mcp)
 
-[Connect your agent](https://docs.fish.audio/overview/ai-agents)[Tools](https://docs.fish.audio/overview/mcp/tools)
+[Muse](https://docs.fish.audio/overview/ai-agents/muse)[Tools](https://docs.fish.audio/overview/mcp/tools)

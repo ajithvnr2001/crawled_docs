@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/voice-agents/
 title: Voice Agents over MCP - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.637061+00:00
+fetched_at: 2026-12-27T14:43:46.935011+00:00
 ---
 
 # Voice Agents over MCP - Fish Audio
@@ -48,7 +48,7 @@ Add `https://api.fish.audio/mcp/voice-agents` as a Streamable HTTP server in a c
     agy mcp add --type http fish-voice-agents https://api.fish.audio/mcp/voice-agents
     
 
-In `agy`, enter `/mcp`, select `fish-voice-agents`, press Enter and choose **Authenticate**.
+In `agy`, enter `/mcp`, select `fish-voice-agents`, press Enter and choose **Authenticate**. After you approve access in the browser, copy the authorization code and paste it into the CLI.
     
     
     codex mcp add fish-voice-agents --url https://api.fish.audio/mcp/voice-agents

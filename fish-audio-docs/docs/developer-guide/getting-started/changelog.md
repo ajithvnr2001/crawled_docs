@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.472469+00:00
+fetched_at: 2026-12-27T14:43:45.919102+00:00
 ---
 
 # Changelog - Fish Audio
@@ -651,7 +651,7 @@ June 23, 2026
 
 ## Fish Audio S2.1 Pro
 
-Production text-to-speech model that improves on S2-Pro in quality, latency, and throughput. Supports 83 languages on one model, with the same `[bracket]` natural-language control and multi-speaker dialogue as S2.Use model ID `s2.1-pro` for production workloads that need TTFA and DPA guarantees, available under an enterprise agreement. `s2.1-pro-free` is the same model at no cost through November 30, 2026 for testing, prototyping, development, and smaller businesses, under fair-use limits and without those guarantees.[Read more about S2.1 Pro](https://fish.audio/blog/s2-1-pro-free-api/) | [Models overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)
+Production text-to-speech model that improves on S2-Pro in quality, latency, and throughput. Supports 83 languages on one model, with the same `[bracket]` natural-language control and multi-speaker dialogue as S2.Use model ID `s2.1-pro` for production workloads that need TTFA and DPA guarantees, available under an enterprise agreement. `s2.1-pro-free` is the same model at no cost through November 30, 2026 for testing, prototyping, development, and smaller businesses, under fair-use limits and without those guarantees.[Read more about S2.1 Pro](https://fish.audio/blog/s2-1-pro-free-api/?utm_source=docs&utm_medium=content&utm_content=changelog) | [Models overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)
 
 SDKs: S2 Pro by default
 
@@ -721,7 +721,7 @@ June 2025
 
 ## Fish Audio S1
 
-Historic rebrand from Fish Speech to Fish Audio. #1 ranking on TTS-Arena2 with industry-leading performance.S1 (4B params): 0.008 WER, 0.004 CER - Available on Fish Audio Playground S1-mini (0.5B params): 0.011 WER, 0.005 CER - Open source on Hugging Face64+ emotional expressions with RLHF integration and multilingual support for English, Chinese, Japanese, and more.[Read More about S1](https://fish.audio/blog/introducing-s1/)
+Historic rebrand from Fish Speech to Fish Audio. #1 ranking on TTS-Arena2 with industry-leading performance.S1 (4B params): 0.008 WER, 0.004 CER - Available on Fish Audio Playground S1-mini (0.5B params): 0.011 WER, 0.005 CER - Open source on Hugging Face64+ emotional expressions with RLHF integration and multilingual support for English, Chinese, Japanese, and more.[Read More about S1](https://fish.audio/blog/introducing-s1/?utm_source=docs&utm_medium=content&utm_content=changelog)
 
 v1.5.1
 
@@ -859,4 +859,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/getting-started/changelog.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/getting-started/changelog)
 
-[Coding Assistants](https://docs.fish.audio/developer-guide/resources/agent-quickstart)[Overview](https://docs.fish.audio/features/text-to-speech)
+[Migrate to Fish Audio](https://docs.fish.audio/developer-guide/getting-started/migration)[Web App](https://docs.fish.audio/overview/platform)

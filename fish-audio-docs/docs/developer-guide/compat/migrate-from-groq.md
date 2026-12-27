@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-groq/
 title: Migrate from Groq - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:28.623212+00:00
+fetched_at: 2026-12-27T14:43:49.830648+00:00
 ---
 
 # Migrate from Groq - Fish Audio

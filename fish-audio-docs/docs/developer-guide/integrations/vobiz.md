@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/vobiz/
 title: Vobiz - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.617941+00:00
+fetched_at: 2026-12-27T14:43:44.541819+00:00
 ---
 
 # Vobiz - Fish Audio
@@ -37,7 +37,7 @@ Copy pageCopy page
 
   * A [Vobiz account](https://console.vobiz.ai/auth/signup) with a balance and a [phone number](https://www.vobiz.ai/docs/buy-a-phone-number) that is not linked to a Vobiz application
   * A Fish Audio agent that is [published](https://docs.fish.audio/agents/deploy/versions-publishing), with its [language](https://docs.fish.audio/agents/build/voice-language) set to the one your callers speak
-  * A [Fish Audio API key](https://fish.audio/app/api-keys), if you use the API
+  * A [Fish Audio API key](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=vobiz), if you use the API
 
 
 
@@ -179,4 +179,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/vobiz.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/vobiz)
 
-[Telnyx](https://docs.fish.audio/developer-guide/integrations/telnyx)[SLNG](https://docs.fish.audio/developer-guide/integrations/slng)
+[Anam](https://docs.fish.audio/developer-guide/integrations/anam)[SLNG](https://docs.fish.audio/developer-guide/integrations/slng)

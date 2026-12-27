@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:27.118828+00:00
+fetched_at: 2026-12-27T14:43:44.490060+00:00
 ---
 
 # Introduction - Fish Audio
@@ -40,7 +40,7 @@ Fish Audio Enterprise can be deployed into infrastructure you control: your own 
 
 Agree the scope
 
-Self-hosting is enabled per team under an enterprise agreement. Reach out through [fish.audio/enterprise](https://fish.audio/enterprise) with the models, GPUs, expected load, and billing mode you need. Fish Audio then grants your team those models, with their charts and images.
+Self-hosting is enabled per team under an enterprise agreement. Reach out through [fish.audio/enterprise](https://fish.audio/enterprise?utm_source=docs&utm_medium=content&utm_content=self-hosting) with the models, GPUs, expected load, and billing mode you need. Fish Audio then grants your team those models, with their charts and images.
 
 2
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/tools/
 title: MCP Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:17.689524+00:00
+fetched_at: 2026-12-27T14:43:43.472811+00:00
 ---
 
 # MCP Tools - Fish Audio
@@ -135,7 +135,7 @@ Tool| What it does| Read-only| Charges credits
   
 ## Images and video
 
-Check the [model list and reference prices](https://docs.fish.audio/overview/mcp/models) for model IDs, supported operations, output sizes, counts, and durations. Ask your assistant for a fresh estimate before generating. Jobs run in the background, and finished results also appear in your [image and video history](https://fish.audio/app/image-video/history/). The agent can use a result from the same workspace as the input to another generation, for example to animate an image it made or to lip-sync a video to `text_to_speech` audio, without downloading it. To transfer motion to a character, run `extract_video_depth` and poll `get_video_depth_extraction`. In the same workspace, call `generate_video` with model `happy-wan` and capability `reference`. Pass `depth_video.object_key` as `videoRef` and the character images as `ref`. Use `reference_video` only when supplying a video alone. For a talking avatar, set the `sourceAudio` input’s `object_key` to the `audio_url` returned by `text_to_speech` in the same workspace. Pass the portrait as `ref`. Use the same inputs for your estimate and the generation request.
+Check the [model list and reference prices](https://docs.fish.audio/overview/mcp/models) for model IDs, supported operations, output sizes, counts, and durations. Ask your assistant for a fresh estimate before generating. Jobs run in the background, and finished results also appear in your [image and video history](https://fish.audio/app/image-video/history/?utm_source=docs&utm_medium=content&utm_content=mcp-tools). The agent can use a result from the same workspace as the input to another generation, for example to animate an image it made or to lip-sync a video to `text_to_speech` audio, without downloading it. To transfer motion to a character, run `extract_video_depth` and poll `get_video_depth_extraction`. In the same workspace, call `generate_video` with model `happy-wan` and capability `reference`. Pass `depth_video.object_key` as `videoRef` and the character images as `ref`. Use `reference_video` only when supplying a video alone. For a talking avatar, set the `sourceAudio` input’s `object_key` to the `audio_url` returned by `text_to_speech` in the same workspace. Pass the portrait as `ref`. Use the same inputs for your estimate and the generation request.
 
 Tool| What it does| Read-only| Charges credits  
 ---|---|---|---  
@@ -155,7 +155,7 @@ Tool| What it does| Read-only| Charges credits
   
 ## Audiobooks
 
-A project holds chapters, and chapters hold blocks (a paragraph or heading), each with its own voice. These tools edit the same projects as the [Audiobooks editor](https://fish.audio/app/audiobooks), and edits show up in an open editor. Audiobooks was formerly called Story Studio. The tool descriptions still use the old name, and the tool names start with `studio_`. Importing and editing are free; audio [costs credits](https://docs.fish.audio/overview/mcp#credits), and the agent quotes it first. A block needs new audio when it has none or its text, voice, or settings changed. If a block is changed back to an earlier version, `studio_generate` reuses that audio for free. No tool deletes projects or chapters; delete them in the editor. A [voice acting](https://fish.audio/app/voice-acting) project is made of scenes, lines, and roles. `studio_import_script` reads a script into a draft for you to review, and `studio_create_project` then creates the project from it. `studio_perform` and `studio_retake` record lines with Drama 3, quoting the credits first. `studio_share` creates a public link where anyone who has it can listen to an export and comment line by line.
+A project holds chapters, and chapters hold blocks (a paragraph or heading), each with its own voice. These tools edit the same projects as the [Audiobooks editor](https://fish.audio/app/audiobooks?utm_source=docs&utm_medium=content&utm_content=mcp-tools), and edits show up in an open editor. Audiobooks was formerly called Story Studio. The tool descriptions still use the old name, and the tool names start with `studio_`. Importing and editing are free; audio [costs credits](https://docs.fish.audio/overview/mcp#credits), and the agent quotes it first. A block needs new audio when it has none or its text, voice, or settings changed. If a block is changed back to an earlier version, `studio_generate` reuses that audio for free. No tool deletes projects or chapters; delete them in the editor. A [voice acting](https://fish.audio/app/voice-acting?utm_source=docs&utm_medium=content&utm_content=mcp-tools) project is made of scenes, lines, and roles. `studio_import_script` reads a script into a draft for you to review, and `studio_create_project` then creates the project from it. `studio_perform` and `studio_retake` record lines with Drama 3, quoting the credits first. `studio_share` creates a public link where anyone who has it can listen to an export and comment line by line.
 
 Tool| What it does| Read-only| Charges credits  
 ---|---|---|---  
@@ -185,7 +185,7 @@ Tool| What it does| Read-only| Charges credits
   
 ## Asset library
 
-Your workspace’s [Asset Library](https://fish.audio/app/assets) holds saved images, audio, and video in folders, plus avatars, which pair a portrait image with an optional default voice. These tools never delete anything; delete files in the web app.
+Your workspace’s [Asset Library](https://fish.audio/app/assets?utm_source=docs&utm_medium=content&utm_content=mcp-tools) holds saved images, audio, and video in folders, plus avatars, which pair a portrait image with an optional default voice. These tools never delete anything; delete files in the web app.
 
 Tool| What it does| Read-only| Charges credits  
 ---|---|---|---  

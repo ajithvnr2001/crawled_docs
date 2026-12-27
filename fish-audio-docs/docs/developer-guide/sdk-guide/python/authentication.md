@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/authentication/
 title: Authentication - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:41.064844+00:00
+fetched_at: 2026-12-27T14:43:47.698574+00:00
 ---
 
 # Authentication - Fish Audio

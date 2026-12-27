@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:29.801555+00:00
+fetched_at: 2026-12-27T14:43:45.144391+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -36,7 +36,7 @@ Copy pageCopy page
 
 This guide will walk you through generating your first text-to-speech audio with Fish Audio. By the end, you’ll have converted text into natural-sounding speech using our API.
 
-**Using a coding agent?** Run `npx skills add https://docs.fish.audio` to install the Fish Audio skills ([AI Coding Agents](https://docs.fish.audio/developer-guide/resources/coding-agents)), set `FISH_API_KEY`, then ask: _“Use the Fish Audio skill to turn ‘Hello! Welcome to Fish Audio.’ into speech and save it as welcome.mp3.”_
+**Using a coding agent?** Run `npx skills add fishaudio/docs` to install the Fish Audio skills ([AI Coding Agents](https://docs.fish.audio/developer-guide/resources/coding-agents)), set `FISH_API_KEY`, then ask: _“Use the Fish Audio skill to turn ‘Hello! Welcome to Fish Audio.’ into speech and save it as welcome.mp3.”_
 
 **Already using the OpenAI, OpenRouter, ElevenLabs, or Groq SDK?** Swap in a Fish Audio base URL and API key and it keeps working. [Migrate to Fish Audio](https://docs.fish.audio/developer-guide/getting-started/migration) has the URL for each SDK.
 
@@ -68,7 +68,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 Try S3 Pro for free: send `model: s3-pro-free`. It is the same model at $0 under fair-use limits, for testing, prototyping, and development. On `s3-pro-free`, `latency: "low"` is accepted without error and runs at `balanced` latency.
 
-The examples on this page use [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models-overview), our recommended model. Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=quickstart&utm_content=signup-credit), which works with every model. Otherwise, add API credit on [API Billing](https://fish.audio/app/developers/billing/) first. To try the API on a $0 balance, send `model: s3-pro-free` instead: the same model, free under fair-use limits.
+The examples on this page use [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models-overview), our recommended model. Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=quickstart&utm_content=signup-credit), which works with every model. Otherwise, add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=quickstart) first. To try the API on a $0 balance, send `model: s3-pro-free` instead: the same model, free under fair-use limits.
 
 1
 
@@ -256,8 +256,8 @@ The audio is saved as `welcome.mp3`. Double-click it, or open it from the termin
 
 Status| Likely cause| Fix  
 ---|---|---  
-`401`| Invalid or missing API key| Check `FISH_API_KEY` and your key on [API Keys](https://fish.audio/app/api-keys).  
-`402`| No API credit for the model you called, or the API key reached its USD spend limit| On a $0 balance, use the model `s3-pro-free`. For paid models, add API credit on [API Billing](https://fish.audio/app/developers/billing/). New developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=quickstart&utm_content=signup-credit), which works with every model. For a spend limit, raise or reset it on [API Keys](https://fish.audio/app/api-keys).  
+`401`| Invalid or missing API key| Check `FISH_API_KEY` and your key on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=quickstart).  
+`402`| No API credit for the model you called, or the API key reached its USD spend limit| On a $0 balance, use the model `s3-pro-free`. For paid models, add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=quickstart). New developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=quickstart&utm_content=signup-credit), which works with every model. For a spend limit, raise or reset it on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=quickstart).  
 `403`| A Scoped key without the `tts:write` scope| Create a key with `tts:write`, or use a Classic key.  
 `400`| Bad `reference_id` / parameters| Verify the voice id; read the error `message`.  
 `429`| Rate limit| Wait and retry with backoff.  
@@ -266,7 +266,7 @@ See [Errors](https://docs.fish.audio/api-reference/errors) for the full table an
 
 ## Customizing Your Voice
 
-The examples above use the default voice. To use a different voice, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio). You can find the model ID in the URL or use the copy button when viewing any voice. A voice you created or cloned is used the same way: pass its ID as `reference_id`. To find the ID, open [My Voices](https://fish.audio/app/my-voices/), open the voice’s menu, and choose **Copy Model Id**. To list your own voices from code, call `GET /model?self=true` (Python: `client.voices.list(self_only=True)`; JavaScript: `client.voices.search({ self: true })`; Go: `client.Voices.List(ctx, &fishaudio.ListVoicesParams{SelfOnly: true})`); see [Manage Voices](https://docs.fish.audio/features/manage-voices). Choose a voice to try:
+The examples above use the default voice. To use a different voice, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio?utm_source=docs&utm_medium=content&utm_content=quickstart). You can find the model ID in the URL or use the copy button when viewing any voice. A voice you created or cloned is used the same way: pass its ID as `reference_id`. To find the ID, open [My Voices](https://fish.audio/app/my-voices/?utm_source=docs&utm_medium=content&utm_content=quickstart), open the voice’s menu, and choose **Copy Model Id**. To list your own voices from code, call `GET /model?self=true` (Python: `client.voices.list(self_only=True)`; JavaScript: `client.voices.search({ self: true })`; Go: `client.Voices.List(ctx, &fishaudio.ListVoicesParams{SelfOnly: true})`); see [Manage Voices](https://docs.fish.audio/features/manage-voices). Choose a voice to try:
 
   * E-Girl Voice
 

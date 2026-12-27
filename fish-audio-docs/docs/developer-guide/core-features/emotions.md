@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/emotions/
 title: Emotion Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.206360+00:00
+fetched_at: 2026-12-27T14:43:49.504112+00:00
 ---
 
 # Emotion Control - Fish Audio

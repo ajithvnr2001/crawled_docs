@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone/
 title: Professional Voice Clone - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:29.319477+00:00
+fetched_at: 2026-12-27T14:43:43.346983+00:00
 ---
 
 # Professional Voice Clone - Fish Audio
@@ -22,7 +22,7 @@ Back to top
 
 
 
-Create Voice
+Voices
 
 # Professional Voice Clone
 
@@ -40,7 +40,7 @@ Looking to make an original character voice instead? See [Voice Design](https://
 
 You must have permission to clone the voice: you own it, or you have the speaker’s consent. You confirm this before you release the voice.
 
-  * **Sign in** at [fish.audio/app](https://fish.audio/app).
+  * **Sign in** at [fish.audio/app](https://fish.audio/app?utm_source=docs&utm_medium=content&utm_content=professional-voice-clone).
   * **A paid plan with a free PVC slot.** Professional Voice Clone is not included in the Free plan. Each paid plan includes a number of PVC slots, and the Create Voice hub shows how many you have used.
   * **Time.** The full flow takes about 1 to 2 hours. Training alone takes 10 to 30 minutes.
   * **Recordings.** At least 10 minutes of clean audio of one speaker.
@@ -49,7 +49,7 @@ You must have permission to clone the voice: you own it, or you have the speaker
 
 ## Open Professional Voice Clone
 
-Go to [fish.audio/app/create-voice](https://fish.audio/app/create-voice) and choose **Professional Voice Clone**. In the **Create Professional Voice Clone?** dialog, click **Confirm**. Fish Audio creates the clone and opens its workspace.
+Go to [fish.audio/app/create-voice](https://fish.audio/app/create-voice?utm_source=docs&utm_medium=content&utm_content=professional-voice-clone) and choose **Professional Voice Clone**. In the **Create Professional Voice Clone?** dialog, click **Confirm**. Fish Audio creates the clone and opens its workspace.
 
 ![The Create Professional Voice Clone confirmation dialog](https://mintcdn.com/hanabiaiinc/6nZflHKinqKTig96/images/platform/create-voice/pvc-00-confirm.png?fit=max&auto=format&n=6nZflHKinqKTig96&q=85&s=a74594bc582410ebea6309c3e9572008)
 
@@ -124,7 +124,7 @@ In the **Release Voice** dialog:
 
   * **Visibility:** choose **Public** or **Unlisted**.
   * **Notice Period:** choose **1 year** , **2 years** (recommended), or **3 years**. After release, the voice stays available to the people who use it until the notice period ends. You can extend the notice period later, but you cannot shorten it.
-  * **Payouts:** your earnings go to your team wallet. To withdraw them, the team owner clicks **Connect Stripe** on the **Wallet** card of the [Team](https://fish.audio/app/team-dashboard) page. You can do this at any time after you release the voice.
+  * **Payouts:** your earnings go to your team wallet. To withdraw them, the team owner clicks **Connect Stripe** on the **Wallet** card of the [Team](https://fish.audio/app/team-dashboard?utm_source=docs&utm_medium=content&utm_content=professional-voice-clone) page. You can do this at any time after you release the voice.
 
 Read the list of settings that you cannot change after release (training materials, voice owner, billing method, visibility, and Platform/API availability). You also cannot shorten the notice period, but you can extend it. Tick the confirmation box and click **Release Voice**.
 
@@ -175,4 +175,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/platform/create-voice/professional-voice-clone.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/platform/create-voice/professional-voice-clone)
 
-[Platform (Web App)](https://docs.fish.audio/overview/platform)[Voice Design](https://docs.fish.audio/overview/platform/create-voice/voice-design)
+[Record a Voice Sample](https://docs.fish.audio/features/voice-cloning/record-a-sample)[Voice Design (Web App)](https://docs.fish.audio/overview/platform/create-voice/voice-design)

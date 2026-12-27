@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-key/
 title: Get Your API Key - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.308196+00:00
+fetched_at: 2026-12-27T14:43:45.728829+00:00
 ---
 
 # Get Your API Key - Fish Audio
@@ -96,7 +96,7 @@ Create a key
 
 Click **Get your API key**. A Classic key is created in one click and shown only once, so **copy it and store it securely**.
 
-Classic keys cannot mint one-time `ek-fish-` tokens or read audit logs. Switch to a Scoped key on [API Keys](https://fish.audio/app/api-keys/) when moving to production.
+Classic keys cannot mint one-time `ek-fish-` tokens or read audit logs. Switch to a Scoped key on [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-key) when moving to production.
 
 ## 2\. Store it as an environment variable
 
@@ -121,7 +121,7 @@ Use this call, not a voice read, to test a key. Reading public voices (`GET /mod
 
 ## 4\. Make your first request
 
-This saves `welcome.mp3` with `s3-pro`, our recommended model. Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=api-key-page&utm_content=signup-credit); otherwise add API credit on [API Billing](https://fish.audio/app/developers/billing/). A Scoped key needs the `tts:write` scope. For Python, JavaScript, Go, and the CLI, see the [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart).
+This saves `welcome.mp3` with `s3-pro`, our recommended model. Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=api-key-page&utm_content=signup-credit); otherwise add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=api-key). A Scoped key needs the `tts:write` scope. For Python, JavaScript, Go, and the CLI, see the [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart).
     
     
     curl https://api.fish.audio/v1/tts \
@@ -159,7 +159,7 @@ Build a custom voice from your own audio.
 
 Transcribe audio with timestamps.
 
-**Building with an AI coding agent?** Install the Fish Audio skill so it writes correct SDK/API code: `npx skills add docs.fish.audio`. See [AI Coding Agents](https://docs.fish.audio/developer-guide/resources/coding-agents).
+**Building with an AI coding agent?** Install the Fish Audio skill so it writes correct SDK/API code: `npx skills add fishaudio/docs`. See [AI Coding Agents](https://docs.fish.audio/developer-guide/resources/coding-agents).
 
 Was this page helpful?
 

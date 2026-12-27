@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/record-a-sample/
 title: Record a Voice Sample - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.058794+00:00
+fetched_at: 2026-12-27T14:43:43.579840+00:00
 ---
 
 # Record a Voice Sample - Fish Audio
@@ -147,7 +147,7 @@ Only clone voices you have permission to use:
 
 Open Voice Cloning
 
-Go to [fish.audio/app/voice-cloning](https://fish.audio/app/voice-cloning) and log in
+Go to [fish.audio/app/voice-cloning](https://fish.audio/app/voice-cloning?utm_source=docs&utm_medium=content&utm_content=record-a-sample) and log in
 
 2
 

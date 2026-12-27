@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice/
 title: Discover and reuse a Voice Library voice - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:45.268421+00:00
+fetched_at: 2026-12-27T14:43:48.633464+00:00
 ---
 
 # Discover and reuse a Voice Library voice - Fish Audio

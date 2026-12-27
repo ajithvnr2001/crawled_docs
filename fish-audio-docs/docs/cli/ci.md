@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/ci/
 title: Run Voice Agent tests in CI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:32.029321+00:00
+fetched_at: 2026-12-27T14:43:50.244405+00:00
 ---
 
 # Run Voice Agent tests in CI - Fish Audio

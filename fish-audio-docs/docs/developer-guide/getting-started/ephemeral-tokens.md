@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens/
 title: One-Time Ephemeral Tokens - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.271774+00:00
+fetched_at: 2026-12-27T14:43:45.663535+00:00
 ---
 
 # One-Time Ephemeral Tokens - Fish Audio
@@ -38,7 +38,7 @@ Never embed a long-lived `sk-fish-` API key in browser JavaScript, mobile apps, 
 
 ## Prerequisites
 
-  * A **Scoped** API key created on [API Keys](https://fish.audio/app/api-keys/) with: 
+  * A **Scoped** API key created on [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=ephemeral-tokens) with: 
     * `tokens:mint`, and
     * At least one ephemeral-capable inference scope you want to delegate (`tts:write`, `stt:write`, `voice_design:write`, or `realtime:write`; `agents:session` is also accepted by the mint endpoint for gateway-routed sessions, while REST `POST /v1/agent/sessions` uses a `sk-fish-` key).
   * Sufficient API credit on your account (or an active contract / package).

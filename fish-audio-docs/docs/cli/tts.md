@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/tts/
 title: Generate and play speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:20.798260+00:00
+fetched_at: 2026-12-27T14:43:49.970059+00:00
 ---
 
 # Generate and play speech - Fish Audio

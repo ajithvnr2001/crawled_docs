@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/batch-transcribe-with-language-hint/
 title: Batch-transcribe files with a language hint - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:45.189593+00:00
+fetched_at: 2026-12-27T14:43:48.697013+00:00
 ---
 
 # Batch-transcribe files with a language hint - Fish Audio

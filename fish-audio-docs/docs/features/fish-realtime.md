@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:29.509931+00:00
+fetched_at: 2026-12-27T14:43:44.019478+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -171,7 +171,7 @@ Hosted agents with telephony and monitoring.
 
 ## Benchmarks and demo calls
 
-Model page and [launch post](https://fish.audio/blog/fish-audio-realtime1-mini/).
+Model page and [launch post](https://fish.audio/blog/fish-audio-realtime1-mini/?utm_source=docs&utm_medium=content&utm_content=fish-realtime).
 
 Was this page helpful?
 

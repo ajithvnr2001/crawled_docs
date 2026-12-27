@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/drama-3/
 title: Drama 3 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.490078+00:00
+fetched_at: 2026-12-27T14:43:43.633950+00:00
 ---
 
 # Drama 3 - Fish Audio
@@ -40,7 +40,7 @@ Text-to-speech model you can direct
 
 Copy pageCopy page
 
-Drama 3 is our text-to-speech model built for voice direction and content creation. Alongside your script, you describe how each line should be performed, add sounds and pauses, and limit a delivery to specific words. For an overview of the model, see the [Fish Audio Drama 3 page](https://fish.audio/drama-3/).
+Drama 3 is our text-to-speech model built for voice direction and content creation. Alongside your script, you describe how each line should be performed, add sounds and pauses, and limit a delivery to specific words. For an overview of the model, see the [Fish Audio Drama 3 page](https://fish.audio/drama-3/?utm_source=docs&utm_medium=content&utm_content=drama-3).
 
 ## What’s new
 
@@ -57,9 +57,9 @@ Choosing a voice that fits the role is key to getting the best out of Drama 3. T
 
 Name| Language| ID  
 ---|---|---  
-[Adrian](https://fish.audio/app/text-to-speech/?modelId=bf322df2096a46f18c579d0baa36f41d)| EN-US, male| `bf322df2096a46f18c579d0baa36f41d`  
-[Delia](https://fish.audio/app/text-to-speech/?modelId=c70cfb98867a4bfb9ae20d2401257b92)| EN-US, female| `c70cfb98867a4bfb9ae20d2401257b92`  
-[Sheila](https://fish.audio/app/text-to-speech/?modelId=f3a2b90078d54a65af4b95f63bc7798e)| EN-US, female| `f3a2b90078d54a65af4b95f63bc7798e`  
+[Adrian](https://fish.audio/app/text-to-speech/?utm_source=docs&utm_medium=content&utm_content=drama-3&modelId=bf322df2096a46f18c579d0baa36f41d)| EN-US, male| `bf322df2096a46f18c579d0baa36f41d`  
+[Delia](https://fish.audio/app/text-to-speech/?utm_source=docs&utm_medium=content&utm_content=drama-3&modelId=c70cfb98867a4bfb9ae20d2401257b92)| EN-US, female| `c70cfb98867a4bfb9ae20d2401257b92`  
+[Sheila](https://fish.audio/app/text-to-speech/?utm_source=docs&utm_medium=content&utm_content=drama-3&modelId=f3a2b90078d54a65af4b95f63bc7798e)| EN-US, female| `f3a2b90078d54a65af4b95f63bc7798e`  
   
 ## How to use
 
@@ -115,7 +115,7 @@ Language| Phonemes
   
 ## Multi-speaker dialogue
 
-Drama 3 works with multi-speaker dialogue the same way current models do. Generate a whole scene in one request: pass one voice ID per speaker as an array in `reference_id`, and start each turn with a speaker tag. `<|speaker:0|>` uses the first voice, `<|speaker:1|>` the second, and so on. Directions and paired tags from this page work inside each turn. See `reference_id` in the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). This scene uses three public voices: [Delia](https://fish.audio/app/text-to-speech/?modelId=c70cfb98867a4bfb9ae20d2401257b92) narrates, [Adrian](https://fish.audio/app/text-to-speech/?modelId=bf322df2096a46f18c579d0baa36f41d) is the captain, and [Sheila](https://fish.audio/app/text-to-speech/?modelId=f3a2b90078d54a65af4b95f63bc7798e) is the engineer.
+Drama 3 works with multi-speaker dialogue the same way current models do. Generate a whole scene in one request: pass one voice ID per speaker as an array in `reference_id`, and start each turn with a speaker tag. `<|speaker:0|>` uses the first voice, `<|speaker:1|>` the second, and so on. Directions and paired tags from this page work inside each turn. See `reference_id` in the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). This scene uses three public voices: [Delia](https://fish.audio/app/text-to-speech/?utm_source=docs&utm_medium=content&utm_content=drama-3&modelId=c70cfb98867a4bfb9ae20d2401257b92) narrates, [Adrian](https://fish.audio/app/text-to-speech/?utm_source=docs&utm_medium=content&utm_content=drama-3&modelId=bf322df2096a46f18c579d0baa36f41d) is the captain, and [Sheila](https://fish.audio/app/text-to-speech/?utm_source=docs&utm_medium=content&utm_content=drama-3&modelId=f3a2b90078d54a65af4b95f63bc7798e) is the engineer.
     
     
     Narrator: [calm, measured storyteller voice] The ship had been silent for three days.

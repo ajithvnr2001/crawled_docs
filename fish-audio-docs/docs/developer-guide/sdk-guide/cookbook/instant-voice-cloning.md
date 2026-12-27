@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning/
 title: Instant voice cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:44.476969+00:00
+fetched_at: 2026-12-27T14:43:48.245380+00:00
 ---
 
 # Instant voice cloning - Fish Audio

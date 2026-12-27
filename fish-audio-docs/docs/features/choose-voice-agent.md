@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/choose-voice-agent/
 title: Choose how to build a voice agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:30.457049+00:00
+fetched_at: 2026-12-27T14:43:47.518395+00:00
 ---
 
 # Choose how to build a voice agent - Fish Audio

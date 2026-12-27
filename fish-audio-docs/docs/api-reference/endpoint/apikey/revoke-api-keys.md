@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/apikey/revoke-api-keys/
 title: Revoke Exposed API Keys - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:02.955900+00:00
+fetched_at: 2026-12-27T14:43:46.875413+00:00
 ---
 
 # Revoke Exposed API Keys - Fish Audio
@@ -69,7 +69,7 @@ cURL
     No content. The answer is the same whether or not a key matched.
     
 
-If you find a Fish Audio API key somewhere it shouldn’t be, such as a public repository, a log, or a support ticket, submit it here to revoke it. You don’t need an account or an API key of your own: anyone holding the key can already use it, so holding it is enough to revoke it. This endpoint is for secret scanners, partners that hold their customers’ Fish Audio keys, security researchers, and key owners. If the exposed key is yours, you can also delete it from [API Keys](https://fish.audio/app/api-keys/).
+If you find a Fish Audio API key somewhere it shouldn’t be, such as a public repository, a log, or a support ticket, submit it here to revoke it. You don’t need an account or an API key of your own: anyone holding the key can already use it, so holding it is enough to revoke it. This endpoint is for secret scanners, partners that hold their customers’ Fish Audio keys, security researchers, and key owners. If the exposed key is yours, you can also delete it from [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=revoke-api-keys).
 
 Revocation is permanent. The key stops working immediately, and any service still using it gets `401`. A revoked key can’t be restored: its owner has to create a new one.
 

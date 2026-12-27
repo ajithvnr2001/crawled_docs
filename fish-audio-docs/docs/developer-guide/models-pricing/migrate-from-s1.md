@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1/
 title: Migrate from S1 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.427770+00:00
+fetched_at: 2026-12-27T14:43:49.118646+00:00
 ---
 
 # Migrate from S1 - Fish Audio

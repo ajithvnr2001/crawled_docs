@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/n8n/
 title: n8n - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:29.134029+00:00
+fetched_at: 2026-12-27T14:43:45.431894+00:00
 ---
 
 # n8n - Fish Audio
@@ -62,7 +62,7 @@ The package was previously published as `n8n-nodes-fishaudio`. Workflows that us
 
   1. Go to **Credentials** > **Add Credential**
   2. Search for “Fish Audio API”
-  3. Enter your API key from [fish.audio/app/api-keys](https://fish.audio/app/api-keys)
+  3. Enter your API key from [fish.audio/app/api-keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=n8n)
 
 n8n checks the key when you save.
 
@@ -78,7 +78,7 @@ In a workflow, open the nodes panel, search for **Fish Audio** and select **Gene
 
 Enter the text and choose a voice
 
-**Voice** lists your own voices first, then the public library. For any other voice, switch to **By ID** and paste its 32-character ID from the [voice library](https://fish.audio/discovery/). Leave it empty for the default voice.
+**Voice** lists your own voices first, then the public library. For any other voice, switch to **By ID** and paste its 32-character ID from the [voice library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=n8n). Leave it empty for the default voice.
 
 3
 

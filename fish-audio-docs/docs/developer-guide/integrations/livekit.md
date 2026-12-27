@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/
 title: LiveKit - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:29.814437+00:00
+fetched_at: 2026-12-27T14:43:45.056484+00:00
 ---
 
 # LiveKit - Fish Audio
@@ -44,7 +44,7 @@ Filled: Fish Audio runs it. Dashed: you or [LiveKit Agents](https://github.com/l
 
 ## Installation
 
-You need a [Fish Audio API key](https://fish.audio/app/api-keys) and Python 3.10 or later. This page needs version 1.9.3 or later of the `fishaudio` plugin. LiveKit’s `openai` plugin comes with it.
+You need a [Fish Audio API key](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=livekit) and Python 3.10 or later. This page needs version 1.9.3 or later of the `fishaudio` plugin. LiveKit’s `openai` plugin comes with it.
     
     
     pip install "livekit-agents[fishaudio]"
@@ -116,6 +116,7 @@ Your own pipeline
             llm=fishaudio.realtime.ConverseModel(
                 llm=openai.LLM(model="gpt-6.1-terra"),
             ),
+            aec_warmup_duration=None,
         )
         agent = Agent(
             instructions="You are a friendly assistant. "
@@ -168,7 +169,7 @@ Your own pipeline
         cli.run_app(server)
     
 
-Put on headphones and run it in your terminal:
+In the Duplex API file, `aec_warmup_duration=None` lets the agent hear the caller even during its own first words or “mm-hm”; leave it out for browser and inbound callers on a loudspeaker, whose echo can interrupt the greeting. Put on headphones and run it in your terminal:
     
     
     python agent.py console         # talk
@@ -289,7 +290,7 @@ What each option of our four classes does, and Python against Node.js.
   * [LiveKit GitHub](https://github.com/livekit/agents)
   * [Fish Audio Plugin Reference](https://docs.livekit.io/reference/python/v1/livekit/plugins/fishaudio/index.html)
   * [Fish Audio plugin for Node.js](https://github.com/livekit/agents-js/tree/main/plugins/fishaudio)
-  * [Fish Audio Voice Library](https://fish.audio/discovery/)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=livekit)
 
 
 

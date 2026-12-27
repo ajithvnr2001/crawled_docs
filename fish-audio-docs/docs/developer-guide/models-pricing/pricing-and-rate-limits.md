@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.203369+00:00
+fetched_at: 2026-12-27T14:43:44.610127+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -224,7 +224,7 @@ Enterprise (custom)| Custom limits| Custom limits
   
 A team that has never topped up or paid for a plan has 5 API concurrent requests per product and 3 Agents concurrent calls. Agents lines you can add, and burst above the limit, are on [Agents Pricing & Limits](https://docs.fish.audio/agents/pricing#concurrent-calls).
 
-Topping up adds API credit but does not raise your API concurrency limit. To get more API concurrency, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/). An upgrade applies as soon as the payment succeeds. If your account already has a higher limit, you keep it.
+Topping up adds API credit but does not raise your API concurrency limit. To get more API concurrency, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/?utm_source=docs&utm_medium=content&utm_content=pricing-and-rate-limits). An upgrade applies as soon as the payment succeeds. If your account already has a higher limit, you keep it.
 
 #### What holds a slot
 
@@ -260,7 +260,7 @@ When you are at the limit, the [native API](https://docs.fish.audio/api-referenc
     }
     
 
-The full `message` links to this section and to sales. Match on the status and `x-fish-error-code`, not on the message text. A speech-to-text, Duplex API, or Fish Realtime WebSocket connection at the limit is refused with the same `429` during the upgrade. On the [text-to-speech WebSocket](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps), the limit is checked when a session starts: a session at the limit gets an `error` event and the socket closes. To raise the limit, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/), or [contact sales](https://fish.audio/contact-sales/) for an Enterprise limit.
+The full `message` links to this section and to sales. Match on the status and `x-fish-error-code`, not on the message text. A speech-to-text, Duplex API, or Fish Realtime WebSocket connection at the limit is refused with the same `429` during the upgrade. On the [text-to-speech WebSocket](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps), the limit is checked when a session starts: a session at the limit gets an `error` event and the socket closes. To raise the limit, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/?utm_source=docs&utm_medium=content&utm_content=pricing-and-rate-limits), or [contact sales](https://fish.audio/contact-sales/?utm_source=docs&utm_medium=content&utm_content=pricing-and-rate-limits) for an Enterprise limit.
 
 ### Convert Concurrency to QPS or QPM
 

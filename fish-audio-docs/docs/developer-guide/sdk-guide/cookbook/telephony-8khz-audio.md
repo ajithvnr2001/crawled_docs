@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/telephony-8khz-audio/
 title: Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.531907+00:00
+fetched_at: 2026-12-27T14:43:47.882419+00:00
 ---
 
 # Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:40.881079+00:00
+fetched_at: 2026-12-27T14:43:44.665157+00:00
 ---
 
 # Models Overview - Fish Audio
@@ -48,7 +48,7 @@ Transcribe recordings, with audio tags and speakers| [`transcribe-2-pro`](https:
 Transcribe live audio for a voice agent| [`transcribe-stream-2`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-stream-2) (recommended)| `wss://api.fish.audio/v1/asr/realtime`  
 Create a new voice from a text description| [`voice-design-1`](https://docs.fish.audio/features/voice-design)| `POST /v1/voice-design`  
   
-S3 Pro costs $15.00 / M UTF-8 bytes. TTFA, DPA, and zero data retention (ZDR) guarantees are available under an enterprise agreement. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). To listen to the model, see the [Fish Audio S3 Pro page](https://fish.audio/s3-pro/). Realtime1-Mini costs $1.20 / session hour on the Realtime API, and per token on Chat Completions (about $1.20 per call-hour). Its independent benchmark results against other speech-to-speech models are on the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/).
+S3 Pro costs $15.00 / M UTF-8 bytes. TTFA, DPA, and zero data retention (ZDR) guarantees are available under an enterprise agreement. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). To listen to the model, see the [Fish Audio S3 Pro page](https://fish.audio/s3-pro/?utm_source=docs&utm_medium=content&utm_content=models-overview). Realtime1-Mini costs $1.20 / session hour on the Realtime API, and per token on Chat Completions (about $1.20 per call-hour). Its independent benchmark results against other speech-to-speech models are on the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/?utm_source=docs&utm_medium=content&utm_content=models-overview).
 
 ## Model Evolution
 
@@ -120,4 +120,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/models-pricing/models-overview.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/models-pricing/models-overview)
 
-[Enterprise SSO & SCIM](https://docs.fish.audio/overview/platform/enterprise-sso)[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)
+[Skills for coding agents](https://docs.fish.audio/developer-guide/resources/coding-agents)[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)

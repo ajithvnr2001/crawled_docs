@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/audit-logs/list-audit-events/
 title: List Audit Events - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:41.360371+00:00
+fetched_at: 2026-12-27T14:43:46.189512+00:00
 ---
 
 # List Audit Events - Fish Audio
@@ -425,13 +425,13 @@ Audit events cover:
 
 
 
-Audit logs are available only with an Enterprise contract, the [Scale plan](https://fish.audio/pricing), or approval from Fish Audio ([contact sales](https://fish.audio/contact-sales/?entry_source=docs_audit_logs_access)). Enterprise and Scale teams have them on by default.
+Audit logs are available only with an Enterprise contract, the [Scale plan](https://fish.audio/pricing?utm_source=docs&utm_medium=content&utm_content=audit-logs-api), or approval from Fish Audio ([contact sales](https://fish.audio/contact-sales/?utm_source=docs&utm_medium=content&utm_content=audit-logs-api&entry_source=docs_audit_logs_access)). Enterprise and Scale teams have them on by default.
 
 ## Before you start
 
 A team owner or admin creates a SIEM key, an API key with the `audit_log:read` scope:
 
-  1. Open [Audit Logs](https://fish.audio/app/team/audit-logs) in the console, click **API access** , then **Create SIEM key**.
+  1. Open [Audit Logs](https://fish.audio/app/team/audit-logs?utm_source=docs&utm_medium=content&utm_content=audit-logs-api) in the console, click **API access** , then **Create SIEM key**.
   2. Choose how long the key lasts: 7, 30, or 90 days, or no expiration. You may be asked to confirm a code sent to your email.
   3. Copy the key. It is shown only once.
 
@@ -532,7 +532,7 @@ Status| Cause| What to do
 `401`| `account_pending_closure`: the key’s creator is closing their account| Have another owner or admin create a new SIEM key.  
 `403`| The key is a regular API key, without the `audit_log:read` scope| Use a SIEM key.  
 `403`| The key’s creator is no longer an owner or admin of the team| Have an owner or admin create a new SIEM key.  
-`403`| `audit_log_disabled`: the team doesn’t have audit logs| Upgrade to the [Scale plan](https://fish.audio/pricing) or [contact sales](https://fish.audio/contact-sales/?entry_source=docs_audit_logs_disabled).  
+`403`| `audit_log_disabled`: the team doesn’t have audit logs| Upgrade to the [Scale plan](https://fish.audio/pricing?utm_source=docs&utm_medium=content&utm_content=audit-logs-api) or [contact sales](https://fish.audio/contact-sales/?utm_source=docs&utm_medium=content&utm_content=audit-logs-api&entry_source=docs_audit_logs_disabled).  
 `403`| `team_mismatch`: `team_id` names another team| Use that team’s SIEM key, or fix `team_id`.  
 `404`| The team was deleted or closed| Stop the job.  
 `422`| `limit` is out of range, or `outcome` is not `success` or `failure`| Fix the request.  
@@ -809,6 +809,12 @@ string | null
 
 Optional: the team you expect the key to belong to. A key always reads its own team; a different value is refused.
 
+product
+
+string | null
+
+Optional comma-separated product slugs, e.g. `fish_audio,fish_ai`. Omit to receive events across all products for the team.
+
 #### Response
 
 200
@@ -857,4 +863,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/audit-logs/list-audit-events.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/audit-logs/list-audit-events)
 
-[Revoke Exposed API Keys](https://docs.fish.audio/api-reference/endpoint/apikey/revoke-api-keys)[List Models](https://docs.fish.audio/api-reference/endpoint/model/list-models)
+[Get Billing Usage](https://docs.fish.audio/api-reference/endpoint/billing/get-billing-usage)[Agents API Errors](https://docs.fish.audio/api-reference/agent-errors)

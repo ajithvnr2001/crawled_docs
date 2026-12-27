@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.389336+00:00
+fetched_at: 2026-12-27T14:43:50.710449+00:00
 ---
 
 # Manage Voice Agents - Fish Audio

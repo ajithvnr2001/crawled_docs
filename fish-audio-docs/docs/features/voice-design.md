@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-design/
 title: Voice Design - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:42.135488+00:00
+fetched_at: 2026-12-27T14:43:46.821695+00:00
 ---
 
 # Voice Design - Fish Audio
@@ -22,7 +22,7 @@ Back to top
 
 
 
-Core Features
+Voices
 
 # Voice Design
 
@@ -155,14 +155,14 @@ JavaScript
     }
     
 
-`reference_text` is optional. When you provide it, candidates read that text so you can compare voices on the same line. Keep it short; the API accepts up to 300 characters.
+`reference_text` is optional. When you provide it, candidates read that text so you can compare voices on the same line. Keep it short; the API accepts up to 150 characters.
 
 ## Parameters
 
 Field| Default| Notes  
 ---|---|---  
 `instruction`| Required| Voice design prompt. 1 to 2000 characters.  
-`reference_text`| `null`| Optional preview text. Up to 300 characters.  
+`reference_text`| `null`| Optional preview text. Up to 150 characters.  
 `language`| `null`| Optional language hint such as `en`, `zh`, or `ja`.  
 `n`| `2`| Number of candidates to generate. Range: 1 to 4.  
 `speed`| `1.0`| Speaking speed multiplier. Must be greater than 0 and at most 3.  
@@ -205,4 +205,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/voice-design.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/voice-design)
 
-[Realtime](https://docs.fish.audio/features/speech-to-text/realtime)[Voice Cloning](https://docs.fish.audio/features/voice-cloning)
+[Japanese Phoneme Control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/japanese)[Voice Cloning](https://docs.fish.audio/features/voice-cloning)

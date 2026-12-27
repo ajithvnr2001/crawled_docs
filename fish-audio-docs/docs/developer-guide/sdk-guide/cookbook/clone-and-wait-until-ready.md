@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/clone-and-wait-until-ready/
 title: Clone a voice and wait until it is ready - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:44.742028+00:00
+fetched_at: 2026-12-27T14:43:48.882728+00:00
 ---
 
 # Clone a voice and wait until it is ready - Fish Audio

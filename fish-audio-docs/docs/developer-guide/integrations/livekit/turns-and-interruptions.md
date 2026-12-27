@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/turns-and-interruptions/
 title: LiveKit: turns and interruptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:28.707978+00:00
+fetched_at: 2026-12-27T14:43:48.943645+00:00
 ---
 
 # LiveKit: turns and interruptions - Fish Audio

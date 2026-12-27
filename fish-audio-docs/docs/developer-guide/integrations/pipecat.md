@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/pipecat/
 title: Pipecat - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:29.413691+00:00
+fetched_at: 2026-12-27T14:43:44.949262+00:00
 ---
 
 # Pipecat - Fish Audio
@@ -45,7 +45,7 @@ Not sure what to build on? [Choose how to build a voice agent](https://docs.fish
 
 ## Installation
 
-You need a [Fish Audio API key](https://fish.audio/app/api-keys), an OpenAI API key for the sample, and Python 3.11 or later.
+You need a [Fish Audio API key](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=pipecat), an OpenAI API key for the sample, and Python 3.11 or later.
     
     
     pip install "pipecat-ai[fish,openai,webrtc,runner]>=1.19.0"
@@ -195,7 +195,7 @@ Parameter| Description
 ---|---  
 `api_key`| Your Fish Audio API key  
 `settings.model`| TTS model, for example `s3-pro` (the default since Pipecat 1.19.0; 1.18.0 defaults to `s2.1-pro`)  
-`settings.voice`| Voice model ID from the [Fish Audio library](https://fish.audio/discovery/) (the API calls it `reference_id`)  
+`settings.voice`| Voice model ID from the [Fish Audio library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=pipecat) (the API calls it `reference_id`)  
 `output_format`| Audio format: `pcm`, `mp3`, `wav`, or `opus` (default: `pcm`). Keep `pcm` in a pipeline: Pipecat does not decode the others  
   
 Older Pipecat examples pass `reference_id`, `model_id` and `params=FishAudioTTSService.InputParams(...)`. These are deprecated since Pipecat 0.0.105 and will be removed in 2.0; `settings` replaces all three.
@@ -217,7 +217,7 @@ To change how the voice speaks, set these fields in the `settings` of the sample
 
   * [Pipecat Documentation](https://docs.pipecat.ai/server/services/tts/fish)
   * [Pipecat GitHub](https://github.com/pipecat-ai/pipecat)
-  * [Fish Audio Voice Library](https://fish.audio/discovery/)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=pipecat)
 
 
 

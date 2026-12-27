@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/installation/
 title: Install and update the CLI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:31.911203+00:00
+fetched_at: 2026-12-27T14:43:50.381246+00:00
 ---
 
 # Install and update the CLI - Fish Audio

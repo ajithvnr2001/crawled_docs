@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter/
 title: Migrate from OpenRouter - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:27.455831+00:00
+fetched_at: 2026-12-27T14:43:49.766908+00:00
 ---
 
 # Migrate from OpenRouter - Fish Audio

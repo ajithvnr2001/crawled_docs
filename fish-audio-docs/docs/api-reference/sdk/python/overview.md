@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/overview/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:17.572955+00:00
+fetched_at: 2026-12-27T14:43:52.781037+00:00
 ---
 
 # Overview - Fish Audio

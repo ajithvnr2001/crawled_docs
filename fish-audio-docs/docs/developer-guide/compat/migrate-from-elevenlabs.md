@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
 title: Migrate from ElevenLabs to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:49.625713+00:00
+fetched_at: 2026-12-27T14:43:49.698377+00:00
 ---
 
 # Migrate from ElevenLabs to Fish Audio - Fish Audio
@@ -137,7 +137,7 @@ curl
       --output hello.mp3
     
 
-`convert`, `stream`, `convert_with_timestamps`, and `stream_with_timestamps` all work. `voice_settings` maps onto Fish’s synthesis controls: `speed` sets the speech rate, and `stability` becomes Fish `temperature = 1 − stability`. The vendor-specific tuning knobs (`similarity_boost`, `style`, `use_speaker_boost`, `seed`) are accepted and ignored, never an error. `language_code` is passed on as Fish’s [`language`](https://docs.fish.audio/features/text-to-speech#language) field: it picks the text-normalization rules (how numbers, dates and symbols are spelled out) and the word-timestamp language, and does not change the voice.
+`convert`, `stream`, `convert_with_timestamps`, and `stream_with_timestamps` all work. `voice_settings` maps onto Fish’s synthesis controls: `speed` sets the speech rate (`fish-audio/s3-pro-free` and `fish-audio/s2.1-pro-free` accept only 1.0), and `stability` becomes Fish `temperature = 1 − stability`. The vendor-specific tuning knobs (`similarity_boost`, `style`, `use_speaker_boost`, `seed`) are accepted and ignored, never an error. `language_code` is passed on as Fish’s [`language`](https://docs.fish.audio/features/text-to-speech#language) field: it picks the text-normalization rules (how numbers, dates and symbols are spelled out) and the word-timestamp language, and does not change the voice.
 
 #### Output formats
 

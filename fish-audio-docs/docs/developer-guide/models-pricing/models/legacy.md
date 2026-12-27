@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/legacy/
 title: Legacy Models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.579927+00:00
+fetched_at: 2026-12-27T14:43:48.760353+00:00
 ---
 
 # Legacy Models - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/oneshot-vs-persistent-cloning/
 title: One-shot vs persistent cloning: pick the right approach - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:44.071595+00:00
+fetched_at: 2026-12-27T14:43:48.188892+00:00
 ---
 
 # One-shot vs persistent cloning: pick the right approach - Fish Audio

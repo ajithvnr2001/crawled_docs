@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/coding-agents/
 title: AI Coding Assistants - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:28.427105+00:00
+fetched_at: 2026-12-27T14:43:48.825161+00:00
 ---
 
 # AI Coding Assistants - Fish Audio
@@ -41,14 +41,14 @@ Install the Fish Audio **agent skill** , and your coding agent (Claude Code, Cur
 ## Install the skill
     
     
-    npx skills add https://docs.fish.audio
+    npx skills add fishaudio/docs
     
 
-This installs the Fish Audio skills into your agent (a canonical copy in `.agents/skills/`, with symlinks for Claude Code and Cursor). Run `npx skills update` later to refresh them.
+This installs the Fish Audio skills into your agent (a canonical copy in `.agents/skills/`, which Cursor and Codex read directly, with a symlink for Claude Code). Run `npx skills update` later to refresh them.
 
 ## fish-audio-sdk
 
-Python (`fish-audio-sdk`) and JavaScript (`fish-audio`): exact method signatures and defaults, sync + async, model selection, and the real exception types.
+Python, JavaScript/TypeScript and Go: exact method signatures and defaults, streaming, model selection, and the real error types.
 
 ## fish-audio-api
 
@@ -75,23 +75,23 @@ Target an agent
 List / inspect first
     
     
-    npx skills add https://docs.fish.audio
+    npx skills add fishaudio/docs
     
     
     
-    npx skills add https://docs.fish.audio --skill fish-audio-sdk
+    npx skills add fishaudio/docs --skill fish-audio-sdk
     
     
     
     # claude-code, cursor, codex, ...
-    npx skills add https://docs.fish.audio -a claude-code
+    npx skills add fishaudio/docs -a claude-code
     
     
     
-    npx skills add https://docs.fish.audio --list
+    npx skills add fishaudio/docs --list
     
 
-Want to read them before installing? The skills are served at [/.well-known/agent-skills/index.json](https://docs.fish.audio/.well-known/agent-skills/index.json), with each skill’s markdown at `/.well-known/agent-skills/<name>/SKILL.md`.
+Want to read them before installing? The skills are served at [/.well-known/agent-skills/index.json](https://docs.fish.audio/.well-known/agent-skills/index.json), with each skill’s main file at `/.well-known/agent-skills/<name>/SKILL.md`. The complete skills, with their reference files, are [on GitHub](https://github.com/fishaudio/docs/tree/main/.mintlify/skills).
 
 ## Set your API key
 
@@ -119,7 +119,7 @@ Ask in plain language; your agent uses the correct client, methods, and error ty
 
 ## Raw API, any language
 
-“Call the Fish Audio TTS REST API from Go, no SDK.”
+“Call the Fish Audio TTS REST API from Rust, no SDK.”
 
 ## Build a voice agent
 
@@ -330,4 +330,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/resources/coding-agents.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/resources/coding-agents)
 
-[Models and prices](https://docs.fish.audio/overview/mcp/models)[OpenClaw](https://docs.fish.audio/developer-guide/integrations/openclaw)
+[Models and prices](https://docs.fish.audio/overview/mcp/models)[Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)

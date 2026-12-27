@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/pricing/
 title: Voice Agents Pricing & Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.188476+00:00
+fetched_at: 2026-12-27T14:43:46.706199+00:00
 ---
 
 # Voice Agents Pricing & Limits - Fish Audio
@@ -173,7 +173,7 @@ Concurrent calls| 3| 10 to 100, by plan| Custom
 Phone numbers| 1| No limit| Custom  
 Outbound dial rate| 1 new call per second| 1 new call per second| Custom  
   
-API requests have their own concurrency limit, set by the same plans: see [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). The number of agents is not limited. For higher limits, [contact sales](https://fish.audio/contact-sales/agent/?entry_source=docs_agents_pricing_limits) about Enterprise. The shape of each error is on [Agents API errors](https://docs.fish.audio/api-reference/agent-errors).
+API requests have their own concurrency limit, set by the same plans: see [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). The number of agents is not limited. For higher limits, [contact sales](https://fish.audio/contact-sales/agent/?utm_source=docs&utm_medium=content&utm_content=agents-pricing&entry_source=docs_agents_pricing_limits) about Enterprise. The shape of each error is on [Agents API errors](https://docs.fish.audio/api-reference/agent-errors).
 
 ### Concurrent calls
 

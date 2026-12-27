@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/quickstart/
 title: SDK Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:41.387212+00:00
+fetched_at: 2026-12-27T14:43:44.735698+00:00
 ---
 
 # SDK Quickstart - Fish Audio
@@ -92,7 +92,7 @@ All three SDKs read your key from the `FISH_API_KEY` environment variable:
 
 ## 3\. Generate your first audio
 
-The examples use [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro), our recommended model, and are the same as in the [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart). Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=sdk-quickstart&utm_content=signup-credit); otherwise add API credit on [API Billing](https://fish.audio/app/developers/billing/).
+The examples use [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro), our recommended model, and are the same as in the [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart). Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=sdk-quickstart&utm_content=signup-credit); otherwise add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=sdk-quickstart).
 
   * Python
 

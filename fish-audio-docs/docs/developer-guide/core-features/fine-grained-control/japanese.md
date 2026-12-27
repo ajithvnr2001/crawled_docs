@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/japanese/
 title: Japanese Phoneme Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:30.803471+00:00
+fetched_at: 2026-12-27T14:43:49.285643+00:00
 ---
 
 # Japanese Phoneme Control - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:30.803471+00:00
 > Source: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/japanese/
 
 ## On this page
+
+Back to top
 
   * Overview
   * Format
@@ -29,11 +31,7 @@ Control Japanese pronunciation with romaji phonemes and pitch accent markers
 
 Copy pageCopy page
 
-## 
-
-​
-
-Overview
+## Overview
 
 Japanese phoneme control uses OpenJTalk-style romaji phonemes plus pitch accent information. This is useful for Japanese homographs that have the same plain phoneme sequence but different pitch accents, such as `端が`, `箸が`, and `橋が`.
     
@@ -44,11 +42,7 @@ Japanese phoneme control uses OpenJTalk-style romaji phonemes plus pitch accent 
 
 Unlike Chinese, Japanese phoneme control is usually applied to a short word or phrase, not one tag per character.
 
-## 
-
-​
-
-Format
+## Format
 
 Put the pitch level digit immediately after each vowel-bearing mora:
 
@@ -68,19 +62,11 @@ The following examples all share the plain phoneme sequence `h a sh i g a`, but 
 
 Japanese pitch accent depends on the dictionary, reading, and dialect. Generate the phoneme string from the same text you send to TTS, then listen and adjust the digits when you need a specific accent.
 
-## 
-
-​
-
-Relation to ttslearn Prosody Symbols
+## Relation to ttslearn Prosody Symbols
 
 The [ttslearn Japanese Tacotron recipe](https://r9y9.github.io/ttslearn/latest/notebooks/ch10_Recipe-Tacotron.html#%E3%83%95%E3%83%AB%E3%82%B3%E3%83%B3%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB%E3%81%8B%E3%82%89%E3%81%AE%E9%9F%B3%E7%B4%A0%E5%88%97%E3%81%8A%E3%82%88%E3%81%B3%E9%9F%BB%E5%BE%8B%E8%A8%98%E5%8F%B7%E3%81%AE%E6%8A%BD%E5%87%BA) shows how to extract phonemes and prosody symbols from OpenJTalk full-context labels. That recipe prints symbols such as `[` for a pitch rise and `]` for a pitch fall. Fish Audio phoneme tags should not contain literal `[` or `]`. Convert that prosody into digit notation, such as `ha0shi1ga0`.
 
-## 
-
-​
-
-Generate Japanese Phonemes
+## Generate Japanese Phonemes
 
 You can generate Japanese phoneme strings with `pyopenjtalk`. The converter below follows the same full-context label logic used in training:
     
@@ -158,11 +144,7 @@ Minimal request body:
     }
     
 
-## 
-
-​
-
-Processing Longer Text
+## Processing Longer Text
 
 For long Japanese text, split on punctuation and tag short Japanese runs instead of wrapping an entire paragraph. The training augmentation used short segments and skipped empty or very long spans. Good:
     
@@ -184,4 +166,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/core-features/fine-grained-control/japanese.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/core-features/fine-grained-control/japanese)
 
-[Chinese Phoneme Control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/chinese)[Speech to Text](https://docs.fish.audio/features/speech-to-text)
+[Chinese Phoneme Control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/chinese)[Voice Design](https://docs.fish.audio/features/voice-design)

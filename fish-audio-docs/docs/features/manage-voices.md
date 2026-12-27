@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.244700+00:00
+fetched_at: 2026-12-27T14:43:44.259620+00:00
 ---
 
 # Manage Voices - Fish Audio
@@ -23,7 +23,7 @@ Back to top
 
 
 
-Core Features
+Voices
 
 # Manage Voices
 
@@ -238,7 +238,7 @@ Go
 
 ### Visibility
 
-Switch a model between `private` and `unlist` (shareable link) with `update`. A model created through the API cannot be made `public`: the request returns `400`. To list a voice in the Voice Library, create and publish it in the [Fish Audio web app](https://fish.audio/app/voice-cloning). A published voice can be used by anyone as a `reference_id`.
+Switch a model between `private` and `unlist` (shareable link) with `update`. A model created through the API cannot be made `public`: the request returns `400`. To list a voice in the Voice Library, create and publish it in the [Fish Audio web app](https://fish.audio/app/voice-cloning?utm_source=docs&utm_medium=content&utm_content=manage-voices). A published voice can be used by anyone as a `reference_id`.
 
 ## Going further
 
@@ -264,4 +264,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/manage-voices.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/manage-voices)
 
-[Voice Cloning](https://docs.fish.audio/features/voice-cloning)[Platform (Web App)](https://docs.fish.audio/overview/platform)
+[Voice Cloning](https://docs.fish.audio/features/voice-cloning)[Record a Voice Sample](https://docs.fish.audio/features/voice-cloning/record-a-sample)

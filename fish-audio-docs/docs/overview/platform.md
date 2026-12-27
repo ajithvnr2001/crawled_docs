@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/platform/
 title: Platform (Web App) - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:29.388552+00:00
+fetched_at: 2026-12-27T14:43:43.411641+00:00
 ---
 
 # Platform (Web App) - Fish Audio
@@ -21,7 +21,7 @@ Back to top
 
 
 
-Platform (Web App)
+Get Started
 
 # Platform (Web App)
 
@@ -31,7 +31,7 @@ Use Fish Audio in your browser, no code required
 
 Copy pageCopy page
 
-The [Fish Audio web app](https://fish.audio/app) gives you every capability without writing code: generate speech, clone voices, produce long-form projects, and manage your account. Sign in at [fish.audio/app](https://fish.audio/app).
+The [Fish Audio web app](https://fish.audio/app?utm_source=docs&utm_medium=content&utm_content=platform) gives you every capability without writing code: generate speech, clone voices, produce long-form projects, and manage your account. Sign in at [fish.audio/app](https://fish.audio/app?utm_source=docs&utm_medium=content&utm_content=platform).
 
 This page is an orientation map of the web app. Use the links below to open each tool. To build with code instead, see the [SDK Quickstart](https://docs.fish.audio/developer-guide/sdk-guide/quickstart) or the [API Reference](https://docs.fish.audio/api-reference/introduction).
 
@@ -131,4 +131,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/platform.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/platform)
 
-[Manage Voices](https://docs.fish.audio/features/manage-voices)[Professional Voice Clone](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone)
+[Changelog](https://docs.fish.audio/developer-guide/getting-started/changelog)[Choose a voice agent](https://docs.fish.audio/features/choose-voice-agent)

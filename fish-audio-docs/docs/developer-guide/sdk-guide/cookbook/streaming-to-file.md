@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file/
 title: Stream TTS to a file - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.979594+00:00
+fetched_at: 2026-12-27T14:43:47.830426+00:00
 ---
 
 # Stream TTS to a file - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/platform/create-voice/voice-design/
 title: Voice Design in the Web App - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:41.744588+00:00
+fetched_at: 2026-12-27T14:43:42.871567+00:00
 ---
 
 # Voice Design in the Web App - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:41.744588+00:00
 > Source: https://docs.fish.audio/overview/platform/create-voice/voice-design/
 
 ## On this page
+
+Back to top
 
   * Before you begin
   * Open Voice Design
@@ -20,7 +22,7 @@ fetched_at: 2026-10-17T10:47:41.744588+00:00
 
 
 
-Create Voice
+Voices
 
 # Voice Design in the Web App
 
@@ -34,33 +36,21 @@ Voice Design turns a written description into an AI voice. You write a prompt, g
 
 This page covers the web app. To generate voices from code, see [Voice Design](https://docs.fish.audio/features/voice-design) in the API guide. To clone a real, verified voice at studio quality, see [Professional Voice Clone](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone).
 
-## 
+## Before you begin
 
-​
-
-Before you begin
-
-  * **Sign in** at [fish.audio/app](https://fish.audio/app).
+  * **Sign in** at [fish.audio/app](https://fish.audio/app?utm_source=docs&utm_medium=content&utm_content=voice-design).
   * **A paid plan.** Voice Design is not included in the Free plan. On the Free plan, you are asked to upgrade.
   * **Credits.** The cost of each generation is shown below the **Generate Samples** button.
 
 
 
-## 
+## Open Voice Design
 
-​
-
-Open Voice Design
-
-Go to [fish.audio/app/create-voice](https://fish.audio/app/create-voice) and, under **Pick a method** , choose **Voice Design**.
+Go to [fish.audio/app/create-voice](https://fish.audio/app/create-voice?utm_source=docs&utm_medium=content&utm_content=voice-design) and, under **Pick a method** , choose **Voice Design**.
 
 ![The Create Voice hub with three methods: Instant Voice Clone, Voice Design, and Professional Voice Clone](https://mintcdn.com/hanabiaiinc/6nZflHKinqKTig96/images/platform/create-voice/01-hub.png?fit=max&auto=format&n=6nZflHKinqKTig96&q=85&s=9adb35eb5ec816312c5ed72907f545c0)
 
-## 
-
-​
-
-Create the voice
+## Create the voice
 
 1
 
@@ -93,19 +83,11 @@ Tick the confirmation box (_“I confirm this voice does not impersonate a real,
 
 ![The Voice Details form with name, cover, description, gender, age, use cases, voice style, type, and the confirmation box](https://mintcdn.com/hanabiaiinc/6nZflHKinqKTig96/images/platform/create-voice/vd-03-details.png?fit=max&auto=format&n=6nZflHKinqKTig96&q=85&s=65118399d11e211098449d39a9715f1c)
 
-## 
-
-​
-
-Leave and come back
+## Leave and come back
 
 Fish Audio saves your progress in this browser: your description, your samples, the selected sample, and the details you entered. When you open Voice Design again, you continue where you stopped. The saved draft is cleared after you create the voice.
 
-## 
-
-​
-
-Troubleshooting
+## Troubleshooting
 
 Voice Design is not included in the Free plan
 
@@ -119,11 +101,7 @@ Create Voice shows errors
 
 Fill in every required field: **Voice Name** , **Gender** , **Age** , and the confirmation box. The page scrolls to the first field that needs attention.
 
-## 
-
-​
-
-Next steps
+## Next steps
 
 ## Professional Voice Clone
 
@@ -139,4 +117,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/platform/create-voice/voice-design.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/platform/create-voice/voice-design)
 
-[Professional Voice Clone](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone)[MCP Server](https://docs.fish.audio/overview/mcp)
+[Professional Voice Clone](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone)[Overview](https://docs.fish.audio/overview/ai-agents)

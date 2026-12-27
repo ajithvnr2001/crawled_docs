@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/billing/get-billing-usage/
 title: Get Billing Usage - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:16.278776+00:00
+fetched_at: 2026-12-27T14:43:46.391154+00:00
 ---
 
 # Get Billing Usage - Fish Audio
@@ -23,38 +23,36 @@ JavaScript
     
     
     
+    # fish-audio-sdk 1.20.0 or later
     import os
-    import requests
     
-    response = requests.get(
-        "https://api.fish.audio/v1/billing/usage",
-        headers={"Authorization": f"Bearer {os.environ['FISH_BILLING_KEY']}"},
-        params={"from": "2026-12-01", "to": "2026-12-16"},
-        timeout=30,
+    from fishaudio import FishAudio
+    
+    api_key = os.environ.get("FISH_BILLING_KEY")
+    if not api_key:
+        raise ValueError("Set FISH_BILLING_KEY to a billing:read key")
+    client = FishAudio(api_key=api_key)
+    
+    report = client.account.get_billing_usage(
+        from_="2026-12-01", to="2026-12-16"
     )
-    response.raise_for_status()
-    report = response.json()
-    print("Total USD:", report["summary"]["cost_usd"])
-    for day in report["days"]:
-        print(day["date"], day["cost_usd"], len(day["items"]))
+    print("Total USD:", report.summary.cost_usd)
+    for day in report.days:
+        print(day.date, day.cost_usd, len(day.items))
     
     
     
-    const params = new URLSearchParams({
+    // fish-audio 0.19.0 or later
+    import { FishAudioClient } from "fish-audio";
+    
+    const apiKey = process.env.FISH_BILLING_KEY;
+    if (!apiKey) throw new Error("Set FISH_BILLING_KEY to a billing:read key");
+    const client = new FishAudioClient({ apiKey });
+    
+    const report = await client.user.getBillingUsage({
       from: "2026-12-01",
       to: "2026-12-16",
     });
-    
-    const response = await fetch(
-      `https://api.fish.audio/v1/billing/usage?${params}`,
-      {
-        headers: { Authorization: `Bearer ${process.env.FISH_BILLING_KEY}` },
-      }
-    );
-    if (!response.ok) {
-      throw new Error(`${response.status}: ${await response.text()}`);
-    }
-    const report = await response.json();
     console.log("Total USD:", report.summary.cost_usd);
     
 
@@ -211,38 +209,36 @@ JavaScript
     
     
     
+    # fish-audio-sdk 1.20.0 or later
     import os
-    import requests
     
-    response = requests.get(
-        "https://api.fish.audio/v1/billing/usage",
-        headers={"Authorization": f"Bearer {os.environ['FISH_BILLING_KEY']}"},
-        params={"from": "2026-12-01", "to": "2026-12-16"},
-        timeout=30,
+    from fishaudio import FishAudio
+    
+    api_key = os.environ.get("FISH_BILLING_KEY")
+    if not api_key:
+        raise ValueError("Set FISH_BILLING_KEY to a billing:read key")
+    client = FishAudio(api_key=api_key)
+    
+    report = client.account.get_billing_usage(
+        from_="2026-12-01", to="2026-12-16"
     )
-    response.raise_for_status()
-    report = response.json()
-    print("Total USD:", report["summary"]["cost_usd"])
-    for day in report["days"]:
-        print(day["date"], day["cost_usd"], len(day["items"]))
+    print("Total USD:", report.summary.cost_usd)
+    for day in report.days:
+        print(day.date, day.cost_usd, len(day.items))
     
     
     
-    const params = new URLSearchParams({
+    // fish-audio 0.19.0 or later
+    import { FishAudioClient } from "fish-audio";
+    
+    const apiKey = process.env.FISH_BILLING_KEY;
+    if (!apiKey) throw new Error("Set FISH_BILLING_KEY to a billing:read key");
+    const client = new FishAudioClient({ apiKey });
+    
+    const report = await client.user.getBillingUsage({
       from: "2026-12-01",
       to: "2026-12-16",
     });
-    
-    const response = await fetch(
-      `https://api.fish.audio/v1/billing/usage?${params}`,
-      {
-        headers: { Authorization: `Bearer ${process.env.FISH_BILLING_KEY}` },
-      }
-    );
-    if (!response.ok) {
-      throw new Error(`${response.status}: ${await response.text()}`);
-    }
-    const report = await response.json();
     console.log("Total USD:", report.summary.cost_usd);
     
 
@@ -365,7 +361,7 @@ Retrieve daily billing usage and cost breakdowns for your entire team across all
 
 ## Before you start
 
-Create a dedicated API key with **only** the `billing:read` scope (a team **owner** or **admin** can create one from [API Keys](https://fish.audio/app/api-keys/)):
+Create a dedicated API key with **only** the `billing:read` scope (a team **owner** or **admin** can create one from [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=billing-usage-api)):
 
   * Send the key in the `Authorization: Bearer` header of every request.
   * Classic API keys held by an active team `owner`, `admin`, or `billing` member are also accepted.
@@ -470,38 +466,36 @@ JavaScript
     
     
     
+    # fish-audio-sdk 1.20.0 or later
     import os
-    import requests
     
-    response = requests.get(
-        "https://api.fish.audio/v1/billing/usage",
-        headers={"Authorization": f"Bearer {os.environ['FISH_BILLING_KEY']}"},
-        params={"from": "2026-12-01", "to": "2026-12-16"},
-        timeout=30,
+    from fishaudio import FishAudio
+    
+    api_key = os.environ.get("FISH_BILLING_KEY")
+    if not api_key:
+        raise ValueError("Set FISH_BILLING_KEY to a billing:read key")
+    client = FishAudio(api_key=api_key)
+    
+    report = client.account.get_billing_usage(
+        from_="2026-12-01", to="2026-12-16"
     )
-    response.raise_for_status()
-    report = response.json()
-    print("Total USD:", report["summary"]["cost_usd"])
-    for day in report["days"]:
-        print(day["date"], day["cost_usd"], len(day["items"]))
+    print("Total USD:", report.summary.cost_usd)
+    for day in report.days:
+        print(day.date, day.cost_usd, len(day.items))
     
     
     
-    const params = new URLSearchParams({
+    // fish-audio 0.19.0 or later
+    import { FishAudioClient } from "fish-audio";
+    
+    const apiKey = process.env.FISH_BILLING_KEY;
+    if (!apiKey) throw new Error("Set FISH_BILLING_KEY to a billing:read key");
+    const client = new FishAudioClient({ apiKey });
+    
+    const report = await client.user.getBillingUsage({
       from: "2026-12-01",
       to: "2026-12-16",
     });
-    
-    const response = await fetch(
-      `https://api.fish.audio/v1/billing/usage?${params}`,
-      {
-        headers: { Authorization: `Bearer ${process.env.FISH_BILLING_KEY}` },
-      }
-    );
-    if (!response.ok) {
-      throw new Error(`${response.status}: ${await response.text()}`);
-    }
-    const report = await response.json();
     console.log("Total USD:", report.summary.cost_usd);
     
 

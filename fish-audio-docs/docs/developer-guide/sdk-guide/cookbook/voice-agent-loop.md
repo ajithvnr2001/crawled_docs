@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop from a recorded file - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:20.843716+00:00
+fetched_at: 2026-12-27T14:43:47.779876+00:00
 ---
 
 # Build a voice agent loop from a recorded file - Fish Audio

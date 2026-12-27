@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions/
 title: Transcribe audio to SRT/VTT captions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:43.895704+00:00
+fetched_at: 2026-12-27T14:43:48.053937+00:00
 ---
 
 # Transcribe audio to SRT/VTT captions - Fish Audio

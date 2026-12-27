@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:41.579841+00:00
+fetched_at: 2026-12-27T14:43:43.827896+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -242,7 +242,7 @@ API (curl)
 
 ### Speed & prosody
 
-Adjust speech speed (0.5–2.0) and volume.
+Adjust speech speed (0.5–2.0) and volume. `s3-pro-free` and `s2.1-pro-free` accept only the defaults, speed 1.0 and volume 0; any other value returns a `400`.
 
 Python
 
@@ -615,4 +615,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/text-to-speech.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/text-to-speech)
 
-[Changelog](https://docs.fish.audio/developer-guide/getting-started/changelog)[Streaming](https://docs.fish.audio/features/text-to-speech/realtime)
+[Streaming in Production](https://docs.fish.audio/features/speech-to-text/production)[Streaming](https://docs.fish.audio/features/text-to-speech/realtime)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/quickstart/
 title: Fish Audio CLI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T13:26:31.118518+00:00
+fetched_at: 2026-12-27T14:43:50.332963+00:00
 ---
 
 # Fish Audio CLI - Fish Audio

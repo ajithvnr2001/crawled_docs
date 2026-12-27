@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/troubleshooting/
 title: Troubleshoot CLI commands - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.880868+00:00
+fetched_at: 2026-12-27T14:43:49.871524+00:00
 ---
 
 # Troubleshoot CLI commands - Fish Audio

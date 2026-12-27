@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes/
 title: API Key Types, Scopes, and Spend Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:57.150367+00:00
+fetched_at: 2026-12-27T14:43:45.568251+00:00
 ---
 
 # API Key Types, Scopes, and Spend Limits - Fish Audio
@@ -44,7 +44,7 @@ Both consoles manage the same team’s keys, but they offer different scopes whe
 
 Console| Scopes offered when you create a key  
 ---|---  
-[fish.audio API Keys](https://fish.audio/app/api-keys/)| Classic, or Scoped with any scope  
+[fish.audio API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-keys-and-scopes)| Classic, or Scoped with any scope  
 [fish.ai API Keys](https://fish.ai/app/api-keys/), the Voice Agents console| Scoped only: agents, models, billing and audit-log scopes  
   
 Speech endpoints need a speech scope, which fish.ai does not offer:
@@ -58,7 +58,7 @@ Duplex API and Fish Realtime| `realtime:write`| **Full Duplex**
   
 Without the required scope, a key made on fish.ai gets `403` with `x-fish-error-code: insufficient_scope` on these endpoints, and `x-fish-required-scope` names the missing scope. The key’s creator or a team owner or admin can add it; only an owner or admin can edit a key with an admin-only scope.
 
-  1. Open [fish.audio API Keys](https://fish.audio/app/api-keys/) in the same team.
+  1. Open [fish.audio API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-keys-and-scopes) in the same team.
   2. Choose **Edit** on the key.
   3. If the permissions are collapsed, choose **Customize**.
   4. Turn on the scope’s label from the table above.
@@ -103,7 +103,7 @@ For browser or mobile voice-agent clients, create a session on your backend with
 ### Admin-only scopes and editing scopes
 
   * Only team **owners** and **admins** can create, edit, or delete a scoped key that grants `billing:read` or `audit_log:read`.
-  * You can edit the scopes of an existing **Scoped** key at any time from [API Keys](https://fish.audio/app/api-keys/). Changes take effect immediately for `POST /v1/auth/tokens` and ephemeral token redemption, and within **60 seconds** on cached inference gateway routes.
+  * You can edit the scopes of an existing **Scoped** key at any time from [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-keys-and-scopes). Changes take effect immediately for `POST /v1/auth/tokens` and ephemeral token redemption, and within **60 seconds** on cached inference gateway routes.
   * A non-admin team member editing another member’s scoped key cannot widen its scope set.
   * Classic keys cannot be converted to scoped keys or assigned explicit scopes; create a new scoped key and rotate instead.
   * To rotate a key, create and deploy its replacement (a team can hold several keys at once), then delete the old key once callers have switched and its outstanding `ek-fish-` tokens have been redeemed or expired (`ttl_seconds`, 15 minutes at most): deleting it blocks the tokens it minted that are not yet redeemed.
@@ -121,7 +121,7 @@ You can set an optional USD spend cap when creating any Classic or Scoped key to
     * `monthly` — resets on the 1st of each month at `00:00 UTC`
     * `never` — cumulative lifetime cap until raised or manually reset
   * **Unified attribution:** Usage from both direct `sk-fish-` requests and any `ek-fish-` ephemeral tokens minted by that key counts toward the parent key’s spend limit.
-  * **Manual reset:** Team owners and admins can reset the current window’s spend counter to `$0.00` at any time using **Reset spend** on [API Keys](https://fish.audio/app/api-keys/).
+  * **Manual reset:** Team owners and admins can reset the current window’s spend counter to `$0.00` at any time using **Reset spend** on [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-keys-and-scopes).
 
 When a key reaches its limit:
 
@@ -200,4 +200,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/getting-started/api-keys-and-scopes.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/getting-started/api-keys-and-scopes)
 
-[Models and prices](https://docs.fish.audio/overview/mcp/models)[One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)
+[Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)[One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)

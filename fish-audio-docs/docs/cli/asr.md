@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/asr/
 title: Transcribe audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.774646+00:00
+fetched_at: 2026-12-27T14:43:50.480271+00:00
 ---
 
 # Transcribe audio - Fish Audio

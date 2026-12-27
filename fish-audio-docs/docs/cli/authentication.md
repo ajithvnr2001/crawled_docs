@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/authentication/
 title: Authentication and teams - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:06.306101+00:00
+fetched_at: 2026-12-27T14:43:50.292572+00:00
 ---
 
 # Authentication and teams - Fish Audio

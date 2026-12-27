@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1/
 title: Migrate from transcribe-1 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.061315+00:00
+fetched_at: 2026-12-27T14:43:49.007220+00:00
 ---
 
 # Migrate from transcribe-1 - Fish Audio

@@ -1,0 +1,93 @@
+---
+url: https://docs.fish.audio/overview/ai-agents/muse/
+title: Muse - Fish Audio
+method: scrapling+scrapegraph
+fetched_at: 2026-12-27T14:43:42.916449+00:00
+---
+
+# Muse - Fish Audio
+
+> Source: https://docs.fish.audio/overview/ai-agents/muse/
+
+## On this page
+
+Back to top
+
+  * Connect Muse
+  * Ask Muse
+  * If it doesn’t work
+
+
+
+Connect your agent
+
+# Muse
+
+Copy pageCopy page
+
+Make recordings in a Fish Audio voice from a Muse chat, with a custom connector and your API key
+
+Copy pageCopy page
+
+Connect Muse to Fish Audio, and it makes recordings in your own voice, or in one from the Voice Library, right in the chat.
+
+You need| Where to get it  
+---|---  
+A Fish Audio API key| [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=muse)  
+API credit| [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=muse)  
+A voice| [Voice Library](https://fish.audio/discovery?utm_source=docs&utm_medium=content&utm_content=muse) or [your own clone](https://docs.fish.audio/features/voice-cloning)  
+  
+The voice you pick is for recordings in the chat. You choose the voice for live calls in Muse’s settings.
+
+## Connect Muse
+
+  1. On [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=muse), create a key and copy it. If Fish Audio asks you to verify it’s you, the code is usually in your email. The key is shown only once, so keep the window open until step 5.
+  2. Open your voice’s page and copy the voice ID: the 32 characters after `/m/` in the address, without the `/` at the end.
+  3. Send Muse this message:
+         
+         Create a custom connector for Fish Audio text to speech. Ask me for my API key in your secure credential form, never in this chat.
+         Then ask me for my voice ID.
+         
+         API docs: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech.md
+         
+         Request:
+         POST https://api.fish.audio/v1/tts
+         Authorization: Bearer <API key>
+         Content-Type: application/json
+         model: s3-pro
+         Body: {"text": "...", "reference_id": "<voice ID>", "format": "mp3"}
+         
+         When it is ready, make a test recording that says "Hello! This is my Fish Audio voice." and send me the audio.
+         
+
+  4. If Muse asks to share information with fish.audio, choose **Allow once** or **Always allow this site**.
+  5. On the Fish Audio card in the chat, select **Connect** and enter the key in the form. Never paste the key into the chat.
+  6. When Muse asks for a voice ID, send the one from step 2.
+
+You are connected when Muse says “Fish Audio is connected”. A test recording follows.
+
+## Ask Muse
+
+  * “Say this in my Fish Audio voice: Thanks for listening.”
+  * “Say this in my Fish Audio voice: The last train leaves at a quarter past ten tonight, from platform three.”
+
+To save a recording, open the **…** menu of the message, not the one in the player, and choose **Download**. Recordings use your API credit. [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) lists the rates.
+
+## If it doesn’t work
+
+What happens| What to do  
+---|---  
+There is no form for the key| Select **Connect** on the Fish Audio card. If there is no card, start a new chat and send the message again.  
+The balance is insufficient, but you have a plan| Plan credits are for the Fish Audio app. Add API credit.  
+Muse says the key is invalid| Create a new key, select **Connect** on the card again, and enter it in the form.  
+You pasted the key into the chat| Delete that key on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=muse), then create a new one and enter it in the form.  
+  
+To disconnect Fish Audio, delete the API key. The [Muse guide](https://fish.audio/guides/muse/?utm_source=docs&utm_medium=content&utm_content=muse) shows each step with pictures and builds the message for you.
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/ai-agents/muse.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/ai-agents/muse)
+
+[Hermes Agent](https://docs.fish.audio/developer-guide/integrations/hermes-agent)[Overview](https://docs.fish.audio/overview/mcp)

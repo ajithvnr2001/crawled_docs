@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription/
 title: Transcribe a live audio stream in realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:44.385237+00:00
+fetched_at: 2026-12-27T14:43:48.573299+00:00
 ---
 
 # Transcribe a live audio stream in realtime - Fish Audio

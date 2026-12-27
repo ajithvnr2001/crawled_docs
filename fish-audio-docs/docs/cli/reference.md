@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/reference/
 title: CLI command reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.927261+00:00
+fetched_at: 2026-12-27T14:43:50.200082+00:00
 ---
 
 # CLI command reference - Fish Audio

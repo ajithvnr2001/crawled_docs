@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/speech-with-captions/
 title: Generate speech with SRT/VTT captions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:32.910045+00:00
+fetched_at: 2026-12-27T14:43:47.951233+00:00
 ---
 
 # Generate speech with SRT/VTT captions - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/hermes-agent/
 title: Hermes Agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:29.232801+00:00
+fetched_at: 2026-12-27T14:43:45.288313+00:00
 ---
 
 # Hermes Agent - Fish Audio
@@ -27,7 +27,7 @@ Back to top
 
 
 
-Use with AI agents
+Connect your agent
 
 # Hermes Agent
 
@@ -42,7 +42,7 @@ Copy pageCopy page
 ## Prerequisites
 
   * Hermes Agent 0.21.5 or newer (Python 3.11+, macOS or Linux). Streaming voice replies and live dictation require Hermes Agent 0.21.6 or newer.
-  * A Fish Audio API key from [fish.audio/app/api-keys](https://fish.audio/app/api-keys).
+  * A Fish Audio API key from [fish.audio/app/api-keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=hermes-agent).
 
 
 
@@ -119,7 +119,7 @@ Save a short voice name in any Unicode script (up to 50 per profile), then use i
       fish-audio:
         voice: 933563129e564b19a115bedd57b7406a # Sarah
         model: s3-pro # optional; or s3-pro-free, s2.1-pro, s2-pro, drama-3
-        speed: 1.0 # 0.5 to 2.0
+        speed: 1.0 # 0.5 to 2.0; s3-pro-free accepts only 1.0
         latency: balanced # normal | balanced | low
         # language: es-MX # optional BCP-47 tag for number, date, and unit reading
     stt:
@@ -202,7 +202,7 @@ Under host plugin isolation (`plugins.isolation: host`), the `hermes fish` termi
   * [Fish Audio for Hermes on GitHub](https://github.com/fishaudio/fish-audio-hermes)
   * [Hermes plugin catalog](https://hermes-agent.nousresearch.com/docs/plugins/fish-audio)
   * [Hermes Agent](https://github.com/NousResearch/hermes-agent)
-  * [Fish Audio Voice Library](https://fish.audio/discovery/)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=hermes-agent)
 
 
 
@@ -212,4 +212,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/hermes-agent.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/hermes-agent)
 
-[OpenClaw](https://docs.fish.audio/developer-guide/integrations/openclaw)[Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)
+[OpenClaw](https://docs.fish.audio/developer-guide/integrations/openclaw)[Muse](https://docs.fish.audio/overview/ai-agents/muse)

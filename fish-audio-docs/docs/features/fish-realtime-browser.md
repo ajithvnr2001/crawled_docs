@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime-browser/
 title: Talk to Fish Realtime in a browser - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.021615+00:00
+fetched_at: 2026-12-27T14:43:44.112916+00:00
 ---
 
 # Talk to Fish Realtime in a browser - Fish Audio
@@ -56,8 +56,8 @@ Fish Audio runs itYou run it
 ## Before you start
 
   * [Node.js](https://nodejs.org) 20.6 or later. There is nothing to install with npm.
-  * A **Scoped** API key. On [fish.audio](https://fish.audio/app/api-keys/), click **Create API key** , keep **Scoped** , choose **Custom** , and turn on **Full Duplex** (`realtime:write`) and **Mint Client Tokens** (`tokens:mint`). The fish.ai console does not offer them.
-  * **API credit** on that account: add it on [API Billing](https://fish.audio/app/developers/billing/).
+  * A **Scoped** API key. On [fish.audio](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=fish-realtime-browser), click **Create API key** , keep **Scoped** , choose **Custom** , and turn on **Full Duplex** (`realtime:write`) and **Mint Client Tokens** (`tokens:mint`). The fish.ai console does not offer them.
+  * **API credit** on that account: add it on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=fish-realtime-browser).
 
 
 
@@ -346,7 +346,7 @@ On the page| What to do
 `This endpoint requires a Fish Audio API key.`| Put your key in `.env` and restart the server  
 `Classic API keys cannot mint ephemeral tokens...`| Create a Scoped key, as above  
 A message about a missing scope| Create a key with both permissions above  
-A message about credit| Add it on [API Billing](https://fish.audio/app/developers/billing/)  
+A message about credit| Add it on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=fish-realtime-browser)  
 A message about permission| Allow the microphone for this page  
 `Closed (1006).`| Refused or lost. Press **Start** again; if it repeats, see below  
 `Closed (4008).`| The time in `max_session_duration_seconds` is up. Press **Start** again  

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/openclaw/
 title: OpenClaw - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:28.976052+00:00
+fetched_at: 2026-12-27T14:43:44.836890+00:00
 ---
 
 # OpenClaw - Fish Audio
@@ -19,7 +19,7 @@ Back to top
 
 
 
-Use with AI agents
+Connect your agent
 
 # OpenClaw
 
@@ -33,7 +33,7 @@ Copy pageCopy page
 
 ## Installation
 
-You need a running OpenClaw Gateway, version 2026.12.21 or later, and a [Fish Audio API key](https://fish.audio/app/api-keys).
+You need a running OpenClaw Gateway, version 2026.12.21 or later, and a [Fish Audio API key](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=openclaw).
     
     
     openclaw plugins install @openclaw/fish-audio-speech
@@ -78,7 +78,7 @@ Keep the `model` line: without it, the plugin uses `s2.1-pro`. To hear it, send 
 
 ## Choose a voice
 
-Set `speakerVoiceId` to the ID of a voice from the [Fish Audio library](https://fish.audio/discovery/) or one of your own. The API calls it `reference_id`. To list your own voices and popular public ones with their IDs:
+Set `speakerVoiceId` to the ID of a voice from the [Fish Audio library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=openclaw) or one of your own. The API calls it `reference_id`. To list your own voices and popular public ones with their IDs:
     
     
     openclaw infer tts voices --provider fish-audio
@@ -92,4 +92,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/openclaw.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/openclaw)
 
-[Coding Assistants](https://docs.fish.audio/developer-guide/resources/coding-agents)[Hermes Agent](https://docs.fish.audio/developer-guide/integrations/hermes-agent)
+[Antigravity CLI](https://docs.fish.audio/overview/ai-agents/antigravity-cli)[Hermes Agent](https://docs.fish.audio/developer-guide/integrations/hermes-agent)

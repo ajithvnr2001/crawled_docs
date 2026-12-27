@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro/
 title: S3 Pro - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.467187+00:00
+fetched_at: 2026-12-27T14:43:44.447646+00:00
 ---
 
 # S3 Pro - Fish Audio
@@ -43,7 +43,7 @@ Model card for Fish Audio S3 Pro (s3-pro), our recommended text-to-speech model:
 
 Copy pageCopy page
 
-**Fish Audio S3 Pro** (`s3-pro`) is our most capable text-to-speech model and the one we recommend for new projects. It is built for voice agents, IVR, and enterprise applications, with steady delivery and accurate pronunciation of names and numbers. You can try it for free with `s3-pro-free`, the same model at $0 under fair-use limits. To hear S3 Pro before you write code, the [Fish Audio S3 Pro page](https://fish.audio/s3-pro/) has audio samples in several languages and of hard-to-read text such as abbreviations and dosages.
+**Fish Audio S3 Pro** (`s3-pro`) is our most capable text-to-speech model and the one we recommend for new projects. It is built for voice agents, IVR, and enterprise applications, with steady delivery and accurate pronunciation of names and numbers. You can try it for free with `s3-pro-free`, the same model at $0 under fair-use limits. To hear S3 Pro before you write code, the [Fish Audio S3 Pro page](https://fish.audio/s3-pro/?utm_source=docs&utm_medium=content&utm_content=s3-pro) has audio samples in several languages and of hard-to-read text such as abbreviations and dosages.
 
 |   
 ---|---  
@@ -60,7 +60,7 @@ To make your first request, follow the [Quick Start](https://docs.fish.audio/dev
 
 ## Free tier: s3-pro-free
 
-`s3-pro-free` is the same model at $0 for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement. Send `model: s3-pro-free` on the same endpoints as `s3-pro`. On `s3-pro-free`, `latency: "low"` is accepted without error and runs at `balanced` latency. It replaces `s2.1-pro-free`. Use `s3-pro` for production workloads.
+`s3-pro-free` is the same model at $0 for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement. Send `model: s3-pro-free` on the same endpoints as `s3-pro`. On `s3-pro-free`, `latency: "low"` is accepted without error and runs at `balanced` latency, and only the default [speed and volume](https://docs.fish.audio/features/text-to-speech#speed-%26-prosody) are accepted. It replaces `s2.1-pro-free`. Use `s3-pro` for production workloads.
 
 ## Benchmarks
 

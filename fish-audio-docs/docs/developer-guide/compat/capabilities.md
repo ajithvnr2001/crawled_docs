@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.326297+00:00
+fetched_at: 2026-12-27T14:43:50.113033+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -87,8 +87,8 @@ Endpoint| Refused options
 ---|---  
 ElevenLabs STT| `entity_redaction`, `entity_detection`, `entity_redaction_mode`, `use_multi_channel`, `additional_formats`, `no_verbatim`, `webhook`, `webhook_id`, `source_url`, `cloud_storage_url`, `enable_logging=false`, `timestamps_granularity=character`; `tag_audio_events` on `transcribe-1`; `diarize` when `model_id` names `transcribe-1`, and on the realtime socket  
 ElevenLabs realtime STT| any `commit_strategy` other than `manual`  
-ElevenLabs TTS| `ulaw_*` / `alaw_*` output formats  
-OpenAI TTS| `response_format` of `aac` or `flac`; `instructions`; any `stream_format` other than `audio`  
+ElevenLabs TTS| `ulaw_*` / `alaw_*` output formats; `speed` other than 1.0 on `fish-audio/s3-pro-free` and `fish-audio/s2.1-pro-free`  
+OpenAI TTS| `response_format` of `aac` or `flac`; `instructions`; any `stream_format` other than `audio`; `speed` other than 1.0 on `fish-audio/s3-pro-free` and `fish-audio/s2.1-pro-free`  
 OpenAI STT| `include`, `known_speaker_names`, `known_speaker_references`  
 OpenAI chat| `n ≠ 1`; audio input combined with audio output in one call  
 OpenAI Realtime| `audio/pcmu`, `audio/pcma`; any `turn_detection` with a type (`server_vad`, `semantic_vad`, anything else; only `null` and `"none"` pass); `output_modalities` that omits `"audio"`; a second concurrent response (`response_already_active`)  

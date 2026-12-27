@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/production/
 title: Streaming Speech to Text in Production - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:13.904801+00:00
+fetched_at: 2026-12-27T14:43:46.987781+00:00
 ---
 
 # Streaming Speech to Text in Production - Fish Audio

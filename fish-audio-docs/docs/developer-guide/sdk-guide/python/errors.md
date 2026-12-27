@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/errors/
 title: Errors & Retries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.631763+00:00
+fetched_at: 2026-12-27T14:43:47.442599+00:00
 ---
 
 # Errors & Retries - Fish Audio

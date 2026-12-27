@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:27.536432+00:00
+fetched_at: 2026-12-27T14:43:49.228204+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -138,4 +138,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/getting-started/migration.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/getting-started/migration)
 
-[Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart)[Coding Assistants](https://docs.fish.audio/developer-guide/resources/agent-quickstart)
+[Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart)[Changelog](https://docs.fish.audio/developer-guide/getting-started/changelog)

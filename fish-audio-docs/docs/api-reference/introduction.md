@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:28.007740+00:00
+fetched_at: 2026-12-27T14:43:46.048302+00:00
 ---
 
 # Introduction - Fish Audio
@@ -40,7 +40,7 @@ Copy pageCopy page
 
 ## Welcome
 
-You can generate a new API key on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=api-reference&utm_content=get-api-key). If an API key is exposed, delete it on [API Keys](https://fish.audio/app/api-keys/) and create a new one. Anyone who finds an exposed key can also revoke it with the [/apikey/revoke endpoint](https://docs.fish.audio/api-reference/endpoint/apikey/revoke-api-keys), without signing in.
+You can generate a new API key on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=api-reference&utm_content=get-api-key). If an API key is exposed, delete it on [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-introduction) and create a new one. Anyone who finds an exposed key can also revoke it with the [/apikey/revoke endpoint](https://docs.fish.audio/api-reference/endpoint/apikey/revoke-api-keys), without signing in.
 
 ## Quick Start
 

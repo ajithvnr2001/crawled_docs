@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/plugin-options/
 title: LiveKit: plugin options - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:28.608655+00:00
+fetched_at: 2026-12-27T14:43:45.494755+00:00
 ---
 
 # LiveKit: plugin options - Fish Audio
@@ -74,7 +74,7 @@ The [Duplex API](https://docs.fish.audio/features/duplex-api): Live 3 hears and 
 Option| Default| Change it to  
 ---|---|---  
 `llm`| Required| Use any LiveKit LLM, or a [LiveKit Inference](https://docs.livekit.io/agents/models) name such as `"google/gemma-4-31b-it"`  
-`voice`| A default voice| Use a voice ID from the [Voice Library](https://fish.audio/discovery/)  
+`voice`| A default voice| Use a voice ID from the [Voice Library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=livekit-plugin-options)  
 `language`| `en`| Speak `zh`, `ja`, `es`, `pt`, `fr`, `de` or `ko`. Tell your LLM to write in it  
 `own_speech`| `"natural"`| Stop its own “mm-hm” and breaths: `"quiet"`  
 `backchannel_strength`| Set by Fish Audio| Say “mm-hm” less or more often, from `1` to `10`  
@@ -107,7 +107,7 @@ Option| Default| Change it to
 
 Option| Default| Change it to  
 ---|---|---  
-`voice_id`| Sarah| Use a voice ID from the [Voice Library](https://fish.audio/discovery/). The API calls it `reference_id`  
+`voice_id`| Sarah| Use a voice ID from the [Voice Library](https://fish.audio/discovery/?utm_source=docs&utm_medium=content&utm_content=livekit-plugin-options). The API calls it `reference_id`  
 `model`| `"s3-pro"`| Use [another model](https://docs.fish.audio/developer-guide/models-pricing/models-overview)  
 `latency_mode`| `"balanced"`| Hear the first sound sooner, `"low"`, or favor quality, `"normal"`  
 `speed`| The voice’s own| Speak slower, below `1.0`, or faster  

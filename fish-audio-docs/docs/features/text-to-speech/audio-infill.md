@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/audio-infill/
 title: Audio Infill - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.619115+00:00
+fetched_at: 2026-12-27T14:43:47.171823+00:00
 ---
 
 # Audio Infill - Fish Audio
