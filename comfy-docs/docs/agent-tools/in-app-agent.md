@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/agent-tools/in-app-agent/
 title: Comfy Agent: Build and Run ComfyUI Workflows in Chat - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:35:52.671043+00:00
+fetched_at: 2026-12-28T17:34:45.794115+00:00
 ---
 
 # Comfy Agent: Build and Run ComfyUI Workflows in Chat - ComfyUI
@@ -99,7 +99,7 @@ Comfy Agent charges the same Comfy Credits pool you already use for generations.
 
 ### Pricing per token
 
-Comfy Cloud has a model selector with the options below. Comfy Desktop does not have the selector yet and uses Claude Sonnet 5.5.
+Comfy Cloud and Comfy Desktop have a model selector with the options below.
 
 Option| Model| Input credits / 1K| 5m cache write credits / 1K| 1h cache write credits / 1K| Cache hit credits / 1K| Output credits / 1K  
 ---|---|---|---|---|---|---  
@@ -247,7 +247,7 @@ Comfy Agent is currently in beta. We are actively developing new features and fi
 
 Report bugs or share impressions.
 
-Last modified on December 24, 2026
+Last modified on December 27, 2026
 
 Was this page helpful?
 

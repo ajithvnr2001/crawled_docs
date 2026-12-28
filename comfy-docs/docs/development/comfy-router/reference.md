@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/reference/
 title: Comfy Router API reference - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:35:54.282225+00:00
+fetched_at: 2026-12-28T17:34:44.185496+00:00
 ---
 
 # Comfy Router API reference - ComfyUI

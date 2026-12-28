@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/delete-a-release/
 title: Delete a release - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:44.290421+00:00
+fetched_at: 2026-12-28T17:34:40.584245+00:00
 ---
 
 # Delete a release - ComfyUI

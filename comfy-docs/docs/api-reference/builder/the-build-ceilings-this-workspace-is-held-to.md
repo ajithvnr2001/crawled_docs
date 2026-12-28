@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/the-build-ceilings-this-workspace-is-held-to/
 title: The build ceilings this workspace is held to - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:46.035722+00:00
+fetched_at: 2026-12-28T17:34:41.881592+00:00
 ---
 
 # The build ceilings this workspace is held to - ComfyUI

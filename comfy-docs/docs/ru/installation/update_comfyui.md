@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/update_comfyui/
 title: \u041a\u0430\u043a \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:00:36.399313+00:00
+fetched_at: 2026-12-28T17:34:44.633010+00:00
 ---
 
 # Как обновить ComfyUI - ComfyUI
@@ -95,7 +95,7 @@ ComfyUI Portable предоставляет удобные пакетные ск
 
 
 
-Чтобы обновить ComfyUI, откройте [панель Manage](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) и используйте вкладку Update. Вы можете выбрать канал обновлений **Stable** (по умолчанию) или **Latest on GitHub**.Само приложение Desktop обновляется автоматически и отдельно от обновлений экземпляра ComfyUI.
+Чтобы обновить ComfyUI, откройте [панель Manage](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) и используйте вкладку Overview. Вы можете выбрать канал обновлений **Stable** (по умолчанию) или **Latest on GitHub**.Само приложение Desktop обновляется автоматически и отдельно от обновлений экземпляра ComfyUI.
 
 Для ComfyUI, установленного вручную, для выполнения обновлений требуются команды Git.
 
@@ -234,7 +234,7 @@ ComfyUI Portable представляет собой пакет для Windows �
   * **Версия для разработки (nightly)** : код последнего коммита, даёт доступ к новейшим функциям, но может содержать потенциальные проблемы
   * **Стабильная версия (release)** : собрана на основе стабильных релизов, обычно отстаёт от версий для разработки, но обеспечивает более высокую стабильность. Стабильные версии поддерживаются после того, как функции протестированы и стабилизированы
 
-Многие пользователи при обновлении обнаруживают, что находятся на release-версиях или на канале **Stable** по умолчанию в Desktop, а нужные функции доступны только в сборках для разработки / nightly. В **Desktop** переключитесь на **Latest on GitHub** в разделе [Manage → Update](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui). Для портативных или ручных установок проверьте, соответствует ли ваш локальный `ComfyUI/requirements.txt` [зависимостям nightly-версии](https://github.com/Comfy-Org/ComfyUI/blob/master/requirements.txt), чтобы определить, поддерживают ли все зависимости последние функции.
+Многие пользователи при обновлении обнаруживают, что находятся на release-версиях или на канале **Stable** по умолчанию в Desktop, а нужные функции доступны только в сборках для разработки / nightly. В **Desktop** переключитесь на **Latest on GitHub** в разделе [Manage → Overview](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui). Для портативных или ручных установок проверьте, соответствует ли ваш локальный `ComfyUI/requirements.txt` [зависимостям nightly-версии](https://github.com/Comfy-Org/ComfyUI/blob/master/requirements.txt), чтобы определить, поддерживают ли все зависимости последние функции.
 
 ## Типичные проблемы при обновлении
 
@@ -320,7 +320,7 @@ ComfyUI Portable представляет собой пакет для Windows �
     pip install -r requirements.txt
     
 
-  * **Экземпляр ComfyUI + зависимости Python:** используйте [Управлять → Обновить](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) (**Stable** или **Latest on GitHub**). Обновления зависимостей обычно применяются в рамках этого процесса.
+  * **Экземпляр ComfyUI + зависимости Python:** используйте [Управлять → Overview](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) (**Stable** или **Latest on GitHub**). Обновления зависимостей обычно применяются в рамках этого процесса.
   * **Само приложение Desktop:** используйте пункт меню приложения **Проверить обновления** (он не связан с каналом обновлений ComfyUI).
   * Переустанавливайте Desktop только в крайнем случае.
 
@@ -361,7 +361,7 @@ ComfyUI Portable представляет собой пакет для Windows �
 
 Это одна из самых частых проблем:
 
-  * Если вы используете **Desktop** на канале обновлений **Stable** , функции могут отставать от новых коммитов на GitHub. Переключите канал на **Latest on GitHub** на вкладке [Manage → Update](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui), когда вам нужны новые функции (Latest может быть менее стабильным).
+  * Если вы используете **Desktop** на канале обновлений **Stable** , функции могут отставать от новых коммитов на GitHub. Переключите канал на **Latest on GitHub** на вкладке [Manage → Overview](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui), когда вам нужны новые функции (Latest может быть менее стабильным).
   * Для Portable или ручной установки, когда вам нужны самые новые коммиты, убедитесь, что вы используете **версию разработки (nightly)** , а не **стабильную версию (release)**.
 
 Кроме того, убедитесь, что в процессе обновления соответствующие зависимости были успешно обновлены. Если после обновления проблемы сохраняются, обратитесь к разделу Устранение неполадок при обновлении зависимостей, чтобы диагностировать проблемы.
@@ -420,12 +420,12 @@ ComfyUI Portable представляет собой пакет для Windows �
     git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
     
 
-Откройте [панель Manage](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) и переключите канал на вкладке Update:
+Откройте [панель Manage](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui) и переключите канал на вкладке Overview:
 
   * **Stable** (по умолчанию): проверенные релизы, могут отставать от новых коммитов на GitHub
   * **Latest on GitHub** : отслеживает новые коммиты на GitHub; может быть менее стабильным
 
-Используйте **Switch Channel** , **Update Now** или **Duplicate & update** в зависимости от того, есть ли для выбранного канала более новая сборка. Подробности на странице [вкладки Update панели Manage](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui).
+Используйте **Switch Channel** , **Update Now** или **Duplicate & update** в зависимости от того, есть ли для выбранного канала более новая сборка. Подробности на странице [вкладки Overview панели Manage](https://docs.comfy.org/ru/installation/desktop/usage/build-management#update-comfyui).
 
 ### Что делать, если после обновления возникают ошибки?
 
@@ -447,7 +447,7 @@ ComfyUI Portable представляет собой пакет для Windows �
 
 
 
-Последнее изменение 25 декабря 2026 г.
+Последнее изменение 27 декабря 2026 г.
 
 Была ли эта страница полезной?
 

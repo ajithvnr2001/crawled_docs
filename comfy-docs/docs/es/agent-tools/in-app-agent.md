@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/in-app-agent/
 title: Comfy Agent: crea y ejecuta flujos de trabajo de ComfyUI por chat - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:35:53.691610+00:00
+fetched_at: 2026-12-28T17:34:45.626246+00:00
 ---
 
 # Comfy Agent: crea y ejecuta flujos de trabajo de ComfyUI por chat - ComfyUI
@@ -99,7 +99,7 @@ Comfy Agent cobra del mismo saldo de Comfy Credits que ya usas para las generaci
 
 ### Precio por token
 
-Comfy Cloud tiene un selector de modelo con las opciones a continuación. Comfy Desktop todavía no tiene el selector y usa Claude Sonnet 5.5.
+Comfy Cloud y Comfy Desktop tienen un selector de modelo con las opciones a continuación.
 
 Opción| Modelo| Créditos de entrada / 1K| Créditos de escritura en caché de 5 min / 1K| Créditos de escritura en caché de 1 h / 1K| Créditos por acierto de caché / 1K| Créditos de salida / 1K  
 ---|---|---|---|---|---|---  
@@ -247,7 +247,7 @@ Comfy Agent está actualmente en beta. Estamos desarrollando nuevas funciones y 
 
 Reporta problemas o comparte tus impresiones.
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 27 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

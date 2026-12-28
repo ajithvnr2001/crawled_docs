@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/errors/
 title: Comfy Router: Fehler und erneute Versuche - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:06.955956+00:00
+fetched_at: 2026-12-28T17:34:44.826566+00:00
 ---
 
 # Comfy Router: Fehler und erneute Versuche - ComfyUI
@@ -196,7 +196,7 @@ Ein neuer `Idempotency-Key` startet eine neue Generierung, die abgerechnet wird,
 
 Versuchen Sie es mit einem neuen `Idempotency-Key` erneut.
 
-Wenn der Anbieter nennt, was er abgelehnt hat, geben der Header `X-Comfy-Refusal-Subject` und das Feld `refusal_subject` im Body an, welche Seite und welches Medium betroffen ist, zum Beispiel `input_text` oder `output_video`. Sofern aktiviert und sofern der Anbieter den Ablehnungsgrund nennt, geben der Header `X-Comfy-Refusal-Category` und das Feld `refusal_category` im Body diesen als einen von `real_person`, `copyright`, `sexual`, `violence` oder `minor_safety` an, und `detail` endet üblicherweise mit einem Satz, der den Grund nennt (lesen Sie den Grund aus dem Feld, nicht aus `detail`). Beide fehlen bei einer Ablehnung, die keinen Grund nennt, und beim Ergebnis einer Anfrage in der Warteschlange. Eine Ablehnung durch die Inhaltsrichtlinie stammt von einem Aufruf, der den Anbieter erreicht hat, daher verzeichnet Router sie unter Ihrem `Idempotency-Key`. Ein erneuter Versuch mit demselben Schlüssel liefert dieselbe Ablehnung. Senden Sie geänderte Eingaben mit einem neuen Schlüssel. Ob eine Ablehnung berechnet wird, hängt vom Modell ab. Prüfen Sie `billing.charges_on_policy_rejection` des Modells, bevor Sie es aufrufen, wie [Abrechnung](https://docs.comfy.org/de/development/comfy-router/billing#pr%C3%BCfen-ob-eine-ablehnung-aus-richtliniengr%C3%BCnden-abgerechnet-wird) erläutert. Die Preise pro Modell finden Sie auf [router.comfy.org/pricing](https://router.comfy.org/pricing/).
+Wenn der Anbieter angibt, was er abgelehnt hat, geben der Header `X-Comfy-Refusal-Subject` und das Feld `refusal_subject` im Body an, welche Seite und welches Medium betroffen ist, zum Beispiel `input_text` oder `output_video`. Sofern aktiviert und sofern der Anbieter den Ablehnungsgrund nennt, geben der Header `X-Comfy-Refusal-Category` und das Feld `refusal_category` im Body diesen als einen von `real_person`, `copyright`, `sexual`, `violence` oder `minor_safety` an, und `detail` endet üblicherweise mit einem Satz, der den Grund nennt (lesen Sie den Grund aus dem Feld, nicht aus `detail`). Beide fehlen bei einer Ablehnung, die keinen Grund nennt. Das Ergebnis einer Anfrage in der Warteschlange liefert sie ebenfalls mit. Eine Ablehnung durch die Inhaltsrichtlinie stammt von einem Aufruf, der den Anbieter erreicht hat, daher verzeichnet Router sie unter Ihrem `Idempotency-Key`. Ein erneuter Versuch mit demselben Schlüssel liefert dieselbe Ablehnung. Senden Sie geänderte Eingaben mit einem neuen Schlüssel. Ob eine Ablehnung berechnet wird, hängt vom Modell ab. Prüfen Sie `billing.charges_on_policy_rejection` des Modells, bevor Sie es aufrufen, wie [Abrechnung](https://docs.comfy.org/de/development/comfy-router/billing#pr%C3%BCfen-ob-eine-ablehnung-aus-richtliniengr%C3%BCnden-abgerechnet-wird) erläutert. Die Preise pro Modell finden Sie auf [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Validierungsfehler beheben
 
@@ -314,7 +314,7 @@ Wenn Sie weitergehen möchten, lesen Sie, wie Router fehlgeschlagene Aufrufe abr
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 27. Dezember 2026
 
 War diese Seite hilfreich?
 

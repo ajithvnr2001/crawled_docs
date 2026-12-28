@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/update_comfyui/
 title: ComfyUI aktualisieren - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:30.282933+00:00
+fetched_at: 2026-12-28T17:34:45.717093+00:00
 ---
 
 # ComfyUI aktualisieren - ComfyUI
@@ -95,7 +95,7 @@ Sorgen Sie während der Aktualisierung für eine stabile Internetverbindung.
 
 
 
-Um ComfyUI zu aktualisieren, öffnen Sie das [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) und verwenden Sie die Registerkarte **Update**. Sie können zwischen den Update-Kanälen **Stable** (Standard) und **Latest on GitHub** wählen.Die Desktop-App selbst aktualisiert sich automatisch und ist von den Updates der ComfyUI-Instanz getrennt.
+Um ComfyUI zu aktualisieren, öffnen Sie das [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) und verwenden Sie die Registerkarte **Overview**. Sie können zwischen den Update-Kanälen **Stable** (Standard) und **Latest on GitHub** wählen.Die Desktop-App selbst aktualisiert sich automatisch und ist von den Updates der ComfyUI-Instanz getrennt.
 
 Bei einer manuell installierten ComfyUI sind Git-Befehle erforderlich, um Updates durchzuführen.
 
@@ -234,7 +234,7 @@ Wichtig ist, den Unterschied zwischen Entwicklungsversionen (nightly) und stabil
   * **Entwicklungsversion (nightly)** : Code des neuesten Commits, der Ihnen Zugriff auf die neuesten Funktionen bietet, aber potenzielle Probleme enthalten kann
   * **Stabile Version (release)** : Basiert auf stabilen Releases, liegt in der Regel hinter den Entwicklungsversionen zurück, bietet aber höhere Stabilität. Wir unterstützen stabile Versionen, sobald Funktionen getestet und stabilisiert sind.
 
-Häufig stellen Sie bei Updates fest, dass Sie sich auf Release-Versionen oder im Standard-Kanal **Stable** von Desktop befinden, benötigte Funktionen aber nur in Entwicklungs-/Nightly-Builds verfügbar sind. Wechseln Sie in **Desktop** im [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) auf der Registerkarte **Update** zu **Latest on GitHub**. Bei portablen oder manuellen Installationen prüfen Sie, ob Ihre lokale Datei `ComfyUI/requirements.txt` mit den [Abhängigkeiten der Nightly-Version](https://github.com/Comfy-Org/ComfyUI/blob/master/requirements.txt) übereinstimmt, um festzustellen, ob alle Abhängigkeiten die neuesten Funktionen unterstützen.
+Häufig stellen Sie bei Updates fest, dass Sie sich auf Release-Versionen oder im Standard-Kanal **Stable** von Desktop befinden, benötigte Funktionen aber nur in Entwicklungs-/Nightly-Builds verfügbar sind. Wechseln Sie in **Desktop** im [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) auf der Registerkarte **Overview** zu **Latest on GitHub**. Bei portablen oder manuellen Installationen prüfen Sie, ob Ihre lokale Datei `ComfyUI/requirements.txt` mit den [Abhängigkeiten der Nightly-Version](https://github.com/Comfy-Org/ComfyUI/blob/master/requirements.txt) übereinstimmt, um festzustellen, ob alle Abhängigkeiten die neuesten Funktionen unterstützen.
 
 ## Häufige Probleme beim Aktualisieren
 
@@ -320,7 +320,7 @@ Aktualisieren Sie die ComfyUI-Abhängigkeiten. Dieser Schritt ist entscheidend, 
     pip install -r requirements.txt
     
 
-  * **ComfyUI-Instanz + Python-Abhängigkeiten:** Verwenden Sie [Verwalten → Aktualisieren](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) (**Stable** oder **Latest on GitHub**). Aktualisierungen der Abhängigkeiten werden normalerweise im Rahmen dieses Ablaufs angewendet.
+  * **ComfyUI-Instanz + Python-Abhängigkeiten:** Verwenden Sie [Verwalten → Overview](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) (**Stable** oder **Latest on GitHub**). Aktualisierungen der Abhängigkeiten werden normalerweise im Rahmen dieses Ablaufs angewendet.
   * **Die Desktop-App selbst:** Verwenden Sie im App-Menü **Nach Updates suchen** (getrennt vom Aktualisierungskanal von ComfyUI).
   * Installieren Sie Desktop nur als letztes Mittel neu.
 
@@ -361,7 +361,7 @@ Es wird empfohlen, die genauen Versionsnummern zu verwenden, die in `ComfyUI/req
 
 Dies ist eines der häufigsten Probleme:
 
-  * Wenn Sie **Desktop** im Aktualisierungskanal **Stable** verwenden, können Funktionen hinter neueren GitHub-Commits zurückbleiben. Wechseln Sie im [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) auf der Registerkarte **Update** zum Kanal **Latest on GitHub** , wenn Sie neuere Funktionen benötigen (Latest ist möglicherweise weniger stabil).
+  * Wenn Sie **Desktop** im Aktualisierungskanal **Stable** verwenden, können Funktionen hinter neueren GitHub-Commits zurückbleiben. Wechseln Sie im [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) auf der Registerkarte **Overview** zum Kanal **Latest on GitHub** , wenn Sie neuere Funktionen benötigen (Latest ist möglicherweise weniger stabil).
   * Bei Portable- oder manuellen Installationen stellen Sie sicher, dass Sie die **Entwicklungsversion (Nightly)** und nicht die **stabile Version (Release)** verwenden, wenn Sie die neuesten Commits benötigen.
 
 Stellen Sie außerdem sicher, dass die entsprechenden Abhängigkeiten während des Aktualisierungsvorgangs erfolgreich aktualisiert wurden. Wenn die Probleme nach der Aktualisierung weiterhin bestehen, lesen Sie den Abschnitt Fehlerbehebung bei Abhängigkeitsupdates, um Probleme zu diagnostizieren.
@@ -420,12 +420,12 @@ Verwenden Sie `update_comfyui.bat` anstelle von `update_comfyui_stable.bat`:
     git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
     
 
-Öffnen Sie das [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) und verwenden Sie die Registerkarte **Update** , um den Kanal zu wechseln:
+Öffnen Sie das [Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren) und verwenden Sie die Registerkarte **Overview** , um den Kanal zu wechseln:
 
   * **Stable** (Standard): getestete Releases, können hinter neueren GitHub-Commits zurückbleiben
   * **Latest on GitHub** : verfolgt neuere Commits auf GitHub; kann weniger stabil sein
 
-Verwenden Sie **Switch Channel** , **Update Now** oder **Copy & Update**, je nachdem, ob der ausgewählte Kanal einen neueren Build enthält. Details finden Sie auf der Seite [Registerkarte **Update** im Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren).
+Verwenden Sie **Switch Channel** , **Update Now** oder **Duplicate & update**, je nachdem, ob der ausgewählte Kanal einen neueren Build enthält. Details finden Sie auf der Seite [Registerkarte **Overview** im Manage-Panel](https://docs.comfy.org/de/installation/desktop/usage/build-management#comfyui-aktualisieren).
 
 ### Was tun, wenn nach Aktualisierungen Fehler auftreten?
 
@@ -446,6 +446,8 @@ Erfahren Sie, wie Sie ComfyUI-Probleme beheben
   * **Community-Diskussion** : Folgen Sie unserem [Blog](https://blog.comfy.org) und [Twitter](https://x.com/comfyui) für die neuesten Updates
 
 
+
+Zuletzt geändert am 27. Dezember 2026
 
 War diese Seite hilfreich?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/deprecations/
 title: \u0423\u0441\u0442\u0430\u0440\u0435\u0432\u0430\u043d\u0438\u0435 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u0441\u043a\u0438\u0445 \u043c\u043e\u0434\u0435\u043b\u0435\u0439 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:25.034501+00:00
+fetched_at: 2026-12-28T17:34:46.017740+00:00
 ---
 
 # Устаревание партнёрских моделей - ComfyUI
@@ -38,8 +38,10 @@ fetched_at: 2026-12-04T15:47:25.034501+00:00
 
 Модель| Последний день| Замена| Примечания  
 ---|---|---|---  
-Fish Audio `s1`| 2026-12-31| `s2.1-pro`| Опция `s1` остаётся в узле и работает на `s2.1-pro` по той же цене. Перепишите эмоциональные метки в формате `(tag)` в формат `[tag]`. См. [Fish Audio](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/fish-audio) и [руководство по промптам](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/prompt-guide)  
-Fish Audio `transcribe-1`| 2026-12-31| `transcribe-1-pro`| Узел Speech to Text уже отправляет `transcribe-1-pro`, поэтому на вашей стороне ничего не меняется  
+Tencent `Hy3D 3.0`, `Hy3D 3.1`| 2027-01-04| Hy3D 3.6| Устаревшие узлы `Hy3D: Text to Model` и `Hy3D: Image(s) to Model` лишаются обоих вариантов. Вместо них используйте [Hy3D 3.6](https://docs.comfy.org/ru/tutorials/partner-nodes/hy3d/hy3d-3-6).  
+Tencent `Hy3D` Texture Edit, Smart Topology, Model to UV| 2027-01-04| Hy3D Texture 3.6, Hy3D Polygen Mesh 3.0, Hy3D UV 3.0| Устаревшие API Tencent для постобработки прекращают работу в ту же дату. Узлов ComfyUI для моделей-замен пока нет. `Hy3D: 3D Part` продолжает работать.  
+Fish Audio `s1`| 2026-12-31| Явно выбрать `s3-pro`| После снятия с поддержки [прямой API Fish Audio](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1) обслуживает классические запросы `s1` с помощью `s3-pro`. В сохранённых рабочих процессах ComfyUI выберите модель явно и перепишите метки `(tag)` в формат `[tag]`. См. [руководство Fish Audio](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/fish-audio).  
+Fish Audio `transcribe-1`| 2026-12-31| `transcribe-2-pro`| [Прямой API Fish Audio](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1) после прекращения поддержки обрабатывает запросы к `transcribe-1` с помощью `transcribe-2-pro`. Если в узле Speech to Text в ComfyUI уже выбрана одна из двух моделей Pro, менять рабочий процесс из-за этого прекращения поддержки не нужно.  
 OpenAI `o3`, `gpt-5`| 2026-12-11| `gpt-5.6-sol`| См. [чат-модели OpenAI](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-mini`| 2026-12-11| `gpt-5.6-terra`| См. [чат-модели OpenAI](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-nano`| 2026-12-11| `gpt-5.6-luna`| См. [чат-модели OpenAI](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/chat)  
@@ -75,9 +77,10 @@ Vertex AI Imagen 3 (`imagen-3.0-generate-001`, `-002`, `imagen-3.0-fast-generate
   
 ## Выведенные из эксплуатации узлы и сохранённые опции моделей
 
-Некоторые случаи вывода из эксплуатации происходят внутри узла ComfyUI, а не в Comfy Router. Есть две формы, и они ведут себя по-разному:
+Некоторые случаи вывода из эксплуатации происходят внутри узла ComfyUI, а не в Comfy Router. Есть три формы, и они ведут себя по-разному:
 
   * **Опция остаётся в узле и перенаправляет запрос.** Сохранённые рабочие процессы продолжают выполняться, но результат и цена могут измениться. Узел по-прежнему показывает старое значение, поэтому проверьте, какое значение он использует.
+  * **Опция остаётся в узле без подтверждённого перенаправления.** Узел по-прежнему показывает старое значение, но запросы могут выполняться не на указанной модели. В сохранённых рабочих процессах явно выберите модель-замену и проверьте результат.
   * **Узел удалён.** Сохранённый рабочий процесс, в котором он используется, сообщает об ошибке «Отсутствует тип узла», и запрос не отправляется.
 
 
@@ -91,8 +94,8 @@ OpenAI DALL·E 2, DALL·E 3| Узлы удалены. Страницы сохр�
 Reve Image| Партнёрские узлы выведены из эксплуатации, рабочие процессы архивированы| [Ссылка на узел Reve](https://docs.comfy.org/ru/tutorials/partner-nodes/reve/reve-image)  
 ByteDance Image (Seedream 3.0)| Узел удалён. Информация о ценах сохранена для справки| [Seedream 5.5](https://docs.comfy.org/ru/tutorials/partner-nodes/bytedance/seedream-5-5)  
 Kling V1.5, V1.6, V2.1, V2.1 Master| Опции удалены из узлов Kling 15 сентября 2026 года| [Kling 3.0](https://docs.comfy.org/ru/tutorials/partner-nodes/kling/kling-3-0)  
-Fish Audio `s1`| Не удалена. После 2026-12-31 запускает `s2.1-pro` по той же цене| [Fish Audio](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/fish-audio)  
-Moonvalley текст в видео, изображение в видео, видео в видео (партнёрские узлы)| Узлы удалены из ComfyUI в мае 2026 года. Страницы оставлены для справки| Замены нет  
+Fish Audio `s1`| Всё ещё отображается в узле как классическая опция. Для сохранённых рабочих процессов явно выберите `s3-pro` и проверьте результат, прежде чем на него полагаться.| [Fish Audio](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/fish-audio)  
+Moonvalley Text to Video, Image to Video, Video to Video (партнёрские узлы)| Узлы удалены из ComfyUI в мае 2026 года. Страницы оставлены для справки| Замены нет  
   
 ## Проверка текущего списка
 
@@ -104,6 +107,8 @@ Moonvalley текст в видео, изображение в видео, ви�
     
 
 В ComfyUI виджет `model` узла партнёра показывает, что этот узел предлагает прямо сейчас, а устаревший узел отображает `(DEPRECATED)` в своём названии.
+
+Последнее изменение 27 декабря 2026 г.
 
 Была ли эта страница полезной?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/list-the-workspaces-private-content/
 title: List the workspace's private content - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:45.212816+00:00
+fetched_at: 2026-12-28T17:34:39.920833+00:00
 ---
 
 # List the workspace's private content - ComfyUI

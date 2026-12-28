@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/mcp/
 title: Comfy MCP: KI-Agenten mit ComfyUI verbinden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:00:36.177722+00:00
+fetched_at: 2026-12-28T17:34:46.454724+00:00
 ---
 
 # Comfy MCP: KI-Agenten mit ComfyUI verbinden - ComfyUI
@@ -67,7 +67,7 @@ Die gehostete Verbindung, die Ihren Agenten mit Ihrem **Comfy Cloud** -Konto ver
 
 ### Cloud-Verbindung einrichten
 
-Sie benötigen ein [Comfy Cloud](https://cloud.comfy.org)-Konto, bevor Sie sich verbinden. [Registrieren Sie sich](https://cloud.comfy.org), falls Sie noch keines haben; neue Benutzer erhalten **5 kostenlose Ausführungen** zum Ausprobieren. Die OAuth-Anmeldung während der Einrichtung verwendet Ihr Comfy-Konto.
+Sie benötigen ein [Comfy Cloud](https://cloud.comfy.org)-Konto, bevor Sie sich verbinden. [Registrieren Sie sich](https://cloud.comfy.org), falls Sie noch keines haben; neue Benutzer, die sich mit Google anmelden, erhalten **5 kostenlose Ausführungen** mit Open-Source-Modellen zum Ausprobieren. Die OAuth-Anmeldung während der Einrichtung verwendet Ihr Comfy-Konto.
 
 Comfy Cloud MCP läuft unter:
     
@@ -185,7 +185,7 @@ Fügen Sie den Server direkt hinzu:
 
 Führen Sie dann `/mcp` aus und wählen Sie **comfy-cloud** → **Authenticate**. Mit `-s user` steht die Verbindung in allen Ihren Projekten zur Verfügung.Dieser Weg stellt dieselben Workflows weiterhin als MCP-Prompts bereit: `/mcp__comfy-cloud__generate-image`, `/mcp__comfy-cloud__search-models` und so weiter (das Präfix `/mcp__<name>__` verwendet den Namen, den Sie an `claude mcp add` übergeben haben). Das oben beschriebene Plugin wird empfohlen, da es diese als die freundlicheren `/comfy-cloud:*`-Befehle bereitstellt.
 
-Cursor verbindet sich über HTTP mit entfernten MCP-Servern. Cursor unterstützt **kein** MCP-OAuth. Fügen Sie Comfy Cloud mit einem Comfy Cloud API-Schlüssel in Ihrer MCP-Konfiguration hinzu.
+Cursor verbindet sich über HTTP mit entfernten MCP-Servern und meldet sich per OAuth im Browser bei Comfy Cloud an. Sie brauchen keinen API-Schlüssel.
 
 1
 
@@ -204,7 +204,33 @@ Tools & MCPs öffnen
 
 3
 
-API-Schlüssel hinzufügen
+Server hinzufügen
+
+Cursor öffnet `~/.cursor/mcp.json` (global). Um den Server auf ein Projekt zu beschränken, verwenden Sie stattdessen `.cursor/mcp.json` in diesem Projekt. Fügen Sie die Server-URL hinzu:
+    
+    
+    {
+      "mcpServers": {
+        "comfy-cloud": {
+          "url": "https://cloud.comfy.org/mcp"
+        }
+      }
+    }
+    
+
+4
+
+Anmelden
+
+Klicken Sie in **Tools & MCPs** auf die Anmeldeschaltfläche neben **comfy-cloud**. Melden Sie sich im geöffneten Browserfenster bei Comfy Cloud an und bestätigen Sie die Verbindung.
+
+5
+
+Mit dem Generieren beginnen
+
+Fragen Sie in natürlicher Sprache nach („generate an image of a cat astronaut“, „find a Wan 2.2 video template“). Cursor ruft die MCP-Tools in Ihrem Namen auf.
+
+API-Schlüssel statt OAuth (headless oder CI)
 
 Bearbeiten Sie `~/.cursor/mcp.json` (global) oder `.cursor/mcp.json` (projektbezogen). Legen Sie die Server-URL fest und übergeben Sie Ihren Comfy Cloud API-Schlüssel im Header `X-API-Key`. Erstellen Sie einen Schlüssel unter [platform.comfy.org/profile/api-keys](https://platform.comfy.org/profile/api-keys) (beginnt mit `comfyui-`):
     
@@ -222,12 +248,6 @@ Bearbeiten Sie `~/.cursor/mcp.json` (global) oder `.cursor/mcp.json` (projektbez
     
 
 Legen Sie `COMFY_API_KEY` in Ihrer Shell oder in den Systemumgebungsvariablen fest. Verwenden Sie lieber `${env:COMFY_API_KEY}` als den Schlüssel fest in eine Datei zu schreiben, die Sie möglicherweise in Git committen.![Cursor: mcp.json mit API-Schlüssel](https://mintcdn.com/dripart/mACqBeflyHg8jsn0/images/agent_tools/cursor_mcp_setup_step3.png?fit=max&auto=format&n=mACqBeflyHg8jsn0&q=85&s=8e39c284d270a2035b438e10175c256e)
-
-4
-
-Mit dem Generieren beginnen
-
-Fragen Sie in natürlicher Sprache nach („generate an image of a cat astronaut“, „find a Wan 2.2 video template“). Cursor ruft die MCP-Tools in Ihrem Namen auf.
 
 [Codex](https://developers.openai.com/codex/cli) verbindet sich über Streamable HTTP mit Comfy Cloud. Fügen Sie den Server in den Einstellungen hinzu und melden Sie sich dann per OAuth an.
 
@@ -553,7 +573,7 @@ Comfy Cloud MCP ist eine frühe Version. Diese Einschränkungen sind bekannt und
 
 **Authentifizierung**
 
-  * **OAuth oder API-Schlüssel.** Claude Code und Claude Desktop verwenden einen einmaligen OAuth-Flow im Browser. **Cursor** erfordert einen Comfy Cloud API-Schlüssel in Ihrer MCP-Konfiguration (kein OAuth). Andere Headless-Clients können stattdessen einen Comfy Cloud API-Schlüssel über den Header `X-API-Key` übergeben. Ein Device-Code-OAuth-Flow für Clients, die keinen Browser öffnen können, ist geplant.
+  * **OAuth oder API-Schlüssel.** Claude Code, Claude Desktop, Cursor und Codex verwenden einen einmaligen OAuth-Flow im Browser. Headless-Clients können stattdessen einen Comfy Cloud API-Schlüssel über den Header `X-API-Key` übergeben. Ein Device-Code-OAuth-Flow für Clients, die keinen Browser öffnen können, ist geplant.
 
 
 
@@ -776,11 +796,11 @@ Ja. Die Cloud-Verbindung ist allgemein verfügbar, und die lokale Verbindung ste
 
 Kostet das etwas?
 
-Das Durchsuchen ist bei beiden Verbindungen kostenlos: Vorlagen, Modelle und Nodes zu suchen erfordert nur ein Comfy-Konto.Bei der **Cloud-Verbindung** erfordert das Ausführen von Generierungen ein aktives Abonnement für Comfy Cloud; neue Nutzer erhalten 5 kostenlose Durchläufe. Bei der **lokalen Verbindung** sind Durchläufe kostenlos, da sie auf Ihrer Hardware stattfinden. Eine Ausnahme gibt es: Partnermodelle werden auf der Infrastruktur der Partner ausgeführt und verbrauchen Credits.
+Das Durchsuchen ist bei beiden Verbindungen kostenlos: Vorlagen, Modelle und Nodes zu suchen erfordert nur ein Comfy-Konto.Bei der **Cloud-Verbindung** erfordert das Ausführen von Generierungen ein aktives Abonnement für Comfy Cloud; neue Nutzer, die sich mit Google anmelden, erhalten 5 kostenlose Durchläufe mit Open-Source-Modellen. Bei der **lokalen Verbindung** sind Durchläufe kostenlos, da sie auf Ihrer Hardware stattfinden. Eine Ausnahme gibt es: Partnermodelle werden auf der Infrastruktur der Partner ausgeführt und verbrauchen Credits.
 
 Benötigen Sie einen API-Schlüssel?
 
-Nicht bei interaktiven Clients, die OAuth unterstützen, darunter Claude Code, Claude Desktop, Codex und OpenClaw.**Cursor** benötigt einen Comfy Cloud API-Schlüssel in Ihrer MCP-Konfiguration; dort gibt es noch kein MCP-OAuth. Headless- und CI-Setups ohne Browser benötigen ebenfalls einen. Siehe die Tabs **Cursor** und **Andere Clients** unter Cloud-Verbindung einrichten.
+Nicht bei interaktiven Clients, die OAuth unterstützen, darunter Claude Code, Claude Desktop, Cursor, Codex und OpenClaw.Headless- und CI-Setups ohne Browser benötigen einen. Siehe die Tabs **Cursor** und **Andere Clients** unter Cloud-Verbindung einrichten.
 
 ### Verwendung
 
@@ -823,7 +843,7 @@ Die Anmeldung hat keinen Browser geöffnet.
 
 Führen Sie in Claude Code `/mcp` aus, wählen Sie **comfy-cloud** und dann **Authenticate**. Öffnen Sie in Claude Desktop den Connector erneut unter **Anpassen → Connectors** und lösen Sie die Anmeldung aus.
 
-Zuletzt geändert am 25. Dezember 2026
+Zuletzt geändert am 27. Dezember 2026
 
 War diese Seite hilfreich?
 

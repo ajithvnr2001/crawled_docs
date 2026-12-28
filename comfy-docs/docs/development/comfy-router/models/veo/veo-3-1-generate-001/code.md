@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veo/veo-3-1-generate-001/code/
 title: Use Veo 3.1 Generate 001 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T13:43:07.577210+00:00
+fetched_at: 2026-12-28T17:34:47.326451+00:00
 ---
 
 # Use Veo 3.1 Generate 001 with Comfy Router - ComfyUI
@@ -305,7 +305,7 @@ instances[].referenceImages
 
 object[]
 
-Optional reference images to guide video generation. Supports up to 3 asset images or 1 style image. Supported by Veo 3.1 models (preview).
+Optional reference images to guide video generation. Supports up to 3 asset images or 1 style image. Supported by veo-3.1-generate-001 and veo-3.1-fast-generate-001; not available on veo-3.1-lite-generate-001.
 
 instances[].referenceImages[].image
 
@@ -421,7 +421,7 @@ parameters.personGeneration
 
 string
 
-Controls people in generated videos. Default: allow_adult. `ALLOW` and `BLOCK` are also accepted, for the same compatibility reason Veo2GenVidRequest’s personGeneration enum carries them (see the note at that component): ComfyUI’s Veo 3 partner node (comfy_api_nodes/nodes_veo2.py) always sends one of these two spellings, never Vertex’s own, to `/proxy/veo/{model}/generate` for veo-3.1-generate-001, veo-3.1-fast-generate-001 and veo-3.1-lite-generate-001 — the three ids this component is the Router input schema for. On a Router dispatch (`model_provider=veo`) for one of those ids, synchronous or queued (`/v2/models/veo/{model}/requests`), `ALLOW` is mapped to `allow_adult` and `BLOCK` to `dont_allow` before the request reaches Vertex (routerVeoMapPersonGeneration, server/middleware/router_veo_person_generation.go), because Vertex itself accepts neither spelling. A direct v1 `/proxy/veo/:modelId/generate` caller is unaffected either way: comfy-api installs no request validator on `/proxy/*`, so this enum was already unenforced documentation there, and the Router-only mapping does not run for it.Possible values: `dont_allow`, `allow_adult`, `allowAll`, `ALLOW`, `BLOCK`
+Controls people in generated videos. Default: allow_adult. `ALLOW` and `BLOCK` are also accepted, for the same compatibility reason Veo2GenVidRequest’s personGeneration enum carries them (see the note at that component): ComfyUI’s Veo 3 partner node (comfy_api_nodes/nodes_veo2.py) always sends one of these two spellings, never Vertex’s own, to `/proxy/veo/{model}/generate` for veo-3.1-generate-001, veo-3.1-fast-generate-001 and veo-3.1-lite-generate-001 — the three ids Router serves from this shape. On a Router dispatch (`model_provider=veo`) for one of those ids, synchronous or queued (`/v2/models/veo/{model}/requests`), `ALLOW` is mapped to `allow_adult` and `BLOCK` to `dont_allow` before the request reaches Vertex (routerVeoMapPersonGeneration, server/middleware/router_veo_person_generation.go), because Vertex itself accepts neither spelling. A direct v1 `/proxy/veo/:modelId/generate` caller is unaffected either way: comfy-api installs no request validator on `/proxy/*`, so this enum was already unenforced documentation there, and the Router-only mapping does not run for it.Possible values: `dont_allow`, `allow_adult`, `allowAll`, `ALLOW`, `BLOCK`
 
 parameters.pubsubTopic
 
@@ -439,7 +439,7 @@ parameters.resolution
 
 string
 
-Output video resolution. Supported by Veo 3.0+ models. Default: 720pPossible values: `720p`, `1080p`, `4k`
+Output video resolution. Supported by Veo 3.0+ models; 4k is not available on veo-3.1-lite-generate-001. Default: 720pPossible values: `720p`, `1080p`, `4k`
 
 parameters.sampleCount
 
@@ -463,7 +463,7 @@ parameters.task
 
 string
 
-Operation type for the video generation requestPossible values: `textToVideo`, `imageToVideo`, `referenceToVideo`, `edit`, `extend`, `upscale`
+Not supported on Veo 3.1: omit it. The operation is inferred from image, video or referenceImages.Possible values: `textToVideo`, `imageToVideo`, `referenceToVideo`, `edit`, `extend`, `upscale`
 
 Generated from the schema Router serves at `GET /v2/models/veo/veo-3.1-generate-001/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
@@ -596,6 +596,8 @@ Model discovery, validation errors, retries, and billing.
 ## Limitations
 
 What Router does not do today, and what to use instead.
+
+Last modified on December 27, 2026
 
 Was this page helpful?
 

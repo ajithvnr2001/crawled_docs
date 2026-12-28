@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/v2/jobs/job-status-the-polling-workhorse/
 title: Job status (the polling workhorse) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:33.090204+00:00
+fetched_at: 2026-12-28T17:34:49.239581+00:00
 ---
 
 # Job status (the polling workhorse) - ComfyUI

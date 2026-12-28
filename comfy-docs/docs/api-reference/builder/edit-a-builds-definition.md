@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/edit-a-builds-definition/
 title: Edit a build's definition - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:44.625859+00:00
+fetched_at: 2026-12-28T17:34:41.205012+00:00
 ---
 
 # Edit a build's definition - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/cut-and-build-a-release/
 title: Cut and build a release - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:44.055409+00:00
+fetched_at: 2026-12-28T17:34:40.748650+00:00
 ---
 
 # Cut and build a release - ComfyUI

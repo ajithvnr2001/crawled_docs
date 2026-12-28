@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/update_comfyui/
 title: Actualizar ComfyUI: Portable, Desktop e instalaci\u00f3n manual - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:54.011207+00:00
+fetched_at: 2026-12-28T17:34:45.558674+00:00
 ---
 
 # Actualizar ComfyUI: Portable, Desktop e instalación manual - ComfyUI
@@ -50,11 +50,11 @@ Aunque las actualizaciones de ComfyUI ya aparecen en varias guías de instalaci�
 
 
 
-ComfyUI Portable incluye scripts `.bat` prácticos para actualizar con facilidad.
+ComfyUI Portable incluye scripts por lotes prácticos para facilitar las actualizaciones.
 
 ### Ubicación de los scripts de actualización
 
-En la carpeta `update` de tu instalación Portable encontrarás estos scripts:
+En la carpeta `update` de tu instalación Portable encontrarás los siguientes scripts de actualización:
     
     
     ComfyUI_windows_portable
@@ -73,7 +73,7 @@ Asegúrate de tener una conexión a internet estable durante las actualizaciones
   * ✅ Actualizar PyTorch para el **portable estándar de Nvidia** (actualmente **CUDA 13.0 / cu130** , Python 3.13)
   * ✅ Reinstalar TODAS las dependencias de Python
 
-**Portable legado de Nvidia (CUDA 12.6 / cu126):** Si instalaste el paquete portable aparte para GPUs Nvidia de la **serie 10 y anteriores** , esa compilación usa **CUDA 12.6** y Python 3.12. No tomes cu130 como el destino correcto para ese paquete: reinstala o actualiza PyTorch con el índice de wheels cu126 que corresponda a ese portable, o vuelve a descargar el paquete cu126 desde la [guía de instalación Portable](https://docs.comfy.org/es/installation/comfyui_portable_windows).**Riesgos:**
+**Portable clásico de Nvidia (CUDA 12.6 / cu126):** Si instalaste el paquete portable aparte para GPUs Nvidia de la **serie 10 y anteriores** , esa compilación usa **CUDA 12.6** y Python 3.12. No tomes cu130 como el objetivo correcto para ese paquete: reinstala o actualiza PyTorch con el índice de wheels cu126 que corresponda a ese portable, o vuelve a descargar el paquete cu126 desde la [guía de instalación Portable](https://docs.comfy.org/es/installation/comfyui_portable_windows).**Riesgos:**
 
   * Puede causar conflictos de dependencias con tu configuración actual
   * Puede romper nodos personalizados que dependen de versiones específicas de paquetes
@@ -90,12 +90,12 @@ Asegúrate de tener una conexión a internet estable durante las actualizaciones
 
   1. **Haz una copia de seguridad de toda tu instalación de ComfyUI**
   2. Documenta las versiones de paquetes personalizados que hayas instalado
-  3. Confirma qué paquete portable tienes (cu130 estándar vs cu126 legado) — consulta [ComfyUI Portable para Windows](https://docs.comfy.org/es/installation/comfyui_portable_windows)
+  3. Confirma qué paquete portable tienes (cu130 estándar vs cu126 clásico): consulta [ComfyUI Portable para Windows](https://docs.comfy.org/es/installation/comfyui_portable_windows)
   4. Prepárate para reinstalar los nodos personalizados si es necesario
 
 
 
-Para actualizar ComfyUI, abre el [panel Administrar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) y usa la pestaña Actualizar. Puedes elegir entre los canales de actualización **Stable** (predeterminado) y **Latest on GitHub**.La aplicación de escritorio se actualiza automáticamente y es independiente de las actualizaciones de la instancia de ComfyUI.
+Para actualizar ComfyUI, abre el [panel Administrar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) y usa la pestaña Descripción general. Puedes elegir entre los canales de actualización **Stable** (predeterminado) y **Latest on GitHub**.La aplicación de escritorio se actualiza automáticamente y es independiente de las actualizaciones de la instancia de ComfyUI.
 
 ComfyUI instalado manualmente requiere comandos de Git para completar las actualizaciones.
 
@@ -192,7 +192,7 @@ Windows 10 o posterior, macOS en Apple Silicon o Linux. La guía tiene una pesta
 
 ComfyUI Portable (Windows, avanzado)
 
-ComfyUI Portable es un paquete para Windows con su propio entorno de Python integrado. Está pensado para usuarios avanzados que quieren los commits más recientes y gestionan ellos mismos las actualizaciones y dependencias. Si eres nuevo en ComfyUI y tienes una GPU NVIDIA o AMD, instala Comfy Desktop.
+ComfyUI Portable es un paquete para Windows con su propio entorno de Python integrado. Está pensado para usuarios avanzados que quieren los commits más recientes y administran ellos mismos las actualizaciones y dependencias. Si eres nuevo en ComfyUI y tienes una GPU NVIDIA o AMD, instala Comfy Desktop.
 
 ## Guía de instalación de ComfyUI Portable (Windows)
 
@@ -206,12 +206,12 @@ Compatible con todos los tipos de sistema y de GPU (Nvidia, AMD, Intel, Apple Si
 
 ## ¿Qué se debe actualizar al actualizar ComfyUI?
 
-Las actualizaciones de ComfyUI consisten principalmente en dos componentes:
+Las actualizaciones de ComfyUI constan principalmente de dos componentes:
 
   1. Actualizar el código principal de ComfyUI
   2. Actualizar las dependencias principales de ComfyUI, incluidas las dependencias necesarias de Python y los paquetes de dependencias funcionales de ComfyUI
 
-**Código principal** : Nuevos nodos, soporte para nuevos modelos, nuevas funciones, etc. **Dependencias principales** : Incluye principalmente la funcionalidad del frontend de ComfyUI, las plantillas de flujo de trabajo, la documentación de ayuda de nodos, etc.
+**Código principal** : nodos nuevos, soporte para modelos nuevos, funciones nuevas, etc. **Dependencias principales** : incluye principalmente la funcionalidad del frontend de ComfyUI, las plantillas de flujo de trabajo, la documentación de ayuda de nodos, etc.
     
     
     comfyui-frontend-package   # Funcionalidad del frontend de ComfyUI
@@ -226,15 +226,15 @@ Estas dependencias principales se mantienen en repositorios separados:
   * [ComfyUI_frontend](https://github.com/Comfy-Org/ComfyUI_frontend/) \- Interfaz del frontend y funciones interactivas
   * [workflow_templates](https://github.com/Comfy-Org/workflow_templates) \- Plantillas de flujo de trabajo prediseñadas
   * [comfyui-embedded-docs](https://github.com/Comfy-Org/embedded-docs) \- Documentación de ayuda de nodos
-  * [comfy-kitchen](https://github.com/Comfy-Org/comfy-kitchen) \- Biblioteca de kernels rápida para inferencia de Diffusion con múltiples backends de cómputo
+  * [comfy-kitchen](https://github.com/Comfy-Org/comfy-kitchen) \- Biblioteca rápida de kernels para inferencia de Diffusion con múltiples backends de cómputo
   * [comfy-aimdo](https://github.com/Comfy-Org/comfy-aimdo) \- Asignador de descarga bajo demanda de modelos de IA
 
 Es importante entender la diferencia entre las versiones de desarrollo (nightly) y las estables (release):
 
-  * **Versión de desarrollo (nightly)** : Código del último commit, que te da acceso a las funciones más recientes, pero puede contener posibles problemas
-  * **Versión estable (release)** : Basada en lanzamientos estables, normalmente va por detrás de las versiones de desarrollo, pero ofrece mayor estabilidad. Damos soporte a las versiones estables después de que las funciones se prueban y estabilizan
+  * **Versión de desarrollo (nightly)** : código del último commit, que te da acceso a las funciones más recientes, pero puede contener problemas
+  * **Versión estable (release)** : basada en lanzamientos estables, normalmente va por detrás de las versiones de desarrollo, pero ofrece mayor estabilidad. Damos soporte a las versiones estables una vez que las funciones se prueban y se estabilizan
 
-Muchos usuarios suelen encontrarse en versiones estables (release) o en el canal **Stable** predeterminado de Desktop durante las actualizaciones, pero descubren que las funciones que necesitan solo están disponibles en las compilaciones de desarrollo o nightly. En **Desktop** , cambia a **Latest on GitHub** en [Administrar → Actualizar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui). Para instalaciones portables o manuales, verifica si tu archivo local `ComfyUI/requirements.txt` coincide con las [dependencias de la versión nightly](https://github.com/Comfy-Org/ComfyUI/blob/master/requirements.txt) para determinar si todas las dependencias admiten las funciones más recientes.
+Muchos usuarios suelen encontrarse en las versiones release o en el canal **Stable** predeterminado de Desktop durante las actualizaciones, pero descubren que las funciones que necesitan solo están disponibles en las compilaciones de desarrollo o nightly. En **Desktop** , cambia a **Latest on GitHub** en [Administrar → Descripción general](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui). En instalaciones portables o manuales, verifica si tu archivo local `ComfyUI/requirements.txt` coincide con las [dependencias de la versión nightly](https://github.com/Comfy-Org/ComfyUI/blob/master/requirements.txt) para determinar si todas las dependencias admiten las funciones más recientes.
 
 ## Problemas comunes al actualizar
 
@@ -314,14 +314,14 @@ Ve al directorio raíz de ComfyUI y actualiza el código con Git:
 
 Actualizar las dependencias
 
-Actualiza las dependencias de ComfyUI: este paso es importante, sobre todo para `comfyui-frontend-package`:
+Actualiza las dependencias de ComfyUI: este paso es crucial, sobre todo para `comfyui-frontend-package`:
     
     
     pip install -r requirements.txt
     
 
-  * **Instancia de ComfyUI y dependencias de Python:** usa [Gestionar → Actualizar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) (**Stable** o **Latest on GitHub**). Las actualizaciones de dependencias se aplican normalmente como parte de ese flujo.
-  * **La propia aplicación Desktop:** usa el menú de la aplicación **Check for Updates** (es independiente del canal de actualización de ComfyUI).
+  * **Instancia de ComfyUI y dependencias de Python:** usa [Administrar → Descripción general](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) (**Stable** o **Latest on GitHub**). Las actualizaciones de dependencias se aplican normalmente como parte de ese flujo.
+  * **La propia aplicación Desktop:** usa el menú de la aplicación **Buscar actualizaciones** (es independiente del canal de actualización de ComfyUI).
   * Reinstala Desktop solo como último recurso.
 
 
@@ -361,7 +361,7 @@ Se recomienda usar los números de versión exactos especificados en `ComfyUI/re
 
 Este es uno de los problemas más comunes:
 
-  * Si usas **Desktop** en el canal de actualización **Stable** , las funciones pueden ir por detrás de los commits más recientes de GitHub. Cambia el canal a **Latest on GitHub** en la pestaña [Administrar → Actualizar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) cuando necesites funciones más recientes (Latest puede ser menos estable).
+  * Si usas **Desktop** en el canal de actualización **Stable** , las funciones pueden ir por detrás de los commits más recientes de GitHub. Cambia el canal a **Latest on GitHub** en la pestaña [Administrar → Descripción general](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) cuando necesites funciones más recientes (Latest puede ser menos estable).
   * Para instalaciones Portable o manuales, asegúrate de estar en la **versión de desarrollo (nightly)** y no en la **versión estable (release)** cuando necesites los commits más recientes.
 
 Además, asegúrate de que las dependencias correspondientes se hayan actualizado correctamente durante el proceso de actualización. Si los problemas persisten después de actualizar, consulta la sección Solución de problemas de actualización de dependencias para diagnosticar el problema.
@@ -420,12 +420,12 @@ Usa `update_comfyui.bat` en lugar de `update_comfyui_stable.bat`:
     git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
     
 
-Abre el [panel Administrar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) y usa la pestaña Actualizar para cambiar de canal:
+Abre el [panel Administrar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) y usa la pestaña Descripción general para cambiar de canal:
 
   * **Stable** (predeterminado): versiones probadas, pueden ir por detrás de los commits más recientes de GitHub
   * **Latest on GitHub** : sigue los commits más recientes de GitHub; puede ser menos estable
 
-Usa **Switch Channel** , **Update Now** o **Copy & Update** según si el canal seleccionado tiene una compilación más reciente. Encontrarás los detalles en la página [pestaña Actualizar del panel Administrar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui).
+Usa **Switch Channel** , **Update Now** o **Duplicate & update** según si el canal seleccionado tiene una compilación más reciente. Encontrarás los detalles en la página [pestaña Descripción general del panel Administrar](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui).
 
 ### ¿Qué hacer cuando aparecen errores después de actualizar?
 
@@ -446,6 +446,8 @@ Aprende a solucionar problemas de ComfyUI
   * **Discusión en la comunidad** : Sigue nuestro [blog](https://blog.comfy.org) y [Twitter](https://x.com/comfyui) para ver las novedades más recientes
 
 
+
+Última modificación el 27 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

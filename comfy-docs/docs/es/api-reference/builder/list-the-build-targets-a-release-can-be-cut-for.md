@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/builder/list-the-build-targets-a-release-can-be-cut-for/
 title: List the build targets a release can be cut for - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:49.953114+00:00
+fetched_at: 2026-12-28T17:34:39.060785+00:00
 ---
 
 # List the build targets a release can be cut for - ComfyUI

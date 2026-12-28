@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/limitations/
 title: Comfy Router capabilities and limits - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:04.946695+00:00
+fetched_at: 2026-12-28T17:34:43.314107+00:00
 ---
 
 # Comfy Router capabilities and limits - ComfyUI
@@ -56,7 +56,7 @@ Send large media inline| The request body is capped, and base64-encoded media co
   
 ## Queued submission
 
-The synchronous route holds the connection while the model runs; for asynchronous providers, Router submits the job and polls internally. Queued delivery (submit, get a `request_id`, poll, collect) is the alternative: see [Queued delivery](https://docs.comfy.org/development/comfy-router/queue). It is scoped to the workspace behind the credential, so it needs a key created in your Comfy workspace. A legacy key with no workspace, a bring-your-own-key request, or a model the queue cannot run answers `403` with `not_enabled` on the submit route. Neither mode offers a callback or webhook. If your request cannot stay open long enough, queue it. Use a partner proxy when you need the provider’s own submit-and-poll controls. Nine models are synchronous-only for now and are refused with `403` / `not_enabled` if you submit them to the queue: `byteplus/dola-seed-tts-3.0`, `elevenlabs/eleven_multilingual_v2`, `elevenlabs/eleven_sfx_v2`, `elevenlabs/eleven_sfx_v3`, `elevenlabs/eleven_v3`, `elevenlabs/eleven_v4`, `elevenlabs/eleven_v4_turbo`, `fishaudio/s2.1-pro` and `fishaudio/s3-pro`. They answer raw audio bytes rather than a JSON result document, which queued delivery has nowhere to store. Run them on the synchronous route, which returns those bytes normally. Fourteen models are queued-only and are refused with `403` / `not_enabled` on the synchronous route: `fal/crystal-video-upscaler`, `fal/recast-pro`, `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-compositing`, `ltx/ltx-video-shot-edit`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`, `meta/muse-video-2.0`, `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference`, `pruna/p-video-2-pro-replace`, `pruna/p-video-upscale` and `veed/fabric-2.0`. Their jobs can outlast the time a synchronous call is held. Submit the same body to `POST /v2/models/{provider}/{model}/requests` and collect the result from the queue. The LTX v1 text-to-video and image-to-video operations answer raw video bytes for the same reason, and queued delivery cannot store them either — but they are reachable only through the partner proxy at `/proxy/ltx/v1/…`, not through a Router model id: every `ltx/*` catalog model resolves to the queueable v2 submit-and-poll operation.
+The synchronous route holds the connection while the model runs; for asynchronous providers, Router submits the job and polls internally. Queued delivery (submit, get a `request_id`, poll, collect) is the alternative: see [Queued delivery](https://docs.comfy.org/development/comfy-router/queue). It is scoped to the workspace behind the credential, so it needs a key created in your Comfy workspace. A legacy key with no workspace, a bring-your-own-key request, or a model the queue cannot run answers `403` with `not_enabled` on the submit route. Neither mode offers a callback or webhook. If your request cannot stay open long enough, queue it. Use a partner proxy when you need the provider’s own submit-and-poll controls. Nine models are synchronous-only for now and are refused with `403` / `not_enabled` if you submit them to the queue: `byteplus/dola-seed-tts-3.0`, `elevenlabs/eleven_multilingual_v2`, `elevenlabs/eleven_sfx_v2`, `elevenlabs/eleven_sfx_v3`, `elevenlabs/eleven_v3`, `elevenlabs/eleven_v4`, `elevenlabs/eleven_v4_turbo`, `fishaudio/s2.1-pro` and `fishaudio/s3-pro`. They answer raw audio bytes rather than a JSON result document, which queued delivery has nowhere to store. Run them on the synchronous route, which returns those bytes normally. Eighteen models are queued-only and are refused with `403` / `not_enabled` on the synchronous route: `fal/crystal-video-upscaler`, `fal/recast-pro`, `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-compositing`, `ltx/ltx-video-shot-edit`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`, `meta/muse-video-2.0`, `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference`, `pruna/p-video-2-pro-replace`, `pruna/p-video-upscale`, `tencent/hy-3d-polygen-mesh-3.0`, `veed/fabric-2.0`, `videorebirth/bach-1.0-pro`, `videorebirth/bach-1.0-pro-ads` and `videorebirth/bach-1.0-pro-film`. Their jobs can outlast the time a synchronous call is held. Submit the same body to `POST /v2/models/{provider}/{model}/requests` and collect the result from the queue. The LTX v1 text-to-video and image-to-video operations answer raw video bytes for the same reason, and queued delivery cannot store them either — but they are reachable only through the partner proxy at `/proxy/ltx/v1/…`, not through a Router model id: every `ltx/*` catalog model resolves to the queueable v2 submit-and-poll operation.
 
 ## Calls are cut off at a server deadline
 
@@ -159,7 +159,7 @@ Generate your first image through Comfy Router.
 
 Choose a model, inspect its schema, and handle results and retries.
 
-Last modified on December 23, 2026
+Last modified on December 24, 2026
 
 Was this page helpful?
 

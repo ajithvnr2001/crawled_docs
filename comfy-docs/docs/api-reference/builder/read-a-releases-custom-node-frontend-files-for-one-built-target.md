@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/read-a-releases-custom-node-frontend-files-for-one-built-target/
 title: Read a release's custom-node frontend files for one built target - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:45.519676+00:00
+fetched_at: 2026-12-28T17:34:40.221886+00:00
 ---
 
 # Read a release's custom-node frontend files for one built target - ComfyUI

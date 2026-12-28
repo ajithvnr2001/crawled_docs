@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/development/comfy-router/models/veo/veo-3-1-generate-001/code/
 title: \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c Veo 3.1 Generate 001 \u0441 Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T13:43:04.655148+00:00
+fetched_at: 2026-12-28T17:34:47.093702+00:00
 ---
 
 # Использовать Veo 3.1 Generate 001 с Comfy Router - ComfyUI
@@ -305,7 +305,7 @@ instances[].referenceImages
 
 object[]
 
-Необязательные референсные изображения для управления генерацией видео. Поддерживается до 3 изображений ресурсов или 1 изображение стиля. Поддерживается моделями Veo 3.1 (предпросмотр).
+Необязательные референсные изображения для управления генерацией видео. Поддерживается до 3 изображений ресурсов или 1 изображение стиля. Поддерживается моделями veo-3.1-generate-001 и veo-3.1-fast-generate-001; недоступно для veo-3.1-lite-generate-001.
 
 instances[].referenceImages[].image
 
@@ -421,7 +421,7 @@ parameters.personGeneration
 
 string
 
-Управляет отображением людей в сгенерированных видео. По умолчанию: allow_adult. `ALLOW` и `BLOCK` также принимаются по той же причине совместимости, по которой их содержит перечисление personGeneration в Veo2GenVidRequest (см. примечание к этому компоненту): партнёрский узел Veo 3 в ComfyUI (comfy_api_nodes/nodes_veo2.py) всегда отправляет один из этих двух вариантов написания, а не собственный вариант Vertex, в `/proxy/veo/{model}/generate` для veo-3.1-generate-001, veo-3.1-fast-generate-001 и veo-3.1-lite-generate-001. Это три идентификатора, для которых данный компонент служит входной схемой Router. При отправке через Router (`model_provider=veo`) для одного из этих идентификаторов, синхронной или поставленной в очередь (`/v2/models/veo/{model}/requests`), `ALLOW` сопоставляется с `allow_adult`, а `BLOCK` с `dont_allow` до того, как запрос достигнет Vertex (routerVeoMapPersonGeneration, server/middleware/router_veo_person_generation.go), поскольку сам Vertex не принимает ни одного из этих вариантов написания. Прямой вызывающий клиент v1 `/proxy/veo/:modelId/generate` в любом случае не затрагивается: comfy-api не устанавливает валидатор запросов на `/proxy/*`, поэтому это перечисление там уже было документацией без принудительной проверки, а сопоставление, выполняемое только Router, для него не запускается.Возможные значения: `dont_allow`, `allow_adult`, `allowAll`, `ALLOW`, `BLOCK`
+Управляет отображением людей в сгенерированных видео. По умолчанию: allow_adult. `ALLOW` и `BLOCK` также принимаются по той же причине совместимости, по которой их содержит перечисление personGeneration в Veo2GenVidRequest (см. примечание к этому компоненту): партнёрский узел Veo 3 в ComfyUI (comfy_api_nodes/nodes_veo2.py) всегда отправляет один из этих двух вариантов написания, а не собственный вариант Vertex, в `/proxy/veo/{model}/generate` для veo-3.1-generate-001, veo-3.1-fast-generate-001 и veo-3.1-lite-generate-001. Это три идентификатора, которые Router обслуживает по этой структуре. При отправке через Router (`model_provider=veo`) для одного из этих идентификаторов, синхронной или поставленной в очередь (`/v2/models/veo/{model}/requests`), `ALLOW` сопоставляется с `allow_adult`, а `BLOCK` с `dont_allow` до того, как запрос достигнет Vertex (routerVeoMapPersonGeneration, server/middleware/router_veo_person_generation.go), поскольку сам Vertex не принимает ни одного из этих вариантов написания. Прямой вызывающий клиент v1 `/proxy/veo/:modelId/generate` в любом случае не затрагивается: comfy-api не устанавливает валидатор запросов на `/proxy/*`, поэтому это перечисление там уже было документацией без принудительной проверки, а сопоставление, выполняемое только Router, для него не запускается.Возможные значения: `dont_allow`, `allow_adult`, `allowAll`, `ALLOW`, `BLOCK`
 
 parameters.pubsubTopic
 
@@ -439,7 +439,7 @@ parameters.resolution
 
 string
 
-Разрешение выходного видео. Поддерживается моделями Veo 3.0+. По умолчанию: 720pВозможные значения: `720p`, `1080p`, `4k`
+Разрешение выходного видео. Поддерживается моделями Veo 3.0+; 4k недоступно для veo-3.1-lite-generate-001. По умолчанию: 720pВозможные значения: `720p`, `1080p`, `4k`
 
 parameters.sampleCount
 
@@ -463,7 +463,7 @@ parameters.task
 
 string
 
-Тип операции для запроса генерации видеоВозможные значения: `textToVideo`, `imageToVideo`, `referenceToVideo`, `edit`, `extend`, `upscale`
+Не поддерживается в Veo 3.1: не указывайте это поле. Операция определяется по image, video или referenceImages.Возможные значения: `textToVideo`, `imageToVideo`, `referenceToVideo`, `edit`, `extend`, `upscale`
 
 Сгенерировано из схемы, которую Router предоставляет по `GET /v2/models/veo/veo-3.1-generate-001/openapi.json`; это тот же документ, по которому он проверяет вызов до того, как запрос достигнет провайдера.
 
@@ -596,6 +596,8 @@ SDK создают `Idempotency-Key` и переиспользуют его дл
 ## Ограничения
 
 Что Router не делает сегодня и что использовать вместо этого.
+
+Последнее изменение 27 декабря 2026 г.
 
 Была ли эта страница полезной?
 

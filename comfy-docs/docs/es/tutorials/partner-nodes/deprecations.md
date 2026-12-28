@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/deprecations/
 title: Modelos de socios obsoletos: retirada y reemplazos - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:25.370498+00:00
+fetched_at: 2026-12-28T17:34:47.517972+00:00
 ---
 
 # Modelos de socios obsoletos: retirada y reemplazos - ComfyUI
@@ -38,8 +38,10 @@ Esta lista se actualiza cuando un socio anuncia una fecha de retiro. Las fechas 
 
 Modelo| Último día| Reemplazo| Notas  
 ---|---|---|---  
-Fish Audio `s1`| 2026-12-31| `s2.1-pro`| La opción `s1` permanece en el nodo y se ejecuta con `s2.1-pro` al mismo precio. Reescribe las indicaciones de emoción `(tag)` como `[tag]`. Consulta [Fish Audio](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/fish-audio) y la [guía de prompts](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/prompt-guide)  
-Fish Audio `transcribe-1`| 2026-12-31| `transcribe-1-pro`| El nodo Speech to Text ya envía `transcribe-1-pro`, así que nada cambia de tu lado  
+Tencent `Hy3D 3.0`, `Hy3D 3.1`| 2027-01-04| Hy3D 3.6| Los nodos heredados `Hy3D: Text to Model` e `Hy3D: Image(s) to Model` pierden las dos opciones. Usa [Hy3D 3.6](https://docs.comfy.org/es/tutorials/partner-nodes/hy3d/hy3d-3-6) en su lugar.  
+Tencent `Hy3D` Texture Edit, Smart Topology, Model to UV| 2027-01-04| Hy3D Texture 3.6, Hy3D Polygen Mesh 3.0, Hy3D UV 3.0| Los endpoints heredados de posprocesado de Tencent también se retiran ese día. Todavía no hay ningún nodo de ComfyUI para los modelos de reemplazo. `Hy3D: 3D Part` sigue disponible.  
+Fish Audio `s1`| 2026-12-31| Selecciona `s3-pro` explícitamente| Después del retiro, la [API directa de Fish Audio](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1) atiende las solicitudes clásicas de `s1` con `s3-pro`. En los flujos de trabajo de ComfyUI guardados, selecciona el modelo explícitamente y reescribe las indicaciones `(tag)` como `[tag]`. Consulta la [guía de Fish Audio](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/fish-audio).  
+Fish Audio `transcribe-1`| 2026-12-31| `transcribe-2-pro`| [La API directa de Fish Audio](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1) procesa las solicitudes de `transcribe-1` con `transcribe-2-pro` tras la retirada. Los flujos de trabajo de ComfyUI que ya seleccionan uno de los dos modelos Pro en el nodo Speech to Text no necesitan cambios por esta retirada.  
 OpenAI `o3`, `gpt-5`| 2026-12-11| `gpt-5.6-sol`| Consulta [modelos de chat de OpenAI](https://docs.comfy.org/es/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-mini`| 2026-12-11| `gpt-5.6-terra`| Consulta [modelos de chat de OpenAI](https://docs.comfy.org/es/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-nano`| 2026-12-11| `gpt-5.6-luna`| Consulta [modelos de chat de OpenAI](https://docs.comfy.org/es/tutorials/partner-nodes/openai/chat)  
@@ -75,9 +77,10 @@ Vertex AI Imagen 3 (`imagen-3.0-generate-001`, `-002`, `imagen-3.0-fast-generate
   
 ## Nodos retirados y opciones de modelo guardadas
 
-Algunos retiros ocurren dentro de un nodo de ComfyUI y no en Comfy Router. Hay dos formas, y se comportan de manera distinta:
+Algunos retiros ocurren dentro de un nodo de ComfyUI y no en Comfy Router. Hay tres formas, y se comportan de manera distinta:
 
-  * **La opción permanece en el nodo y redirige.** Los flujos de trabajo guardados siguen funcionando, pero la salida y el precio pueden cambiar. El nodo todavía lista el valor antiguo, así que revisa cuál ejecuta.
+  * **La opción permanece en el nodo y redirige.** Los flujos de trabajo guardados siguen funcionando, pero la salida y el precio pueden cambiar. El nodo sigue mostrando el valor antiguo, así que revisa cuál ejecuta.
+  * **La opción permanece en el nodo sin una redirección confirmada.** El nodo sigue mostrando el valor antiguo, pero las solicitudes pueden no ejecutarse en el modelo indicado. En los flujos de trabajo guardados, selecciona el modelo de reemplazo explícitamente y revisa la salida.
   * **El nodo se elimina.** Un flujo de trabajo guardado que lo usa reporta un tipo de nodo faltante y no se envía ninguna solicitud.
 
 
@@ -85,14 +88,14 @@ Algunos retiros ocurren dentro de un nodo de ComfyUI y no en Comfy Router. Hay d
 Nodo u opción| Qué sucede| Usa en su lugar  
 ---|---|---  
 Grok `grok-imagine-image-quality`| La opción permanece y ejecuta `grok-imagine-image-2.0` con calidad baja| [Grok Imagine Image 2.0](https://docs.comfy.org/es/tutorials/partner-nodes/grok/grok-image-2-0)  
-Luma texto a video, Luma imagen a vídeo (nodos clásicos)| Obsoletos, endpoints eliminados el 24 de octubre de 2026| [Luma Ray 3.2 Text to Video](https://docs.comfy.org/es/built-in-nodes/LumaRay32TextToVideoNode), [Luma Ray 3.2 Image to Video](https://docs.comfy.org/es/built-in-nodes/LumaRay32ImageToVideoNode)  
+Luma texto a video, Luma imagen a video (nodos clásicos)| Obsoletos, endpoints eliminados el 24 de octubre de 2026| [Luma Ray 3.2 Text to Video](https://docs.comfy.org/es/built-in-nodes/LumaRay32TextToVideoNode), [Luma Ray 3.2 Image to Video](https://docs.comfy.org/es/built-in-nodes/LumaRay32ImageToVideoNode)  
 Nodo Veo 2.0| Eliminado de ComfyUI, flujo de trabajo archivado| [Veo 3.1](https://docs.comfy.org/es/tutorials/partner-nodes/veo/veo-3-1)  
 OpenAI DALL·E 2, DALL·E 3| Nodos eliminados. Las páginas se conservan como referencia| [GPT Image 2.5](https://docs.comfy.org/es/tutorials/partner-nodes/openai/gpt-image-2-5)  
 Reve Image| Nodos asociados retirados, flujos de trabajo archivados| [Referencia del nodo Reve](https://docs.comfy.org/es/tutorials/partner-nodes/reve/reve-image)  
 ByteDance Image (Seedream 3.0)| Nodo eliminado. El precio se conserva como referencia| [Seedream 5.5](https://docs.comfy.org/es/tutorials/partner-nodes/bytedance/seedream-5-5)  
 Kling V1.5, V1.6, V2.1, V2.1 Master| Opciones eliminadas de los nodos Kling el 15 de septiembre de 2026| [Kling 3.0](https://docs.comfy.org/es/tutorials/partner-nodes/kling/kling-3-0)  
-Fish Audio `s1`| No se elimina. Ejecuta `s2.1-pro` después de 2026-12-31 al mismo precio| [Fish Audio](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/fish-audio)  
-Moonvalley texto a video, imagen a vídeo, vídeo a vídeo (nodos de socio)| Nodos eliminados de ComfyUI en mayo de 2026. Las páginas se conservan como referencia| Sin reemplazo  
+Fish Audio `s1`| Sigue apareciendo en el nodo como opción clásica. En los flujos de trabajo guardados, selecciona `s3-pro` explícitamente y revisa la salida antes de confiar en ella.| [Fish Audio](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/fish-audio)  
+Moonvalley texto a video, imagen a video, video a video (nodos asociados)| Nodos eliminados de ComfyUI en mayo de 2026. Las páginas se conservan como referencia| Sin reemplazo  
   
 ## Comprobar la lista actual
 
@@ -104,6 +107,8 @@ La lista de modelos del propio Router es la fuente autoritativa de lo que se eje
     
 
 En ComfyUI, el widget `model` de un nodo socio muestra lo que ese nodo ofrece en este momento, y un nodo obsoleto muestra `(DEPRECATED)` en su nombre.
+
+Última modificación el 27 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

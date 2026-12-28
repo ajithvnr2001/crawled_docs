@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/reference/
 title: Comfy Router API-Referenz - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:08.149757+00:00
+fetched_at: 2026-12-28T17:34:45.220000+00:00
 ---
 
 # Comfy Router API-Referenz - ComfyUI
@@ -389,7 +389,7 @@ Bittet Comfy, die Ausgaben dieses Laufs im Hintergrund in den Assets Ihres Comfy
 
 RouterModelOutput
 
-OK: Without `model_provider`, or with `model_provider` and `strict_mode=false` (the default; translated back into this model’s native contract when possible, falling back to the alternate provider’s own raw response on a translation failure, logged and never silent), the shape is this model’s own native output; with `strict_mode=true`, it is the alternate provider’s response returned unchanged. For a model whose partner answers a generation directly as bytes, the body is those bytes under the partner’s own `Content-Type` rather than `application/json`; branch on the response `Content-Type` and do not assume a JSON document.Body: `RouterModelOutput` or raw bytes (`*/*`) — Header: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Router-Fallback-Provider`, `X-Comfy-Router-Provider`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Asset-Save-Status`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`
+OK: Without `model_provider`, or with `model_provider` and `strict_mode=false` (the default; translated back into this model’s native contract when possible, falling back to the alternate provider’s own raw response on a translation failure, logged and never silent), the shape is this model’s own native output; with `strict_mode=true`, it is the alternate provider’s response returned unchanged. For a model whose partner answers a generation directly as bytes, the body is those bytes under the partner’s own `Content-Type` rather than `application/json`; branch on the response `Content-Type` and do not assume a JSON document.Body: `RouterModelOutput` or raw bytes (`*/*`) — Header: `X-Comfy-Request-Id`, `X-Content-Type-Options`, `X-Comfy-Router-Fallback-Provider`, `X-Comfy-Router-Provider`, `X-Comfy-Router-Dropped-Params`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Asset-Save-Status`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`
 
 202
 
@@ -401,7 +401,7 @@ Accepted: The run was handed to the queue instead of being run on this connectio
 
 RouterErrorResponse
 
-Invalid request. Check the error type and request body.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `X-Comfy-Upstream-Detail`, `X-Comfy-Refusal-Subject`, `X-Comfy-Refusal-Category`, `X-Comfy-Credits-Used`, `Idempotent-Replayed`
+Invalid request. Check the error type and request body.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `X-Comfy-Upstream-Detail`, `X-Comfy-Refusal-Subject`, `X-Comfy-Refusal-Category`, `X-Comfy-Credits-Used`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`, `Idempotent-Replayed`
 
 401
 
@@ -413,25 +413,25 @@ Missing or invalid credentials.Body: `RouterErrorResponse` — Header: `X-Comfy-
 
 RouterErrorResponse
 
-A Router request-level failure: the request never reached the model, or failed for a reason the model itself did not report.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+Eine Ablehnung auf Anfrageebene von Router für einen synchronen Lauf.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 403
 
 RouterErrorResponse
 
-The request is not allowed for this caller or model.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+The request is not allowed for this caller or model.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 404
 
 RouterErrorResponse
 
-The model ID was not found.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+The model ID was not found.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 409
 
 RouterErrorResponse
 
-Inspect `X-Comfy-Error-Type`: `concurrency_limit_exceeded` means the original call is still running, so wait for `Retry-After` and reuse the same key; `invalid_input` requires a new key. Two `invalid_input` conflicts on this route are not about the key at all, and no new key clears either: `model_provider` naming an alternate provider is refused when the request body selects a multipart operation (an edit) that provider’s translator for this model cannot serve; this conflict’s `detail` begins with “this request’s `image` selects the edit operation”. And, checked after that, when the request has already resolved a bring-your-own-key credential for the provider in the path, it is likewise refused; this conflict’s `detail` begins with `this request resolved a BYOK credential`. Drop `model_provider`, or send the request without the BYOK credential and (for the multipart case) without the edit.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (when `concurrency_limit_exceeded`)
+Inspect `X-Comfy-Error-Type`: `concurrency_limit_exceeded` means the original call is still running, so wait for `Retry-After` and reuse the same key; `invalid_input` requires a new key. Two `invalid_input` conflicts on this route are not about the key at all, and no new key clears either: `model_provider` naming an alternate provider is refused when the request body selects a multipart operation (an edit) that provider’s translator for this model cannot serve; this conflict’s `detail` begins with “this request’s `image` selects the edit operation”. And, checked after that, when the request has already resolved a bring-your-own-key credential for the provider in the path, it is likewise refused; this conflict’s `detail` begins with `this request resolved a BYOK credential`. Drop `model_provider`, or send the request without the BYOK credential and (for the multipart case) without the edit.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (when `concurrency_limit_exceeded`), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 413
 
@@ -443,31 +443,31 @@ Der Body der Anfrage ist zu groß.Body: `RouterErrorResponse`. Headers: `X-Comfy
 
 RouterValidationErrorResponse
 
-Der Inhalt der Anfrage wurde gegen das Schema des Modells abgelehnt.Body: `RouterValidationErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
+Der Inhalt der Anfrage wurde gegen das Schema des Modells abgelehnt.Body: `RouterValidationErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 429
 
 RouterErrorResponse
 
-Prüfen Sie `X-Comfy-Error-Type`: `concurrency_limit_exceeded` bedeutet, die Anzahl gleichzeitiger Aufrufe zu verringern; `rate_limited` bedeutet, `Retry-After` abzuwarten. Bei einem Limit des Anbieters (`X-Comfy-Upstream-Status` ist `429`) ist dies die eigene Wartezeit des Anbieters und wird nur gesendet, wenn der Anbieter eine gesendet hat.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`, `X-Model-Concurrency-Limit`, `X-Model-Concurrency-Current`, `X-Model-Concurrency-Remaining`, `Retry-After` (bei `rate_limited`)
+Prüfen Sie `X-Comfy-Error-Type`: `concurrency_limit_exceeded` bedeutet, die Anzahl gleichzeitiger Aufrufe zu verringern; `rate_limited` bedeutet, `Retry-After` abzuwarten. Bei einem Limit des Anbieters (`X-Comfy-Upstream-Status` ist `429`) ist dies die eigene Wartezeit des Anbieters und wird nur gesendet, wenn der Anbieter eine gesendet hat.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Committed-Spend-Limit`, `X-Committed-Spend-Current`, `X-Committed-Spend-Remaining`, `X-Model-Concurrency-Limit`, `X-Model-Concurrency-Current`, `X-Model-Concurrency-Remaining`, `Retry-After` (bei `rate_limited`), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 502
 
 RouterErrorResponse
 
-Verwenden Sie bei `no_output` (das Bildmodell hat kein Bild zurückgegeben) einen neuen `Idempotency-Key`, es sei denn, `detail` gibt an, dass ein erneuter Versuch mit demselben Schlüssel die Generierung erneut ausführt. Bei `provider_error` mit `Retry-After` verwenden Sie den ursprünglichen Schlüssel erneut, um die laufende Generierung abzurufen.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (wenn der Poll-Schritt die Generierung nicht aufgelöst hat)
+Verwenden Sie bei `no_output` (das Bildmodell hat kein Bild zurückgegeben) einen neuen `Idempotency-Key`, es sei denn, `detail` gibt an, dass ein erneuter Versuch mit demselben Schlüssel die Generierung erneut ausführt. Bei `provider_error` mit `Retry-After` verwenden Sie den ursprünglichen Schlüssel erneut, um die laufende Generierung abzurufen.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After` (wenn der Poll-Schritt die Generierung nicht aufgelöst hat), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 503
 
 RouterErrorResponse
 
-Router ist vorübergehend nicht verfügbar. Versuchen Sie es mit Backoff erneut.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (nur bei Kapazitätsablehnungen)
+Router ist vorübergehend nicht verfügbar. Versuchen Sie es mit Backoff erneut.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (nur bei Kapazitätsablehnungen), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 504
 
 RouterErrorResponse
 
-Die Anfrage hat eine Frist überschritten. Prüfen Sie den Fehlertyp, bevor Sie es erneut versuchen.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After`
+Die Anfrage hat eine Frist überschritten. Prüfen Sie den Fehlertyp, bevor Sie es erneut versuchen.Body: `RouterErrorResponse`. Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Upstream-Status`, `Retry-After`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 ### `POST /v2/models/{provider}/{model}/estimate`
 
@@ -549,7 +549,7 @@ RouterErrorResponse
 
 RouterErrorResponse
 
-Router ist vorübergehend nicht verfügbar. Versuchen Sie es mit Backoff erneut.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (nur bei Kapazitätsablehnungen)
+Router ist vorübergehend nicht verfügbar. Versuchen Sie es mit Backoff erneut.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (nur bei Kapazitätsablehnungen), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 504
 
@@ -731,13 +731,13 @@ Die Modell-ID wurde nicht gefunden.Body: `RouterErrorResponse` — Header: `X-Co
 
 RouterErrorResponse
 
-Prüfen Sie `X-Comfy-Error-Type`: `concurrency_limit_exceeded` bedeutet, dass der ursprüngliche Aufruf noch läuft; warten Sie daher `Retry-After` ab und verwenden Sie denselben Schlüssel erneut. `invalid_input` erfordert einen neuen Schlüssel. Zwei `invalid_input`-Konflikte auf dieser Route betreffen den Schlüssel überhaupt nicht, und kein neuer Schlüssel behebt einen davon: `model_provider` mit einem alternativen Anbieter wird abgelehnt, wenn der Request-Body eine Multipart-Operation (eine Bearbeitung) auswählt, die der Übersetzer dieses Anbieters für dieses Modell nicht bedienen kann; dessen `detail` beginnt mit „this request’s `image` selects the edit operation“. Und, danach geprüft, wenn die Anfrage bereits eine Bring-your-own-key-Anmeldedaten für den Anbieter im Pfad aufgelöst hat; dessen `detail` beginnt mit `this request resolved a BYOK credential`. Entfernen Sie `model_provider`, oder senden Sie die Anfrage ohne die BYOK-Anmeldedaten und (im Multipart-Fall) ohne die Bearbeitung.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (bei `concurrency_limit_exceeded`)
+Prüfen Sie `X-Comfy-Error-Type`: `concurrency_limit_exceeded` bedeutet, dass der ursprüngliche Aufruf noch läuft; warten Sie daher `Retry-After` ab und verwenden Sie denselben Schlüssel erneut. `invalid_input` erfordert einen neuen Schlüssel. Zwei `invalid_input`-Konflikte auf dieser Route betreffen den Schlüssel überhaupt nicht, und kein neuer Schlüssel behebt einen davon: `model_provider` mit einem alternativen Anbieter wird abgelehnt, wenn der Request-Body eine Multipart-Operation (eine Bearbeitung) auswählt, die der Übersetzer dieses Anbieters für dieses Modell nicht bedienen kann; dessen `detail` beginnt mit „this request’s `image` selects the edit operation“. Und, danach geprüft, wenn die Anfrage bereits eine Bring-your-own-key-Anmeldedaten für den Anbieter im Pfad aufgelöst hat; dessen `detail` beginnt mit `this request resolved a BYOK credential`. Entfernen Sie `model_provider`, oder senden Sie die Anfrage ohne die BYOK-Anmeldedaten und (im Multipart-Fall) ohne die Bearbeitung.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (bei `concurrency_limit_exceeded`), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 422
 
 RouterValidationErrorResponse
 
-Der Inhalt der Anfrage wurde am Schema des Modells abgelehnt.Body: `RouterValidationErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`
+Der Inhalt der Anfrage wurde am Schema des Modells abgelehnt.Body: `RouterValidationErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Idempotent-Replayed`, `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 429
 
@@ -749,7 +749,7 @@ Prüfen Sie `X-Comfy-Error-Type`: `queue_backlog_full` bedeutet, dass Sie bereit
 
 RouterErrorResponse
 
-Router ist vorübergehend nicht verfügbar. Versuchen Sie es mit Backoff erneut.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (nur bei Kapazitätsablehnungen)
+Router ist vorübergehend nicht verfügbar. Versuchen Sie es mit Backoff erneut.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `Retry-After` (nur bei Kapazitätsablehnungen), `X-Comfy-Router-Request-Id`, `X-Comfy-Router-Completion-Outcome`, `X-Comfy-Router-Charge-State`, `X-Comfy-Router-Retry-Submit`, `X-Comfy-Router-Retry-Same-Key-Billable`, `X-Comfy-Router-Retry-New-Key-Billable`
 
 504
 
@@ -851,7 +851,7 @@ default
 
 RouterErrorResponse
 
-Ein Fehler auf Anfrageebene des Routers oder der gespeicherte terminale Fehler einer in der Warteschlange befindlichen Anfrage.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Refusal-Subject`
+Ein Fehler auf Anfrageebene des Routers oder der gespeicherte terminale Fehler einer in der Warteschlange befindlichen Anfrage.Body: `RouterErrorResponse` — Header: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Refusal-Subject`, `X-Comfy-Refusal-Category`
 
 ### `PUT /v2/models/{provider}/{model}/requests/{request_id}/cancel`
 
@@ -1761,6 +1761,18 @@ string
 
 Ob das Speichern der Ausgaben im Hintergrund bei einem synchronen Lauf gestartet wurde.
 
+X-Comfy-Router-Charge-State
+
+RouterGenerationChargeState
+
+Ob der Lauf abgerechnet wurde, soweit die Abrechnung beim Schreiben dieser Antwort darauf geantwortet hatte.Typ: `RouterGenerationChargeState`
+
+X-Comfy-Router-Completion-Outcome
+
+RouterGenerationCompletionOutcome
+
+Wie dieser synchrone Lauf geendet hat: `succeeded` oder `failed`.Typ: `RouterGenerationCompletionOutcome`
+
 X-Comfy-Router-Dropped-Params
 
 string
@@ -1783,7 +1795,25 @@ X-Comfy-Router-Request-Id
 
 string
 
-Die ID, unter der die Hintergrundspeicherung der Ausgabe eines synchronen Laufs verfolgt wird.
+Die ID, unter der ein synchroner Lauf aufgezeichnet wird.
+
+X-Comfy-Router-Retry-New-Key-Billable
+
+boolean
+
+Ob das erneute Senden dieser Anfrage mit einem anderen `Idempotency-Key` eine neue Generierung startet, die wie jede andere abgerechnet wird.
+
+X-Comfy-Router-Retry-Same-Key-Billable
+
+boolean
+
+Ob das erneute Senden dieser Anfrage mit demselben `Idempotency-Key` oder, wenn keiner gesendet wurde, erneut ohne einen eine neue Generierung startet, die wie jede andere abgerechnet wird.
+
+X-Comfy-Router-Retry-Submit
+
+RouterGenerationRetrySubmit
+
+Was das erneute Senden dieser Anfrage bewirkt.Typ: `RouterGenerationRetrySubmit`
 
 X-Comfy-Upstream-Detail
 
@@ -2505,7 +2535,7 @@ refusal_category
 
 string
 
-Warum eine Ablehnung wegen der Inhaltsrichtlinie ausgelöst wurde, als geschlossenes Vokabular der Router-Ebene: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Nur vorhanden, wenn `error_type` `content_policy_violation` ist und der Anbieter den Grund mit einem maschinenlesbaren Code benannt hat; andernfalls nicht gesetzt, auch bei einer generischen Ablehnung, die keinen Grund nennt. Niemals Anbietertext. Heute benannt für BytePlus-Ablehnungen (`.PrivacyInformation` ist `real_person`, `.PolicyViolation` ist `copyright`) und Wan-Ablehnungen (`FaceDetectionSuspect` ist `real_person`, `IPInfringementSuspect` ist `copyright`); `sexual`, `violence` und `minor_safety` sind für Anbieter reserviert, deren Codes sie benennen. Nur auf der synchronen Route gesendet und nur, sofern das Deployment es aktiviert; das Abrufen des Ergebnisses einer Anfrage in der Warteschlange liefert es noch nicht. Wenn vorhanden, endet `detail` meist mit einem Satz, der den Grund nennt, aber ein spezifischerer Router-Satz kann ihn ersetzen; lesen Sie den Grund daher aus diesem Feld und nicht aus `detail`. Es spiegelt den Header `X-Comfy-Refusal-Category`.
+Warum eine Ablehnung wegen der Inhaltsrichtlinie ausgelöst wurde, als geschlossenes Vokabular der Router-Ebene: `real_person`, `copyright`, `sexual`, `violence`, `minor_safety`. Nur vorhanden, wenn `error_type` `content_policy_violation` ist und der Anbieter den Grund mit einem maschinenlesbaren Code benannt hat; andernfalls nicht gesetzt, auch bei einer generischen Ablehnung, die keinen Grund nennt. Niemals Anbietertext. Heute benannt für BytePlus-Ablehnungen (`.PrivacyInformation` ist `real_person`, `.PolicyViolation` ist `copyright`) und Wan-Ablehnungen (`FaceDetectionSuspect` ist `real_person`, `IPInfringementSuspect` ist `copyright`); `sexual`, `violence` und `minor_safety` sind für Anbieter reserviert, deren Codes sie benennen. Wird auf der synchronen Route und beim Abrufen des Ergebnisses einer Anfrage in der Warteschlange gesendet, und nur, sofern das Deployment es aktiviert. Wenn vorhanden, endet `detail` meist mit einem Satz, der den Grund nennt, aber ein spezifischerer Router-Satz kann ihn ersetzen; lesen Sie den Grund daher aus diesem Feld und nicht aus `detail`. Es spiegelt den Header `X-Comfy-Refusal-Category`.
 
 budget
 
@@ -3555,7 +3585,7 @@ erforderlich
 
 Eine für Menschen lesbare Erklärung. Parsen Sie sie nicht.
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 27. Dezember 2026
 
 War diese Seite hilfreich?
 

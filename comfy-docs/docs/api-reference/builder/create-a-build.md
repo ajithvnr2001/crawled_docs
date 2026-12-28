@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/create-a-build/
 title: Create a build - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:44.111065+00:00
+fetched_at: 2026-12-28T17:34:41.809283+00:00
 ---
 
 # Create a build - ComfyUI

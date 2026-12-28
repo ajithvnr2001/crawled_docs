@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/errors/
 title: Errores y reintentos de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:06.057876+00:00
+fetched_at: 2026-12-28T17:34:44.439563+00:00
 ---
 
 # Errores y reintentos de Comfy Router - ComfyUI
@@ -196,7 +196,7 @@ Una nueva `Idempotency-Key` inicia una nueva generación, que se factura si se c
 
 Reintenta con una nueva `Idempotency-Key`.
 
-Cuando el proveedor indica qué rechazó, el encabezado `X-Comfy-Refusal-Subject` y el campo `refusal_subject` del cuerpo señalan de qué lado y de qué medio se trata, como `input_text` o `output_video`. Donde está habilitado, cuando el proveedor indica por qué rechazó, el encabezado `X-Comfy-Refusal-Category` y el campo `refusal_category` del cuerpo lo señalan, como uno de `real_person`, `copyright`, `sexual`, `violence` o `minor_safety`, y `detail` suele terminar con una oración que nombra el motivo (lee el motivo en el campo, no en `detail`). Ambos están ausentes en un rechazo que no indica ningún motivo, y en el resultado de una solicitud en cola. Un rechazo por política de contenido proviene de una llamada que llegó al proveedor, así que Router lo registra con tu `Idempotency-Key`. Un reintento con la misma clave devuelve el mismo rechazo. Envía la entrada modificada con una nueva clave. Que se cobre o no un rechazo depende del modelo. Revisa `billing.charges_on_policy_rejection` del modelo antes de llamarlo, como explica [facturación](https://docs.comfy.org/es/development/comfy-router/billing#comprobar-si-se-cobra-un-rechazo-por-pol%C3%ADtica). Los precios por modelo están en [router.comfy.org/pricing](https://router.comfy.org/pricing/).
+Cuando el proveedor indica qué rechazó, el encabezado `X-Comfy-Refusal-Subject` y el campo `refusal_subject` del cuerpo señalan de qué lado y de qué medio se trata, como `input_text` o `output_video`. Donde está habilitado, cuando el proveedor indica por qué rechazó, el encabezado `X-Comfy-Refusal-Category` y el campo `refusal_category` del cuerpo lo señalan, como uno de `real_person`, `copyright`, `sexual`, `violence` o `minor_safety`, y `detail` suele terminar con una oración que nombra el motivo (lee el motivo en el campo, no en `detail`). Ambos están ausentes en un rechazo que no indica ningún motivo. La lectura del resultado de una solicitud en cola también los incluye. Un rechazo por política de contenido proviene de una llamada que llegó al proveedor, así que Router lo registra con tu `Idempotency-Key`. Un reintento con la misma clave devuelve el mismo rechazo. Envía la entrada modificada con una nueva clave. Que se cobre o no un rechazo depende del modelo. Revisa `billing.charges_on_policy_rejection` del modelo antes de llamarlo, como explica [facturación](https://docs.comfy.org/es/development/comfy-router/billing#comprobar-si-se-cobra-un-rechazo-por-pol%C3%ADtica). Los precios por modelo están en [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Corregir errores de validación
 
@@ -314,7 +314,7 @@ Para ir más allá, consulta cómo Router factura las llamadas fallidas, entrega
 
 
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 27 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/builder/list-a-builds-releases/
 title: List a build's releases - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:44.883057+00:00
+fetched_at: 2026-12-28T17:34:40.663365+00:00
 ---
 
 # List a build's releases - ComfyUI

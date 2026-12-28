@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/deprecations/
 title: Abk\u00fcndigung von Partnermodellen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:45.049890+00:00
+fetched_at: 2026-12-28T17:34:46.519706+00:00
 ---
 
 # Abkündigung von Partnermodellen - ComfyUI
@@ -38,8 +38,10 @@ Diese Liste wird aktualisiert, wenn ein Partner ein Datum für die Außerbetrieb
 
 Modell| Letzter Tag| Ersatz| Hinweise  
 ---|---|---|---  
-Fish Audio `s1`| 2026-12-31| `s2.1-pro`| Die Option `s1` bleibt im Node erhalten und läuft zum gleichen Preis auf `s2.1-pro`. Schreiben Sie `(tag)`-Emotionshinweise als `[tag]` um. Siehe [Fish Audio](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/fish-audio) und den [Prompt-Leitfaden](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/prompt-guide)  
-Fish Audio `transcribe-1`| 2026-12-31| `transcribe-1-pro`| Der Node Speech to Text sendet bereits `transcribe-1-pro`, daher ändert sich für Sie nichts  
+Tencent `Hy3D 3.0`, `Hy3D 3.1`| 2027-01-04| Hy3D 3.6| Die älteren Nodes `Hy3D: Text to Model` und `Hy3D: Image(s) to Model` verlieren beide Optionen. Verwenden Sie stattdessen [Hy3D 3.6](https://docs.comfy.org/de/tutorials/partner-nodes/hy3d/hy3d-3-6).  
+Tencent `Hy3D` Texture Edit, Smart Topology, Model to UV| 2027-01-04| Hy3D Texture 3.6, Hy3D Polygen Mesh 3.0, Hy3D UV 3.0| Auch die alten Tencent-Endpunkte für die Nachbearbeitung werden an diesem Tag eingestellt. Nodes für die Ersatzmodelle gibt es in ComfyUI noch nicht. `Hy3D: 3D Part` bleibt verfügbar.  
+Fish Audio `s1`| 2026-12-31| `s3-pro` explizit auswählen| Nach der Einstellung bedient [Fish Audios direkte API](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1) Legacy-`s1`-Anfragen mit `s3-pro`. Wählen Sie in gespeicherten ComfyUI-Workflows das Modell explizit aus und schreiben Sie `(tag)`-Hinweise in `[tag]` um. Siehe den [Fish Audio-Leitfaden](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/fish-audio).  
+Fish Audio `transcribe-1`| 2026-12-31| `transcribe-2-pro`| [Die direkte API von Fish Audio](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1) verarbeitet Anfragen an das bisherige Modell `transcribe-1` nach der Einstellung mit `transcribe-2-pro`. ComfyUI-Workflows, die im Node Speech to Text bereits eines der beiden Pro-Modelle auswählen, müssen wegen dieser Einstellung nicht geändert werden.  
 OpenAI `o3`, `gpt-5`| 2026-12-11| `gpt-5.6-sol`| Siehe [OpenAI-Chatmodelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-mini`| 2026-12-11| `gpt-5.6-terra`| Siehe [OpenAI-Chatmodelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-nano`| 2026-12-11| `gpt-5.6-luna`| Siehe [OpenAI-Chatmodelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
@@ -75,9 +77,10 @@ Vertex AI Imagen 3 (`imagen-3.0-generate-001`, `-002`, `imagen-3.0-fast-generate
   
 ## Stillgelegte Nodes und gespeicherte Modelloptionen
 
-Einige Stilllegungen erfolgen innerhalb eines ComfyUI-Nodes statt in Comfy Router. Es gibt zwei Formen, die sich unterschiedlich verhalten:
+Einige Stilllegungen erfolgen innerhalb eines ComfyUI-Nodes statt in Comfy Router. Es gibt drei Formen, die sich unterschiedlich verhalten:
 
   * **Die Option bleibt im Node und leitet um.** Gespeicherte Workflows laufen weiter, aber die Ausgabe und der Preis können sich ändern. Der Node zeigt weiterhin den alten Wert an, prüfen Sie also, welcher ausgeführt wird.
+  * **Die Option bleibt im Node, ohne bestätigte Umleitung.** Der Node zeigt weiterhin den alten Wert an, Anfragen laufen aber möglicherweise nicht auf dem angegebenen Modell. Wählen Sie in gespeicherten Workflows das Ersatzmodell explizit aus und prüfen Sie die Ausgabe.
   * **Der Node wird entfernt.** Ein gespeicherter Workflow, der ihn verwendet, meldet einen fehlenden Node-Typ, und es wird keine Anfrage gesendet.
 
 
@@ -85,14 +88,14 @@ Einige Stilllegungen erfolgen innerhalb eines ComfyUI-Nodes statt in Comfy Route
 Node oder Option| Was passiert| Stattdessen verwenden  
 ---|---|---  
 Grok `grok-imagine-image-quality`| Option bleibt erhalten und führt `grok-imagine-image-2.0` mit niedriger Qualität aus| [Grok Imagine Image 2.0](https://docs.comfy.org/de/tutorials/partner-nodes/grok/grok-image-2-0)  
-Luma Text to Video, Luma Image to Video (Legacy-Nodes)| Veraltet, Endpunkte am 24. Oktober 2026 entfernt| [Luma Ray 3.2 Text to Video](https://docs.comfy.org/built-in-nodes/LumaRay32TextToVideoNode), [Luma Ray 3.2 Image to Video](https://docs.comfy.org/built-in-nodes/LumaRay32ImageToVideoNode)  
+Luma Text to Video, Luma Image to Video (Legacy-Nodes)| Veraltet, Endpunkte am 24. Oktober 2026 entfernt| [Luma Ray 3.2 Text to Video](https://docs.comfy.org/de/built-in-nodes/LumaRay32TextToVideoNode), [Luma Ray 3.2 Image to Video](https://docs.comfy.org/de/built-in-nodes/LumaRay32ImageToVideoNode)  
 Veo 2.0 Node| Aus ComfyUI entfernt, Workflow archiviert| [Veo 3.1](https://docs.comfy.org/de/tutorials/partner-nodes/veo/veo-3-1)  
 OpenAI DALL·E 2, DALL·E 3| Nodes entfernt. Seiten als Referenz beibehalten| [GPT Image 2.5](https://docs.comfy.org/de/tutorials/partner-nodes/openai/gpt-image-2-5)  
 Reve Image| Partner-Nodes stillgelegt, Workflows archiviert| [Reve Node-Referenz](https://docs.comfy.org/de/tutorials/partner-nodes/reve/reve-image)  
 ByteDance Image (Seedream 3.0)| Node entfernt. Preisangaben als Referenz beibehalten| [Seedream 5.5](https://docs.comfy.org/de/tutorials/partner-nodes/bytedance/seedream-5-5)  
 Kling V1.5, V1.6, V2.1, V2.1 Master| Optionen am 15. September 2026 aus den Kling-Nodes entfernt| [Kling 3.0](https://docs.comfy.org/de/tutorials/partner-nodes/kling/kling-3-0)  
-Fish Audio `s1`| Nicht entfernt. Führt `s2.1-pro` nach dem 2026-12-31 zum gleichen Preis aus| [Fish Audio](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/fish-audio)  
-Moonvalley Text zu Video, Bild zu Video, Video zu Video (Partner-Nodes)| Nodes im Mai 2026 aus ComfyUI entfernt. Seiten als Referenz beibehalten| Kein Ersatz  
+Fish Audio `s1`| Weiterhin im Node als Legacy-Option aufgeführt. Wählen Sie für gespeicherte Workflows `s3-pro` explizit aus und prüfen Sie die Ausgabe, bevor Sie sich darauf verlassen.| [Fish Audio](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/fish-audio)  
+Moonvalley Text to Video, Image to Video, Video to Video (Partner-Nodes)| Nodes im Mai 2026 aus ComfyUI entfernt. Seiten als Referenz beibehalten| Kein Ersatz  
   
 ## Aktuelle Liste prüfen
 
@@ -104,6 +107,8 @@ Die eigene Modellliste des Routers ist maßgeblich dafür, was heute läuft. Sen
     
 
 In ComfyUI listet das `model`-Widget eines Partner-Nodes auf, was dieser Node derzeit anbietet, und ein veralteter Node zeigt `(DEPRECATED)` in seinem Namen an.
+
+Zuletzt geändert am 27. Dezember 2026
 
 War diese Seite hilfreich?
 

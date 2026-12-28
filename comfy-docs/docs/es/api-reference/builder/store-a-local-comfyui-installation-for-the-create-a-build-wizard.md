@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/builder/store-a-local-comfyui-installation-for-the-create-a-build-wizard/
 title: Store a local ComfyUI installation for the Create a Build wizard - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:51.745471+00:00
+fetched_at: 2026-12-28T17:34:39.146680+00:00
 ---
 
 # Store a local ComfyUI installation for the Create a Build wizard - ComfyUI

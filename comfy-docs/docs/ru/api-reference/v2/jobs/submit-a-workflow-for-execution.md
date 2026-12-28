@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/v2/jobs/submit-a-workflow-for-execution/
 title: Submit a workflow for execution - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:33.207390+00:00
+fetched_at: 2026-12-28T17:34:51.904536+00:00
 ---
 
 # Submit a workflow for execution - ComfyUI
