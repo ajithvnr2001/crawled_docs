@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token/
 title: Mint One-Time Ephemeral Token - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:12.480613+00:00
+fetched_at: 2026-12-28T18:00:10.224263+00:00
 ---
 
 # Mint One-Time Ephemeral Token - Fish Audio

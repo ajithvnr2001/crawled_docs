@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.875786+00:00
+fetched_at: 2026-12-28T17:59:52.220342+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -86,7 +86,7 @@ One invalid field of a request, from `APIError.errors`. **Attributes** :
     class APIError(FishAudioError)
     
 
-Raised when the API returns an error response. **Attributes** :
+Raised when the API returns an error response. `str(error)` is the status and `message`. For an invalid API key, a scope named in `x-fish-required-scope`, and a WebSocket handshake refused for credit, a spend limit or an ephemeral token, it also says what to do. **Attributes** :
 
   * `status` \- HTTP status code
   * `message` \- Error message from the response, or the HTTP reason phrase for a refused WebSocket handshake

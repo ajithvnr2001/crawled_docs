@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-key/
 title: Get Your API Key - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:45.728829+00:00
+fetched_at: 2026-12-28T17:59:55.377542+00:00
 ---
 
 # Get Your API Key - Fish Audio
@@ -101,9 +101,17 @@ Classic keys cannot mint one-time `ek-fish-` tokens or read audit logs. Switch t
 ## 2\. Store it as an environment variable
 
 The SDKs and the examples throughout these docs read your key from `FISH_API_KEY`:
+
+macOS or Linux
+
+Windows PowerShell
     
     
     export FISH_API_KEY="sk-fish-your_api_key_here"
+    
+    
+    
+    $env:FISH_API_KEY = "sk-fish-your_api_key_here"
     
 
 This keeps the key out of your code and lets you use different keys (and spend limits) for development and production.
@@ -133,7 +141,14 @@ This saves `welcome.mp3` with `s3-pro`, our recommended model. Requests are bill
       --output welcome.mp3
     
 
-You just generated your first audio. Where to next:
+If curl stops with `returned error:` and one of these numbers:
+
+Number| Likely cause| Fix  
+---|---|---  
+`401`| Invalid or missing API key| Check `FISH_API_KEY` and your key on [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-key).  
+`402`| No API credit for the model you called, or the API key reached its USD spend limit| On a $0 balance, use the model `s3-pro-free`. For paid models, add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=api-key). For a spend limit, raise or reset it on [API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-key).  
+  
+See [Errors](https://docs.fish.audio/api-reference/errors) for the full table and retry handling. You just generated your first audio. Where to next:
 
 ## One-Time Ephemeral Tokens
 

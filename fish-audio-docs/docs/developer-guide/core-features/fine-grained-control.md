@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/
 title: Fine-grained Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.414314+00:00
+fetched_at: 2026-12-28T17:59:56.180856+00:00
 ---
 
 # Fine-grained Control - Fish Audio
@@ -98,7 +98,13 @@ You can use common pause words like “um”, “uh”, “嗯”, “啊” to 
 
 ### Special Effects
 
-The following special effects can be added using parentheses:
+S3 Pro, Drama 3 and the S2 models take pauses and sounds in square brackets, such as `[break]` and `[long-break]`: see the [cue list](https://docs.fish.audio/developer-guide/core-features/emotions#cue-list).
+    
+    
+    I am, um, an [break] engineer.
+    
+
+The earlier syntax uses parentheses:
 
 Effect| Description| First Available| Stage  
 ---|---|---|---  
@@ -112,13 +118,7 @@ Effect| Description| First Available| Stage
   
 The effects `(laugh)`, `(cough)`, `(lip-smacking)`, and `(sigh)` are developing. You may need to repeat them multiple times for better results.
 
-Example:
-    
-    
-    I am, um, an (break) engineer.
-    
-
-You can combine paralanguage and phoneme control in the same text:
+You can combine paralanguage and phoneme control in the same text. In the earlier syntax:
     
     
     I am, um, an (break) <|phoneme_start|>EH1 N JH AH0 N IH1 R<|phoneme_end|>.

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
 title: Migrate from ElevenLabs to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.698377+00:00
+fetched_at: 2026-12-28T18:00:00.018686+00:00
 ---
 
 # Migrate from ElevenLabs to Fish Audio - Fish Audio
@@ -53,7 +53,7 @@ Pick a path. You can take the first today and the second later:
 
 ## Keep the ElevenLabs SDK, change the base URL
 
-Configure the client once:
+In Python, first update the SDK: `pip install -U "elevenlabs>=2.67.0"`. Some earlier releases don’t use `base_url` in `convert_realtime`, so your Fish Audio key would go to another host. Configure the client once:
 
 Python
 
@@ -82,9 +82,9 @@ Node
     });
     
 
-ElevenLabs voice names and voice IDs, such as `Rachel`, do not exist on Fish Audio and return 400 “Reference not found”; pass `voice_id="default"` or a Fish voice ID ([Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices)). The two changes that matter when migrating:
+ElevenLabs voice names and voice IDs, such as `Rachel`, do not exist on Fish Audio and return 400 “Reference not found”; pass a Fish voice ID ([Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices)). The two changes that matter when migrating:
 
-  1. **Voices are your Fish voices.** ElevenLabs preset names (`Rachel`, …) don’t exist here. Pass the ID of a voice from your [Fish voice library](https://docs.fish.audio/developer-guide/getting-started/migration#voices), or `default` (also `-`) for the model’s default voice. `client.voices.get_all()` lists your voices (Voice library).
+  1. **Voices are your Fish voices.** ElevenLabs preset names (`Rachel`, …) don’t exist here. Pass the ID of a voice from your [Fish voice library](https://docs.fish.audio/developer-guide/getting-started/migration#voices) for the same voice on every call. `default` (also `-`) leaves the voice to the model. `client.voices.get_all()` lists your voices (Voice library).
   2. **Keep your`model_id`, or pick a Fish model.** Existing values like `eleven_multilingual_v2` are accepted as-is and served by Fish `s2.1-pro`, so your code runs unchanged. To choose a different model, pass its Fish name, e.g. `fish-audio/s3-pro`; see [Models](https://docs.fish.audio/developer-guide/getting-started/migration#models).
 
 
@@ -110,7 +110,7 @@ curl
     
     
     audio = b"".join(client.text_to_speech.convert(
-        voice_id="default",
+        voice_id="9a9cf47702da476aa4629e2506d4a857",  # Hannah, a public English voice
         text="Hello from Fish Audio!",
         model_id="eleven_multilingual_v2",
         output_format="mp3_44100_128",
@@ -118,7 +118,7 @@ curl
     
     
     
-    const stream = await client.textToSpeech.convert("default", {
+    const stream = await client.textToSpeech.convert("9a9cf47702da476aa4629e2506d4a857", { // Hannah, a public English voice
       text: "Hello from Fish Audio!",
       modelId: "eleven_multilingual_v2",
       outputFormat: "mp3_44100_128",
@@ -129,7 +129,7 @@ curl
     
     
     
-    curl "https://api.fish.audio/compat/elevenlabs/v1/text-to-speech/default?output_format=mp3_44100_128" \
+    curl "https://api.fish.audio/compat/elevenlabs/v1/text-to-speech/9a9cf47702da476aa4629e2506d4a857?output_format=mp3_44100_128" \
       -H "xi-api-key: $FISH_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"text": "Hello from Fish Audio!",
@@ -177,7 +177,7 @@ An `output_format` that is invalid on its face (`ulaw_*`, or a name that can’t
         yield "sentence by sentence."
     
     audio = b"".join(client.text_to_speech.convert_realtime(
-        voice_id="default",
+        voice_id="9a9cf47702da476aa4629e2506d4a857",  # Hannah, a public English voice
         text=sentences(),
         model_id="eleven_multilingual_v2",
         voice_settings=VoiceSettings(stability=0.5, speed=1.0),
@@ -186,7 +186,7 @@ An `output_format` that is invalid on its face (`ulaw_*`, or a name that can’t
 
 `text` is typed `Iterator[str]`. A plain string does run (the SDK re-chunks it character by character), but a generator is what the signature asks for: you yield text as it becomes available, rather than having it all up front.
 
-With `elevenlabs` older than 2.67.0, pass both `model_id` and `voice_settings` explicitly with `convert_realtime`. In those releases both default to the SDK’s `OMIT` sentinel (`Ellipsis`), and each fails its own way: `model_id` goes into the handshake URL as the literal string `model_id=Ellipsis` and comes back a 400, while `voice_settings` opens the socket fine and then raises `AttributeError` as the first frame is serialized. Both are quirks of the SDK itself, fixed in 2.67.0.The same SDK force-upgrades `http://` base URLs to `wss://`, so it cannot be pointed at a plaintext endpoint, including a local test proxy.
+Use `convert_realtime` with `elevenlabs` 2.67.0 or later. The SDK force-upgrades `http://` base URLs to `wss://`, so it cannot be pointed at a plaintext endpoint, including a local test proxy.
 
 ### Speech to text
 
@@ -296,7 +296,7 @@ Errors on this protocol use the ElevenLabs envelope: `{"detail": {"status": "...
 
 Telling the two failure kinds apart: examples worth logging differently
 
-`voice_not_found` and `provider_error` are the easy pair to confuse. Looking up a voice that isn’t yours (`GET /v1/voices/{id}`) gives you `voice_not_found` with a 404. Naming that same voice in a _synthesis_ request instead fails as a 400 `provider_error` carrying “Reference not found”.So `{"status": "invalid_request", "message": "unsupported output_format \"ulaw_8000\""}` reports a parameter that is never accepted, while `{"status": "provider_error", "message": "Invalid sample rate 22050 for format audio/mpeg…"}` comes from synthesis itself.
+`voice_not_found` and `provider_error` are the easy pair to confuse. Looking up a voice that isn’t yours (`GET /v1/voices/{id}`) gives you `voice_not_found` with a 404, even for a public voice that you can use in a _synthesis_ request. With a voice ID that doesn’t exist, synthesis fails as a 400 `provider_error` carrying “Reference not found”.So `{"status": "invalid_request", "message": "unsupported output_format \"ulaw_8000\""}` reports a parameter that is never accepted, while `{"status": "provider_error", "message": "Invalid sample rate 22050 for format audio/mpeg…"}` comes from synthesis itself.
 
 ## Move to the Fish Audio SDK
 
@@ -311,7 +311,11 @@ Node
     
     client = FishAudio()  # reads FISH_API_KEY
     
-    audio = client.tts.convert(text="Hello from Fish Audio!", model="s3-pro")
+    audio = client.tts.convert(
+        text="Hello from Fish Audio!",
+        reference_id="9a9cf47702da476aa4629e2506d4a857",  # Hannah, a public English voice
+        model="s3-pro",
+    )
     open("hello.mp3", "wb").write(audio)
     
     
@@ -322,7 +326,10 @@ Node
     const client = new FishAudioClient(); // reads FISH_API_KEY
     
     const stream = await client.textToSpeech.convert(
-      { text: "Hello from Fish Audio!" },
+      {
+        text: "Hello from Fish Audio!",
+        reference_id: "9a9cf47702da476aa4629e2506d4a857", // Hannah, a public English voice
+      },
       "s3-pro",
     );
     const chunks = [];
@@ -330,7 +337,7 @@ Node
     fs.writeFileSync("hello.mp3", Buffer.concat(chunks));
     
 
-`voice_id` becomes `reference_id`, a voice ID from your Fish voice library; leave it out for the model’s default voice. The model is a Fish model name without the `fish-audio/` prefix: the samples use `s3-pro`, the recommended model, where `eleven_multilingual_v2` on the compatible endpoint is served by `s2.1-pro`. For the rest, see the [SDK quickstart](https://docs.fish.audio/developer-guide/sdk-guide/quickstart), [Text to Speech](https://docs.fish.audio/features/text-to-speech) and its [realtime streaming](https://docs.fish.audio/features/text-to-speech/realtime), [Speech to Text](https://docs.fish.audio/features/speech-to-text), and [Voice Cloning](https://docs.fish.audio/features/voice-cloning).
+`voice_id` becomes `reference_id`, a voice ID from your Fish voice library. The model is a Fish model name without the `fish-audio/` prefix: the samples use `s3-pro`, the recommended model, where `eleven_multilingual_v2` on the compatible endpoint is served by `s2.1-pro`. For the rest, see the [SDK quickstart](https://docs.fish.audio/developer-guide/sdk-guide/quickstart), [Text to Speech](https://docs.fish.audio/features/text-to-speech) and its [realtime streaming](https://docs.fish.audio/features/text-to-speech/realtime), [Speech to Text](https://docs.fish.audio/features/speech-to-text), and [Voice Cloning](https://docs.fish.audio/features/voice-cloning).
 
 ### Voice agents
 

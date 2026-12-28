@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill/
 title: Audio Infill API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:48.984809+00:00
+fetched_at: 2026-12-28T18:00:09.310935+00:00
 ---
 
 # Audio Infill API - Fish Audio

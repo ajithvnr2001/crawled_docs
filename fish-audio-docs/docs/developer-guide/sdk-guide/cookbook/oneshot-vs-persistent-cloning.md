@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/oneshot-vs-persistent-cloning/
 title: One-shot vs persistent cloning: pick the right approach - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:48.188892+00:00
+fetched_at: 2026-12-28T18:00:00.624754+00:00
 ---
 
 # One-shot vs persistent cloning: pick the right approach - Fish Audio
@@ -59,8 +59,8 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 There are two ways to clone a voice. Pick by how often you’ll reuse it:
 
-  * **One-shot (instant)** : pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw bytes + exact transcript) on each `convert` call. Nothing is stored server-side; the clone lives only for that request.
-  * **Persistent** : call `voices.create` once to train a model, then reuse its id as `reference_id` on every request. No reference upload per call, and the same voice is shared across processes.
+  * **One-shot (instant)** : pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw bytes and the text of the clip) on each `convert` call. Nothing is stored server-side; the clone lives only for that request.
+  * **Persistent** : call `voices.create` once to train a model (no transcript needed), then reuse its id as `reference_id` on every request. No reference upload per call, and the same voice is shared across processes.
 
 Start with one-shot. Below, a single reference clip is cloned inline: Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
@@ -146,7 +146,7 @@ One-shot re-sends the reference bytes on every request, so it’s ideal for one-
 
 ## Train a persistent voice once, reuse forever
 
-Call [`voices.create`](https://docs.fish.audio/api-reference/sdk/python/resources#create) to train a model, then pass `voice.id` as `reference_id`. The same id works from any process and across SDK and REST.
+Call [`voices.create`](https://docs.fish.audio/api-reference/sdk/python/resources#fishaudio.resources.voices.VoicesClient.create) to train a model, then pass `voice.id` as `reference_id`. The same id works from any process and across SDK and REST. A new voice is usually `trained` right away. If its `state` is still `created` or `training`, [wait until it is ready](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/clone-and-wait-until-ready) before you use the id.
     
     
     with open("reference.wav", "rb") as f:
@@ -175,7 +175,7 @@ Per request| Re-uploads reference bytes| Sends only `reference_id`
 Stored server-side| No| Yes (manage with `voices.update` / `voices.delete`)  
 Best for| One-off or experimental clones| Voices reused many times or across services  
   
-For either path, give the reference 10–30 s of clean speech and make the transcript match the audio exactly (including punctuation) for the best prosody.
+For either path, give the reference 10–30 s of clean speech. A persistent voice needs no transcript. For a one-shot clone, make `text` match the clip (including punctuation) for the best prosody.
 
 ## Related
 

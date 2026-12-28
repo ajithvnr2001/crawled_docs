@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:50.710449+00:00
+fetched_at: 2026-12-28T17:59:52.470996+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -27,6 +27,7 @@ Back to top
   * Calls and recordings
     * Delete session data
   * Outbound campaigns
+    * Read results and estimate re-evaluation
     * Prepare a draft
     * Manage the do-not-call list
 
@@ -104,7 +105,7 @@ Tool, test, knowledge source, voice, dictionary or audio asset| ID of an accessi
 Webhooks, custom LLM, transfer destinations or variable defaults| Replacement configuration in the create request format. Supply fresh credentials, including any `required_secrets`.  
 Phone number or integration| Use the string `"manual"` to acknowledge the separate setup. Assign numbers and authorize integrations in the destination before publishing.  
   
-For example, a transfer with one tool and one test could use this map.
+For a multilingual agent, map each library voice in `map_template` to a voice the destination team can access. For example, `/voice/additional_voices/0/voice_id` identifies the first additional language. Keep the languages in their original order. Built-in Live 3 voice names carry over without a mapping. For example, a transfer with one tool and one test could use this map.
     
     
     {
@@ -280,6 +281,18 @@ List campaigns, then replace `CAMPAIGN_ID` with a value from `campaigns[].id`. C
     
 
 Use `fa agent campaign export CAMPAIGN_ID -o contacts.csv` to save a new file. Keep the CSV private. It can contain phone numbers, custom variables and call analysis.
+
+### Read results and estimate re-evaluation
+    
+    
+    fa agent campaign report CAMPAIGN_ID
+    fa agent campaign report CAMPAIGN_ID --json
+    fa agent campaign contacts CAMPAIGN_ID --outcome OUTCOME_ID --json
+    fa agent campaign contacts CAMPAIGN_ID --funnel-step STEP_ID --json
+    fa agent campaign export CAMPAIGN_ID --funnel-step STEP_ID -o reached.csv
+    
+
+Use IDs from the report. `--outcome` matches one outcome, including `other` or `do_not_call`. `--funnel-step` includes that step and later steps in the same funnel. For example, if one person is at Lead and another has advanced to Sale, the exact Lead outcome matches one person and the Lead step matches both. Combining filters narrows the results. `called` and `answered` count contacts. Use `--json` for call attempts, hours and unanswered groups. If outcome definitions changed, `outcomes.outdated` shows the number of eligible past calls (`calls`), price per call (`rate_usd`) and total estimate (`amount_usd`) for the entire campaign. Contact filters never reduce this estimate. Reading it incurs no charge and starts no re-evaluation. If `outcomes_judging` in `campaign get` is true, check the report again after processing finishes.
 
 ### Prepare a draft
 

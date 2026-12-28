@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:46.551919+00:00
+fetched_at: 2026-12-28T17:59:59.528868+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -45,7 +45,7 @@ Fish Realtime (v1)
 
 Copy pageCopy page
 
-Realtime1-Mini: a full-duplex speech-to-speech voice agent over one WebSocket, using the OpenAI Realtime API (GA) event protocol.
+Realtime1-Mini: a full-duplex speech-to-speech voice agent over one WebSocket, using the OpenAI Realtime API (GA) event protocol. One account and one API key cover listening, thinking (the LLM), and speaking.
 
 Copy pageCopy page
 

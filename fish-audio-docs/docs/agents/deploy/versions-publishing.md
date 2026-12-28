@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/versions-publishing/
 title: Voice Agent Versions & Publishing - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:05.028152+00:00
+fetched_at: 2026-12-28T18:00:12.475717+00:00
 ---
 
 # Voice Agent Versions & Publishing - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/create-version/
 title: Publish Version - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:47.123217+00:00
+fetched_at: 2026-12-28T18:00:08.440093+00:00
 ---
 
 # Publish Version - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/outbound-calls/
 title: Outbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:50.179384+00:00
+fetched_at: 2026-12-28T18:00:11.525129+00:00
 ---
 
 # Outbound Calls with Voice Agents - Fish Audio

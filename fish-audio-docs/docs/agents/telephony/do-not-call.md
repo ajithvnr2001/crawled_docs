@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/do-not-call/
 title: Do-Not-Call List for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:15.488472+00:00
+fetched_at: 2026-12-28T18:00:11.137093+00:00
 ---
 
 # Do-Not-Call List for Voice Agents - Fish Audio

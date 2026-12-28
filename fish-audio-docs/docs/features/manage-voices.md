@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:44.259620+00:00
+fetched_at: 2026-12-28T17:59:55.578450+00:00
 ---
 
 # Manage Voices - Fish Audio
@@ -128,9 +128,6 @@ API (curl)
         visibility="unlist",
     )
     
-    # Delete
-    client.voices.delete("YOUR_VOICE_ID")
-    
     
     
     # Inspect one model
@@ -143,7 +140,18 @@ API (curl)
       --header "Content-Type: application/json" \
       --data '{ "title": "Updated title", "visibility": "unlist" }'
     
-    # Delete
+
+Deleting a voice is permanent: you cannot restore it. A deleted voice no longer counts toward the voices in your account.
+
+Python
+
+API (curl)
+    
+    
+    client.voices.delete("YOUR_VOICE_ID")
+    
+    
+    
     curl --request DELETE https://api.fish.audio/model/YOUR_VOICE_ID \
       --header "Authorization: Bearer $FISH_API_KEY"
     

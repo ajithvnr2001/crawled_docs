@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/clone-and-wait-until-ready/
 title: Clone a voice and wait until it is ready - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:48.882728+00:00
+fetched_at: 2026-12-28T18:00:00.536375+00:00
 ---
 
 # Clone a voice and wait until it is ready - Fish Audio
@@ -29,7 +29,7 @@ Create a persistent voice from a reference clip, poll until training finishes, t
 
 Copy pageCopy page
 
-A persistent voice is trained asynchronously: `voices.create()` returns immediately with a voice whose `state` is `created` or `training`. Before you can synthesize with it, you need to wait until its `state` becomes `trained`. This recipe creates a voice from `reference.wav`, polls [`voices.get()`](https://docs.fish.audio/api-reference/sdk/python/resources#get) until training finishes (with a timeout), then synthesizes with `reference_id`.
+A persistent voice is trained asynchronously: `voices.create()` returns immediately with a voice whose `state` can still be `created` or `training`. Before you synthesize with it, wait until its `state` is `trained`. This recipe creates a voice from `reference.wav`, polls [`voices.get()`](https://docs.fish.audio/api-reference/sdk/python/resources#fishaudio.resources.voices.VoicesClient.get) until training finishes (with a timeout), then synthesizes with `reference_id`.
 
 ## Prerequisites
 

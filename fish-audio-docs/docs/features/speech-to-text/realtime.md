@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.277762+00:00
+fetched_at: 2026-12-28T18:00:01.127866+00:00
 ---
 
 # Streaming Speech to Text - Fish Audio
@@ -107,7 +107,13 @@ Both models also support structured [`results.speaker_turns`](https://docs.fish.
 
 ## Quick start
 
-With the Python, TypeScript or Go SDK, name the model, pass your audio chunks (an iterator, or a channel in Go) and read the events it returns. Install it with `pip install --upgrade fish-audio-sdk`, `npm install fish-audio` or, in a Go module (`go mod init first-request` makes one), `go get github.com/fishaudio/fish-audio-go`. Set `FISH_API_KEY` in your environment to a key with `stt:write`. [Add this scope to a fish.ai key on fish.audio](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes#which-console-to-create-a-key-in).
+With the Python, TypeScript or Go SDK, name the model, pass your audio chunks (an iterator, or a channel in Go) and read the events it returns. Install it with `pip install --upgrade fish-audio-sdk` in a [virtual environment](https://docs.fish.audio/developer-guide/sdk-guide/quickstart#1-install), `npm install fish-audio` or, in a Go module (`go mod init first-request` makes one), `go get github.com/fishaudio/fish-audio-go`. Set `FISH_API_KEY` in your environment to a key with `stt:write`. Made the key on fish.ai? [Add the scope on fish.audio](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes#which-console-to-create-a-key-in). The examples read a file in place of a microphone. Download a 10-second sample clip and convert it with [FFmpeg](https://ffmpeg.org/download.html), or use your own file. Python reads `speech.wav`; TypeScript and Go read `speech.pcm`:
+    
+    
+    curl -fO https://docs.fish.audio/samples/sample-speech.mp3
+    ffmpeg -i sample-speech.mp3 -ac 1 -ar 16000 speech.wav
+    ffmpeg -i sample-speech.mp3 -ac 1 -ar 16000 -f s16le speech.pcm
+    
 
 Python
 
@@ -241,7 +247,7 @@ Go
     }
     
 
-The examples read a file in place of a microphone; to transcribe a recording you already have, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) instead. The Python example reads a WAV file and the TypeScript example reads raw PCM; to make `speech.wav`, run `ffmpeg -i input.mp3 -ac 1 -ar 16000 speech.wav`, and to make `speech.pcm`, run `ffmpeg -i input.mp3 -ac 1 -ar 16000 -f s16le speech.pcm`. Transcripts start with a speaker tag such as `<|speaker:0|>` by default; `diarize=False` (`diarize: false` in TypeScript) gives plain text. With `AsyncFishAudio`, pass an async iterator and read the events with `async for`. The Go example reads the same `speech.pcm`, and `Diarize: fishaudio.Bool(false)` turns its speaker tags off.
+To transcribe a recording you already have, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) instead. Transcripts start with a speaker tag such as `<|speaker:0|>` by default; `diarize=False` (`diarize: false` in TypeScript) gives plain text. With `AsyncFishAudio`, pass an async iterator and read the events with `async for`. In Go, `Diarize: fishaudio.Bool(false)` turns the speaker tags off.
 
 `client.asr.stream_websocket()` requires `fish-audio-sdk` 1.5.0 or later. [`client.speechToText.convertRealtime()`](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#speech-to-text) requires `fish-audio` 0.2.0 or later and runs in Node.js only. `client.ASR.StreamWebSocket()` requires `fish-audio-go` v1.3.0 or later. Without a `model`, `fish-audio-sdk` 1.12.0, `fish-audio` 0.9.0 and `fish-audio-go` v1.6.0 or later use `transcribe-stream-2`, and earlier versions `transcribe-stream-1`, so name the model as the examples do. For the control methods and errors, see [Choose what you receive](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#choose-what-you-receive) in the recipe (Python and TypeScript) and the [Go SDK guide](https://github.com/fishaudio/fish-audio-go/blob/main/docs/guide.md#realtime-speech-to-text).
 

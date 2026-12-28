@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/inbound-calls/
 title: Inbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:49.968210+00:00
+fetched_at: 2026-12-28T18:00:10.978499+00:00
 ---
 
 # Inbound Calls with Voice Agents - Fish Audio

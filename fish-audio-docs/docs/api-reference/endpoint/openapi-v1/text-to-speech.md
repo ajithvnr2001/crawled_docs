@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech/
 title: Text to Speech API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:48.028208+00:00
+fetched_at: 2026-12-28T18:00:08.294604+00:00
 ---
 
 # Text to Speech API - Fish Audio
@@ -506,10 +506,11 @@ Alternatively, for zero-shot multi-speaker:
 ## Example (Multi-Speaker with Model IDs)
     
     
-    {  
-      "text": "<|speaker:0|>Good morning!<|speaker:1|>Good morning! How are you?<|speaker:0|>I'm great, thanks!",  
-      "reference_id": ["model-id-alice", "model-id-bob"]  
+    {
+      "text": "<|speaker:0|>Good morning!<|speaker:1|>Good morning! How are you?<|speaker:0|>I'm great, thanks!",
+      "reference_id": ["model-id-alice", "model-id-bob"]
     }
+    
 
 text
 

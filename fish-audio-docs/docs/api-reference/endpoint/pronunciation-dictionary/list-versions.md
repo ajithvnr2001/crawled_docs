@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/list-versions/
 title: List Versions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:45.451077+00:00
+fetched_at: 2026-12-28T18:00:06.356872+00:00
 ---
 
 # List Versions - Fish Audio

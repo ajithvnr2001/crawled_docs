@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/campaigns/
 title: Outbound Campaigns with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:29.905201+00:00
+fetched_at: 2026-12-28T18:00:11.441367+00:00
 ---
 
 # Outbound Campaigns with Voice Agents - Fish Audio

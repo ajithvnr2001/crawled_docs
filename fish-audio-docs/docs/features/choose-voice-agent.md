@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/choose-voice-agent/
 title: Choose how to build a voice agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.518395+00:00
+fetched_at: 2026-12-28T17:59:58.616548+00:00
 ---
 
 # Choose how to build a voice agent - Fish Audio
@@ -28,7 +28,7 @@ Build a Voice Agent
 
 Copy pageCopy page
 
-Four ways to build an AI agent that talks with callers: from Fish Audio running all of it to you assembling each part yourself.
+Four ways to build an AI agent that talks with callers: from Fish Audio running all of it to you assembling each part yourself. With Agent Platform or Fish Realtime, one account and one API key cover listening, thinking (the LLM), and speaking.
 
 Copy pageCopy page
 

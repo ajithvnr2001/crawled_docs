@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/public-agents/
 title: Public Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T17:13:57.199724+00:00
+fetched_at: 2026-12-28T18:00:12.903807+00:00
 ---
 
 # Public Agents - Fish Audio

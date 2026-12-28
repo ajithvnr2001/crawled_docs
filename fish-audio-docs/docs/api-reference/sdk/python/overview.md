@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/overview/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:52.781037+00:00
+fetched_at: 2026-12-28T17:59:55.305509+00:00
 ---
 
 # Overview - Fish Audio
@@ -34,6 +34,8 @@ Back to top
     * Good to know
   * Resource Clients
   * Request options
+    * WebSocket keepalive
+    * Proxy
   * Webhooks
   * Tracing
   * Error Handling
@@ -54,7 +56,7 @@ Copy pageCopy page
 
 # Fish Audio Python SDK guide
 
-Every feature of the SDK with working examples. The [README](https://github.com/fishaudio/fish-audio-python#readme) is the short version, and the generated [API reference](https://docs.fish.audio/api-reference/sdk/python/client) lists every class and method. Package: [PyPI](https://pypi.org/project/fish-audio-sdk/) · [GitHub](https://github.com/fishaudio/fish-audio-python). **Contents:** Installation · Authentication · Quick start · Text-to-speech · Speech-to-text · Real-time streaming · Voice cloning · Agents · Resource clients · Webhooks · Tracing · Error handling · Upgrading from 2025.x
+Every feature of the SDK with working examples. The [README](https://github.com/fishaudio/fish-audio-python#readme) is the short version, and the generated [API reference](https://docs.fish.audio/api-reference/sdk/python/client) lists every class and method. Package: [PyPI](https://pypi.org/project/fish-audio-sdk/) · [GitHub](https://github.com/fishaudio/fish-audio-python). **Contents:** Installation · Authentication · Quick start · Text-to-speech · Speech-to-text · Real-time streaming · Voice cloning · Agents · Resource clients · Request options · Webhooks · Tracing · Error handling · Upgrading from 2025.x
 
 ## Installation
     
@@ -286,7 +288,7 @@ With `AsyncFishAudio`, await the call: it returns once the response starts, and 
             update_captions(stream.segments)  # timings so far, in seconds from the start
     
 
-Text without words (only punctuation, or a sound tag such as `[sigh]`) still produces audio, but the API has no timings for it: `segments` is then empty and `result.duration` is `None`. A stream that fails after its headers raises `TTSStreamError`, a `FishAudioError`. Check its `kind`: `"server_error"` (the API reported an error in the stream), `"malformed_event"` (an event the SDK cannot read), `"incomplete"` (the body ended in the middle of an event, so the audio is incomplete) or `"closed"` (`collect()` on a stream closed before it was read; `collect()` after iteration started raises `RuntimeError`, as before). The API sends no final event, so a body cut between two complete events cannot be detected. When you iterate, the audio that arrived before the error is yours: keep what the stream yielded and catch the error after the loop. `convert_with_timestamps()` and `collect()` drop it. A 2xx that is not `text/event-stream`, such as a proxy’s sign-in page, raises `APIError` from the call, with the status and content type; the SDK does not read its body. `s1` and `transcribe-1` are deprecated and will be retired on December 31, 2026. After that date, requests that specify them are served by `s3-pro` and `transcribe-2-pro`. Using a deprecated model emits a `FutureWarning`; with Python’s default warning filters it is shown once per calling line. A coroutine scheduled with `asyncio.create_task` or `gather` runs from asyncio’s code, so its warning points there and is shown once in all. A file transcription (`asr.transcribe()`) that names no model runs on the API’s default model (`transcribe-1` until it is retired, `transcribe-2-pro` after) and emits a `FutureWarning`, shown as the deprecation warnings above are; pass a model (the `model` argument or a `model` header) to silence it. Write the model ID exactly, for example `transcribe-2-pro`: the API runs a name it does not know on its default model, and the SDK does not check names. A model that only an httpx request hook or auth flow adds is not seen, so such a request still gets the warning; if you also turn warnings into errors, pass `model` in the call. See [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations). [Learn more](https://docs.fish.audio/features/text-to-speech)
+The API can return audio without timings, for example when the text is only a sound tag such as `[sigh]`: `segments` is then empty and `result.duration` is `None`. A stream that fails after its headers raises `TTSStreamError`, a `FishAudioError`. Check its `kind`: `"server_error"` (the API reported an error in the stream), `"malformed_event"` (an event the SDK cannot read), `"incomplete"` (the body ended in the middle of an event, so the audio is incomplete) or `"closed"` (`collect()` on a stream closed before it was read; `collect()` after iteration started raises `RuntimeError`, as before). The API sends no final event, so a body cut between two complete events cannot be detected. When you iterate, the audio that arrived before the error is yours: keep what the stream yielded and catch the error after the loop. `convert_with_timestamps()` and `collect()` drop it. A 2xx that is not `text/event-stream`, such as a proxy’s sign-in page, raises `APIError` from the call, with the status and content type; the SDK does not read its body. `s1` and `transcribe-1` are deprecated and will be retired on December 31, 2026. After that date, requests that specify them are served by `s3-pro` and `transcribe-2-pro`. Using a deprecated model emits a `FutureWarning`; with Python’s default warning filters it is shown once per calling line. A coroutine scheduled with `asyncio.create_task` or `gather` runs from asyncio’s code, so its warning points there and is shown once in all. A file transcription (`asr.transcribe()`) that names no model runs on the API’s default model (`transcribe-1` until it is retired, `transcribe-2-pro` after) and emits a `FutureWarning`, shown as the deprecation warnings above are; pass a model (the `model` argument or a `model` header) to silence it. Write the model ID exactly, for example `transcribe-2-pro`: the API runs a name it does not know on its default model, and the SDK does not check names. A model that only an httpx request hook or auth flow adds is not seen, so such a request still gets the warning; if you also turn warnings into errors, pass `model` in the call. See [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations). [Learn more](https://docs.fish.audio/features/text-to-speech)
 
 ### Speech-to-Text
     
@@ -915,6 +917,32 @@ Every HTTP call takes `request_options` for that one request: `timeout` (seconds
     audio = client.tts.convert(text="Hello!", request_options=RequestOptions(timeout=60))
     
 
+### WebSocket keepalive
+
+While a WebSocket is open, the SDK waits 20 seconds, sends a ping, waits up to 20 seconds for the answer, and starts again. Without an answer, it closes the connection and raises `WebSocketConnectionError`. The timeout is about the ping, not about how long the API takes to generate the speech. With `AsyncFishAudio`, take the audio as it arrives. A loop that waits between chunks, or code that blocks the event loop, can keep the SDK from reading the answer to a ping. If you use the audio more slowly than it arrives, put the chunks in a queue without a size limit and use them in another task. Run code that blocks with `asyncio.to_thread()`. To wait longer for the answer, raise the timeout:
+    
+    
+    from fishaudio import WebSocketOptions
+    
+    options = WebSocketOptions(keepalive_ping_timeout_seconds=60)
+    audio = b"".join(client.tts.stream_websocket(["Hello!"], ws_options=options))
+    
+
+### Proxy
+
+By default, HTTP calls and WebSocket connections use the proxy in the `HTTPS_PROXY` or `ALL_PROXY` environment variable, except for hosts in `NO_PROXY`. To set it in code, pass your own httpx client (with `AsyncFishAudio`, an `httpx.AsyncClient`):
+    
+    
+    import httpx
+    from fishaudio import FishAudio
+    
+    with httpx.Client(proxy="http://localhost:8080", timeout=240.0) as http_client:
+        client = FishAudio(httpx_client=http_client)
+        audio = client.tts.convert(text="Hello!")
+    
+
+`NO_PROXY` does not apply to a proxy set in code. Keep the `timeout`: without it, your client uses httpx’s 5 seconds. For a SOCKS proxy, run `pip install "httpx[socks]"` and use a `socks5://` URL (`socks5h://` needs httpx 0.28 or newer).
+
 ## Webhooks
 
 A voice agent sends requests to your server: [webhooks](https://docs.fish.audio/agents/monitor/webhooks) when a call ends or its analysis is ready, a request before an inbound call is answered, and [webhook-tool](https://docs.fish.audio/agents/build/webhook-tools) requests during a call. `fishaudio.webhooks` checks that a request comes from Fish Audio and gives you its content. It needs the signing secret of the endpoint or the tool, not an API key. Each kind of request has its own URL and signing secret:
@@ -1085,13 +1113,13 @@ An error response from the API and a connection that fails are a `FishAudioError
     
     try:
         audio = client.tts.convert(text="Hello!")
-    except AuthenticationError:
-        print("Invalid API key")
+    except AuthenticationError as e:
+        print(e)  # for a wrong API key, says where to check it
     except RateLimitError:
         print("Rate limit exceeded")
     except APIError as e:
         # Any other error response, such as 400 for a request the API rejects
-        print(f"API error {e.status}: {e.message}")
+        print(f"API error: {e}")
     except APIConnectionError as e:
         # No response: the connection failed, broke or timed out
         print(f"Connection error: {e}")
@@ -1141,7 +1169,7 @@ Deprecated| Use instead
 `except httpx.ConnectTimeout` / `httpx.ReadTimeout`| `except APITimeoutError`  
 `except httpx_ws.WebSocketNetworkError` around `tts.stream_websocket`| `except WebSocketConnectionError`  
   
-`APIConnectionError` stays an `httpx.TransportError` and `APITimeoutError` an `httpx.TimeoutException`, so `except httpx.TransportError`, `httpx.TimeoutException` and `httpx.HTTPError` are not deprecated. When the error came from an httpx or httpx-ws exception (a connection failure, a timeout, a refused realtime handshake), that exception is the error’s `__cause__`. A status error built from an HTTP response has no underlying exception, so its `__cause__` is `None`. An `APIError` also says what the body says, where the API sends it: `e.reason` (a code such as `draft_changed`), `e.errors` (the invalid fields of a 422, each with `field` and `message`) and `e.retry_after` (seconds). `e.data` is the parsed body. `client.agents.tests.batches.wait()` raises `BatchTimeoutError`, also a `TimeoutError`, when the batch takes too long. Mistakes the SDK finds before sending raise Python’s or pydantic’s own errors, and no request is sent: a `speed=` outside 0.5 to 2.0 raises `ValueError`, a model you build yourself with a wrong value, such as `Prosody(speed=3)`, raises pydantic’s `ValidationError` (`fishaudio.exceptions.ValidationError` is not raised by the SDK), a missing API key raises `ValueError`, and a `stream_websocket` text source of the wrong kind raises `TypeError`. When you contact support, include the trace id and the error code. Every SDK error has them as `e.trace_id` and `e.error_code`; either can be `None`. On an `APIError` the error code is the `x-fish-error-code` header, such as `invalid_api_key`, else the `reason` or `code` of the body; the body of a refused WebSocket handshake is not read, so there it is the header only. A `DuplexError` has its code as `e.code`. Both values come from the response, so only short plain tokens are accepted (a code of at most 64 letters, digits and `_.:-`, a trace id of at most 128 printable characters without a space); anything else counts as not sent, and `e.reason` has the body’s value as sent. An `APIError` also has all the headers of the error response as `e.headers`.
+`APIConnectionError` stays an `httpx.TransportError` and `APITimeoutError` an `httpx.TimeoutException`, so `except httpx.TransportError`, `httpx.TimeoutException` and `httpx.HTTPError` are not deprecated. When the error came from an httpx or httpx-ws exception (a connection failure, a timeout, a refused realtime handshake), that exception is the error’s `__cause__`. A status error built from an HTTP response has no underlying exception, so its `__cause__` is `None`. `e.message` is the API’s reason, such as `Invalid Token`, or the HTTP status text, such as `Unauthorized`, for a refused WebSocket handshake. The error’s text, `str(e)`, is the status and that message, and adds what to do for an invalid API key (a 401 whose message is `Invalid Token` or `Invalid CLI access token`) and for a missing scope that the API names in the `x-fish-required-scope` header (403). For a refused WebSocket handshake, whose body is not read, it also says what to do when the status and headers point to the API key, lack of credit, the key’s spend limit or an ephemeral token. Print or log the error itself to see it. An `APIError` also says what the body says, where the API sends it: `e.reason` (a code such as `draft_changed`), `e.errors` (the invalid fields of a 422, each with `field` and `message`) and `e.retry_after` (seconds). `e.data` is the parsed body. `client.agents.tests.batches.wait()` raises `BatchTimeoutError`, also a `TimeoutError`, when the batch takes too long. Mistakes the SDK finds before sending raise Python’s or pydantic’s own errors, and no request is sent: a `speed=` outside 0.5 to 2.0 raises `ValueError`, a model you build yourself with a wrong value, such as `Prosody(speed=3)`, raises pydantic’s `ValidationError` (`fishaudio.exceptions.ValidationError` is not raised by the SDK), a missing API key raises `ValueError`, and a `stream_websocket` text source of the wrong kind raises `TypeError`. When you contact support, include the trace id and the error code. Every SDK error has them as `e.trace_id` and `e.error_code`; either can be `None`. On an `APIError` the error code is the `x-fish-error-code` header, such as `invalid_api_key`, else the `reason` or `code` of the body; the body of a refused WebSocket handshake is not read, so there it is the header only. A `DuplexError` has its code as `e.code`. Both values come from the response, so only short plain tokens are accepted (a code of at most 64 letters, digits and `_.:-`, a trace id of at most 128 printable characters without a space); anything else counts as not sent, and `e.reason` has the body’s value as sent. An `APIError` also has all the headers of the error response as `e.headers`.
     
     
     from fishaudio.exceptions import FishAudioError

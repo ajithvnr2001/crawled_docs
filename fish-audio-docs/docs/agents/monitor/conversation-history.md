@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:13.802308+00:00
+fetched_at: 2026-12-28T18:00:12.749545+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -69,15 +69,14 @@ Python
     
     
     
-    import os
-    import httpx
+    # fish-audio-sdk 1.13.0 or later
+    from fishaudio import FishAudio
     
-    resp = httpx.get(
-        "https://api.fish.audio/v1/agent/sessions",
-        params={"agent_id": "YOUR_AGENT_ID", "status": "completed", "page_size": 50},
-        headers={"Authorization": f"Bearer {os.environ['FISH_API_KEY']}"},
+    client = FishAudio()  # reads FISH_API_KEY
+    page = client.agents.sessions.list(
+        agent_id="YOUR_AGENT_ID", status="completed", page_size=50
     )
-    sessions = resp.json()["sessions"]
+    sessions = page.items  # loop over page itself to get every later page too
     
 
 Each row carries the session facts:

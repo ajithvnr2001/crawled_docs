@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/voice-agents/
 title: Voice Agents over MCP - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:46.935011+00:00
+fetched_at: 2026-12-28T17:59:51.912182+00:00
 ---
 
 # Voice Agents over MCP - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * Connect
   * Try a read-only request
+  * Review an outbound campaign
   * Set up a warm transfer
   * Keep a web page up to date
   * Approve one action
@@ -70,6 +71,16 @@ The connection includes `list_my_workspaces`, `search_voices` and `get_credit_ba
   * Use `analyze_voice_agent_calls` for up to 31 days at a time. Follow `next_cursor` until the end and report missing metrics. The tool returns metrics and links, excluding recordings and transcripts.
   * Use `get_voice_agent_session_status` with `workspace_id` and `session_ids` to check which calls are ready for deletion and when a call was deleted. Recordings and transcripts stay private.
   * Use `preview_voice_agent_tests` to review simulated tests. They can spend team API credit. Once you approve the batch in Fish Audio, use `run_voice_agent_tests` with the one-time `confirmation_id`. Check progress with `get_voice_agent_test_results`.
+
+
+
+## Review an outbound campaign
+
+> Show me the campaigns in this workspace. Once I pick one, compare how many people reached each funnel stage with how many are still at that stage. Include the estimated cost of re-evaluating past calls. Make no changes.
+
+  1. Use `list_voice_agent_campaigns` with `workspace_id` to find the `campaign_id` (the campaign’s `id`). Optionally filter by `agent_id` or `status`.
+  2. Pass both IDs to `get_voice_agent_campaign_report` for contacts called and answered, unanswered groups, call breakdowns and outcomes. `outcomes.outdated` quotes eligible calls, the USD rate per call and the USD total for the entire campaign. Reading the estimate incurs no charge and starts no re-evaluation. If `outcomes_judging` is true, results may still change.
+  3. Use `list_voice_agent_campaign_contacts` with the same IDs. Set `outcome` to one outcome ID, `other` or `do_not_call` for an exact match. Set `funnel_step` to a step ID from the report for that stage and later stages in the same funnel. Combined filters must all match. Each row shows only ID, status, attempt count and outcome. Follow `next_cursor` with the same filters for more results.
 
 
 

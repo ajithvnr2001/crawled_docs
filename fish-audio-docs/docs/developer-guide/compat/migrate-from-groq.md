@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-groq/
 title: Migrate from Groq - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.830648+00:00
+fetched_at: 2026-12-28T17:59:59.711240+00:00
 ---
 
 # Migrate from Groq - Fish Audio
@@ -83,7 +83,7 @@ curl
     resp = client.audio.speech.create(
         model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
-        voice="",  # a voice ID from your Fish voice library; "" = model default
+        voice="9a9cf47702da476aa4629e2506d4a857",  # Hannah, a public English voice
         response_format="mp3",
     )
     open("hello.mp3", "wb").write(resp.read())
@@ -95,7 +95,7 @@ curl
     const resp = await client.audio.speech.create({
       model: "fish-audio/s3-pro",
       input: "Hello from Fish Audio!",
-      voice: "", // a voice ID from your Fish voice library; "" = model default
+      voice: "9a9cf47702da476aa4629e2506d4a857", // Hannah, a public English voice
       response_format: "mp3",
     });
     fs.writeFileSync("hello.mp3", Buffer.from(await resp.arrayBuffer()));
@@ -107,6 +107,7 @@ curl
       -H "Content-Type: application/json" \
       -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
+           "voice": "9a9cf47702da476aa4629e2506d4a857",
            "response_format": "mp3"}' \
       --output hello.mp3
     

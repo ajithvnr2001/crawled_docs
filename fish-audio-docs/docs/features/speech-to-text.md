@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:43.953861+00:00
+fetched_at: 2026-12-28T18:00:01.705779+00:00
 ---
 
 # Speech to Text Guide - Fish Audio
@@ -116,7 +116,7 @@ Make audio and video content readable.
 
 ## Quick start
 
-Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and set `FISH_API_KEY` in your environment. For the Python and JavaScript examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`. The examples below also request timestamps. Install the SDK first: `pip install --upgrade "fish-audio-sdk>=1.9.0"` or `npm install "fish-audio@>=0.6.0"`. Download a 10-second sample clip to run the examples as written, or use your own file:
+Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) with `stt:write` and set `FISH_API_KEY` in your environment. For the Python, JavaScript, and Go examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`. The examples below also request timestamps. Install the SDK first: `pip install --upgrade "fish-audio-sdk>=1.9.0"` in a [virtual environment](https://docs.fish.audio/developer-guide/sdk-guide/quickstart#1-install), `npm install "fish-audio@>=0.6.0"`, or, in a Go module (`go mod init first-request` makes one), `go get github.com/fishaudio/fish-audio-go`. Download a 10-second sample clip to run the examples as written, or use your own file:
     
     
     curl -fO https://docs.fish.audio/samples/sample-speech.mp3
@@ -127,6 +127,8 @@ Python
 API (curl)
 
 JavaScript (Node.js 20+)
+
+Go
     
     
     from fishaudio import FishAudio
@@ -169,6 +171,42 @@ JavaScript (Node.js 20+)
       ignore_timestamps: false,
     });
     console.log(result.text);
+    
+    
+    
+    // Save as main.go and run: go run .
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    	"time"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	// Reads FISH_API_KEY. Long recordings can take several minutes.
+    	client := fishaudio.NewClient(fishaudio.WithTimeout(15 * time.Minute))
+    	defer client.Close()
+    
+    	audio, err := os.ReadFile("sample-speech.mp3")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    
+    	ctx := context.Background()
+    	result, err := client.ASR.Transcribe(ctx, audio, &fishaudio.TranscribeParams{
+    		Model:             "transcribe-2-pro",
+    		IncludeTimestamps: fishaudio.Bool(true),
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(result.Text)
+    }
     
 
 The response contains `text`, `duration` (seconds), `segments`, and `request_id`, plus `speaker_turns` when timestamps are requested, and `language_code` and `language` when the language is known. Do not depend on the order of keys in the JSON. If you use `transcribe-1`, rely on `text`, `duration`, `segments`, and the language fields. The Python SDK returns these fields on the result, for example `result.request_id` and `result.language_code` (`fish-audio-sdk` 1.4.0 or later; earlier versions keep only `text`, `duration`, and `segments`).

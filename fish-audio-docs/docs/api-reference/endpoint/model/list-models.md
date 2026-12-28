@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/list-models/
 title: List Models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:49.161949+00:00
+fetched_at: 2026-12-28T18:00:09.763988+00:00
 ---
 
 # List Models - Fish Audio

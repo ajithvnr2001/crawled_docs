@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:43.705342+00:00
+fetched_at: 2026-12-28T17:59:57.910238+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -33,7 +33,7 @@ Voices
 
 Copy pageCopy page
 
-Create a custom voice from audio samples, then speak with it
+Create a custom voice from a short audio sample, no transcript needed, then speak with it
 
 Copy pageCopy page
 
@@ -205,10 +205,10 @@ When you create a model through the API or an SDK, `visibility` defaults to `pri
 
 There are two ways to clone:
 
-  * **Persistent model** (above): train once with `voices.create()`, get back a reusable `id`. Best when you’ll use the same voice repeatedly.
+  * **Persistent model** (above): train once with `voices.create()`, no transcript needed, and get back a reusable `id`. Best when you’ll use the same voice repeatedly.
   * **Instant clone** : pass reference audio inline on each generation with no model to manage. Best for one-off or per-request voices.
 
-For an instant clone, send the reference audio (and its transcript) directly to Text to Speech via `references` instead of `reference_id`:
+For an instant clone, send the reference audio directly to Text to Speech via `references` instead of `reference_id`, with the text of the clip in `text`:
 
 Python
     

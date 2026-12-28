@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/keypad/
 title: Keypad Menu and Input for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.212135+00:00
+fetched_at: 2026-12-28T18:00:11.063333+00:00
 ---
 
 # Keypad Menu and Input for Voice Agents - Fish Audio

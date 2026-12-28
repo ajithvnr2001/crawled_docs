@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/sdk-quickstart/
 title: Voice Agents Quickstart with the SDKs - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:30.390612+00:00
+fetched_at: 2026-12-28T18:00:11.628732+00:00
 ---
 
 # Voice Agents Quickstart with the SDKs - Fish Audio

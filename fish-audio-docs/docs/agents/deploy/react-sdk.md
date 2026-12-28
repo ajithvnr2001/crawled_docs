@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/react-sdk/
 title: Voice Agents React SDK - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:41.083105+00:00
+fetched_at: 2026-12-28T18:00:12.592508+00:00
 ---
 
 # Voice Agents React SDK - Fish Audio
@@ -27,7 +27,7 @@ Back to top
 
 
 
-Deploy
+Web
 
 # Voice Agents React SDK
 

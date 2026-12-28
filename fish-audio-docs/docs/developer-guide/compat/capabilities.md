@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:50.113033+00:00
+fetched_at: 2026-12-28T17:59:59.629352+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -61,7 +61,7 @@ Chat-modality audio over SSE| Yes| –
 Voice library listing| – (not part of the protocol)| Yes (`/v1/voices`, `/v2/voices`)  
 Model catalog| Yes (list; no retrieve-by-id)| Yes  
   
-Voices are always Fish voice IDs. Empty or `default` selects the model’s default voice, and anything that isn’t a real voice ID, preset names (`nova`, `echo`, `Rachel`, …) included, is a 400. One exception: lowercase `alloy` matches a real Fish voice and synthesizes as an unrelated voice, not OpenAI’s Alloy (`Alloy` is refused). Where to find voice IDs: [Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices).
+Voices are always Fish voice IDs. Pass one for the same voice on every call. Empty, `default` or `-` leaves the voice to the model (on ElevenLabs, `default` or `-`: the ID is part of the URL). Anything else that isn’t a real voice ID, preset names (`nova`, `echo`, `Rachel`, …) included, is a 400. One exception: lowercase `alloy` matches a real Fish voice and synthesizes as an unrelated voice, not OpenAI’s Alloy (`Alloy` is refused). Where to find voice IDs: [Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices).
 
 ## Audio formats
 
@@ -152,7 +152,7 @@ curl
     resp = client.audio.speech.create(
         model="fish-audio/s2.1-pro",
         input="Hello from Fish Audio!",
-        voice="",
+        voice="9a9cf47702da476aa4629e2506d4a857",
         response_format="mp3",
         extra_body={"provider": {"options": {"fish-audio": {
             "latency": "normal", "temperature": 0.4,
@@ -164,7 +164,7 @@ curl
     const resp = await client.audio.speech.create({
       model: "fish-audio/s2.1-pro",
       input: "Hello from Fish Audio!",
-      voice: "",
+      voice: "9a9cf47702da476aa4629e2506d4a857",
       response_format: "mp3",
       provider: { options: { "fish-audio": { latency: "normal", temperature: 0.4 } } },
     });
@@ -176,6 +176,7 @@ curl
       -H "Content-Type: application/json" \
       -d '{"model": "fish-audio/s2.1-pro",
            "input": "Hello from Fish Audio!",
+           "voice": "9a9cf47702da476aa4629e2506d4a857",
            "response_format": "mp3",
            "provider": {"options": {"fish-audio": {"latency": "normal", "temperature": 0.4}}}}' \
       --output hello.mp3
@@ -199,7 +200,7 @@ curl
     resp = client.audio.speech.create(
         model="fish-audio/s2.1-pro",
         input="Hello from Fish Audio!",
-        voice="",
+        voice="9a9cf47702da476aa4629e2506d4a857",
         response_format="mp3",
         extra_headers={"X-Fish-Latency": "normal", "X-Fish-Mp3-Bitrate": "64"},
     )
@@ -210,7 +211,7 @@ curl
       {
         model: "fish-audio/s2.1-pro",
         input: "Hello from Fish Audio!",
-        voice: "",
+        voice: "9a9cf47702da476aa4629e2506d4a857",
         response_format: "mp3",
       },
       { headers: { "X-Fish-Latency": "normal", "X-Fish-Mp3-Bitrate": "64" } },
@@ -223,7 +224,10 @@ curl
       -H "Content-Type: application/json" \
       -H "X-Fish-Latency: normal" \
       -H "X-Fish-Mp3-Bitrate: 64" \
-      -d '{"model": "fish-audio/s2.1-pro", "input": "Hello!", "response_format": "mp3"}' \
+      -d '{"model": "fish-audio/s2.1-pro",
+           "input": "Hello!",
+           "voice": "9a9cf47702da476aa4629e2506d4a857",
+           "response_format": "mp3"}' \
       --output hello.mp3
     
 
@@ -275,7 +279,7 @@ The 32 MiB frame limit bounds one WebSocket message, not a session. On a Realtim
 ## Known client-side limitations
 
   * **OpenAI Realtime** : the endpoint speaks the GA event names (`response.output_audio.*`). Current `openai` packages emit these; very old beta-era clients expecting `response.audio.*` will not match.
-  * **ElevenLabs Python`convert_realtime`**: pass `model_id` and `voice_settings` explicitly. Left to the SDK’s `OMIT` sentinel, `model_id` reaches the handshake URL as the literal `model_id=Ellipsis` (a 400) and `voice_settings` raises `AttributeError` on the first frame. The SDK also force-upgrades `http://` base URLs to `wss://`.
+  * **ElevenLabs Python`convert_realtime`**: use `elevenlabs` 2.67.0 or later. Some earlier releases don’t use `base_url` here, so your key would go to another host. The SDK also force-upgrades `http://` base URLs to `wss://`.
 
 
 

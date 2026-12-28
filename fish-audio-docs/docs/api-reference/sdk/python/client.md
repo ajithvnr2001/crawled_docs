@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.674980+00:00
+fetched_at: 2026-12-28T18:00:01.409757+00:00
 ---
 
 # Client - Fish Audio

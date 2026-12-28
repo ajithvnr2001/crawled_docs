@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/transfers/
 title: Voice Agent Call Transfers - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:11.391348+00:00
+fetched_at: 2026-12-28T17:59:59.015049+00:00
 ---
 
 # Voice Agent Call Transfers - Fish Audio
@@ -33,6 +33,7 @@ Back to top
   * Warm transfer settings
     * Timeouts
     * Waiting for a person to answer
+    * Accepting with a key
     * Pressing keys on a transfer
   * Caller ID on transfers
   * Transfer results
@@ -162,6 +163,7 @@ Field| Description
 `warm_ring_timeout_seconds`| Warm only: how long the human’s phone rings before the transfer counts as unanswered, in whole seconds from 5 to 120. Default 30. See Timeouts.  
 `warm_confirm_timeout_seconds`| Warm `confirm` and `briefing` only: how long the agent waits after the human answers before giving up, in whole seconds from 10 to 300. Default 60. See Timeouts.  
 `warm_human_detection`| Warm `confirm` and `briefing` only: `true` makes the agent wait for the other side to speak and stop the transfer when voicemail or a phone menu answers. Default `false`. See Waiting for a person to answer.  
+`warm_accept_key`| Warm `confirm` only: one key, `0` to `9`, `*` or `#`, the human can press to take the call. `null` (default) turns it off. See Accepting with a key.  
 `warm_press_keys`| Warm `confirm` and `briefing` only, Beta. An object with `enabled` and `instructions`. When `enabled` is `true`, the agent can press phone keys on the call to this destination to get through a phone menu. Off when absent. See Pressing keys on a transfer.  
   
 A literal phone number must be E.164 and is limited to a set of supported countries. A number outside the list is rejected with `422 Unprocessable Entity` and an error naming the allowed country codes. The transfer card in the console shows the current list. For a number that contains variables, see Choosing the number per call. A missing label, or two labels that differ only in case, is rejected the same way. There is no cap on the number of destinations, but every description is part of the agent’s tool instructions on every turn, so keep the list to what a receptionist could hold in their head.
@@ -604,6 +606,7 @@ A hold queue, or nobody speaking| The agent keeps waiting until the confirm time
 Only a name, then a pause| The agent treats it as a person waiting for a reply and starts the briefing.  
   
   * It is off by default, and available for `confirm` and `briefing`. `direct` connects as soon as the human answers, so there is nothing to wait for.
+  * With an Accept key set, the human does not have to speak first: pressing the key connects the caller right away.
   * Leave it off for lines where people can only be reached through a phone menu, because the menu stops the transfer. To have the agent get through the menu, see Pressing keys on a transfer.
   * The agent goes by what is said, not by the voicemail beep. A greeting that opens like a live person (“Hi, this is Amy.”) and then pauses can still get the briefing. With `confirm`, the confirm timeout still brings the caller back. With `briefing`, the caller is connected once the briefing ends.
   * Pair it with a short confirm timeout, such as 20 seconds, so a pickup where nobody speaks comes back quickly.
@@ -634,6 +637,51 @@ Request
     
 
 Since the destination list is replaced as a whole on every write, send every destination you want to keep.
+
+### Accepting with a key
+
+With `warm_connect: "confirm"`, the human takes the call by saying so. In a noisy room, or when a short “yes” goes unheard, a key press is more reliable. Set an **Accept key** and the human can press it at any point of the consult call, even while the agent is still talking. The agent stops and the caller is connected right away.
+
+  * Saying yes keeps working. Whichever comes first connects the caller.
+  * Any other key does nothing. To decline, the human says so or hangs up.
+  * It is off by default and applies to `confirm` only. `briefing` and `direct` do not wait for an answer, and a cold transfer has no consult call.
+  * With a **Generated** briefing, the agent says which key to press. With a **Fixed message** , your text is read word for word and nothing is added, so write the key into it, for example “Press 1 to take the call.”
+  * It does not screen out voicemail, because the agent can still take something it hears for a yes. Use Wait for a person to answer for that.
+  * The phone line has to pass key presses on, as keypad signals or as tones in the audio. On a line that does neither, the human can still accept by voice.
+
+
+
+  * Console
+
+  * API
+
+
+
+
+On the destination card, choose **Warm** and **Ask the human to accept before connecting** , then turn on **Accept key**. It starts as `1`. Pick another key next to the switch.
+
+Set `warm_accept_key` on the destination. `null` turns it off, and a destination read back without the field has it off. Any other value, an empty string included, is rejected with `422 Unprocessable Entity`.
+
+Request
+    
+    
+    curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "conversation": {
+          "transfer_destinations": [
+            {
+              "label": "Front desk",
+              "phone_number": "+14155550123",
+              "mode": "warm",
+              "warm_connect": "confirm",
+              "warm_accept_key": "1"
+            }
+          ]
+        }
+      }'
+    
 
 ### Pressing keys on a transfer
 

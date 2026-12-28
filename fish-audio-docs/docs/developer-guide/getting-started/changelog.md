@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:45.919102+00:00
+fetched_at: 2026-12-28T18:00:00.201650+00:00
 ---
 
 # Changelog - Fish Audio
@@ -23,6 +23,42 @@ Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
 
+Python SDK 1.23.2: closing a session while it connects
+
+Fish Audio
+
+December 27, 2026
+
+## Python SDK 1.23.2: closing a session while it connects
+
+In `fish-audio-sdk` 1.23.2, `aclose()` on an async realtime speech-to-text or Duplex session also ends the session when it lands just as the connection opens. Before, with unlucky timing, `aclose()` could keep waiting while the session went on sending audio.[Realtime speech to text](https://docs.fish.audio/features/speech-to-text/realtime) | [Duplex API](https://docs.fish.audio/features/duplex-api) | [Release notes](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.23.2)
+
+SDKs: fixes in Python 1.23.1 and JavaScript 0.23.1
+
+Fish Audio
+
+December 25, 2026
+
+## SDKs: fixes in Python 1.23.1 and JavaScript 0.23.1
+
+In `fish-audio-sdk` 1.23.1 (Python), cancelling an async call while it sends, such as `agent_speaking()` when the caller interrupts, no longer ends the realtime speech-to-text or Duplex session. A `None` in a list filter is left out of the query, so `voices.list(tags=["narration", None])` finds the same voices as `tags=["narration"]`.In `fish-audio` 0.23.1 (JavaScript), a `null` or `undefined` in `tags` of `voices.ivc.create()` and `voices.update()`, or in `keyterms` of `speechToText.convert()`, is left out instead of sent as text.Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.23.1), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.23.1)
+
+SDKs: campaign reports and outcomes
+
+Fish Audio
+
+December 25, 2026
+
+## SDKs: campaign reports and outcomes
+
+`fish-audio-sdk` 1.23.0 (Python), `fish-audio` 0.23.0 (JavaScript) and `fish-audio-go` 1.18.0 show what an [outbound campaign](https://docs.fish.audio/agents/telephony/campaigns) achieved.
+
+  * **Outcomes** : write `outcomes` on a campaign, and each call a person answers is sorted into one of them, or into `other` or `do_not_call`. Contact lists and the CSV export can be filtered by outcome ID.
+  * **Report** : `campaigns.get_report()` (Python), `campaigns.getReport()` (JavaScript) and `Campaigns.GetReport` (Go) return the calls by result, attempt and hour, and the contacts by outcome.
+  * **Sort again** : `campaigns.rejudge_outcomes()` (Python), `campaigns.rejudgeOutcomes()` (JavaScript) and `Campaigns.RejudgeOutcomes` (Go) sort earlier calls again after you change the outcomes. This is [charged by the call](https://docs.fish.audio/agents/pricing#campaign-outcomes); the report gives the number of calls and the cost first.
+
+The answer to an inbound call can now also set `overrides`, `end_user_id`, `metadata` and `llm_extra_body`, and a session’s `overrides` take the sections of the agent’s config, such as `prompt` and `voice`.Upgrade notes: when you update a campaign’s outcomes, send each existing one back with its `id`; one without an `id` becomes a new outcome. The flat fields of a session’s `overrides`, such as `system_prompt`, still work and are deprecated. In Python, `contact.outcome`, `contact.analysis` and `campaign.outcomes` are now models instead of dicts; in JavaScript, `Campaign` requires `outcomes` and `contact_fields`.[Campaign outcomes](https://docs.fish.audio/agents/telephony/campaigns#outcomes) | [Inbound call response](https://docs.fish.audio/agents/monitor/webhooks#response) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.23.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.23.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.18.0)
+
 IPA phonemes on S3 Pro
 
 Fish Audio
@@ -32,6 +68,53 @@ December 24, 2026
 ## IPA phonemes on S3 Pro
 
 `s3-pro` also accepts IPA in any language, like `drama-3`, both in pronunciation dictionary phoneme rules and in inline phoneme tags.[Pronunciation Dictionaries](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries#phoneme-values)
+
+SDKs: Go retries reads, JavaScript playback errors, Python forms
+
+Fish Audio
+
+December 24, 2026
+
+## SDKs: Go retries reads, JavaScript playback errors, Python forms
+
+In `fish-audio-go` 1.17.0, voice and account reads are sent again after a failed connection, `408`, `429` or `5xx`, up to three attempts. `fishaudio.WithMaxRetries(0)` turns this off. A `401` to a request sent without a key now says how to give one.In `fish-audio` 0.22.0 (JavaScript), `play()` rejects with the error when the audio breaks off while it plays, instead of ending the process. It also rejects when `ffplay` quits before the end of the audio, so catch the error if your program should go on without the sound.In `fish-audio-sdk` 1.22.1 (Python), `client.request()` sends a `form` without files as `multipart/form-data`, as the other two SDKs do. The older `fish_audio_sdk` package now gives the API’s own message when a streamed call fails.[Retries](https://docs.fish.audio/api-reference/errors#retries) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.22.1), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.22.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.17.0)
+
+SDKs: error codes and trace IDs on API errors
+
+Fish Audio
+
+December 23, 2026
+
+## SDKs: error codes and trace IDs on API errors
+
+With `fish-audio-sdk` 1.22.0 (Python), `fish-audio` 0.21.0 (JavaScript) and `fish-audio-go` 1.16.0, an API error carries its machine code, such as `invalid_audio`, and the trace ID to give to support, when the API sends them. Read `error_code` and `trace_id` in Python, `errorCode` and `traceId` in JavaScript, `ErrorCode` and `TraceID` in Go. The code comes from the `x-fish-error-code` header or, without it, from the response body.JavaScript also gains `APIError`, the base class of the errors for an HTTP status or a refused realtime handshake, so `err instanceof APIError` tells an answer from a failed connection. Optional request fields accept `undefined` under `exactOptionalPropertyTypes`.Upgrade notes: in Python, a `speed=` outside 0.5 to 2.0 passed to a text-to-speech method raises `ValueError` instead of pydantic’s `ValidationError`, and importing the older `fish_audio_sdk` package emits a `DeprecationWarning`. In JavaScript, a status without a class of its own is an `APIError`, so `err.name` changes from `"Error"` to `"APIError"`. In Go, a redirect that was not followed is an `*APIError`, and an `APIError` or `TTSStreamError` literal written without field names needs updating: name the fields.[Read the machine code](https://docs.fish.audio/api-reference/errors#read-the-machine-code) | [JavaScript SDK upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.22.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.21.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.16.0)
+
+SDKs: word timestamps in JavaScript and Go
+
+Fish Audio
+
+December 22, 2026
+
+## SDKs: word timestamps in JavaScript and Go
+
+`fish-audio` 0.20.0 (JavaScript) and `fish-audio-go` 1.15.0 return speech together with the time each word is spoken, for captions and highlighting. `textToSpeech.convertWithTimestamps()` and `TTS.ConvertWithTimestamps` give the whole result; `textToSpeech.streamWithTimestamps()` and `TTS.StreamWithTimestamps` give the audio as it arrives. The Python SDK already has both.In all three SDKs, realtime speech to text can change `language_hints` during a `transcribe-stream-2` session with `configure` (Go: `Configure`).Upgrade note: in `fish-audio-sdk` 1.21.0 (Python), a timestamps stream that is cut off in the middle of an event raises `TTSStreamError` with `kind == "incomplete"` instead of returning the shorter audio. To keep the audio that did arrive, iterate `tts.stream_with_timestamps()`.[Word timestamps](https://docs.fish.audio/features/text-to-speech#word-timestamps) | [Realtime speech to text](https://docs.fish.audio/features/speech-to-text/realtime) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.21.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.20.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.15.0)
+
+SDKs: billing usage, data retention, web page knowledge sources
+
+Fish Audio
+
+December 21, 2026
+
+## SDKs: billing usage, data retention, web page knowledge sources
+
+`fish-audio-sdk` 1.20.0 (Python), `fish-audio` 0.19.0 (JavaScript) and `fish-audio-go` 1.14.0 add:
+
+  * **Billing usage** : `account.get_billing_usage()` (Python), `user.getBillingUsage()` (JavaScript) and `Account.GetBillingUsage` (Go) read your team’s daily usage and cost, with a key that has `billing:read`.
+  * **Data retention** : read and set how long an agent keeps the content of its conversations.
+  * **Knowledge from a web page** : import a public page as a knowledge source, and have it read again on demand, daily or weekly.
+  * **Realtime speech to text** : `transcribe-stream-2` takes `verbatim` and `diarization_mode` in `results` (Go: `Verbatim` and `DiarizationMode` in `Results`). Pro diarization adds $0.06 per session hour and, once on, is charged to the end of the session. Python and Go also take `speaker_turns` there (Go: `SpeakerTurns`), which splits the text by speaker.
+
+Upgrade notes: in Python and JavaScript, a JSON body with `NaN` or `Infinity` raises an error and is not sent. In JavaScript, `voices.search()` and the Agents list, get and delete calls send only the query parameters their types list; pass any other in `requestOptions.queryParams`. The JavaScript SDK needs `ws` 8.23.4 or later, which has the latest security fixes. In Go, name the fields when you build `ASRResults`.[Get billing usage](https://docs.fish.audio/api-reference/endpoint/billing/get-billing-usage) | [Data retention](https://docs.fish.audio/agents/monitor/conversation-history#set-data-retention-over-the-api) | [Import a web page](https://docs.fish.audio/agents/build/knowledge-base#import-a-web-page) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.20.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.19.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.14.0)
 
 Realtime Speech to Text: Verbatim removal
 
@@ -62,6 +145,16 @@ December 18, 2026
   * **`"pro"`** enables enhanced multi-speaker separation whenever `results.diarize` is not `false`, at **+$0.06 / session hour** , billed per second as a separate Realtime ASR line item (`diarization-pro`) while Pro diarization is active.
 
 `transcribe-stream-1` refuses `results.diarization_mode` (any value, including `"standard"` and `null`) with `invalid_config` in `config` or `configured` with `ok: false` in `configure`.[Diarization mode reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#diarization-mode) | [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models)
+
+SDKs: extensions on transfers, dates a campaign skips
+
+Fish Audio
+
+December 18, 2026
+
+## SDKs: extensions on transfers, dates a campaign skips
+
+With `fish-audio-sdk` 1.19.0 (Python), `fish-audio` 0.18.0 (JavaScript) and `fish-audio-go` 1.13.0, a warm transfer’s destination takes `post_dial_digits` (Go: `PostDialDigits`), the keys pressed once the number answers, such as an extension behind a main line. A warm transfer can play a tone and a line to both sides when it connects. A campaign’s calling hours take `excluded_dates` (Go: `ExcludedDates`), days the campaign skips, except for a callback the person asked for at a set time.The Python SDK’s `Prosody` takes `normalize_loudness`. In JavaScript and Go, a transcript can include the language it is in. JavaScript also adds pronunciation dictionaries in text to speech, `results.speaker_turns` in realtime speech to text, `source` and `licensed` filters in `voices.search()`, and `generate_sample` in `voices.ivc.create()`.[Transfers](https://docs.fish.audio/agents/telephony/transfers) | [Campaign calling hours](https://docs.fish.audio/agents/telephony/campaigns#calling-hours) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.19.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.18.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.13.0)
 
 JavaScript SDK: one-time tokens are sent once
 

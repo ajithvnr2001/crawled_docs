@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:44.019478+00:00
+fetched_at: 2026-12-28T17:59:58.785077+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -28,7 +28,7 @@ Build a Voice Agent
 
 Copy pageCopy page
 
-Realtime1-Mini is an AI model that listens and speaks at once, voice to voice (full-duplex speech-to-speech). Use it two ways with the OpenAI SDKs.
+Realtime1-Mini is an AI model that listens and speaks at once, voice to voice (full-duplex speech-to-speech). One account and one API key cover listening, thinking (the LLM), and speaking. Use it two ways with the OpenAI SDKs.
 
 Copy pageCopy page
 

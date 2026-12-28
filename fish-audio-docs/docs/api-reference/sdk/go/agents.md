@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agents/
 title: Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:17.032897+00:00
+fetched_at: 2026-12-28T18:00:02.278185+00:00
 ---
 
 # Agents - Fish Audio

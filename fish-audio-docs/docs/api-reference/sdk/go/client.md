@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:17.420242+00:00
+fetched_at: 2026-12-28T17:59:53.022343+00:00
 ---
 
 # Client - Fish Audio
@@ -314,7 +314,7 @@ The default model, s3-pro, is billed. With no API credit, set Model: fishaudio.M
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.18.0" // x-release-please-version
+        Version = "1.18.1" // x-release-please-version
     )
     
 
@@ -1941,7 +1941,8 @@ ConvertParams contains parameters for TTS conversion.
         // not sent and the API detects the language of each chunk; "auto" asks
         // for detection even when Config.Language is set.
         Language string `json:"language,omitempty"`
-        // Speed is a shorthand for setting prosody speed (0.5-2.0).
+        // Speed is a shorthand for setting prosody speed (0.5-2.0). When set, it
+        // overrides the speed of Config.Prosody and keeps its volume.
         Speed float64 `json:"-"`
         // Config provides additional TTS configuration.
         Config *TTSConfig `json:"-"`
@@ -3262,7 +3263,8 @@ StreamParams contains parameters for TTS streaming.
         // not sent and the API detects the language of each chunk; "auto" asks
         // for detection even when Config.Language is set.
         Language string `json:"language,omitempty"`
-        // Speed is a shorthand for setting prosody speed (0.5-2.0).
+        // Speed is a shorthand for setting prosody speed (0.5-2.0). When set, it
+        // overrides the speed of Config.Prosody and keeps its volume.
         Speed float64 `json:"-"`
         // Config provides additional TTS configuration.
         Config *TTSConfig `json:"-"`
@@ -3492,7 +3494,7 @@ TTSTimestampEvent is one event of a TTSTimestampStream. Audio and timing travel 
 
 ## type TTSTimestampResult
 
-TTSTimestampResult is the complete audio and the timing of its text. The API cannot always time the text, for example text that is only punctuation or a sound tag such as “[sigh]”: the audio is complete then too, but Segments is empty and Duration is absent.
+TTSTimestampResult is the complete audio and the timing of its text. The API cannot always time the text, for example text that is only a sound tag such as “[sigh]”: the audio is complete then too, but Segments is empty and Duration is absent.
     
     
     type TTSTimestampResult struct {

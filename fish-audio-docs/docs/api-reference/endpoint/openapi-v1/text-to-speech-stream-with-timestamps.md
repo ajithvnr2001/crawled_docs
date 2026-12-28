@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps/
 title: Text to Speech Stream with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:30.321873+00:00
+fetched_at: 2026-12-28T18:00:08.615209+00:00
 ---
 
 # Text to Speech Stream with Timestamps - Fish Audio

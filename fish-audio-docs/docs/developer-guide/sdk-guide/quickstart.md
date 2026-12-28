@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/quickstart/
 title: SDK Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:44.735698+00:00
+fetched_at: 2026-12-28T17:59:58.862515+00:00
 ---
 
 # SDK Quickstart - Fish Audio
@@ -38,17 +38,31 @@ The Go SDK (`github.com/fishaudio/fish-audio-go`) requires Go 1.22 or later. See
 
 ## 1\. Install
 
-Python
+For Python, install in a virtual environment. On Windows, in later examples, `python` means `.venv\Scripts\python.exe` and `pip` means `.venv\Scripts\python.exe -m pip`.
+
+Python (macOS or Linux)
+
+Python (Windows PowerShell)
 
 JavaScript
 
 Go
     
     
+    python3 -m venv .venv
+    source .venv/bin/activate
     pip install fish-audio-sdk
     
     # optional: local audio playback (needs ffmpeg)
     pip install "fish-audio-sdk[utils]"
+    
+    
+    
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install fish-audio-sdk
+    
+    # optional: local audio playback (needs ffmpeg)
+    .venv\Scripts\python.exe -m pip install "fish-audio-sdk[utils]"
     
     
     
@@ -85,9 +99,17 @@ Once you have an account, you’ll need an API key to authenticate your requests
 Keep your API key secret! Never commit it to version control or share it publicly.
 
 All three SDKs read your key from the `FISH_API_KEY` environment variable:
+
+macOS or Linux
+
+Windows PowerShell
     
     
     export FISH_API_KEY=your_api_key_here
+    
+    
+    
+    $env:FISH_API_KEY = "your_api_key_here"
     
 
 ## 3\. Generate your first audio
@@ -103,7 +125,7 @@ The examples use [`s3-pro`](https://docs.fish.audio/developer-guide/models-prici
 
 
 
-Save as `first_request.py` and run `python first_request.py`:
+Save as `first_request.py` and run `python first_request.py` (Windows: `.venv\Scripts\python.exe first_request.py`):
     
     
     from fishaudio import FishAudio

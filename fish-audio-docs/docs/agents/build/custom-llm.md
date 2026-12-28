@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/custom-llm/
 title: Custom LLM for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:51.021871+00:00
+fetched_at: 2026-12-28T17:59:58.278066+00:00
 ---
 
 # Custom LLM for Voice Agents - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * How it works
     * Example request
+  * Session context
   * Point the agent at your endpoint
   * Failure behavior
     * Response timeout
@@ -45,9 +46,9 @@ Field| Content
 `user_id`| The `end_user_id` you passed when [creating the session](https://docs.fish.audio/agents/deploy/authenticated-sessions). Omitted when the session has none.  
 `fishaudio_extra_body`| The `llm_extra_body` object you passed when creating the session, forwarded verbatim on every request. Use it to carry your own identifiers, such as which chat or thread the user is in. Omitted when the session has none.  
   
-On inbound phone calls, return `end_user_id` and `llm_extra_body` from the [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#response).
+On inbound phone calls, return `end_user_id` and `llm_extra_body` from the [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#response). To also receive the phone numbers, the channel, the dynamic variables and the metadata of the session, turn on session context. It adds one more top-level field, `session`.
 
-If your server proxies requests to an upstream provider such as OpenAI, consider removing `session_id`, `user_id`, and `fishaudio_extra_body` from the body first. Some upstream APIs reject parameters they don’t recognize.
+If your server proxies requests to an upstream provider such as OpenAI, consider removing `session_id`, `user_id`, and `fishaudio_extra_body` from the body first, and `session` if you turned on session context. Some upstream APIs reject parameters they don’t recognize.
 
 ### Example request
 
@@ -119,13 +120,52 @@ When your model returns a `lookup_order` tool call, the platform executes it and
 
 Reply to that request with the spoken answer as ordinary `delta.content` chunks ending in `finish_reason: "stop"`. Requests authenticate with `Authorization: Bearer <your API key>`. If your endpoint needs other headers, add them with `headers`. The endpoint must use `https` on a publicly reachable host, and must support function calling if the agent has tools configured.
 
+## Session context
+
+Turn on **Send session context** (`send_session_context` in the API) to receive what Fish Audio knows about the session on every chat completions request. Your server can then tell which customer, phone line or tenant a request belongs to without reading it out of the prompt. It is off by default.
+    
+    
+    "session": {
+      "agent_id": "8f14e45fceea467a9b1c2d3e4f5a6b7c",
+      "channel": "phone_inbound",
+      "caller_number": "+14155550123",
+      "dialed_number": "+14155550100",
+      "caller_id_withheld": false,
+      "timezone": "America/New_York",
+      "language": "en",
+      "dynamic_variables": { "tenant": "acme" },
+      "metadata": { "order_ref": "SO-1042" },
+      "omitted": []
+    }
+    
+
+Field| Content  
+---|---  
+`agent_id`| The agent’s id.  
+`channel`| Where the session runs, with the same values as [`system.channel`](https://docs.fish.audio/agents/build/dynamic-variables).  
+`caller_number`| The other person’s number in E.164. On an outbound call, that is the person you called. `null` without a valid number, for example on a web session or when the caller hid it.  
+`dialed_number`| Your number. On an inbound call, the number that was called; on an outbound call, the number the call was placed from. `null` on a web session.  
+`caller_id_withheld`| `true` when the caller hid their number. `null` on a web session.  
+`timezone`, `language`| The ones this session uses.  
+`dynamic_variables`| The [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) this session uses: the values you passed, plus the agent’s defaults for the rest. System variables are not included. A variable set by the [keypad menu](https://docs.fish.audio/agents/telephony/keypad) appears once the caller has chosen.  
+`metadata`| The `metadata` you passed when creating the session or placing the call, or returned from the inbound call webhook.  
+`omitted`| The names of the fields left out because they were too large.  
+  
+  * `dynamic_variables` and `metadata` can each be up to 16 KB of JSON. A larger one is left out and named in `omitted`, and the call goes on as usual. If `metadata` is left out, read it from the [session](https://docs.fish.audio/api-reference/endpoint/agent/get-agent-session) with `session_id`. Metadata over the limit in an inbound call webhook’s response is not stored, so keep that response under 16 KB.
+  * Pass long numeric ids as strings. An integer above 9007199254740991 (2^53 - 1) can reach your endpoint as a different number, in `session` and in `fishaudio_extra_body`.
+  * The setting belongs to one endpoint. An endpoint in [LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback#models) has its own.
+  * `session` is never sent to OpenAI or Azure OpenAI hosts, which reject fields they don’t know. The three fields above aren’t sent there either.
+  * The numbers and metadata go to whoever runs the endpoint. Turn it on only for a server that should have them.
+
+
+
 ## Point the agent at your endpoint
 
 To set it up in the console:
 
   1. Open the agent’s **Configuration** and click the **Model** selector.
   2. Choose **\+ Custom LLM** at the bottom of the menu.
-  3. Enter the base URL, the model name and your API key. If your endpoint takes more than 10 seconds to start responding, also set **Response timeout (s)**. See Response timeout.
+  3. Enter the base URL, the model name and your API key. If your endpoint takes more than 10 seconds to start responding, also set **Response timeout (s)**. See Response timeout. To receive the caller’s number and other session data, turn on **Send session context**. See Session context.
   4. Click **Run test**. It sends one streaming turn with the agent’s prompt and tools, just like a live call.
   5. Click **Save and use**. The agent now uses your endpoint.
 
@@ -136,7 +176,7 @@ To set it up in the console:
   * Whether it accepted the tools.
   * The time to first token.
 
-Over the API, [Test Custom LLM](https://docs.fish.audio/api-reference/endpoint/agent/test-custom-llm) runs the same check on the custom LLM saved in your agent’s draft: save `llm.custom` first, test it, then publish. A problem with your endpoint comes back as `200` with the reason in `error`, not as an HTTP error. The saved endpoint appears under **Custom** in the selector. You can edit or remove it there. If you pick a platform model again, the endpoint, the stored key and any headers are removed. Through the API, set the `llm.custom` section on the agent’s [configuration](https://docs.fish.audio/agents/build/configuration#configure-through-the-api):
+With **Send session context** on, the test request carries a sample `session`, so an endpoint that rejects the field fails here rather than on a call. Over the API, [Test Custom LLM](https://docs.fish.audio/api-reference/endpoint/agent/test-custom-llm) runs the same check on the custom LLM saved in your agent’s draft: save `llm.custom` first, test it, then publish. A problem with your endpoint comes back as `200` with the reason in `error`, not as an HTTP error. The saved endpoint appears under **Custom** in the selector. You can edit or remove it there. If you pick a platform model again, the endpoint, the stored key and any headers are removed. Through the API, set the `llm.custom` section on the agent’s [configuration](https://docs.fish.audio/agents/build/configuration#configure-through-the-api):
     
     
     curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \
@@ -163,6 +203,7 @@ Field| Rules
 `api_key`| Sent to your endpoint as the `Authorization` bearer token. The field is write-only, so config and version reads return it as `null`. Omit it (or send `null`) on later patches to keep the stored key.  
 `headers`| Optional. Extra headers sent on every request to your endpoint. Names are case-insensitive, and values are printable ASCII. You can’t set headers the platform sends itself, such as `Authorization`, `Content-Type` or `Host`. Write-only like `api_key`: reads return `null`. Sending it replaces all stored headers, so include every header you want to keep. Omit it (or send `null`) to keep them; send `{}` to clear them.  
 `response_timeout_ms`| Optional. Milliseconds each request waits for your endpoint to start responding, from 1,000 to 60,000. The default is 10,000 (10 seconds), and reads return `null` while it is not set. Omit it (or send `null`) to keep the stored value; send `10000` to go back to the default. See Response timeout.  
+`send_session_context`| Optional boolean, `false` by default. `true` adds the `session` object to every request. Omit it (or send `null`) to keep the stored value while `base_url` stays the same. If you change `base_url` and omit it, it goes back to `false`.  
   
 The console doesn’t show or edit headers, so set them through the API. Saving the endpoint in the console keeps them, and **Run test** sends them while the base URL matches the saved one. Once [published](https://docs.fish.audio/agents/deploy/versions-publishing), every session of the agent generates on your endpoint, whether it starts from the web, a phone call, or a [preview call](https://docs.fish.audio/agents/test/preview-calls) in the Builder. Rotating the key or headers works the same way as any other config change. Patch the new values into the draft, then publish; sessions started after the publish use them. Send `{ "llm": { "custom": null } }` to switch back to platform models.
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/web-sdk/
 title: Voice Agents Web SDK - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:41.192533+00:00
+fetched_at: 2026-12-28T17:59:55.490934+00:00
 ---
 
 # Voice Agents Web SDK - Fish Audio
@@ -31,7 +31,7 @@ Back to top
 
 
 
-Deploy
+Web
 
 # Voice Agents Web SDK
 
@@ -263,6 +263,8 @@ Device ids come from `navigator.mediaDevices.enumerateDevices()`. To pick device
 
 Audio visualizer
     
+    
+    let rafId;
     
     function draw() {
       const fft = session.getOutputFrequencyData(); // Uint8Array

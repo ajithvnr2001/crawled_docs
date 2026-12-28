@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:16.574195+00:00
+fetched_at: 2026-12-28T18:00:01.810133+00:00
 ---
 
 # Errors - Fish Audio

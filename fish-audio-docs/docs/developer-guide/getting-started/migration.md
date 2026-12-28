@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.228204+00:00
+fetched_at: 2026-12-28T17:59:59.885135+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -40,7 +40,7 @@ OpenRouter| `https://api.fish.audio/compat/api/v1`| [Migrate from OpenRouter](ht
 ElevenLabs| `https://api.fish.audio/compat/elevenlabs`| [Migrate from ElevenLabs](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs)  
 Groq| `https://api.fish.audio/compat`| [Migrate from Groq](https://docs.fish.audio/developer-guide/compat/migrate-from-groq)  
   
-Moving an ElevenLabs voice agent? Agents need the Fish Audio SDK; [Voice agents](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#voice-agents) maps each call. The guides read the key from the `FISH_API_KEY` environment variable:
+With the ElevenLabs Python SDK, update to `elevenlabs` 2.67.0 or later before you set your Fish Audio key: some earlier releases don’t use the base URL for realtime text to speech. Moving an ElevenLabs voice agent? Agents need the Fish Audio SDK; [Voice agents](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#voice-agents) maps each call. The guides read the key from the `FISH_API_KEY` environment variable:
     
     
     export FISH_API_KEY="your_api_key"
@@ -64,7 +64,7 @@ Vercel AI SDK
         api_key=os.environ["FISH_API_KEY"],
         model="fish-audio/s3-pro",
         model_kwargs={"modalities": ["text", "audio"],
-                      "audio": {"voice": "", "format": "mp3"}},
+                      "audio": {"voice": "9a9cf47702da476aa4629e2506d4a857", "format": "mp3"}},
     )
     
     resp = llm.invoke("Hello from Fish Audio!")
@@ -87,7 +87,7 @@ Vercel AI SDK
     const { audio } = await generateSpeech({
       model: openai.speech("fish-audio/s3-pro"),
       text: "Hello from Fish Audio!",
-      voice: "",
+      voice: "9a9cf47702da476aa4629e2506d4a857", // Hannah, a public English voice
       outputFormat: "mp3",
     });
     fs.writeFileSync("hello.mp3", audio.uint8Array);
@@ -119,7 +119,7 @@ Model| What it is
 
 ## Voices
 
-For the model’s default voice, pass `voice=""` (OpenAI, OpenRouter, Groq) or `voice_id="default"` (ElevenLabs). To pick a specific one, pass a **voice ID** : browse the [Voice Library](https://docs.fish.audio/overview/platform) and copy the id of any voice, or make your own with [Voice Cloning](https://docs.fish.audio/features/voice-cloning) or [Voice Design](https://docs.fish.audio/features/voice-design). Vendor preset names (`nova`, `echo`, `Rachel`, …) don’t exist here.
+For the same voice on every call, pass a **voice ID** : browse the [Voice Library](https://docs.fish.audio/overview/platform) and copy the id of any voice, or make your own with [Voice Cloning](https://docs.fish.audio/features/voice-cloning) or [Voice Design](https://docs.fish.audio/overview/platform/create-voice/voice-design). `voice=""` (OpenAI, OpenRouter, Groq) and `voice_id="default"` (ElevenLabs) leave the voice to the model. Vendor preset names (`nova`, `echo`, `Rachel`, …) don’t exist here.
     
     
     # OpenAI / OpenRouter / Groq

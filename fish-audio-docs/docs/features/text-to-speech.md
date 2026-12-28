@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:43.827896+00:00
+fetched_at: 2026-12-28T17:59:55.931576+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -102,7 +102,7 @@ Send text, get back audio with `s3-pro`, billed to your API credit. The [Quick S
       --output welcome.mp3
     
 
-Install the SDK first: `pip install fish-audio-sdk`.
+Install the SDK first: `pip install fish-audio-sdk` in a [virtual environment](https://docs.fish.audio/developer-guide/sdk-guide/quickstart#1-install).
     
     
     from fishaudio import FishAudio
@@ -311,7 +311,7 @@ For real-time text streaming with `stream_websocket()`, see [Streaming Text to S
 
   * `start` and `end` are seconds from the start of `result.audio`, also for long text that is generated in several chunks.
   * A segment is usually one word without punctuation. Text written without spaces, such as Chinese, comes back one character per segment, and numbers follow the spoken reading after normalization: `$42.50` gives the segments `42` and `50`. Don’t expect segments to match your input text.
-  * When the API can’t time the text, for example text that is only punctuation or a sound tag such as `[sigh]`, the audio is still complete, but `segments` is `[]` and `duration` is `None`. In a long text, only some parts can lack timings: `segments` then has the timed words, and `duration` is `None` if the end of the audio has no timings. `duration` is the length the API reports, not one measured from the audio.
+  * When the API can’t time the text, for example text that is only a sound tag such as `[sigh]`, the audio is still complete, but `segments` is `[]` and `duration` is `None`. In a long text, only some parts can lack timings: `segments` then has the timed words, and `duration` is `None` if the end of the audio has no timings. `duration` is the length the API reports, not one measured from the audio.
 
 To use audio and timings while they arrive, call `tts.stream_with_timestamps()`. Each event carries the next piece of audio in `event.audio`, which can be empty, and `stream.segments` holds the timings received so far on the timeline of the complete audio:
     
@@ -363,7 +363,7 @@ Pick a format for your delivery channel, and tune bitrate to trade size against 
 Format| Notes  
 ---|---  
 `mp3` (default)| good size/quality balance; set `mp3_bitrate` to `64`, `128`, or `192`  
-`wav`| uncompressed, highest quality; set `sample_rate` (e.g. `44100`)  
+`wav`| uncompressed, highest quality; set `sample_rate` (e.g. `44100`). If a library cannot read the file or reports a wrong length, see [WAV header](https://docs.fish.audio/developer-guide/compat/capabilities#audio-formats)  
 `pcm`| raw samples, no container; for low-latency playback and telephony pipelines  
 `opus`| efficient for streaming; bitrate is automatic by default (`-1000`), or set `opus_bitrate` to `24000`, `32000`, `48000`, or `64000` (bps; in the Python SDK’s `TTSConfig`, `24`, `32`, `48`, or `64`)  
       

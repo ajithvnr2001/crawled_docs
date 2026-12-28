@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/models/
 title: MCP image and video models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:57.981695+00:00
+fetched_at: 2026-12-28T17:59:59.103551+00:00
 ---
 
 # MCP image and video models - Fish Audio
@@ -49,7 +49,7 @@ This uses `list_my_workspaces`, `estimate_image_generation`, and `estimate_video
 
 ## Catalog updates
 
-**December 17, 2026** — This snapshot includes Nano Banana 3 (text and reference edits up to 8K) and HappyWan (text, image, reference, and video editing). To compare them, ask your assistant to show the default settings and requirements for each. Always use a fresh estimate before submitting a job.
+**December 26, 2026** — Added Seedance 2.6 and Seedance 2.6 Flash. **December 22, 2026** — Added Topaz Video for upscaling. **December 21, 2026** — Added WAN 3.0 Prime, HappyWan Prime, WAND Vega 1.5 Pro, and WAND Vega 1.0 Pro. **December 17, 2026** — This snapshot includes Nano Banana 3 (text and reference edits up to 8K) and HappyWan (text, image, reference, and video editing). To compare them, ask your assistant to show the default settings and requirements for each. Always use a fresh estimate before submitting a job.
 
 ## Images
 
@@ -89,6 +89,7 @@ Topaz HD| `topaz/image/enhance`| `upscale`| 1× / 1.25× / 1.5× / 2× / 3× / 4
 
 Model| Model ID| Operations| Output options or input length| Credits  
 ---|---|---|---|---  
+Topaz Video| `topaz/video/upscale`| `upscale`| Model default| 2,760 / second  
 Kling 2.6 Pro| `kling-2-6-pro`| `t2v`, `i2v`| 5s / 10s| 12,300  
 Kling V3 Pro| `kling-3-pro`| `t2v`, `i2v`| 5s / 10s| 13,330  
 Kling 4.0| `kling-4-0`| `t2v`, `edit`, `i2v`, `reference`, `reference_video`, `reference_video_start`| 720p / 1080p / 2k / 4k, 3–30s| 18,900  
@@ -102,14 +103,21 @@ MiniMax H3 Max Turbo| `minimax-h3-max-turbo`| `t2v`, `i2v`| 480P / 768P / 1080P,
 MiniMax H3 Fast| `minimax-sol-h3`| `t2v`, `i2v`, `reference`, `reference_video`| 480P / 720P / 1080P, 4–15s| 1,150  
 MiniMax H3 Max Recast| `minimax-h3-max-recast`| `edit`| 768P / 1080P, video 5–30s| 8,060 / second  
 WAN 3.0| `wan-3-0`| `t2v`, `i2v`, `reference`, `reference_audio`, `reference_video`| 480p / 720p / 1080p, 2–30s| 18,560  
+WAN 3.0 Prime| `wan-3-0-prime`| `t2v`, `i2v`, `reference`, `reference_audio`, `reference_video`| 480p / 720p / 1080p, 2–30s| 24,150  
 HappyWan| `happy-wan`| `t2v`, `i2v`, `reference`, `reference_audio`, `reference_video`| 480p / 720p / 1080p, 2–45s| 17,250  
 HappyWan| `happy-wan`| `edit`| 480p / 720p / 1080p, video 2–45s| 3,450 / second  
+HappyWan Prime| `happy-wan-prime`| `t2v`, `i2v`, `reference`, `reference_audio`, `reference_video`| 480p / 720p / 1080p, 2–45s| 24,150  
+HappyWan Prime| `happy-wan-prime`| `edit`| 480p / 720p / 1080p, video 2–45s| 4,830 / second  
+WAND Vega 1.5 Pro| `wand-vega-1-5-pro`| `t2v`, `i2v`, `reference`, `reference_video`| 720p / 1080p, 4–30s| 28,400  
+WAND Vega 1.0 Pro| `wand-vega-1-0-pro`| `t2v`, `i2v`, `reference`, `reference_video`| 720p / 1080p, 4–15s| 19,000  
 Gemini Omni Flash 1.2| `gemini-omni-flash-1.2`| `t2v`, `i2v`, `reference`| 360p / 720p / 1080p / 4k, 3–15s| 22,640  
 Gemini Omni Flash 1.2| `gemini-omni-flash-1.2`| `edit`| 360p / 720p / 1080p / 4k, video 0–15s| 2,830 / second  
 Gemini Omni Flash 1.2 Upscale| `gemini-omni-flash-1.2-upscale`| `upscale`| 720p / 1080p / 4k, video 0–15s| 2,830 / second  
 Seedance 2.0| `seedance-2.0`| `t2v`| 480p / 720p / 1080p, 4–15s| 6,528  
 Seedance 2.0| `seedance-2.0`| `i2v`, `i2v_ref`, `i2v_start_end`, `i2v_start_ref`, `i2v_start_end_ref`| 480p / 720p / 1080p, 4–15s| 6,920  
 Seedance 2.0| `seedance-2.0`| `t2v_video_ref`| 480p / 720p / 1080p, 4–15s| 13,056  
+Seedance 2.6| `seedance-2.6`| `t2v`, `i2v`, `reference`, `reference_video`| 720p / 1080p / 4k, 4–30s| 39,400  
+Seedance 2.6 Flash| `seedance-2.6-flash`| `t2v`, `i2v`, `reference`, `reference_video`| 720p / 1080p, 4–30s| 15,850  
 Seedance 2.5| `seedance-2.5`| `t2v`, `i2v`, `reference`| 480p / 720p / 1080p, 4–30s| 12,488  
 Seedance 2.5| `seedance-2.5`| `reference_video`| 480p / 720p / 1080p, 4–30s| 24,976  
 Seedance 2.0 Fast| `seedance-2.0-fast`| `t2v`, `i2v`| 480p / 720p, 4–15s| 7,600  
@@ -145,4 +153,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/mcp/models.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/mcp/models)
 
-[Tools](https://docs.fish.audio/overview/mcp/tools)[Scopes & Spend Limits](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes)
+[Voice Agents](https://docs.fish.audio/overview/mcp/voice-agents)[Skills for coding agents](https://docs.fish.audio/developer-guide/resources/coding-agents)

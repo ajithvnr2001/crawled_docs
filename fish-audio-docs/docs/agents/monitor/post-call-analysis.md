@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/post-call-analysis/
 title: Voice Agent Post-call Analysis & Data Extraction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:23.028559+00:00
+fetched_at: 2026-12-28T18:00:12.154272+00:00
 ---
 
 # Voice Agent Post-call Analysis & Data Extraction - Fish Audio
@@ -247,11 +247,11 @@ JavaScript
 Python
     
     
-    const response = await fetch(
-      `https://api.fish.audio/v1/agent/sessions/${sessionId}`,
-      { headers: { Authorization: `Bearer ${process.env.FISH_API_KEY}` } }
-    );
-    const session = await response.json();
+    // fish-audio 0.11.0 or later
+    import { FishAudioClient } from "fish-audio";
+    
+    const { agents } = new FishAudioClient(); // reads FISH_API_KEY
+    const session = await agents.sessions.get(sessionId);
     const analysis = session.analysis;
     
     if (analysis?.status === "completed") {
@@ -269,25 +269,21 @@ Python
     
     
     
-    import os
-    import httpx
+    # fish-audio-sdk 1.13.0 or later
+    from fishaudio import FishAudio
     
-    response = httpx.get(
-        f"https://api.fish.audio/v1/agent/sessions/{session_id}",
-        headers={"Authorization": f"Bearer {os.environ['FISH_API_KEY']}"},
-    )
-    response.raise_for_status()
-    analysis = response.json().get("analysis")
+    client = FishAudio()  # reads FISH_API_KEY
+    analysis = client.agents.sessions.get(session_id).analysis
     
-    if analysis and analysis["status"] == "completed":
-        fields = {entry["name"]: entry["value"] for entry in analysis["data"]}
+    if analysis and analysis.status == "completed":
+        fields = {entry.name: entry.value for entry in analysis.data}
         print(
             {
                 "order_number": fields.get("order_number"),
                 "refund_amount": fields.get("refund_amount"),
                 "callback_requested": fields.get("callback_requested"),
                 "issue_category": fields.get("issue_category"),
-                "output_limit_reached": analysis["output_limit_reached"],
+                "output_limit_reached": analysis.output_limit_reached,
             }
         )
     

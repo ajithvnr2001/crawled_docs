@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:46.645500+00:00
+fetched_at: 2026-12-28T17:59:56.325149+00:00
 ---
 
 # Errors - Fish Audio
@@ -49,9 +49,14 @@ Log the `x-fish-trace-id` header of text-to-speech and speech-to-text responses,
 What you see| Cause| What to do  
 ---|---|---  
 The saved audio file is tiny or won’t play| The request failed and its JSON error body was saved as audio| Check the status before you write the file. With curl, add `--fail`. The SDKs raise an error instead.  
+A `200` or a normal stream, but the audio is blank or does not say your text| There were no words to speak: only tags such as `[break]`, or, on the [realtime WebSocket](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live), only empty text, punctuation or emoji| Check that the text you send has words.  
 `401` although your key looks right| `missing_api_key`: the `Authorization` header did not arrive, or does not start with `Bearer `. `invalid_api_key`: the key is mistyped, deleted, or from another account| Send `Authorization: Bearer <key>` with the key you stored when you created it. A key is shown only once: if you no longer have it, create a new one on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=errors).  
 `402` although your account has credits| The API spends API credit (and the subscription credit of an API plan), not the credits of a fish.audio app subscription (`insufficient_balance`). Or the key reached its own spend limit (`api_key_spend_limit_exceeded`)| Add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=errors), or raise the key’s limit on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=errors).  
 `400` `Reference not found`| The `reference_id` does not name a voice the API can find| Copy the id again: on [My Voices](https://fish.audio/app/my-voices/?utm_source=docs&utm_medium=content&utm_content=errors), open the voice’s menu and choose **Copy Model Id**.  
+`400` `Text contains no speakable content`| The `text` of an HTTP text-to-speech request is empty, or has no words: only spaces, punctuation, emoji or speaker tags| Send text with at least one word.  
+`400` `Reference audio too long`| All the reference audio of the request, from `references` or from the voices in `reference_id`, adds up to more than the model accepts| Send fewer or shorter clips, or a voice made from a shorter recording: [10 to 30 seconds](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning) of clean speech is enough.  
+`400` `Reference Audio is not valid, please check your reference audio`| A clip in `references` is empty, is not an audio file the API can read, is longer than 5 minutes, or went to `POST /v1/tts` as base64 in JSON| Check that the file plays, and send its bytes with [MessagePack](https://docs.fish.audio/features/text-to-speech#direct-api-messagepack), as the SDKs do. Cut a long clip to 10 to 30 seconds, and its `text` to match.  
+`400` `Total duration of audios is too long, ...` on `POST /model`| The `voices` files add up to more than 270 seconds| Send fewer or shorter clips.  
 `400` `Failed to parse json request body: unknown variant ...`| A field has a value that is not allowed, for example `"format": "xyz"`| The message lists the allowed values.  
 `429` with only a few requests running| Every request in progress and every open speech-to-text, Realtime or Duplex connection holds a slot of its product’s [concurrency limit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits) until it ends; a text-to-speech WebSocket holds one while it synthesizes (`concurrency_exceeded`)| Close connections you no longer use, then retry with backoff.  
 A WebSocket connection fails at once, or closes| The upgrade was refused with an HTTP status, or the session ended with a close code| See WebSocket errors.  

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/overview/
 title: Voice Agents Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:25.449800+00:00
+fetched_at: 2026-12-28T17:59:59.174015+00:00
 ---
 
 # Voice Agents Overview - Fish Audio
@@ -26,7 +26,7 @@ Get Started
 
 Copy pageCopy page
 
-Build voice agents in the console, ship them with the REST API and SDKs, and put them on the phone
+Build voice agents in the console, ship them with the REST API and SDKs, and put them on the phone. One account and one API key cover listening, thinking (the LLM), and speaking.
 
 Copy pageCopy page
 

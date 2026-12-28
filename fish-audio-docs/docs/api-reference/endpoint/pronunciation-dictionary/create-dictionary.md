@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/create-dictionary/
 title: Create Dictionary - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:46.720376+00:00
+fetched_at: 2026-12-28T18:00:08.168612+00:00
 ---
 
 # Create Dictionary - Fish Audio

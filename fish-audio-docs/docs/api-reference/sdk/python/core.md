@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:15.398890+00:00
+fetched_at: 2026-12-28T17:59:55.044937+00:00
 ---
 
 # Core - Fish Audio
@@ -161,12 +161,12 @@ The error text when httpx-ws closed the connection over a server message.
     class WebSocketOptions()
     
 
-Options for configuring WebSocket connections. All options except `additional_headers` are passed to httpx_ws’s connect_ws/aconnect_ws functions when they are set. An option left as None is not passed, so httpx-ws’s own default is used (for `max_message_size_bytes` the SDK’s default, see below). For complete documentation, see <https://frankie567.github.io/httpx-ws/reference/httpx_ws/> **Attributes** :
+Options for configuring WebSocket connections. All options except `additional_headers` are passed to httpx_ws’s connect_ws/aconnect_ws functions when they are set. An option left as None is not passed, so httpx-ws’s own default is used, except where the SDK sets its own: `max_message_size_bytes`, and `queue_size` for the synchronous `duplex.converse` (see below). For complete documentation, see <https://frankie567.github.io/httpx-ws/reference/httpx_ws/> **Attributes** :
 
   * `keepalive_ping_timeout_seconds` \- Maximum delay the client will wait for an answer to its Ping event. If the delay is exceeded, the connection is closed and the SDK raises `WebSocketConnectionError`. Default: 20 seconds.
   * `keepalive_ping_interval_seconds` \- Interval at which the client will automatically send a Ping event to keep the connection alive. Default: 20 seconds. None means the default, so pings cannot be turned off with this option; to make them rare, pass a large interval.
   * `max_message_size_bytes` \- The largest message, in bytes, accepted from the server. A larger one closes the connection with a WebSocketError that says so (with httpx-ws 0.10 and later; older httpx-ws accepts any size). Default: 64 MiB, see `DEFAULT_MAX_MESSAGE_SIZE_BYTES`. The SDK passes this default itself, so httpx-ws’s own default of 64 KiB is never used.
-  * `queue_size` \- Size of the queue where received messages will be held until they are consumed. If the queue is full, the client will stop receiving messages from the server until the queue has room available. Default: 512.
+  * `queue_size` \- With `FishAudio`, how many received messages are held until they are consumed. If the queue is full, the client will stop receiving messages from the server until the queue has room available. Default: 512, or 256 for `duplex.converse`. It has no effect with `AsyncFishAudio`, where `tts.stream_websocket` holds one audio chunk, and `asr.stream_websocket` and `duplex.converse` hold 256 events.
   * `additional_headers` \- Extra headers to send on the WebSocket handshake, for example `{"traceparent": ...}`. They are merged as `RequestOptions.additional_headers` are on an HTTP call: an `Authorization` here replaces the API key and a `User-Agent` is appended to the SDK’s own, in any casing; each is sent once, and with two spellings the last one given is used. `model` is always the method’s argument. The dict is not modified.
 
 **Notes** : Descriptions of the httpx_ws options adapted from httpx_ws documentation.
@@ -215,6 +215,10 @@ Options that can be provided on a per-request basis to override client defaults.
 
 **Example** :
     
+    
+    from fishaudio import FishAudio, RequestOptions
+    
+    client = FishAudio()  # reads FISH_API_KEY
     
     client.tts.convert(text="Hello", request_options=RequestOptions(timeout=30))
     
@@ -1012,7 +1016,7 @@ Initialize the stream. **Arguments** :
     def segments() -> list[TTSTimestampSegment]
     
 
-Timings received so far, in speaking order. Times are in seconds from the start of the complete audio. Entries near the end can still be corrected by later events, so read this again after each event instead of appending to an earlier copy. Empty until the first timings arrive, and it stays empty when the API has no timings for the text (for example text without words). The audio still arrives in full.
+Timings received so far, in speaking order. Times are in seconds from the start of the complete audio. Entries near the end can still be corrected by later events, so read this again after each event instead of appending to an earlier copy. Empty until the first timings arrive, and it stays empty when the API has no timings for the text (for example only a sound tag). The audio still arrives in full.
 
 #### close
     
@@ -1083,7 +1087,7 @@ Initialize the stream. **Arguments** :
     def segments() -> list[TTSTimestampSegment]
     
 
-Timings received so far, in speaking order. Times are in seconds from the start of the complete audio. Entries near the end can still be corrected by later events, so read this again after each event instead of appending to an earlier copy. Empty until the first timings arrive, and it stays empty when the API has no timings for the text (for example text without words). The audio still arrives in full.
+Timings received so far, in speaking order. Times are in seconds from the start of the complete audio. Entries near the end can still be corrected by later events, so read this again after each event instead of appending to an earlier copy. Empty until the first timings arrive, and it stays empty when the API has no timings for the text (for example only a sound tag). The audio still arrives in full.
 
 #### aclose
     

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/widget/
 title: Voice Agent Widget - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:41.381089+00:00
+fetched_at: 2026-12-28T18:00:12.231672+00:00
 ---
 
 # Voice Agent Widget - Fish Audio
@@ -26,7 +26,7 @@ Back to top
 
 
 
-Deploy
+Web
 
 # Voice Agent Widget
 

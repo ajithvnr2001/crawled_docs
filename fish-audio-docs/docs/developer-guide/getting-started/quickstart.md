@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:45.144391+00:00
+fetched_at: 2026-12-28T17:59:54.614172+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -75,9 +75,17 @@ The examples on this page use [`s3-pro`](https://docs.fish.audio/developer-guide
 Set your API key
 
 Store your API key as an environment variable. Every example reads it from `FISH_API_KEY`:
+
+macOS or Linux
+
+Windows PowerShell
     
     
     export FISH_API_KEY="replace_me"
+    
+    
+    
+    $env:FISH_API_KEY = "replace_me"
     
 
 2
@@ -113,10 +121,21 @@ Run this [cURL](https://curl.se/) command:
 
 `--fail` makes curl stop with an error instead of saving an error response as `welcome.mp3`. `returned error: 401` means the API key is missing or invalid. See If your first request fails.
 
-Install the SDK:
+In a new directory, create a virtual environment and install the SDK:
+
+macOS or Linux
+
+Windows PowerShell
     
     
+    python3 -m venv .venv
+    source .venv/bin/activate
     pip install fish-audio-sdk
+    
+    
+    
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install fish-audio-sdk
     
 
 Save this as `first_request.py`:
@@ -137,9 +156,17 @@ Save this as `first_request.py`:
     
 
 Then run it:
+
+macOS or Linux
+
+Windows PowerShell
     
     
     python first_request.py
+    
+    
+    
+    .venv\Scripts\python.exe first_request.py
     
 
 In a new directory, install the SDK (Node.js 20 or later):

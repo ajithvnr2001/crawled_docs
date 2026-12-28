@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:52.584673+00:00
+fetched_at: 2026-12-28T17:59:57.797022+00:00
 ---
 
 # Types - Fish Audio
@@ -6670,7 +6670,7 @@ This event’s snapshot with times measured from the start of the complete audio
     class TTSTimestampResult(BaseModel)
     
 
-Complete audio together with the timing of its text. The API cannot always time the text, for example when it contains no words (only punctuation or a sound tag such as “[sigh]”). The audio is complete in that case too, but `segments` is empty and `duration` is None. Parts of a long text can also be missing from `segments` for the same reason. **Attributes** :
+Complete audio together with the timing of its text. The API cannot always time the text, for example when it is only a sound tag such as “[sigh]”. The audio is complete in that case too, but `segments` is empty and `duration` is None. Parts of a long text can also be missing from `segments` for the same reason. **Attributes** :
 
   * `audio` \- Complete audio as bytes
   * `segments` \- Timing entries (usually words) in speaking order, with times in seconds from the start of `audio`. Empty when the API returned no timings.

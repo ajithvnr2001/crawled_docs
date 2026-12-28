@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/apikey/get-self-api-key/
 title: Get Current API Key - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:53.864518+00:00
+fetched_at: 2026-12-28T18:00:10.337629+00:00
 ---
 
 # Get Current API Key - Fish Audio
@@ -370,6 +370,16 @@ required
 
 Bearer authentication header of the form `Bearer <token>`, where `<token>` is your auth token.
 
+#### Query Parameters
+
+include_agent_context
+
+boolean
+
+default:false
+
+Resolve the team name and the key owner's effective workspace for creating agents. Requires agents:read or agents:write for these extra fields.
+
 #### Response
 
 200
@@ -428,6 +438,18 @@ string<date-time> | null
 
 required
 
+team_name
+
+string | null
+
+Team display name when the requested agent context is available.
+
+agent_workspace_id
+
+string | null
+
+Workspace used for new agents. Available with include_agent_context and Agent read or write access.
+
 scopes
 
 string[]
@@ -482,4 +504,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/apikey/get-self-api-key.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/apikey/get-self-api-key)
 
-[Get User Package](https://docs.fish.audio/api-reference/endpoint/wallet/get-user-package)[Mint One-Time Ephemeral Token](https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token)
+[Delete Version](https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/delete-version)[Mint One-Time Ephemeral Token](https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token)

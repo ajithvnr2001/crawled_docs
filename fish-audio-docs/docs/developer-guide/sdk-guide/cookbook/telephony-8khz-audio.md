@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/telephony-8khz-audio/
-title: Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio
+title: Telephony audio: 8 kHz mu-law voice agents and IVR prompts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.882419+00:00
+fetched_at: 2026-12-28T17:59:58.357132+00:00
 ---
 
-# Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio
+# Telephony audio: 8 kHz mu-law voice agents and IVR prompts - Fish Audio
 
 > Source: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/telephony-8khz-audio/
 
@@ -15,19 +15,25 @@ Back to top
 
   * Prerequisites
   * Recipe
+  * 8 kHz mu-law in and out
   * Related
 
 
 
 Text to Speech
 
-# Telephony-grade audio (8 kHz) for IVR and phone
+# Telephony audio: 8 kHz mu-law voice agents and IVR prompts
 
 Copy pageCopy page
 
-Generate 8 kHz mono WAV/PCM that matches the narrowband sample rate phone networks expect for IVR and call-center playback
+Run a voice agent on a phone line with 8 kHz mu-law (G.711) in and out, and generate 8 kHz WAV or PCM prompts for IVR
 
 Copy pageCopy page
+
+  * **Live voice agent on a call:** Fish Realtime takes and returns 8 kHz mu-law.
+  * **Recorded prompts for IVR:** generate them at 8 kHz with text to speech, as in the recipe.
+
+
 
 ## Prerequisites
 
@@ -55,7 +61,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-Phone networks carry narrowband audio at 8 kHz. Generating at a higher rate just forces the carrier to downsample on the way through, wasting bandwidth and often softening the result. Synthesize at 8 kHz directly and the bytes are ready to hand to your IVR or SIP stack. Set the sample rate on [`TTSConfig`](https://docs.fish.audio/api-reference/sdk/python/types#ttsconfig-objects) (it is not a top-level argument) and write the WAV to disk. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
+Phone networks carry narrowband audio at 8 kHz. Generating at a higher rate just forces the carrier to downsample on the way through, wasting bandwidth and often softening the result. Synthesize at 8 kHz directly and the audio already matches the line’s sample rate. In Python, set the sample rate on [`TTSConfig`](https://docs.fish.audio/api-reference/sdk/python/types#ttsconfig-objects) (it is not a top-level argument); in JavaScript and REST, `sample_rate` is a top-level field. Then write the WAV to disk. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
 
 Synchronous
 
@@ -119,7 +125,7 @@ JavaScript
     await writeFile("out.wav", Buffer.concat(chunks));
     
 
-The output is a mono 8 kHz WAV, the standard for G.711 PCM telephony. For a headerless stream to feed straight into a SIP or RTP pipeline, switch to raw PCM with `format="pcm"`; the sample rate stays on `TTSConfig`.
+The output is a mono 8 kHz WAV with 16-bit linear PCM. For a headerless stream, switch to raw PCM with `format="pcm"`; the sample rate stays on `TTSConfig`. If your phone system expects mu-law (G.711), encode the PCM to mu-law before you send it to the line.
     
     
     audio = client.tts.convert(
@@ -142,9 +148,29 @@ API (curl)
 
 8 kHz discards everything above ~4 kHz, so plosives and sibilance lose detail. Keep prompts short and articulate, and reserve higher sample rates (16/24 kHz) for VoIP or recordings that never touch the legacy phone network.
 
+## 8 kHz mu-law in and out
+
+For a live call, connect to [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (`wss://api.fish.audio/v1/realtime?model=realtime-1-mini`). It takes and returns 8 kHz mu-law (G.711, PCMU), so on a mu-law line the audio needs no conversion. A [scoped key](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes) needs `realtime:write`. Set both formats to `audio/pcmu` in a `session.update` before you send any audio:
+    
+    
+    {
+      "type": "session.update",
+      "session": {
+        "type": "realtime",
+        "audio": {
+          "input": { "format": { "type": "audio/pcmu" } },
+          "output": { "format": { "type": "audio/pcmu" } }
+        }
+      }
+    }
+    
+
+Send the caller’s audio without gaps, silence included, as base64 in `input_audio_buffer.append`; in mu-law, silence is the byte `0xFF`. Decode the base64 in each `response.output_audio.delta` and send the bytes to the line; [Playing the agent’s audio](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#playing-the-agent%E2%80%99s-audio) covers buffering and interruptions. For A-law, see [Audio formats](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#audio-formats). To use your own language model, the [Duplex API](https://docs.fish.audio/features/duplex-api) takes mu-law with `"encoding": "mulaw"` and `"sample_rate": 8000`, and by default returns 16-bit PCM at the same rate: encode that to mu-law for the line.
+
 ## Related
 
   * [Text-to-Speech guide](https://docs.fish.audio/features/text-to-speech)
+  * [Fish Realtime](https://docs.fish.audio/features/fish-realtime)
   * [Stream TTS to a file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file)
 
 
@@ -155,4 +181,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/sdk-guide/cookbook/telephony-8khz-audio.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/sdk-guide/cookbook/telephony-8khz-audio)
 
-[Stream TTS to a file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file)[Generate speech with SRT/VTT captions](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/speech-with-captions)
+[Long text in one voice](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/long-text-one-voice)[Generate speech with SRT/VTT captions](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/speech-with-captions)

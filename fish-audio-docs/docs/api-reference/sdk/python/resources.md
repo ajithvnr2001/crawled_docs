@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:51.883349+00:00
+fetched_at: 2026-12-28T17:59:54.503084+00:00
 ---
 
 # Resources - Fish Audio
@@ -5908,7 +5908,7 @@ Listen to the caller again.
     class AsyncDuplexStream(_AsyncSessionStream[DuplexEvent])
     
 
-A Duplex API Converse session (async). Iterate it with `async for`; the first event is `session.started`. The connection opens on the first iteration. The SDK reads your audio source in a task from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. `aclose()` ends the session at once, and so does leaving an `async with` block (a bare `break` does not, so use `async with`), and cancelling the task that reads: the `CancelledError` is raised there. Read from one task at a time. Up to 256 events wait for a slow reader; beyond that the SDK stops reading from the server. Server audio never stops, so do not await slow work (an LLM call, a tool) in the loop: start it with `asyncio.create_task` and keep reading.
+A Duplex API Converse session (async). Iterate it with `async for`; the first event is `session.started`. The connection opens on the first iteration. The SDK reads your audio source in a task from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. Cancelling a call that sends, or a timeout around it, does not take back a message it has begun to send. A call still waiting for its turn sends nothing. `aclose()` ends the session at once, and so does leaving an `async with` block (a bare `break` does not, so use `async with`), and cancelling the task that reads: the `CancelledError` is raised there. Read from one task at a time. Up to 256 events wait for a slow reader; beyond that the SDK stops reading from the server. Server audio never stops, so do not await slow work (an LLM call, a tool) in the loop: start it with `asyncio.create_task` and keep reading.
 
 #### reply_text
     
@@ -6013,6 +6013,8 @@ Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it 
 **Returns** : The token, with `headers` of the response **Example** :
     
     
+    from fishaudio import FishAudio
+    
     client = FishAudio(api_key="...")  # a Scoped key with tokens:mint
     minted = client.auth.tokens.create(
         scopes=["stt:write"],
@@ -6055,6 +6057,8 @@ Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it 
 
 **Returns** : The token, with `headers` of the response **Example** :
     
+    
+    from fishaudio import AsyncFishAudio
     
     client = AsyncFishAudio(api_key="...")  # a Scoped key with tokens:mint
     minted = await client.auth.tokens.create(
@@ -6342,6 +6346,8 @@ List available voices/models. Sent again after a lost connection, 408, 429 or 5x
 **Returns** : One page of voices, with the paging fields of the response. Read `total` as a count only when `total_is_exact` is True; request the next page while `has_more` is True **Example** :
     
     
+    from fishaudio import FishAudio
+    
     client = FishAudio(api_key="...")
     
     # List your own voices, one page at a time
@@ -6383,6 +6389,8 @@ Get voice by ID. Sent again after a lost connection, 408, 429 or 5xx, at most `r
 **Returns** : Voice model details **Example** :
     
     
+    from fishaudio import FishAudio
+    
     client = FishAudio(api_key="...")
     voice = client.voices.get("voice_id_here")
     print(voice.title, voice.description)
@@ -6419,6 +6427,8 @@ Create/clone a new voice. The SDK never sends it again itself, also not after a 
 
 **Returns** : Created voice model **Example** :
     
+    
+    from fishaudio import FishAudio
     
     client = FishAudio(api_key="...")
     
@@ -6458,6 +6468,8 @@ Update voice metadata. The SDK never sends it again itself, also not after a los
 **Example** :
     
     
+    from fishaudio import FishAudio
+    
     client = FishAudio(api_key="...")
     client.voices.update(
         "voice_id_here",
@@ -6481,6 +6493,8 @@ Delete a voice. The SDK never sends it again itself, also not after a lost conne
 
 **Example** :
     
+    
+    from fishaudio import FishAudio
     
     client = FishAudio(api_key="...")
     client.voices.delete("voice_id_here")
@@ -6668,7 +6682,7 @@ Keep an idle session open. Rarely needed: WebSocket pings count as activity.
     class AsyncASRRealtimeStream(_AsyncSessionStream[ASRRealtimeEvent])
     
 
-A realtime speech-to-text session (async). Iterate it with `async for` for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as an async context manager (or call `aclose()`) if you keep a reference to it after leaving the loop. Closing cancels the task that reads the audio stream and closes the stream if it is an async generator. Up to 256 events are buffered for a consumer that reads slowly; beyond that the session stops reading from the server until the consumer catches up. Read the events from one task at a time: a read started while another is waiting raises `RuntimeError`. A read that was cancelled (for example by `asyncio.wait_for`) loses nothing; just read again. The control methods send a message at the current position in the audio stream; they can be awaited once `session_started` has been received. Keep reading: when you stop, the SDK buffers a few hundred events and then stops reading from the connection, which also stops it answering keepalive pings. A consumer that stays stalled past the keepalive timeout (20 s by default, see `ws_options`) while events keep arriving loses the connection.
+A realtime speech-to-text session (async). Iterate it with `async for` for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as an async context manager (or call `aclose()`) if you keep a reference to it after leaving the loop. Closing cancels the task that reads the audio stream and closes the stream if it is an async generator. Up to 256 events are buffered for a consumer that reads slowly; beyond that the session stops reading from the server until the consumer catches up. Cancelling a call that sends, or a timeout around it, does not take back a message it has begun to send. A call still waiting for its turn sends nothing. Read the events from one task at a time: a read started while another is waiting raises `RuntimeError`. A read that was cancelled (for example by `asyncio.wait_for`) loses nothing; just read again. The control methods send a message at the current position in the audio stream; they can be awaited once `session_started` has been received. Keep reading: when you stop, the SDK buffers a few hundred events and then stops reading from the connection, which also stops it answering keepalive pings. A consumer that stays stalled past the keepalive timeout (20 s by default, see `ws_options`) while events keep arriving loses the connection.
 
 #### send
     
@@ -6926,7 +6940,7 @@ Convert text to speech and return the audio with word-level timestamps. This is 
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Raises** :
+**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example only a sound tag), `segments` is empty and `duration` is None. **Raises** :
 
   * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402), or a 2xx that is not `text/event-stream` (`APIError` itself; its body is not read).
   * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
@@ -6980,7 +6994,7 @@ Stream text and receive audio in real-time via WebSocket. Perfect for conversati
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `max_workers` \- ThreadPoolExecutor workers for concurrent sender
-  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
+  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. For example, a longer wait for the answer to a keepalive ping. See WebSocketOptions class for available parameters.
   * `auto_flush` \- When the text sent so far ends a sentence and text_stream then gives nothing for 300 ms, send one FlushEvent, so the server speaks that sentence during the pause instead of holding it until more text or the end of the stream. Not after a number followed by a period (“3.”). Set False to decide every flush yourself with FlushEvent.
 
 **Returns** : Iterator of audio bytes. `close()` it from any thread, for example a timer: a loop waiting for audio in another thread then stops waiting within a quarter second, ends without an error and closes the connection. **Raises** :
@@ -7024,6 +7038,8 @@ Stream text and receive audio in real-time via WebSocket. Perfect for conversati
             f.write(audio_chunk)
     
     # With references parameter
+    with open("reference.wav", "rb") as f:
+        audio_bytes = f.read()
     with open("output.mp3", "wb") as f:
         for audio_chunk in client.tts.stream_websocket(
             text_generator(),
@@ -7031,8 +7047,8 @@ Stream text and receive audio in real-time via WebSocket. Perfect for conversati
         ):
             f.write(audio_chunk)
     
-    # With WebSocket options for long-running generations
-    # Useful if you're generating very long responses that may take >20 seconds
+    # With WebSocket options: wait up to 60 seconds for the answer to a
+    # keepalive ping
     ws_options = WebSocketOptions(keepalive_ping_timeout_seconds=60.0)
     with open("output.mp3", "wb") as f:
         for audio_chunk in client.tts.stream_websocket(
@@ -7250,7 +7266,7 @@ Convert text to speech and return the audio with word-level timestamps (async). 
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Raises** :
+**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example only a sound tag), `segments` is empty and `duration` is None. **Raises** :
 
   * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402), or a 2xx that is not `text/event-stream` (`APIError` itself; its body is not read).
   * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
@@ -7306,7 +7322,7 @@ Stream text and receive audio in real-time via WebSocket (async). Perfect for co
   * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
-  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
+  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. For example, a longer wait for the answer to a keepalive ping. See WebSocketOptions class for available parameters.
   * `auto_flush` \- When the text sent so far ends a sentence and text_stream then gives nothing for 300 ms, send one FlushEvent, so the server speaks that sentence during the pause instead of holding it until more text or the end of the stream. Not after a number followed by a period (“3.”). Set False to decide every flush yourself with FlushEvent.
 
 **Returns** : Async iterator of audio bytes. `await aclose()` it from another task to stop a loop that is waiting for audio: that loop ends without an error, and `aclose()` returns once the connection has closed, or after a bounded wait (about 1.5 s) when the server is not reading; the close then finishes in the background. **Raises** :
@@ -7331,51 +7347,53 @@ Stream text and receive audio in real-time via WebSocket (async). Perfect for co
         yield "async streaming!"
     
     # Simple usage with defaults
-    async with aiofiles.open("output.mp3", "wb") as f:
+    with open("output.mp3", "wb") as f:
         async for audio_chunk in client.tts.stream_websocket(text_generator()):
-            await f.write(audio_chunk)
+            f.write(audio_chunk)
     
     # With format and speed parameters
-    async with aiofiles.open("output.wav", "wb") as f:
+    with open("output.wav", "wb") as f:
         async for audio_chunk in client.tts.stream_websocket(
             text_generator(),
             format="wav",
             speed=1.3
         ):
-            await f.write(audio_chunk)
+            f.write(audio_chunk)
     
     # With reference_id parameter
-    async with aiofiles.open("output.mp3", "wb") as f:
+    with open("output.mp3", "wb") as f:
         async for audio_chunk in client.tts.stream_websocket(text_generator(), reference_id="your_model_id"):
-            await f.write(audio_chunk)
+            f.write(audio_chunk)
     
     # With references parameter
-    async with aiofiles.open("output.mp3", "wb") as f:
+    with open("reference.wav", "rb") as f:
+        audio_bytes = f.read()
+    with open("output.mp3", "wb") as f:
         async for audio_chunk in client.tts.stream_websocket(
             text_generator(),
             references=[ReferenceAudio(audio=audio_bytes, text="sample")]
         ):
-            await f.write(audio_chunk)
+            f.write(audio_chunk)
     
-    # With WebSocket options for long-running generations
-    # Useful if you're generating very long responses that may take >20 seconds
+    # With WebSocket options: wait up to 60 seconds for the answer to a
+    # keepalive ping
     ws_options = WebSocketOptions(keepalive_ping_timeout_seconds=60.0)
-    async with aiofiles.open("output.mp3", "wb") as f:
+    with open("output.mp3", "wb") as f:
         async for audio_chunk in client.tts.stream_websocket(
             text_generator(),
             ws_options=ws_options
         ):
-            await f.write(audio_chunk)
+            f.write(audio_chunk)
     
     # Parameters override config values
     config = TTSConfig(format="mp3", latency="balanced")
-    async with aiofiles.open("output.wav", "wb") as f:
+    with open("output.wav", "wb") as f:
         async for audio_chunk in client.tts.stream_websocket(
             text_generator(),
             format="wav",  # Parameter wins
             config=config
         ):
-            await f.write(audio_chunk)
+            f.write(audio_chunk)
     
 
 # fishaudio.resources.asr
@@ -7428,6 +7446,8 @@ Transcribe audio to text. The SDK never sends it again itself, also not after a 
 
 **Returns** : ASRResponse with transcription text, duration (in seconds), and segments, plus language, request ID and speaker turns when the API returns them **Example** :
     
+    
+    from fishaudio import FishAudio
     
     client = FishAudio(api_key="...")
     
@@ -7597,10 +7617,12 @@ Transcribe audio to text (async). The SDK never sends it again itself, also not 
 **Returns** : ASRResponse with transcription text, duration (in seconds), and segments, plus language, request ID and speaker turns when the API returns them **Example** :
     
     
+    from fishaudio import AsyncFishAudio
+    
     client = AsyncFishAudio(api_key="...")
     
-    async with aiofiles.open("audio.mp3", "rb") as f:
-        audio_bytes = await f.read()
+    with open("audio.mp3", "rb") as f:
+        audio_bytes = f.read()
     
     result = await client.asr.transcribe(
         audio=audio_bytes, model="transcribe-2-pro"
@@ -7748,6 +7770,8 @@ Get API credit balance. Sent again after a lost connection, 408, 429 or 5xx, at 
 **Returns** : Credits information **Example** :
     
     
+    from fishaudio import FishAudio
+    
     client = FishAudio(api_key="...")
     credits = client.account.get_credits()
     print(f"Available credits: {float(credits.credit)}")
@@ -7772,6 +7796,8 @@ Get package information. Sent again after a lost connection, 408, 429 or 5xx, at
 
 **Returns** : Package information **Example** :
     
+    
+    from fishaudio import FishAudio
     
     client = FishAudio(api_key="...")
     package = client.account.get_package()
@@ -7807,6 +7833,8 @@ Get daily billing usage and cost of the whole team, across all API keys. Needs a
 **Returns** : The usage report **Example** :
     
     
+    from fishaudio import FishAudio
+    
     client = FishAudio(api_key="...")  # a key with billing:read
     usage = client.account.get_billing_usage()  # 30 UTC days up to today
     if usage.summary.cost_usd is not None:
@@ -7840,6 +7868,8 @@ Get API credit balance (async). Sent again after a lost connection, 408, 429 or 
 **Returns** : Credits information **Example** :
     
     
+    from fishaudio import AsyncFishAudio
+    
     client = AsyncFishAudio(api_key="...")
     credits = await client.account.get_credits()
     print(f"Available credits: {float(credits.credit)}")
@@ -7864,6 +7894,8 @@ Get package information (async). Sent again after a lost connection, 408, 429 or
 
 **Returns** : Package information **Example** :
     
+    
+    from fishaudio import AsyncFishAudio
     
     client = AsyncFishAudio(api_key="...")
     package = await client.account.get_package()
@@ -7898,6 +7930,8 @@ Get daily billing usage and cost of the whole team, across all API keys (async).
 
 **Returns** : The usage report **Example** :
     
+    
+    from fishaudio import AsyncFishAudio
     
     client = AsyncFishAudio(api_key="...")  # a key with billing:read
     usage = await client.account.get_billing_usage()  # 30 UTC days up to today

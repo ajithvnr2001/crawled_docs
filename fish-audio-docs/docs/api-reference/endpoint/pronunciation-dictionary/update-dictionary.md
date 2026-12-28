@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/update-dictionary/
 title: Update Dictionary - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:44.626728+00:00
+fetched_at: 2026-12-28T18:00:06.491026+00:00
 ---
 
 # Update Dictionary - Fish Audio

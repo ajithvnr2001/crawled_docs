@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/whatsapp/
 title: WhatsApp Business Calling - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.020146+00:00
+fetched_at: 2026-12-28T18:00:10.745517+00:00
 ---
 
 # WhatsApp Business Calling - Fish Audio

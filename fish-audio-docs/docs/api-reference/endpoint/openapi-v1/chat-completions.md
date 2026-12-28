@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions/
 title: Chat Completions (Realtime1-Mini) - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T14:10:16.793205+00:00
+fetched_at: 2026-12-28T18:00:09.163825+00:00
 ---
 
 # Chat Completions (Realtime1-Mini) - Fish Audio

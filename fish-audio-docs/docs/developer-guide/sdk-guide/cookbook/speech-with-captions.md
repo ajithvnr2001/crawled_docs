@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/speech-with-captions/
 title: Generate speech with SRT/VTT captions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.951233+00:00
+fetched_at: 2026-12-28T17:59:56.038709+00:00
 ---
 
 # Generate speech with SRT/VTT captions - Fish Audio
@@ -136,8 +136,8 @@ Python
     result = client.tts.convert_with_timestamps(text=TEXT, format="mp3")
     save(result.audio, "narration.mp3")
     
-    # Text without words (only punctuation or a sound tag such as "[sigh]") still
-    # produces audio, but no timings. Parts of a long text can also lack timings.
+    # Text that is only a sound tag such as "[sigh]" still produces audio, but no
+    # timings. Parts of a long text can also lack timings.
     if not result.segments:
         raise SystemExit("No word timings for this text; captions not written.")
     
@@ -181,4 +181,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/sdk-guide/cookbook/speech-with-captions.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/sdk-guide/cookbook/speech-with-captions)
 
-[Telephony-grade audio (8 kHz) for IVR and phone](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/telephony-8khz-audio)[Transcribe audio to SRT/VTT captions](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions)
+[Telephony audio (8 kHz)](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/telephony-8khz-audio)[Transcribe audio to SRT/VTT captions](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions)

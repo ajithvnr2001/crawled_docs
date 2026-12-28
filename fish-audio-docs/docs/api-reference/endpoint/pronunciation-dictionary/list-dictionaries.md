@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/list-dictionaries/
 title: List Dictionaries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:45.820351+00:00
+fetched_at: 2026-12-28T18:00:06.613343+00:00
 ---
 
 # List Dictionaries - Fish Audio

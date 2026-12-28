@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:15.145762+00:00
+fetched_at: 2026-12-28T18:00:12.060283+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio

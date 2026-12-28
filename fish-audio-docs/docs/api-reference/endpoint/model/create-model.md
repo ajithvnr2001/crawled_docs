@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/create-model/
 title: Create Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:48.488323+00:00
+fetched_at: 2026-12-28T18:00:09.917271+00:00
 ---
 
 # Create Model - Fish Audio
@@ -448,7 +448,7 @@ Bearer authentication header of the form `Bearer <token>`, where `<token>` is yo
 
 #### Body
 
-application/jsonapplication/x-www-form-urlencodedmultipart/form-dataapplication/msgpackapplication/jsonapplication/x-www-form-urlencodedmultipart/form-dataapplication/msgpack
+multipart/form-data
 
 type
 

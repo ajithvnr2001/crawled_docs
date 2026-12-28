@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter/
 title: Migrate from OpenRouter - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.766908+00:00
+fetched_at: 2026-12-28T17:59:59.812505+00:00
 ---
 
 # Migrate from OpenRouter - Fish Audio
@@ -60,6 +60,7 @@ From Python, OpenRouter’s own SDK works the same way: `pip install openrouter`
     res = client.tts.create_speech(
         model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
+        voice="9a9cf47702da476aa4629e2506d4a857",  # Hannah, a public English voice
         response_format="mp3",
     )
     open("hello.mp3", "wb").write(res.read())
@@ -93,6 +94,7 @@ curl
       speechRequest: {
         model: "fish-audio/s3-pro",
         input: "Hello from Fish Audio!",
+        voice: "9a9cf47702da476aa4629e2506d4a857", // Hannah, a public English voice
         responseFormat: "mp3", // defaults to pcm when omitted
       },
     });
@@ -115,7 +117,7 @@ curl
     with client.audio.speech.with_streaming_response.create(
         model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
-        voice="",  # a voice ID from your Fish voice library; "" = model default
+        voice="9a9cf47702da476aa4629e2506d4a857",  # Hannah, a public English voice
         response_format="mp3",
     ) as r:
         r.stream_to_file("hello.mp3")
@@ -127,20 +129,22 @@ curl
       -H "Content-Type: application/json" \
       -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
+           "voice": "9a9cf47702da476aa4629e2506d4a857",
            "response_format": "mp3"}' \
       --output hello.mp3
     
 
-The response is a `ReadableStream`: audio bytes arrive as they are synthesized. The optional `voice` field takes a voice ID from your Fish voice library (omitted or empty = model default; see [Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices)). `input_references` (OpenRouter’s first-class field for stateless voice cloning, reference audio plus its transcript) is supported: no saved voice model required. Both SDKs carry the field on their `SpeechRequest` type (`inputReferences` in TypeScript, `input_references` in Python).
+The response is a `ReadableStream`: audio bytes arrive as they are synthesized. For the same voice on every call, pass a Fish [voice ID](https://docs.fish.audio/developer-guide/getting-started/migration#voices) in `voice`. Omitted or empty, it leaves the voice to the model. `input_references` (OpenRouter’s first-class field for stateless voice cloning, reference audio plus its transcript) is supported: no saved voice model required. Both SDKs carry the field on their `SpeechRequest` type (`inputReferences` in TypeScript, `input_references` in Python).
 
 ### `temperature`, `top_p`, `repetition_penalty`
 
-These three sit **at the top level of the speech request body** , next to `model` and `input` (no `provider.options` wrapper required), matching what the catalog advertises in each model’s `supported_parameters`.
+These three sit **at the top level of the speech request body** , next to `model` and `input` (no `provider.options` wrapper required), matching what the catalog advertises in each model’s `supported_parameters`. `s3-pro` accepts them, but the service sets its sampling, so they don’t change the audio.
     
     
     {
-      "model": "fish-audio/s3-pro",
+      "model": "fish-audio/s2.1-pro",
       "input": "Hello from Fish Audio!",
+      "voice": "9a9cf47702da476aa4629e2506d4a857",
       "response_format": "mp3",
       "temperature": 0.4,
       "top_p": 0.7,

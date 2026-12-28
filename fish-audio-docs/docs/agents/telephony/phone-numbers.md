@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/phone-numbers/
 title: Phone Numbers for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.965341+00:00
+fetched_at: 2026-12-28T18:00:11.359713+00:00
 ---
 
 # Phone Numbers for Voice Agents - Fish Audio

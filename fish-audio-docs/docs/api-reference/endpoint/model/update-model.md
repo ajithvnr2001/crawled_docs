@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/update-model/
 title: Update Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:48.790146+00:00
+fetched_at: 2026-12-28T18:00:09.630223+00:00
 ---
 
 # Update Model - Fish Audio
@@ -414,6 +414,8 @@ Available options:
 tags
 
 string[]stringstring[]string
+
+Model tags. Omit to keep the current tags; send an empty list to clear them.
 
 #### Response
 

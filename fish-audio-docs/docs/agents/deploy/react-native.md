@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/react-native/
 title: Voice Agents React Native SDK - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:41.621082+00:00
+fetched_at: 2026-12-28T18:00:00.303588+00:00
 ---
 
 # Voice Agents React Native SDK - Fish Audio
@@ -28,7 +28,7 @@ Back to top
 
 
 
-Deploy
+Mobile
 
 # Voice Agents React Native SDK
 
@@ -64,7 +64,7 @@ Events, client tools, and error codes.
   * **A native build.** WebRTC is a native module. In Expo, build with `npx expo run:ios` / `run:android` or EAS Build. Expo Go cannot run it (`expo-dev-client` is optional). Bare React Native apps build as usual; see Bare React Native.
   * **A physical device** for anything involving the microphone.
   * **Your own backend** to create session tokens, or a public agent. Never ship an API key inside an app.
-  * **Tested with** Expo SDK 58 and bare React Native 0.88, `@livekit/react-native` 3.2, `@livekit/react-native-webrtc` 150.2, `@livekit/react-native-expo-plugin` 1.2, and `livekit-client` 2.20 to 2.23, on iOS 26 to 27 and Android 17, in debug and release builds. Other versions may work but are untested.
+  * **Tested with** Expo SDK 58 and bare React Native 0.88, `@livekit/react-native` 3.2, `@livekit/react-native-webrtc` 150.2, `@livekit/react-native-expo-plugin` 1.2, and `livekit-client` 2.22.3 (the minimum the SDK requires) to 2.23, on iOS 26 to 27 and Android 17, in debug and release builds.
 
 
 

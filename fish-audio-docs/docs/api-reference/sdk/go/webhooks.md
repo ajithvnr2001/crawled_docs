@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/webhooks/
 title: Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:07.683914+00:00
+fetched_at: 2026-12-28T18:00:01.882773+00:00
 ---
 
 # Webhooks - Fish Audio

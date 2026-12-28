@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/byo-sip/
 title: Bring Your Own Number to Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.677765+00:00
+fetched_at: 2026-12-28T18:00:11.853384+00:00
 ---
 
 # Bring Your Own Number to Voice Agents - Fish Audio

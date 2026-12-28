@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
 title: Speech to Text API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:16.145078+00:00
+fetched_at: 2026-12-28T18:00:09.499808+00:00
 ---
 
 # Speech to Text API - Fish Audio

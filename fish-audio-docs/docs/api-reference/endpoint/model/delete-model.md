@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/delete-model/
 title: Delete Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:48.595086+00:00
+fetched_at: 2026-12-28T17:59:56.415381+00:00
 ---
 
 # Delete Model - Fish Audio
@@ -183,7 +183,7 @@ Go
     }
     
 
-A successful delete returns `204 No Content` with an empty body.
+A successful delete returns `204 No Content` with an empty body. Deleting a voice is permanent: you cannot restore it. A deleted voice no longer counts toward the voices in your account.
 
 cURL
 

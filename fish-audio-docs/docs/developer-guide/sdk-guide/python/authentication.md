@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/authentication/
 title: Authentication - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.698574+00:00
+fetched_at: 2026-12-28T18:00:01.208636+00:00
 ---
 
 # Authentication - Fish Audio
@@ -56,7 +56,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Client Initialization
 
-Initialize the [`FishAudio`](https://docs.fish.audio/api-reference/sdk/python/client#fishaudio-objects) client with your API key: Install the Python SDK first: `pip install fish-audio-sdk`.
+Initialize the [`FishAudio`](https://docs.fish.audio/api-reference/sdk/python/client#fishaudio-objects) client with your API key: Install the Python SDK first: `pip install fish-audio-sdk` in a [virtual environment](https://docs.fish.audio/developer-guide/sdk-guide/quickstart#1-install).
 
   * Environment Variable (Recommended)
 
@@ -133,7 +133,7 @@ This is useful for:
 
 ## Verifying Authentication
 
-Test your authentication by making a simple API call to check your account credits:
+Test your authentication by reading your own API key, which works with any key and needs no scope:
     
     
     from fishaudio import FishAudio
@@ -142,15 +142,15 @@ Test your authentication by making a simple API call to check your account credi
     try:
         client = FishAudio()
     
-        # Check account credits (requires valid authentication)
-        credits = client.account.get_credits()
-        print(f"Authentication successful! Credits: {credits.credit}")
+        # Read the API key in use (requires valid authentication)
+        key = client.request("GET", "/apikey/self").json()
+        print(f"Authentication successful! Key type: {key['key_type']}")
     
     except (AuthenticationError, ValueError):
         print("Authentication failed: set FISH_API_KEY or check the key.")
     
 
-Handle [`AuthenticationError`](https://docs.fish.audio/api-reference/sdk/python/exceptions#authenticationerror-objects) (a wrong key) and `ValueError` (no key set: `FishAudio()` raises it) when verifying authentication. The example uses [`get_credits()`](https://docs.fish.audio/api-reference/sdk/python/resources#get_credits) to verify the authentication works.
+Handle [`AuthenticationError`](https://docs.fish.audio/api-reference/sdk/python/exceptions#authenticationerror-objects) (a wrong key) and `ValueError` (no key set: `FishAudio()` raises it) when verifying authentication. The example calls [`GET /apikey/self`](https://docs.fish.audio/api-reference/endpoint/apikey/get-self-api-key), which also returns the key’s scopes and spend limit.
 
 ## Next Steps
 

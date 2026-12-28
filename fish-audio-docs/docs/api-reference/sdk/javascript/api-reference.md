@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/javascript/api-reference/
 title: JavaScript SDK Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:21:31.216152+00:00
+fetched_at: 2026-12-28T17:59:56.908794+00:00
 ---
 
 # JavaScript SDK Reference - Fish Audio
@@ -99,7 +99,7 @@ Complete reference for the Fish Audio JavaScript and TypeScript SDK (fish-audio 
 
 Copy pageCopy page
 
-This page describes `fish-audio` 0.22.0. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.22.0).
+This page describes `fish-audio` 0.23.1. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.23.1).
 
 ## Install
     
@@ -167,7 +167,7 @@ Only Agents, `auth.tokens.create()` and `request()` also accept `bodyParams`. Pa
 HTTP call| When it can retry  
 ---|---  
 Voice and User reads, Agents reads and `request()` with `GET`| A failed connection, `408`, `429` or `5xx`.  
-`agents.calls.create()`| The same failures as reads, plus `409` with `reason: "idempotency_key_conflict"`. Each attempt uses the same `Idempotency-Key`.  
+`agents.calls.create()` and `agents.campaigns.create()`| The same failures as reads, plus `409` with `reason: "idempotency_key_conflict"`. Each attempt uses the same `Idempotency-Key`.  
 `textToSpeech.convert()`, `convertWithTimestamps()`, `streamWithTimestamps()`, `speechToText.convert()`, `voices.ivc.create()`, `voices.update()` and `voices.delete()`| Only `408`, `429` or `5xx`. If the connection fails before a status arrives, the SDK does not send the write again.  
 Other Agents writes, `auth.tokens.create()` and `request()` with any other method| Never, even if you set `maxRetries`.  
   
@@ -211,7 +211,7 @@ Speech with the time each word is spoken, for captions or highlighting (`POST /v
     
 
 Parameters: the same as `convert()`   
-Returns: `TTSTimestampResult`: `audio` (`Uint8Array`, the whole file), `segments` (`text`, `start`, `end`, in seconds from the start of `audio`, also for long text generated in several chunks) and `duration` (seconds, or `null`) A segment is usually one word without punctuation; text without spaces, such as Chinese, comes one character per segment. When the API cannot time the text (only punctuation, or a tag such as `[sigh]`), the audio is complete, `segments` is `[]` and `duration` is `null`.
+Returns: `TTSTimestampResult`: `audio` (`Uint8Array`, the whole file), `segments` (`text`, `start`, `end`, in seconds from the start of `audio`, also for long text generated in several chunks) and `duration` (seconds, or `null`) A segment is usually one word without punctuation; text without spaces, such as Chinese, comes one character per segment. When the API cannot time the text (only a tag such as `[sigh]`), the audio is complete, `segments` is `[]` and `duration` is `null`.
 
 ### streamWithTimestamps()
 
@@ -618,7 +618,10 @@ Let a user talk to it in the browser| `sessions.create`
 Read conversations and recordings, listen in, hang up| `sessions.list`, `sessions.get`, `sessions.getRecording`, `sessions.listen`, `sessions.end`  
 Delete conversations: their transcripts, recordings and post-call analysis, for good| `sessions.delete({ session_ids })`, 1 to 100 IDs; check the outcome for each in `results`. A deleted session stays in `sessions.list()` with `conversation_status` `deleted`  
 Call a phone number, or be called| `calls.create`, `phoneNumbers`, `whatsappAccounts`  
-Call a list of contacts| `campaigns` (`create`, `contacts.add`, `start`, `pause`, `resume`, `stop`; `export` returns the contacts as CSV)  
+Call a list of contacts| `campaigns` (`create`, `contacts.add`, `start`, `pause`, `resume`, `stop`; `export` returns the contacts as CSV, all or by status or outcome ID)  
+Sort the campaign calls a person answers into [outcomes](https://docs.fish.audio/agents/telephony/campaigns#outcomes) you write| `outcomes` of `campaigns.create` and `campaigns.update`. An update replaces them whole: send each existing outcome back with its `id`. A call that fits none is `other`, or `do_not_call` when the person asks not to be called again  
+See what a campaign’s calls reached and what came of its contacts| `campaigns.getReport(campaignId)`  
+Sort earlier calls again after the outcomes changed, [charged by the call](https://docs.fish.audio/agents/pricing#campaign-outcomes)| `campaigns.rejudgeOutcomes(campaignId)`; before it, `outcomes.outdated` of the report gives the number of calls and the cost  
 Keep numbers from being called| `doNotCall` (`list`, `add`, `remove`, `delete` one entry by ID)  
 Upload a clip it plays as its disclosure before the first message| `disclosureClips` (`create`, `list`, `delete`); the clip’s `_id` goes in `prompt.disclosure.audio_asset_id` of the config  
   
@@ -904,7 +907,7 @@ A recording has a `status` and a track each for the agent and the user. A track 
     }
     
 
-For a conversation that was not recorded (`conversation.record_audio` in the agent, or `record_audio` in `sessions.create`), the call throws a `NotFoundError`.
+For a conversation that was not recorded (`conversation.record_audio` in the agent, or `overrides.conversation.record_audio` in `sessions.create`), the call throws a `NotFoundError`.
 
 ### Call a phone number
     
@@ -952,7 +955,7 @@ For a conversation that was not recorded (`conversation.record_audio` in the age
 
 ### Good to know
 
-  * **The only Agents write the SDK retries is`calls.create()`.** It reuses the same key. After a timeout or lost connection on a create, check whether the item exists before you create it again. For example, check `agents.tools.list()`.
+  * **The only Agents writes the SDK retries are`calls.create()` and `campaigns.create()`.** Each reuses its own key. After a timeout or lost connection on a create, check whether the item exists before you create it again. For example, check `agents.tools.list()`.
   * **Pass options in the last argument.** The client’s HTTP defaults and retry rules apply here too. For `agents.tools.test()`, the SDK uses the larger of 330 seconds and the client timeout. Set `timeoutInSeconds` on the call to override it.
   * **For`agents.tests.batches.wait()`, `timeoutInSeconds` limits the whole wait** (1,800 seconds by default). Each HTTP request still uses the client timeout.
   * **Node’s fetch stops waiting after 300 s** , whatever `timeoutInSeconds` says: 300 s without response headers, or without more of the body, ends the call with `FishAudioTimeoutError`. This can cut `tools.test` short, which may take up to 330 s. To wait longer, raise Node’s limits with the `undici` package: `setGlobalDispatcher(new Agent({ headersTimeout: 600_000, bodyTimeout: 600_000 }))`.
@@ -1093,7 +1096,7 @@ In Express 5, with `express.raw()` on these routes and before any `express.json(
   * `verify()` returns the body of a webhook-tool request: the parsed JSON, `null` when it is empty, or the text when its content type is not JSON. A request without a content type is read as JSON. The signature covers the body only. Do not rely on a value in the URL of a tool, and prefer POST to GET.
   * `WebhookSignatureError` means that the request is not proven to come from Fish Audio, or is older than 5 minutes. `WebhookPayloadError` means that the signature is right and the body is not what the function reads. Both are a `WebhookError`.
 
-**Delivery.** Store a webhook, answer 2xx within 10 seconds and do slow work afterwards. After a timeout, a failed connection, 408, 429 or 5xx, the platform sends it again, up to 6 times in about 18 hours. Any other answer, 401 included, ends the delivery, and so does a host name that does not resolve. Each attempt is signed again with its own time, so a late one passes the 5-minute check. The same webhook can arrive more than once: store `payload.event_id` and skip the ones you have seen. The `X-Fish-Webhook-Id` header has the same id, but the signature does not cover headers. A caller is waiting during `call.inbound`: the platform waits 5 seconds (`timeout_seconds` in the config, at most 8) and then connects the call without your variables. With `variables.on_missing` set to `reject` in the agent’s config, a placeholder left with no value and no default refuses the call instead, so give those placeholders a default. It tries once more, at once, after a failed connection or an answer that is not 2xx, but not after a timeout. This request has no `event_id`. **Rotating a secret.**
+**Delivery.** Store a webhook, answer 2xx within 10 seconds and do slow work afterwards. After a timeout, a failed connection, 408, 429 or 5xx, the platform sends it again, up to 6 times in about 18 hours. Any other answer, 401 included, ends the delivery, and so does a host name that does not resolve. Each attempt is signed again with its own time, so a late one passes the 5-minute check. The same webhook can arrive more than once: store `payload.event_id` and skip the ones you have seen. The `X-Fish-Webhook-Id` header has the same id, but the signature does not cover headers. A caller is waiting during `call.inbound`: the platform waits 5 seconds (`timeout_seconds` in the config, at most 8) and then connects the call without your variables. With `variables.on_missing` set to `reject` in the agent’s config, a placeholder left with no value and no default refuses the call instead, so give those placeholders a default. It tries once more, at once, after a failed connection or an answer that is not 2xx, but not after a timeout. This request has no `event_id`. Besides `dynamic_variables`, your answer can set `overrides`, `end_user_id`, `metadata` and `llm_extra_body` ([Response](https://docs.fish.audio/agents/monitor/webhooks#response)). **Rotating a secret.**
 
   1. Get the new secret. For webhooks and inbound calls, you choose it. For a tool, `rotateSigningSecret()` returns it; for 24 hours (`previous_secret_expires_in_seconds`) the platform signs new tool requests with both secrets, so the old one keeps working meanwhile.
   2. Let your server accept both: `{ secret: [newSecret, oldSecret] }`.
@@ -1120,11 +1123,12 @@ Text-to-speech parameters.
     }
     
 
-Fields: `text`, `reference_id`, `references`, `format`, `mp3_bitrate`, `opus_bitrate`, `sample_rate`, `prosody`, `latency`, `language`, `chunk_length`, `normalize`, `temperature`, `top_p`, `max_new_tokens`, `repetition_penalty`, `min_chunk_length`, `condition_on_previous_chunks`, `early_stop_threshold`, `features`
+Fields: `text`, `reference_id`, `references`, `format`, `mp3_bitrate`, `opus_bitrate`, `sample_rate`, `prosody`, `latency`, `language`, `chunk_length`, `normalize`, `temperature`, `top_p`, `max_new_tokens`, `repetition_penalty`, `min_chunk_length`, `condition_on_previous_chunks`, `early_stop_threshold`, `features`, `pronunciation_dictionary`
 
   * `opus_bitrate` is in bits per second: `-1000` (automatic), `24000`, `32000`, `48000` or `64000`.
   * `latency` is `"low"`, `"normal"` or `"balanced"`.
   * `language` is a BCP-47 tag such as `es-MX`. It changes how numbers, dates, units and symbols are spelled out, not the voice; unset, the API detects the language of each chunk. See [Text to Speech](https://docs.fish.audio/features/text-to-speech#supported-normalization-languages).
+  * `pronunciation_dictionary` takes up to 3 dictionaries, all saved (`{ id, version }`) or all inline (`{ items }`), for `convert()`. See [Pronunciation Dictionaries](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries).
   * On `s3-pro` the service manages `chunk_length`, `temperature` and `top_p` itself; they are accepted but don’t change the audio.
   * For multi-speaker dialogue (`s3-pro`, the S2 models, and `drama-3`), pass an array of voice IDs as `reference_id` and mark the turns in the text:
 
@@ -1368,6 +1372,17 @@ A Duplex API session failed: the server sent an error that ends it, the connecti
 The connection did not open in time, the server sent an error or the connection closed before the stream finished. `RealtimeTTSError` extends `FishAudioError`. It can include `closeCode` (`1006` for a lost connection), and `rawResponse` and `traceId` if the server answered the handshake.
 
 ## Upgrade notes
+
+Upgrading from 0.23.0 to [0.23.1](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.23.1):
+
+  * **A`null` or `undefined` in `tags` of `voices.ivc.create()` and `voices.update()`, or in `keyterms` of `speechToText.convert()`, is left out**, instead of sent as text. In `texts`, it is sent blank, so the other texts stay with their voices.
+
+Upgrading from 0.22.0 to [0.23.0](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.23.0):
+
+  * **`Campaign` now requires `outcomes` and `contact_fields`.** If you build a `Campaign` yourself, such as in a test, add `outcomes: {}, contact_fields: []`.
+  * **The flat fields of a session’s`overrides`, and `timezone`, `context` and `record_audio` beside it, are deprecated.** They still work. Use the sections instead, such as `overrides.prompt.system_prompt` for `overrides.system_prompt`; the API refuses (422) a flat field sent with the section it belongs to.
+  * **After a lost connection, check a campaign before you send`campaigns.update()` again.** A new outcome may already be there, with its `id`.
+  * **Session, voice config, campaign, integration and`InboundCallResponse` types have new optional fields, and `campaigns.export` a second signature.** A type of yours that extends one of them with one of the new names and another type, or a typed stand-in for `campaigns.export`, may no longer compile.
 
 Upgrading from 0.21.0 to [0.22.0](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.22.0):
 

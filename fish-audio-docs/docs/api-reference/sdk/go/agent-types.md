@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agent-types/
 title: Agent types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:20.274458+00:00
+fetched_at: 2026-12-28T18:00:06.109876+00:00
 ---
 
 # Agent types - Fish Audio

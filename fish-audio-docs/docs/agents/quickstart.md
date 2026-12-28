@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/quickstart/
 title: Voice Agents Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.138454+00:00
+fetched_at: 2026-12-28T18:00:11.740873+00:00
 ---
 
 # Voice Agents Quickstart - Fish Audio

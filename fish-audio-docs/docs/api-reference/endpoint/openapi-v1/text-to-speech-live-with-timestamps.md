@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps/
 title: WebSocket TTS with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.951875+00:00
+fetched_at: 2026-12-28T18:00:09.031714+00:00
 ---
 
 # WebSocket TTS with Timestamps - Fish Audio
@@ -14,81 +14,81 @@ Messages
 Start TTS Session
     
     
-    {  
-      "event": "start",  
-      "request": {  
-        "text": "",  
-        "format": "mp3",  
-        "chunk_length": 300,  
-        "reference_id": "9a9cf47702da476aa4629e2506d4a857",  
-        "latency": "normal"  
-      }  
+    {
+      "event": "start",
+      "request": {
+        "text": "",
+        "format": "mp3",
+        "chunk_length": 300,
+        "reference_id": "9a9cf47702da476aa4629e2506d4a857",
+        "latency": "normal"
+      }
     }
 
 Send Text Chunk
     
     
-    {  
-      "event": "text",  
-      "text": "Hello, this is streaming text. "  
+    {
+      "event": "text",
+      "text": "Hello, this is streaming text. "
     }
 
 Flush Buffered Text
     
     
-    {  
-      "event": "flush"  
+    {
+      "event": "flush"
     }
 
 End TTS Session
     
     
-    {  
-      "event": "stop"  
+    {
+      "event": "stop"
     }
 
 Audio Chunk with Timestamps
     
     
-    {  
-      "event": "audio",  
-      "audio": "<binary audio data>",  
-      "content": "Hello there.",  
-      "alignment": {  
-        "segments": [  
-          {  
-            "text": "Hello",  
-            "start": 0,  
-            "end": 0.42  
-          },  
-          {  
-            "text": "there.",  
-            "start": 0.42,  
-            "end": 0.86  
-          }  
-        ],  
-        "audio_duration": 0.86  
-      },  
-      "chunk_seq": 0,  
-      "chunk_audio_offset_sec": 0,  
-      "time": 920  
+    {
+      "event": "audio",
+      "audio": "<binary audio data>",
+      "content": "Hello there.",
+      "alignment": {
+        "segments": [
+          {
+            "text": "Hello",
+            "start": 0,
+            "end": 0.42
+          },
+          {
+            "text": "there.",
+            "start": 0.42,
+            "end": 0.86
+          }
+        ],
+        "audio_duration": 0.86
+      },
+      "chunk_seq": 0,
+      "chunk_audio_offset_sec": 0,
+      "time": 920
     }
 
 Timestamped Session Complete
     
     
-    {  
-      "event": "finish",  
-      "reason": "stop",  
-      "time": 5460  
+    {
+      "event": "finish",
+      "reason": "stop",
+      "time": 5460
     }
 
 Request Error
     
     
-    {  
-      "event": "error",  
-      "error": "Reference not found"  
+    {
+      "event": "error",
+      "error": "Reference not found"
     }
 
 TTS (v1)
@@ -132,7 +132,7 @@ You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-
 Replace `<token>` in the example with your API key and set `reference_id` to your voice model ID. The `start.request` object accepts the same parameters as the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Send text and receive audio concurrently, then keep reading after sending `stop` until the session ends. Only `finish` with `reason: "stop"` means success. The session can also end with:
 
   * `finish` with `reason: "error"`: synthesis failed; show its `message`.
-  * `error`: the session failed, for example with `Reference not found` for an unknown `reference_id`. No `finish` follows. After an error in what you sent, the socket stays open for another `start`. It closes after a `start` that cannot be parsed, for example with an unsupported `format` (the error starts with `Invalid start event:`), and after a concurrency refusal.
+  * `error`: the session failed, for example with `Reference not found` for an unknown `reference_id`. No `finish` follows. After an error in what you sent, the socket stays open for another `start`. It closes after a `start` that cannot be parsed, for example with an unsupported `format` (the error starts with `Invalid start event:`), after a custom speed or volume on `s3-pro-free` or `s2.1-pro-free` (code `1008`), and after a concurrency refusal.
   * The socket closes without either event. Treat this as a failed session.
 
 
@@ -153,81 +153,81 @@ Messages
 Start TTS Session
     
     
-    {  
-      "event": "start",  
-      "request": {  
-        "text": "",  
-        "format": "mp3",  
-        "chunk_length": 300,  
-        "reference_id": "9a9cf47702da476aa4629e2506d4a857",  
-        "latency": "normal"  
-      }  
+    {
+      "event": "start",
+      "request": {
+        "text": "",
+        "format": "mp3",
+        "chunk_length": 300,
+        "reference_id": "9a9cf47702da476aa4629e2506d4a857",
+        "latency": "normal"
+      }
     }
 
 Send Text Chunk
     
     
-    {  
-      "event": "text",  
-      "text": "Hello, this is streaming text. "  
+    {
+      "event": "text",
+      "text": "Hello, this is streaming text. "
     }
 
 Flush Buffered Text
     
     
-    {  
-      "event": "flush"  
+    {
+      "event": "flush"
     }
 
 End TTS Session
     
     
-    {  
-      "event": "stop"  
+    {
+      "event": "stop"
     }
 
 Audio Chunk with Timestamps
     
     
-    {  
-      "event": "audio",  
-      "audio": "<binary audio data>",  
-      "content": "Hello there.",  
-      "alignment": {  
-        "segments": [  
-          {  
-            "text": "Hello",  
-            "start": 0,  
-            "end": 0.42  
-          },  
-          {  
-            "text": "there.",  
-            "start": 0.42,  
-            "end": 0.86  
-          }  
-        ],  
-        "audio_duration": 0.86  
-      },  
-      "chunk_seq": 0,  
-      "chunk_audio_offset_sec": 0,  
-      "time": 920  
+    {
+      "event": "audio",
+      "audio": "<binary audio data>",
+      "content": "Hello there.",
+      "alignment": {
+        "segments": [
+          {
+            "text": "Hello",
+            "start": 0,
+            "end": 0.42
+          },
+          {
+            "text": "there.",
+            "start": 0.42,
+            "end": 0.86
+          }
+        ],
+        "audio_duration": 0.86
+      },
+      "chunk_seq": 0,
+      "chunk_audio_offset_sec": 0,
+      "time": 920
     }
 
 Timestamped Session Complete
     
     
-    {  
-      "event": "finish",  
-      "reason": "stop",  
-      "time": 5460  
+    {
+      "event": "finish",
+      "reason": "stop",
+      "time": 5460
     }
 
 Request Error
     
     
-    {  
-      "event": "error",  
-      "error": "Reference not found"  
+    {
+      "event": "error",
+      "error": "Reference not found"
     }
 
 Security Schemes
@@ -330,7 +330,7 @@ type:object
 
 show 3 properties
 
-Reports a request-level failure. After a StartEvent with a rejected value (such as an out-of-range `chunk_length`), a missing voice reference, or another error in what you sent, the session ends but the socket stays open, so you can send another StartEvent. A StartEvent that cannot be parsed, for example with an unsupported `format` or `latency`, a `request` without `text`, or a field of the wrong type, gets an error that starts with `Invalid start event:` and names the reason, and then the socket closes. After a concurrency refusal the socket closes, and a server-side failure can close it too.
+Reports a request-level failure. After a StartEvent with a rejected value (such as an out-of-range `chunk_length`), a missing voice reference, or another error in what you sent, the session ends but the socket stays open, so you can send another StartEvent. A StartEvent that cannot be parsed, for example with an unsupported `format` or `latency`, a `request` without `text`, or a field of the wrong type, gets an error that starts with `Invalid start event:` and names the reason, and then the socket closes. A custom speed or volume on `s3-pro-free` or `s2.1-pro-free` also closes the socket, with code 1008. After a concurrency refusal the socket closes, and a server-side failure can close it too.
 
 Was this page helpful?
 

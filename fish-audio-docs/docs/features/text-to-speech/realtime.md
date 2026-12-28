@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/realtime/
 title: Streaming Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.377596+00:00
+fetched_at: 2026-12-28T18:00:00.767248+00:00
 ---
 
 # Streaming Text to Speech - Fish Audio
@@ -55,7 +55,7 @@ This page covers text to speech. To talk with a voice model, see [Fish Realtime]
 
 ## Stream text you already have
 
-When you have the full string, stream the audio chunks as they generate and write or play them immediately. Install the SDK first: `pip install fish-audio-sdk` or `npm install fish-audio`.
+When you have the full string, stream the audio chunks as they generate and write or play them immediately. Install the SDK first: `pip install fish-audio-sdk` in a [virtual environment](https://docs.fish.audio/developer-guide/sdk-guide/quickstart#1-install) or `npm install fish-audio`.
 
 Python
 
@@ -197,10 +197,12 @@ The WebSocket buffers incoming text and generates audio once it has enough conte
 
   * **Pass text on as your model writes it.** Collecting it into larger pieces delays the first audio.
   * **Keep punctuation and spaces.** The server and the SDKs use them to find the end of a sentence.
+  * **Send words as slowly as they come.** On `s3-pro` in English, the server usually holds words until punctuation, so slow text can delay the first audio but doesn’t normally add pauses between the words of a phrase. If playback catches up with your text, the pause usually falls between phrases or sentences.
+  * **Send a title together with the name.** Pass “Dr. Patel” in one piece: on its own, the period in “Dr.” can be read as the end of a sentence.
 
 Two things to know when your text arrives with pauses:
 
-  * In English, the server starts generating once it has about 50 characters and the text ends a sentence; Chinese needs fewer.
+  * In English, the server starts generating once it has about 50 characters and the text ends a sentence, and can also start at a comma; Chinese needs fewer.
   * Until then, the text usually waits for more text, a `flush` event, or the end of the stream.
 
 So when your text source stays open but quiet, for example while your LLM runs a tool after “One moment.” or between two turns on one connection, that sentence is not spoken until the pause ends. A `flush` makes the server generate everything buffered so far, now. Flush at the end of a sentence or right before a pause. A flush after a complete sentence keeps the words; at most it makes that sentence break a little longer. A flush inside a sentence adds pauses and can change the words: “The fee is 3.” followed by a flush and “5 dollars” is read “three, five dollars”. The SDKs send this flush for you: when the text sent so far ends a sentence and your text source then gives nothing for 300 ms, they send one `flush`. They flush only at the end of a sentence, never after a number such as “3.”; an abbreviation such as “Dr.” just before a pause counts as an end. This needs `fish-audio-sdk` 1.11.0 (Python), `fish-audio` 0.8.0 (JavaScript) or `fish-audio-go` 1.5.0; turn it off with `auto_flush=False`, `{ autoFlush: false }` or `WebSocketOptions.AutoFlush`. When a line before a pause ends with a number, such as “The total is 45.”, or has no end punctuation, such as “Let me check that for you”, or when you want every flush under your own control, put a flush in the text stream yourself, at the place where the server should speak what it has:

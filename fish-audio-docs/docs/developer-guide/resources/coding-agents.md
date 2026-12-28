@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/coding-agents/
 title: AI Coding Assistants - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:48.825161+00:00
+fetched_at: 2026-12-28T18:00:00.860831+00:00
 ---
 
 # AI Coding Assistants - Fish Audio
@@ -61,6 +61,10 @@ Voice agents over the Agents API: create and publish an agent, reach it in the c
 ## fish-audio-cli
 
 Terminal, shell scripts, and CI with `fa` / `fishaudio`: TTS, ASR, voices, dictionaries, audio infill, duplex, Voice Agent drafts/tests, and offline API schemas.
+
+## fish-audio-migrate-openai
+
+Moves an app’s OpenAI text to speech to Fish Audio, call by call, and keeps the OpenAI SDK.
 
 In Claude Code or Codex, the [Fish Audio plugin](https://docs.fish.audio/overview/ai-agents#plugin-for-claude-code-and-codex) adds the SDK and API skills together with the account MCP server.
 

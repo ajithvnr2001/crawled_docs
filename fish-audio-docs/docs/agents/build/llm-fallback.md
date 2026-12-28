@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/llm-fallback/
 title: LLM Fallback for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.164058+00:00
+fetched_at: 2026-12-28T17:59:58.181252+00:00
 ---
 
 # LLM Fallback for Voice Agents - Fish Audio
@@ -30,7 +30,7 @@ Back to top
 
 
 
-Build
+Models & LLM
 
 # LLM Fallback for Voice Agents
 
@@ -110,7 +110,7 @@ Changes take effect for new sessions after you [publish](https://docs.fish.audio
 Field| Content  
 ---|---  
 `model`| A platform model id. Same values as `llm.model`.  
-`custom`| Your own OpenAI-compatible endpoint: `base_url`, `model`, `api_key`. These three are written the same way as in [`llm.custom`](https://docs.fish.audio/agents/build/custom-llm#point-the-agent-at-your-endpoint). A fallback endpoint doesn’t take `headers` or `response_timeout_ms`: to give it more time to start its reply, set the entry’s `ttft_timeout_ms`.  
+`custom`| Your own OpenAI-compatible endpoint: `base_url`, `model`, `api_key`, and optionally `send_session_context`. They are written the same way as in [`llm.custom`](https://docs.fish.audio/agents/build/custom-llm#point-the-agent-at-your-endpoint). A fallback endpoint doesn’t take `headers` or `response_timeout_ms`: to give it more time to start its reply, set the entry’s `ttft_timeout_ms`.  
   
 Rules:
 
@@ -119,7 +119,8 @@ Rules:
   * A custom main model can fall back to platform models.
   * A platform main model can fall back to a custom endpoint.
   * `api_key` is write-only. Reads and version snapshots return `null`.
-  * Omit `api_key` on a later patch to keep the stored key for the same `base_url` and `model`.
+  * Omit `api_key` or `send_session_context` on a later patch to keep the stored value for the same `base_url` and `model`.
+  * `send_session_context` covers this endpoint only. The main model’s endpoint can have it on while a fallback has it off, or the other way round. See [Session context](https://docs.fish.audio/agents/build/custom-llm#session-context).
 
 
 
@@ -272,4 +273,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/llm-fallback.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/llm-fallback)
 
-[Custom LLM](https://docs.fish.audio/agents/build/custom-llm)[Preview Calls](https://docs.fish.audio/agents/test/preview-calls)
+[Custom LLM](https://docs.fish.audio/agents/build/custom-llm)[Knowledge Base](https://docs.fish.audio/agents/build/knowledge-base)

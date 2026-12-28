@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/reference/
 title: CLI command reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:50.200082+00:00
+fetched_at: 2026-12-28T17:59:52.096972+00:00
 ---
 
 # CLI command reference - Fish Audio
@@ -176,36 +176,38 @@ fa agent
   * `fa agent list-campaigns [OPTIONS]` — `--json` `--use-api-key` `--workspace-id` `--agent-id` `--phone-number-id` `--status` `--page-size` `--cursor`
   * `fa agent create-campaign [OPTIONS] --body <FILE|->` — `--idempotency-key` `--json` `--use-api-key`
   * `fa agent get-campaign [OPTIONS] <campaign_id>` — `--json` `--use-api-key`
+  * `fa agent get-campaign-report [OPTIONS] <campaign_id>` — `--json` `--use-api-key`
   * `fa agent update-campaign [OPTIONS] --body <FILE|-> <campaign_id>` — `--json` `--use-api-key`
   * `fa agent delete-campaign [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent start-campaign [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent stop-campaign [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent pause-campaign [OPTIONS] <campaign_id>` — `--json` `--use-api-key`
   * `fa agent resume-campaign [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
-  * `fa agent list-campaign-contacts [OPTIONS] <campaign_id>` — `--json` `--status` `--use-api-key` `--to-number` `--page-size` `--cursor`
+  * `fa agent list-campaign-contacts [OPTIONS] <campaign_id>` — `--json` `--status` `--use-api-key` `--to-number` `--outcome` `--funnel-step` `--page-size` `--cursor`
   * `fa agent add-campaign-contacts [OPTIONS] --body <FILE|-> --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent clear-campaign-contacts [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent get-campaign-contact [OPTIONS] <campaign_id> <contact_id>` — `--json` `--use-api-key`
   * `fa agent remove-campaign-contact [OPTIONS] --yes <campaign_id> <contact_id>` — `--json` `--use-api-key`
-  * `fa agent export-campaign [OPTIONS] --output <FILE> <campaign_id>` — `--json` `--use-api-key`
+  * `fa agent export-campaign [OPTIONS] --output <FILE> <campaign_id>` — `--json` `--status` `--use-api-key` `--outcome` `--funnel-step`
   * `fa agent export [OPTIONS] --output <output> <--live|--draft> <agent_id>` — `--json` `--live` `--use-api-key` `--draft`
   * `fa agent import [OPTIONS] <file>` — `--json` `--map` `--use-api-key` `--dry-run` `--confirm-team` `--confirm-workspace`
   * `fa agent campaign [OPTIONS] <COMMAND>` — `--json` `--use-api-key`
   * `fa agent campaign list [OPTIONS]` — `--json` `--use-api-key` `--workspace-id` `--agent-id` `--phone-number-id` `--status` `--page-size` `--cursor`
   * `fa agent campaign create [OPTIONS] --body <FILE|->` — `--idempotency-key` `--json` `--use-api-key`
   * `fa agent campaign get [OPTIONS] <campaign_id>` — `--json` `--use-api-key`
+  * `fa agent campaign report [OPTIONS] <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign update [OPTIONS] --body <FILE|-> <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign delete [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign start [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign stop [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign pause [OPTIONS] <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign resume [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
-  * `fa agent campaign contacts [OPTIONS] <campaign_id>` — `--json` `--status` `--use-api-key` `--to-number` `--page-size` `--cursor`
+  * `fa agent campaign contacts [OPTIONS] <campaign_id>` — `--json` `--status` `--use-api-key` `--to-number` `--outcome` `--funnel-step` `--page-size` `--cursor`
   * `fa agent campaign add-contacts [OPTIONS] --body <FILE|-> --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign clear-contacts [OPTIONS] --yes <campaign_id>` — `--json` `--use-api-key`
   * `fa agent campaign contact [OPTIONS] <campaign_id> <contact_id>` — `--json` `--use-api-key`
   * `fa agent campaign remove-contact [OPTIONS] --yes <campaign_id> <contact_id>` — `--json` `--use-api-key`
-  * `fa agent campaign export [OPTIONS] --output <FILE> <campaign_id>` — `--json` `--use-api-key`
+  * `fa agent campaign export [OPTIONS] --output <FILE> <campaign_id>` — `--json` `--status` `--use-api-key` `--outcome` `--funnel-step`
   * `fa agent do-not-call [OPTIONS] <COMMAND>` — `--json` `--use-api-key`
   * `fa agent do-not-call list [OPTIONS]` — `--json` `--use-api-key` `--workspace-id` `--phone-number` `--page-size` `--cursor`
   * `fa agent do-not-call add [OPTIONS] --body <FILE|->` — `--json` `--use-api-key` `--workspace-id`

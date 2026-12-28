@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/capabilities/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:24.738697+00:00
+fetched_at: 2026-12-28T17:59:58.471942+00:00
 ---
 
 # Overview - Fish Audio
@@ -29,7 +29,7 @@ Get Started
 
 Copy pageCopy page
 
-Generate speech, transcribe audio, create voices, and build voice agents.
+Generate speech, transcribe audio, create voices, and build voice agents. With Agent Platform or Fish Realtime, one account and one API key cover listening, thinking (the LLM), and speaking.
 
 Copy pageCopy page
 

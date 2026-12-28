@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/test/simulation-tutorial/
 title: Voice Agent Simulation Test Tutorial - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:05.035522+00:00
+fetched_at: 2026-12-28T18:00:10.634289+00:00
 ---
 
 # Voice Agent Simulation Test Tutorial - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/observability/
 title: Tracing & Performance Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:27.755493+00:00
+fetched_at: 2026-12-28T18:00:06.834265+00:00
 ---
 
 # Tracing & Performance Analysis - Fish Audio
