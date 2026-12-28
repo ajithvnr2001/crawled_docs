@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/export/opentelemetry/
 title: OpenTelemetry export \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:07.027250+00:00
+fetched_at: 2026-12-28T09:31:29.093812+00:00
 ---
 
 # OpenTelemetry export · Cloudflare Observability docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-07T11:11:07.027250+00:00
 
 # OpenTelemetry export
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported telemetryAvailable destinationsCreate a destinationCustom receiver requirementsEnable export for Cloudflare TracesEnable OpenTelemetry export for your WorkerCheck destination statusKnown limitations
 
@@ -46,7 +46,7 @@ Provider | Traces endpoint | Logs endpoint
 [**Firetiger** ↗︎](https://docs.firetiger.com/ingest/cloudflare-workers.html) | `https://ingest.cloud.firetiger.com/v1/traces` | `https://ingest.cloud.firetiger.com/v1/logs`  
 [**Axiom**](https://developers.cloudflare.com/observability/export/opentelemetry/axiom/) | `https://api.axiom.co/v1/traces` | `https://api.axiom.co/v1/logs`  
 [**Sentry**](https://developers.cloudflare.com/observability/export/opentelemetry/sentry/) | `https://<HOST>/api/<PROJECT_ID>/integration/otlp/v1/traces` | `https://<HOST>/api/<PROJECT_ID>/integration/otlp/v1/logs`  
-[**Sematext** ↗︎](https://sematext.com/docs/guide/managed-otlp-endpoint/) | `https://otlp-receiver.sematext.com` (US), `https://otlp-receiver.eu.sematext.com` (EU) | `https://otlp-receiver.sematext.com` (US), `https://otlp-receiver.eu.sematext.com` (EU)  
+[**Sematext** ↗︎](https://sematext.com/docs/guide/managed-otlp-endpoint/) | `https://otlp-receiver.sematext.com/v1/traces` (US), `https://otlp-receiver.eu.sematext.com/v1/traces` (EU) | `https://otlp-receiver.sematext.com/v1/logs` (US), `https://otlp-receiver.eu.sematext.com/v1/logs` (EU)  
 [**PostHog**](https://developers.cloudflare.com/observability/export/opentelemetry/posthog/) | Not supported | `https://<REGION>.i.posthog.com/i/v1/logs`  
 [**FlareLog** ↗︎](https://docs.flarelog.dev/platforms/cloudflare-workers#cloudflare-export) | Not supported | `https://flarelog.dev/api/v1/drains/cloudflare`  
 [**Datadog** ↗︎](https://docs.datadoghq.com/opentelemetry/setup/otlp_ingest/managed_platforms/) | `https://cloudflare.integrations.otlp.<DD_SITE>/v1/traces` | `https://cloudflare.integrations.otlp.<DD_SITE>/v1/logs`  

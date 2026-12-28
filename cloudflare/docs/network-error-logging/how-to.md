@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/network-error-logging/how-to/
 title: View Reports \u00b7 Cloudflare Network Error Logging docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:22.538522+00:00
+fetched_at: 2026-12-28T09:31:29.118744+00:00
 ---
 
 # View Reports · Cloudflare Network Error Logging docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:12:22.538522+00:00
 
 # How to
 
-Last updated May 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/network-error-logging/how-to/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Use NEL reports to view information such as:
 
@@ -30,7 +30,9 @@ Use NEL reports to view information such as:
   1. Log in to your Cloudflare dashboard.
 
 [ Go to **Account home** ↗ ](https://dash.cloudflare.com/?to=/:account/home)
-  2. Select **Analytics & Logs** > **Edge Reachability**.
+  2. Select your account and domain.
+
+  3. Go to **Observability** > **Dashboards** , then select **Edge Reachability**.
 
 
 

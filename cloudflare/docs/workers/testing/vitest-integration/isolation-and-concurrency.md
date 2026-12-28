@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/
 title: Isolation and concurrency \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:46.592250+00:00
+fetched_at: 2026-12-28T09:31:29.047474+00:00
 ---
 
 # Isolation and concurrency · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-01T18:53:46.592250+00:00
 
 # Isolation and concurrency
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRun testsIsolation model Clean up state between tests in the same fileModules
 
@@ -267,8 +267,8 @@ The Wrangler configuration file does not specify either `nodejs_compat` or `node
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01"
-    	# no nodejs_compat flags here
+    	"compatibility_date": "2026-12-28"
+    	// no nodejs_compat flags here
     }
     
     
@@ -276,7 +276,7 @@ The Wrangler configuration file does not specify either `nodejs_compat` or `node
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-28"
 
 In our `src/index.ts` file, we use the `process` object, which is a Node.js global, unavailable in the Workerd runtime:
     
