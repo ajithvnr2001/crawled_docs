@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/assets/
 title: Comfy Desktop Assets: Generierte Dateien durchsuchen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.464507+00:00
+fetched_at: 2026-12-29T15:41:04.927719+00:00
 ---
 
 # Comfy Desktop Assets: Generierte Dateien durchsuchen - ComfyUI
@@ -39,13 +39,14 @@ Die Seite **Assets** in Comfy Desktop zeigt die Dateien, die Ihre Builds und Com
 
 Dies ist eine eigene Seite von Comfy Desktop. In einem laufenden ComfyUI ist das Panel **Assets** eine separate Galerie für diesen Build. Weitere Informationen finden Sie unter [Assets in ComfyUI](https://docs.comfy.org/de/interface/assets).
 
-![Die Seite „Assets“ in Comfy Desktop, nummeriert: 1 das Menü oben links, hier auf Shared folder gesetzt, 2 die Typfilter, 3 das Feld Search by name, 4 View options, 5 eine Datei in der Liste mit Name und Größe](https://mintcdn.com/dripart/5M-6g6w0uTZRpDJG/images/desktop/usage/comfy-desktop-assets-page.png?fit=max&auto=format&n=5M-6g6w0uTZRpDJG&q=85&s=008691d4429ec4b27c3717baaef53325)
+![Die Seite „Assets“ in Comfy Desktop, nummeriert: 1 das Menü oben links, hier auf Shared folder gesetzt, 2 die Typfilter, 3 das Feld Search assets, 4 Sort by, 5 View options, 6 eine Datei in der Liste mit Name und Größe](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-assets-page.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=a2afb26325ed1534e003bbaecfc9a51a)
 
-  1. **Place** : das Menü oben links, hier auf **Shared folder** gesetzt. Es legt den Ordner oder Speicherort fest, dessen Dateien die Seite anzeigt.
+  1. **Menü oben links** : zeigt den aktuellen Ort, hier **Shared folder**. Es legt den Ordner oder Speicherort fest, dessen Dateien die Seite anzeigt.
   2. **Type** : **All** , **Images** , **Videos** , **3D** oder **Audio**.
-  3. **Search by name…** : blendet jede Datei aus, deren Name den eingegebenen Text nicht enthält.
-  4. **View options** : legt das Layout, die Sortierreihenfolge und die Anzeige der einzelnen Dateien fest.
-  5. **File** : klicken Sie darauf, um den Viewer zu öffnen. Halten Sie den Zeiger darüber, um die Hauptaktion und **More actions** anzuzeigen.
+  3. **Search assets** : blendet jede Datei aus, deren Name den eingegebenen Text nicht enthält.
+  4. **Sort by** : wechselt zwischen **Newest first** und **Oldest first**.
+  5. **View options** : legt das Layout und die Anzeige der einzelnen Dateien fest.
+  6. **File** : klicken Sie darauf, um den Viewer zu öffnen. Halten Sie den Zeiger darüber, um die Hauptaktion und **More actions** anzuzeigen.
 
 
 
@@ -61,20 +62,19 @@ Assets listet die Orte in dem Workspace auf, der in der **Seitenleiste** ausgew�
 ## Datei finden
 
   * **Type** : **All** , **Images** , **Videos** , **3D** oder **Audio**.
-  * **Search by name…** : findet Dateien, deren Name den eingegebenen Text enthält.
+  * **Search assets** : findet Dateien, deren Name den eingegebenen Text enthält.
   * **Refresh assets** : lädt die Liste erneut. Klicken Sie darauf, nachdem ein Build neue Dateien gespeichert hat.
 
 In Comfy Cloud prüft ein Typfilter Ihre neuesten 50.000 Ausgänge in der aktuellen Sortierreihenfolge; die Seite weist unter der Liste darauf hin.
 
 ## Ansicht ändern
 
-Klicken Sie auf **View options** , um Folgendes festzulegen:
+Klicken Sie auf **View options** , um das Layout und die Anzeige der einzelnen Dateien festzulegen:
 
   * **Layout** : **Masonry** oder **Grid**.
-  * **Sort by** : **Newest first** oder **Oldest first**.
   * **Show** : **File name** und **File details** unter jeder Datei.
 
-Comfy Desktop merkt sich diese Optionen. Am unteren Rand der Seite wechseln Sie zwischen den Seiten und wählen Sie, wie viele Dateien eine Seite anzeigt: 50, 100 oder 200.
+Klicken Sie auf **Sort by** , um zwischen **Newest first** und **Oldest first** zu wechseln. Comfy Desktop merkt sich diese Optionen. Am unteren Rand der Seite wechseln Sie zwischen den Seiten und wählen Sie, wie viele Dateien eine Seite anzeigt: 50, 100 oder 200.
 
 ## Datei in der Vorschau anzeigen
 
@@ -133,7 +133,7 @@ Am ausgewählten Ort befinden sich noch keine Dateien. Führen Sie einen Workflo
 
 Keine passenden Assets
 
-Der Typ oder die Suche blendet jede Datei aus. Wählen Sie **All** oder leeren Sie **Search by name…**.
+Der Typ oder die Suche blendet jede Datei aus. Wählen Sie **All** oder leeren Sie das Feld **Search assets**.
 
 Anmelden, um Ihre Assets zu sehen
 
@@ -146,6 +146,8 @@ Der in der **Seitenleiste** ausgewählte Workspace hat keinen Comfy Cloud Build.
 Assets konnten nicht geladen werden
 
 Comfy Desktop konnte die Liste nicht lesen. Prüfen Sie bei Comfy Cloud Ihre Internetverbindung. Klicken Sie anschließend auf **Refresh assets**.
+
+Zuletzt geändert am 17. Dezember 2026
 
 War diese Seite hilfreich?
 

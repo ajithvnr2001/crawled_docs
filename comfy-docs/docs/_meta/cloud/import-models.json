@@ -1,7 +1,7 @@
 {
   "url": "https://docs.comfy.org/cloud/import-models/",
   "file": "cloud/import-models.md",
-  "title": "Import Civitai and Hugging Face models into Comfy Cloud - ComfyUI",
+  "title": "Import models into Comfy Cloud - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-12-24T14:44:04.222977+00:00"
+  "fetched_at": "2026-12-29T15:41:02.676896+00:00"
 }

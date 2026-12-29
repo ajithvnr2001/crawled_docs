@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/install/
 title: \u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:23.333207+00:00
+fetched_at: 2026-12-29T15:41:03.991488+00:00
 ---
 
 # Установить Comfy Desktop - ComfyUI
@@ -201,8 +201,10 @@ Comfy Desktop подбирает настройки для вашего комп
 
 Comfy Cloud расходует кредиты Comfy, пока работает его GPU. Проверьте баланс **Credits** , прежде чем открыть его.
 
-  1. В **боковой панели** на карточке **Log in to Comfy** нажмите **Log in**. Карточка покажет **Continue in your browser**. ![Карточка Log in to Comfy в нижней части боковой панели Comfy Desktop: изображение карточки, заголовок Log in to Comfy, строка Start on Comfy Cloud for free и кнопка Log in](https://mintcdn.com/dripart/Nawn4GfWUByWcWZU/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=Nawn4GfWUByWcWZU&q=85&s=2e92e08576c527914fe9fb103df553d8)
-  2. Завершите вход в браузере. В **боковой панели** отобразится баланс **Credits** , что подтвердит работоспособность вашего аккаунта.
+  1. В **боковой панели** на карточке **Log in to Comfy** нажмите **Log in**. Карточка покажет **Continue in your browser**. ![Карточка Log in to Comfy в нижней части боковой панели Comfy Desktop, с номерами: 1 заголовок Log in to Comfy над строкой Start on Comfy Cloud for free, 2 кнопка Log in](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=a6276a7420c9bd5c391b241a8c9ce1a9)
+     1. **Log in to Comfy** : карточка внизу боковой панели.
+     2. **Log in** : открывает страницу входа в вашем браузере.
+  2. Завершите вход в браузере. В **боковой панели** отобразится баланс **Credits** , что подтвердит работоспособность вашего аккаунта. Сборки ComfyUI, которые выполняются на этом компьютере, используют этот вход, поэтому заново входить в них не нужно.
   3. На **Home** нажмите карточку **Comfy Cloud**.
 
 Comfy Cloud откроется в отдельном окне.
@@ -213,7 +215,7 @@ Comfy Cloud откроется в отдельном окне.
 
 После первой установки вы запускаете сборку и открываете ComfyUI с главного экрана **Home** :
 
-  * Нажмите **Open ComfyUI** в правом верхнем углу. Откроется ваша последняя сборка. Чтобы открыть другую сборку, нажмите стрелку справа от кнопки (**Choose the build to open**) и выберите сборку.
+  * Нажмите **Create** в верхней части боковой панели. Откроется сборка, указанная во всплывающей подсказке, обычно та, которую вы использовали последней. Чтобы открыть другую сборку, нажмите стрелку справа от кнопки (**Choose the build to open**) и выберите сборку.
   * Или нажмите карточку сборки в ряду сборок.
 
 Можно также нажать плитку сборки на странице **Builds** или **Start** на странице сборки. Нажатие на сборку в **боковой панели** открывает её страницу, но не запускает её. Пока ComfyUI запускается, у сборки отображается **Starting…**. Когда всё готово, ComfyUI открывается в отдельном окне, у сборки отображается **Running** , а в **боковой панели** появляется зелёная точка. Чтобы позже вернуть окно, нажмите на запущенную сборку ещё раз. Если ComfyUI не запускается, см. [Исправить сборку, которая не запускается](https://docs.comfy.org/ru/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails). Чтобы узнать об остальных возможностях **Home** и **боковой панели** , см. [Знакомство с Comfy Desktop](https://docs.comfy.org/ru/installation/desktop/usage/overview). Чтобы сгенерировать первое изображение, следуйте руководству [Ваше первое изображение в ComfyUI](https://docs.comfy.org/ru/get_started/first_generation).
@@ -342,6 +344,8 @@ Comfy Desktop некорректно запускается на macOS
 Ваши сборки в `~/ComfyUI-Installs` и модели в `~/ComfyUI-Shared` останутся, но список сборок будет удалён. Добавьте их обратно с помощью [Add existing build](https://docs.comfy.org/ru/installation/desktop/usage/instance-management#add-a-comfyui-you-already-have). Чтобы сообщить о проблеме, приложите `app.log` в [трекер проблем Comfy Desktop](https://github.com/Comfy-Org/Comfy-Desktop/issues).
 
 Если сборка даёт сбой уже после установки, см. [Исправить сборку, которая даёт сбой](https://docs.comfy.org/ru/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
+
+Последнее изменение 17 декабря 2026 г.
 
 Была ли эта страница полезной?
 

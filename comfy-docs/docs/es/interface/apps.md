@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/apps/
 title: Barra lateral Aplicaciones: aplicaciones de flujo de trabajo empaquetadas - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:47.483314+00:00
+fetched_at: 2026-12-29T15:41:05.700038+00:00
 ---
 
 # Barra lateral Aplicaciones: aplicaciones de flujo de trabajo empaquetadas - ComfyUI
@@ -31,7 +31,7 @@ La pestaña Aplicaciones de la barra lateral lista aplicaciones de flujo de trab
 
 Copiar páginaCopiar página
 
-La entrada **Aplicaciones** se registra en la barra lateral izquierda después de Recursos, Biblioteca de nodos, Biblioteca de modelos y Flujos de trabajo. Lista aplicaciones de flujo de trabajo empaquetadas: flujos de trabajo guardados cuyo sufijo de archivo es `.app.json`. El título de la pestaña incluye una insignia **Beta**. Este catálogo de la barra lateral no es lo mismo que el [modo aplicación](https://docs.comfy.org/es/interface/app-mode). El modo aplicación es la interfaz de ejecución lineal y simplificada de un flujo de trabajo. La barra lateral Aplicaciones es donde encuentras y abres aplicaciones empaquetadas, creas un flujo de trabajo en blanco para empezar uno nuevo y administras esos archivos `.app.json` de la misma manera en que administras flujos de trabajo normales. Tampoco es la página **Aplicaciones** de Comfy Desktop, que lista herramientas listas de Comfy: consulta [Aplicaciones de Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/apps). ![El panel Aplicaciones con la insignia Beta, el botón Crear y las aplicaciones guardadas en Explorar](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=07134c747a4fe9fdf2afd31982226f1c)
+La entrada **Aplicaciones** se registra en la barra lateral izquierda después de Recursos, Biblioteca de nodos, Biblioteca de modelos y Flujos de trabajo. Lista aplicaciones de flujo de trabajo empaquetadas: flujos de trabajo guardados cuyo sufijo de archivo es `.app.json`. El título de la pestaña incluye una insignia **Beta**. Este catálogo de la barra lateral no es lo mismo que el [modo aplicación](https://docs.comfy.org/es/interface/app-mode). El modo aplicación es la interfaz de ejecución lineal y simplificada de un flujo de trabajo. La barra lateral Aplicaciones es donde encuentras y abres aplicaciones empaquetadas, creas un flujo de trabajo en blanco para empezar uno nuevo y administras esos archivos `.app.json` de la misma manera en que administras flujos de trabajo normales. Tampoco es la página **Aplicaciones** de Comfy Desktop, que lista herramientas listas de Comfy: consulta [Aplicaciones de Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/apps). ![El panel Aplicaciones con la insignia Beta, el botón Crear y las aplicaciones guardadas en Explorar](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=607129dd81a93e1bca39fdd667965866)
 
 ## Abrir el panel Aplicaciones
 
@@ -67,6 +67,8 @@ Superficie| Qué lista
   * [Resumen de la interfaz](https://docs.comfy.org/es/interface/overview)
 
 
+
+Última modificación el 27 de noviembre de 2026
 
 ¿Esta página le ayudó?
 

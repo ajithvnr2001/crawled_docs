@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/interface/apps/
 title: Apps Sidebar - Packaged Workflow Apps - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:35.165180+00:00
+fetched_at: 2026-12-29T15:41:03.655473+00:00
 ---
 
 # Apps Sidebar - Packaged Workflow Apps - ComfyUI
@@ -31,7 +31,7 @@ The Apps left-sidebar tab lists packaged workflow apps (.app.json). For the line
 
 Copy pageCopy page
 
-The **Apps** entry is registered in the left sidebar after Assets, Node Library, Model Library, and Workflows. It lists packaged workflow apps: saved workflows whose file suffix is `.app.json`. The tab title includes a **Beta** badge. This sidebar catalog is not the same as [App Mode](https://docs.comfy.org/interface/app-mode). App Mode is the linear, simplified run UI for a workflow. The Apps sidebar is where you find and open packaged apps, create a blank workflow to start a new one, and manage those `.app.json` files the same way you manage ordinary workflows. It’s also not the **Apps** page in Comfy Desktop, which lists ready-made tools from Comfy: see [Comfy Desktop Apps](https://docs.comfy.org/installation/desktop/usage/apps). ![The Apps panel with the Beta badge, the Create button, and the saved apps under Browse](https://mintcdn.com/dripart/HtsWGj9PL-oHaM8n/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=HtsWGj9PL-oHaM8n&q=85&s=07134c747a4fe9fdf2afd31982226f1c)
+The **Apps** entry is registered in the left sidebar after Assets, Node Library, Model Library, and Workflows. It lists packaged workflow apps: saved workflows whose file suffix is `.app.json`. The tab title includes a **Beta** badge. This sidebar catalog is not the same as [App Mode](https://docs.comfy.org/interface/app-mode). App Mode is the linear, simplified run UI for a workflow. The Apps sidebar is where you find and open packaged apps, create a blank workflow to start a new one, and manage those `.app.json` files the same way you manage ordinary workflows. It’s also not the **Apps** page in Comfy Desktop, which lists ready-made tools from Comfy: see [Comfy Desktop Apps](https://docs.comfy.org/installation/desktop/usage/apps). ![The Apps panel with the Beta badge, the Create button, and the saved apps under Browse](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=607129dd81a93e1bca39fdd667965866)
 
 ## Opening the Apps panel
 
@@ -67,6 +67,8 @@ Surface| What it lists
   * [Interface Overview](https://docs.comfy.org/interface/overview)
 
 
+
+Last modified on November 24, 2026
 
 Was this page helpful?
 

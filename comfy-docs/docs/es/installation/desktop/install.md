@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/install/
 title: Instalar Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:23.274957+00:00
+fetched_at: 2026-12-29T15:41:05.541497+00:00
 ---
 
 # Instalar Comfy Desktop - ComfyUI
@@ -201,8 +201,10 @@ Hasta que inicies sesión, la tarjeta de **Comfy Cloud** muestra **Log in to use
 
 Comfy Cloud consume Comfy Credits mientras su GPU está en ejecución. Revisa tu saldo de **Credits** antes de abrirlo.
 
-  1. En la **barra lateral** , en la tarjeta **Log in to Comfy** , haz clic en **Log in**. La tarjeta muestra **Continue in your browser**. ![La tarjeta Log in to Comfy en la parte inferior de la barra lateral de Comfy Desktop, con la imagen de la tarjeta, el título Log in to Comfy, la línea Start on Comfy Cloud for free y el botón Log in](https://mintcdn.com/dripart/Nawn4GfWUByWcWZU/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=Nawn4GfWUByWcWZU&q=85&s=2e92e08576c527914fe9fb103df553d8)
-  2. Finaliza el inicio de sesión en tu navegador. La **barra lateral** muestra tu saldo de **Credits** , lo que confirma que tu cuenta funciona.
+  1. En la **barra lateral** , en la tarjeta **Log in to Comfy** , haz clic en **Log in**. La tarjeta muestra **Continue in your browser**. ![La tarjeta Log in to Comfy en la parte inferior de la barra lateral de Comfy Desktop, numerada: 1 el título Log in to Comfy sobre la línea Start on Comfy Cloud for free, 2 el botón Log in](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=a6276a7420c9bd5c391b241a8c9ce1a9)
+     1. **Log in to Comfy** : la tarjeta al final de la barra lateral.
+     2. **Log in** : abre tu navegador para iniciar sesión.
+  2. Finaliza el inicio de sesión en tu navegador. La **barra lateral** muestra tu saldo de **Credits** , lo que confirma que tu cuenta funciona. Los builds de ComfyUI que se ejecutan en este equipo comparten este inicio de sesión, así que no tienes que iniciar sesión otra vez dentro de ellos.
   3. En **Home** , haz clic en la tarjeta de **Comfy Cloud**.
 
 Comfy Cloud se abre en su propia ventana.
@@ -213,7 +215,7 @@ Si prefieres usar Comfy Cloud en tu navegador, abre [cloud.comfy.org](https://cl
 
 Después de la primera instalación, inicias una compilación y abres ComfyUI desde **Home** :
 
-  * Haz clic en **Open ComfyUI** en la esquina superior derecha. Se abre tu compilación más reciente. Para abrir otra compilación, haz clic en la flecha del lado derecho del botón (**Choose the build to open**) y luego selecciona la compilación.
+  * Haz clic en **Create** en la parte superior de la barra lateral. Abre el build indicado en su tooltip, normalmente el último que usaste. Para abrir otro build, haz clic en la flecha del lado derecho del botón (**Choose the build to open**) y luego selecciona el build.
   * O haz clic en la tarjeta de una compilación en la fila de compilaciones.
 
 También puedes hacer clic en el mosaico de una compilación en la página **Builds** , o en **Start** en la página de la compilación. Si haces clic en una compilación en la **barra lateral** , se abre su página, pero no se inicia. Mientras ComfyUI se inicia, la compilación muestra **Iniciando…**. Cuando está lista, ComfyUI se abre en su propia ventana, la compilación muestra **En ejecución** y aparece con un punto verde en la **barra lateral**. Para volver a traer la ventana más tarde, haz clic de nuevo en la compilación en ejecución. Si ComfyUI no se inicia, consulta [Corregir una compilación que falla](https://docs.comfy.org/es/installation/desktop/usage/build-troubleshooting#corregir-un-build-que-falla). Para conocer el resto de **Home** y la **barra lateral** , consulta [Moverse por Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/overview). Para generar tu primera imagen, sigue [Tu primera imagen en ComfyUI](https://docs.comfy.org/es/get_started/first_generation).
@@ -342,6 +344,8 @@ Después de una actualización manual, Comfy Desktop puede abrirse sin estilos, 
 Tus compilaciones en `~/ComfyUI-Installs` y los modelos en `~/ComfyUI-Shared` se conservan, pero el restablecimiento elimina la lista de compilaciones. Vuelve a agregarlas con [Agregar una compilación existente](https://docs.comfy.org/es/installation/desktop/usage/instance-management#agregar-un-comfyui-que-ya-tienes). Para reportar el problema, adjunta `app.log` en el [rastreador de problemas de Comfy Desktop](https://github.com/Comfy-Org/Comfy-Desktop/issues).
 
 Para una compilación que falla después de instalarse, consulta [Solucionar una compilación que falla](https://docs.comfy.org/es/installation/desktop/usage/build-troubleshooting#corregir-un-build-que-falla).
+
+Última modificación el 17 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

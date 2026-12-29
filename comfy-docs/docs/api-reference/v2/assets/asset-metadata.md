@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/assets/asset-metadata/
 title: Asset metadata - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:37.546316+00:00
+fetched_at: 2026-12-29T15:41:01.394496+00:00
 ---
 
 # Asset metadata - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/install/
 title: Comfy Desktop installieren - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:22.535486+00:00
+fetched_at: 2026-12-29T15:41:04.720712+00:00
 ---
 
 # Comfy Desktop installieren - ComfyUI
@@ -201,8 +201,10 @@ Bis Sie sich anmelden, zeigt die **Comfy Cloud** -Karte **Log in to use** an.
 
 Comfy Cloud verbraucht Comfy Credits, solange die GPU läuft. Prüfen Sie Ihr **Credits** -Guthaben, bevor Sie es öffnen.
 
-  1. Klicken Sie in der **Seitenleiste** auf der Karte **Log in to Comfy** auf **Log in**. Die Karte zeigt **Continue in your browser** an. ![Die Karte Log in to Comfy unten in der Seitenleiste von Comfy Desktop mit dem Kartenbild, dem Titel Log in to Comfy, der Zeile Start on Comfy Cloud for free und der Schaltfläche Log in](https://mintcdn.com/dripart/Nawn4GfWUByWcWZU/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=Nawn4GfWUByWcWZU&q=85&s=2e92e08576c527914fe9fb103df553d8)
-  2. Schließen Sie die Anmeldung in Ihrem Browser ab. Die **Seitenleiste** zeigt Ihr **Credits** -Guthaben an, womit bestätigt wird, dass Ihr Konto funktioniert.
+  1. Klicken Sie in der **Seitenleiste** auf der Karte **Log in to Comfy** auf **Log in**. Die Karte zeigt **Continue in your browser** an. ![Die Karte Log in to Comfy unten in der Seitenleiste von Comfy Desktop, nummeriert: 1 der Titel Log in to Comfy über der Zeile Start on Comfy Cloud for free, 2 die Schaltfläche Log in](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=a6276a7420c9bd5c391b241a8c9ce1a9)
+     1. **Log in to Comfy** : die Karte am unteren Rand der Seitenleiste.
+     2. **Log in** : öffnet die Anmeldung in Ihrem Browser.
+  2. Schließen Sie die Anmeldung in Ihrem Browser ab. Die **Seitenleiste** zeigt Ihr **Credits** -Guthaben an, womit bestätigt wird, dass Ihr Konto funktioniert. ComfyUI-Builds, die auf diesem Computer laufen, teilen diese Anmeldung, sodass Sie sich dort nicht erneut anmelden müssen.
   3. Klicken Sie auf der Seite **Home** auf die **Comfy Cloud** -Karte.
 
 Comfy Cloud öffnet sich in einem eigenen Fenster.
@@ -213,7 +215,7 @@ Wenn Sie Comfy Cloud stattdessen in Ihrem Browser verwenden möchten, öffnen Si
 
 Nach der ersten Installation starten Sie einen Build und öffnen ComfyUI über **Home** :
 
-  * Klicken Sie oben rechts auf **Open ComfyUI**. Dadurch wird Ihr neuester Build geöffnet. Um einen anderen Build zu öffnen, klicken Sie auf den Pfeil rechts neben der Schaltfläche (**Choose the build to open**) und wählen Sie dann den Build aus.
+  * Klicken Sie oben in der Seitenleiste auf **Create**. Damit öffnen Sie den Build, der im Tooltip genannt wird, in der Regel den zuletzt verwendeten. Um einen anderen Build zu öffnen, klicken Sie auf den Pfeil rechts neben der Schaltfläche (**Choose the build to open**) und wählen Sie dann den Build aus.
   * Oder klicken Sie in der Zeile „Builds“ auf die Karte eines Builds.
 
 Sie können auch auf der Seite **Builds** auf die Kachel eines Builds klicken oder auf der Seite des Builds auf **Start**. Ein Klick auf einen Build in der **Seitenleiste** öffnet dessen Seite, startet ihn aber nicht. Während ComfyUI startet, zeigt der Build **Starting…** an. Sobald er bereit ist, öffnet sich ComfyUI in einem eigenen Fenster, der Build zeigt **Running** an und in der **Seitenleiste** erscheint ein grüner Punkt. Um das Fenster später wieder in den Vordergrund zu holen, klicken Sie erneut auf den laufenden Build. Wenn ComfyUI nicht startet, lesen Sie [Einen fehlschlagenden Build beheben](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails). Um die übrigen Bereiche von **Home** und der **Seitenleiste** kennenzulernen, lesen Sie [Comfy Desktop im Überblick](https://docs.comfy.org/de/installation/desktop/usage/overview). Um Ihr erstes Bild zu generieren, folgen Sie [Ihr erstes Bild in ComfyUI](https://docs.comfy.org/de/get_started/first_generation).
@@ -342,6 +344,8 @@ Nach einem manuellen Update kann Comfy Desktop ohne Styling, mit fehlendem Text 
 Ihre Builds in `~/ComfyUI-Installs` und Modelle in `~/ComfyUI-Shared` bleiben erhalten, aber die Liste der Builds wird gelöscht. Fügen Sie sie mit [Vorhandenen Build hinzufügen](https://docs.comfy.org/de/installation/desktop/usage/instance-management#add-a-comfyui-you-already-have) wieder hinzu. Um das Problem zu melden, hängen Sie `app.log` an den [Comfy Desktop Issue-Tracker](https://github.com/Comfy-Org/Comfy-Desktop/issues) an.
 
 Bei einem Build, der nach der Installation fehlschlägt, siehe [Fehlgeschlagenen Build reparieren](https://docs.comfy.org/de/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
+
+Zuletzt geändert am 17. Dezember 2026
 
 War diese Seite hilfreich?
 

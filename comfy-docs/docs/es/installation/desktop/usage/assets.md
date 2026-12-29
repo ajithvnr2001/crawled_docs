@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/usage/assets/
 title: Recursos de Comfy Desktop: explora tus archivos generados - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:53.853910+00:00
+fetched_at: 2026-12-29T15:41:05.626182+00:00
 ---
 
 # Recursos de Comfy Desktop: explora tus archivos generados - ComfyUI
@@ -39,6 +39,17 @@ La página **Recursos** de Comfy Desktop muestra los archivos que generaron tus 
 
 Esta es una página propia de Comfy Desktop. Dentro de una instancia de ComfyUI en ejecución, el panel **Recursos** es una galería separada para esa compilación. Consulta [Recursos en ComfyUI](https://docs.comfy.org/es/interface/assets).
 
+![Página Recursos de Comfy Desktop, numerada: 1 el menú de la parte superior izquierda con Shared folder, 2 los filtros de tipo, 3 el cuadro Search assets, 4 Sort by, 5 View options, 6 un archivo de la lista con su nombre y tamaño](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-assets-page.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=a2afb26325ed1534e003bbaecfc9a51a)
+
+  1. **Menú de la parte superior izquierda** : muestra el lugar actual, aquí **Shared folder**. Elige la carpeta o ubicación cuyos archivos muestra la página.
+  2. **Type** : **All** , **Images** , **Videos** , **3D** o **Audio**.
+  3. **Search assets** : oculta los archivos cuyo nombre no contiene lo que escribes.
+  4. **Sort by** : alterna entre **Más recientes primero** y **Más antiguos primero**.
+  5. **View options** : define el diseño y lo que muestra cada archivo.
+  6. **File** : haz clic para abrirlo en el visor. Pasa el puntero por encima para ver su acción principal y **More actions**.
+
+
+
 ## Elegir dónde buscar
 
 El menú en la parte superior izquierda de la página elige el lugar cuyos archivos ves. Tiene dos grupos:
@@ -51,20 +62,19 @@ Recursos enumera los lugares del espacio de trabajo seleccionado en la **barra l
 ## Buscar un archivo
 
   * **Tipo** : **Todos** , **Imágenes** , **Videos** , **3D** o **Audio**.
-  * **Buscar por nombre…** : encuentra los archivos cuyo nombre contiene lo que escribes.
+  * **Search assets** : encuentra los archivos cuyo nombre contiene lo que escribes.
   * **Actualizar recursos** : vuelve a cargar la lista. Haz clic después de que una ejecución guarde archivos nuevos.
 
 En Comfy Cloud, un filtro de tipo revisa tus 50,000 salidas más recientes en el orden de clasificación actual, y la página lo indica debajo de la lista.
 
 ## Cambiar la vista
 
-Haz clic en **View options** para configurar:
+Haz clic en **View options** para configurar el diseño y lo que muestra cada archivo:
 
   * **Diseño** : **Masonry** o **Cuadrícula**.
-  * **Ordenar por** : **Más recientes primero** o **Más antiguos primero**.
   * **Mostrar** : **Nombre del archivo** y **Detalles** debajo de cada archivo.
 
-Comfy Desktop recuerda estas opciones. En la parte inferior de la página, desplázate entre páginas y elige cuántos archivos se muestran por página: 50, 100 o 200.
+Haz clic en **Sort by** para alternar entre **Más recientes primero** y **Más antiguos primero**. Comfy Desktop recuerda estas opciones. En la parte inferior de la página, desplázate entre páginas y elige cuántos archivos se muestran por página: 50, 100 o 200.
 
 ## Obtener una vista previa de un archivo
 
@@ -123,7 +133,7 @@ El lugar seleccionado todavía no tiene archivos. Ejecuta un flujo de trabajo en
 
 No hay recursos coincidentes
 
-El tipo o la búsqueda oculta todos los archivos. Elige **All** o limpia **Search by name…**.
+El tipo o la búsqueda oculta todos los archivos. Elige **All** o vacía el cuadro **Search assets**.
 
 Inicia sesión para ver tus recursos
 
@@ -136,6 +146,8 @@ El espacio de trabajo seleccionado en la **barra lateral** no tiene una compilac
 No se pudieron cargar los recursos
 
 Comfy Desktop no pudo leer la lista. Para Comfy Cloud, revisa tu conexión a internet. Luego haz clic en **Refresh assets**.
+
+Última modificación el 17 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

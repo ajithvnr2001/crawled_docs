@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/assets/
 title: Comfy Desktop Assets: Browse Your Generated Files - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:30.232795+00:00
+fetched_at: 2026-12-29T15:41:04.391393+00:00
 ---
 
 # Comfy Desktop Assets: Browse Your Generated Files - ComfyUI
@@ -39,6 +39,17 @@ The **Assets** page in Comfy Desktop shows the files your builds and Comfy Cloud
 
 This is Comfy Desktop’s own page. Inside a running ComfyUI, the **Assets** panel is a separate gallery for that build. See [Assets in ComfyUI](https://docs.comfy.org/interface/assets).
 
+![Comfy Desktop Assets page, numbered: 1 the menu at the top left set to Shared folder, 2 the type filters, 3 the Search assets box, 4 Sort by, 5 View options, 6 a file in the list with its name and size](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-assets-page.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=a2afb26325ed1534e003bbaecfc9a51a)
+
+  1. **Menu at the top left** : shows the current place, here **Shared folder**. It picks the folder or place whose files the page shows.
+  2. **Type** : **All** , **Images** , **Videos** , **3D** , or **Audio**.
+  3. **Search assets** : hides every file whose name does not contain what you type.
+  4. **Sort by** : switches between **Newest first** and **Oldest first**.
+  5. **View options** : sets the layout and what each file shows.
+  6. **File** : click it to open the viewer. Hold the pointer over it for its main action and **More actions**.
+
+
+
 ## Choose where to look
 
 The menu at the top left of the page picks the place whose files you see. It has two groups:
@@ -46,25 +57,24 @@ The menu at the top left of the page picks the place whose files you see. It has
   * **Comfy Cloud** : your outputs from Comfy Cloud. You need to be logged in. The menu shows your workspace name under it.
   * **This computer** : **Shared folder** , the shared output folder that your local builds use by default, and each local build that saves to its own output folder. The menu shows each folder’s path. Click the folder button next to a place to open it in Finder or Explorer.
 
-Assets lists the places in the workspace selected in the **sidebar**. Remote builds aren’t listed. When **Auto-download outputs** is on for a remote build, its outputs appear under the folder they download to. See [Set output options for remote and Comfy Cloud builds](https://docs.comfy.org/installation/desktop/usage/instance-management#set-output-options-for-remote-and-comfy-cloud-builds).
+Assets lists the places in the workspace selected in the **sidebar**. Remote builds aren’t listed. When **Auto-download outputs** is on for a remote build, its outputs appear under the folder they download to. See [Set output options for remote and Comfy Cloud builds](https://docs.comfy.org/installation/desktop/usage/build-folders#set-output-options-for-remote-and-comfy-cloud-builds).
 
 ## Find a file
 
   * **Type** : **All** , **Images** , **Videos** , **3D** , or **Audio**.
-  * **Search by name…** : finds files whose name contains what you type.
+  * **Search assets** : finds files whose name contains what you type.
   * **Refresh assets** : loads the list again. Click it after a build saves new files.
 
 On Comfy Cloud, a type filter checks your newest 50,000 outputs in the current sort order, and the page notes this under the list.
 
 ## Change the view
 
-Click **View options** to set:
+Click **View options** to set the layout and what each file shows:
 
   * **Layout** : **Masonry** or **Grid**.
-  * **Sort by** : **Newest first** or **Oldest first**.
   * **Show** : **File name** and **File details** under each file.
 
-Comfy Desktop remembers these options. At the bottom of the page, move between pages and choose how many files a page shows: 50, 100, or 200.
+Click **Sort by** to switch between **Newest first** and **Oldest first**. Comfy Desktop remembers these options. At the bottom of the page, move between pages and choose how many files a page shows: 50, 100, or 200.
 
 ## Preview a file
 
@@ -110,7 +120,7 @@ The download appears in the [Downloads](https://docs.comfy.org/installation/desk
 
 ## Where files are saved
 
-  * **This computer** : outputs go to the shared output folder, or to a build’s own output folder. Set the shared folder in [Desktop settings](https://docs.comfy.org/installation/desktop/usage/settings), and a build’s folder on its [Folders tab](https://docs.comfy.org/installation/desktop/usage/instance-management#choose-which-folders-the-build-uses).
+  * **This computer** : outputs go to the shared output folder, or to a build’s own output folder. Set the shared folder in [Desktop settings](https://docs.comfy.org/installation/desktop/usage/settings), and a build’s folder on its [Folders tab](https://docs.comfy.org/installation/desktop/usage/build-folders#choose-which-folders-the-build-uses).
   * **Comfy Cloud** : outputs stay in Comfy Cloud until you download them.
 
 
@@ -123,7 +133,7 @@ The selected place has no files yet. Run a Workflow in a build, or an [app](http
 
 No matching assets
 
-The type or search hides every file. Choose **All** , or clear **Search by name…**.
+The type or search hides every file. Choose **All** , or clear the **Search assets** box.
 
 Log in to see your assets
 
@@ -136,6 +146,8 @@ The workspace selected in the **sidebar** has no Comfy Cloud build. Restart Comf
 Couldn't load assets
 
 Comfy Desktop couldn’t read the list. For Comfy Cloud, check your internet connection. Then click **Refresh assets**.
+
+Last modified on December 17, 2026
 
 Was this page helpful?
 

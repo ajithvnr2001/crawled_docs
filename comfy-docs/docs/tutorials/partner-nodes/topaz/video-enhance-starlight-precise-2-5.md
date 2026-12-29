@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5/
 title: Topaz Starlight Precise 2.5 - AI video upscaling - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:06:56.368362+00:00
+fetched_at: 2026-12-29T15:41:02.575795+00:00
 ---
 
 # Topaz Starlight Precise 2.5 - AI video upscaling - ComfyUI
@@ -15,8 +15,7 @@ Back to top
 
   * What Topaz Starlight Precise 2.5 is good at
   * Example outputs
-  * Topaz Starlight Precise 2.5
-    * Workflow overview
+  * Running Starlight Precise 2.5
     * Steps to run
   * Get started
 
@@ -28,15 +27,17 @@ Topaz
 
 Copy pageCopy page
 
-Upscale videos with Topaz Starlight Precise 2.5 in ComfyUI: sharper 4K output with reduced artifacts for live-action footage
+Upscale videos with Topaz Starlight Precise 2.5 on the legacy Topaz Video Enhance node in ComfyUI, with sharper 4K output and reduced artifacts for live-action footage
 
 Copy pageCopy page
 
-Topaz Starlight Precise 2.5 is a video upscaling model available in ComfyUI through the Topaz partner nodes. It upscales MP4 videos up to 4K resolution with sharper output and fewer artifacts.
+Topaz Starlight Precise 2.5 is a video upscaling model available in ComfyUI through the Topaz partner nodes. It upscales videos up to 4K resolution with sharper output and fewer artifacts.
+
+Starlight Precise 2.5 now runs only on the legacy **Topaz Video Enhance (Legacy)** node. The template that used to ship this model, `api_topaz_starlight_precise25`, was retargeted and now runs Starlight 2.7 in its action preset. For the current workflows, see [Topaz Starlight 2.7](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7) and [Topaz Starlight Fast 3](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3).
 
 ## What Topaz Starlight Precise 2.5 is good at
 
-  * **4K upscaling** : Upscales MP4 videos up to 4K resolution
+  * **4K upscaling** : Upscales videos up to 4K resolution
   * **Sharper results** : Sharper output with fewer artifacts
   * **Live-action footage** : Reduced artifacts make it a good fit for live-action video
   * **Resolution options** : Output at FullHD (1080p) or 4K (2160p)
@@ -72,43 +73,27 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## Topaz Starlight Precise 2.5
+## Running Starlight Precise 2.5
 
-Upscale a video to sharper, higher-resolution output with the Starlight Precise 2.5 model. This workflow upscales MP4 videos up to 4K with sharper output and fewer artifacts.
-
-## Run on Comfy Cloud
-
-Open in Comfy Cloud
-
-## Download Workflow
-
-Download JSON or search “Topaz Starlight Precise 2.5” in Template Library
-
-### Workflow overview
-
-This workflow uses three nodes:
-
-  * **LoadVideo** : provides the source video
-  * **TopazVideoEnhanceV2** : the core node, configured with the `Starlight Precise 2.5` upscaler model
-  * **SaveVideo** : saves the enhanced video
-
-
+Add the **Topaz Video Enhance (Legacy)** node from the node library, load a clip in front of it, and pick `Starlight Precise 2.5` in the `upscaler_model` dropdown. The same dropdown also lists `Astra 2`, `Starlight (Astra) Fast`, `Starlight (Astra) Creative` and `Disabled`. The newer Starlight 2.7 and Starlight Fast 3 models belong to the current **Topaz Video Enhance** node.
 
 ### Steps to run
 
-  1. **Load a video** : connect your MP4 video to the **LoadVideo** node
-  2. **Select the upscaler** : keep `Starlight Precise 2.5` on the **TopazVideoEnhanceV2** node
+  1. **Load a video** : upload or select your clip in **LoadVideo**
+  2. **Select the upscaler** : set `upscaler_model` to `Starlight Precise 2.5` on the **Topaz Video Enhance (Legacy)** node (`TopazVideoEnhanceV2`)
   3. **Set resolution** : `FullHD (1080p)` or `4K (2160p)`
-  4. **Click Queue** : press `Ctrl+Enter` to generate
+  4. **Click Queue** : press `Ctrl+Enter` to run
 
 
 
 ## Get started
 
   1. Update ComfyUI to the latest version
-  2. Go to Template Library, search for `Topaz Starlight Precise 2.5`
+  2. Add **Topaz Video Enhance (Legacy)** from the node library and set `upscaler_model` to `Starlight Precise 2.5`
 
 
+
+Last modified on December 24, 2026
 
 Was this page helpful?
 
@@ -116,4 +101,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5)
 
-[Topaz Labs](https://docs.comfy.org/tutorials/partner-nodes/topaz/overview)[Video Enhance Astra](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-astra)
+[Starlight 2.7](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7)[Video Enhance Astra](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-astra)

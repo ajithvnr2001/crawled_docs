@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/de/cloud/import-models/
-title: Modelle importieren - ComfyUI
+title: Modelle in Comfy Cloud importieren - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:04.664347+00:00
+fetched_at: 2026-12-29T15:41:02.978760+00:00
 ---
 
-# Modelle importieren - ComfyUI
+# Modelle in Comfy Cloud importieren - ComfyUI
 
 > Source: https://docs.comfy.org/de/cloud/import-models/
 
@@ -18,7 +18,8 @@ Nach oben
   * Modelle importieren
     * 1\. Importfunktion aufrufen
     * 2\. Link einfügen
-  * So zeigen Sie importierte Modelle an
+    * 3\. Modelldatei hochladen
+  * Importierte Modelle anzeigen
   * Importiertes Modell umbenennen
   * So erhalten Sie Links zum Importieren von Modellen
     * 1\. Link von Civitai abrufen
@@ -33,11 +34,11 @@ Nach oben
 
 Cloud-exklusiv
 
-# Modelle importieren
+# Modelle in Comfy Cloud importieren
 
 Seite kopierenSeite kopieren
 
-Erfahren Sie, wie Sie Modelle von Civitai und Hugging Face in Comfy Cloud importieren
+Importieren Sie Modelle von Civitai, Hugging Face oder aus einer lokalen .safetensors-Datei in Comfy Cloud. Creator-Plan oder höher.
 
 Seite kopierenSeite kopieren
 
@@ -45,12 +46,13 @@ Dies ist eine Funktion von **Comfy Cloud** und nur in der Cloud-Version verfügb
 
 ## Überblick
 
-Mit Comfy Cloud können Sie Modelle direkt von Civitai und Hugging Face importieren. Dieses Feature steht Nutzern mit einem **Creator** -Abonnement oder höher zur Verfügung.
+Mit Comfy Cloud können Sie Modelle von Civitai und Hugging Face importieren oder eine `.safetensors`-Datei von Ihrem Computer hochladen. Dieses Feature ist für Nutzer mit einem **Creator** -Abonnement oder höher verfügbar.
 
 ## Anforderungen
 
   * **Abonnement** : Creator-Tarif oder höher
-  * **Unterstützte Quellen** : Civitai und Hugging Face
+  * **Unterstützte Quellen** : Links zu Civitai und Hugging Face oder eine lokale `.safetensors`-Datei
+  * **Dateiformat** : nur `.safetensors`
 
 
 
@@ -60,24 +62,35 @@ Mit Comfy Cloud können Sie Modelle direkt von Civitai und Hugging Face importie
 
 ![Importieren](https://mintcdn.com/dripart/-QDp41xfxDglkAeZ/images/cloud/import_model/import_model.png?fit=max&auto=format&n=-QDp41xfxDglkAeZ&q=85&s=0621b50c1cc510ddcdd5bb69f96625b7)
 
-  1. Klicken Sie in der linken Seitenleiste auf die Schaltfläche **Models** , um die Modellbibliothek zu öffnen.
-  2. Klicken Sie im Dialog der Modellbibliothek auf die Schaltfläche **Import**.
+  1. Klicken Sie in der linken Seitenleiste auf die Schaltfläche **Modelle** , um die Modellbibliothek zu öffnen.
+  2. Klicken Sie in der Modellbibliothek auf die Schaltfläche **Importieren**.
 
 
 
 ### 2\. Link einfügen
 
   1. Fügen Sie den Modell-Link ein, den Sie von Hugging Face oder Civitai erhalten haben. ![Importdialog](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-1.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=077d3bf113f8139db1ce9f94e3c42202)
-  2. Wenn der Link gültig ist, sehen Sie eine Bestätigungsanzeige und können auf die Schaltfläche `Continue` klicken, um fortzufahren. ![Importdialog](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=3b35abf880dc14c6d0186e1e6a104f92)
+  2. Wenn der Link gültig ist, sehen Sie eine Bestätigungsanzeige und können auf die Schaltfläche `Fortfahren` klicken, um fortzufahren. ![Importdialog](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=3b35abf880dc14c6d0186e1e6a104f92)
   3. Wählen Sie den Modelltyp und den Zielordner aus. ![Importdialog](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-3.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=10c28ec6293b6d2658d2899ebbae072f)
   4. Warten Sie, bis das Modell heruntergeladen wurde. ![Importdialog](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-4.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=d80d9bb488937b1b2493dfc4929b7a17)
-  5. Nachdem das Modell heruntergeladen wurde, finden Sie es in Ihrer Modellbibliothek.
+  5. Sobald das Modell heruntergeladen ist, finden Sie es in Ihrer Modellbibliothek.
 
 
 
-## So zeigen Sie importierte Modelle an
+### 3\. Modelldatei hochladen
 
-Wählen Sie in der Modellbibliothek im Dropdown-Filter „Meine Modelle“ aus, um die von Ihnen importierten Modelle herauszufiltern. ![Importierte Modelle](https://mintcdn.com/dripart/506FEUHoNW04mqdV/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=506FEUHoNW04mqdV&q=85&s=9e0b5c5f1a200c7337f94aa67d7ffd36)
+  1. Ziehen Sie im Importdialog eine `.safetensors`-Datei in den Ablagebereich, oder klicken Sie auf **Datei auswählen** , um eine Datei auszuwählen.
+  2. Wählen Sie den Modelltyp, zum Beispiel **LoRA** , und klicken Sie dann auf **Hochladen**.
+
+![Datei und Modelltyp auswählen](https://mintcdn.com/dripart/c3NHMfNKu93v3dO_/images/cloud/import_model/import_model_local_upload.webp?fit=max&auto=format&n=c3NHMfNKu93v3dO_&q=85&s=9907809ad55f01471b9bcd16fa402bc9)
+
+  3. Warten Sie, bis der Upload abgeschlossen ist. Das Modell erscheint in Ihrer Modellbibliothek. Für lokale Datei-Uploads sind keine API-Schlüssel für Hugging Face oder Civitai erforderlich.
+
+
+
+## Importierte Modelle anzeigen
+
+Wählen Sie in der Modellbibliothek in der Filterliste links **Importiert** aus, um nur die von Ihnen importierten Modelle anzuzeigen. ![Importierte Modelle](https://mintcdn.com/dripart/c3NHMfNKu93v3dO_/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=c3NHMfNKu93v3dO_&q=85&s=99713ec57cb350420ca01e1588b52b03)
 
 ## Importiertes Modell umbenennen
 
@@ -167,23 +180,23 @@ Ja. Es werden nur **safetensors** -Dateien unterstützt. Es gibt praktisch keine
 
 Sind die Modelle, die ich hochlade, privat oder für alle sichtbar?
 
-Modelle, die Sie importieren, sind **privat für Sie**. Nur Sie können die Modelle in Ihrer Bibliothek sehen.
+Modelle, die Sie importieren oder hochladen, sind **privat für Sie**. Nur Sie können die Modelle in Ihrer Bibliothek sehen.
 
 Kann ich meine eigenen benutzerdefinierten Modelle von meiner lokalen Festplatte hochladen?
 
-Derzeit müssen Sie das Modell zuerst in ein **öffentliches Repository auf Hugging Face oder Civitai** hochladen und dann von diesen Plattformen importieren.
+Ja. Öffnen Sie **Importieren** in der Modellbibliothek, ziehen Sie dann eine `.safetensors`-Datei in den Ablagebereich oder klicken Sie auf **Datei auswählen**. Sie müssen das Modell nicht zuerst zu Hugging Face oder Civitai hochladen.
 
 Kann ich aufgeteilte Modelldateien hochladen?
 
-Nein. Sie müssen aufgeteilte Modelldateien vor dem Import zu einer Datei kombinieren.
+Nein. Sie müssen aufgeteilte Modelldateien vor dem Importieren oder Hochladen zu einer `.safetensors`-Datei kombinieren.
 
 Ist diese Funktion in meinem aktuellen Cloud-Abonnement enthalten?
 
 Diese Funktion ist nur in den Tarifen **Creator** und **Pro** verfügbar.
 
-Ist diese Funktion in den Desktop- oder portablen Versionen von ComfyUI verfügbar?
+Ist diese Funktion in den Desktop- oder portablen Versionen von Comfy verfügbar?
 
-Nein. Diese Funktion ist **nur in Comfy Cloud verfügbar**.
+Nein. Diese Funktion ist **nur in Comfy Cloud** verfügbar.
 
 Kann ich ein von mir hochgeladenes Modell löschen?
 
@@ -206,12 +219,12 @@ Die folgenden Beispiele sind nicht abschließend. BYOM unterstützt jeden Modell
 Was den Import tatsächlich einschränkt, ist nicht die Modellkategorie, sondern diese Regeln:
 
   * **Dateiformat** : nur `.safetensors` (auch wenn ComfyUI lokal `.ckpt`, `.pth` oder `.onnx` für diesen Ordner unterstützt)
-  * **Quelle** : nur Download-Links von Civitai oder Hugging Face (kein direkter lokaler Upload)
+  * **Quelle** : Download-Links von Civitai oder Hugging Face oder eine lokale `.safetensors`-Datei, die Sie von Ihrem Computer hochladen
   * **Blockierter Ordner** : `nlf`-Modelle können nicht importiert werden
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 29. Dezember 2026
 
 War diese Seite hilfreich?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/instance-management/
 title: Builds \u0432 Comfy Desktop: \u043a\u0430\u043a \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0438 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0441\u0431\u043e\u0440\u043a\u0443 ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:51:55.882391+00:00
+fetched_at: 2026-12-29T15:41:04.183204+00:00
 ---
 
 # Builds в Comfy Desktop: как установить и запустить сборку ComfyUI - ComfyUI
@@ -92,7 +92,7 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
 
 ### Быстрые действия из списка сборок
 
-Щёлкните по сборке правой кнопкой мыши в **боковой панели** или щёлкните правой кнопкой её плитку на странице **Builds** либо её карточку на **Home** , чтобы открыть краткое меню действий. На плитке или карточке можно также удерживать указатель, пока справа не появится кнопка **⋯** , а затем нажать её. ![Меню быстрых действий, открытое над сборкой ComfyUI, с номерами 1-11: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=281e08beb9adefd04e157732126ebaba) В меню отображаются только действия, применимые к сборке в данный момент. Номера на скриншоте соответствуют пунктам меню для этой сборки: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall.
+Щёлкните по сборке правой кнопкой мыши в **боковой панели** или щёлкните правой кнопкой её плитку на странице **Builds** либо её карточку на **Home** , чтобы открыть краткое меню действий. На плитке или карточке можно также удерживать указатель, пока справа не появится кнопка **⋯** , а затем нажать её. ![Меню быстрых действий, открытое над сборкой ComfyUI, с номерами 1-11: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=74f58bdcd4ae6590789073f5d2995257) В меню отображаются только действия, применимые к сборке в данный момент. Номера на скриншоте соответствуют пунктам меню для этой сборки: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall.
 
   1. **Start** , а пока сборка запущена: **View logs** , **Restart** и **Stop**. Пока она устанавливается или запускается: **View logs** и **Cancel**. После сбоя: **View error**.
   2. **Auto start** или **Turn off auto start**. См. Запуск сборки при открытии Comfy Desktop.
@@ -147,7 +147,7 @@ Comfy Cloud показывает **Log in to use** , пока вы не [вой�
 
 Изменить настройку (необязательно)
 
-Нажмите **Change** , чтобы открыть **Change setup**. В нём написано: **Everything here is already set to what fits this computer.**![Лист Change setup с нумерацией: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=282741fa317a23faa37d3974f4af4c11)
+Нажмите **Change** , чтобы открыть **Change setup**. В нём написано: **Everything here is already set to what fits this computer.**![Лист Change setup с нумерацией: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=7e0eb5120f8c0b5f3234cb724ec78208)
 
   1. **How to start** : оставьте **Install a new build**.
   2. **Source** : **Official release** устанавливает ComfyUI. **Your team’s builds** устанавливает Developer Platform Build из вашего рабочего пространства. См. [Сборки команды](https://docs.comfy.org/ru/installation/desktop/usage/workspaces-and-builds).
@@ -192,7 +192,7 @@ Comfy Desktop возвращается на **Home** , а установка и�
 
 ## Добавить существующий ComfyUI
 
-Если вы установили ComfyUI самостоятельно, из Git-клона или портативной сборки, его можно добавить в Comfy Desktop. Comfy Desktop запускает его из этой папки и не перемещает и не копирует файлы. ![Окно изменения настроек для существующей сборки, пронумерованное: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=d6d5d3dc837a7bc9249daa81667a48e3)
+Если вы установили ComfyUI самостоятельно, из Git-клона или портативной сборки, его можно добавить в Comfy Desktop. Comfy Desktop запускает его из этой папки и не перемещает и не копирует файлы. ![Окно изменения настроек для существующей сборки, пронумерованное: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=40b4d437ec169a0e738a060b7e6000a7)
 
   1. **How to start** : **Use an existing build**.
   2. **Where it is** : **On this computer**.
@@ -214,7 +214,7 @@ Comfy Desktop возвращается на **Home** , а установка и�
 
 ## Подключиться к серверу ComfyUI
 
-Удалённая сборка открывает сервер ComfyUI, который работает на другой машине, например на GPU-сервере в вашей сети. Вам понадобится URL сервера. ![Лист изменения настроек для удалённой сборки с нумерацией: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=2b97eb96c76c5858beda31c77c209991)
+Удалённая сборка открывает сервер ComfyUI, который работает на другой машине, например на GPU-сервере в вашей сети. Вам понадобится URL сервера. ![Лист изменения настроек для удалённой сборки с нумерацией: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=1b2f487c1fb50f890d8be77af6120b81)
 
   1. **How to start** : **Use an existing build**.
   2. **Name** : имя сборки.

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/jobs/the-workflow-behind-a-job-—-authoring-version-if-verified-executed-graph-otherwise/
 title: The workflow behind a job \u2014 authoring version if verified, executed graph otherwise - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:35.132576+00:00
+fetched_at: 2026-12-29T15:40:59.248008+00:00
 ---
 
 # The workflow behind a job — authoring version if verified, executed graph otherwise - ComfyUI
@@ -306,7 +306,7 @@ Always branch on `format`, never assume one or the other — which shape comes b
 
 A deliberate sub-resource, not a field on `GET /api/v2/jobs/{id}` — so the polling workhorse stays cheap and a caller pays for this only when it actually wants the workflow (for example, to recover what produced a given output).
 
-Tied to the job record: this 404s under the same conditions `GET /api/v2/jobs/{id}` does (unknown or not yours) — there is no separate lifetime for the workflow, and `expires_at` does not end it. Account deletion is an exception: it clears the stored workflow of a job in a personal workspace the account occupies alone, while the job itself still answers `200`. On a deployment this operation then answers `200` with an empty `workflow`.
+Tied to the job record: this 404s under the same conditions `GET /api/v2/jobs/{id}` does (unknown or not yours) — there is no separate lifetime for the workflow, and `expires_at` does not end it. Account deletion is an exception: it clears the stored workflow of a job in a personal workspace the account occupies alone, while the job itself still answers `200`. This operation then answers `200` with `format: api` and an empty `workflow`, even if a saved version remains referenced. Comfy Cloud returns all lineage fields as null for these cleared workflows.
 
 **When you get which:** a job only carries a pinned workflow version when it was submitted with that association. Jobs submitted directly through this v2 API (`POST /api/v2/jobs`) do not carry that association — v2 job submission has no version-linking fields yet — so they always get `format: api`. This is expected, not a bug: it will change once v2 submission grows the same version pinning.
 
@@ -678,7 +678,7 @@ cloud_workflow_id
 
 string | null
 
-Comfy Cloud only. The saved workflow the job ran from, as checked at submit. Null when lineage is not enabled for the workspace, when not captured, or when the caller cannot read that workflow; then `workflow_version_id`, `pin`, `forked_from_workflow_id` and `forked_from_version_id` are null too. `stored_graph` and `run_canvas` do not follow this rule. Comfy Cloud always sends all seven of these fields; other surfaces may send them as null or leave them out, so treat a missing field as null.
+Comfy Cloud only. The saved workflow the job ran from, as checked at submit. Null when lineage is not enabled for the workspace, when not captured, or when the caller cannot read that workflow; then `workflow_version_id`, `pin`, `forked_from_workflow_id` and `forked_from_version_id` are null too. `stored_graph` and `run_canvas` do not follow this rule. All seven fields are null when account deletion cleared the job's workflow. Comfy Cloud always sends all seven of these fields; other surfaces may send them as null or leave them out, so treat a missing field as null.
 
 workflow_version_id
 

@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/ru/cloud/import-models/
-title: \u0418\u043c\u043f\u043e\u0440\u0442 \u043c\u043e\u0434\u0435\u043b\u0435\u0439 Civitai \u0438 Hugging Face \u0432 Comfy Cloud - ComfyUI
+title: \u0418\u043c\u043f\u043e\u0440\u0442 \u043c\u043e\u0434\u0435\u043b\u0435\u0439 \u0432 Comfy Cloud - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:03.668900+00:00
+fetched_at: 2026-12-29T15:41:02.883823+00:00
 ---
 
-# Импорт моделей Civitai и Hugging Face в Comfy Cloud - ComfyUI
+# Импорт моделей в Comfy Cloud - ComfyUI
 
 > Source: https://docs.comfy.org/ru/cloud/import-models/
 
@@ -18,6 +18,7 @@ fetched_at: 2026-12-24T14:44:03.668900+00:00
   * Как импортировать модели
     * 1\. Откройте функцию импорта
     * 2\. Вставьте ссылку
+    * 3\. Загрузите файл модели
   * Как просмотреть импортированные модели
   * Как переименовать импортированную модель
   * Как получить ссылки для импорта модели
@@ -33,11 +34,11 @@ fetched_at: 2026-12-24T14:44:03.668900+00:00
 
 Только в облаке
 
-# Импорт моделей Civitai и Hugging Face в Comfy Cloud
+# Импорт моделей в Comfy Cloud
 
 Копировать страницуКопировать страницу
 
-Импорт моделей с Civitai или Hugging Face в Comfy Cloud на тарифе Creator и выше, включая приватные модели через API-ключи платформы.
+Импортируйте модели в Comfy Cloud с Civitai, Hugging Face или из локального файла .safetensors на тарифе Creator и выше.
 
 Копировать страницуКопировать страницу
 
@@ -45,12 +46,13 @@ fetched_at: 2026-12-24T14:44:03.668900+00:00
 
 ## Обзор
 
-Comfy Cloud позволяет импортировать модели напрямую из Civitai и Hugging Face. Эта функция доступна пользователям с подпиской **Creator** или выше.
+Comfy Cloud позволяет импортировать модели из Civitai и Hugging Face или загрузить файл `.safetensors` со своего компьютера. Эта функция доступна пользователям с подпиской **Creator** или выше.
 
 ## Требования
 
   * **Подписка** : тариф Creator или выше
-  * **Поддерживаемые источники** : Civitai и Hugging Face
+  * **Поддерживаемые источники** : ссылки на Civitai и Hugging Face или локальный файл `.safetensors`
+  * **Формат файла** : только `.safetensors`
 
 
 
@@ -60,24 +62,35 @@ Comfy Cloud позволяет импортировать модели напр�
 
 ![Import](https://mintcdn.com/dripart/-QDp41xfxDglkAeZ/images/cloud/import_model/import_model.png?fit=max&auto=format&n=-QDp41xfxDglkAeZ&q=85&s=0621b50c1cc510ddcdd5bb69f96625b7)
 
-  1. Нажмите кнопку **Models** в левой боковой панели, чтобы открыть Библиотеку моделей.
-  2. В окне Библиотеки моделей нажмите кнопку **Import**.
+  1. Нажмите кнопку **Модели** в левой боковой панели, чтобы открыть Библиотеку моделей.
+  2. В Библиотеке моделей нажмите кнопку **Импортировать**.
 
 
 
 ### 2\. Вставьте ссылку
 
   1. Вставьте ссылку на модель, полученную с Hugging Face или Civitai. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-1.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=077d3bf113f8139db1ce9f94e3c42202)
-  2. Если ссылка корректна, появится индикатор подтверждения, и вы сможете нажать кнопку `Continue`, чтобы продолжить. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=3b35abf880dc14c6d0186e1e6a104f92)
-  3. Выберите тип модели и целевую папку. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-3.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=10c28ec6293b6d2658d2899ebbae072f)
+  2. Если ссылка корректна, появится индикатор подтверждения, и вы сможете нажать кнопку `Продолжить`, чтобы продолжить. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-2.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=3b35abf880dc14c6d0186e1e6a104f92)
+  3. Выберите тип модели и папку назначения. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-3.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=10c28ec6293b6d2658d2899ebbae072f)
   4. Дождитесь завершения загрузки модели. ![Import Modal](https://mintcdn.com/dripart/04-EVgSb3UFO1T4M/images/cloud/import_model/import_model_modal-4.png?fit=max&auto=format&n=04-EVgSb3UFO1T4M&q=85&s=d80d9bb488937b1b2493dfc4929b7a17)
   5. После загрузки модель появится в вашей Библиотеке моделей.
 
 
 
+### 3\. Загрузите файл модели
+
+  1. В диалоговом окне импорта перетащите файл `.safetensors` в область перетаскивания или нажмите **Выберите файл** , чтобы выбрать его.
+  2. Выберите тип модели, например **LoRA** , затем нажмите **Загрузить**.
+
+![Choose the file and model type](https://mintcdn.com/dripart/c3NHMfNKu93v3dO_/images/cloud/import_model/import_model_local_upload.webp?fit=max&auto=format&n=c3NHMfNKu93v3dO_&q=85&s=9907809ad55f01471b9bcd16fa402bc9)
+
+  3. Дождитесь завершения загрузки. Модель появится в вашей Библиотеке моделей. Для загрузки локальных файлов не нужны ключи API Hugging Face или Civitai.
+
+
+
 ## Как просмотреть импортированные модели
 
-В Библиотеке моделей выберите «Мои модели» в раскрывающемся списке фильтра, чтобы отфильтровать импортированные модели. ![Импортированные модели](https://mintcdn.com/dripart/506FEUHoNW04mqdV/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=506FEUHoNW04mqdV&q=85&s=9e0b5c5f1a200c7337f94aa67d7ffd36)
+В Библиотеке моделей выберите **Импортировано** в списке фильтров слева, чтобы отобразить только те модели, которые вы импортировали. ![Импортированные модели](https://mintcdn.com/dripart/c3NHMfNKu93v3dO_/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=c3NHMfNKu93v3dO_&q=85&s=99713ec57cb350420ca01e1588b52b03)
 
 ## Как переименовать импортированную модель
 
@@ -167,15 +180,15 @@ Comfy Cloud позволяет импортировать модели напр�
 
 Загруженные модели приватны или доступны всем?
 
-Импортированные модели **приватны для вас**. Только вы видите модели в своей библиотеке.
+Импортированные или загруженные модели **приватны для вас**. Только вы видите модели в своей библиотеке.
 
 Можно ли загрузить собственные пользовательские модели с локального жёсткого диска?
 
-Сейчас нужно сначала загрузить модель в **публичный репозиторий Hugging Face или Civitai** , а затем импортировать её с этих платформ.
+Да. Откройте **Импортировать** в Библиотеке моделей, затем перетащите файл `.safetensors` в область перетаскивания или нажмите **Выберите файл**. Предварительно загружать модель в Hugging Face или Civitai не нужно.
 
 Можно ли загружать файлы моделей, разбитые на части?
 
-Нет. Перед импортом нужно объединить разбитые на части файлы модели в один файл.
+Нет. Перед импортом или загрузкой нужно объединить файлы модели, разбитые на части, в один файл `.safetensors`.
 
 Включена ли эта функция в мою текущую облачную подписку?
 
@@ -206,12 +219,12 @@ Comfy Cloud позволяет импортировать модели напр�
 На самом деле импорт ограничивает не категория модели, а следующие правила:
 
   * **Формат файла** : только `.safetensors` (даже если локальный ComfyUI поддерживает `.ckpt`, `.pth` или `.onnx` для этой папки)
-  * **Источник** : только ссылки на скачивание с Civitai или Hugging Face (без прямой локальной загрузки)
+  * **Источник** : ссылки на скачивание с Civitai или Hugging Face либо локальный файл `.safetensors`, загруженный с вашего компьютера
   * **Заблокированная папка** : модели `nlf` импортировать нельзя
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 29 декабря 2026 г.
 
 Была ли эта страница полезной?
 

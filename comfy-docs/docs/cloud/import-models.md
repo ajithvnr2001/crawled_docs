@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/cloud/import-models/
-title: Import Civitai and Hugging Face models into Comfy Cloud - ComfyUI
+title: Import models into Comfy Cloud - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:44:04.164046+00:00
+fetched_at: 2026-12-29T15:41:02.676184+00:00
 ---
 
-# Import Civitai and Hugging Face models into Comfy Cloud - ComfyUI
+# Import models into Comfy Cloud - ComfyUI
 
 > Source: https://docs.comfy.org/cloud/import-models/
 
@@ -18,6 +18,7 @@ Back to top
   * How to import models
     * 1\. Access the import feature
     * 2\. Paste the link
+    * 3\. Upload a model file
   * How to view imported models
   * Rename an imported model
   * How to get model import links
@@ -33,11 +34,11 @@ Back to top
 
 Cloud Exclusive
 
-# Import Civitai and Hugging Face models into Comfy Cloud
+# Import models into Comfy Cloud
 
 Copy pageCopy page
 
-Import models from Civitai or Hugging Face into Comfy Cloud with a Creator plan or higher, including private models through your platform API keys.
+Import models into Comfy Cloud from Civitai, Hugging Face, or a local .safetensors file with a Creator plan or higher.
 
 Copy pageCopy page
 
@@ -45,12 +46,13 @@ This is a **Comfy Cloud** feature and is only available in the cloud version. To
 
 ## Overview
 
-Comfy Cloud allows you to import models directly from Civitai and Hugging Face. This feature is available for users with a **Creator** subscription or higher.
+Comfy Cloud lets you import models from Civitai and Hugging Face, or upload a `.safetensors` file from your computer. This feature is available for users with a **Creator** subscription or higher.
 
 ## Requirements
 
   * **Subscription** : Creator tier or above
-  * **Supported sources** : Civitai and Hugging Face
+  * **Supported sources** : Civitai and Hugging Face links, or a local `.safetensors` file
+  * **File format** : `.safetensors` only
 
 
 
@@ -61,7 +63,7 @@ Comfy Cloud allows you to import models directly from Civitai and Hugging Face. 
 ![Import](https://mintcdn.com/dripart/-QDp41xfxDglkAeZ/images/cloud/import_model/import_model.png?fit=max&auto=format&n=-QDp41xfxDglkAeZ&q=85&s=0621b50c1cc510ddcdd5bb69f96625b7)
 
   1. Click the **Models** button in the left sidebar to open the Model Library.
-  2. In the Model Library modal, click the **Import** button.
+  2. In the Model Library, click the **Import** button.
 
 
 
@@ -75,9 +77,20 @@ Comfy Cloud allows you to import models directly from Civitai and Hugging Face. 
 
 
 
+### 3\. Upload a model file
+
+  1. In the Import dialog, drag a `.safetensors` file into the drop area, or click **Choose a file** to select one.
+  2. Choose the model type, for example **LoRA** , then click **Upload**.
+
+![Choose the file and model type](https://mintcdn.com/dripart/c3NHMfNKu93v3dO_/images/cloud/import_model/import_model_local_upload.webp?fit=max&auto=format&n=c3NHMfNKu93v3dO_&q=85&s=9907809ad55f01471b9bcd16fa402bc9)
+
+  3. Wait for the upload to finish. The model appears in your Model Library. Local file uploads do not need Hugging Face or Civitai API keys.
+
+
+
 ## How to view imported models
 
-In the Model Library, select “My Models” in the dropdown filter to filter out the models you imported. ![Imported Models](https://mintcdn.com/dripart/506FEUHoNW04mqdV/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=506FEUHoNW04mqdV&q=85&s=9e0b5c5f1a200c7337f94aa67d7ffd36)
+In the Model Library, select **Imported** in the filter list on the left to show only the models you imported. ![Imported Models](https://mintcdn.com/dripart/c3NHMfNKu93v3dO_/images/cloud/import_model/imported_model.png?fit=max&auto=format&n=c3NHMfNKu93v3dO_&q=85&s=99713ec57cb350420ca01e1588b52b03)
 
 ## Rename an imported model
 
@@ -167,15 +180,15 @@ Yes. Only **safetensors** files are supported. There is effectively no file size
 
 Are the models I upload private or shared with everyone?
 
-Models you import are **private to you**. Only you can see the models in your library.
+Models you import or upload are **private to you**. Only you can see the models in your library.
 
 Can I upload my own custom models from my local hard drive?
 
-Currently, you need to upload the model to a **public Hugging Face or Civitai repository** first, then import from those platforms.
+Yes. Open **Import** in the Model Library, then drag a `.safetensors` file into the drop area or click **Choose a file**. You do not need to upload the model to Hugging Face or Civitai first.
 
 Can I upload chunked model files?
 
-No. You will need to combine chunked model files into one file before importing.
+No. You will need to combine chunked model files into one `.safetensors` file before importing or uploading.
 
 Is this feature included in my current cloud subscription?
 
@@ -206,12 +219,12 @@ Not only the examples below. BYOM supports any model folder that Comfy Cloud lis
 What actually limits import is not the model category, but these rules:
 
   * **File format** : `.safetensors` only (even if ComfyUI locally supports `.ckpt`, `.pth`, or `.onnx` for that folder)
-  * **Source** : Civitai or Hugging Face download links only (no direct local upload)
+  * **Source** : Civitai or Hugging Face download links, or a local `.safetensors` file uploaded from your computer
   * **Blocked folder** : `nlf` models cannot be imported
 
 
 
-Last modified on December 24, 2026
+Last modified on December 29, 2026
 
 Was this page helpful?
 

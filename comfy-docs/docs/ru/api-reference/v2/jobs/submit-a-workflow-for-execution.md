@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/v2/jobs/submit-a-workflow-for-execution/
 title: Submit a workflow for execution - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:34:51.904536+00:00
+fetched_at: 2026-12-29T15:40:54.469214+00:00
 ---
 
 # Submit a workflow for execution - ComfyUI
@@ -233,6 +233,7 @@ cURL
           "hash": "<string>",
           "url": "<string>",
           "url_expires_at": "2023-11-07T05:31:56Z",
+          "unavailable_reason": "<string>",
           "job_id": "<string>"
         }
       ],
@@ -757,6 +758,7 @@ cURL
           "hash": "<string>",
           "url": "<string>",
           "url_expires_at": "2023-11-07T05:31:56Z",
+          "unavailable_reason": "<string>",
           "job_id": "<string>"
         }
       ],
@@ -1077,6 +1079,7 @@ Show child attributes
     
     
     { "client": "acme", "batch": "2026-10-05" }
+    
 
 #### Ответ
 
@@ -1206,6 +1209,7 @@ Show child attributes
     
     
     { "queue_ms": 9000, "execution_ms": 42000 }
+    
 
 deployment_id
 
@@ -1251,6 +1255,7 @@ Show child attributes
     
     
     { "client": "acme" }
+    
 
 Была ли эта страница полезной?
 

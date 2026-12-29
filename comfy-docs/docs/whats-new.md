@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/whats-new/
 title: What's New in Comfy - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:37.819734+00:00
+fetched_at: 2026-12-29T15:41:02.146771+00:00
 ---
 
 # What's New in Comfy - ComfyUI
@@ -29,12 +29,50 @@ Dec 20, 2026 · ComfyUI
 
 ComfyUI
 
-Week of December 20, 2026 (in progress, through December 22)
+Week of December 20 to 26, 2026
+
+**Using ComfyUI**
+
+  * **Updated** : [Assets](https://docs.comfy.org/interface/assets). On Comfy Cloud, images you upload through a Load Image node appear under Imported, ready to reuse in other workflows.
+  * **Updated** : [Job History](https://docs.comfy.org/interface/job-history). A local install launched with `--max-concurrent-workflows` above 1 starts the next queued workflow while a running one waits on a partner node.
 
 **Partner Nodes**
 
-  * **New** : [Hi3D 3.0](https://docs.comfy.org/tutorials/partner-nodes/hi3d/hi3d-3-0). Build 3D models from images or views, repaint textures, cut models into parts, and prepare meshes for 3D printing.
+  * **New** : [Creatify Boreal-H3](https://docs.comfy.org/tutorials/partner-nodes/creatify/boreal-h3). Generate 15-second video ads with sound, up to 2K, from text, first and last frames, or up to 12 references.
+  * **New** : [Gemini 3.8 Flash TTS](https://docs.comfy.org/tutorials/partner-nodes/google/gemini-3-8-flash-tts). Turn scripts into speech or a two-speaker dialog, with style directions and inline sound tags.
+  * **New** : [Gemini Decision](https://docs.comfy.org/tutorials/partner-nodes/google/gemini-decision), [HeyGen Decision 1](https://docs.comfy.org/tutorials/partner-nodes/heygen/heygen-decision-1) and [TypeSafe Jev](https://docs.comfy.org/tutorials/partner-nodes/typesafe/typesafe-jev). Ask a yes/no question, score or classify inputs, or pick the best image, then route the workflow on the answer.
+  * **New** : [Gemini Helium](https://docs.comfy.org/tutorials/partner-nodes/google/gemini-helium). Analyze video and audio with timecoded shot logs, thinking levels and long-video modes.
+  * **New** : [Meshy Edit Model](https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-edit-model) and [Meshy Video to Motion](https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-video-to-motion). Reshape a 3D model from one sentence, or turn a 2 to 60 second video of a person into a reusable 3D animation.
+  * **New** : [MOSS Image](https://docs.comfy.org/tutorials/partner-nodes/moss/moss-image). Generate images at 1K or 2K from a prompt, or from drawn layout boxes that place each object and line of text.
+  * **New** : [Muse Image 2.0](https://docs.comfy.org/tutorials/partner-nodes/meta/muse-image-2) and [Muse Video 2.0](https://docs.comfy.org/tutorials/partner-nodes/meta/muse-video-2). Generate and edit images at about 2.5 megapixels, and generate, edit or extend videos with audio up to 30 seconds.
+  * **New** : [Pika Soundtrack](https://docs.comfy.org/tutorials/partner-nodes/pika/pika-soundtrack). Replace the audio of a video up to 10 minutes with ambience, sound effects and music.
+  * **New** : [Quiver Arrow 2.5](https://docs.comfy.org/tutorials/partner-nodes/quiver/quiver-arrow-2-5). Generate editable SVG from text or an image, and icon sets of up to nine icons from one style brief.
+  * **New** : [Rodin 3D Rigging](https://docs.comfy.org/tutorials/partner-nodes/rodin/rigging) and [Rodin 3D Smart Low-Poly](https://docs.comfy.org/tutorials/partner-nodes/rodin/polygen). Auto-rig a 3D character with stock animations, and rebuild an object as a low-poly mesh with a triangle budget you set.
+  * **New** : [Seed3D 3.0](https://docs.comfy.org/tutorials/3d/seed3d-3-0). Turn photos of one object into an untextured mesh for 3D printing or a textured model with 4K and 8K PBR maps.
+  * **New** : [Topaz Hyperion 3](https://docs.comfy.org/tutorials/partner-nodes/topaz/hyperion-3), [Starlight 2.7](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7) and [Starlight Fast 3](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3). Convert SDR video to 10-bit HDR, and upscale video to 1080p or 4K with or without a sharpness control.
+  * **New** : [Viggle Video Remix](https://docs.comfy.org/tutorials/partner-nodes/viggle/viggle-remix). Swap the lead of a clip up to 90 seconds for a character from one image, with an optional transparent export.
+  * **Updated** : [ElevenLabs TTS](https://docs.comfy.org/tutorials/partner-nodes/elevenlabs/eleven-multilingual-v2) and [ElevenLabs Text to Dialogue](https://docs.comfy.org/tutorials/partner-nodes/elevenlabs/text-to-dialogue). Eleven v4 and v4 Turbo join the model list, with new templates for speech and a four-turn dialogue.
+  * **Updated** : [Gemini](https://docs.comfy.org/tutorials/partner-nodes/google/gemini). The Google Gemini template now analyzes a video and its audio track with Gemini Helium.
+  * **Updated** : [Ideogram 4.6](https://docs.comfy.org/tutorials/partner-nodes/ideogram/ideogram-4-6). The new Layerize node splits a flat image into a background and separate transparent layers.
+  * **Updated** : [Nano Banana 3](https://docs.comfy.org/tutorials/partner-nodes/google/nano-banana-3). A new template returns a layered SVG, with the layers named in the prompt.
+  * **Updated** : [Nano Banana Pro](https://docs.comfy.org/tutorials/partner-nodes/google/nano-banana-pro). New templates turn one character photo into a 360 turnaround sheet, and a building photo into a blueprint and a miniature scale model.
+  * **Updated** : [Partner model deprecations](https://docs.comfy.org/tutorials/partner-nodes/deprecations) and [Hy3D 3.0 (Legacy)](https://docs.comfy.org/tutorials/partner-nodes/hunyuan3d/hunyuan3d-3-0). Hy3D 3.0 and 3.1 stop on January 4, 2027, so move saved workflows to Hy3D 3.6.
   * **Updated** : [Partner Node Pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing). Adds Seedance 2.5 and 2.6, Seed3D 3.0, Nano Banana 3 Upscale, Kling 4.5 and PixVerse V7 rates.
+  * **Updated** : [Seedance 2.5](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-5) and [Seedance 2.6](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6). New Video Extend templates continue a clip, and Seedance 2.6 adds a faster, lower-cost Flash tier.
+  * **Updated** : [Topaz Labs](https://docs.comfy.org/tutorials/partner-nodes/topaz/overview) and [Starlight Precise 2.5](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5). The Topaz Video Enhance node now offers Starlight 2.7, Starlight Fast 3 and Astra 2, and Starlight Precise 2.5 moves to the legacy node.
+
+**Open models**
+
+  * **New** : [Comfy Tatami](https://docs.comfy.org/tutorials/3d/comfy-tatami). Turn a texture photo or a text prompt into basecolor, normal, height, roughness and ambient occlusion maps.
+  * **New** : [Direct3D-V3](https://docs.comfy.org/tutorials/3d/direct3d-v3). Refine a coarse 3D mesh with surface detail in three stages, up to 1536 resolution.
+  * **New** : [Kandinsky ImageSR 2.0](https://docs.comfy.org/tutorials/utility/kandinsky-imagesr-2-0). Upscale images up to 4x in one step without a prompt, with tiling to stay in VRAM.
+  * **New** : [NetaYume Lumina](https://docs.comfy.org/tutorials/image/netayume/netayume-lumina). Generate anime images from Danbooru tags with one Apache 2.0 checkpoint.
+  * **New** : [Wan 2.1 ID-V2V](https://docs.comfy.org/tutorials/video/wan/wan2-1-id-v2v). Edit the first frame of a clip and the model restyles the scene while the people keep their identity and motion.
+  * **Updated** : [ACE Music V1 Flash](https://docs.comfy.org/tutorials/audio/ace-music/ace-music-v1-flash). Two new templates pair the model with YuE2 to render the audio, for new songs and covers.
+  * **Updated** : [Boogu-Image-0.1](https://docs.comfy.org/tutorials/image/boogu/boogu-image-0.1), [Ideogram 4.0](https://docs.comfy.org/tutorials/image/ideogram/ideogram-v4), [Krea 2](https://docs.comfy.org/tutorials/image/krea/krea-2), [Qwen-Image-Edit-2511](https://docs.comfy.org/tutorials/image/qwen/qwen-image-edit-2511), [SCAIL-2](https://docs.comfy.org/tutorials/video/zai/scail2), [Z-Image](https://docs.comfy.org/tutorials/image/z-image/z-image) and [Z-Image-Turbo](https://docs.comfy.org/tutorials/image/z-image/z-image-turbo). New templates run the Int8 Convrot checkpoints.
+  * **Updated** : [LTX-2.3](https://docs.comfy.org/tutorials/video/ltx/ltx-2-3). A new IC-LoRA template keeps a clip consistent with a reference sheet of characters, props and location.
+  * **Updated** : [MiniMax H3](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native). A new Character Swap template replaces the performer in a clip with the character from a portrait.
+  * **Updated** : [Wan Animate 2](https://docs.comfy.org/tutorials/video/wan/wan-animate-2). A distilled template runs the same motion transfer on a distilled Int8 checkpoint.
 
 
 
@@ -42,7 +80,7 @@ Dec 20, 2026 · Desktop
 
 Comfy Desktop
 
-Week of December 20, 2026 (in progress, through December 22)
+Week of December 20 to 26, 2026
 
   * **Updated** : [Comfy Desktop Apps](https://docs.comfy.org/installation/desktop/usage/apps). Ask for an app you want from the Apps page, with a short form about how you use ComfyUI.
   * **Updated** : [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/build-troubleshooting). When an install stops, the dialog names the failed step, and you can try again, switch to Comfy Cloud, or forget or delete the build.
@@ -50,16 +88,35 @@ Week of December 20, 2026 (in progress, through December 22)
 
 
 
+Dec 20, 2026 · Cloud
+
+Comfy Cloud
+
+Week of December 20 to 26, 2026
+
+  * **Updated** : [Comfy Agent](https://docs.comfy.org/agent-tools/in-app-agent). On Comfy Cloud, the Agent searches the web for facts and imports a public reference image into your workflow, and Comfy Desktop now has the model selector.
+  * **Updated** : [Comfy MCP](https://docs.comfy.org/agent-tools/mcp). Cursor now signs in to Comfy Cloud with OAuth, so you no longer need an API key.
+  * **Updated** : [Import models](https://docs.comfy.org/cloud/import-models). Rename an imported model from its Model Info panel without changing the file name.
+  * **Updated** : [Manage Deployments](https://docs.comfy.org/development/serverless/overview). Builder reuses an existing upload of the same file, so check `deduplicated` and skip the upload when it is `true`.
+
+
+
 Dec 20, 2026 · Router
 
 Comfy Router
 
-Week of December 20, 2026 (in progress, through December 22)
+Week of December 20 to 26, 2026
 
 **New models on Comfy Router**
 
   * **Anthropic** : [Claude Opus 5.6](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-opus-5-6/code) and [Claude Sonnet 5.6](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-5-6/code)
+  * **Black Forest Labs** : [Video Upscale V2](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/video-upscale-v2/code)
+  * **BytePlus** : [Dreamina Seedance 2.6 Flash 261215](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-6-flash-261215/code)
   * **Comfy Cloud** : [Comfy Tatami Image To Material](https://docs.comfy.org/development/comfy-router/models/comfy-cloud/comfy-tatami-image-to-material/code) and [Comfy Tatami Text To Material](https://docs.comfy.org/development/comfy-router/models/comfy-cloud/comfy-tatami-text-to-material/code)
+  * **Ideogram** : [Ideogram 4.6 Layerize](https://docs.comfy.org/development/comfy-router/models/ideogram/ideogram-4-6-layerize/code)
+  * **Pruna** : [P Video 2 Pro Lipsync](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-lipsync/code) and [P Video 2 Pro Replace](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-replace/code)
+  * **Tencent** : [Hy 3D Polygen Mesh 3.0](https://docs.comfy.org/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code)
+  * **Videorebirth** : [Bach 1.0 Pro](https://docs.comfy.org/development/comfy-router/models/videorebirth/bach-1-0-pro/code), [Bach 1.0 Pro Ads](https://docs.comfy.org/development/comfy-router/models/videorebirth/bach-1-0-pro-ads/code) and [Bach 1.0 Pro Film](https://docs.comfy.org/development/comfy-router/models/videorebirth/bach-1-0-pro-film/code)
 
 **Removed from Comfy Router**
 
@@ -662,7 +719,7 @@ Week of November 1 to 7, 2026
 
 
 
-Last modified on December 22, 2026
+Last modified on December 29, 2026
 
 Was this page helpful?
 

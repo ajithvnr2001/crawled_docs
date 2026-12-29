@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/assets/create-or-reuse-an-asset-over-existing-bytes/
 title: Create or reuse an asset over existing bytes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:37.371624+00:00
+fetched_at: 2026-12-29T15:41:02.489024+00:00
 ---
 
 # Create or reuse an asset over existing bytes - ComfyUI

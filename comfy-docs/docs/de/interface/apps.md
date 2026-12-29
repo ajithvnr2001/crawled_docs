@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/interface/apps/
 title: Apps-Seitenleiste: Paketierte Workflow-Apps - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:30.655467+00:00
+fetched_at: 2026-12-29T15:41:04.597296+00:00
 ---
 
 # Apps-Seitenleiste: Paketierte Workflow-Apps - ComfyUI
@@ -31,7 +31,7 @@ Die Seitenleiste „Apps“ listet paketierte Workflow-Apps (.app.json). Die lin
 
 Seite kopierenSeite kopieren
 
-Der Eintrag **Apps** wird in der linken Seitenleiste nach Assets, Node Library, Model Library und Workflows registriert. Er listet paketierte Workflow-Apps auf: gespeicherte Workflows, deren Dateiendung `.app.json` ist. Der Titel des Tabs enthält ein **Beta** -Badge. Dieser Katalog in der Seitenleiste ist nicht mit dem [App-Modus](https://docs.comfy.org/de/interface/app-mode) identisch. Der App-Modus ist die lineare, vereinfachte Ausführungsoberfläche für einen Workflow. In der Seitenleiste Apps finden und öffnen Sie paketierte Apps, erstellen einen leeren Workflow, um eine neue App zu beginnen, und verwalten diese `.app.json`-Dateien genauso wie gewöhnliche Workflows. Sie ist auch nicht die Seite **Apps** in Comfy Desktop, die fertige Tools von Comfy auflistet: siehe [Comfy Desktop Apps](https://docs.comfy.org/de/installation/desktop/usage/apps). ![Das Apps-Panel mit dem Beta-Badge, der Schaltfläche Create und den gespeicherten Apps unter Browse](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=09a73d4976345c2671c47db5fbca54a2)
+Der Eintrag **Apps** wird in der linken Seitenleiste nach Assets, Node Library, Model Library und Workflows registriert. Er listet paketierte Workflow-Apps auf: gespeicherte Workflows, deren Dateiendung `.app.json` ist. Der Titel des Tabs enthält ein **Beta** -Badge. Dieser Katalog in der Seitenleiste ist nicht mit dem [App-Modus](https://docs.comfy.org/de/interface/app-mode) identisch. Der App-Modus ist die lineare, vereinfachte Ausführungsoberfläche für einen Workflow. In der Seitenleiste Apps finden und öffnen Sie paketierte Apps, erstellen einen leeren Workflow, um eine neue App zu beginnen, und verwalten diese `.app.json`-Dateien genauso wie gewöhnliche Workflows. Sie ist auch nicht die Seite **Apps** in Comfy Desktop, die fertige Tools von Comfy auflistet: siehe [Comfy Desktop Apps](https://docs.comfy.org/de/installation/desktop/usage/apps). ![Das Apps-Panel mit dem Beta-Badge, der Schaltfläche Create und den gespeicherten Apps unter Browse](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=607129dd81a93e1bca39fdd667965866)
 
 ## Apps-Panel öffnen
 
@@ -67,6 +67,8 @@ Bereich| Was er auflistet
   * [Benutzeroberfläche im Überblick](https://docs.comfy.org/de/interface/overview)
 
 
+
+Zuletzt geändert am 4. Dezember 2026
 
 War diese Seite hilfreich?
 

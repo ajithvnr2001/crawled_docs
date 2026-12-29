@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/flux-3-1-video/code/
 title: Usa FLUX 3.1 Video con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:22.685961+00:00
+fetched_at: 2026-12-29T15:41:06.083355+00:00
 ---
 
 # Usa FLUX 3.1 Video con Comfy Router - ComfyUI
@@ -34,11 +34,11 @@ Llama a bfl/flux-3.1-video mediante Comfy Router: endpoint, forma de la solicitu
 
 Copiar páginaCopiar página
 
-Referencia de API para `bfl/flux-3.1-video`, servido por Comfy Router desde Black Forest Labs. **Entrada:** Texto, Imagen, Video, Audio · **Salida:** Video + Audio
+Referencia de API para `bfl/flux-3.1-video`, ofrecida por Comfy Router desde Black Forest Labs. **Entrada:** Texto, Imagen, Video, Audio · **Salida:** Video + Audio
 
 ## Inicio rápido
 
-Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada sobre HTTP sin procesar. **ID del modelo:** `bfl/flux-3.1-video` **Endpoint:** `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video`
+Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada mediante HTTP sin procesar. **ID del modelo:** `bfl/flux-3.1-video` **Endpoint:** `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video`
 
   * Esperar el resultado
 
@@ -97,7 +97,7 @@ cURL
       -d "{\"aspect_ratio\": \"16:9\", \"duration\": 5, \"mode\": \"fast\", \"prompt\": \"A slow dolly shot through a rain-soaked neon street at night\", \"resolution\": \"hd\"}"
     
 
-El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests`. Router responde `201` con un `request_id` en cuanto se admite la ejecución, y puedes recoger el resultado en cuanto esté listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/development/comfy-router/queue) recorre el estado, la cancelación y la recogida.
+El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests`. Router responde `201` con un `request_id` en cuanto se admite la ejecución, y el resultado se recoge cuando está listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) explica el estado, la cancelación y la recolección del resultado.
 
 Python
 
@@ -123,14 +123,14 @@ cURL
                     "resolution": "hd",
                 },
             )
-            print("request_id:", handle.request_id)  # junto con el ID del modelo, es todo lo que necesita otro proceso
+            print("request_id:", handle.request_id)  # con el ID del modelo, todo lo que necesita otro proceso
     
             # Consulta hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
             # La carga útil propia del proveedor, el mismo valor que devuelve models.run().
-            # Una solicitud que falló o fue cancelada lanza aquí el error tipado de Router.
+            # Una solicitud que falló o se canceló lanza aquí el error tipado de Router.
             result = await handle.get()
     
         print(result)
@@ -150,21 +150,21 @@ cURL
       prompt: "A slow dolly shot through a rain-soaked neon street at night",
       resolution: "hd",
     });
-    console.log("requestId:", handle.requestId); // junto con el ID del modelo, es todo lo que necesita otro proceso
+    console.log("requestId:", handle.requestId); // con el ID del modelo, todo lo que necesita otro proceso
     
     // Consulta hasta que la solicitud se complete, esperando el Retry-After que indica el servidor.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
     
-    // El mismo resultado que devuelve models.run(). Una solicitud que falló o fue cancelada se rechaza aquí.
+    // El mismo resultado que devuelve models.run(). Una solicitud que falló o se canceló provoca un rechazo aquí.
     const result = await handle.get();
     
     console.log(result.data);
     
     
     
-    # 1. Enviar. Router responde 201 con request_id, status_url, response_url y cancel_url.
+    # 1. Envía. Router responde 201 con request_id, status_url, response_url y cancel_url.
     curl https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests \
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
@@ -176,7 +176,7 @@ cURL
     curl -i https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Recoger. 200 con la salida nativa del modelo, 202 con el cuerpo de estado mientras todavía se está ejecutando.
+    # 3. Recoge. 200 con la salida nativa del modelo, 202 con el cuerpo de estado mientras sigue en ejecución.
     curl https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -191,7 +191,7 @@ string
 
 predeterminado:"\"auto\""
 
-Relación de aspecto de salida: auto, 21:9, 2:1, 16:9, 4:3, 1:1, 3:4, 9:16 o 9:21. auto deja que BFL elija a partir del prompt y de cualquier entrada.
+Relación de aspecto de salida: auto, 21:9, 2:1, 16:9, 4:3, 1:1, 3:4, 9:16 o 9:21. auto permite que BFL elija a partir del prompt y de cualquier entrada.
 
 duration
 
@@ -199,7 +199,7 @@ integer
 
 requerido
 
-Duración del video en segundos enteros, de 5 a 20. El precio es por segundo de salida. Requerido: auto y una duración faltante se rechazan con un 400 por ahora, porque BFL les asigna el precio de 20 segundos cuando se envía la tarea.Alcance: `5` a `20`
+La duración del video se expresa en segundos enteros, de 5 a 20. El precio es por segundo de salida. Requerido: auto y una duración faltante se rechazan con un 400 por ahora, porque BFL les asigna la tarifa de 20 segundos cuando se envía la tarea.Rango: `5` a `20`
 
 mode
 
@@ -207,7 +207,7 @@ string
 
 predeterminado:"\"quality\""
 
-quality da el mejor resultado, sobre todo con referencias; fast regresa antes y cuesta menos por segundo. Ambos modos aceptan los mismos campos.Valores posibles: `quality`, `fast`
+quality da el mejor resultado, especialmente con referencias; fast responde antes y cuesta menos por segundo. Ambos modos aceptan los mismos campos.Posibles valores: `quality`, `fast`
 
 prompt
 
@@ -215,19 +215,19 @@ string
 
 requerido
 
-Descripción de texto del video. Haz referencia a las referencias por tipo y orden: IMAGE_1, VIDEO_1, AUDIO_1.
+Descripción en texto del video. Consulta las referencias por tipo y orden: IMAGE_1, VIDEO_1, AUDIO_1.
 
 references
 
 object[]
 
-De una a ocho entradas de referencia: imágenes, videos o audio. Una solicitud con referencias se tarifica a la tarifa de referencia a video, que también cubre las ediciones de video. Imágenes y audio de hasta 20 MB, videos MP4 de hasta 50 MB. El audio puede durar como máximo 60 segundos y solo se usan los primeros 20 segundos de un video. No se puede combinar con start_frame.
+De una a ocho entradas de referencia: imágenes, videos o audio. Una solicitud con referencias usa la tarifa de referencia a video, que también cubre las ediciones de video. Imágenes y audio de hasta 20 MB, videos MP4 de hasta 50 MB. El audio puede durar como máximo 60 segundos y de un video solo se usan los primeros 20 segundos. No se puede combinar con start_frame.
 
 references[].base64
 
 string
 
-El medio como base64 sin formato o como data URI. El audio en base64 sin formato se lee como WAV; el tipo de medio de un data URI define el formato del audio.
+El contenido multimedia como base64 sin procesar o como data URI. El audio en base64 sin procesar se lee como WAV; el tipo de medio de un data URI define el formato del audio.
 
 references[].type
 
@@ -235,13 +235,13 @@ string
 
 requerido
 
-El tipo de medio.Valores posibles: `image`, `video`, `audio`
+El tipo de medio.Posibles valores: `image`, `video`, `audio`
 
 references[].url
 
 string
 
-URL http(s) pública del medio.
+URL http(s) pública del archivo multimedia.
 
 resolution
 
@@ -249,7 +249,7 @@ string
 
 predeterminado:"\"hd\""
 
-Clase de resolución: hd, fhd, qhd (2K) o uhd (4K). El precio por segundo depende de la clase. Las dimensiones exactas son múltiplos de 32 y varían con la relación de aspecto.Valores posibles: `hd`, `fhd`, `qhd`, `uhd`
+Clase de resolución: hd, fhd, qhd (2K) o uhd (4K). El precio por segundo depende de la clase. Las dimensiones exactas son múltiplos de 32 y varían según la relación de aspecto.Posibles valores: `hd`, `fhd`, `qhd`, `uhd`
 
 safety_tolerance
 
@@ -257,13 +257,13 @@ integer
 
 predeterminado:"2"
 
-Nivel de tolerancia para la moderación de entrada y salida, donde 0 es el más estricto, hasta el nivel aprobado para la organización.Alcance: `0` a `…`
+Nivel de tolerancia para la moderación de entrada y salida, donde 0 es el más estricto. BFL documenta un máximo de 4, salvo que haya aprobado un nivel superior para la organización.Rango: `0` a `…`
 
 start_frame
 
 string
 
-Solo imagen a video. El fotograma inicial del video, una imagen JPEG, PNG o WebP como URL http(s) o como cadena base64, de 20 MB como máximo. No se puede combinar con references.
+Solo imagen a video. El fotograma inicial del video, una imagen JPEG, PNG o WebP como URL http(s) o una cadena base64, de máximo 20 MB. No se puede combinar con referencias.
 
 user
 
@@ -279,7 +279,7 @@ predeterminado:"\"latest\""
 
 Versión del endpoint. latest sirve la versión actual.
 
-Generado a partir del esquema que Router sirve en `GET /v2/models/bfl/flux-3.1-video/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
+Generado a partir del esquema que el Router sirve en `GET /v2/models/bfl/flux-3.1-video/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
 
 ### Salida
 
@@ -287,7 +287,7 @@ cost
 
 number
 
-Costo en créditos reportado por el proveedor, que se completa una vez que la tarea está Listo.Formato: `float`
+Costo en créditos reportado por el proveedor, que se completa cuando la tarea pasa a Listo.Formato: `float`
 
 id
 
@@ -295,13 +295,13 @@ string
 
 requerido
 
-Identificador de la tarea de BFL.
+Identificador de tarea de BFL.
 
 progress
 
 number
 
-Progreso de generación opcional reportado por BFL.Alcance: `0` a `1`Formato: `float`
+Progreso de generación opcional reportado por BFL.Rango: `0` a `1`Formato: `float`
 
 result
 
@@ -309,7 +309,7 @@ object
 
 requerido
 
-La generación finalizada. No admite nulo aquí: la entrada `required` de este componente es la promesa de que un `200` trae el resultado, y un `result` que admita nulo la reduciría a una comprobación de presencia de la clave.
+La generación finalizada. Aquí no puede ser nula: la entrada `required` de este componente es una promesa de que un `200` lleva el resultado, y un `result` anulable la reduciría a una simple comprobación de presencia de la clave.
 
 result.cost
 
@@ -321,7 +321,7 @@ result.duration
 
 number
 
-Duración de la generación en segundos reportada por el proveedor.Formato: `double`
+Duración de generación reportada por el proveedor, en segundos.Formato: `double`
 
 result.end_time
 
@@ -333,25 +333,25 @@ result.prompt
 
 string
 
-El prompt que la generación ejecutó realmente, después de cualquier ampliación del prompt.
+El prompt con el que realmente se ejecutó la generación, después de cualquier ampliación del prompt (upsampling).
 
 result.sample
 
 string (uri)
 
-URL firmada del recurso generado. Router rehospeda el recurso en el almacenamiento de Comfy y reescribe este campo, así que normalmente es una URL alojada por Comfy y válida hasta 24 horas: se firma por 24 horas al emitirse y se reproduce desde una memo de 23 horas, por lo que una consulta posterior puede devolver una con tan solo una hora de vigencia; un leaf cuya rehospedación no se pudo realizar conserva en su lugar la URL de entrega de corta duración propia de BFL, de unas dos horas para video y unos diez minutos para imágenes. En cualquier caso el enlace caduca, así que descarga el recurso en lugar de guardar la URL.Formato: `uri`
+URL firmada para el recurso generado. Router vuelve a alojar el recurso en el almacenamiento de Comfy y reescribe este campo, así que normalmente es una URL alojada por Comfy válida por hasta 24 horas: se firma por 24 horas al generarse y se recupera de una caché de 23 horas, por lo que una consulta posterior puede devolver una con tan solo una hora restante; un nodo hoja cuyo realojamiento no se pudo realizar conserva en su lugar la URL de entrega de corta duración propia de BFL: aproximadamente dos horas para video y aproximadamente diez minutos para imágenes. En cualquier caso, el enlace expira, así que descarga el recurso en lugar de guardar la URL.Formato: `uri`
 
 result.seed
 
 integer
 
-La semilla que usó la generación, ya sea suministrada o elegida por el proveedor. Se declara como `int64` porque BFL devuelve semillas por encima de 2^31 (por ejemplo, 2784347701), que un `integer` sin formato genera como un campo de 32 bits en muchos generadores de SDK.Formato: `int64`
+La semilla que utilizó la generación, ya sea suministrada o elegida por el proveedor. Se declara como `int64` porque BFL devuelve semillas superiores a 2^31 (por ejemplo, 2784347701), que un `integer` sin formato genera como un campo de 32 bits en muchos generadores de SDK.Formato: `int64`
 
 result.start_time
 
 number
 
-Hora de inicio de la generación reportada por el proveedor, en segundos desde la época Unix. `double`, no `float`: el espaciado de float32 cerca de un valor de época actual es de ~128 segundos, lo que colapsa el lapso de toda una generación a un único valor decodificado.Formato: `double`
+Hora de inicio de la generación reportada por el proveedor, en segundos desde la época Unix. `double`, no `float`: el espaciado de float32 cerca de un valor de época actual es de ~128 segundos, lo que colapsa todo el lapso de una generación a un único valor decodificado.Formato: `double`
 
 status
 
@@ -359,7 +359,7 @@ string
 
 requerido
 
-Estado de la tarea: Pending, Reasoning, Generating, Ready, Request Moderated, Content Moderated, Error o Task not found.
+Estado de la tarea: Pendiente, Razonando, Generando, Listo, Solicitud moderada, Contenido moderado, Error o Tarea no encontrada.
 
 ## Ejemplos
 
@@ -397,7 +397,7 @@ Estado de la tarea: Pending, Reasoning, Generating, Ready, Request Moderated, Co
 
 ## Antes de lanzar
 
-Los SDK crean una `Idempotency-Key` y la reutilizan para los reintentos automáticos. Para los reintentos manuales, reutiliza la clave original. Router puede mantener la conexión abierta hasta 10 minutos. Cuando una solicitud falla, Router envía un encabezado de respuesta `X-Comfy-Error-Type` que explica el motivo. Un `422` significa que Router rechazó la entrada antes de llamar al proveedor, y un `413` significa que el cuerpo de la solicitud era más grande de lo que Router acepta. Descarga los recursos generados de inmediato, porque [las URL de resultados pueden caducar](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado). Cualquier límite de tamaño mencionado en la descripción de un campo más arriba es el límite propio del proveedor para ese campo, citado de la especificación del proveedor. Router aplica un tope aparte al cuerpo completo de la solicitud, con el que cuentan los medios codificados en base64: consulta [tamaño del cuerpo de la solicitud](https://docs.comfy.org/es/development/comfy-router/limitations#los-cuerpos-de-las-solicitudes-tienen-un-l%C3%ADmite). Esta página documenta un modelo socio al que se llama a través de Comfy Router. El mismo paquete `comfy-sdk` / `@comfyorg/sdk` también incluye un segundo cliente, para ejecutar todo un gráfico de flujo de trabajo de ComfyUI en Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, con `client.workflows`, `client.assets` y `client.jobs`. Consulta [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks).
+Los SDK crean una `Idempotency-Key` y la reutilizan para los reintentos automáticos. Para los reintentos manuales, reutiliza la clave original. Router puede mantener la conexión abierta hasta 10 minutos. Cuando una solicitud falla, Router envía un encabezado de respuesta `X-Comfy-Error-Type` que explica el motivo. Un `422` significa que Router rechazó la entrada antes de llamar al proveedor, y un `413` significa que el cuerpo de la solicitud era más grande de lo que Router acepta. Descarga los recursos generados de inmediato, porque [las URL de resultados pueden caducar](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado). Cualquier límite de tamaño mencionado en la descripción de un campo más arriba es el límite propio del proveedor para ese campo, citado de la especificación del proveedor. Router aplica un tope aparte al cuerpo completo de la solicitud, con el que cuentan los medios codificados en base64: consulta [tamaño del cuerpo de la solicitud](https://docs.comfy.org/es/development/comfy-router/limitations#los-cuerpos-de-las-solicitudes-tienen-un-l%C3%ADmite). Esta página documenta un modelo socio al que se llama a través de Comfy Router. El mismo paquete `comfy-sdk` / `@comfyorg/sdk` también incluye un segundo cliente, para ejecutar todo un gráfico de flujo de trabajo de ComfyUI en Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, con `client.workflows`, `client.assets` y `client.jobs`. Consulta [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks). Para consultar el precio de este modelo y cómo se compara con otros modelos, consulta [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Encabezados
 
@@ -410,6 +410,8 @@ Descubrimiento de modelos, errores de validación, reintentos y facturación.
 ## Limitaciones
 
 Lo que Router no hace hoy y qué usar en su lugar.
+
+Última modificación el 29 de diciembre de 2026
 
 ¿Esta página le ayudó?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/instance-management/
 title: Builds in Comfy Desktop: ComfyUI-Build installieren, ausf\u00fchren und starten - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-26T14:00:37.486434+00:00
+fetched_at: 2026-12-29T15:41:04.847628+00:00
 ---
 
 # Builds in Comfy Desktop: ComfyUI-Build installieren, ausführen und starten - ComfyUI
@@ -92,7 +92,7 @@ Zu **Home** und dem Rest der **Seitenleiste** siehe [In Comfy Desktop zurechtfin
 
 ### Schnellaktionen aus der Build-Liste
 
-Klicken Sie mit der rechten Maustaste auf einen Build in der **Seitenleiste** oder auf seine Kachel auf der Seite **Builds** bzw. auf seine Karte auf **Home** , um ein kurzes Menü mit Aktionen zu öffnen. Bei einer Kachel oder Karte können Sie auch den Zeiger darüber halten, bis rechts die Schaltfläche **⋯** erscheint, und dann darauf klicken. ![Schnellaktionsmenü über dem ComfyUI-Build, nummeriert 1-11: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=281e08beb9adefd04e157732126ebaba) Das Menü zeigt nur die Aktionen, die gerade für den Build gelten. Die Nummern im Screenshot folgen dem Menü für diesen Build: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall.
+Klicken Sie mit der rechten Maustaste auf einen Build in der **Seitenleiste** oder auf seine Kachel auf der Seite **Builds** bzw. auf seine Karte auf **Home** , um ein kurzes Menü mit Aktionen zu öffnen. Bei einer Kachel oder Karte können Sie auch den Zeiger darüber halten, bis rechts die Schaltfläche **⋯** erscheint, und dann darauf klicken. ![Schnellaktionsmenü über dem ComfyUI-Build, nummeriert 1-11: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=74f58bdcd4ae6590789073f5d2995257) Das Menü zeigt nur die Aktionen, die gerade für den Build gelten. Die Nummern im Screenshot folgen dem Menü für diesen Build: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall.
 
   1. **Start** oder, während der Build läuft, **View logs** , **Restart** und **Stop**. Während er installiert oder startet: **View logs** und **Cancel**. Nach einem Absturz: **View error**.
   2. **Auto start** oder **Turn off auto start**. Siehe Einen Build starten, wenn Comfy Desktop geöffnet wird.
@@ -147,7 +147,7 @@ Wenn der Hinweis bei **Hardware** **Detected** lautet und **Location** freien Sp
 
 Einrichtung ändern (optional)
 
-Klicken Sie auf **Change** , um **Change setup** zu öffnen. Dort steht: **Everything here is already set to what fits this computer.**![Dialog Change setup, nummeriert: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=282741fa317a23faa37d3974f4af4c11)
+Klicken Sie auf **Change** , um **Change setup** zu öffnen. Dort steht: **Everything here is already set to what fits this computer.**![Dialog Change setup, nummeriert: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=7e0eb5120f8c0b5f3234cb724ec78208)
 
   1. **How to start** : Behalten Sie **Install a new build** bei.
   2. **Source** : **Official release** installiert ComfyUI. **Your team’s builds** installiert einen Developer Platform Build aus Ihrem Workspace. Siehe [Team-Builds](https://docs.comfy.org/de/installation/desktop/usage/workspaces-and-builds).
@@ -192,7 +192,7 @@ Wenn die Installation abgeschlossen ist, verschwindet der Spinner in der **Seite
 
 ## Ein vorhandenes ComfyUI hinzufügen
 
-Wenn Sie ComfyUI selbst eingerichtet haben, über einen Git-Klon oder einen portablen Download, können Sie es zu Comfy Desktop hinzufügen. Comfy Desktop startet es aus seinem Ordner und verschiebt oder kopiert seine Dateien nicht. ![Dialogfeld „Change“ für einen vorhandenen Build, nummeriert: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=d6d5d3dc837a7bc9249daa81667a48e3)
+Wenn Sie ComfyUI selbst eingerichtet haben, über einen Git-Klon oder einen portablen Download, können Sie es zu Comfy Desktop hinzufügen. Comfy Desktop startet es aus seinem Ordner und verschiebt oder kopiert seine Dateien nicht. ![Dialogfeld „Change“ für einen vorhandenen Build, nummeriert: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=40b4d437ec169a0e738a060b7e6000a7)
 
   1. **How to start** : **Use an existing build**.
   2. **Where it is** : **On this computer**.
@@ -214,7 +214,7 @@ Der Build erscheint in der **Seitenleiste** und auf der Seite **Builds**. Trägt
 
 ## Mit einem ComfyUI-Server verbinden
 
-Ein Remote-Build öffnet einen ComfyUI-Server, der auf einem anderen Rechner läuft, etwa einem GPU-Server in Ihrem Netzwerk. Sie benötigen die URL des Servers. ![Dialogfeld „Change“ für einen Remote-Build, nummeriert: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=2b97eb96c76c5858beda31c77c209991)
+Ein Remote-Build öffnet einen ComfyUI-Server, der auf einem anderen Rechner läuft, etwa einem GPU-Server in Ihrem Netzwerk. Sie benötigen die URL des Servers. ![Dialogfeld „Change“ für einen Remote-Build, nummeriert: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=1b2f487c1fb50f890d8be77af6120b81)
 
   1. **How to start** : **Use an existing build**.
   2. **Name** : der Name für den Build.

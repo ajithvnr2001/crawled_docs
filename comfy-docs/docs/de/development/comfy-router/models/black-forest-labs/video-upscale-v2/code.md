@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/models/black-forest-labs/video-upscale-v2/code/
 title: Video Upscale V2 mit Comfy Router verwenden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:27.827552+00:00
+fetched_at: 2026-12-29T15:41:05.183131+00:00
 ---
 
 # Video Upscale V2 mit Comfy Router verwenden - ComfyUI
@@ -205,7 +205,7 @@ integer
 
 Standard:"2"
 
-Toleranzstufe für die Moderation von Eingaben und Ausgaben, wobei 0 am strengsten ist, bis hin zur für die Organisation genehmigten Stufe.Bereich: `0` bis `…`
+Toleranzstufe für die Moderation von Eingaben und Ausgaben, wobei 0 am strengsten ist. BFL dokumentiert ein Maximum von 4, sofern es für die Organisation keine höhere Stufe genehmigt hat.Bereich: `0` bis `…`
 
 upscale_factor
 
@@ -345,7 +345,7 @@ Modell-Erkennung, Validierungsfehler, Wiederholungsversuche und Abrechnung.
 
 Was Router heute nicht leistet und was Sie stattdessen verwenden sollten.
 
-Zuletzt geändert am 23. Dezember 2026
+Zuletzt geändert am 29. Dezember 2026
 
 War diese Seite hilfreich?
 

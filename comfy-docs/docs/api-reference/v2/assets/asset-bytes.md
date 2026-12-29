@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/assets/asset-bytes/
 title: Asset bytes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:37.270462+00:00
+fetched_at: 2026-12-29T15:41:01.262118+00:00
 ---
 
 # Asset bytes - ComfyUI

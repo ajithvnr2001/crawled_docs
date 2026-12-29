@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/install/
 title: Install Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:22.858402+00:00
+fetched_at: 2026-12-29T15:41:04.527158+00:00
 ---
 
 # Install Comfy Desktop - ComfyUI
@@ -201,8 +201,10 @@ Until you log in, the **Comfy Cloud** card shows **Log in to use**.
 
 Comfy Cloud spends Comfy Credits while its GPU runs. Check your **Credits** balance before you open it.
 
-  1. In the **sidebar** , on the **Log in to Comfy** card, click **Log in**. The card shows **Continue in your browser**. ![The Log in to Comfy card at the bottom of the Comfy Desktop sidebar, showing the card picture, the Log in to Comfy title, the line Start on Comfy Cloud for free, and the Log in button](https://mintcdn.com/dripart/Nawn4GfWUByWcWZU/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=Nawn4GfWUByWcWZU&q=85&s=2e92e08576c527914fe9fb103df553d8)
-  2. Finish logging in in your browser. The **sidebar** shows your **Credits** balance, which confirms that your account works.
+  1. In the **sidebar** , on the **Log in to Comfy** card, click **Log in**. The card shows **Continue in your browser**. ![The Log in to Comfy card at the bottom of the Comfy Desktop sidebar, numbered: 1 the Log in to Comfy title over the line Start on Comfy Cloud for free, 2 the Log in button](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/installation/comfy-desktop-sign-in-sidebar.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=a6276a7420c9bd5c391b241a8c9ce1a9)
+     1. **Log in to Comfy** : the card at the bottom of the sidebar.
+     2. **Log in** : opens your browser to sign in.
+  2. Finish logging in in your browser. The **sidebar** shows your **Credits** balance, which confirms that your account works. ComfyUI builds that run on this computer share this sign-in, so you don’t have to log in again inside them.
   3. On **Home** , click the **Comfy Cloud** card.
 
 Comfy Cloud opens in its own window.
@@ -213,7 +215,7 @@ To use Comfy Cloud in your browser instead, open [cloud.comfy.org](https://cloud
 
 After the first install, you start a build and open ComfyUI from **Home** :
 
-  * Click **Open ComfyUI** at the top right. It opens your most recent build. To open another build, click the arrow on the right side of the button (**Choose the build to open**), and then select the build.
+  * Click **Create** at the top of the sidebar. It opens the build named in its tooltip, usually the one you used last. To open another build, click the arrow on the right side of the button (**Choose the build to open**), and then select the build.
   * Or click a build’s card in the Builds row.
 
 You can also click a build’s tile on the **Builds** page, or **Start** on the build’s page. Clicking a build in the **sidebar** opens its page and doesn’t start it. While ComfyUI starts, the build reads **Starting…**. When it’s ready, ComfyUI opens in its own window, the build reads **Running** , and it has a green dot in the **sidebar**. To bring the window back later, click the running build again. If ComfyUI doesn’t start, see [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails). To learn the rest of **Home** and the **sidebar** , see [Get around Comfy Desktop](https://docs.comfy.org/installation/desktop/usage/overview). To generate your first image, follow [Your first image in ComfyUI](https://docs.comfy.org/get_started/first_generation).
@@ -342,6 +344,8 @@ After a manual update, Comfy Desktop can open with no styling, missing text, or 
 Your builds in `~/ComfyUI-Installs` and models in `~/ComfyUI-Shared` stay, but the list of builds is deleted. Add them back with [Add existing build](https://docs.comfy.org/installation/desktop/usage/instance-management#add-a-comfyui-you-already-have). To report the problem, attach `app.log` on the [Comfy Desktop issue tracker](https://github.com/Comfy-Org/Comfy-Desktop/issues).
 
 For a build that fails after it was installed, see [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails).
+
+Last modified on December 17, 2026
 
 Was this page helpful?
 

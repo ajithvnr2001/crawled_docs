@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5/
 title: Topaz Starlight Precise 2.5 - KI-Video-Upscaling - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:52.476810+00:00
+fetched_at: 2026-12-29T15:41:03.373688+00:00
 ---
 
 # Topaz Starlight Precise 2.5 - KI-Video-Upscaling - ComfyUI
@@ -14,10 +14,9 @@ fetched_at: 2026-12-04T15:45:52.476810+00:00
 Nach oben
 
   * Wofür Topaz Starlight Precise 2.5 geeignet ist
-  * Beispielergebnisse
-  * Topaz Starlight Precise 2.5
-    * Workflow-Übersicht
-    * Schritte zum Ausführen
+  * Beispielausgaben
+  * Starlight Precise 2.5 ausführen
+    * Schritte zur Ausführung
   * Loslegen
 
 
@@ -28,24 +27,26 @@ Topaz
 
 Seite kopierenSeite kopieren
 
-Videos mit Topaz Starlight Precise 2.5 in ComfyUI hochskalieren: schärfere 4K-Ergebnisse mit weniger Artefakten für Realfilmmaterial
+Videos mit Topaz Starlight Precise 2.5 auf dem Legacy-Node Topaz Video Enhance in ComfyUI hochskalieren: schärferes 4K, weniger Artefakte für Realfilm
 
 Seite kopierenSeite kopieren
 
-Topaz Starlight Precise 2.5 ist ein Video-Upscaling-Modell, das in ComfyUI über die Topaz Partner-Nodes verfügbar ist. Es skaliert MP4-Videos bis zu 4K-Auflösung mit schärferer Ausgabe und weniger Artefakten hoch.
+Topaz Starlight Precise 2.5 ist ein Video-Upscaling-Modell, das in ComfyUI über die Topaz Partner-Nodes verfügbar ist. Es skaliert Videos bis zu einer Auflösung von 4K hoch und liefert dabei eine schärfere Ausgabe mit weniger Artefakten.
+
+Starlight Precise 2.5 läuft jetzt nur noch auf dem Legacy-Node **Topaz Video Enhance (Legacy)**. Die Vorlage, die dieses Modell früher enthielt, `api_topaz_starlight_precise25`, wurde umgelenkt und führt jetzt Starlight 2.7 in ihrem Aktions-Preset aus. Die aktuellen Workflows finden Sie unter [Topaz Starlight 2.7](https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7) und [Topaz Starlight Fast 3](https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3).
 
 ## Wofür Topaz Starlight Precise 2.5 geeignet ist
 
-  * **4K-Upscaling** : Skaliert MP4-Videos bis zu 4K-Auflösung hoch
+  * **4K-Upscaling** : Skaliert Videos bis zu einer Auflösung von 4K hoch
   * **Schärfere Ergebnisse** : Schärfere Ausgabe mit weniger Artefakten
-  * **Realfilmmaterial** : Weniger Artefakte machen das Modell zur guten Wahl für Realfilmvideos
+  * **Realfilmmaterial** : Wegen der reduzierten Artefakte gut für Realfilm-Videos geeignet
   * **Auflösungsoptionen** : Ausgabe in FullHD (1080p) oder 4K (2160p)
 
 
 
-## Beispielergebnisse
+## Beispielausgaben
 
-Video-Upscaling mit dem Modell Starlight Precise 2.5, das das schärfere verbesserte Ergebnis zeigt:
+Video-Upscaling mit dem Modell Starlight Precise 2.5, das das schärfere, verbesserte Ergebnis zeigt:
 
 Um die Partner-Nodes zu verwenden, müssen Sie sicherstellen, dass Sie ordnungsgemäß angemeldet sind und sich in einer zulässigen Netzwerkumgebung befinden. Lesen Sie den Abschnitt [Partner Nodes Overview](https://docs.comfy.org/de/tutorials/partner-nodes/overview) der Dokumentation, um die spezifischen Anforderungen für die Verwendung der Partner-Nodes zu verstehen.
 
@@ -72,43 +73,27 @@ Die Workflows in dieser Anleitung finden Sie in den [Workflow-Vorlagen](https://
 
 Wenn Sie also in diesem Dokument einen fehlenden Core-Node finden, kann das daran liegen, dass die neuen Core-Nodes noch nicht in der neuesten stabilen Version veröffentlicht wurden. Bitte warten Sie auf die nächste stabile Version.
 
-## Topaz Starlight Precise 2.5
+## Starlight Precise 2.5 ausführen
 
-Skalieren Sie ein Video mit dem Modell Starlight Precise 2.5 zu einer schärferen Ausgabe mit höherer Auflösung hoch. Dieser Workflow skaliert MP4-Videos bis 4K mit schärferer Ausgabe und weniger Artefakten hoch.
+Fügen Sie den Node **Topaz Video Enhance (Legacy)** aus der Node-Bibliothek hinzu, laden Sie einen Clip davor und wählen Sie `Starlight Precise 2.5` im Dropdown `upscaler_model`. Dasselbe Dropdown listet außerdem `Astra 2`, `Starlight (Astra) Fast`, `Starlight (Astra) Creative` und `Disabled`. Die neueren Modelle Starlight 2.7 und Starlight Fast 3 gehören zum aktuellen Node **Topaz Video Enhance**.
 
-## Auf Comfy Cloud ausführen
+### Schritte zur Ausführung
 
-In Comfy Cloud öffnen
-
-## Workflow herunterladen
-
-JSON herunterladen oder in der Vorlagenbibliothek nach „Video Upscale: Topaz Starlight Precise 2.5“ suchen
-
-### Workflow-Übersicht
-
-Dieser Workflow verwendet drei Nodes:
-
-  * **LoadVideo** : liefert das Quellvideo
-  * **TopazVideoEnhanceV2** : der zentrale Node, konfiguriert mit dem Upscaler-Modell `Starlight Precise 2.5`
-  * **SaveVideo** : speichert das verbesserte Video
-
-
-
-### Schritte zum Ausführen
-
-  1. **Video laden** : Verbinden Sie Ihr MP4-Video mit dem **LoadVideo** -Node
-  2. **Upscaler auswählen** : Behalten Sie `Starlight Precise 2.5` im **TopazVideoEnhanceV2** -Node
+  1. **Video laden** : Laden Sie Ihren Clip in **LoadVideo** hoch oder wählen Sie ihn dort aus
+  2. **Upscaler auswählen** : Stellen Sie `upscaler_model` am Node **Topaz Video Enhance (Legacy)** (`TopazVideoEnhanceV2`) auf `Starlight Precise 2.5` ein
   3. **Auflösung festlegen** : `FullHD (1080p)` oder `4K (2160p)`
-  4. **Auf Warteschlange klicken** : Drücken Sie `Ctrl+Enter`, um zu generieren
+  4. **Auf Warteschlange klicken** : Drücken Sie `Ctrl+Enter` zum Ausführen
 
 
 
 ## Loslegen
 
-  1. Aktualisieren Sie ComfyUI auf die neueste Version
-  2. Öffnen Sie die Vorlagenbibliothek und suchen Sie nach `Topaz Starlight Precise 2.5`
+  1. ComfyUI auf die neueste Version aktualisieren
+  2. **Topaz Video Enhance (Legacy)** aus der Node-Bibliothek hinzufügen und `upscaler_model` auf `Starlight Precise 2.5` stellen
 
 
+
+Zuletzt geändert am 29. Dezember 2026
 
 War diese Seite hilfreich?
 
@@ -116,4 +101,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5)
 
-[Topaz Labs](https://docs.comfy.org/de/tutorials/partner-nodes/topaz/overview)[Video Enhance Astra](https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-astra)
+[Starlight 2.7](https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7)[Video Enhance Astra](https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-astra)

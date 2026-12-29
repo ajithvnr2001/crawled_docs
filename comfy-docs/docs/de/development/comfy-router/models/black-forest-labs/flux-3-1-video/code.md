@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/models/black-forest-labs/flux-3-1-video/code/
 title: FLUX 3.1 Video mit Comfy Router verwenden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:28.582083+00:00
+fetched_at: 2026-12-29T15:41:05.061820+00:00
 ---
 
 # FLUX 3.1 Video mit Comfy Router verwenden - ComfyUI
@@ -30,19 +30,19 @@ Black Forest Labs
 
 Seite kopierenSeite kopieren
 
-bfl/flux-3.1-video über Comfy Router aufrufen: Endpunkt, Anfrageform und die Antwort, die Router liefert.
+Rufen Sie bfl/flux-3.1-video über Comfy Router auf: Endpunkt, Anfrageform und die Antwort, die Router zurückgibt.
 
 Seite kopierenSeite kopieren
 
-API-Referenz für `bfl/flux-3.1-video`, bereitgestellt von Comfy Router von Black Forest Labs. **Eingabe:** Text, Bild, Video, Audio · **Ausgabe:** Video + Audio
+API-Referenz für `bfl/flux-3.1-video`, bereitgestellt über Comfy Router von Black Forest Labs. **Eingabe:** Text, Bild, Video, Audio · **Ausgabe:** Video + Audio
 
 ## Schnellstart
 
-Erstellen Sie einen Schlüssel in [Ihrem Comfy Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über direktes HTTP. **Modell-ID:** `bfl/flux-3.1-video` **Endpunkt:** `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video`
+Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP. **Modell-ID:** `bfl/flux-3.1-video` **Endpunkt:** `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video`
 
   * Auf das Ergebnis warten
 
-  * In Warteschlange einreihen und später abholen
+  * In die Warteschlange stellen und später abholen
 
 
 
@@ -57,7 +57,7 @@ cURL
     from comfy_sdk import Comfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn für automatische Wiederholungen erneut.
+    # Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
     with Comfy() as client:
         result = client.models.run(
             "bfl/flux-3.1-video",
@@ -77,7 +77,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn für automatische Wiederholungen erneut.
+    // Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
     const { data } = await comfy.models.run("bfl/flux-3.1-video", {
       aspect_ratio: "16:9",
       duration: 5,
@@ -97,7 +97,7 @@ cURL
       -d "{\"aspect_ratio\": \"16:9\", \"duration\": 5, \"mode\": \"fast\", \"prompt\": \"A slow dolly shot through a rain-soaked neon street at night\", \"resolution\": \"hd\"}"
     
 
-Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests`. Router antwortet mit `201` und einer `request_id`, sobald der Lauf angenommen ist, und das Ergebnis wird abgeholt, sobald es bereit ist, aus diesem Prozess oder einem anderen. [Zustellung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abholung.
+Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests`. Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird, sobald es bereit ist, von diesem oder einem anderen Prozess abgeholt. [Lieferung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
 
 Python
 
@@ -110,7 +110,7 @@ cURL
     from comfy_sdk import AsyncComfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn für automatische Wiederholungen erneut.
+    # Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     async def main():
         async with AsyncComfy() as client:
             handle = await client.models.submit(
@@ -123,14 +123,14 @@ cURL
                     "resolution": "hd",
                 },
             )
-            print("request_id:", handle.request_id)  # mit der Modell-ID alles, was ein anderer Prozess benötigt
+            print("request_id:", handle.request_id)  # zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-            # Abfragen, bis die Anfrage abgeschlossen ist, und dabei den Retry-After warten, den der Server nennt.
+            # Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
             # Die eigene Payload des Anbieters, derselbe Wert, den models.run() zurückgibt.
-            # Eine Anfrage, die fehlgeschlagen ist oder abgebrochen wurde, löst hier den typisierten Router-Fehler aus.
+            # Eine fehlgeschlagene oder abgebrochene Anfrage löst hier den typisierten Router-Fehler aus.
             result = await handle.get()
     
         print(result)
@@ -142,7 +142,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn für automatische Wiederholungen erneut.
+    // Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     const handle = await comfy.models.submit("bfl/flux-3.1-video", {
       aspect_ratio: "16:9",
       duration: 5,
@@ -150,33 +150,33 @@ cURL
       prompt: "A slow dolly shot through a rain-soaked neon street at night",
       resolution: "hd",
     });
-    console.log("requestId:", handle.requestId); // mit der Modell-ID alles, was ein anderer Prozess benötigt
+    console.log("requestId:", handle.requestId); // zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-    // Abfragen, bis die Anfrage abgeschlossen ist, und dabei den Retry-After warten, den der Server nennt.
+    // Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
     
-    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine Anfrage, die fehlgeschlagen ist oder abgebrochen wurde, wird hier abgelehnt.
+    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine fehlgeschlagene oder abgebrochene Anfrage wird hier zurückgewiesen.
     const result = await handle.get();
     
     console.log(result.data);
     
     
     
-    # 1. Absenden. Router antwortet mit 201 und liefert request_id, status_url, response_url und cancel_url.
+    # 1. Absenden. Der Router antwortet mit 201 sowie request_id, status_url, response_url und cancel_url.
     curl https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests \
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
       -d "{\"aspect_ratio\": \"16:9\", \"duration\": 5, \"mode\": \"fast\", \"prompt\": \"A slow dolly shot through a rain-soaked neon street at night\", \"resolution\": \"hd\"}"
     
-    # 2. Abfragen, bis der Status COMPLETED ist, und dabei die Retry-After-Sekunden warten, die jede Antwort nennt.
+    # 2. Abfragen, bis der Status COMPLETED lautet; dabei jeweils die in der Antwort angegebenen Retry-After-Sekunden abwarten.
     REQUEST_ID="<request_id from the 201 body>"
     curl -i https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Abholen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange es noch läuft.
+    # 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange die Ausführung noch läuft.
     curl https://api.comfy.org/v2/models/bfl/flux-3.1-video/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -191,7 +191,7 @@ string
 
 Standard:"\"auto\""
 
-Ausgabeseitenverhältnis: auto, 21:9, 2:1, 16:9, 4:3, 1:1, 3:4, 9:16 oder 9:21. auto lässt BFL aus dem Prompt und allen Eingaben wählen.
+Ausgabe-Seitenverhältnis: auto, 21:9, 2:1, 16:9, 4:3, 1:1, 3:4, 9:16 oder 9:21. auto lässt BFL anhand des Prompts und aller Eingänge auswählen.
 
 duration
 
@@ -199,7 +199,7 @@ integer
 
 erforderlich
 
-Videodauer in ganzen Sekunden, 5 bis 20. Der Preis gilt pro Sekunde Ausgabe. Erforderlich: auto und eine fehlende Dauer werden vorerst mit einer 400 abgelehnt, weil BFL sie beim Übermitteln der Aufgabe mit dem 20-Sekunden-Tarif bepreist.Bereich: `5` bis `20`
+Videodauer in ganzen Sekunden, 5 bis 20. Der Preis gilt pro Sekunde der Ausgabe. Erforderlich: auto und eine fehlende Dauer werden vorerst mit einem 400 abgelehnt, da BFL sie beim Absenden der Aufgabe zum 20-Sekunden-Tarif berechnet.Bereich: `5` bis `20`
 
 mode
 
@@ -207,7 +207,7 @@ string
 
 Standard:"\"quality\""
 
-quality liefert das beste Ergebnis, besonders mit Referenzen; fast kehrt schneller zurück und kostet weniger pro Sekunde. Beide Modi akzeptieren dieselben Felder.Mögliche Werte: `quality`, `fast`
+quality liefert das beste Ergebnis, besonders bei Referenzen; fast liefert früher ein Ergebnis und kostet weniger pro Sekunde. Beide Modi verwenden dieselben Felder.Mögliche Werte: `quality`, `fast`
 
 prompt
 
@@ -221,13 +221,13 @@ references
 
 object[]
 
-Ein bis acht Referenzeingaben: Bilder, Videos oder Audio. Eine Anfrage mit Referenzen wird zum Referenz-zu-Video-Tarif bepreist, der auch Video-Bearbeitungen abdeckt. Bilder und Audio bis 20 MB, MP4-Videos bis 50 MB. Audio darf höchstens 60 Sekunden lang sein, und nur die ersten 20 Sekunden eines Videos werden verwendet. Kann nicht mit start_frame kombiniert werden.
+Ein bis acht Referenzeingänge: Bilder, Videos oder Audio. Eine Anfrage mit Referenzen wird zum Referenz-zu-Video-Tarif abgerechnet, der auch Videobearbeitungen abdeckt. Bilder und Audio bis 20 MB, MP4-Videos bis 50 MB. Audio darf höchstens 60 Sekunden lang sein, und von einem Video werden nur die ersten 20 Sekunden verwendet. Kann nicht mit `start_frame` kombiniert werden.
 
 references[].base64
 
 string
 
-Die Medien als rohes base64 oder als Daten-URI. Rohes base64-Audio wird als WAV gelesen; der Medientyp einer Daten-URI legt das Audioformat fest.
+Die Medien als rohes Base64 oder als Data-URI. Rohes Base64-Audio wird als WAV gelesen; der Medientyp einer Data-URI legt das Audioformat fest.
 
 references[].type
 
@@ -235,13 +235,13 @@ string
 
 erforderlich
 
-Die Art der Medien.Mögliche Werte: `image`, `video`, `audio`
+Die Art des Mediums.Mögliche Werte: `image`, `video`, `audio`
 
 references[].url
 
 string
 
-Öffentliche http(s)-URL der Medien.
+Öffentliche http(s)-URL der Mediendatei.
 
 resolution
 
@@ -249,7 +249,7 @@ string
 
 Standard:"\"hd\""
 
-Auflösungsklasse: hd, fhd, qhd (2K) oder uhd (4K). Der Preis pro Sekunde folgt der Klasse. Die genauen Abmessungen sind Vielfache von 32 und variieren mit dem Seitenverhältnis.Mögliche Werte: `hd`, `fhd`, `qhd`, `uhd`
+Auflösungsklasse: hd, fhd, qhd (2K) oder uhd (4K). Der Preis pro Sekunde richtet sich nach der Klasse. Die genauen Abmessungen sind Vielfache von 32 und variieren mit dem Seitenverhältnis.Mögliche Werte: `hd`, `fhd`, `qhd`, `uhd`
 
 safety_tolerance
 
@@ -257,19 +257,19 @@ integer
 
 Standard:"2"
 
-Toleranzstufe für die Moderation von Eingabe und Ausgabe, 0 am strengsten, bis zu der für die Organisation freigegebenen Stufe.Bereich: `0` bis `…`
+Toleranzstufe für die Moderation von Eingaben und Ausgaben, wobei 0 am strengsten ist. BFL dokumentiert ein Maximum von 4, sofern es für die Organisation keine höhere Stufe genehmigt hat.Bereich: `0` bis `…`
 
 start_frame
 
 string
 
-Nur Bild zu Video. Das Eröffnungsbild des Videos, ein JPEG-, PNG- oder WebP-Bild als http(s)-URL oder base64-Zeichenkette, höchstens 20 MB. Kann nicht mit references kombiniert werden.
+Nur Bild zu Video. Das Startbild des Videos, ein JPEG-, PNG- oder WebP-Bild als http(s)-URL oder Base64-String, maximal 20 MB. Kann nicht mit Referenzen kombiniert werden.
 
 user
 
 string
 
-Optionale Kennung des Endbenutzers für eine Plattform, die ihre eigenen Nutzer bedient.
+Optionale Kennung des Endbenutzers für eine Plattform, die ihre eigenen Benutzer bedient.
 
 version
 
@@ -277,9 +277,9 @@ string
 
 Standard:"\"latest\""
 
-Endpunktversion. latest liefert die aktuelle Version.
+Endpunktversion. Neueste liefert die aktuelle Version.
 
-Generiert aus dem Schema, das Router unter `GET /v2/models/bfl/flux-3.1-video/openapi.json` ausliefert, demselben Dokument, gegen das er einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
+Generiert aus dem Schema, das Router unter `GET /v2/models/bfl/flux-3.1-video/openapi.json` bereitstellt, demselben Dokument, gegen das Router einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
 
 ### Ausgaben
 
@@ -287,7 +287,7 @@ cost
 
 number
 
-Vom Anbieter gemeldete Kosten in Credits, befüllt, sobald die Aufgabe bereit ist.Format: `float`
+Die vom Anbieter gemeldeten Kosten in Credits, eingetragen, sobald die Aufgabe den Status „Bereit“ erreicht.Format: `float`
 
 id
 
@@ -301,7 +301,7 @@ progress
 
 number
 
-Optionaler Generierungsfortschritt, gemeldet von BFL.Bereich: `0` bis `1`Format: `float`
+Optionaler Generierungsfortschritt, den BFL meldet.Bereich: `0` bis `1`Format: `float`
 
 result
 
@@ -309,19 +309,19 @@ object
 
 erforderlich
 
-Die abgeschlossene Generierung. Hier nicht nullable: der `required`-Eintrag dieser Komponente ist ein Versprechen, dass ein `200` das Ergebnis trägt, und ein nullable `result` würde es auf eine Prüfung der Schlüsselpräsenz reduzieren.
+Die abgeschlossene Generierung. Hier nicht nullable: Der `required`-Eintrag dieser Komponente ist ein Versprechen, dass ein `200` das Ergebnis enthält, und ein nullable `result` würde dies auf eine Prüfung der Schlüsselpräsenz reduzieren.
 
 result.cost
 
 number
 
-Vom Anbieter gemeldete Kosten der Generierung. Dies ist BFLs Zahl, nicht die Abbuchung von Comfy.Format: `double`
+Die vom Anbieter gemeldeten Kosten der Generierung. Dies ist der Wert von BFL, nicht die Abbuchung von Comfy.Format: `double`
 
 result.duration
 
 number
 
-Vom Anbieter gemeldete Dauer der Generierung in Sekunden.Format: `double`
+Vom Anbieter gemeldete Generierungsdauer in Sekunden.Format: `double`
 
 result.end_time
 
@@ -333,25 +333,25 @@ result.prompt
 
 string
 
-Der Prompt, mit dem die Generierung tatsächlich lief, nach einem eventuellen Prompt-Upsampling.
+Der Prompt, mit dem die Generierung tatsächlich ausgeführt wurde, nach einem eventuellen Prompt-Upsampling.
 
 result.sample
 
 string (uri)
 
-Signierte URL für das generierte Asset. Router hostet das Asset auf Comfy-Speicher neu und schreibt dieses Feld um, sodass es normalerweise eine von Comfy gehostete URL ist, die bis zu 24 Stunden gültig ist: beim Erzeugen für 24 Stunden signiert und aus einem 23-Stunden-Memo wiederholt, sodass eine spätere Abfrage eine mit nur noch einer Stunde Restzeit zurückgeben kann; ein Blatt, dessen Re-Hosting nicht durchgeführt werden konnte, behält stattdessen BFLs eigene kurzlebige Auslieferungs-URL, etwa zwei Stunden für Video und etwa zehn Minuten für Bilder. So oder so läuft die URL ab; laden Sie das Asset herunter, statt die URL zu speichern.Format: `uri`
+Signierte URL für das generierte Asset. Der Router hostet das Asset erneut auf dem Comfy-Speicher und schreibt dieses Feld um. Daher ist es normalerweise eine von Comfy gehostete URL, die bis zu 24 Stunden gültig ist: Bei der Ausstellung wird sie für 24 Stunden signiert und aus einem 23-Stunden-Memo erneut ausgegeben, sodass eine spätere Abfrage eine URL zurückgeben kann, bei der nur noch eine Stunde verbleibt. Ein Leaf, dessen Re-Hosting nicht durchgeführt werden konnte, behält stattdessen BFLs eigene kurzlebige Auslieferungs-URL: etwa zwei Stunden für Video, etwa zehn Minuten für Bilder. In jedem Fall läuft der Link ab. Laden Sie das Asset daher herunter, statt die URL zu speichern.Format: `uri`
 
 result.seed
 
 integer
 
-Der Seed, den die Generierung verwendet hat, ob vorgegeben oder vom Anbieter gewählt. Als `int64` deklariert, weil BFL Seeds über 2^31 zurückgibt (z. B. 2784347701), die ein unformatiertes `integer` in vielen SDK-Generatoren als 32-Bit-Feld erzeugt.Format: `int64`
+Der Seed, den die Generierung verwendet hat, egal ob übergeben oder vom Anbieter gewählt. Als `int64` deklariert, weil BFL Seeds oberhalb von 2^31 zurückgibt (z. B. 2784347701), die ein unformatiertes `integer` in vielen SDK-Generatoren als 32-Bit-Feld erzeugt.Format: `int64`
 
 result.start_time
 
 number
 
-Vom Anbieter gemeldete Startzeit der Generierung, in Sekunden seit der Unix-Epoche. `double`, nicht `float`: Der Abstand von float32 nahe einem heutigen Epochenwert beträgt etwa 128 Sekunden, was die gesamte Spanne einer Generierung auf einen einzigen dekodierten Wert zusammenfallen lässt.Format: `double`
+Vom Anbieter gemeldete Startzeit der Generierung, in Sekunden seit der Unix-Epoche. `double`, nicht `float`: Der float32-Abstand nahe einem heutigen Epochenwert beträgt ~128 Sekunden, wodurch die gesamte Zeitspanne einer Generierung auf einen einzigen dekodierten Wert zusammenfällt.Format: `double`
 
 status
 
@@ -359,7 +359,7 @@ string
 
 erforderlich
 
-Aufgabenstatus: Pending, Reasoning, Generating, Ready, Request Moderated, Content Moderated, Error oder Task not found.
+Task-Status: Ausstehend, Reasoning, Generierend, Bereit, Anfrage moderiert, Inhalt moderiert, Fehler oder Aufgabe nicht gefunden.
 
 ## Beispiele
 
@@ -410,6 +410,8 @@ Modell-Erkennung, Validierungsfehler, Wiederholungsversuche und Abrechnung.
 ## Einschränkungen
 
 Was Router heute nicht leistet und was Sie stattdessen verwenden sollten.
+
+Zuletzt geändert am 29. Dezember 2026
 
 War diese Seite hilfreich?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/usage/instance-management/
 title: Builds en Comfy Desktop: instalar, ejecutar e iniciar un build de ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:08.183970+00:00
+fetched_at: 2026-12-29T15:41:05.822648+00:00
 ---
 
 # Builds en Comfy Desktop: instalar, ejecutar e iniciar un build de ComfyUI - ComfyUI
@@ -92,7 +92,7 @@ Para ver **Inicio** y el resto de la **barra lateral** , consulta [Cómo moverte
 
 ### Acciones rápidas desde la lista de compilaciones
 
-Haz clic derecho en una compilación de la **barra lateral** , o haz clic derecho en su mosaico de la página **Compilaciones** o en su tarjeta de **Inicio** , para abrir un menú corto de acciones. También puedes mantener el puntero sobre un mosaico o una tarjeta hasta que aparezca el botón **⋯** a su derecha y luego hacer clic en él. ![Menú de acciones rápidas abierto sobre la compilación de ComfyUI, numerado del 1 al 11: 1 Iniciar, 2 Inicio automático, 3 Administrar, 4 Actualizar, 5 Renombrar, 6 Duplicar, 7 Mostrar en Finder, 8 Exportar instantánea, 9 Restaurar instantánea, 10 Olvidar, 11 Desinstalar](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=281e08beb9adefd04e157732126ebaba) El menú muestra solo las acciones que se aplican a la compilación en este momento. Los números de la captura de pantalla siguen el menú de esa compilación: 1 Iniciar, 2 Inicio automático, 3 Administrar, 4 Actualizar, 5 Renombrar, 6 Duplicar, 7 Mostrar en Finder, 8 Exportar instantánea, 9 Restaurar instantánea, 10 Olvidar, 11 Desinstalar.
+Haz clic derecho en una compilación de la **barra lateral** , o haz clic derecho en su mosaico de la página **Compilaciones** o en su tarjeta de **Inicio** , para abrir un menú corto de acciones. También puedes mantener el puntero sobre un mosaico o una tarjeta hasta que aparezca el botón **⋯** a su derecha y luego hacer clic en él. ![Menú de acciones rápidas abierto sobre la compilación de ComfyUI, numerado del 1 al 11: 1 Iniciar, 2 Inicio automático, 3 Administrar, 4 Actualizar, 5 Renombrar, 6 Duplicar, 7 Mostrar en Finder, 8 Exportar instantánea, 9 Restaurar instantánea, 10 Olvidar, 11 Desinstalar](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=74f58bdcd4ae6590789073f5d2995257) El menú muestra solo las acciones que se aplican a la compilación en este momento. Los números de la captura de pantalla siguen el menú de esa compilación: 1 Iniciar, 2 Inicio automático, 3 Administrar, 4 Actualizar, 5 Renombrar, 6 Duplicar, 7 Mostrar en Finder, 8 Exportar instantánea, 9 Restaurar instantánea, 10 Olvidar, 11 Desinstalar.
 
   1. **Iniciar** , o **Ver registros** , **Reiniciar** y **Detener** mientras la compilación está en ejecución. Mientras se instala o se inicia, **Ver registros** y **Cancelar**. Después de un bloqueo, **Ver error**.
   2. **Inicio automático** o **Desactivar inicio automático**. Consulta Iniciar una compilación cuando se abre Comfy Desktop.
@@ -147,7 +147,7 @@ Cuando la nota de **Hardware** indica **Detected** y **Location** muestra espaci
 
 Cambiar la configuración (opcional)
 
-Haz clic en **Change** para abrir **Change setup**. Muestra el mensaje **Everything here is already set to what fits this computer.**![Hoja Change setup, numerada: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=282741fa317a23faa37d3974f4af4c11)
+Haz clic en **Change** para abrir **Change setup**. Muestra el mensaje **Everything here is already set to what fits this computer.**![Hoja Change setup, numerada: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=7e0eb5120f8c0b5f3234cb724ec78208)
 
   1. **How to start** : mantén **Install a new build**.
   2. **Source** : **Official release** instala ComfyUI. **Your team’s builds** instala una Developer Platform Build de tu espacio de trabajo. Consulta [Compilaciones del equipo](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds).
@@ -192,7 +192,7 @@ Cuando termina la instalación, el indicador giratorio de la **barra lateral** d
 
 ## Agregar un ComfyUI que ya tienes
 
-Si configuraste ComfyUI por tu cuenta, desde un clon de Git o una descarga portátil, puedes agregarlo a Comfy Desktop. Comfy Desktop lo ejecuta desde su carpeta y no mueve ni copia sus archivos. ![Hoja Change setup para una compilación existente, numerada: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=d6d5d3dc837a7bc9249daa81667a48e3)
+Si configuraste ComfyUI por tu cuenta, desde un clon de Git o una descarga portátil, puedes agregarlo a Comfy Desktop. Comfy Desktop lo ejecuta desde su carpeta y no mueve ni copia sus archivos. ![Hoja Change setup para una compilación existente, numerada: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=40b4d437ec169a0e738a060b7e6000a7)
 
   1. **How to start** : **Use an existing build**.
   2. **Where it is** : **On this computer**.
@@ -214,7 +214,7 @@ La compilación aparece en la **barra lateral** y en la página **Builds**. Si o
 
 ## Conectar con un servidor de ComfyUI
 
-Una compilación remota abre un servidor de ComfyUI que se ejecuta en otra máquina, como un servidor GPU en tu red. Necesitas la URL del servidor. ![Hoja Change setup para una compilación remota, numerada: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=2b97eb96c76c5858beda31c77c209991)
+Una compilación remota abre un servidor de ComfyUI que se ejecuta en otra máquina, como un servidor GPU en tu red. Necesitas la URL del servidor. ![Hoja Change setup para una compilación remota, numerada: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=1b2f487c1fb50f890d8be77af6120b81)
 
   1. **How to start** : **Use an existing build**.
   2. **Name** : el nombre de la compilación.

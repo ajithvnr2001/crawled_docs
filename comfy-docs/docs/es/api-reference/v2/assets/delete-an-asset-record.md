@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/assets/delete-an-asset-record/
 title: Delete an asset record - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T14:43:35.751652+00:00
+fetched_at: 2026-12-29T15:40:59.931082+00:00
 ---
 
 # Delete an asset record - ComfyUI

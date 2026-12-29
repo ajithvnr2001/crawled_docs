@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/desktop/usage/instance-management/
 title: Builds in Comfy Desktop: install, run, and start a ComfyUI build - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:51:57.723438+00:00
+fetched_at: 2026-12-29T15:41:04.310468+00:00
 ---
 
 # Builds in Comfy Desktop: install, run, and start a ComfyUI build - ComfyUI
@@ -92,7 +92,7 @@ For **Home** and the rest of the **sidebar** , see [Get around Comfy Desktop](ht
 
 ### Quick actions from the build list
 
-Right-click a build in the **sidebar** , or right-click its tile on the **Builds** page or its card on **Home** , for a short menu of actions. On a tile or card, you can also hold the pointer over it until the **⋯** button appears on its right, and then click it. ![Quick actions menu open over the ComfyUI build, numbered 1-11: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=281e08beb9adefd04e157732126ebaba) The menu shows only the actions that apply to the build right now. The numbers in the screenshot follow the menu on that build: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall.
+Right-click a build in the **sidebar** , or right-click its tile on the **Builds** page or its card on **Home** , for a short menu of actions. On a tile or card, you can also hold the pointer over it until the **⋯** button appears on its right, and then click it. ![Quick actions menu open over the ComfyUI build, numbered 1-11: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-build-quick-actions.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=74f58bdcd4ae6590789073f5d2995257) The menu shows only the actions that apply to the build right now. The numbers in the screenshot follow the menu on that build: 1 Start, 2 Auto start, 3 Manage, 4 Update, 5 Rename, 6 Duplicate, 7 Show in Finder, 8 Export snapshot, 9 Restore snapshot, 10 Forget, 11 Uninstall.
 
   1. **Start** , or **View logs** , **Restart** , and **Stop** while the build runs. While it installs or starts, **View logs** and **Cancel**. After a crash, **View error**.
   2. **Auto start** or **Turn off auto start**. See Start a build when Comfy Desktop opens.
@@ -147,7 +147,7 @@ When the **Hardware** note reads **Detected** and **Location** shows free space 
 
 Change the setup (optional)
 
-Click **Change** to open **Change setup**. It reads **Everything here is already set to what fits this computer.**![Change setup sheet, numbered: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=282741fa317a23faa37d3974f4af4c11)
+Click **Change** to open **Change setup**. It reads **Everything here is already set to what fits this computer.**![Change setup sheet, numbered: 1 How to start, 2 Source, 3 Release, 4 Location, 5 Hardware, 6 Save changes](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-change-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=7e0eb5120f8c0b5f3234cb724ec78208)
 
   1. **How to start** : keep **Install a new build**.
   2. **Source** : **Official release** installs ComfyUI. **Your team’s builds** installs a Developer Platform Build from your workspace. See [Team builds](https://docs.comfy.org/installation/desktop/usage/workspaces-and-builds).
@@ -192,7 +192,7 @@ When the install finishes, the spinner in the **sidebar** goes away and the buil
 
 ## Add a ComfyUI you already have
 
-If you set up ComfyUI yourself, from a Git clone or a portable download, you can add it to Comfy Desktop. Comfy Desktop runs it from its folder and doesn’t move or copy its files. ![Change setup sheet for an existing build, numbered: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/OUE8bmm8sQ3DY9Q8/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=OUE8bmm8sQ3DY9Q8&q=85&s=d6d5d3dc837a7bc9249daa81667a48e3)
+If you set up ComfyUI yourself, from a Git clone or a portable download, you can add it to Comfy Desktop. Comfy Desktop runs it from its folder and doesn’t move or copy its files. ![Change setup sheet for an existing build, numbered: 1 How to start, 2 Where it is, 3 Install location, 4 Name, 5 Detected type, 6 Add build](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-existing-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=40b4d437ec169a0e738a060b7e6000a7)
 
   1. **How to start** : **Use an existing build**.
   2. **Where it is** : **On this computer**.
@@ -214,7 +214,7 @@ The build appears in the **sidebar** and on the **Builds** page. If another buil
 
 ## Connect to a ComfyUI server
 
-A remote build opens a ComfyUI server that runs on another machine, such as a GPU server on your network. You need the server’s URL. ![Change setup sheet for a remote build, numbered: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/Lhhx61EabOlTN1j6/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=Lhhx61EabOlTN1j6&q=85&s=2b97eb96c76c5858beda31c77c209991)
+A remote build opens a ComfyUI server that runs on another machine, such as a GPU server on your network. You need the server’s URL. ![Change setup sheet for a remote build, numbered: 1 How to start, 2 Name, 3 Where it is, 4 ComfyUI URL, 5 Connect](https://mintcdn.com/dripart/mi41w2vL9wsVl4A1/images/desktop/usage/comfy-desktop-server-build.png?fit=max&auto=format&n=mi41w2vL9wsVl4A1&q=85&s=1b2f487c1fb50f890d8be77af6120b81)
 
   1. **How to start** : **Use an existing build**.
   2. **Name** : the name for the build.
