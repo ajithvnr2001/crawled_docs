@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/webhook-tools/
 title: Webhook Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:23.372023+00:00
+fetched_at: 2026-12-29T15:54:25.917166+00:00
 ---
 
 # Webhook Tools for Voice Agents - Fish Audio

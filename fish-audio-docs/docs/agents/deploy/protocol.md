@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/protocol/
 title: Voice Agents Wire Protocol - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:13.872821+00:00
+fetched_at: 2026-12-29T15:54:25.425346+00:00
 ---
 
 # Voice Agents Wire Protocol - Fish Audio

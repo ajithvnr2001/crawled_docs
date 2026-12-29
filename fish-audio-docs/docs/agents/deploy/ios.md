@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/ios/
 title: Voice Agents iOS SDK - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.146238+00:00
+fetched_at: 2026-12-29T15:54:25.549740+00:00
 ---
 
 # Voice Agents iOS SDK - Fish Audio
@@ -31,7 +31,7 @@ Back to top
 
 
 
-Deploy
+Mobile
 
 # Voice Agents iOS SDK
 

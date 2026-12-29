@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/time-timezone/
 title: Time & Timezone for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.486815+00:00
+fetched_at: 2026-12-29T15:54:26.165365+00:00
 ---
 
 # Time & Timezone for Voice Agents - Fish Audio
@@ -133,4 +133,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/time-timezone.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/time-timezone)
 
-[Background Sound & Voice Effect](https://docs.fish.audio/agents/build/background-sound-voice-effect)[Knowledge Base](https://docs.fish.audio/agents/build/knowledge-base)
+[Dynamic Variables](https://docs.fish.audio/agents/build/dynamic-variables)[Preview Calls](https://docs.fish.audio/agents/test/preview-calls)

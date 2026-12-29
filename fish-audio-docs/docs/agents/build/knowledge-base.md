@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/knowledge-base/
 title: Voice Agent Knowledge Base - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T15:10:16.095262+00:00
+fetched_at: 2026-12-29T15:54:26.467907+00:00
 ---
 
 # Voice Agent Knowledge Base - Fish Audio

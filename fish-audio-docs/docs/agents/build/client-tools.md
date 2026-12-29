@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/client-tools/
 title: Client Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:18.134118+00:00
+fetched_at: 2026-12-29T15:54:26.840751+00:00
 ---
 
 # Client Tools for Voice Agents - Fish Audio

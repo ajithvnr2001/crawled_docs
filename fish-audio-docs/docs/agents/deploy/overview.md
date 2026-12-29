@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/overview/
 title: Deploy Your Voice Agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:05.234035+00:00
+fetched_at: 2026-12-29T15:54:25.478367+00:00
 ---
 
 # Deploy Your Voice Agent - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/multilingual/
 title: Multilingual Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:13.699018+00:00
+fetched_at: 2026-12-29T15:54:26.241456+00:00
 ---
 
 # Multilingual Agents - Fish Audio
@@ -147,7 +147,7 @@ Which languages an agent can combine, and which voices they can use, depends on 
 Speech model| Languages| Voices  
 ---|---|---  
 Live 3| English, Japanese, Chinese, Korean, Spanish, French, German, and Portuguese| A Voice Library voice or one of your clones. The voices that come with Live 3, such as `clara`, speak English only.  
-Drama 3, S3 Pro, S2.1 Pro| The languages your [speech recognition model](https://docs.fish.audio/agents/build/voice-language#speech-recognition-model) can switch between. Deepgram Nova-3 switches between ten languages, Fish Transcribe Stream 1 between the eight Live 3 languages.| Any Voice Library voice or clone  
+Drama 3, S3 Pro, S2.1 Pro| The languages your [speech recognition model](https://docs.fish.audio/agents/build/voice-language#speech-recognition-model) can switch between. Deepgram Nova-3 switches between ten languages, Fish Transcribe Stream 1 and 2 between the eight Live 3 languages.| Any Voice Library voice or clone  
 [Realtime mode](https://docs.fish.audio/agents/build/realtime-mode)| Any of the 52 languages| Any Voice Library voice or clone  
   
 An agent whose languages or voices do not fit its speech model cannot be published. [Publish](https://docs.fish.audio/api-reference/endpoint/agent/publish-agent) returns `422` with the reason `incompatible_languages` and names each language and what stands in its way.

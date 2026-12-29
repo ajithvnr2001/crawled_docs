@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/dynamic-variables/
 title: Dynamic Variables for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:50.916444+00:00
+fetched_at: 2026-12-29T15:54:26.383795+00:00
 ---
 
 # Dynamic Variables for Voice Agents - Fish Audio
@@ -153,18 +153,14 @@ Backend (sessionToken mode)
     
     
     // Your backend endpoint, called by your own frontend
-    const response = await fetch("https://api.fish.audio/v1/agent/sessions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.FISH_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        agent_id: "YOUR_AGENT_ID",
-        dynamic_variables: { customer_name: user.name, plan: user.plan },
-      }),
-    });
-    const sessionToken = await response.json(); // pass to AgentSession.start({ sessionToken })
+    // fish-audio 0.11.0 or later
+    import { FishAudioClient } from "fish-audio";
+    
+    const { agents } = new FishAudioClient(); // reads FISH_API_KEY
+    const sessionToken = await agents.sessions.create({
+      agent_id: "YOUR_AGENT_ID",
+      dynamic_variables: { customer_name: user.name, plan: user.plan },
+    }); // pass to AgentSession.start({ sessionToken })
     
 
 In `agentId` mode, values arrive from the end user’s browser. Treat them as untrusted input, and use `sessionToken` mode when personalization must come from data only your backend knows.

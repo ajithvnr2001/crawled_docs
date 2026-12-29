@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/concepts/
 title: Voice Agents Core Concepts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:22.414787+00:00
+fetched_at: 2026-12-29T15:54:25.685531+00:00
 ---
 
 # Voice Agents Core Concepts - Fish Audio

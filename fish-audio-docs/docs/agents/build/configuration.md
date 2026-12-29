@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:59:26.591585+00:00
+fetched_at: 2026-12-29T15:54:26.558911+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -157,11 +157,11 @@ The Voice panel selects the voice your agent speaks with (`voice_id`) and its sp
 
 ### Turn-taking
 
-`conversation.response_wait_ms` (300–2000, default `550`) is how long the agent waits after the caller pauses before it starts talking. In the Builder this is the **Response wait** slider, with Fast (0.45 s), Balanced (0.55 s), and Patient (0.9 s) shortcuts. When the agent thinks the caller is mid-sentence it waits longer, up to `conversation.response_max_wait_ms` (600–4000). Leave it `null` (the default) to follow the response wait plus 0.5 s; send `0` to clear an explicit value back to automatic. A max wait below the response wait is rejected with `422`. `conversation.eagerness` is the same setting as a preset and still works: writing `relaxed`, `balanced`, or `eager` sets the response wait to 900, 550, or 450 ms, and reads report the preset that matches the current wait.
+`conversation.response_wait_ms` (300–2000, default `550`) is how long the agent waits after the caller pauses before it starts talking. In the Builder this is the **Response wait** slider, with Fast (0.45 s), Balanced (0.55 s), and Patient (0.9 s) shortcuts. When the agent thinks the caller is mid-sentence it waits longer, up to `conversation.response_max_wait_ms` (600–4000). Leave it `null` (the default) to follow the response wait plus 0.5 s; send `0` to clear an explicit value back to automatic. A max wait below the response wait is rejected with `422`. On [Live 3](https://docs.fish.audio/agents/build/voice-language#live-3-full-duplex) or with a Fish Audio [speech recognition model](https://docs.fish.audio/agents/build/voice-language#speech-recognition-model), speech recognition decides when the caller has finished. The response wait does not delay replies there, and the Builder hides its slider; the max wait rules above still use it. The max wait only limits how long the agent waits when speech recognition is slow to confirm that the caller has finished, and only with `conversation.speculative_response` on. `conversation.eagerness` is the same setting as a preset and still works: writing `relaxed`, `balanced`, or `eager` sets the response wait to 900, 550, or 450 ms, and reads report the preset that matches the current wait.
 
 A short answer such as “yes” normally lands on the fast path. When the agent asks for digits or a spelled-out name, the wait is widened automatically so the caller can pause between groups.
 
-`conversation.speculative_response` (default `true`) lets the agent start preparing its reply while the caller may still be speaking; the draft is discarded if they continue, and tools never run before the caller’s turn is confirmed. Turn it off if your [custom LLM](https://docs.fish.audio/agents/build/custom-llm) bills per token and you would rather not pay for discarded drafts. With it off, the response wait is added directly to every reply.
+`conversation.speculative_response` (default `true`) lets the agent start preparing its reply while the caller may still be speaking; the draft is discarded if they continue, and tools never run before the caller’s turn is confirmed. Turn it off if your [custom LLM](https://docs.fish.audio/agents/build/custom-llm) bills per token and you would rather not pay for discarded drafts. With it off, the response wait, where it applies, is added directly to every reply.
 
 ### Interruptions
 
@@ -170,7 +170,7 @@ A short answer such as “yes” normally lands on the fast path. When the agent
     * `low` (**Hard to interrupt** in the Builder): The agent stops only for a firm, worded interjection, talking through background noise and short acknowledgements.
     * `balanced` (default): Interrupts on normal speech.
     * `high` (**Easy to interrupt**): The agent stops on the caller’s first word.
-  * `conversation.interruption_ignore_phrases` (up to 50 entries of 40 characters): Backchannels such as `"uh-huh"` or `"okay"` that never interrupt the agent when the caller says only them. Matching ignores case and punctuation. Send `[]` to clear the list.
+  * `conversation.interruption_ignore_phrases` (up to 50 entries of 40 characters): Backchannels such as `"uh-huh"` or `"okay"` that never interrupt the agent when the caller says only them. Matching ignores case and punctuation. Send `[]` to clear the list. The list is not used on [Live 3](https://docs.fish.audio/agents/build/voice-language#live-3-full-duplex) or with a Fish Audio [speech recognition model](https://docs.fish.audio/agents/build/voice-language#speech-recognition-model): there, speech recognition decides what is only an acknowledgement.
 
 
 

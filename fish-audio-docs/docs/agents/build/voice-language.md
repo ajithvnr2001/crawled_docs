@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/voice-language/
 title: Agent Voice & Language - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T14:58:14.797824+00:00
+fetched_at: 2026-12-29T15:54:26.056345+00:00
 ---
 
 # Agent Voice & Language - Fish Audio
@@ -240,6 +240,7 @@ Value| Model| Latency| Notes
 ---|---|---|---  
 `deepgram:nova-3`| Deepgram Nova-3| ≈0.4 s| Default. Mid-call language switching covers English, Spanish, French, German, Hindi, Russian, Portuguese, Japanese, Italian, and Dutch.  
 `fish_audio:transcribe-stream-1`| Fish Transcribe Stream 1| ≈0.6 s| Fish Audio’s [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime). It also decides when the caller has finished speaking and whether an overlap is an interruption or only an acknowledgement. Follows whichever language the caller speaks. Keyterms longer than 32 characters are ignored.  
+`fish_audio:transcribe-stream-2`| Fish Transcribe Stream 2| —| Fish Audio’s [recommended streaming model](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-stream-2). It decides turns and interruptions as Fish Transcribe Stream 1 does.  
   
 Choose it with the **Speech recognition** selector in the Builder’s voice section, or via the API:
 
@@ -260,7 +261,7 @@ Speech recognition applies to spoken sessions (voice calls and phone). As with e
 
 ## Multilingual recognition
 
-**Multilingual recognition** lets the agent understand callers who switch to another language partway through a conversation. With it off, speech recognition listens only for the speaking language. That is more accurate when every caller speaks the same language, and it keeps short or accented phrases from being transcribed as another language. It is off by default. Toggle it with the **Multilingual recognition** switch in the Builder’s voice section, or via the API (`asr.multilingual`, default `false`):
+**Multilingual recognition** lets the agent understand callers who switch to another language partway through a conversation. With it off, the default model listens only for the speaking language. That is more accurate when every caller speaks the same language, and it keeps short or accented phrases from being transcribed as another language. It is off by default. Toggle it with the **Multilingual recognition** switch in the Builder’s voice section, or via the API (`asr.multilingual`, default `false`):
 
 API (curl)
     
@@ -275,7 +276,7 @@ API (curl)
       }'
     
 
-Which languages a caller can switch between depends on the speech recognition model. With Deepgram Nova-3, a speaking language outside its switching set stays locked even with the setting on. With Fish Transcribe Stream 1, recognition follows whichever language the caller speaks, so the setting has no effect. To lock it, use strict language.
+Which languages a caller can switch between depends on the speech recognition model. With Deepgram Nova-3, a speaking language outside its switching set stays locked even with the setting on. With Fish Transcribe Stream 1 or 2, recognition follows whichever language the caller speaks, so the setting has no effect. To lock it, use strict language.
 
 ## Strict language
 
@@ -294,7 +295,7 @@ API (curl)
       }'
     
 
-With Fish Transcribe Stream 1, speech in another language reaches the agent as `[unintelligible speech]`. With Deepgram Nova-3, recognition runs a model for the speaking language only, so speech in another language is usually not transcribed at all and the agent keeps listening.
+With Fish Transcribe Stream 1 or 2, speech in another language reaches the agent as `[unintelligible speech]`. With Deepgram Nova-3, recognition runs a model for the speaking language only, so speech in another language is usually not transcribed at all and the agent keeps listening.
 
 Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced with `[unintelligible speech]` too. Only turn on strict language when you explicitly need to stop the agent from understanding other languages.
 

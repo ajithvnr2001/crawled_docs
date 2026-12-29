@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:43.532423+00:00
+fetched_at: 2026-12-29T15:54:24.815731+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -156,13 +156,13 @@ The tools the server exposes, with the exact tool names and what each one does.
 
 ## Credits
 
-Workspace checks and estimates are free. Ask your assistant to run `get_credit_balance` and get your approval before each paid step. Generation and **file transcription** use the selected team’s plan credits first. If you don’t have a Creative seat or the team doesn’t have enough plan credits, speech synthesis and file transcription can use [API credit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) for the entire request. Without a paid plan, `text_to_speech` with a custom `speed` or `volume` always uses API credit, even when you have plan credits. **[Live microphone transcription](https://docs.fish.audio/overview/mcp/tools#share-live-speech-with-your-assistant)** always uses the team’s API credit, even when you have plan credits. Opening the microphone link is free.
+Workspace checks and estimates are free. Ask your assistant to run `get_credit_balance` and get your approval before each paid step. Generation and **file transcription** use the selected team’s plan credits first. If you don’t have a Creative seat or the team doesn’t have enough plan credits, speech synthesis and file transcription can use [API credit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) for the entire request. Without a paid plan, `text_to_speech` with a custom `speed` or `volume` always uses API credit, even when you have plan credits. `text_to_speech` uses `s3-pro` by default. To continue using the previous model, set `model: s2.1-pro`. For a quote, set `dry_run: true` and use the returned model when you confirm. Flash saves Creative credits for [basic file transcription](https://docs.fish.audio/overview/mcp/tools#choose-a-file-transcription-model). When you pay from your API balance, Flash and Pro use the same [Transcribe 2 Pro rate](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models) for your team. **[Live microphone transcription](https://docs.fish.audio/overview/mcp/tools#share-live-speech-with-your-assistant)** always uses the team’s API credit, even when you have plan credits. Opening the microphone link is free.
 
 Tool or area| Cost  
 ---|---  
 Speech (`text_to_speech`)| 1 credit per UTF-8 byte of text, audio tags included  
 Audiobooks audio (`studio_generate`, `studio_export`)| 1 credit per UTF-8 byte of text; blocks with up-to-date audio are free  
-File transcription (`speech_to_text`)| By audio duration. `flash` costs less than `pro`.  
+File transcription (`speech_to_text`)| About 500 Creative credits/min for Flash or 3,000 for Pro  
 Live transcription (`realtime_transcription`)| API credit per second connected, including silence, up to 5 minutes  
 Images and video| The price in the estimate  
   

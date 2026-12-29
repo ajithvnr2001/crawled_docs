@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:55.931576+00:00
+fetched_at: 2026-12-29T15:54:25.051423+00:00
 ---
 
 # Text to Speech Guide - Fish Audio

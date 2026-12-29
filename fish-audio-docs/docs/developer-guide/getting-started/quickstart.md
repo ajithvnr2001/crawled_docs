@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:54.614172+00:00
+fetched_at: 2026-12-29T15:54:24.906333+00:00
 ---
 
 # Quick Start - Fish Audio

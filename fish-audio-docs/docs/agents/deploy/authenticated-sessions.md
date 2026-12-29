@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/authenticated-sessions/
 title: Authenticated Sessions for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T15:01:50.573702+00:00
+fetched_at: 2026-12-29T15:54:25.629180+00:00
 ---
 
 # Authenticated Sessions for Voice Agents - Fish Audio

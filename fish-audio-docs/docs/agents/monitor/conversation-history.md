@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:12.749545+00:00
+fetched_at: 2026-12-29T15:54:25.320079+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -25,6 +25,7 @@ Back to top
     * Message times
     * Turn latency
     * Session overrides
+    * Voice
     * LLM endpoint errors
     * LLM fallbacks
     * Transfer items
@@ -358,6 +359,34 @@ A session carries the [overrides](https://docs.fish.audio/agents/deploy/authenti
 `not_supported`| A section that a session cannot override  
 `conflict`| The same setting sent in two places  
 `too_large`| Over the size limit  
+  
+### Voice
+
+`voice` is the speech engine, text-to-speech model and voice the session started with. It is what was used, with any session overrides already in effect.
+    
+    
+    {
+      "voice": {
+        "engine": "fish_tts",
+        "tts_model": "drama-3",
+        "voice_id": "b347db033a6549378b48d00acb0d06cd"
+      },
+      "engine_fallbacks": []
+    }
+    
+
+  * `engine` is `fish_tts`, `live3` or `realtime`.
+  * `tts_model` is set when `engine` is `fish_tts`, and `null` otherwise.
+  * `voice_id` reads like `voice.voice_id` in the agent configuration. It is `null` when the engine spoke in its own default voice.
+  * `voice` is `null` when there is nothing to report: a text session, a session that never started, a session whose content was deleted, or a session from before this was recorded.
+
+`voice` does not change during the session. If the agent has [additional languages](https://docs.fish.audio/agents/build/multilingual) and the session switches to one, `voice` still shows the voice the session started with, and the switch is not in `engine_fallbacks`. Find it in `items`, as a `change_language` tool call with the new language. Read it together with `engine_fallbacks`, which lists each time the session did not speak with the engine or voice the agent is set up with:
+
+`engine_fallbacks`| What `voice` shows  
+---|---  
+Empty| What spoke the whole session, unless it switched language.  
+An entry from the start of the session| What spoke instead, the same as that entry’s `to`.  
+An entry from later in the session| What spoke until the entry’s `occurred_at`, unless the session switched language before it. After it, the entry’s `to` spoke.  
   
 ### LLM endpoint errors
 

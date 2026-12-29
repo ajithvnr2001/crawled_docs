@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/create-from-template/
 title: Create a Voice Agent from a Template - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:04.032060+00:00
+fetched_at: 2026-12-29T15:54:26.629029+00:00
 ---
 
 # Create a Voice Agent from a Template - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/background-sound-voice-effect/
 title: Agent Background Sound & Voice Effect - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:37:05.740447+00:00
+fetched_at: 2026-12-29T15:54:26.783560+00:00
 ---
 
 # Agent Background Sound & Voice Effect - Fish Audio
@@ -261,4 +261,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/background-sound-voice-effect.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/background-sound-voice-effect)
 
-[Voice & Language](https://docs.fish.audio/agents/build/voice-language)[Realtime Mode](https://docs.fish.audio/agents/build/realtime-mode)
+[Multilingual](https://docs.fish.audio/agents/build/multilingual)[Realtime Mode](https://docs.fish.audio/agents/build/realtime-mode)

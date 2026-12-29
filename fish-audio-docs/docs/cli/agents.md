@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:52.470996+00:00
+fetched_at: 2026-12-29T15:54:25.188919+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * Select an agent
   * Compare draft and live settings
+  * Configure language voices and warm transfers
   * Copy an agent to another team
     * 1\. Export from the source team
     * 2\. Check the destination
@@ -73,6 +74,10 @@ For [realtime calls](https://docs.fish.audio/agents/build/realtime-mode), use `{
     
 
 The live command reads the version used for new sessions, even after a rollback. For metadata too, run `fa agent get-agent-version "$agent_id" live --json`. Both live lookups fail with `agent_not_published` when there is no published version. If you get `live_version_changed`, repeat the read. These responses include read-only fields. Use `pull` and `push` to edit the same agent. They do not transfer resources between teams.
+
+## Configure language voices and warm transfers
+
+With `fa agent update-draft-config`, set `voice.additional_voices` to one `language` and `voice_id` pair per additional language. The list replaces the previous one. Omit it to keep it or send `[]` to clear it. The first entry for each language wins. Changing `voice.speaking_language` removes the new primary language from the list. If publishing returns `incompatible_languages`, check that the speech and recognition models support every language. Built-in Live 3 voices speak English only. Review the draft before publishing again. For a warm transfer with `warm_connect` set to `confirm`, set `warm_accept_key` on the destination to one digit, `*` or `#`. The recipient can speak or press the key to accept. Set the key to `null` to disable it. Include the key in a fixed briefing yourself. Send the complete `conversation.transfer_destinations` list so that other destinations stay in place.
 
 ## Copy an agent to another team
 

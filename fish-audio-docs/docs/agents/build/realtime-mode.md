@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/realtime-mode/
 title: Realtime Mode for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T17:00:58.650969+00:00
+fetched_at: 2026-12-29T15:54:25.978493+00:00
 ---
 
 # Realtime Mode for Voice Agents - Fish Audio
