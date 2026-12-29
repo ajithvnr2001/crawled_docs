@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/
 title: Cloudflare 5xx errors \u00b7 Cloudflare Support docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:33.007608+00:00
+fetched_at: 2026-12-29T09:16:20.216708+00:00
 ---
 
 # Cloudflare 5xx errors · Cloudflare Support docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:38:33.007608+00:00
 
 # Cloudflare 5xx errors
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Required error details for hosting provider Error analytics Observability LogsError 500: internal server errorError 501: not implementedError 502 bad gateway or error 504 gateway timeoutError 503: service temporarily unavailableError 520: web server returns an unknown errorError 521: web server is downError 522: connection timed outError 523: origin is unreachableError 524: a timeout occurredError 525: SSL handshake failedError 526: invalid SSL certificateError 530
 
@@ -57,10 +57,10 @@ Error analytics per domain are available within [Zone Analytics](https://develop
 
 To view Error Analytics:
 
-  1. In the Cloudflare dashboard, go to the **HTTP Traffic** page.
+  1. In the Cloudflare dashboard, select your domain and go to **Analytics** > **Requests**.
 
-[ Go to **HTTP Traffic** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/analytics/traffic)
-  2. Select **Add filter** , select **Edge status code** or **Origin status code** and choose any `5xx` error code that you want to diagnose.
+[ Go to **Requests** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/analytics/requests)
+  2. Select **Add filter** , select **Status code** or **Origin status code** and choose any `5xx` error code that you want to diagnose.
 
 
 

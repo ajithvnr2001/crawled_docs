@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/
 title: Error 522 \u00b7 Cloudflare Support docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T09:12:12.783549+00:00
+fetched_at: 2026-12-29T09:16:20.159627+00:00
 ---
 
 # Error 522 · Cloudflare Support docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-16T09:12:12.783549+00:00
 
 # Error 522
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewError 522: connection timed out Common causes Resolution Diagnose with Origin Analytics
 
@@ -45,7 +45,7 @@ Two different timeouts cause HTTP error `522` depending on when they occur betwe
 
     * [Cloudflare IP addresses ↗︎](https://www.cloudflare.com/ips/) are rate limited or blocked in .htaccess, iptables, or firewalls. Confirm your hosting provider allows **all Cloudflare IP ranges** (most common cause). You can use a [Cloudflare WAF Custom Rule](https://developers.cloudflare.com/waf/custom-rules/use-cases/block-by-geographical-location/) if you need to restrict traffic from geographical locations.
     * An overloaded or offline origin web server drops incoming requests.
-    * [Keepalives ↗︎](http://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html) are disabled at the origin web server.
+    * [Keepalives ↗︎](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html) are disabled at the origin web server.
     * The origin IP address in your Cloudflare **DNS** app does not match the IP address currently provisioned to your origin web server by your hosting provider.
     * Packets were dropped at your origin web server.
   * If you are using [Cloudflare Pages](https://developers.cloudflare.com/pages/), verify that you have a custom domain set up and that your CNAME record is pointed to your [custom Pages domain](https://developers.cloudflare.com/pages/configuration/custom-domains/#add-a-custom-domain).
@@ -56,7 +56,7 @@ Two different timeouts cause HTTP error `522` depending on when they occur betwe
 
   * If none of the above leads to a resolution, request the following information from your hosting provider or site administrator before [contacting Cloudflare support](https://developers.cloudflare.com/support/contacting-cloudflare-support/):
 
-    * An [MTR or traceroute](https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/#perform-a-traceroute) from your origin web server to a [Cloudflare IP address ↗︎](http://www.cloudflare.com/ips) that most commonly connected to your origin web server before the issue occurred. Identify a connecting Cloudflare IP recorded in the origin web server logs.
+    * An [MTR or traceroute](https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/#perform-a-traceroute) from your origin web server to a [Cloudflare IP address ↗︎](https://www.cloudflare.com/ips/) that most commonly connected to your origin web server before the issue occurred. Identify a connecting Cloudflare IP recorded in the origin web server logs.
     * Details from the hosting provider's investigation, such as pertinent logs or conversations with the hosting provider.
 
 

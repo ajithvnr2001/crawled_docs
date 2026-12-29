@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/types-of-analytics/
 title: Types of analytics \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:16.986417+00:00
+fetched_at: 2026-12-29T09:16:20.545711+00:00
 ---
 
 # Types of analytics · Cloudflare Analytics docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:05:16.986417+00:00
 
 # Types of analytics
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/types-of-analytics/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccount-level analytics Account Analytics (beta) Network Analytics Web Analytics Carbon Impact ReportAnalytics related to specific propertiesProduct analyticsGraphQL APIs
 
@@ -51,7 +51,8 @@ Access aggregated traffic, security, and performance metrics for each domain pro
 
 Data available under **Analytics** includes:
 
-  * **HTTP Traffic** \- Requests, Data transfer, Page views, Visits, and API requests.
+  * **Requests** \- Requests, Data transfer, and Visits.
+  * **Visitors** \- Page views and Visits.
   * **Security** \- Total Threats, Top Crawlers/Bots, Rate Limiting, Total Threats Stopped.
   * **Performance** \- Origin Performance, Bandwidth Saved.
   * **Edge Reachability** \- [Last mile insights](https://developers.cloudflare.com/network-error-logging/) for Enterprise customers.

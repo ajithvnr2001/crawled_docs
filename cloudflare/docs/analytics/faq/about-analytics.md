@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/faq/about-analytics/
 title: A quick overview of Cloudflare Analytics \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:11.759734+00:00
+fetched_at: 2026-12-29T09:16:20.350569+00:00
 ---
 
 # A quick overview of Cloudflare Analytics · Cloudflare Analytics docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:11.759734+00:00
 
 # About Cloudflare Analytics
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/faq/about-analytics/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow Cloudflare captures and processes analytics dataApparent data discrepanciesAbout missing metricsWhy does the analytics data on the Overview page not match what I have under View More Analytics?
 
@@ -66,9 +66,9 @@ Activations through a hosting partner works via a [CNAME setup](https://develope
 
 ## Why does the analytics data on the **Overview** page not match what I have under **View More Analytics**?
 
-The Overview page shows analytics based on all traffic, including subrequests. However, when you go to **Analytics** > **Traffic** , the metrics (for example, `Requests`, `Data`, `Visits`) are filtered to show only end user traffic (that is, `requestSource = eyeball`).
+The Overview page shows analytics based on all traffic, including subrequests. However, when you go to **Analytics** > **Requests** , the metrics (for example, `Requests`, `Data`, `Visits`) are filtered to show only end user traffic (that is, `requestSource = eyeball`).
 
-As a result, subrequests are excluded from the **Traffic** view, which can lead to discrepancies between the numbers shown in **Overview** and those displayed in other analytics sections of the dashboard.
+As a result, subrequests are excluded from the **Requests** view, which can lead to discrepancies between the numbers shown in **Overview** and those displayed in other analytics sections of the dashboard.
 
 [PreviousTroubleshooting](https://developers.cloudflare.com/analytics/analytics-integrations/sentinel/troubleshooting/)[NextGraphQL API inconsistent results](https://developers.cloudflare.com/analytics/faq/graphql-api-inconsistent-results/)
 

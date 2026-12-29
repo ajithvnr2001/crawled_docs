@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/
 title: Zone Analytics \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:09.242665+00:00
+fetched_at: 2026-12-29T09:16:20.393683+00:00
 ---
 
 # Zone Analytics · Cloudflare Analytics docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:05:09.242665+00:00
 
 # Zone Analytics
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewView your website analyticsReview your website metrics HTTP Traffic Security Performance Workers Logs
+OverviewView your website analyticsReview your website metrics Requests Security Performance Workers Logs
 
 The Cloudflare zone analytics is a major component of the overall Cloudflare Analytics product line. Specifically, this app gives you access to a wide range of metrics, collected at the website or domain level.
 
@@ -34,9 +34,9 @@ Read [Cloudflare Analytics](https://developers.cloudflare.com/analytics/faq/abou
 
 To view metrics for your website, in the Cloudflare dashboard, select your domain and go to **Analytics**.
 
-[ Go to **HTTP Traffic** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/analytics/traffic)
+[ Go to **Requests** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/analytics/requests)
 
-The Analytics page has tabs for **Traffic** , **Performance** , **Security** , **Cache** , **Origin** , **DNS** , and **Visitors** , with one time range and one set of filters shared across all tabs. The detailed HTTP Traffic, Security, Performance, and Workers views described in this page remain available from those tabs. To understand the various metrics available, refer to Review your website metrics.
+The Analytics page has tabs for **Requests** , **Visitors** , **Performance** , **Security** , **Cache** , **Origin** , **DNS** , and **Rules** , with one time range and one set of filters shared across all tabs. The detailed Requests, Security, Performance, and Workers views described in this page remain available from those tabs. To understand the various metrics available, refer to Review your website metrics.
 
 * * *
 
@@ -55,30 +55,25 @@ Cloudflare analytics are case sensitive for paths and URIs. Make sure that filte
 
 Below is a summary of each Analytics app tab.
 
-### HTTP Traffic
+### Requests
 
 #### Free plan
 
-These metrics include legitimate user requests as well as crawlers and threats. The HTTP Traffic tab features the following panels: 
+These metrics include legitimate user requests as well as crawlers and threats. The Requests tab features the following panels:
 
-  * **Web Traffic** \- Displays metrics for _Requests_ , _Bandwidth_ , and _Unique Visitors_. If you are using Cloudflare Workers, subrequests data will not be visible in zone Traffic Analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
-  * **Web Traffic Requests by Country** \- Is an interactive map that breaks down the number of requests by country. This panel also includes a data table for **Top Traffic Countries / Regions** that display the countries with the most number of requests (up to five, if the data exists).
+  * **Total requests** , **Total data transfer** , and **Total visits** \- Display totals for the selected time period. If you are using Cloudflare Workers, subrequests data will not be visible in zone analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
+  * **Top countries** \- Lists the countries with the most requests. For a map of page views by country, go to the **Visitors** tab.
 
 
 
 #### Pro, Business, or Enterprise plan
 
-Note
+Analytics are based on Cloudflare's edge logs, with no need for third party scripts or trackers. The Requests tab features the following metrics:
 
-Privacy-first HTTP Traffic Analytics are available on the Pro, Business, and Enterprise plans.
-
-Analytics are based on Cloudflare's edge logs, with no need for third party scripts or trackers. The HTTP Traffic tab features the following metrics:
-
-  * **Requests** \- An HTTP request. A typical page view requires many requests. If you are using Cloudflare Workers, subrequests data will not be visible in zone HTTP Traffic Analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
+  * **Requests** \- An HTTP request. A typical page view requires many requests. If you are using Cloudflare Workers, subrequests data will not be visible in zone analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
   * **Data Transfer** \- Total HTTP data transferred in responses.
-  * **Page views** \- A page view is defined as a successful HTTP response with a content-type of HTML.
+  * **Page views** \- A page view is defined as a successful HTTP response with a content-type of HTML. Page views are available on the **Visitors** tab.
   * **Visits** \- A visit is defined as a page view that originated from a different website, or direct link. Cloudflare checks where the HTTP referer does not match the hostname. One visit can consist of multiple page views.
-  * **API Requests** \- An HTTP request for API data.
 
 
 

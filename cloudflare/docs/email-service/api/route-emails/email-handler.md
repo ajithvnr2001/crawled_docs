@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/route-emails/email-handler/
 title: Workers API \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:27.107729+00:00
+fetched_at: 2026-12-29T09:16:21.283457+00:00
 ---
 
 # Workers API · Cloudflare Email Service docs
@@ -24,11 +24,13 @@ API
 
 Process incoming emails with the email() handler in Cloudflare Workers. Forward, reply, reject, or process emails programmatically.
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEmail handler syntax ParametersForwardableEmailMessage interface PropertiesAuthentication results Verify Authentication-Results headersEmail actions Forward emails Forward with custom headers Reply to emails Reject emailsError handling SMTP replies and retries Handle redeliveryNext steps
 
 Process incoming emails using the `email()` handler in your Cloudflare Workers. This allows you to programmatically handle email routing with custom logic.
+
+To send email to your Worker, create a [routing rule](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/) on your domain, or turn on the [`workers.dev` email address](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#workersdev-email-address) of the Worker.
 
 ## Email handler syntax
 

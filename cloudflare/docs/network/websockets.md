@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/network/websockets/
 title: WebSockets \u00b7 Cloudflare Network settings docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:25.156112+00:00
+fetched_at: 2026-12-29T09:16:20.315639+00:00
 ---
 
 # WebSockets · Cloudflare Network settings docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:12:25.156112+00:00
 
 # WebSockets
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/network/websockets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundEnable WebSocketsCompatibility notesAvailabilityRequests and Bandwidth measurementTechnical note Best practices TroubleshootingConnection limits Idle timeout Session affinity for load-balanced WebSocket origins
 
@@ -71,7 +71,7 @@ Cloudflare measures a single WebSocket connection in the following way:
 
 
 
-Once a WebSocket connection is closed, you can view your aggregated WebSocket usage through [Traffic Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/#traffic), the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/), and [HTTP requests logs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/).
+Once a WebSocket connection is closed, you can view your aggregated WebSocket usage through [Zone Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/#requests), the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/), and [HTTP requests logs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/).
 
 ## Technical note
 

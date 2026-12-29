@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/get-started/send-emails/
 title: Send emails \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:51.969645+00:00
+fetched_at: 2026-12-29T09:16:21.128655+00:00
 ---
 
 # Send emails · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-01T18:53:51.969645+00:00
 
 Send your first email using the Workers binding, the REST API, or SMTP.
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up your domainSend your first emailNext steps
 
@@ -28,7 +28,7 @@ Send emails from your applications using Cloudflare Email Service. You can use t
 
 Note
 
-You must be using Cloudflare DNS to use Email Service.
+You must be using Cloudflare DNS to use Email Service with your domain. To send email from a Worker without a domain, use an address at `<YOUR_SUBDOMAIN>.workers.dev`. You can only send to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/).
 
 ## Set up your domain
 
@@ -39,12 +39,12 @@ Before using Email Sending, configure your domain.
 [ Go to **Email Sending** ↗ ](https://dash.cloudflare.com/?to=/:account/email-service/sending)
   2. Select **Onboard Domain**.
 
-  3. Choose a domain from your Cloudflare account. Optionally review the DNS records that Cloudflare will add to the `cf-bounce` subdomain of your domain:
+  3. Choose a domain from your Cloudflare account. Optionally review the DNS records that Cloudflare adds for your sending domain (`<DOMAIN>`):
 
-     * MX records to route bounce emails to Cloudflare.
-     * TXT record for SPF to authorize sending emails.
-     * TXT record for DKIM to provide authentication for emails sent from your domain.
-     * TXT record for DMARC on `_dmarc.yourdomain.com`.
+     * `MX` records on `cf-bounce.<DOMAIN>` to route bounce emails to Cloudflare.
+     * `TXT` record for SPF on `cf-bounce.<DOMAIN>` to authorize sending emails.
+     * `TXT` record for DKIM on `cf-bounce._domainkey.<DOMAIN>` to authenticate emails sent from your domain.
+     * `TXT` record for DMARC on `_dmarc.<DOMAIN>` (`v=DMARC1; p=reject;`). Cloudflare adds this record only if no DMARC record already exists, and leaves existing DMARC records unchanged.
   4. Select **Done**.
 
 
@@ -178,7 +178,7 @@ A successful response returns the message ID and recipient outcome lists for del
 
 For more details, refer to the [REST API reference](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/).
 
-Send an email with a single `curl` command. Replace `<API_TOKEN>` with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Email Sending: Edit** permission, and replace the `--mail-from` and `--mail-rcpt` addresses with your own.
+Send an email with a single `curl` command. Replace `<API_TOKEN>` with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Email Sending: Edit** [permission](https://developers.cloudflare.com/fundamentals/api/reference/permissions/#account-permissions), and replace the `--mail-from` and `--mail-rcpt` addresses with your own.
     
     
     cat > mail.txt <<EOF

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/reference/automatic-request-headers/
 title: Automatic request headers \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:55.161193+00:00
+fetched_at: 2026-12-29T09:16:20.252577+00:00
 ---
 
 # Automatic request headers · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-19T07:36:55.161193+00:00
 
 # Automatic request headers
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUser-AgentNon-configurable headers About Web Bot Auth Bot detection
 
@@ -51,7 +51,7 @@ Header | Description
 `cf-brapi-request-id` | A unique identifier for the Browser Run request when using [Quick Actions](https://developers.cloudflare.com/browser-run/quick-actions/)  
 `cf-brapi-devtools` | A unique identifier for the Browser Run request when using [Puppeteer](https://developers.cloudflare.com/browser-run/puppeteer/), [Playwright](https://developers.cloudflare.com/browser-run/playwright/), or [CDP](https://developers.cloudflare.com/browser-run/cdp/)  
 `cf-biso-devtools` | A flag indicating the request originated from Cloudflare's rendering infrastructure  
-`Signature-agent` | [The location of the bot public keys ↗︎](https://web-bot-auth.cloudflare-browser-rendering-085.workers.dev), used to sign the request and verify it came from Cloudflare  
+`Signature-agent` | [The location of the bot public keys ↗︎](https://web-bot-auth.cloudflare-browser-rendering-085.workers.dev/.well-known/http-message-signatures-directory), used to sign the request and verify it came from Cloudflare  
 `Signature` and `Signature-input` | A digital signature, used to validate requests, as shown in [this architecture document ↗︎](https://datatracker.ietf.org/doc/html/draft-meunier-web-bot-auth-architecture)  
   
 ### About Web Bot Auth

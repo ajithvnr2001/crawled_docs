@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/platform/limits/
 title: Limits \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T13:18:20.167348+00:00
+fetched_at: 2026-12-29T09:16:21.076909+00:00
 ---
 
 # Limits · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-16T13:18:20.167348+00:00
 
 Email sending quotas, rate limits, and how to request higher limits for production use
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDaily sending limitsVerified destination addressesEmail content limitsSuppression list limitsZone limitsEmail Routing limits Routing to Workers on the Workers Free plan Emails sent from WorkersCompliance
 
@@ -48,6 +48,7 @@ The recipients you can send to depend on your plan and on whether you have onboa
 
   * **Workers Paid plan, with a sending domain** : Any recipient.
   * **Workers Free plan, with a sending domain** : Only [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) in your account.
+  * **Any plan, from your`workers.dev` subdomain**: Only verified destination addresses in your account.
 
 
 

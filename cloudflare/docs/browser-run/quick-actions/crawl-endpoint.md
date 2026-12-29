@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/
 title: /crawl - Crawl web content \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:55.501888+00:00
+fetched_at: 2026-12-29T09:16:20.505817+00:00
 ---
 
 # /crawl - Crawl web content · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-19T07:36:55.501888+00:00
 
 # /crawl - Crawl web content
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesHow it worksInitiate the crawl jobRequest results of the crawl job Subscribe to lifecycle events Polling for completion URL outcomes robots.txt diagnostics Errored and blocked pagesCancel a crawl jobOptional parameters Pattern behavior Viewing skipped URLs render parameter Example with all optional parametersAdvanced usage Documentation site crawl Product catalog extraction with AI Fast static content fetch Crawl with authentication Wait for dynamic content Block unnecessary resourcesCrawler behavior How the crawler discovers URLs robots.txt and bot protection User-Agent Crawl your own site faster Content SignalsTroubleshooting Crawl job returns no results or all URLs are skipped Crawl rejected by Content Signals Crawl job takes too long Crawl job cancelled due to limits JSON extraction errorsTroubleshooting
 
@@ -250,7 +250,7 @@ To view only errored records, filter by `status=errored`:
     curl -X GET 'https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/crawl/{job_id}?status=errored' \
       -H 'Authorization: Bearer YOUR_API_TOKEN'
 
-The record's `status` field contains the HTTP status code returned by the origin server, and `html` contains the response body. This is useful for understanding site owners' intent when they block crawlers — for example, sites using [AI Crawl Control ↗︎](https://blog.cloudflare.com/ai-crawl-control) may return a custom status code and message.
+The record's `status` field contains the HTTP status code returned by the origin server, and `html` contains the response body. This is useful for understanding site owners' intent when they block crawlers — for example, sites using [AI Crawl Control](https://developers.cloudflare.com/ai-crawl-control/) may return a custom status code and message.
 
 ## Cancel a crawl job
 
