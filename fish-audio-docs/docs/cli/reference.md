@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/reference/
 title: CLI command reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:52.096972+00:00
+fetched_at: 2026-12-30T15:22:53.313175+00:00
 ---
 
 # CLI command reference - Fish Audio
@@ -370,7 +370,7 @@ fa update
 fa voice
 
   * `fa voice [OPTIONS] <COMMAND>` — `--json`
-  * `fa voice list [OPTIONS]` — `--json` `--mine` `--workspace` `--use-api-key` `--query` `--author-id` `--language` `--source` `--tag` `--sort-by` `--title-language` `--page` `--page-size`
+  * `fa voice list [OPTIONS]` — `--json` `--mine` `--workspace` `--use-api-key` `--query` `--author-id` `--language` `--source` `--tag` `--sort-by` `--title-language` `--licensed` `--visibility` `--page` `--page-size`
   * `fa voice get [OPTIONS] <ID>` — `--json` `--mine` `--workspace` `--use-api-key`
   * `fa voice create [OPTIONS] --title <TITLE>` — `--json` `--audio` `--from-design` `--candidate` `--text` `--signature` `--description` `--cover` `--tag` `--visibility` `--wait` `--timeout` `--no-sample` `--workspace` `--use-api-key`
   * `fa voice wait [OPTIONS] <ID>` — `--json` `--timeout` `--workspace` `--use-api-key`

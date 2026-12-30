@@ -348,3 +348,9 @@
 {"url": "https://docs.fish.audio/overview/ai-agents/claude/", "file": "overview/ai-agents/claude.md", "title": "Claude - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/overview/ai-agents/antigravity-cli/", "file": "overview/ai-agents/antigravity-cli.md", "title": "Antigravity CLI - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/developer-guide/sdk-guide/cookbook/long-text-one-voice/", "file": "developer-guide/sdk-guide/cookbook/long-text-one-voice.md", "title": "Consistent voice across long text - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/build/integrations/freshdesk/", "file": "agents/build/integrations/freshdesk.md", "title": "Freshdesk Integration for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/build/integrations/grok-build/", "file": "agents/build/integrations/grok-build.md", "title": "Grok Build Integration for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/build/integrations/salesforce/", "file": "agents/build/integrations/salesforce.md", "title": "Salesforce Integration for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/build/integrations/", "file": "agents/build/integrations.md", "title": "Integrations for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/build/integrations/servicenow/", "file": "agents/build/integrations/servicenow.md", "title": "ServiceNow Integration for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/build/integrations/twilio-sms/", "file": "agents/build/integrations/twilio-sms.md", "title": "Twilio SMS Integration for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}

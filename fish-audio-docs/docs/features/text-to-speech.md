@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:54:25.051423+00:00
+fetched_at: 2026-12-30T15:22:52.598091+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -18,6 +18,7 @@ Back to top
   * Use a specific voice
   * Implementation details
     * Models
+    * Text length
     * Output formats
     * Speed & prosody
     * Generation methods (Python)
@@ -212,6 +213,26 @@ API (curl)
   * **`s1`** : previous generation, `(parenthesis)` emotion tags. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
 In the API, select with the `model` request header; requests without it use `s3-pro`. The current Python SDK client (`fishaudio`), JavaScript SDK and Go SDK default to `s3-pro`; the legacy Python `fish_audio_sdk.Session` sends `speech-1.5`, and earlier SDK versions default to other models, see [Default model by SDK version](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1#default-model-by-sdk-version). See [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview). An unknown model name, such as a typo (`s3-pro-fre`), is not an error: the request is served and billed as `s3-pro`. Check the spelling, above all for `s3-pro-free`.
+
+### Text length
+
+The maximum size of `text` in one `POST /v1/tts` request depends on the model. It is counted in UTF-8 bytes, [as in pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#how-text-is-counted).
+
+Model| Maximum per request| About  
+---|---|---  
+`s3-pro`, `s2.1-pro`, `drama-3`, `s2-pro`| 262,144 bytes (256 KiB)| 47,000 English words or 87,000 Chinese characters  
+`s3-pro-free`, `s2.1-pro-free`| 65,536 bytes (64 KiB)| 11,800 English words or 21,800 Chinese characters  
+  
+A longer `text` returns a `400` with both sizes:
+    
+    
+    {
+      "message": "text length (262145 bytes) exceeds maximum allowed (262144 bytes)",
+      "status": 400
+    }
+    
+
+To generate more, split the text at paragraph breaks, or between sentences when a single paragraph is over the maximum, and send each part with the same `reference_id`. [Consistent voice across long text](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/long-text-one-voice) has the code for paragraphs.
 
 ### Output formats
 

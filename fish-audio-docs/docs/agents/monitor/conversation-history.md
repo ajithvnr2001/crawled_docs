@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:54:25.320079+00:00
+fetched_at: 2026-12-30T15:22:53.676838+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -705,7 +705,7 @@ Go
     
 
   * **Not versioned.** A change applies to new sessions at once. Publishing or rolling back the agent doesn’t change it.
-  * **Who can change it.** Reading needs a key with the `agents:read` scope or a classic key. Updating needs a key with `agents:write` or a classic key, and the key’s creator must currently be an active owner or admin of the team: otherwise the call returns `403`. A missing or invalid key returns `401`.
+  * **Who can change it.** Reading needs a key with the `agents:read` or `agents.config:read` scope or a classic key. Updating needs a key with `agents:write` or `agents.config:write` or a classic key, and the key’s creator must currently be an active owner or admin of the team: otherwise the call returns `403`. A missing or invalid key returns `401`.
 
 
 

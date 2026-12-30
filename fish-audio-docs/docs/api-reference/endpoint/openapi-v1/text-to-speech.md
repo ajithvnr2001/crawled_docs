@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech/
 title: Text to Speech API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:08.294604+00:00
+fetched_at: 2026-12-30T15:22:53.438911+00:00
 ---
 
 # Text to Speech API - Fish Audio
@@ -289,7 +289,7 @@ Go
     }
     
 
-This endpoint accepts `application/json` and `application/msgpack`.An unknown model name in the `model` header, such as a typo (`s3-pro-fre`), is not an error: the request is served and billed as `s3-pro`. Check the spelling, above all for `s3-pro-free`.For best results, upload reference audio using the [create model](https://docs.fish.audio/api-reference/endpoint/model/create-model) before using this one. This improves speech quality and reduces latency.To upload audio clips directly, without pre-uploading, serialize the request body with MessagePack as per the [instructions](https://docs.fish.audio/features/text-to-speech#direct-api-messagepack).
+This endpoint accepts `application/json` and `application/msgpack`.An unknown model name in the `model` header, such as a typo (`s3-pro-fre`), is not an error: the request is served and billed as `s3-pro`. Check the spelling, above all for `s3-pro-free`.The maximum size of `text` in one request depends on the model: see [Text length](https://docs.fish.audio/features/text-to-speech#text-length).For best results, upload reference audio using the [create model](https://docs.fish.audio/api-reference/endpoint/model/create-model) before using this one. This improves speech quality and reduces latency.To upload audio clips directly, without pre-uploading, serialize the request body with MessagePack as per the [instructions](https://docs.fish.audio/features/text-to-speech#direct-api-messagepack).
 
 Audio formats supported:
 

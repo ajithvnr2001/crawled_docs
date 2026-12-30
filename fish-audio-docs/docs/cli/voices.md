@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/voices/
 title: Find, design, and clone voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.915249+00:00
+fetched_at: 2026-12-30T15:22:53.195301+00:00
 ---
 
 # Find, design, and clone voices - Fish Audio
@@ -14,6 +14,7 @@ fetched_at: 2026-12-27T14:43:49.915249+00:00
 Back to top
 
   * Find a public voice
+  * Find a workspace voice
   * Design a private voice
   * Clone from a recording
   * Update a voice
@@ -46,7 +47,21 @@ Repeat `--source` to match any selected source. Choose `pvc` (professional clone
     fa voice list --source pvc --source licensed --sort-by created_at --page-size 5 --json
     
 
-To narrow public results to one creator, add `--author-id AUTHOR_ID`. You can combine it with `--query`, `--source` and pagination. Use `items[].author.id` from the list response when available. For your team’s voices, [sign in](https://docs.fish.audio/cli/authentication) and run `fa voice list --mine --json`. Workspace searches support `--query`, `--language` and pagination. To inspect a private voice, run `fa voice get VOICE_ID --mine`. If you select a workspace with `--workspace ID`, pass the same ID to each workspace command.
+To narrow public results to one creator, add `--author-id AUTHOR_ID`. You can combine it with `--query`, `--source` and pagination. Use `items[].author.id` from the list response when available. Use `--tag` once per tag. Use `--title-language` for the language of the title and `--language` for the spoken language. These filters work on public and workspace voices and apply before pagination. Use `--licensed` to find public voices for which Fish Audio has secured licensing rights. The separate `--source licensed` filter selects a voice’s origin.
+    
+    
+    fa voice list --licensed --tag narration --title-language en --json
+    
+
+## Find a workspace voice
+
+[Sign in](https://docs.fish.audio/cli/authentication) and use `--mine` for your team’s voices. Set `--visibility` to `public`, `unlist` or `private` to narrow the results. Keep private voice details out of shared logs.
+    
+    
+    fa voice list --mine --visibility private --tag calm --language en --json
+    
+
+To inspect a private voice, run `fa voice get VOICE_ID --mine`. If you select a workspace with `--workspace ID`, pass the same ID to each workspace command.
 
 ## Design a private voice
 

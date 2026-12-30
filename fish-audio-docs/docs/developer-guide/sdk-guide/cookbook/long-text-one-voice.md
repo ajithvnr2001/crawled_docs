@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/long-text-one-voice/
 title: Consistent voice across long text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:52.305200+00:00
+fetched_at: 2026-12-30T15:22:52.926105+00:00
 ---
 
 # Consistent voice across long text - Fish Audio
@@ -34,7 +34,7 @@ Copy pageCopy page
 
 Your text| Requests| What to do  
 ---|---|---  
-A page or a chapter| One| Send the whole text. The API splits it and returns one continuous recording.  
+A page or a chapter| One| Send the whole text, up to the [maximum per request](https://docs.fish.audio/features/text-to-speech#text-length). The API splits it and returns one continuous recording.  
 A book, or parts you want to redo on their own| One per chunk| Split at paragraph breaks and join the audio, as in the recipe below.  
   
 ## Prerequisites

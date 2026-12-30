@@ -1,0 +1,140 @@
+---
+url: https://docs.fish.audio/agents/build/integrations/servicenow/
+title: ServiceNow Integration for Voice Agents - Fish Audio
+method: scrapling+scrapegraph
+fetched_at: 2026-12-30T15:22:52.661174+00:00
+---
+
+# ServiceNow Integration for Voice Agents - Fish Audio
+
+> Source: https://docs.fish.audio/agents/build/integrations/servicenow/
+
+## On this page
+
+Back to top
+
+  * What the agent can do
+  * Before you connect
+  * Connect
+  * If connecting fails
+  * Good to know
+
+
+
+Integrations
+
+# ServiceNow Integration for Voice Agents
+
+Copy pageCopy page
+
+Let an agent find users, search knowledge articles, and work with incidents, cases, and tasks on your ServiceNow instance
+
+Copy pageCopy page
+
+Connect your ServiceNow instance and an agent can answer from your knowledge base, tell callers where their incidents stand, and open or update one during the call.
+
+## What the agent can do
+
+Tool| What it does| Access, default  
+---|---|---  
+**Find user**  
+`find_user`| Finds an active user by email address.| Reads, on  
+**Search knowledge**  
+`search_knowledge`| Finds published articles by a keyword in the title. Returns up to 10, with the first 1,000 characters of each.| Reads, on  
+**List incidents**  
+`list_incidents`| Lists a user’s 10 most recently updated incidents: number, short description, state, and priority.| Reads, on  
+**Create incident**  
+`create_incident`| Opens an incident with the caller’s user record as the caller.| Writes, on  
+**Update incident**  
+`update_incident`| Adds internal work notes. Can also set the state to New, In Progress, or On Hold.| Writes, on  
+**Create case**  
+`create_case`| Opens a Customer Service Management case for a contact.| Writes, off  
+**Create task**  
+`create_task`| Creates a follow-up task under another record.| Writes, off  
+  
+Tools that write wait for the caller’s yes by default. See [Choose what the agent may do](https://docs.fish.audio/agents/build/integrations#choose-what-the-agent-may-do).
+
+## Before you connect
+
+Choose the ServiceNow user the integration acts as. It needs access through the Table API to the tables behind the tools you use:
+
+  * `incident`: the three incident tools. The connection is refused if the user cannot read it.
+  * `sys_user`: Find user.
+  * `kb_knowledge`: Search knowledge.
+  * `sn_customerservice_case`: Create case.
+  * `task`: Create task.
+
+Then prepare one of two ways to sign in:
+
+  * OAuth (recommended)
+
+  * Basic Auth
+
+
+
+
+You need the `oauth_admin` role to create the OAuth client, and `admin` for the newer Machine Identity Console.
+
+1
+
+Allow the client credentials grant
+
+Enter `sys_properties.list` in the navigation filter and look for `glide.oauth.inbound.client.credential.grant_type.enabled`. If it is missing, select **New** and create it with the type **true | false**. Set its value to `true`. See [Create the Client Credentials system property](https://www.servicenow.com/docs/r/platform-security/authentication/create-cc-sys-prop.html).
+
+2
+
+Create an OAuth client
+
+Go to **All** → **System OAuth** → **Application Registry** , click **New** , and choose **Create an OAuth API endpoint for external clients**. Leave **Client Secret** blank to have one generated. See [Create an endpoint for clients](https://www.servicenow.com/docs/r/platform-security/authentication/t_CreateEndpointforExternalClients.html).On releases with the Machine Identity Console, you can use **Inbound integrations** → **New integration** → **OAuth - Client credential grant** instead. See [Configure an OAuth client credential grant](https://www.servicenow.com/docs/r/zurich/platform-security/authentication/configure-an-oauth-client-credential-grant.html).
+
+3
+
+Set the user it acts as
+
+Open the OAuth client’s record. If the form has no **OAuth Application User** field, add it under **Configure** → **Form Design**. Select the integration’s user and save. See [Add the OAuth Application User](https://www.servicenow.com/docs/r/platform-security/authentication/add-oauth-application-user.html).
+
+4
+
+Copy the credentials
+
+Copy the client ID and client secret from the record. If you limit the client with an auth scope, include the Table API: the integration uses no other.
+
+Use this only if your instance allows Basic Auth for its APIs. Create a separate user for the integration and select [**Web Service Access Only**](https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0792532) on its record, so that nobody can sign in to the instance with it.
+
+## Connect
+
+In the console, open [**Integrations**](https://fish.ai/app/integrations) and click **Connect** on **ServiceNow**. Choose **OAuth Client Credentials** or **Basic Auth** at the top of the form, then fill in:
+
+Field| What to enter  
+---|---  
+**ServiceNow instance**|  Your instance’s address ending in `.service-now.com`, such as `yourcompany.service-now.com`. An address on your own domain is not accepted.  
+**Client ID** and **Client secret**|  With OAuth: the values from the OAuth client.  
+**Username** and **Password**|  With Basic Auth: the integration user’s. The username cannot contain a colon.  
+**Connection name**|  Optional. Defaults to the instance’s address.  
+  
+A connection keeps the way it signs in. To change from Basic Auth to OAuth, add a new connection. [Give agents access and publish them](https://docs.fish.audio/agents/build/integrations#connect-an-account) to use the integration on live calls.
+
+## If connecting fails
+
+  * **“ServiceNow didn’t issue access with these credentials”** : check the client ID and secret, that the system property is `true`, and that the OAuth client has an **OAuth Application User**. ServiceNow refuses the request when either of the last two is missing.
+  * **“ServiceNow didn’t allow access with these credentials”** : the user cannot read the `incident` table through the API. Check its roles, and the auth scope if you set one.
+  * **It connects, but a tool fails** : connecting only checks that incidents can be read. Give the user access to that tool’s table.
+
+For other messages, see [If connecting fails](https://docs.fish.audio/agents/build/integrations#if-connecting-fails) in the overview.
+
+## Good to know
+
+  * **Knowledge search** returns any published article the connected user can read, including ones written for your own staff. Give that user access only to knowledge bases whose content callers may hear.
+  * The agent identifies a caller by the email address of an active ServiceNow user. Without one it cannot list or open incidents for them.
+  * It cannot resolve or close an incident.
+  * The recommended prompt has the agent verify the caller before it shares records, and search knowledge and existing incidents before it opens a new one.
+
+
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/integrations/servicenow.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/integrations/servicenow)
+
+[Freshdesk](https://docs.fish.audio/agents/build/integrations/freshdesk)[Twilio SMS](https://docs.fish.audio/agents/build/integrations/twilio-sms)

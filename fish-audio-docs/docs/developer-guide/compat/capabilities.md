@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:59.629352+00:00
+fetched_at: 2026-12-30T15:22:52.823744+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -255,6 +255,7 @@ Limit| Value| On excess
 ---|---|---  
 TTS / chat request body (OpenAI)| 32 MiB| 413  
 JSON body (ElevenLabs)| 140 MiB| 413  
+Text per request: OpenAI `/audio/speech`, ElevenLabs `/text-to-speech/{voice_id}`| [By model](https://docs.fish.audio/features/text-to-speech#text-length)| 400  
 Transcription request body| 140 MiB| 413  
 Transcription audio (REST)| 100 MiB| 413  
 WebSocket frame| 32 MiB| connection closed  

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/asr/
 title: Transcribe audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:50.480271+00:00
+fetched_at: 2026-12-30T15:22:53.734047+00:00
 ---
 
 # Transcribe audio - Fish Audio
@@ -28,7 +28,7 @@ Transcribe a recording, capture a microphone, and consume live transcript events
 
 Copy pageCopy page
 
-[Sign in or set a team key](https://docs.fish.audio/cli/authentication) with `stt:write`. Each file request or live session uses API credit. Add `--use-api-key` to select the environment key explicitly. Use `fa asr models` to see file and live engines. In JSON, select `items[].mode` of `file` for a batch request or `live` for `--live`. Pass the corresponding `id` to `--model`.
+[Sign in or set a team key](https://docs.fish.audio/cli/authentication) with `stt:write`. Each file request or live session uses API credit. Add `--use-api-key` to select the environment key explicitly. Use `fa asr models` to see file and live engines. For new work, skip engines marked `Deprecated` in the `STATUS` column. Omit `--model` to use the default for your mode. In scripts, select an entry from `items[]` with `supported_by_cli: true` and `deprecated: false`. Match `mode` to `file` for batch requests or `live` for `--live`. Pass the entry’s `id` to `--model`.
     
     
     fa asr models --json

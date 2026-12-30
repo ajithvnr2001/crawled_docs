@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes/
 title: API Key Types, Scopes, and Spend Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:45.568251+00:00
+fetched_at: 2026-12-30T15:22:53.128377+00:00
 ---
 
 # API Key Types, Scopes, and Spend Limits - Fish Audio
@@ -16,6 +16,7 @@ Back to top
   * Which console to create a key in
   * Classic vs. Scoped API keys
   * API key scopes
+    * Voice Agents scopes by area
     * Admin-only scopes and editing scopes
   * Per-key USD spend limits
   * Inspecting your key programmatically
@@ -45,7 +46,7 @@ Both consoles manage the same team’s keys, but they offer different scopes whe
 Console| Scopes offered when you create a key  
 ---|---  
 [fish.audio API Keys](https://fish.audio/app/api-keys/?utm_source=docs&utm_medium=content&utm_content=api-keys-and-scopes)| Classic, or Scoped with any scope  
-[fish.ai API Keys](https://fish.ai/app/api-keys/), the Voice Agents console| Scoped only: agents, models, billing and audit-log scopes  
+[fish.ai API Keys](https://fish.ai/app/api-keys/), the Voice Agents console| Scoped only: agents, models, billing and audit-log scopes. You can grant Voice Agents permissions for all areas at once or area by area  
   
 Speech endpoints need a speech scope, which fish.ai does not offer:
 
@@ -81,7 +82,7 @@ Use **Scoped** keys for production workloads and any backend that mints [ephemer
 
 ## API key scopes
 
-Every scoped API key carries one or more flat `resource:action` scopes. Compatible API endpoints (such as `/compat/v1/audio/speech`, `/compat/v1/audio/transcriptions`, and `/compat/v1/chat/completions`) require the scope of their underlying inference product (`tts:write` for speech/chat, `stt:write` for transcriptions). The Fish Realtime endpoint `POST /v1/chat/completions` (Realtime1-Mini) is separate from the compatible chat endpoint and requires `realtime:write`.
+Every scoped API key carries one or more `resource:action` scopes. The Voice Agents area scopes use `agents.<area>` as the resource, for example `agents.config:read` (see Voice Agents scopes by area). Compatible API endpoints (such as `/compat/v1/audio/speech`, `/compat/v1/audio/transcriptions`, and `/compat/v1/chat/completions`) require the scope of their underlying inference product (`tts:write` for speech/chat, `stt:write` for transcriptions). The Fish Realtime endpoint `POST /v1/chat/completions` (Realtime1-Mini) is separate from the compatible chat endpoint and requires `realtime:write`.
 
 Scope| Category| Covers| Ephemeral-capable| Admin-only  
 ---|---|---|---|---  
@@ -91,14 +92,40 @@ Scope| Category| Covers| Ephemeral-capable| Admin-only
 `realtime:write`| Inference| `WS /v1/duplex/converse`, `POST /v1/chat/completions` (Realtime1-Mini), realtime inference endpoints under `/v1/realtime`, and realtime TTS backends| Yes| No  
 `models:read`| Models| List and inspect voice models (`GET /model`, `GET /model/{id}`) and read pronunciation dictionaries| No| No  
 `models:write`| Models| Create, update, and delete voice models (`POST /model`, `PATCH /model/{id}`, `DELETE /model/{id}`) and write pronunciation dictionaries| No| No  
-`agents:read`| Voice Agents| Read agents, versions, deployments, tools, knowledge sources, tests, phone numbers, sessions, and recordings| No| No  
-`agents:write`| Voice Agents| Create, update, publish, roll back, and delete agents, tools, knowledge sources, tests, and phone numbers (also satisfies ending sessions and outbound calls)| No| No  
+`agents:read`| Voice Agents| Read every Voice Agents area, including areas added later| No| No  
+`agents:write`| Voice Agents| Every write in every Voice Agents area, including areas added later, but no reads (also satisfies ending sessions and outbound calls)| No| No  
 `agents:session`| Voice Agents| Start and end live agent sessions (`POST /v1/agent/sessions`, `POST /v1/agent/sessions/{session_id}/end`) and place outbound phone calls| Reserved (gateway routes only; REST `/v1/agent/sessions` uses `sk-fish-`)| No  
 `tokens:mint`| Auth| Mint single-use `ek-fish-` tokens via [`POST /v1/auth/tokens`](https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token); must be paired with at least one ephemeral-capable scope| No| No  
 `billing:read`| Admin| Read daily billing usage and cost breakdowns (`GET /v1/billing/usage`), API credit balance (`GET /wallet/{user_id}/api-credit`), and package usage (`GET /wallet/{user_id}/package`)| No| Yes  
 `audit_log:read`| Admin| Pull team audit logs into a SIEM (`GET /v1/audit-logs`); requires Scale, Enterprise, or approved audit-log access| No| Yes  
   
 For browser or mobile voice-agent clients, create a session on your backend with your `sk-fish-` key via `POST /v1/agent/sessions` (which issues its own short-lived client join token); see [Authenticated Sessions](https://docs.fish.audio/agents/deploy/authenticated-sessions).
+
+### Voice Agents scopes by area
+
+Instead of `agents:read` and `agents:write`, a key can hold the scopes of single areas of the Voice Agents API. Each area has a read and a write scope, `agents.<area>:read` and `agents.<area>:write`, where `<area>` is the code under the area’s name, for example `agents.conversations:read`. Transcripts and recordings has a read scope only.
+
+Area| Read covers| Write adds  
+---|---|---  
+Agents and library  
+`config`| Agents (config, versions, deployments, data retention), tools, knowledge sources and folders, integrations, background sounds, disclosure clips, LLM models, and templates| Creating, updating, publishing, cloning, rolling back, and deleting them, and changing data retention  
+Tests  
+`tests`| Tests, test folders, test settings, test runs, and test batches| Creating, changing, and deleting them, and running tests  
+Conversations  
+`conversations`| Sessions, without what was said in them| Deleting sessions and rerunning their analysis  
+Transcripts and recordings  
+`transcripts`| What was said and heard: transcripts, recordings, analysis, and listening in to a live call. Includes the Conversations read| No write scope  
+Campaigns  
+`campaigns`| Outbound campaigns, their contacts, reports, and exports, and the do-not-call list| Creating, changing, running, and deleting campaigns and their contacts, and changing the do-not-call list  
+Phone numbers  
+`numbers`| Available number search, your phone numbers and their SIP settings, and WhatsApp accounts| Buying, importing, configuring, and releasing numbers, and connecting and disconnecting WhatsApp accounts  
+  
+  * An area’s write scope includes its read scope, and `agents.transcripts:read` includes `agents.conversations:read`.
+  * `agents:read` and `agents:write` cover every area, also areas added later. `agents:write` alone does not read.
+  * Starting calls is not an area. Starting a session takes `agents:session`, and ending one or placing an outbound call takes `agents:session` or `agents:write`.
+  * A classic key, and a scoped key given all Voice Agents permissions in the console, hold `agents:read`, `agents:write`, and `agents:session`.
+
+
 
 ### Admin-only scopes and editing scopes
 
