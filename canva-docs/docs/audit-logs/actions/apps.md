@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/audit-logs/actions/apps/
 title: Apps - Canva Audit Logs Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T16:20:12.591344+00:00
+fetched_at: 2026-12-30T17:21:13.509823+00:00
 ---
 
 # Apps - Canva Audit Logs Documentation
@@ -80,13 +80,13 @@ Optional
 
 A set of settings.
 
-**Available values:** The only valid value is `ENABLED_FOR_CANVA_AI`: The app is available for Canva AI to use..
+**Available values:** The only valid value is `ENABLED_FOR_CANVA_AI`: The app is available for Cora to use..
 
 `canva_ai_permissions``AppCanvaAiPermissions`
 
 Optional
 
-The permissions for how Canva AI uses an app.
+The permissions for how Cora uses an app.
 
 Properties of **canva_ai_permissions**
 
@@ -102,7 +102,7 @@ Properties of **canva_ai_permissions**
 
 Optional
 
-The tool permissions the `actor` set for using an app with Canva AI.
+The tool permissions the `actor` set for using an app with Cora.
 
 Properties of **tool_permissions**
 
@@ -112,13 +112,13 @@ The name of the tool.
 
 `permission``string`
 
-How a tool may be used by Canva AI.
+How a tool may be used by Cora.
 
 **Available values:**
 
-  * `ALWAYS_ALLOW`: Canva AI is always allowed to use the tool.
-  * `ASK_EVERY_TIME`: Canva AI will always ask before using the tool.
-  * `BLOCKED`: Canva AI is never allowed to use the tool.
+  * `ALWAYS_ALLOW`: Cora is always allowed to use the tool.
+  * `ASK_EVERY_TIME`: Cora will always ask before using the tool.
+  * `BLOCKED`: Cora is never allowed to use the tool.
 
 
 
@@ -417,7 +417,7 @@ The version of the app.
 
 The setting for an app.
 
-**Available values:** The only valid value is `ENABLED_FOR_CANVA_AI`: The app is available for Canva AI to use..
+**Available values:** The only valid value is `ENABLED_FOR_CANVA_AI`: The app is available for Cora to use..
 
 `old_value``boolean`
 
@@ -468,9 +468,9 @@ JSON
 
 Copy
 
-## Update an app's Canva AI permissions
+## Update an app's Cora permissions
 
-An `actor` triggers this event when they update the Canva AI permissions for an app.
+An `actor` triggers this event when they update the Cora permissions for an app.
 
 `type``string`
 
@@ -518,13 +518,13 @@ The fields that were changed in this update.
 
 Optional
 
-Whether Canva AI permissions were enabled before this update.
+Whether Cora permissions were enabled before this update.
 
 `new_enabled``boolean`
 
 Optional
 
-Whether Canva AI permissions were enabled after this update.
+Whether Cora permissions were enabled after this update.
 
 `tool_permission_changes``UpdateAppCanvaAiToolPermissionChange[]`
 
@@ -538,7 +538,7 @@ REMOVE_APP_CANVA_AI_TOOL_PERMISSIONREMOVE_APP_CANVA_AI_TOOL_PERMISSION
 
 UPDATE_APP_CANVA_AI_TOOL_PERMISSIONUPDATE_APP_CANVA_AI_TOOL_PERMISSION
 
-The `actor` added a permission for how a tool may be used by Canva AI.
+The `actor` added a permission for how a tool may be used by Cora.
 
 `type``string`
 
@@ -552,17 +552,17 @@ The name of the tool.
 
 `permission``string`
 
-How a tool may be used by Canva AI.
+How a tool may be used by Cora.
 
 **Available values:**
 
-  * `ALWAYS_ALLOW`: Canva AI is always allowed to use the tool.
-  * `ASK_EVERY_TIME`: Canva AI will always ask before using the tool.
-  * `BLOCKED`: Canva AI is never allowed to use the tool.
+  * `ALWAYS_ALLOW`: Cora is always allowed to use the tool.
+  * `ASK_EVERY_TIME`: Cora will always ask before using the tool.
+  * `BLOCKED`: Cora is never allowed to use the tool.
 
 
 
-The `actor` removed a permission for how a tool may be used by Canva AI.
+The `actor` removed a permission for how a tool may be used by Cora.
 
 `type``string`
 
@@ -576,17 +576,17 @@ The name of the tool.
 
 `permission``string`
 
-How a tool may be used by Canva AI.
+How a tool may be used by Cora.
 
 **Available values:**
 
-  * `ALWAYS_ALLOW`: Canva AI is always allowed to use the tool.
-  * `ASK_EVERY_TIME`: Canva AI will always ask before using the tool.
-  * `BLOCKED`: Canva AI is never allowed to use the tool.
+  * `ALWAYS_ALLOW`: Cora is always allowed to use the tool.
+  * `ASK_EVERY_TIME`: Cora will always ask before using the tool.
+  * `BLOCKED`: Cora is never allowed to use the tool.
 
 
 
-The `actor` updated a permission for how a tool may be used by Canva AI.
+The `actor` updated a permission for how a tool may be used by Cora.
 
 `type``string`
 
@@ -600,25 +600,25 @@ The name of the tool.
 
 `old_permission``string`
 
-How a tool may be used by Canva AI.
+How a tool may be used by Cora.
 
 **Available values:**
 
-  * `ALWAYS_ALLOW`: Canva AI is always allowed to use the tool.
-  * `ASK_EVERY_TIME`: Canva AI will always ask before using the tool.
-  * `BLOCKED`: Canva AI is never allowed to use the tool.
+  * `ALWAYS_ALLOW`: Cora is always allowed to use the tool.
+  * `ASK_EVERY_TIME`: Cora will always ask before using the tool.
+  * `BLOCKED`: Cora is never allowed to use the tool.
 
 
 
 `new_permission``string`
 
-How a tool may be used by Canva AI.
+How a tool may be used by Cora.
 
 **Available values:**
 
-  * `ALWAYS_ALLOW`: Canva AI is always allowed to use the tool.
-  * `ASK_EVERY_TIME`: Canva AI will always ask before using the tool.
-  * `BLOCKED`: Canva AI is never allowed to use the tool.
+  * `ALWAYS_ALLOW`: Cora is always allowed to use the tool.
+  * `ASK_EVERY_TIME`: Cora will always ask before using the tool.
+  * `BLOCKED`: Cora is never allowed to use the tool.
 
 
 
