@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/gemini-decisions/gemini-decision-2/code/
 title: Usa Gemini Decision 2 con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T13:42:50.122133+00:00
+fetched_at: 2026-12-30T14:56:37.677645+00:00
 ---
 
 # Usa Gemini Decision 2 con Comfy Router - ComfyUI
@@ -257,7 +257,7 @@ model
 
 string
 
-Nombre del modelo: ‘gemini-decision-1’ o ‘gemini-decision-2’. En la ruta de Comfy Router se toma del path y puede omitirse; Comfy Router solo sirve gemini-decision-2
+Nombre del modelo: ‘gemini-decision-1’ o ‘gemini-decision-2’. En la ruta de Comfy Router se toma del path y puede omitirse
 
 questions
 
@@ -400,10 +400,12 @@ Descubrimiento de modelos, errores de validación, reintentos y facturación.
 
 Lo que Router no hace hoy y qué usar en su lugar.
 
+Última modificación el 30 de diciembre de 2026
+
 ¿Esta página le ayudó?
 
 SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/models/gemini-decisions/gemini-decision-2/code.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/models/gemini-decisions/gemini-decision-2/code)
 
-[AI Skin Enhancer Flexible](https://docs.comfy.org/es/development/comfy-router/models/freepik/ai-skin-enhancer-flexible/code)[Gemini Omni 1.1 Flash](https://docs.comfy.org/es/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code)
+[Gemini Decision 1](https://docs.comfy.org/es/development/comfy-router/models/gemini-decisions/gemini-decision-1/code)[Gemini Omni 1.1 Flash](https://docs.comfy.org/es/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code)

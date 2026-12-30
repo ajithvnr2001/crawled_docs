@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/assets/more-possible-sources-for-one-input-slot/
 title: More possible sources for one input slot - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:40:57.281108+00:00
+fetched_at: 2026-12-30T14:56:41.203836+00:00
 ---
 
 # More possible sources for one input slot - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/jobs/request-cancellation/
 title: Request cancellation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:41:00.287852+00:00
+fetched_at: 2026-12-30T14:56:43.569839+00:00
 ---
 
 # Request cancellation - ComfyUI

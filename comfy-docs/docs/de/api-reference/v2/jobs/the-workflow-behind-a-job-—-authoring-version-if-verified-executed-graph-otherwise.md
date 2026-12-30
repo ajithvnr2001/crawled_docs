@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/jobs/the-workflow-behind-a-job-—-authoring-version-if-verified-executed-graph-otherwise/
 title: The workflow behind a job \u2014 authoring version if verified, executed graph otherwise - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:40:56.457823+00:00
+fetched_at: 2026-12-30T14:56:40.500627+00:00
 ---
 
 # The workflow behind a job — authoring version if verified, executed graph otherwise - ComfyUI

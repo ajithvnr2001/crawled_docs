@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/v2/assets/where-an-asset-came-from-one-step-back/
 title: Where an asset came from, one step back - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:40:57.620744+00:00
+fetched_at: 2026-12-30T14:56:41.438936+00:00
 ---
 
 # Where an asset came from, one step back - ComfyUI

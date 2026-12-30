@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/development/comfy-router/models/gemini-decisions/gemini-decision-2/code/
 title: \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c Gemini Decision 2 \u0441 Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T13:42:52.603122+00:00
+fetched_at: 2026-12-30T14:56:34.802396+00:00
 ---
 
 # Использовать Gemini Decision 2 с Comfy Router - ComfyUI
@@ -257,7 +257,7 @@ model
 
 string
 
-Имя модели: ‘gemini-decision-1’ или ‘gemini-decision-2’. В маршруте Comfy Router оно передаётся из пути и может быть опущено; Comfy Router обслуживает только gemini-decision-2.
+Имя модели: ‘gemini-decision-1’ или ‘gemini-decision-2’. В маршруте Comfy Router оно передаётся из пути и может быть опущено
 
 questions
 
@@ -400,10 +400,12 @@ SDK создают `Idempotency-Key` и переиспользуют его дл
 
 Что Router не делает сегодня и что использовать вместо этого.
 
+Последнее изменение 30 декабря 2026 г.
+
 Была ли эта страница полезной?
 
 ДаНет
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/development/comfy-router/models/gemini-decisions/gemini-decision-2/code.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/development/comfy-router/models/gemini-decisions/gemini-decision-2/code)
 
-[AI Skin Enhancer Flexible](https://docs.comfy.org/ru/development/comfy-router/models/freepik/ai-skin-enhancer-flexible/code)[Gemini Omni 1.1 Flash](https://docs.comfy.org/ru/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code)
+[Gemini Decision 1](https://docs.comfy.org/ru/development/comfy-router/models/gemini-decisions/gemini-decision-1/code)[Gemini Omni 1.1 Flash](https://docs.comfy.org/ru/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code)

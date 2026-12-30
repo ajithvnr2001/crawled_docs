@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/limitations/
 title: Comfy Router capabilities and limits - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:34:43.314107+00:00
+fetched_at: 2026-12-30T14:56:35.561197+00:00
 ---
 
 # Comfy Router capabilities and limits - ComfyUI
@@ -93,7 +93,7 @@ Router cannot yet reliably price a call to the models below before it runs, so e
 
   * **bfl** : `bfl/erase-v1`, `bfl/video-edit-v1`, `bfl/video-upscale-v1`, `bfl/video-upscale-v2`, `bfl/vto-v1`
   * **fal** : `fal/crystal-video-upscaler` (priced from the length or size of your input media as measured during the run), `fal/fal-seedance-2.0`, `fal/fal-seedance-2.5`, `fal/patina`, `fal/recast-pro` (priced from the length or size of your input media as measured during the run)
-  * **gemini-decisions** : `gemini-decisions/gemini-decision-2` (priced from usage the provider reports after the run)
+  * **gemini-decisions** : `gemini-decisions/gemini-decision-1` (priced from usage the provider reports after the run), `gemini-decisions/gemini-decision-2` (priced from usage the provider reports after the run)
   * **heygen** : `heygen/starfish`
   * **ideogram** : `ideogram/ideogram-4-6-layerize` (priced from usage the provider reports after the run)
   * **kling** : `kling/kling-long-image-4.0`, `kling/videos-avatar-image2video`, `kling/videos-lip-sync`
@@ -159,7 +159,7 @@ Generate your first image through Comfy Router.
 
 Choose a model, inspect its schema, and handle results and retries.
 
-Last modified on December 24, 2026
+Last modified on December 30, 2026
 
 Was this page helpful?
 

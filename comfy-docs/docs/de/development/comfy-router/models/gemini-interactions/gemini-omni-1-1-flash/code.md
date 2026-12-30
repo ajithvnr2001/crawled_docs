@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code/
 title: Gemini Omni 1.1 Flash mit Comfy Router verwenden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:04.841467+00:00
+fetched_at: 2026-12-30T14:56:35.815051+00:00
 ---
 
 # Gemini Omni 1.1 Flash mit Comfy Router verwenden - ComfyUI
@@ -30,19 +30,19 @@ Gemini Interactions
 
 Seite kopierenSeite kopieren
 
-Rufen Sie gemini-interactions/gemini-omni-1.1-flash über Comfy Router auf: Endpoint, Anfrageform und die Antwort, die Router zurückgibt.
+Rufen Sie gemini-interactions/gemini-omni-1.1-flash über Comfy Router auf: Endpunkt, Anfrageform und die Antwort, die Router zurückgibt.
 
 Seite kopierenSeite kopieren
 
-API-Referenz für `gemini-interactions/gemini-omni-1.1-flash`, bereitgestellt von Comfy Router über Gemini Interactions. **Eingabe:** Text, Bild, Audio, Video · **Ausgabe:** Text + Bild + Audio
+API-Referenz für `gemini-interactions/gemini-omni-1.1-flash`, bereitgestellt über Comfy Router von Gemini Interactions. **Eingabe:** Text, Bild, Audio, Video · **Ausgabe:** Text + Video
 
 ## Schnellstart
 
-Erstellen Sie einen Schlüssel in [Ihrem Comfy Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über rohes HTTP. **Modell-ID:** `gemini-interactions/gemini-omni-1.1-flash` **Endpunkt:** `POST https://api.comfy.org/v2/models/gemini-interactions/gemini-omni-1.1-flash`
+Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP. **Modell-ID:** `gemini-interactions/gemini-omni-1.1-flash` **Endpunkt:** `POST https://api.comfy.org/v2/models/gemini-interactions/gemini-omni-1.1-flash`
 
   * Auf das Ergebnis warten
 
-  * Einreihen und später abholen
+  * In die Warteschlange stellen und später abholen
 
 
 
@@ -57,7 +57,7 @@ cURL
     from comfy_sdk import Comfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn für automatische Wiederholungsversuche erneut.
+    # Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
     with Comfy() as client:
         result = client.models.run(
             "gemini-interactions/gemini-omni-1.1-flash",
@@ -74,7 +74,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn für automatische Wiederholungsversuche erneut.
+    // Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
     const { data } = await comfy.models.run("gemini-interactions/gemini-omni-1.1-flash", {
       input: "Reply with the single word: ok",
       stream: false,
@@ -91,7 +91,7 @@ cURL
       -d "{\"input\": \"Reply with the single word: ok\", \"stream\": false}"
     
 
-Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/gemini-interactions/gemini-omni-1.1-flash/requests`. Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird abgeholt, sobald es bereit ist, aus diesem Prozess oder einem anderen. [Zustellung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) führt durch Status, Abbruch und Abholung.
+Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/gemini-interactions/gemini-omni-1.1-flash/requests`. Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird, sobald es bereit ist, von diesem oder einem anderen Prozess abgeholt. [Lieferung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
 
 Python
 
@@ -104,7 +104,7 @@ cURL
     from comfy_sdk import AsyncComfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn für automatische Wiederholungsversuche erneut.
+    # Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     async def main():
         async with AsyncComfy() as client:
             handle = await client.models.submit(
@@ -114,9 +114,9 @@ cURL
                     "stream": False,
                 },
             )
-            print("request_id:", handle.request_id)  # zusammen mit der Model ID alles, was ein anderer Prozess braucht
+            print("request_id:", handle.request_id)  # zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-            # Abfragen, bis die Anfrage abgeschlossen ist, und dabei das vom Server genannte Retry-After abwarten.
+            # Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
@@ -133,14 +133,14 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn für automatische Wiederholungsversuche erneut.
+    // Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     const handle = await comfy.models.submit("gemini-interactions/gemini-omni-1.1-flash", {
       input: "Reply with the single word: ok",
       stream: false,
     });
-    console.log("requestId:", handle.requestId); // zusammen mit der Model ID alles, was ein anderer Prozess braucht
+    console.log("requestId:", handle.requestId); // zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-    // Abfragen, bis die Anfrage abgeschlossen ist, und dabei das vom Server genannte Retry-After abwarten.
+    // Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
@@ -152,19 +152,19 @@ cURL
     
     
     
-    # 1. Absenden. Router antwortet mit 201 sowie request_id, status_url, response_url und cancel_url.
+    # 1. Absenden. Der Router antwortet mit 201 sowie request_id, status_url, response_url und cancel_url.
     curl https://api.comfy.org/v2/models/gemini-interactions/gemini-omni-1.1-flash/requests \
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
       -d "{\"input\": \"Reply with the single word: ok\", \"stream\": false}"
     
-    # 2. Abfragen, bis der Status COMPLETED ist, und dabei die in jeder Antwort genannten Retry-After-Sekunden abwarten.
+    # 2. Abfragen, bis der Status COMPLETED lautet; dabei jeweils die in der Antwort angegebenen Retry-After-Sekunden abwarten.
     REQUEST_ID="<request_id from the 201 body>"
     curl -i https://api.comfy.org/v2/models/gemini-interactions/gemini-omni-1.1-flash/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Abholen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange die Anfrage noch läuft.
+    # 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange die Ausführung noch läuft.
     curl https://api.comfy.org/v2/models/gemini-interactions/gemini-omni-1.1-flash/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -179,21 +179,21 @@ object
 
 erforderlich
 
-Entweder eine Prompt-Zeichenkette oder ein Array typisierter Inhaltsteile (Text, Bild, Audio, Video, Dokument), die optional zu `{role, content}`-Runden gruppiert sind. Ein Video-Teil wird inline akzeptiert, `{"type":"video","data":"<base64>","mime_type":"video/mp4"}`, wobei `mime_type` einer der Werte `video/mp4`, `video/mpeg`, `video/mpg`, `video/mov`, `video/avi`, `video/x-flv`, `video/webm`, `video/wmv` oder `video/3gpp` ist, und Gemini Omni akzeptiert Clips bis zu 15 s. Ein Video-Teil kann auch über eine von Comfy signierte Asset-URL in `uri` angegeben werden. Ein solches Video wird serverseitig abgerufen (jeweils bis zu 20 MiB und zusammen 40 MiB, höchstens 4 solcher Teile, als mp4, mov, webm, mpeg oder 3gpp) und inline an Google gesendet, wobei die übrigen Felder des Teils erhalten bleiben. Jede andere http(s)-Video-`uri` wird mit einem 400 abgelehnt, bevor sie Google erreicht (eine Gemini Files API-URI auf `generativelanguage.googleapis.com` oder eine YouTube-URL wird unverändert an Google durchgereicht). Bild- und Audio-Teile können weiterhin über `uri` angegeben werden.
+Entweder ein Prompt-String oder ein Array typisierter Inhaltsteile (Text, Bild, Audio, Video, Dokument), optional zu `{role, content}`-Turns gruppiert. Ein Video-Teil wird inline akzeptiert, `{"type":"video","data":"<base64>","mime_type":"video/mp4"}`, wobei `mime_type` eines von `video/mp4`, `video/mpeg`, `video/mpg`, `video/mov`, `video/avi`, `video/x-flv`, `video/webm`, `video/wmv` oder `video/3gpp` ist; Gemini Omni akzeptiert Clips bis zu 15 s. Ein Video-Teil kann auch über eine von Comfy signierte Asset-URL in `uri` angegeben werden. Ein solches Video wird serverseitig abgerufen (bis zu 20 MiB pro Video und 40 MiB insgesamt, höchstens 4 solcher Teile, als mp4, mov, webm, mpeg oder 3gpp) und inline an Google gesendet, wobei die übrigen Felder des Teils erhalten bleiben. Jede andere http(s)-Video-`uri` wird mit einem 400 abgelehnt, bevor sie Google erreicht (eine Gemini-Files-API-URI auf `generativelanguage.googleapis.com` oder eine YouTube-URL wird unverändert an Google durchgereicht). Bild- und Audio-Teile können weiterhin über `uri` angegeben werden.
 
 model
 
 string
 
-Gemini-Modellbezeichner: `gemini-omni-1.2-flash` oder `gemini-omni-1.1-flash` (allgemein verfügbar), das veraltete `gemini-omni-flash-preview` oder `lyria-3.5` (vollständige Songgenerierung mit Google Lyria 3.5, Abrechnung pro Song). Auf der Comfy Router-Route `POST /v2/models/gemini-interactions/{model}` wird es aus dem Pfad übernommen und kann entfallen. Diese vier Schreibweisen, also die Menge, die Comfy Router als `gemini-interactions/<model>` adressiert, sind die, die dieser Vorgang bedient (supportedGeminiInteractionModels); sie werden hier ausgeschrieben, statt auf ein Enum beschränkt zu werden, weil der Proxy das Modell selbst validiert und für eine Schreibweise, die er nicht bedient, seine eigene 400-Antwort liefert.
+Gemini-Modellkennung: `gemini-omni-1.2-flash` oder `gemini-omni-1.1-flash` (allgemein verfügbar), die veraltete `gemini-omni-flash-preview` oder `lyria-3.5` (Google Lyria 3.5 zur Generierung vollständiger Songs, Abrechnung pro Song). Auf der Comfy Router-Route `POST /v2/models/gemini-interactions/{model}` wird sie aus dem Pfad übernommen und kann weggelassen werden. Diese vier Schreibweisen (die Menge, die Comfy Router als `gemini-interactions/<model>` adressiert) sind diejenigen, die dieser Vorgang bedient (supportedGeminiInteractionModels); sie werden hier ausgeschrieben und nicht auf ein Enum eingeschränkt, weil der Proxy das Modell selbst validiert und für eine Schreibweise, die er nicht bedient, mit einem eigenen 400 antwortet.
 
 previous_interaction_id
 
 string
 
-ID einer zuvor gespeicherten Interaktion, die eine zustandsbehaftete Videobearbeitung über mehrere Runden ermöglicht.
+ID einer zuvor gespeicherten Interaktion, die eine zustandsbehaftete mehrstufige Videobearbeitung ermöglicht.
 
-Generiert aus dem Schema, das Router unter `GET /v2/models/gemini-interactions/gemini-omni-1.1-flash/openapi.json` bereitstellt, demselben Dokument, gegen das er einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
+Generiert aus dem Schema, das Router unter `GET /v2/models/gemini-interactions/gemini-omni-1.1-flash/openapi.json` bereitstellt, demselben Dokument, gegen das Router einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
 
 ### Ausgaben
 
@@ -215,7 +215,7 @@ string
 
 erforderlich
 
-In einer Router-Antwort immer `completed`. Die übrigen Status des Anbieters (`in_progress`, `requires_action`, `failed`, `cancelled`, `incomplete`, `budget_exceeded`) erreichen einen Aufrufer über Router nicht als 200; sie werden als Comfy Router-Fehler zurückgegeben, der den Body des Anbieters enthält.Mögliche Werte: `completed`
+Bei einer Router-Antwort ist der Status immer `completed`. Die anderen Status des Anbieters (`in_progress`, `requires_action`, `failed`, `cancelled`, `incomplete`, `budget_exceeded`) erreichen einen Aufrufer über Router nicht als 200; sie werden als Fehler von Comfy Router mit dem Body des Anbieters zurückgegeben.Mögliche Werte: `completed`
 
 steps
 
@@ -223,7 +223,7 @@ object[]
 
 erforderlich
 
-Die zeitliche Abfolge der Interaktion, in der richtigen Reihenfolge. Hier aus den nicht typisierten `steps` auf `GeminiInteraction` eingeschränkt, damit das Ausgabeblatt adressierbar ist; der Anbieter fügt fortlaufend Schritttypen hinzu, daher ist ein Element `additionalProperties: true` und es werden nur die Felder deklariert, die ein Router-Aufrufer liest.
+Die Interaktions-Zeitleiste, in der Reihenfolge. Hier aus dem untypisierten `steps` auf `GeminiInteraction` eingegrenzt, damit das Ausgabe-Blatt adressierbar ist; der Anbieter fügt fortlaufend Schritttypen hinzu, daher ist ein Element `additionalProperties: true`, und es werden nur die Felder deklariert, die ein Router-Aufrufer liest.
 
 steps[].content
 
@@ -235,37 +235,37 @@ steps[].content[].data
 
 string
 
-Base64-kodierte Inline-Medien, bei einem inline gelieferten Medienblock. Google begrenzt Inline-Medien auf 4 MB und verlangt darüber `delivery: uri`.
+Base64-kodierte Inline-Medien in einem inline übermittelten Medienblock. Google begrenzt Inline-Medien auf 4 MB und erfordert oberhalb davon `delivery: uri`.
 
 steps[].content[].mime_type
 
 string
 
-Medientyp von `data` oder `uri`, bei einem Medienblock.
+Medientyp von `data` oder `uri` in einem Medienblock.
 
 steps[].content[].text
 
 string
 
-Der generierte Text. In einem `text`-Block vorhanden; dies ist das Blatt, das der nächtliche Router-SDK-Fall prüft, und zwar speziell bei einem `model_output`-Schritt (`steps[type=model_output].content[].text`).
+Der generierte Text. Auf einem `text`-Block vorhanden, und dies ist das Blatt, das der nächtliche Router-SDK-Fall prüft, und zwar speziell bei einem `model_output`-Schritt (`steps[type=model_output].content[].text`).
 
 steps[].content[].type
 
 string
 
-Art des Blocks: `text`, `image`, `audio`, `video` oder `document`.
+Blocktyp: `text`, `image`, `audio`, `video` oder `document`.
 
 steps[].content[].uri
 
 string
 
-Referenz auf Medien, die außerhalb des Übertragungswegs geliefert werden und die der Aufrufer von der URI abruft, die sie benennt.
+Referenz auf Medien, die außerhalb des Bandes bereitgestellt werden und die der Aufrufer über die darin genannte URI abruft.
 
 steps[].type
 
 string
 
-Art des Schritts. `model_output` ist die generierte Antwort; `user_input` ist die eigene Runde des Aufrufers, die von der Retrieval-Route zurückgespiegelt wird; `thought` ist internes Reasoning. Die Werkzeug-Schritte (`function_call`, `function_result`, `code_execution_call`, `google_search_call`, …) sind offen und Google ergänzt sie.
+Schritttyp. `model_output` ist die generierte Antwort; `user_input` ist der eigene Turn des Aufrufers, der von der Retrieval-Route zurückgespiegelt wird; `thought` ist internes Reasoning. Die Werkzeugschritte (`function_call`, `function_result`, `code_execution_call`, `google_search_call`, …) sind offen gehalten, und Google fügt weitere hinzu.
 
 usage
 
@@ -277,13 +277,13 @@ usage.input_tokens_by_modality
 
 object[]
 
-Tokenanzahl für eine Modalität.
+Token-Anzahl für eine Modalität.
 
 usage.input_tokens_by_modality[].modality
 
 string
 
-Eine der Modalitäten: `text`, `image`, `audio`, `video`, `document`.
+Eines von `text`, `image`, `audio`, `video`, `document`.
 
 usage.input_tokens_by_modality[].tokens
 
@@ -293,13 +293,13 @@ usage.output_tokens_by_modality
 
 object[]
 
-Tokenanzahl für eine Modalität.
+Token-Anzahl für eine Modalität.
 
 usage.output_tokens_by_modality[].modality
 
 string
 
-Eine der Modalitäten: `text`, `image`, `audio`, `video`, `document`.
+Eines von `text`, `image`, `audio`, `video`, `document`.
 
 usage.output_tokens_by_modality[].tokens
 
@@ -378,7 +378,7 @@ integer
 
 ## Bevor Sie live gehen
 
-Die SDKs erstellen einen `Idempotency-Key` und verwenden ihn bei automatischen Wiederholungsversuchen erneut. Bei manuellen Wiederholungsversuchen sollten Sie den ursprünglichen Schlüssel wiederverwenden. Router kann die Verbindung bis zu 10 Minuten lang offen halten. Wenn eine Anfrage fehlschlägt, sendet Router einen Response-Header `X-Comfy-Error-Type`, der den Grund erklärt. Ein `422` bedeutet, dass Router die Eingabe abgelehnt hat, bevor der Anbieter aufgerufen wurde, und ein `413` bedeutet, dass der Request-Body größer war, als Router akzeptiert. Laden Sie generierte Assets zeitnah herunter, da [Ergebnis-URLs ablaufen können](https://docs.comfy.org/de/development/comfy-router/reference#result-assets). Jede oben in einer Feldbeschreibung genannte Größenbeschränkung ist die eigene Obergrenze des Anbieters für dieses Feld, zitiert aus der Spezifikation des Anbieters. Router wendet eine separate Obergrenze auf den gesamten Request-Body an, gegen die auch base64-kodierte Medien zählen: siehe [Größe des Request-Bodys](https://docs.comfy.org/de/development/comfy-router/limitations#request-bodies-are-capped). Diese Seite dokumentiert ein Partner-Modell, das über Comfy Router aufgerufen wird. Dasselbe Paket `comfy-sdk` / `@comfyorg/sdk` enthält außerdem einen zweiten Client, mit dem Sie einen kompletten ComfyUI-Workflow-Graph auf Comfy Cloud ausführen: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, mit `client.workflows`, `client.assets` und `client.jobs`. Siehe [Comfy SDKs](https://docs.comfy.org/de/development/api-development/sdks).
+Die SDKs erstellen einen `Idempotency-Key` und verwenden ihn bei automatischen Wiederholungsversuchen erneut. Bei manuellen Wiederholungsversuchen sollten Sie den ursprünglichen Schlüssel wiederverwenden. Router kann die Verbindung bis zu 10 Minuten lang offen halten. Wenn eine Anfrage fehlschlägt, sendet Router einen Response-Header `X-Comfy-Error-Type`, der den Grund erklärt. Ein `422` bedeutet, dass Router die Eingabe abgelehnt hat, bevor der Anbieter aufgerufen wurde, und ein `413` bedeutet, dass der Request-Body größer war, als Router akzeptiert. Laden Sie generierte Assets zeitnah herunter, da [Ergebnis-URLs ablaufen können](https://docs.comfy.org/de/development/comfy-router/reference#result-assets). Jede oben in einer Feldbeschreibung genannte Größenbeschränkung ist die eigene Obergrenze des Anbieters für dieses Feld, zitiert aus der Spezifikation des Anbieters. Router wendet eine separate Obergrenze auf den gesamten Request-Body an, gegen die auch base64-kodierte Medien zählen: siehe [Größe des Request-Bodys](https://docs.comfy.org/de/development/comfy-router/limitations#request-bodies-are-capped). Diese Seite dokumentiert ein Partner-Modell, das über Comfy Router aufgerufen wird. Dasselbe Paket `comfy-sdk` / `@comfyorg/sdk` enthält außerdem einen zweiten Client, mit dem Sie einen kompletten ComfyUI-Workflow-Graph auf Comfy Cloud ausführen: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, mit `client.workflows`, `client.assets` und `client.jobs`. Siehe [Comfy SDKs](https://docs.comfy.org/de/development/api-development/sdks). Den Preis dieses Modells und den Vergleich mit anderen Modellen finden Sie unter [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -392,10 +392,12 @@ Modell-Erkennung, Validierungsfehler, Wiederholungsversuche und Abrechnung.
 
 Was Router heute nicht leistet und was Sie stattdessen verwenden sollten.
 
+Zuletzt geändert am 30. Dezember 2026
+
 War diese Seite hilfreich?
 
 JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code)
 
-[AI Skin Enhancer Flexible](https://docs.comfy.org/de/development/comfy-router/models/freepik/ai-skin-enhancer-flexible/code)[Gemini Omni 1.2 Flash](https://docs.comfy.org/de/development/comfy-router/models/gemini-interactions/gemini-omni-1-2-flash/code)
+[Gemini Decision 2](https://docs.comfy.org/de/development/comfy-router/models/gemini-decisions/gemini-decision-2/code)[Gemini Omni 1.2 Flash](https://docs.comfy.org/de/development/comfy-router/models/gemini-interactions/gemini-omni-1-2-flash/code)

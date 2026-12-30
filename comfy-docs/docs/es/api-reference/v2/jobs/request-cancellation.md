@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/jobs/request-cancellation/
 title: Request cancellation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:40:58.670306+00:00
+fetched_at: 2026-12-30T14:56:42.031954+00:00
 ---
 
 # Request cancellation - ComfyUI
@@ -871,6 +871,7 @@ Ejemplo:
     
     
     { "queue_ms": 9000, "execution_ms": 42000 }
+    
 
 deployment_id
 
@@ -916,6 +917,7 @@ Ejemplo:
     
     
     { "client": "acme" }
+    
 
 ¿Esta página le ayudó?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/development/comfy-router/models/meta/muse-image-2-0/code/
 title: \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c Muse Image 2.0 \u0441 Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T13:42:52.356198+00:00
+fetched_at: 2026-12-30T14:56:35.318481+00:00
 ---
 
 # Использовать Muse Image 2.0 с Comfy Router - ComfyUI
@@ -177,7 +177,7 @@ model
 
 string
 
-ID модели: muse-image-1.0 или muse-image-2.0. В маршруте Comfy Router он берется из пути и может быть опущен; Comfy Router обслуживает только muse-image-2.0
+ID модели: muse-image-1.0 или muse-image-2.0. В маршруте Comfy Router он берется из пути и может быть опущен
 
 moderation
 
@@ -400,10 +400,12 @@ SDK создают `Idempotency-Key` и переиспользуют его дл
 
 Что Router не делает сегодня и что использовать вместо этого.
 
+Последнее изменение 30 декабря 2026 г.
+
 Была ли эта страница полезной?
 
 ДаНет
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/development/comfy-router/models/meta/muse-image-2-0/code.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/development/comfy-router/models/meta/muse-image-2-0/code)
 
-[Video To Motion](https://docs.comfy.org/ru/development/comfy-router/models/meshy/video-to-motion/code)[Muse Video 2.0](https://docs.comfy.org/ru/development/comfy-router/models/meta/muse-video-2-0/code)
+[Muse Image 1.0](https://docs.comfy.org/ru/development/comfy-router/models/meta/muse-image-1-0/code)[Muse Video 2.0](https://docs.comfy.org/ru/development/comfy-router/models/meta/muse-video-2-0/code)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/jobs/submit-a-workflow-for-execution/
 title: Submit a workflow for execution - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:41:01.156719+00:00
+fetched_at: 2026-12-30T14:56:45.101333+00:00
 ---
 
 # Submit a workflow for execution - ComfyUI
@@ -512,7 +512,7 @@ UI-format workflow JSON (the export with `nodes`/`links`) is rejected with `work
 
 `Idempotency-Key` is single-use (reject-on-duplicate, NOT record-and-replay): the first request to present a given key is processed normally; ANY later request presenting the same key — a retry, a concurrent duplicate, or a same-key request with a different body — is rejected `422` `idempotency_key_reuse` and is never re-executed. The key is claimed only for a request that actually reaches submission and is released if that submission definitively fails without creating a job (a validation error, or an upstream reject such as out-of-credits or queue-full), so a legitimate retry with the same key can proceed. If a submission’s outcome is unknown (an upstream timeout or 5xx where the job may or may not have been created), the key stays claimed and the retry is rejected: poll or list your jobs to find the possibly-created job rather than resubmitting. Keys expire after 24h. There is no response replay and no `Idempotency-Replayed` header.
 
-Reserved for post-MVP and rejected if present today: `webhook_url`, `inputs`.
+Reserved for post-MVP and rejected if present today: `webhook_url` (`422` `webhook_url_not_supported`) and `inputs` (`422` `inputs_not_supported`). `null` is the same as absent.
 
 Copy pageCopy page
 

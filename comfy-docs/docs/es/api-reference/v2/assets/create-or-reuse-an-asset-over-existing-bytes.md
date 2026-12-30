@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/assets/create-or-reuse-an-asset-over-existing-bytes/
 title: Create or reuse an asset over existing bytes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:41:00.533002+00:00
+fetched_at: 2026-12-30T14:56:44.059747+00:00
 ---
 
 # Create or reuse an asset over existing bytes - ComfyUI
@@ -971,7 +971,6 @@ Ejemplo:
     
     
     { "client": "acme" }
-    
 
 ¿Esta página le ayudó?
 

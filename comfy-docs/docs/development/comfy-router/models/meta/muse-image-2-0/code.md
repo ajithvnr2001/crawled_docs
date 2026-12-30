@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/meta/muse-image-2-0/code/
 title: Use Muse Image 2.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-18T13:42:49.301162+00:00
+fetched_at: 2026-12-30T14:56:34.061163+00:00
 ---
 
 # Use Muse Image 2.0 with Comfy Router - ComfyUI
@@ -177,7 +177,7 @@ model
 
 string
 
-Model ID, muse-image-1.0 or muse-image-2.0. On the Comfy Router route it is supplied from the path and may be omitted; Comfy Router serves muse-image-2.0 only
+Model ID, muse-image-1.0 or muse-image-2.0. On the Comfy Router route it is supplied from the path and may be omitted
 
 moderation
 
@@ -400,10 +400,12 @@ Model discovery, validation errors, retries, and billing.
 
 What Router does not do today, and what to use instead.
 
+Last modified on December 30, 2026
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/meta/muse-image-2-0/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/meta/muse-image-2-0/code)
 
-[Video To Motion](https://docs.comfy.org/development/comfy-router/models/meshy/video-to-motion/code)[Muse Video 2.0](https://docs.comfy.org/development/comfy-router/models/meta/muse-video-2-0/code)
+[Muse Image 1.0](https://docs.comfy.org/development/comfy-router/models/meta/muse-image-1-0/code)[Muse Video 2.0](https://docs.comfy.org/development/comfy-router/models/meta/muse-video-2-0/code)
