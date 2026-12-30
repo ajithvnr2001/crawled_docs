@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/get-started/route-emails/
 title: Route emails \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T09:16:21.183669+00:00
+fetched_at: 2026-12-30T09:06:26.193606+00:00
 ---
 
 # Route emails · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-29T09:16:21.183669+00:00
 
 Set up email routing to forward incoming emails to existing mailboxes or process them with Workers.
 
-Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up your domainRoute your first email Add a destination address Create a routing rule Test your routing rule Prerequisites Create an email processing Worker Configure routing to Worker Test your email routingNext steps
 
@@ -28,7 +28,7 @@ Route incoming emails sent to your domain to existing mailboxes, Workers for pro
 
 Note
 
-You must be using Cloudflare DNS to use Email Service with your domain. To receive email in a Worker without a domain, turn on its [`workers.dev` email address](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#workersdev-email-address).
+You must be using Cloudflare DNS to use Email Service.
 
 ## Set up your domain
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/url-forwarding/single-redirects/
 title: Single Redirects \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:24.028106+00:00
+fetched_at: 2026-12-30T09:06:23.286095+00:00
 ---
 
 # Single Redirects · Cloudflare Rules docs
@@ -18,13 +18,15 @@ fetched_at: 2026-10-31T08:10:24.028106+00:00
 
 # Single Redirects
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRelated resources
 
 Single Redirects allow you to create static or dynamic URL redirects. Static redirects send users to a fixed target URL, while dynamic redirects build the target URL from components of the original request. A [wildcard-based](https://developers.cloudflare.com/ruleset-engine/rules-language/operators/#wildcard-matching) interface allows you to define source and target URL patterns without complex functions or regular expressions, efficiently handling thousands of URLs with a single rule. Dynamic URL redirects also support advanced features such as string replacement operations and [regular expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/values/#string-values-and-regular-expressions) (depending on your Cloudflare plan).
 
 For more complex and customized redirect logic, consider using [Snippets](https://developers.cloudflare.com/rules/snippets/).
+
+Cloudflare applies the first matching Single Redirect rule. If a request matches both a Single Redirect and a Bulk Redirect, the Single Redirect takes precedence. For details, refer to [Execution order](https://developers.cloudflare.com/rules/url-forwarding/#execution-order).
 
 * * *
 

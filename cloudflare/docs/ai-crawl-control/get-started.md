@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-crawl-control/get-started/
 title: Get started with Cloudflare AI Crawl Control \u00b7 Cloudflare AI Crawl Control docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:26.914522+00:00
+fetched_at: 2026-12-30T09:06:24.499567+00:00
 ---
 
 # Get started with Cloudflare AI Crawl Control · Cloudflare AI Crawl Control docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:04:26.914522+00:00
 
 # Get started
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-crawl-control/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Monitor AI crawler activity at a glance2\. Block specific AI crawlers3\. Explore detailed metricsPlan comparisonNext stepsRelated resources
 
@@ -118,7 +118,7 @@ Allow/block controls | Allow/block controls, and the ability to charge AI crawle
 
 Refer to the following related resources:
 
-  * Cloudflare blog: [Start auditing and controlling the AI models accessing your content ↗︎](https://blog.cloudflare.com/nl-nl/cloudflare-ai-audit-control-ai-content-crawlers/)
+  * Cloudflare blog: [Start auditing and controlling the AI models accessing your content ↗︎](https://blog.cloudflare.com/cloudflare-ai-audit-control-ai-content-crawlers/)
   * Block AI crawlers that do not adhere to recommended guidelines using [Cloudflare AI Labyrinth](https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/).
   * [Direct AI crawlers with managed robots.txt](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/).
 

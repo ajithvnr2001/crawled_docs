@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/reference-architecture/architectures/cloudflare-sase-with-crowdstrike/
 title: CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection \u00b7 Cloudflare Reference Architecture docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:39.280891+00:00
+fetched_at: 2026-12-30T09:06:23.156255+00:00
 ---
 
 # CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection · Cloudflare Reference Architecture docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:39.280891+00:00
 
 # CrowdStrike and Cloudflare - A unified security ecosystem for automated, risk-based protection
 
-Last updated Mar 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/reference-architecture/architectures/cloudflare-sase-with-crowdstrike/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAbstractIntroduction Why integrate Cloudflare and CrowdStrike? Key integration pointsIntegration architecture overview Key use casesUse case detail: Zero trust with user and device risk posture Phase 1: Device and user risk assessment Phase 2: Policy evaluation Phase 3: Access enforcementUse case detail: Unified threat hunting Phase 1: Data ingestion Phase 2: Correlation Phase 3: InvestigationUse case detail: Automated edge remediation Phase 1: Threat detection Phase 2: Orchestration Phase 3: Edge mitigationUse case detail: Compromised user lifecycle — Detection and response Phase 1: Detection and signal sharing Phase 2: Instant access revocation Phase 3: Investigate and remediateUse case detail: Insider threat and data protection Phase 1: DLP monitoring Phase 2: Risk scoring and correlation Phase 3: Adaptive controlUse case detail: Proactive application defense Phase 1: Attack identification Phase 2: Cross-domain analysis Phase 3: Defensive tuningImplementation components Cloudflare components CrowdStrike componentsSummaryResources
 
@@ -309,7 +309,7 @@ This reference architecture demonstrates how these solutions work together to ad
 ## Resources
 
   * [Cloudflare One - CrowdStrike](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/crowdstrike/)
-  * [CrowdStrike Marketplace - Cloudflare ↗︎](https://marketplace.crowdstrike.com/partners/cloudflare/)
+  * [Cloudflare Technology Partners - CrowdStrike ↗︎](https://www.cloudflare.com/partners/technology-partners/crowdstrike/)
   * [CrowdStrike Falcon Fusion SOAR with Cloudflare SASE ↗︎](https://blog.cloudflare.com/integrating-crowdstrike-falcon-fusion-soar-with-cloudflares-sase-platform/)
 
 

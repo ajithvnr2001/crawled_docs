@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/packet-filtering/best-practices/minimal-ruleset/
 title: Minimal suggested ruleset \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:35.622806+00:00
+fetched_at: 2026-12-30T09:06:23.894529+00:00
 ---
 
 # Minimal suggested ruleset · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:35.622806+00:00
 
 # Minimal ruleset
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRecommended rulesTraffic and port typesOther common traffic to consider
 
@@ -70,7 +70,7 @@ UDP source port `10001` | Ubiquiti UniFi discovery protocol | Ubiquiti devices w
 UDP source port `20800` | Call of Duty | [Commonly used in attacks ↗︎](https://blog.cloudflare.com/reflections-on-reflections/).  
 UDP source ports `161` and `162` | SNMP | Vulnerable to exploiting for DDoS attacks.  
 UDP source port `137` | NetBIOS | NetBIOS allows file sharing over networks. If configured improperly, can expose file systems.  
-UDP source port `27005` | SRCDS | Used in [amplication attacks ↗︎](https://blog.cloudflare.com/reflections-on-reflections/).  
+UDP source port `27005` | SRCDS | Used in [amplification attacks ↗︎](https://blog.cloudflare.com/reflections-on-reflections/).  
 UDP source port `520` | Routing Information Protocol (RIP) | Internal routing protocol. Not required on Internet WAN access.  
 TCP source port `0` | Reserved port. Should not be used by applications. | Commonly used in DDoS attacks. Invalid as a legitimate traffic source port.  
 TCP source port `21` | FTP | Commonly used for attacks.  

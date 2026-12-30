@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/
 title: Delegated DCV \u2014 Domain Control Validation \u2014 SSL/TLS \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:39.472793+00:00
+fetched_at: 2026-12-30T09:06:25.170216+00:00
 ---
 
 # Delegated DCV — Domain Control Validation — SSL/TLS · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:39.472793+00:00
 
 # Delegated
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityWhen to use Aspects to keep in mindSetupFurther details Testing Renewal Moved domains
 
@@ -125,6 +125,8 @@ This is because Cloudflare places the tokens when needed and then cleans them up
     _acme-challenge.example.com. 3600    IN    CNAME    example.com.<COPIED_VALIDATION_URL>
 
 ### Renewal
+
+Delegated DCV does not make renewals use HTTP. When a renewal uses TXT, Cloudflare places the TXT tokens through your `CNAME` records, so you do not need to place DCV records manually. For details, refer to [Certificate renewal falling back to TXT](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#certificate-renewal-falling-back-to-txt).
 
 If a hostname becomes unreachable during certificate renewal time, the certificate will not be able to be renewed automatically via Delegated DCV. Should you need to renew a certificate for a hostname that is not resolving currently, you can send a PATCH request to [the changing DCV method API endpoint](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) and change the method to TXT to proceed with manual renewal per [the TXT DCV method](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/txt/).
 

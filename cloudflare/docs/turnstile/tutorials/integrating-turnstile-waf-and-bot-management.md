@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/
 title: Integrate Turnstile, WAF, & Bot Management \u00b7 Cloudflare Turnstile docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:09.210148+00:00
+fetched_at: 2026-12-30T09:06:23.068944+00:00
 ---
 
 # Integrate Turnstile, WAF, & Bot Management · Cloudflare Turnstile docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:16:09.210148+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Turnstile](https://developers.cloudflare.com/turnstile/)
   3. /[Tutorials](https://developers.cloudflare.com/turnstile/tutorials/)
-  4. /Integrating Turnstile Waf And Bot Management
+  4. /Integrate Turnstile, WAF, & Bot Management
 
 
 
 # Integrate Turnstile, WAF, & Bot Management
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewBefore you beginConfigure WAF and Bot Management Issue challenges for potential bot trafficSet up Cloudflare Turnstile Enable the option to use the existing clearance cookieIntegrate Turnstile into your application Add the Turnstile widget to your login formHandle the login requestTestingBest practicesResources
 
@@ -128,7 +128,7 @@ In your existing authentication route, add Turnstile validation:
     		{
     			method: "POST",
     			headers: { "Content-Type": "application/json" },
-    			body: JSON.stringify({ ip, secret, response: token }),
+    			body: JSON.stringify({ remoteip: ip, secret, response: token }),
     		},
     	);
     
@@ -149,11 +149,10 @@ In your existing authentication route, add Turnstile validation:
     	const turnstileValid = await validateTurnstileToken(ip, token, secretKey);
     	if (!turnstileValid) {
     		// Return back to the login page with an error message
-    		return Response.redirect("/login", 302, {
-    			headers: {
-    				Location: "/login?error=invalid-turnstile-token",
-    			},
-    		});
+    		return Response.redirect(
+    			new URL("/login?error=invalid-turnstile-token", request.url).toString(),
+    			302,
+    		);
     	}
     
     	// Perform your existing authentication logic here

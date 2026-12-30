@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/
 title: Error 520 \u00b7 Cloudflare Support docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:58.845308+00:00
+fetched_at: 2026-12-30T09:06:26.548933+00:00
 ---
 
 # Error 520 · Cloudflare Support docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:58.845308+00:00
 
 # Error 520
 
-Last updated Jun 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewError 520: web server returns an unknown error Common causes ResolutionDiagnosing origin connectivity using OriginResponseStatus in logsDiagnose with Origin Analytics
 
@@ -40,7 +40,8 @@ This error is often triggered by:
   * Empty or malformed responses lacking an HTTP status code or response body.
   * Missing response headers or origin web server not returning [proper HTTP error responses ↗︎](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml).
   * Incorrect HTTP/2 configuration at the origin server.
-  * Authentication Origin Pull enabled on Cloudflare but the origin is [not configured as expected](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/#2-configure-origin-to-accept-client-certificates).
+  * Authenticated Origin Pulls (AOP) enabled on Cloudflare but the origin is [not configured as expected](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/#2-configure-origin-to-accept-client-certificates).
+  * The dashboard shows AOP as enabled, but Cloudflare is not presenting a client certificate to an origin that requires one. This can happen after you upload a certificate, delete a certificate, or change an AOP setting at another level. Refer to [Known issue: AOP levels can affect each other](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#known-issue-aop-levels-can-affect-each-other).
 
 
 
@@ -57,6 +58,8 @@ As a temporary workaround, you can set the affected DNS record to [DNS-only](htt
   * Contact your hosting provider or site administrator and share the necessary [error details](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/#required-error-details-for-hosting-provider) to assist with troubleshooting. Request a review of your origin web server error logs for crashes and check for [common causes](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/#common-causes) mentioned in the previous section.
 
   * If HTTP/2 is enabled at your origin server, ensure it is correctly set up. Cloudflare connects to servers who announce support of HTTP/2 connections via [ALPN ↗︎](https://blog.cloudflare.com/introducing-http2). If the origin web server accepts the HTTP/2 connection but then does not respect or support the protocol, an HTTP `520` error will be returned. You can disable the [HTTP/2 to Origin](https://developers.cloudflare.com/speed/optimization/protocol/http2-to-origin/#disable-http2-to-origin) in **Speed** > **Settings** > **Protocol Optimization** on the Cloudflare dashboard.
+
+  * If your origin requires a client certificate ([Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/)) and your origin logs show no client certificate, check whether you recently uploaded or deleted an AOP certificate or changed an AOP setting. Refer to [Known issue: AOP levels can affect each other](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#known-issue-aop-levels-can-affect-each-other) for the known triggers and how to restore certificate presentation.
 
   * If `520` errors continue after contacting your hosting provider or site administrator, provide the following information to [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/):
 

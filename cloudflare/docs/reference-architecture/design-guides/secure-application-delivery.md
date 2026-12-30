@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/reference-architecture/design-guides/secure-application-delivery/
 title: Securely deliver applications with Cloudflare \u00b7 Cloudflare Reference Architecture docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:40.101796+00:00
+fetched_at: 2026-12-30T09:06:24.722416+00:00
 ---
 
 # Securely deliver applications with Cloudflare · Cloudflare Reference Architecture docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:40.101796+00:00
 
 # Securely deliver applications with Cloudflare
 
-Last updated Mar 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/reference-architecture/design-guides/secure-application-delivery/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverview and the Cloudflare advantageOnboarding and protecting the application with Cloudflare Connectivity optionsRouting to the origin Example: Securing your application with Cloudflare Tunnel and Access Using other Cloudflare services (CDN, WAF, Security Analytics, etc.)Summary
 
@@ -247,7 +247,7 @@ The same methodology applies for all other Cloudflare Application Performance an
 
 ## Summary
 
-Cloudflare offers comprehensive application performance and security services. Customers can easily onboard and start using all performance and security services by routing traffic to their origin server(s) through Clooudflare’s network. Additionally, Cloudflare offers multiple connectivity options including Cloudflare Tunnel for securely connecting origin server(s) to Cloudflare’s network.
+Cloudflare offers comprehensive application performance and security services. Customers can easily onboard and start using all performance and security services by routing traffic to their origin server(s) through Cloudflare’s network. Additionally, Cloudflare offers multiple connectivity options including Cloudflare Tunnel for securely connecting origin server(s) to Cloudflare’s network.
 
 [PreviousNetwork-focused VPN migration](https://developers.cloudflare.com/reference-architecture/design-guides/network-vpn-migration/)[NextSecuring guest wireless networks](https://developers.cloudflare.com/reference-architecture/design-guides/securing-guest-wireless-networks/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/import-export-data/
 title: Import and export data (CLI and REST API) \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:20.977090+00:00
+fetched_at: 2026-12-30T09:06:22.831885+00:00
 ---
 
 # Import and export data (CLI and REST API) · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:20.977090+00:00
 
 # Import and export data (CLI and REST API)
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewImport an existing database Import using the REST API Convert SQLite database filesExport an existing D1 database Known limitationsTroubleshooting Resolve Statement too long errorForeign key constraintsNext Steps
 
@@ -358,7 +358,7 @@ To automate exports without Wrangler, call the [D1 `/export` REST API](https://d
 
   * Export is not supported for virtual tables, including databases with virtual tables. D1 supports virtual tables for full-text search using SQLite's [FTS5 module ↗︎](https://www.sqlite.org/fts5.html). As a workaround, delete any virtual tables, export, and then recreate virtual tables.
   * A running export will block other database requests.
-  * Any numeric value in a column is affected by JavaScript's 52-bit precision for numbers. If you store a very large number (in `int64`), then retrieve the same value, the returned value may be less precise than your original number.
+  * If you process exported data in JavaScript, keep integers outside the safe `Number` range as text. Converting those values to `Number` can round them. For query results, refer to [D1 return objects](https://developers.cloudflare.com/d1/worker-api/return-object/).
 
 
 

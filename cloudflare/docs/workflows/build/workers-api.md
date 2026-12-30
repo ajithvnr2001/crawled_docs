@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/workers-api/
 title: Workers API \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T17:50:13.972470+00:00
+fetched_at: 2026-12-30T09:06:25.121074+00:00
 ---
 
 # Workers API · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-11T17:50:13.972470+00:00
 
 # Workers API
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkflowEntrypoint runWorkflowEventWorkflowStep stepWorkflowStepConfigRollback optionsWorkflowStepContextWorkflow step limitsWorkflow concurrency limitsDefault instance retentionWorkflow jurisdictionDeclare Workflows in exports Call a Workflow through ctx.exportsNonRetryableErrorCall Workflows from Workers Bind from Pages Cross-script callsWorkflow create createBatch deleteBatch getWorkflowInstanceCreateOptionsWorkflowInstance id status pause resume restart terminate delete sendEvent subscribe InstanceStatus
 
@@ -371,7 +371,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-11",
+      	compatibilityDate: "2026-12-30",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "my-workflow",
@@ -432,7 +432,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-11",
+      	compatibilityDate: "2026-12-30",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "my-workflow",
@@ -490,7 +490,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-11",
+      	compatibilityDate: "2026-12-30",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "my-workflow",
@@ -590,7 +590,7 @@ cloudflare.config.tsts
       	name: "billing-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-11",
+      	compatibilityDate: "2026-12-30",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "billing-workflow",
@@ -609,7 +609,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-11",
+    	"compatibility_date": "2026-12-30",
     	"exports": {
     		"MyWorkflow": {
     			"type": "workflow",
@@ -625,7 +625,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-11"
+    compatibility_date = "2026-12-30"
     
     [exports.MyWorkflow]
     type = "workflow"
@@ -783,7 +783,7 @@ cloudflare.config.tsts
       	name: "workflows-starter",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-11",
+      	compatibilityDate: "2026-12-30",
       	exports: {
       		// class that extends WorkflowEntrypoint in src/index.ts
       		MyWorkflow: exports.workflow({
@@ -811,7 +811,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-11",
+    	"compatibility_date": "2026-12-30",
     	"workflows": [
     		{
     			// name of your workflow
@@ -830,7 +830,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-11"
+    compatibility_date = "2026-12-30"
     
     [[workflows]]
     name = "workflows-starter"
@@ -874,7 +874,7 @@ cloudflare.config.tsts
       	name: "web-api-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-11",
+      	compatibilityDate: "2026-12-30",
       	env: {
       		// binding name env.MY_WORKFLOW
       		MY_WORKFLOW: bindings.workflow({
@@ -898,7 +898,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-11",
+    	"compatibility_date": "2026-12-30",
     	"workflows": [
     		{
     			// name of your workflow
@@ -920,7 +920,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-11"
+    compatibility_date = "2026-12-30"
     
     [[workflows]]
     name = "billing-workflow"
@@ -1032,7 +1032,7 @@ To provide an optional type parameter to the `Workflow`, pass a type argument wi
     	async fetch(request, env, ctx) {
     		// More likely to come from your database or via the request body!
     		const user: User = {
-    			email: user@example.com,
+    			email: "user@example.com",
     			createdTimestamp: Date.now()
     		}
     

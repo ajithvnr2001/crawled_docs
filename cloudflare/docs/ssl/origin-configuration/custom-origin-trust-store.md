@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/
 title: Custom Origin Trust Store \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:43.868469+00:00
+fetched_at: 2026-12-30T09:06:26.478606+00:00
 ---
 
 # Custom Origin Trust Store · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:43.868469+00:00
 
 # Custom Origin Trust Store
 
-Last updated Jun 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityPost-quantum certificate authoritiesHow toLimitationsAPI commands
 
@@ -58,6 +58,10 @@ To manage origin trust stores using the API, refer to the API commands.
 ## Limitations
 
 With [Full (strict) encryption mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) enabled, if your uploaded CA expires and no alternative CAs are valid within the trust store, Cloudflare will not be able to properly authenticate connections to the origin server.
+
+Authenticated Origin Pulls
+
+Uploading a certificate to Custom Origin Trust Store can stop Cloudflare from presenting an [Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/) client certificate to your origin, and deleting the trust store does not restore it. If you use AOP, confirm in your origin logs that Cloudflare still presents your client certificate after you upload or delete a trust store. Refer to [Known issue: AOP levels can affect each other](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#known-issue-aop-levels-can-affect-each-other) for how to restore certificate presentation.
 
 ## API commands
 

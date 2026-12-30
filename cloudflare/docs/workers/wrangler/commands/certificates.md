@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/commands/certificates/
 title: Certificates \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:06.623394+00:00
+fetched_at: 2026-12-30T09:06:23.245113+00:00
 ---
 
 # Certificates · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:18:06.623394+00:00
 
 # Certificates
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/wrangler/commands/certificates/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewmtls-certificatecert
 
@@ -45,13 +45,13 @@ Upload an mTLS certificate
 npmyarnpnpm
     
     
-    npx wrangler mtls-certificate upload
+    npx wrangler mtls-certificate upload --cert <CERT> --key <KEY>
     
     
-    yarn wrangler mtls-certificate upload
+    yarn wrangler mtls-certificate upload --cert <CERT> --key <KEY>
     
     
-    pnpm wrangler mtls-certificate upload
+    pnpm wrangler mtls-certificate upload --cert <CERT> --key <KEY>
 
   * `--cert``string` required
 
@@ -282,13 +282,13 @@ Upload an mTLS certificate
 npmyarnpnpm
     
     
-    npx wrangler cert upload mtls-certificate
+    npx wrangler cert upload mtls-certificate --cert <CERT> --key <KEY>
     
     
-    yarn wrangler cert upload mtls-certificate
+    yarn wrangler cert upload mtls-certificate --cert <CERT> --key <KEY>
     
     
-    pnpm wrangler cert upload mtls-certificate
+    pnpm wrangler cert upload mtls-certificate --cert <CERT> --key <KEY>
 
   * `--cert``string` required
 
@@ -341,7 +341,7 @@ Use a specific auth profile
 The following is an example of using the `upload` command to upload an mTLS certificate.
     
     
-    npx wrangler cert upload --cert cert.pem --key key.pem --name my-origin-cert
+    npx wrangler cert upload mtls-certificate --cert cert.pem --key key.pem --name my-origin-cert
     
     
     Uploading mTLS Certificate my-origin-cert...
@@ -359,13 +359,13 @@ Upload a CA certificate chain
 npmyarnpnpm
     
     
-    npx wrangler cert upload certificate-authority
+    npx wrangler cert upload certificate-authority --ca-cert <CA-CERT>
     
     
-    yarn wrangler cert upload certificate-authority
+    yarn wrangler cert upload certificate-authority --ca-cert <CA-CERT>
     
     
-    pnpm wrangler cert upload certificate-authority
+    pnpm wrangler cert upload certificate-authority --ca-cert <CA-CERT>
 
   * `--name``string`
 

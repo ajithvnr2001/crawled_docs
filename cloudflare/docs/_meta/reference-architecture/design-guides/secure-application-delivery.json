@@ -3,8 +3,5 @@
   "file": "reference-architecture/design-guides/secure-application-delivery.md",
   "title": "Securely deliver applications with Cloudflare \u00b7 Cloudflare Reference Architecture docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:14:40.102027+00:00",
-  "html_len": 159099,
-  "md_len": 34713,
-  "depth": 0
+  "fetched_at": "2026-12-30T09:06:24.722922+00:00"
 }

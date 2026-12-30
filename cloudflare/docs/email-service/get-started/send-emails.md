@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/get-started/send-emails/
 title: Send emails \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T09:16:21.128655+00:00
+fetched_at: 2026-12-30T09:06:26.354137+00:00
 ---
 
 # Send emails · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-29T09:16:21.128655+00:00
 
 Send your first email using the Workers binding, the REST API, or SMTP.
 
-Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up your domainSend your first emailNext steps
 
@@ -28,7 +28,7 @@ Send emails from your applications using Cloudflare Email Service. You can use t
 
 Note
 
-You must be using Cloudflare DNS to use Email Service with your domain. To send email from a Worker without a domain, use an address at `<YOUR_SUBDOMAIN>.workers.dev`. You can only send to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/).
+You must be using Cloudflare DNS to use Email Service.
 
 ## Set up your domain
 

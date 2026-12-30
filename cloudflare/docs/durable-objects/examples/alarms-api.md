@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/examples/alarms-api/
 title: Use the Alarms API \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:32.312551+00:00
+fetched_at: 2026-12-30T09:06:22.140156+00:00
 ---
 
 # Use the Alarms API · Cloudflare Durable Objects docs
@@ -20,13 +20,17 @@ fetched_at: 2026-10-13T08:48:32.312551+00:00
 
 Use the Durable Objects Alarms API to batch requests to a Durable Object.
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
+OverviewConfigure the Worker JavaScript and TypeScript Python
 
 This example implements an `alarm()` handler that allows batching of requests to a single Durable Object.
 
-When a request is received and no alarm is set, it sets an alarm for 10 seconds in the future. The `alarm()` handler processes all requests received within that 10-second window.
+Each request stores its body under a unique key. If no alarm is pending, the request schedules a one-time alarm for 10 seconds later. When the alarm runs, it reads the queued entries and sends their bodies as a JSON array.
 
-If no new requests are received, no further alarms will be set until the next request arrives.
+Replace `https://example.com/some-upstream-service` with an endpoint that accepts a `POST` request containing a JSON array of request body strings.
+
+src/index.jsjs
     
     
     import { DurableObject } from "cloudflare:workers";
@@ -40,28 +44,28 @@ If no new requests are received, no further alarms will be set until the next re
     
     // Durable Object
     export class Batcher extends DurableObject {
+    	storage;
+    
     	constructor(ctx, env) {
     		super(ctx, env);
     		this.storage = ctx.storage;
-    		this.ctx.blockConcurrencyWhile(async () => {
-    			let vals = await this.storage.list({ reverse: true, limit: 1 });
-    			this.count = vals.size == 0 ? 0 : parseInt(vals.keys().next().value);
-    		});
     	}
     
     	async fetch(request) {
-    		this.count++;
+    		const body = await request.text();
+    		const key = `item:${crypto.randomUUID()}`;
     
-    		// If there is no alarm currently set, set one for 10 seconds from now
-    		// Any further POSTs in the next 10 seconds will be part of this batch.
-    		let currentAlarm = await this.storage.getAlarm();
+    		// Store the request with a unique key before scheduling the alarm.
+    		await this.storage.put(key, body);
+    
+    		// If there is no alarm currently set, set one for 10 seconds from now.
+    		// Later requests can join the batch until the alarm reads the queue.
+    		const currentAlarm = await this.storage.getAlarm();
     		if (currentAlarm == null) {
-    			this.storage.setAlarm(Date.now() + 1000 * 10);
+    			await this.storage.setAlarm(Date.now() + 1000 * 10);
     		}
     
-    		// Add the request to the batch.
-    		await this.storage.put(this.count, await request.text());
-    		return new Response(JSON.stringify({ queued: this.count }), {
+    		return new Response(JSON.stringify({ queued: key }), {
     			headers: {
     				"content-type": "application/json;charset=UTF-8",
     			},
@@ -69,19 +73,111 @@ If no new requests are received, no further alarms will be set until the next re
     	}
     
     	async alarm() {
-    		let vals = await this.storage.list();
-    		await fetch("http://example.com/some-upstream-service", {
+    		const vals = await this.storage.list({ prefix: "item:" });
+    		if (vals.size === 0) {
+    			return;
+    		}
+    
+    		const response = await fetch("https://example.com/some-upstream-service", {
     			method: "POST",
-    			body: Array.from(vals.values()),
+    			headers: {
+    				"content-type": "application/json;charset=UTF-8",
+    			},
+    			body: JSON.stringify(Array.from(vals.values())),
     		});
-    		await this.storage.deleteAll();
-    		this.count = 0;
+    		if (!response.ok) {
+    			throw new Error(`Upstream rejected batch: ${response.status}`);
+    		}
+    
+    		// Delete only the keys sent in this batch so requests that arrived
+    		// during fetch() and their scheduled alarm remain intact.
+    		const keys = Array.from(vals.keys());
+    		for (let i = 0; i < keys.length; i += 128) {
+    			await this.storage.delete(keys.slice(i, i + 128));
+    		}
     	}
     }
+
+src/index.tsts
     
     
+    import { DurableObject } from "cloudflare:workers";
+    
+    interface BatcherEnv {
+    	BATCHER: DurableObjectNamespace<Batcher>;
+    }
+    
+    // Worker
+    export default {
+    	async fetch(request: Request, env: BatcherEnv) {
+    		return await env.BATCHER.getByName("foo").fetch(request);
+    	},
+    };
+    
+    // Durable Object
+    export class Batcher extends DurableObject<BatcherEnv> {
+    	private readonly storage: DurableObjectStorage;
+    
+    	constructor(ctx: DurableObjectState, env: BatcherEnv) {
+    		super(ctx, env);
+    		this.storage = ctx.storage;
+    	}
+    
+    	async fetch(request: Request) {
+    		const body = await request.text();
+    		const key = `item:${crypto.randomUUID()}`;
+    
+    		// Store the request with a unique key before scheduling the alarm.
+    		await this.storage.put(key, body);
+    
+    		// If there is no alarm currently set, set one for 10 seconds from now.
+    		// Later requests can join the batch until the alarm reads the queue.
+    		const currentAlarm = await this.storage.getAlarm();
+    		if (currentAlarm == null) {
+    			await this.storage.setAlarm(Date.now() + 1000 * 10);
+    		}
+    
+    		return new Response(JSON.stringify({ queued: key }), {
+    			headers: {
+    				"content-type": "application/json;charset=UTF-8",
+    			},
+    		});
+    	}
+    
+    	async alarm() {
+    		const vals = await this.storage.list({ prefix: "item:" });
+    		if (vals.size === 0) {
+    			return;
+    		}
+    
+    		const response = await fetch("https://example.com/some-upstream-service", {
+    			method: "POST",
+    			headers: {
+    				"content-type": "application/json;charset=UTF-8",
+    			},
+    			body: JSON.stringify(Array.from(vals.values())),
+    		});
+    		if (!response.ok) {
+    			throw new Error(`Upstream rejected batch: ${response.status}`);
+    		}
+    
+    		// Delete only the keys sent in this batch so requests that arrived
+    		// during fetch() and their scheduled alarm remain intact.
+    		const keys = Array.from(vals.keys());
+    		for (let i = 0; i < keys.length; i += 128) {
+    			await this.storage.delete(keys.slice(i, i + 128));
+    		}
+    	}
+    }
+
+src/entry.pypy
+    
+    
+    from pyodide.ffi import to_js
     from workers import DurableObject, Response, WorkerEntrypoint, fetch
+    import json
     import time
+    import uuid
     
     # Worker
     class Default(WorkerEntrypoint):
@@ -95,71 +191,190 @@ If no new requests are received, no further alarms will be set until the next re
     		super().__init__(ctx, env)
     		self.storage = ctx.storage
     
-    		@self.ctx.blockConcurrencyWhile
-    		async def initialize():
-    			vals = await self.storage.list(reverse=True, limit=1)
-    			self.count = 0
-    			if len(vals) > 0:
-    			    self.count = int(vals.keys().next().value)
-    
     	async def fetch(self, request):
-    		self.count += 1
+    		body = await request.text()
+    		key = f"item:{uuid.uuid4()}"
     
-    		# If there is no alarm currently set, set one for 10 seconds from now
-    		# Any further POSTs in the next 10 seconds will be part of this batch.
+    		# Store the request with a unique key before scheduling the alarm.
+    		await self.storage.put(key, body)
+    
+    		# If there is no alarm currently set, set one for 10 seconds from now.
+    		# Later requests can join the batch until the alarm reads the queue.
     		current_alarm = await self.storage.getAlarm()
     		if current_alarm is None:
-    			self.storage.setAlarm(int(time.time() * 1000) + 1000 * 10)
+    			await self.storage.setAlarm(int(time.time() * 1000) + 1000 * 10)
     
-    		# Add the request to the batch.
-    		await self.storage.put(self.count, await request.text())
     		return Response.json(
-    			{"queued": self.count}
+    			{"queued": key}
     		)
     
     	async def alarm(self):
-    		vals = await self.storage.list()
-    		await fetch(
-    			"http://example.com/some-upstream-service",
+    		vals = await self.storage.list(prefix="item:")
+    		if len(vals) == 0:
+    			return
+    
+    		response = await fetch(
+    			"https://example.com/some-upstream-service",
     			method="POST",
-    			body=list(vals.values())
+    			headers={"content-type": "application/json;charset=UTF-8"},
+    			body=json.dumps(list(vals.values())),
     		)
-    		await self.storage.deleteAll()
-    		self.count = 0
+    		if not response.ok:
+    			raise RuntimeError(f"Upstream rejected batch: {response.status}")
+    
+    		# Delete only the keys sent in this batch so requests that arrived
+    		# during fetch() and their scheduled alarm remain intact.
+    		keys = list(vals.keys())
+    		for i in range(0, len(keys), 128):
+    			await self.storage.delete(to_js(keys[i : i + 128]))
 
-The `alarm()` handler will be called once every 10 seconds. If an unexpected error terminates the Durable Object, the `alarm()` handler will be re-instantiated on another machine. Following a short delay, the `alarm()` handler will run from the beginning on the other machine.
+An outbound `fetch()` does not hold the input gate while it waits for the upstream response. New requests can enqueue entries during that wait. While `alarm()` is running, `getAlarm()` returns no pending alarm until another request schedules one.
 
-Finally, configure your Wrangler file to include a Durable Object [binding](https://developers.cloudflare.com/durable-objects/get-started/#4-configure-durable-object-bindings) and [migration](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/) based on the namespace and class name chosen previously.
+After a successful `2xx` response, the handler deletes only the keys it read for that batch, in groups of up to 128. This leaves newer entries and their scheduled alarm intact.
+
+If `fetch()` throws or the upstream returns a non-`2xx` response, the handler throws before deleting the entries. The [Alarms API](https://developers.cloudflare.com/durable-objects/api/alarms/#alarm) retries a failed alarm with backoff up to six times, unless a newer alarm is already scheduled. A newer alarm reads the retained entries along with any new ones. If retries run out, the entries stay queued until another alarm is scheduled.
+
+Ensure that the upstream endpoint is idempotent. The same entries may be sent again if the upstream processes them without the Worker receiving the response or having finished deleting the entries.
+
+## Configure the Worker
+
+Use the configuration for your language to bind `BATCHER` to the `Batcher` class and [create its SQLite-backed namespace](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/).
+
+### JavaScript and TypeScript
+
+Save the TypeScript example as `src/index.ts`. For JavaScript, save it as `src/index.js` and change the entrypoint path to match.
+
+With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), configure the class and binding in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). With Wrangler, use your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "durable-object-alarm",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-30",
+    	exports: {
+    		Batcher: exports.durableObject({ storage: "sqlite" }),
+    	},
+    	env: {
+    		BATCHER: bindings.durableObject({
+    			worker: "durable-object-alarm",
+    			exportName: "Batcher",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
-    	"$schema": "./node_modules/wrangler/config-schema.json",
-    	"name": "durable-object-alarm",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"durable_objects": {
-    		"bindings": [
-    			{
-    				"name": "BATCHER",
-    				"class_name": "Batcher"
-    			}
-    		]
-    	},
-    	"migrations": [
-    		{
-    			"tag": "v1",
-    			"new_sqlite_classes": [
-    				"Batcher"
-    			]
-    		}
-    	]
+      "$schema": "./node_modules/wrangler/config-schema.json",
+      "name": "durable-object-alarm",
+      "main": "src/index.ts",
+      // Set this to today's date
+      "compatibility_date": "2026-12-30",
+      "upload_source_maps": true,
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "BATCHER",
+            "class_name": "Batcher"
+          }
+        ]
+      },
+      "exports": {
+        "Batcher": {
+          "type": "durable-object",
+          "storage": "sqlite"
+        }
+      }
     }
     
     
-    "$schema" = "./node_modules/wrangler/config-schema.json"
     name = "durable-object-alarm"
     main = "src/index.ts"
+    # Set this to today's date
+    compatibility_date = "2026-12-30"
     upload_source_maps = true
+    
+    [[durable_objects.bindings]]
+    name = "BATCHER"
+    class_name = "Batcher"
+    
+    [exports.Batcher]
+    type = "durable-object"
+    storage = "sqlite"
+
+Deploy the Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
+
+### Python
+
+Save the Python example as `src/entry.py`. Follow the [Python Workers package setup](https://developers.cloudflare.com/workers/languages/python/packages/) to add `workers-py` and `workers-runtime-sdk` as development dependencies and run the Worker locally.
+    
+    
+    {
+      "$schema": "./node_modules/wrangler/config-schema.json",
+      "name": "durable-object-alarm",
+      "main": "src/entry.py",
+      // Set this to today's date
+      "compatibility_date": "2026-12-30",
+      "compatibility_flags": [
+        "python_workers"
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "BATCHER",
+            "class_name": "Batcher"
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "tag": "v1",
+          "new_sqlite_classes": [
+            "Batcher"
+          ]
+        }
+      ]
+    }
+    
+    
+    name = "durable-object-alarm"
+    main = "src/entry.py"
+    # Set this to today's date
+    compatibility_date = "2026-12-30"
+    compatibility_flags = ["python_workers"]
     
     [[durable_objects.bindings]]
     name = "BATCHER"
@@ -167,7 +382,12 @@ Finally, configure your Wrangler file to include a Durable Object [binding](http
     
     [[migrations]]
     tag = "v1"
-    new_sqlite_classes = [ "Batcher" ]
+    new_sqlite_classes = ["Batcher"]
+
+Deploy the Python Worker:
+    
+    
+    uv run pywrangler deploy
 
 [PreviousUse RpcTarget class to handle Durable Object metadata](https://developers.cloudflare.com/durable-objects/examples/reference-do-name-using-init/)[NextDurable Object Time To Live](https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/
 title: SSH with Access for Infrastructure \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:50.873822+00:00
+fetched_at: 2026-12-30T09:06:24.093546+00:00
 ---
 
 # SSH with Access for Infrastructure · Cloudflare One docs
@@ -22,7 +22,7 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # SSH with Access for Infrastructure
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Connect the server to Cloudflare2\. Set up the client3\. Route traffic to the server Route by IP address Route by hostname 4\. Add a target5\. Add an infrastructure application6\. (Recommended) Configure network policies Catch-all block policy Allow Access infrastructure targets7\. Configure SSH server Generate a Cloudflare SSH CA Save the public key Modify your sshd_config file Reload your SSH server8\. (Optional) Require independent MFA for SSH9\. Connect as a userAllowed SSH actions  Available actions Backward compatibility Multiple matching policies Block file transfers Port forwarding security Denied actions Configure allowed SSH actionsSSH command logs Download encrypted SSH logs Export SSH logs with LogpushPost-quantum encryptionKnown limitations SSH features Session durationTroubleshooting 1\. Review Access policies 2\. Check client routing 3\. Check target connection 4\. Confirm user existence on the server 5\. Debug sshd_config file misconfiguration 6\. Get help
 
@@ -1364,7 +1364,7 @@ To ensure efficient resolution when [contacting support](https://developers.clou
 
   * Context: Briefly describe the scenario or use case (for example, where the user was, what they were trying to do).
 
-  * Reproduction steps: Describe the steps you took to reproduce the issue during troubleshhooting.
+  * Reproduction steps: Describe the steps you took to reproduce the issue during troubleshooting.
 
   * Timestamps: Be specific and include the exact time and time zone when the issue occurred.
 

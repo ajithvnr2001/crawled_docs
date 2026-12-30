@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
 title: SQLite-backed Durable Object Storage \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-23T08:30:50.025802+00:00
+fetched_at: 2026-12-30T09:06:22.528232+00:00
 ---
 
 # SQLite-backed Durable Object Storage · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-23T08:30:50.025802+00:00
 
 # SQLite-backed Durable Object Storage
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccess storageSQL API exec databaseSizePITR (Point In Time Recovery) API getCurrentBookmark getBookmarkForTime onNextSessionRestoreBookmarkExport a SQLite databaseSynchronous KV API get put delete listAsynchronous KV API get put delete listAlarms getAlarm setAlarm deleteAlarmOther deleteAll transactionSync transaction syncStorage properties sqlRelated resources
 
@@ -58,7 +58,7 @@ Creating new namespaces with the [key-value storage backend](https://developers.
 
 Storage billing on SQLite-backed Durable Objects
 
-Storage billing for SQLite-backed Durable Objects will be enabled in January 2026, with a target date of January 7, 2026 (no earlier). Only SQLite storage usage on and after the billing target date will incur charges. For more information, refer to [Billing for SQLite Storage](https://developers.cloudflare.com/changelog/post/2025-12-12-durable-objects-sqlite-storage-billing/).
+On Workers Paid, SQLite rows read, rows written, and stored data are billed after included usage. Workers Free has separate storage limits. For current allowances and rates, refer to [SQLite storage pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/#sqlite-storage-backend).
 
 ## Access storage
 
@@ -221,7 +221,7 @@ For predictable behavior, fully consume cursors synchronously before the next `a
   * `toArray()`
     * Iterates through remaining cursor value(s) and returns an array of returned row objects.
   * `one()`
-    * Returns a row object if query result has exactly one row. If query result has zero rows or more than one row, `one()` throws an exception.
+    * Returns the remaining row object when exactly one unconsumed row remains from the current cursor position. If no unconsumed rows remain or more than one unconsumed row remains, `one()` throws an exception. To verify that the full query result contains exactly one row, call `one()` on a fresh cursor before advancing it.
   * `raw()`: `Iterator`
     * Returns an Iterator over the same query results, with each row as an array of column values (with no column names) rather than an object.
     * Returned Iterator supports `next()` and `toArray()` methods above.
@@ -261,7 +261,7 @@ For predictable behavior, fully consume cursors synchronously before the next `a
     * The number of rows read so far as part of this SQL `query`. This may increase as you iterate the cursor. The final value is used for [SQL billing](https://developers.cloudflare.com/durable-objects/platform/pricing/#sqlite-storage-backend).
   * `rowsWritten`: `number`
     * The number of rows written so far as part of this SQL `query`. This may increase as you iterate the cursor. The final value is used for [SQL billing](https://developers.cloudflare.com/durable-objects/platform/pricing/#sqlite-storage-backend).
-  * Any numeric value in a column is affected by JavaScript's 52-bit precision for numbers. If you store a very large number (in `int64`), then retrieve the same value, the returned value may be less precise than your original number.
+  * SQLite stores signed 64-bit integers. A value returned as a JavaScript `Number` can lose precision outside the range from `Number.MIN_SAFE_INTEGER` to `Number.MAX_SAFE_INTEGER`. To retrieve a large integer exactly, select it as text using `CAST(column_name AS TEXT)`.
 
 
 
@@ -320,7 +320,7 @@ Convert query results to an array of row values arrays:
       let resultsArray = cursor.raw().toArray();
     
       // Returns ["artistid","artistname"]
-      let columnNameArray = this.sql.exec("SELECT * FROM artist;").columnNames.toArray();
+      const columnNames = cursor.columnNames;
 
 Get first row object of query results:
     
@@ -495,12 +495,9 @@ For the size of keys and values refer to [SQLite-backed Durable Object limits](h
 ### `list`
 
   * `ctx.storage.kv.list(options `Object` optional)`: `Iterable<string, any>`
-    * Returns all keys and values associated with the current Durable Object in ascending sorted order based on the keys' UTF-8 encodings.
-
-    * The type of each returned value in the [`Iterable` ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) will be whatever was previously written for the corresponding key.
-
-    * Be aware of how much data may be stored in your Durable Object before calling this version of `list` without options because all the data will be loaded into the Durable Object's memory, potentially hitting its [limit](https://developers.cloudflare.com/durable-objects/platform/limits/). If that is a concern, pass options to `list` as documented below.
-
+    * Returns a cursor-backed [`Iterable` ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) over keys and values associated with the current Durable Object in ascending sorted order based on the UTF-8 encoding of each key.
+    * Iterates incrementally, advancing the underlying SQLite cursor and deserializing one `[key, value]` pair per iteration step. The type of each returned value matches the value previously written for the corresponding key.
+    * Calling `ctx.storage.kv.list()` without options does not load all stored data into memory at once. However, materializing the full iterator into memory (for example, with `Array.from()` or `new Map()`) — or calling the asynchronous `ctx.storage.list()` without options — loads all matching entries into memory and can exceed the Durable Object [memory limit](https://developers.cloudflare.com/durable-objects/platform/limits/). To bound the returned entries, pass filtering options such as `prefix`, `start`, `end`, or `limit`.
 
 
 
@@ -556,7 +553,11 @@ For the size of keys and values refer to [SQLite-backed Durable Object limits](h
 
   * `put(key `string`, value `any`, options `Object` optional)`: `Promise`
 
-    * Stores the value and associates it with the given key. The value can be any type supported by the [structured clone algorithm ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm), which is true of most types.
+    * Stores the value under the given key. The value must be supported by the [structured clone algorithm ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) and cannot be `undefined`.
+
+Passing `undefined` as `value` fails with a `TypeError` without writing to storage. If [`capture_async_api_throws`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#do-not-throw-from-async-functions) is enabled (the default for compatibility dates on or after `2022-10-31`), `put()` returns a rejected promise. Otherwise, `put()` throws synchronously.
+
+To store an explicit empty value, pass `null`. To remove a key, use `delete()`.
 
 The size of keys and values have different limits depending on the Durable Object storage backend you are using. Refer to either:
 
@@ -569,8 +570,8 @@ On a KV-backed Durable Object, if the serialized value exceeds the 128 KiB (1310
 
   * `put(entries `Object`, options `Object` optional)`: `Promise`
 
-    * Takes an Object and stores each of its keys and values to storage.
-    * Each value can be any type supported by the [structured clone algorithm ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm), which is true of most types.
+    * Stores entries with values other than `undefined`. Those values must be supported by the [structured clone algorithm ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm).
+    * `put()` skips entries whose value is `undefined`, leaving any existing values for those keys unchanged. This does not apply to nested properties. For example, `put({ key: { field: undefined } })` stores the object with its `field` property intact. To store an explicit empty value, pass `null`. To remove a key, use `delete()`.
     * Supports up to 128 key-value pairs at a time. The size of keys and values have different limits depending on the flavor of Durable Object you are using. Refer to either: 
       * [SQLite-backed Durable Object limits](https://developers.cloudflare.com/durable-objects/platform/limits/#sqlite-backed-durable-objects-general-limits)
       * [KV-backed Durable Object limits](https://developers.cloudflare.com/durable-objects/platform/limits/#key-value-backed-durable-objects-general-limits)
@@ -615,11 +616,14 @@ On a KV-backed Durable Object, if the serialized value exceeds the 128 KiB (1310
 
 Automatic write coalescing
 
-If you invoke `put()` (or `delete()`) multiple times without performing any `await` in the meantime, the operations will automatically be combined and submitted atomically. In case of a machine failure, either all of the writes will have been stored to disk or none of the writes will have been stored to disk.
+If you invoke `put()` (or `delete()`) multiple times without yielding to the event loop (for example, without awaiting I/O in between), the runtime combines and submits the operations atomically. In case of a machine failure, either all of the writes persist to disk or none of them do.
 
-Write buffer behavior
+Write buffer and backpressure behavior
 
-The `put()` method returns a `Promise`, but most applications can discard this promise without using `await`. The `Promise` usually completes immediately, because `put()` writes to an in-memory write buffer that is flushed to disk asynchronously. However, if an application performs a large number of `put()` without waiting for any I/O, the write buffer could theoretically grow large enough to cause the isolate to exceed its 128 MB memory limit. To avoid this scenario, such applications should use `await` on the `Promise` returned by `put()`. The system will then apply backpressure onto the application, slowing it down so that the write buffer has time to flush. Using `await` will disable automatic write coalescing.
+  * **SQLite-backed Durable Objects** : `put()` writes directly to the local SQLite database and returns an already-resolved `Promise`. Awaiting `put()` does not apply backpressure and does not flush writes or split an implicit transaction, because the implicit commit waits for the next turn of the event loop rather than a resolved microtask. To wait explicitly for scheduled writes to complete, call `await ctx.storage.sync()`.
+  * **Legacy KV-backed Durable Objects** : `put()` returns a `Promise` that usually resolves immediately because `put()` writes to an in-memory write buffer that flushes to disk asynchronously, so most applications can discard this promise without using `await`. However, if an application performs a large number of `put()` calls without waiting for I/O, the write buffer can grow large enough to cause the isolate to exceed its 128 MB memory limit. To avoid this scenario, `await` the `Promise` returned by `put()` so the runtime applies backpressure and gives the write buffer time to flush. On legacy KV-backed Durable Objects, using `await` disables automatic write coalescing.
+
+
 
 ### list
 

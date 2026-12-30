@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/zone-level/
 title: Zone-level authenticated origin pulls \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:14.255975+00:00
+fetched_at: 2026-12-30T09:06:26.632703+00:00
 ---
 
 # Zone-level authenticated origin pulls · Cloudflare SSL/TLS docs
@@ -22,13 +22,13 @@ Origin server[Authenticated Origin Pulls (mTLS)](https://developers.cloudflare.c
 
 # Zone-level
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDurable Object requestsBefore you begin1\. Upload your certificate to Cloudflare2\. Upload the CA certificate to your origin3\. Configure origin to accept client certificates4\. Enable zone-level Authenticated Origin Pulls5\. Enforce validation check on your origin6\. (Optional) Set up expiration alertsFurther options
 
 When you enable zone-level Authenticated Origin Pulls (AOP), all proxied traffic to your zone is authenticated at the origin web server using a certificate that you upload. Unlike [global AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/), which uses a Cloudflare-provided certificate shared across all accounts, zone-level AOP uses your own certificate for stricter security.
 
-[Global](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/), zone-level, and [per-hostname](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/per-hostname/) AOP are independent configurations. Enabling or disabling one does not affect the others.
+[Global](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/), zone-level, and [per-hostname](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/per-hostname/) AOP are designed to be independent configurations, but a [known issue](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#known-issue-aop-levels-can-affect-each-other) can cause a change at one level to stop Cloudflare from presenting a certificate configured at another level. Review the known issue before you change AOP settings on a production zone.
 
 ## Durable Object requests
 
@@ -84,6 +84,10 @@ OpenSSL example
     basicConstraints=CA:FALSE
 
 ## 1\. Upload your certificate to Cloudflare
+
+Global AOP is enabled
+
+If global AOP is enabled and zone-level AOP is disabled, uploading a zone-level certificate can stop Cloudflare from presenting any client certificate to your origin. To reduce the risk, enable zone-level AOP before you upload your certificate, make sure your origin trusts both the Cloudflare global certificate and your new certificate, and confirm in your origin logs that Cloudflare presents the expected certificate. Refer to [Known issue: AOP levels can affect each other](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#known-issue-aop-levels-can-affect-each-other) for details.
 
   1. Go to the **Origin Server** page.
 

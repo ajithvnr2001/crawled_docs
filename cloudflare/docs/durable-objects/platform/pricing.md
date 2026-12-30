@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/platform/pricing/
 title: Pricing \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T08:29:47.251389+00:00
+fetched_at: 2026-12-30T09:06:23.643509+00:00
 ---
 
 # Pricing · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-24T08:29:47.251389+00:00
 
 # Pricing
 
-Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCompute billingStorage billing SQLite storage backend Key-value storage backendControl usage costsCompute billing examples Example 1 Example 2 Example 3 Example 4Frequently Asked Questions When does a Durable Object incur duration charges? Does an empty table / SQLite database contribute to my storage? Does metadata stored in Durable Objects count towards my storage?
 
@@ -88,7 +88,7 @@ The [Durable Objects Storage API](https://developers.cloudflare.com/durable-obje
 
 Storage billing on SQLite-backed Durable Objects
 
-Storage billing for SQLite-backed Durable Objects will be enabled in January 2026, with a target date of January 7, 2026 (no earlier). Only SQLite storage usage on and after the billing target date will incur charges. For more information, refer to [Billing for SQLite Storage](https://developers.cloudflare.com/changelog/post/2025-12-12-durable-objects-sqlite-storage-billing/).
+On Workers Paid, SQLite rows read, rows written, and stored data are billed after included usage. Workers Free has separate storage limits. For current allowances and rates, refer to [SQLite storage pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/#sqlite-storage-backend).
 
 | Workers Free plan | Workers Paid plan  
 ---|---|---  
@@ -178,7 +178,7 @@ In this scenario, the estimated monthly cost would be calculated as:
 
 This example represents a moderately trafficked Durable Objects based application using WebSockets to broadcast game, chat or real-time user state across connected clients:
 
-  * 100 Durable Objects have 50 WebSocket connections established to each of them.
+  * Each of 100 Durable Objects accepts 50 new WebSocket connections at the start of each daily eight-hour session. The clients disconnect at the end of the session.
   * Clients send approximately one message a minute for eight active hours a day, every day of the month.
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/
 title: Durable Object Time To Live \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:31.707203+00:00
+fetched_at: 2026-12-30T09:06:22.569790+00:00
 ---
 
 # Durable Object Time To Live · Cloudflare Durable Objects docs
@@ -18,11 +18,13 @@ fetched_at: 2026-10-13T08:48:31.707203+00:00
 
 # Durable Object Time To Live
 
-Implement a Time To Live (TTL) for Durable Object instances.
+Implement a Time To Live (TTL) to expire persisted state in a Durable Object after inactivity.
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-A common feature request for Durable Objects is a Time To Live (TTL) for Durable Object instances. Durable Objects give developers the tools to implement a custom TTL in only a few lines of code. This example demonstrates how to implement a TTL making use of `alarms`. While this TTL will be extended upon every new request to the Durable Object, this can be customized based on a particular use case.
+Use `alarms` to implement a Time To Live (TTL) that expires persisted state in a Durable Object after a period of inactivity. This example extends the TTL on every incoming request and deletes persisted storage when the alarm fires. You can adapt when the alarm resets to match your use case.
+
+Calling [`deleteAll()`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#deleteall) clears persisted storage, but it does not delete or shut down the Durable Object instance. The Durable Object ID remains routable, and the object may stay warm in memory until Cloudflare evicts it for inactivity. If your Durable Object caches expiring data in class fields or other in-memory state, clear or invalidate that in-memory state in `alarm()` as well. For more information on eviction and in-memory state, refer to [Durable Object lifecycle](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/).
 
 Be careful when calling `setAlarm` in the Durable Object class constructor
 
@@ -41,12 +43,13 @@ In this example the TTL is extended upon every new fetch request to the Durable 
       }
     
       async fetch(_request) {
-        // Extend the TTL immediately following every fetch request to a Durable Object.
+        // Extend the persisted-state TTL on every incoming request.
         await this.ctx.storage.setAlarm(Date.now() + this.timeToLiveMs);
         ...
        }
     
       async alarm() {
+        // Clear persisted storage. Also reset any cached in-memory state here.
         await this.ctx.storage.deleteAll();
       }
     }
@@ -76,12 +79,13 @@ In this example the TTL is extended upon every new fetch request to the Durable 
       }
     
       async fetch(_request: Request) {
-        // Extend the TTL immediately following every fetch request to a Durable Object.
+        // Extend the persisted-state TTL on every incoming request.
         await this.ctx.storage.setAlarm(Date.now() + this.timeToLiveMs);
         ...
        }
     
       async alarm() {
+        // Clear persisted storage. Also reset any cached in-memory state here.
         await this.ctx.storage.deleteAll();
       }
     }
@@ -107,11 +111,12 @@ In this example the TTL is extended upon every new fetch request to the Durable 
     		super().__init__(ctx, env)
     
     	async def fetch(self, _request):
-    		# Extend the TTL immediately following every fetch request to a Durable Object.
+    		# Extend the persisted-state TTL on every incoming request.
     		await self.ctx.storage.setAlarm(int(time.time() * 1000) + self.timeToLiveMs)
     		...
     
     	async def alarm(self):
+    		# Clear persisted storage. Also reset any cached in-memory state here.
     		await self.ctx.storage.deleteAll()
     
     # Worker

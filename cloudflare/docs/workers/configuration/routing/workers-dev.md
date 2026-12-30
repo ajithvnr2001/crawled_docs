@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/routing/workers-dev/
 title: workers.dev \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T09:16:20.624282+00:00
+fetched_at: 2026-12-30T09:06:25.728923+00:00
 ---
 
 # workers.dev · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-29T09:16:20.624282+00:00
 
 # workers.dev
 
-Last updated Dec 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConfigure workers.devManage access to workers.devBrowser Integrity Check on workers.devReceive email on workers.dev Turn on email in the dashboard Turn on email with the cf CLIDisabling workers.dev Disabling workers.dev in the dashboard Disabling workers.dev in the Wrangler configuration fileLimitationsRelated resources
+OverviewConfigure workers.devManage access to workers.devBrowser Integrity Check on workers.devDisabling workers.dev Disabling workers.dev in the dashboard Disabling workers.dev in the Wrangler configuration fileLimitationsRelated resources
 
 Cloudflare Workers accounts come with a `workers.dev` subdomain that is configurable in the Cloudflare dashboard. Your `workers.dev` subdomain allows you getting started quickly by deploying Workers without first onboarding your custom domain to Cloudflare.
 
@@ -79,58 +79,6 @@ To allow automated clients to reach your Worker:
 
 
 
-## Receive email on `workers.dev`
-
-A Worker that exports an [`email()` handler](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) can also receive email at `<YOUR_WORKER_NAME>@<YOUR_SUBDOMAIN>.workers.dev`. The `workers.dev` route of the Worker must be enabled. Workers named `postmaster` or `abuse` cannot receive email on `workers.dev`.
-
-This feature is in beta. During the beta, the email address is off by default.
-
-### Turn on email in the dashboard
-
-To turn on the email address of a Worker:
-
-  1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
-
-[ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-  2. In **Overview** , select your Worker.
-
-  3. Go to **Settings** > **Trigger events**.
-
-  4. Under **Email triggers** , turn on the `workers.dev` email address.
-
-![Worker Settings tab, with the workers.dev email address turned on in the Email triggers card under Trigger events.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2052,height=1200,format=webp/_astro/workers-dev-email-trigger.BJ9X7a7T.png)
-  5. Select **Save**.
-
-
-
-
-### Turn on email with the `cf` CLI
-
-To turn on the email address of a Worker, include the following in your Worker's [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/):
-
-cloudflare.config.tsts
-    
-    
-    import { defineConfig } from "cf/config";
-    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
-    
-    export default defineConfig({
-    	worker: {
-    		name: "my-worker",
-    		entrypoint,
-    		compatibilityDate: "<COMPATIBILITY_DATE>",
-    		workersDev: { url: true, email: true },
-    	},
-    });
-
-Run `cf deploy` to apply the configuration.
-
-After you turn on the email address, wait about one minute before you send email to it. Email that arrives earlier can bounce.
-
-Caution
-
-If you turn on the email address in the Cloudflare dashboard but do not update your Worker's `cloudflare.config.ts`, the next deploy resets it to the default. During the beta, this turns the email address off.
-
 ## Disabling `workers.dev`
 
 ### Disabling `workers.dev` in the dashboard
@@ -163,7 +111,7 @@ To disable the `workers.dev` route for a Worker, include the following in your W
     
     workers_dev = false
 
-When you redeploy your Worker with this change, the `workers.dev` route will be disabled. The `workers.dev` email address stops receiving email too. Disabling your `workers.dev` route does not disable [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/), [Preview URLs](https://developers.cloudflare.com/workers/previews/), or Deployment URLs.
+When you redeploy your Worker with this change, the `workers.dev` route will be disabled. Disabling your `workers.dev` route does not disable [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/), [Preview URLs](https://developers.cloudflare.com/workers/previews/), or Deployment URLs.
 
 If you do not specify `workers_dev = false` but add a [`routes` component](https://developers.cloudflare.com/workers/wrangler/configuration/#routes) to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/), the value of `workers_dev` will be inferred as `false` on the next deploy.
 

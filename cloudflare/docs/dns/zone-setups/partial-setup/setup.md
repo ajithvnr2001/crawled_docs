@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dns/zone-setups/partial-setup/setup/
 title: Set up a partial zone (CNAME setup) \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:03.115099+00:00
+fetched_at: 2026-12-30T09:06:25.815141+00:00
 ---
 
 # Set up a partial zone (CNAME setup) · Cloudflare DNS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:11:03.115099+00:00
 
 # Setup
 
-Last updated Jul 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dns/zone-setups/partial-setup/setup/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Convert your zone and review DNS records2\. Verify ownership for your domain3\. Add DNS recordsOther record types
 
@@ -49,6 +49,8 @@ A CNAME setup (partial) is only available to customers on a Business or Enterpri
 If you are only using [Universal SSL](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/) prior to converting your zone, a certificate will be provisioned for your subdomains only after each of the respective DNS records (step 3 below) are [proxied](https://developers.cloudflare.com/dns/proxy-status/). Refer to [Enable Universal SSL](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/enable-universal-ssl/#partial-dns-setup) for details.
 
 If your domain is sensitive to downtime, instead of using Universal SSL, consider using an [advanced certificate](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/) with [delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/#setup).
+
+Without Delegated DCV, a certificate renewal that uses TXT requires you to add new DCV records at your authoritative DNS provider. For details, refer to [Certificate renewal falling back to TXT](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#certificate-renewal-falling-back-to-txt).
 
 
 

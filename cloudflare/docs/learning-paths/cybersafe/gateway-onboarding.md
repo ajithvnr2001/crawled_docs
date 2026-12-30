@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/cybersafe/gateway-onboarding/
 title: Onboarding Cloudflare Gateway \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:46.313377+00:00
+fetched_at: 2026-12-30T09:06:23.497477+00:00
 ---
 
 # Onboarding Cloudflare Gateway · Cloudflare Learning Paths
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:46.313377+00:00
 
 # Onboarding Cloudflare Gateway
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/cybersafe/gateway-onboarding/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewObjectives
 
@@ -30,7 +30,7 @@ By the end of this module, you will be able to:
 
   * Explain the different methods to proxy your traffic to Gateway.
   * Create a Gateway location and understand its purpose.
-  * Verify your Gateway environment by proxing local DNS traffic.
+  * Verify your Gateway environment by proxying local DNS traffic.
   * Create a test policy to validate functionality.
   * Deploy Cloudflare's recommended CIPA rule.
   * Customize the block page to ensure a seamless look and feel.

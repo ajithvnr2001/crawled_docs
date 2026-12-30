@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/radar/glossary/
 title: Glossary \u00b7 Cloudflare Radar docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:41.108571+00:00
+fetched_at: 2026-12-30T09:06:24.464854+00:00
 ---
 
 # Glossary · Cloudflare Radar docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-20T09:50:41.108571+00:00
 
 # Glossary
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAI bot and crawler trafficApplication-level attacksAuthentication methodsAutonomous systemsAutonomous system typesAutonomous System Provider Authorization (ASPA)BGP announcementsBGP route leaksBGP origin hijacksBGP real-time routesBot vs. human trafficCertificatesCertificate TransparencyConnection characteristicsConnection qualityContent categoriesDNSDNS magnitudeDomain rankingsGeographical distributionHTTP originsInternet outagesInternet services rankingInternet traffic trendsIP address geolocationIPv6 adoptionIQIIRR AS-SETsLeaked credentialsMobile operating systemsMost observed TLDsNetwork-level DDoS attacksPost-quantum encryption adoptionPost-quantum origin supportRobots.txtTCP resets and timeoutsTLD nameserver performanceThreat categoriesThreat classificationTraffic type filterTrendsVerified botsVisitor locationWeb crawlersWHOISWorkers AI
 
@@ -108,7 +108,7 @@ By default, the route visualization shows paths from the originating AS to [Tier
 
 Above the visualization, a table details the prefix origin, including the originating AS, its visibility percentage across route collectors, and [RPKI ↗︎](https://blog.cloudflare.com/rpki-details/) validation status (`valid`, `invalid`, `unknown`).
 
-Hovering over a link in the diagram reveals a tooltip with the connected ASNs, the observing BGP route collectors (from [RIPE RIS ↗︎](https://ris.ripe.net/docs/route-collectors/) and [RouteViews ↗︎](https://www.routeviews.org/routeviews/collectors/)), and the last update timestamp.
+Hovering over a link in the diagram reveals a tooltip with the connected ASNs, the observing BGP route collectors (from [RIPE RIS ↗︎](https://ris.ripe.net/docs/route-collectors/) and [RouteViews ↗︎](https://www.routeviews.org/routeviews/map/)), and the last update timestamp.
 
 ## Bot vs. human traffic
 
@@ -268,7 +268,7 @@ Currently, we only include AI-focused user agents listed in the [ai.robots.txt �
 
 In the Transmission Control Protocol (TCP), client-initiated connection resets (via the RST flag, TCP's "panic button") are atypical, and indicate to the server that _something went wrong_ requiring the connection to be closed immediately. Similarly, connection timeouts (where the server closes a connection due to an unresponsive client) should not happen in conventional data exchanges. For comparison, a typical TCP connection consists of a 3-way handshake initiated by a client with a SYN packet to the server, then a data exchange moderated with ACK and PSH flags in the data packets, and finally a graceful close initiated from either side with a FIN packet. A FIN close is considered graceful because it ensures both sides complete their data transfer before closing the connection. In contrast, a timeout or RST flag triggers a hard stop, even if data is waiting to be sent or acknowledged. See [RFC 9293 ↗︎](https://datatracker.ietf.org/doc/html/rfc9293) for more details on the TCP protocol.
 
-A TCP server may see timed-out or reset connections for a variety of reasons. Some are benign, such as client applications that lose connectivity or abruptly shut down (e.g., browsers cleaning up closed tabs or port scanners). Others are more concerning, such as [DoS attacks ↗︎](https://www.cloudflare.com/learning/ddos/syn-flood-ddos-attack/) or third-party interference. In some cases, a close examination of the packets in a connection can help to shed light on the reason for termination. For example, [Global, Passive Detection of Connection Tampering ↗︎](https://research.cloudflare.com/publications/SundaraRaman2023/) finds that certain packet patterns can be linked to middlebox connection tampering.
+A TCP server may see timed-out or reset connections for a variety of reasons. Some are benign, such as client applications that lose connectivity or abruptly shut down (for example, browsers cleaning up closed tabs, or port scanners). Others are more concerning, such as [DoS attacks ↗︎](https://www.cloudflare.com/learning/ddos/syn-flood-ddos-attack/) or third-party interference. In some cases, a close examination of the packets in a connection can help to shed light on the reason for termination. For example, [Global, Passive Detection of Connection Tampering ↗︎](https://research.cloudflare.com/sundararaman2023/) finds that certain packet patterns can be linked to middlebox connection tampering.
 
 On Cloudflare Radar’s [Security & Attacks page ↗︎](https://radar.cloudflare.com/security-and-attacks), you can view statistics on resets and timeouts from a sample of TCP connections to Cloudflare’s servers, broken down by how far the connection progressed before termination. The plot lines are defined as follows:
 

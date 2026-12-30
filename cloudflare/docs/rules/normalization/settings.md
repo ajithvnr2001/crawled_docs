@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/normalization/settings/
 title: URL normalization settings \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:49.361499+00:00
+fetched_at: 2026-12-30T09:06:24.532520+00:00
 ---
 
 # URL normalization settings · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:49.361499+00:00
 
 # URL normalization settings
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/normalization/settings/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewNormalization typeNormalize incoming URLsNormalize URLs to origin
 
@@ -26,7 +26,7 @@ The Cloudflare dashboard provides the following settings to manage URL normaliza
 
 ## Normalization type
 
-Default value: _RFC-3986_
+Default value: _Cloudflare_
 
 Selects the type of normalization to perform:
 

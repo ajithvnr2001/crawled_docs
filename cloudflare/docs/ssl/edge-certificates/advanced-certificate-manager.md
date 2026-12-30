@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/
 title: Advanced certificates \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:29.792438+00:00
+fetched_at: 2026-12-30T09:06:25.460992+00:00
 ---
 
 # Advanced certificates · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:29.792438+00:00
 
 # Advanced certificates
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat the add-on includesAvailabilityLimitationsMulti-level subdomain support Domain name length limits Wildcard coverage Hostnames per certificate Consistency across certificate authoritiesRelated resources
 
@@ -39,7 +39,7 @@ Advanced Certificate Manager allows you to:
     * Be issued by the certificate authority (CA) you choose.
     * Use your preferred validation method.
     * Have the validity period you choose.
-  * Automate domain control validation (DCV) for zones on a [CNAME setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/) using [delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/).
+  * Automate domain control validation (DCV) for zones on a [CNAME setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/) using [delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/), including renewals that [fall back to TXT](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#certificate-renewal-falling-back-to-txt).
   * Enable [Total TLS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/total-tls/) to automatically protect proxied hostnames.
   * Select a [custom trust store](https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/) for origin authentication.
   * Control [cipher suites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/customize-cipher-suites/) and [per-hostname minimum TLS version](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls/#per-hostname).

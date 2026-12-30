@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/platform/pricing/
 title: Pricing \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:46.377046+00:00
+fetched_at: 2026-12-30T09:06:24.337733+00:00
 ---
 
 # Pricing · Cloudflare Vectorize docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:46.377046+00:00
 
 # Pricing
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBilling metrics Calculating vector dimensions Usage examplesFrequently Asked Questions
 
@@ -48,7 +48,7 @@ Indexes | 100 | Unlimited, with a default limit of 50,000. First 50,000 included
 
 To calculate your potential usage, calculate the queried vector dimensions and the stored vector dimensions, and multiply by the unit price. The formula is defined as `((queried vectors + stored vectors) * dimensions * ($0.01 / 1,000,000)) + (stored vectors * dimensions * ($0.05 / 100,000,000))`
 
-  * For example, inserting 10,000 vectors of 768 dimensions each, and querying those 1,000 times per day (30,000 times per month) would be calculated as `((30,000 + 10,000) * 768) = 30,720,000` queried dimensions and `(10,000 * 768) = 7,680,000` stored dimensions (within the included monthly allocation)
+  * For example, an index with 10,000 vectors of 768 dimensions each and 30,000 queries in a month uses `(30,000 + 10,000) * 768 = 30,720,000` queried dimensions and `10,000 * 768 = 7,680,000` stored dimensions. Both totals fit within the Workers Paid allowances and exceed the Workers Free limits.
   * Separately, and excluding the included monthly allocation, this would be calculated as `(30,000 + 10,000) * 768 * ($0.01 / 1,000,000) + (10,000 * 768 * ($0.05 / 100,000,000))` and sum to $0.31 per month.
 
 
@@ -57,7 +57,7 @@ To calculate your potential usage, calculate the queried vector dimensions and t
 
 The following table defines a number of example use-cases and the estimated monthly cost for querying a Vectorize index. These estimates do not include the Vectorize usage that is part of the Workers Free and Paid plans.
 
-Workload | Dimensions per vector | Stored dimensions | Queries per month | Calculation | Estimated total  
+Workload | Dimensions per vector | Stored vectors | Queries per month | Calculation | Estimated total  
 ---|---|---|---|---|---  
 Experiment | 384 | 5,000 vectors | 10,000 | `((10000+5000)*384*(0.01/1000000)) + (5000*384*(0.05/100000000))` | $0.06 / mo included  
 Scaling | 768 | 25,000 vectors | 50,000 | `((50000+25000)*768*(0.01/1000000)) + (25000*768*(0.05/100000000))` | $0.59 / mo most  

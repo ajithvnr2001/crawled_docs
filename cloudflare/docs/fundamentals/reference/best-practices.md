@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/best-practices/
 title: Account and domain management best practices \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:13:59.882837+00:00
+fetched_at: 2026-12-30T09:06:22.360730+00:00
 ---
 
 # Account and domain management best practices · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-29T08:13:59.882837+00:00
 
 # Account and domain management best practices
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRelationships, partnerships, and business venturesEmail addressesBilling informationDeceased account holder or registrant
 
@@ -53,7 +53,7 @@ If you are operating a business, use an email address that is not tied to the do
 
 ## Billing information
 
-Most if not all online services have automated billing processes that will attempt to bill the current or default credit card on file. Maintaining your billing information to avoid any payment failure is critical, as this can cause service disruptions if there is a failed billing attempt that is not resovlved in a timely manner.
+Most if not all online services have automated billing processes that will attempt to bill the current or default credit card on file. Maintaining your billing information to avoid any payment failure is critical, as this can cause service disruptions if there is a failed billing attempt that is not resolved in a timely manner.
 
 ## Deceased account holder or registrant
 

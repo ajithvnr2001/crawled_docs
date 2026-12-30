@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/mongodb-tunnel/
 title: MongoDB SSH \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:23.218653+00:00
+fetched_at: 2026-12-30T09:06:24.299968+00:00
 ---
 
 # MongoDB SSH · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:10:23.218653+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Mongodb Tunnel
+  4. /MongoDB SSH
 
 
 
 # MongoDB SSH
 
-Last updated Jun 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/tutorials/mongodb-tunnel/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure Cloudflare AccessConfigure the Kubernetes deploymentConfigure Cloudflare Tunnel Create a Tunnel Delete the cert.pem file Configure Cloudflare TunnelConnect from a client
 
@@ -243,7 +243,7 @@ Store the `JSON` file as a Kubernetes secret.
 
 ### Configure Cloudflare Tunnel
 
-The previous setps used `cloudflared` to generate a credentials file for your Cloudflare account. When run as a service alongside the MongoDB Kubernetes deployment you will need to use a Docker image of `cloudflared`. Cloudflare makes an [official image available ↗︎](https://hub.docker.com/r/cloudflare/cloudflared) in DockerHub.
+The previous steps used `cloudflared` to generate a credentials file for your Cloudflare account. When run as a service alongside the MongoDB Kubernetes deployment you will need to use a Docker image of `cloudflared`. Cloudflare makes an [official image available ↗︎](https://hub.docker.com/r/cloudflare/cloudflared) in DockerHub.
 
 The configuration below will run a single replica of `cloudflared` as an ingress point alongside the MongoDB and SSH proxy services. `cloudflared` will proxy traffic to the SSH proxy service. The `cloudflared` instance will run as its own deployment in a different namespace and, if network policy allows, ingress to any service in the Kubernetes node.
 

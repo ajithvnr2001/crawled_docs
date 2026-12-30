@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/setup/post-delivery-deployment/bcc-journaling/journaling-setup/m365-journaling/
 title: Microsoft 365 journaling setup \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:38.572015+00:00
+fetched_at: 2026-12-30T09:06:23.729827+00:00
 ---
 
 # Microsoft 365 journaling setup · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:38.572015+00:00
 
 # Microsoft 365 journaling setup
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Integrate with Microsoft 365 Connect your domains2\. Configure journal ruleVerify successful deploymentVerify successful additionNext steps
 
@@ -119,7 +119,7 @@ To verify that the deployment has been successful and that your emails are being
 
 ## Verify successful addition
 
-To verift that your domain has been added successfully and that your emails are being scanned:
+To verify that your domain has been added successfully and that your emails are being scanned:
 
   1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), select **Email security**.
   2. Go to **Settings** > **Domain management** > **Domains** , then select **View**.

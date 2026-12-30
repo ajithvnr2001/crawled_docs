@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/queues/configuration/pull-consumers/
 title: Cloudflare Queues - Pull consumers \u00b7 Cloudflare Queues docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:40.182293+00:00
+fetched_at: 2026-12-30T09:06:22.904433+00:00
 ---
 
 # Cloudflare Queues - Pull consumers · Cloudflare Queues docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:40.182293+00:00
 
 # Pull consumers
 
-Last updated Jul 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/queues/configuration/pull-consumers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow to choose between push or pull consumer1\. Enable HTTP pull wrangler CLI2\. Consumer authentication Create API tokens3\. Pull messages Concurrent consumers4\. Acknowledge messagesContent typesNext steps
 
@@ -203,7 +203,7 @@ Note
 
 The [`pull`](https://developers.cloudflare.com/api/resources/queues/subresources/messages/methods/pull/) and [`ack`](https://developers.cloudflare.com/api/resources/queues/subresources/messages/methods/ack/) endpoints use the new `/queues/queue_id/messages/{action}` API format, as defined in the Queues API documentation.
 
-The undocumented `/queues/queue_id/{action}` endpoints are not supported and will be deprecated as of June 30th, 2024.
+For pull consumers, use the documented `/queues/queue_id/messages/{action}` endpoints. The legacy `/queues/queue_id/{action}` endpoints are unsupported.
 
 Each message object has five fields:
 

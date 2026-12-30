@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/sub-agents/
 title: Sub-agents \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:15.329831+00:00
+fetched_at: 2026-12-30T09:06:25.416572+00:00
 ---
 
 # Sub-agents · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:15.329831+00:00
 
 # Sub-agents
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startsubAgent SubAgentStub Requirements Notes for testingabortSubAgentdeleteSubAgentIntrospection and access control hasSubAgent listSubAgents onBeforeSubAgentParent and child identityClient routing useAgent({ sub }) Direct HTTP and WebSocket URLs Custom HTTP routing External typed RPCStorage isolationNaming and identityPatterns Parallel sub-agents Nested sub-agents Callback streamingScheduling and durable work Workflows from sub-agentsExampleRelated
 
@@ -72,7 +72,7 @@ Both classes must be exported from the worker entry point. No separate Durable O
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-09",
+      "compatibility_date": "2026-12-30",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -96,7 +96,7 @@ Both classes must be exported from the worker entry point. No separate Durable O
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-30"
     compatibility_flags = ["nodejs_compat"]
     
     [[durable_objects.bindings]]
@@ -734,9 +734,9 @@ For sub-agent workflow origins, `AgentWorkflow.agent` is RPC-only. Use it to cal
 
 ## Example
 
-### [Multi-session chat example](https://github.com/cloudflare/agents/tree/main/examples/multi-ai-chat)
+### [Agents as tools example](https://github.com/cloudflare/agents/tree/main/examples/agents-as-tools)
 
-Build an inbox where each chat is an AIChatAgent sub-agent with isolated state and direct client routing.
+Run sub-agents as tools during a chat turn and stream their work into the conversation.
 
 ## Related
 

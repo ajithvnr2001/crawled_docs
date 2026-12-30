@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T08:45:46.930704+00:00
+fetched_at: 2026-12-30T09:06:22.628508+00:00
 ---
 
 # Troubleshooting · Cloudflare AI Gateway docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-25T08:45:46.930704+00:00
 
 # Troubleshooting
 
-Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAuthentication errors 401 or unauthenticated errors 400: Provider credentials required (2044) 401: Provider credentials rejected (2009)Unified Billing and credit errors 403: Unified Billing not available for the request (2049) 402: Insufficient Unified Billing balance (2052) 402: Payment error (2021) 429: Unified Billing rate limit (2018) 503: Unified Billing temporarily unavailable (7005)Account access errors 403: AI Gateway is not enabled for this account (2042) 403: Feature not enabled (2036)DLP issuesRequest failures 400: Bad request (7003) Requests timing out Requests returning errors from the provider 500: Model execution failed (2002) 400: Failed to get response from provider (2005)Caching issues Requests not being cached Unexpected cache hits or misses
+OverviewAuthentication errors 401 or unauthenticated errors 400: Provider credentials required (2044) 401: Provider credentials rejected (2009) 403: Permission denied by the provider (2054)Unified Billing and credit errors 403: Unified Billing not available for the request (2049) 402: Insufficient Unified Billing balance (2052) 402: Payment error (2021) 429: Unified Billing rate limit (2018) 503: Unified Billing temporarily unavailable (7005)Account access errors 403: AI Gateway is not enabled for this account (2042) 403: Feature not enabled (2036)DLP issuesRequest failures 400: Bad request (7003) Requests timing out Requests returning errors from the provider 500: Model execution failed (2002) 400: Failed to get response from provider (2005)Caching issues Requests not being cached Unexpected cache hits or misses
 
 This page covers common issues when using AI Gateway. For provider-specific troubleshooting, refer to the relevant provider documentation.
 
@@ -73,6 +73,17 @@ To resolve the error:
 
 
 If the request uses [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/), AI Gateway returns HTTP `503` instead. Refer to 503: Unified Billing temporarily unavailable (7005).
+
+### 403: Permission denied by the provider (2054)
+
+On the `/ai/run` endpoint and the AI binding, AI Gateway returns HTTP `403` with error code `2054` when the provider refuses the request. The message starts with `Permission denied by the provider`, followed by details when they are available. Retrying right away usually does not help.
+
+To resolve the error:
+
+  * If you use your own provider key, check with the provider that the key has access to the model.
+  * If you use [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/), the provider may have restricted your account. Use your own provider key with [BYOK](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/), use a model from another provider, or [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
+
+
 
 ## Unified Billing and credit errors
 

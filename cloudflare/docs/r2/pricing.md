@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/pricing/
 title: Pricing \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T13:18:19.776022+00:00
+fetched_at: 2026-12-30T09:06:24.386074+00:00
 ---
 
 # Pricing · Cloudflare R2 docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-16T13:18:19.776022+00:00
 
 # Pricing
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewR2 pricing Free tier Storage usage Class A operations Class B operations Free operations Bandwidth Data retrieval Minimum storage durationBasin Catalog pricingData migration pricing Super Slurper SippyPricing calculatorR2 billing examples Standard storage example Infrequent access example Asset hostingCloudflare billing policyFrequently asked questions Will I be charged for failed requests to my R2 bucket?
 
@@ -97,7 +97,7 @@ For example:
 
   * Storing 1 GB constantly for 30 days will be charged as 1 GB-month.
   * Storing 3 GB constantly for 30 days will be charged as 3 GB-month.
-  * Storing 1 GB for 5 days, then 3 GB for the remaining 25 days will be charged as `1 GB * 5/30 month + 3 GB * 25/30 month = 2.66 GB-month`
+  * Storing 1 GB for 5 days and 3 GB for the remaining 25 days uses approximately 2.67 GB-month (`(1 GB × 5 + 3 GB × 25) / 30`). Cloudflare rounds this up to 3 GB-month before applying included usage and rates.
 
 
 
@@ -181,15 +181,15 @@ Data retrieval (processing) | (1,000 objects) * (1 GB per object) = 1,000 GB | N
   
 ### Infrequent access example
 
-If a user writes 1,000 objects in R2 Infrequent Access storage with an average size of 1 GB, stores them for 5 days, and then deletes them (delete operations are free), and during those 5 days each object is read 1,000 times, the estimated cost for the month would be:
+If a user writes 1,000 objects in R2 Infrequent Access storage with an average size of 1 GB, stores them for 5 days, and then deletes them (delete operations are free), and during those 5 days each object is read in full directly from R2 1,000 times, the estimated cost for the month would be:
 
 | Usage | Free Tier | Billable Quantity | Price  
 ---|---|---|---|---  
 Storage | (1,000 objects) * (1 GB per object) = 1,000 GB-months | NA | 1,000 GB-months | $10.00  
 Class A Operations | (1,000 objects) * (1 write per object) = 1,000 writes | NA | 1,000 | $9.00  
 Class B Operations | (1,000 objects) * (1,000 reads per object) = 1 million reads | NA | 1 million | $0.90  
-Data retrieval (processing) | (1,000 objects) * (1 GB per object) = 1,000 GB | NA | 1,000 GB | $10.00  
-**TOTAL** |  |  |  | **$29.90**  
+Data retrieval (processing) | (1,000 objects) * (1,000 reads per object) * (1 GB per read) = 1,000,000 GB | NA | 1,000,000 GB | $10,000.00  
+**TOTAL** |  |  |  | **$10,019.90**  
   
 Note that the minimal storage duration for infrequent access storage is 30 days, which means the billable quantity is 1,000 GB-months, rather than 167 GB-months.
 

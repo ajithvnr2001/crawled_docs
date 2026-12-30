@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/
 title: Secure your Stream \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:50.870785+00:00
+fetched_at: 2026-12-30T09:06:25.667528+00:00
 ---
 
 # Secure your Stream · Cloudflare Stream docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-04T02:58:50.870785+00:00
 
 # Secure your Stream
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSigned URLs / Tokens Making a video require signed URLsThree Ways to Generate Signed TokensOption 1: Using the /token endpoint Customizing default restrictionsOption 2: Using the Stream bindingOption 3: Using a signing key to create signed tokens Step 1: Call the /stream/key endpoint once to obtain a key Step 2: Generate tokens using the key Step 3: Rendering the video Revoking keysSupported Restrictions accessRules SchemaSecurity considerations Hotlinking Protection Allowed Origins Signed URLs
+OverviewSigned URLs / Tokens Making a video require signed URLsThree Ways to Generate Signed TokensOption 1: Using the /token endpoint Customizing default restrictionsOption 2: Using the Stream bindingOption 3: Using a signing key to create signed tokens Step 1: Call the /stream/key endpoint once to obtain a key Step 2: Generate tokens using the key Step 3: Rendering the video Revoking keysSupported Restrictions accessRules SchemaSecurity considerations Hotlinking Protection Allowed Origins Signed URLs WebRTC (WHEP) token expiration and key revocation
 
 ## Signed URLs / Tokens
 
@@ -386,6 +386,10 @@ To allow access to [MP4 or audio downloads](https://developers.cloudflare.com/st
 ### Revoking keys
 
 You can create up to 1,000 keys and rotate them at your convenience. Once revoked all tokens created with that key will be invalidated.
+
+Note
+
+For [WebRTC (WHEP)](https://developers.cloudflare.com/stream/webrtc/) playback, revoking a signing key blocks new sessions and reconnects, but does not disconnect viewers with already-established WebRTC sessions. For more information, refer to WebRTC (WHEP) token expiration and key revocation.
     
     
     curl --request DELETE \
@@ -514,9 +518,19 @@ You can also set allowed origins using the Stream binding:
 
 The Allowed Origins feature lets you specify which origins are allowed for playback. This feature works even if you are using your own video player. When using your own video player, Allowed Origins restricts which domain the HLS/DASH manifests and the video segments can be requested from.
 
+For [WebRTC (WHEP)](https://developers.cloudflare.com/stream/webrtc/) playback, Allowed Origins restricts embedding the built-in Stream Player iframe, but does not apply to direct requests to the WHEP endpoint (`/webRTC/play`). To restrict direct WHEP playback, use signed URLs.
+
 ### Signed URLs
 
 Combining signed URLs with embedding restrictions allows you to strongly control how your videos are viewed. This lets you serve only trusted users while preventing the signed URL from being hosted on an unknown site.
+
+### WebRTC (WHEP) token expiration and key revocation
+
+For [WebRTC (WHEP)](https://developers.cloudflare.com/stream/webrtc/) playback, Stream validates signed tokens during WHEP HTTP signaling (`POST`, `PATCH`, and `DELETE`), not continuously over the active media stream.
+
+Any new WHEP request using an expired token or a revoked signing key is rejected with `401 Unauthorized`.
+
+Once a viewer establishes a WebRTC peer connection, media flows directly over that connection and continues playing even if the token expires or its signing key is revoked. The viewer must present a new valid token only if the connection drops and attempts to reconnect. Unlike HLS and DASH — where players make recurring HTTP requests for playlists and media segments — expiring a token or revoking a signing key does not immediately disconnect active WHEP viewers.
 
 [PreviousStream Player API](https://developers.cloudflare.com/stream/viewing-videos/using-the-stream-player/using-the-player-api/)[NextDisplay thumbnails](https://developers.cloudflare.com/stream/viewing-videos/displaying-thumbnails/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/webrtc/
 title: Ultra-low Latency with WebRTC \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:53.645791+00:00
+fetched_at: 2026-12-30T09:06:25.771796+00:00
 ---
 
 # Ultra-low Latency with WebRTC · Cloudflare Stream docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-28T08:03:53.645791+00:00
 
 # Ultra-low Latency with WebRTC
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewStep 1: Create a live inputStep 2: Go live using WHIP Broadcasting from the browser Broadcasting from other software (OBS, FFmpeg)Step 3: Play live video using WHEPDebugging WebRTCSupported WHIP and WHEP clients WHIP for Broadcasting WHEP for PlaybackUsing WebRTC in native appsSupported broadcast codecsConformance with WHIP and WHEP specificationsLimitationsPricing
 
@@ -143,6 +143,10 @@ For a complete, no-dependency example of playing WebRTC in a browser, see the [F
 
 This URL can also be used with any client that supports the [WebRTC-HTTP Egress Protocol (WHEP) ↗︎](https://www.ietf.org/archive/id/draft-murillo-whep-01.html). See supported WHEP clients for a list of clients we have tested and confirmed compatibility with Cloudflare Stream.
 
+Signed URLs for WHEP playback
+
+When signed URLs are enabled on a live input, Stream validates tokens during WHEP HTTP signaling (`POST`, `PATCH`, and `DELETE`). Already-established WebRTC playback sessions continue streaming if a token expires or its signing key is revoked. Only new sessions and reconnects are rejected. For more information, refer to [WebRTC (WHEP) token expiration and key revocation](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/#webrtc-whep-token-expiration-and-key-revocation).
+
 ## Debugging WebRTC
 
   * **Chrome** : Navigate to `chrome://webrtc-internals` to view detailed logs and graphs.
@@ -212,6 +216,7 @@ You can find the specific version of WHIP and WHEP being used in the `protocol-v
   * Recording and live HLS playback are not yet supported
   * Simulcasting (restreaming via RTMP/SRT) is not supported
   * Live viewer counts are not supported
+  * Allowed Origins (`allowedOrigins`) is only enforced on the embedded Stream Player iframe, not on direct WHEP playback endpoints (`/webRTC/play`) — use [signed URLs](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/) to restrict direct WHEP playback
 
 
 

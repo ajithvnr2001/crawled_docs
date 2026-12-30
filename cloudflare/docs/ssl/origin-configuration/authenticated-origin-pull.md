@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/
 title: Authenticated Origin Pulls (mTLS) \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:36.795814+00:00
+fetched_at: 2026-12-30T09:06:26.587104+00:00
 ---
 
 # Authenticated Origin Pulls (mTLS) · Cloudflare SSL/TLS docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-09T14:29:36.795814+00:00
 
 # Authenticated Origin Pulls (mTLS)
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAvailabilityConfiguration levelsWhen to use your own certificatePost-quantum certificatesRelated topics
+OverviewAvailabilityConfiguration levelsKnown issue: AOP levels can affect each other Restore certificate presentation Reduce the risk of an outageWhen to use your own certificatePost-quantum certificatesRelated topics
 
 Authenticated Origin Pulls (AOP) helps ensure requests to your origin server come from the Cloudflare network, which provides an additional layer of security on top of [Full](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/) or [Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) encryption modes.
 
@@ -48,7 +48,7 @@ Availability | Yes | Yes | Yes | Yes
   
 ## Configuration levels
 
-AOP has three independent configuration levels. Each uses its own certificate and enablement setting, and each requires configuration on your origin server. Refer to the specific setup guides for details.
+AOP has three configuration levels. Each uses its own certificate and enablement setting, and each requires configuration on your origin server. Refer to the specific setup guides for details.
 
   * [Global](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/): Uses a Cloudflare-provided certificate that is shared across all Cloudflare accounts. Applies to all proxied traffic on the zone. This is the simplest setup but only guarantees that a request is coming from the Cloudflare network.
 
@@ -61,7 +61,49 @@ AOP has three independent configuration levels. Each uses its own certificate an
 
 Note
 
-[Global AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/), [zone-level AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/zone-level/), and [per-hostname AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/per-hostname/) are three independent configurations. Enabling or disabling one does not affect the others.
+[Global AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/), [zone-level AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/zone-level/), and [per-hostname AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/per-hostname/) are three configurations that are designed to work independently. A [known issue](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#known-issue-aop-levels-can-affect-each-other) can cause a change at one level to stop Cloudflare from presenting a certificate configured at another level.
+
+## Known issue: AOP levels can affect each other
+
+Global, zone-level, and per-hostname AOP are designed to work independently. However, global AOP (the [`tls_client_auth`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) zone setting) and zone-level and per-hostname AOP (the [`origin_tls_client_auth`](https://developers.cloudflare.com/api/resources/origin_tls_client_auth/subresources/settings/methods/update/) endpoints) are currently managed by separate systems that do not check each other's settings before they make changes.
+
+As a result, a change at one level can stop Cloudflare from presenting a client certificate that is configured at another level. When this happens, Cloudflare sends no client certificate to your origin, even though the dashboard can still show AOP as enabled. If your origin requires a client certificate, it rejects the connection, and visitors receive HTTP `520` or `525` errors.
+
+Known triggers:
+
+  * Uploading a zone-level certificate while zone-level AOP is disabled and global AOP is enabled.
+  * Enabling AOP in the dashboard, and then uploading a custom certificate.
+  * Uploading a certificate to the [Custom Origin Trust Store](https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/).
+
+
+
+Deleting the certificate you uploaded does not restore certificate presentation.
+
+### Restore certificate presentation
+
+Treat this as a recovery step, and run it in a maintenance window if your origin requires a client certificate. Repeating an upload or deletion on a production zone to test the behavior can cause another interruption.
+
+If your origin stops receiving a client certificate after one of these changes:
+
+  1. Turn global AOP off, and then turn it on again. Use the **Global** toggle on the **Authenticated Origin Pulls** tab, or the `tls_client_auth` zone setting.
+  2. If your origin still does not receive a client certificate, re-enable zone-level AOP. This restores certificate presentation in some cases.
+  3. Check your origin logs to confirm that Cloudflare presents the expected client certificate.
+
+
+
+### Reduce the risk of an outage
+
+Before you upload or change AOP certificates on a production zone:
+
+  * Configure your origin to trust both the certificate it accepts today and the new certificate or CA.
+  * If global AOP is enabled and you plan to use zone-level AOP, enable zone-level AOP first with the [Set Enablement for Zone](https://developers.cloudflare.com/api/resources/origin_tls_client_auth/subresources/settings/methods/update/) endpoint, and then upload your zone-level certificate.
+  * After each change, confirm in your origin logs that Cloudflare presents the expected client certificate. A successful upload response or an `active` certificate status does not confirm this.
+  * Try the change on a non-critical zone or a small number of hostnames first.
+  * Do not stop trusting your previous certificate until Cloudflare has successfully presented the new certificate for a sustained period.
+
+
+
+These steps reduce the risk but do not remove it, and you should not rely on disabling or deleting an uploaded certificate to roll back.
 
 ## When to use your own certificate
 

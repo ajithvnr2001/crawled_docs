@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/reference-architecture/design-guides/extending-cloudflares-benefits-to-saas-providers-end-customers/
 title: Extend Cloudflare's benefits to SaaS providers' end-customers \u00b7 Cloudflare Reference Architecture docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T06:28:14.853634+00:00
+fetched_at: 2026-12-30T09:06:22.692844+00:00
 ---
 
 # Extend Cloudflare's benefits to SaaS providers' end-customers · Cloudflare Reference Architecture docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-17T06:28:14.853634+00:00
 
 # Extend Cloudflare's benefits to SaaS providers' end-customers
 
-Last updated Oct 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntroductionBenefitsProducts included in this guideCloudflare for SaaS examples Standard fallback origin setup Standard fallback origin setup with regional services Cloudflare Tunnel as fallback origin setup with regional services Global Traffic Management (GTM) & Private Network Load Balancing as custom origin setupAutomationSummary
 
@@ -168,7 +168,6 @@ Several Cloudflare customers are currently using the Cloudflare for SaaS solutio
   * [Shopify ↗︎](https://www.cloudflare.com/case-studies/shopify/)
   * [Porsche Informatik ↗︎](https://www.cloudflare.com/case-studies/porsche-informatik/)
   * [Divio ↗︎](https://www.cloudflare.com/case-studies/divio/)
-  * [mogenius ↗︎](https://www.cloudflare.com/case-studies/mogenius/)
   * [Quickbutik ↗︎](https://www.cloudflare.com/case-studies/quickbutik/)
 
 

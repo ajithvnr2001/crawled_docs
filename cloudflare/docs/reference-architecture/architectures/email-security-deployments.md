@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/reference-architecture/architectures/email-security-deployments/
 title: Understanding Email Security Deployments \u00b7 Cloudflare Reference Architecture docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:32.373023+00:00
+fetched_at: 2026-12-30T09:06:22.747976+00:00
 ---
 
 # Understanding Email Security Deployments · Cloudflare Reference Architecture docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-27T07:31:32.373023+00:00
 
 # Understanding Email Security Deployments
 
-Last updated Oct 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntroductionStrengthen your email infrastructure with Cloudflare Email security Who is this reference architecture for and what will you learn?Email security deployment optionsChoose a deployment modelDeployment options Inline API BCC/Journaling MixedAutomated Post Delivery Submission HandlingSummary
 
@@ -51,9 +51,9 @@ Whether you are a seasoned security expert or a newcomer to Email security, this
 
 To build a stronger understanding of Cloudflare, we recommend the following resources:
 
-  * What is Cloudflare? | [Website ↗︎](https://www.cloudflare.com/what-is-cloudflare/) (five-minute read) or [Video ↗︎](https://www.cloudflare.com/what-is-cloudflare/video) (two minutes)
+  * What is Cloudflare? | [Website ↗︎](https://www.cloudflare.com/what-is-cloudflare/) (five-minute read)
   * [Cloudflare Blog ↗︎](https://blog.cloudflare.com/tag/cloud-email-security/) | [Email security ↗︎](https://blog.cloudflare.com/tag/cloud-email-security/) and [Phishing ↗︎](https://blog.cloudflare.com/tag/phishing/)
-  * CISA | [Phishing Guidance: Stopping the Attack Cycle at Phase One ↗︎](https://www.cisa.gov/publications/phishing-guidance-stopping-attack-cycle-phase-one)
+  * CISA | [Phishing Guidance: Stopping the Attack Cycle at Phase One ↗︎](https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one)
 
 
 
@@ -275,7 +275,7 @@ API and BCC/Journaling models are post-delivery solutions, integrating directly 
 
 Finally, the mixed deployment combines the benefits of Inline for external email protection (critical for systems like CRM or ticketing that ingest email) with BCC/Journaling for internal email evaluation.
 
-[PreviousAI Security for Apps](https://developers.cloudflare.com/reference-architecture/architectures/ai-security-for-apps/)[NextAI Vibe Coding Platform](https://developers.cloudflare.com/reference-architecture/diagrams/ai/ai-vibe-coding-platform/)
+[PreviousAI Security for Apps](https://developers.cloudflare.com/reference-architecture/architectures/ai-security-for-apps/)[NextIdentity-gated edge](https://developers.cloudflare.com/reference-architecture/architectures/identity-gated-edge/)
 
 Was this helpful?
 

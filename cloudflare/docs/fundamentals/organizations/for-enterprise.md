@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/organizations/for-enterprise/
 title: Organizations for Enterprise \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:19.188674+00:00
+fetched_at: 2026-12-30T09:06:23.336776+00:00
 ---
 
 # Organizations for Enterprise · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-04T08:48:19.188674+00:00
 
 # Organizations for Enterprise
 
-Last updated Nov 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWho is this for?Hierarchy structureExample: Company ASet up your Organization Prerequisites Create an Organization Assign accounts Create new accountsManage members Organization Super Administrator Implicit access Invite members Member authentication requirementsShare policiesView aggregate analyticsManage your Organization Rename your Organization Edit customer identification data View audit logs API TerraformWhat you cannot do Create sub-organizations Move accounts
 
@@ -113,7 +113,10 @@ Before you create an Organization:
 ### Create an Organization
 
   1. Log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com).
-  2. Select **Organizations**.
+  2. Select **Organizations**
+
+[ Go to **Organizations** ↗ ](https://dash.cloudflare.com/organizations)
+
   3. Select **Create organization**.
   4. Enter a name for the Organization.
   5. Select **Create**.

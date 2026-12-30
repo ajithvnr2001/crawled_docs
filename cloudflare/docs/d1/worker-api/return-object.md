@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/worker-api/return-object/
 title: Return objects \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:41.463048+00:00
+fetched_at: 2026-12-30T09:06:22.945729+00:00
 ---
 
 # Return objects · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:41.463048+00:00
 
 # Return objects
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/worker-api/return-object/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewD1Result ExampleD1ExecResult Example
 
@@ -144,9 +144,9 @@ The method [`D1Database::exec`](https://developers.cloudflare.com/d1/worker-api/
 
 Storing large numbers
 
-Any numeric value in a column is affected by JavaScript's 52-bit precision for numbers. If you store a very large number (in `int64`), then retrieve the same value, the returned value may be less precise than your original number.
+D1 stores signed 64-bit integers. A value returned as a JavaScript `Number` can lose precision outside the range from `Number.MIN_SAFE_INTEGER` to `Number.MAX_SAFE_INTEGER`. To retrieve a large integer exactly, select it as text using `CAST(column_name AS TEXT)`.
 
-[PreviousPrepared statement methods](https://developers.cloudflare.com/d1/worker-api/prepared-statements/)[NextSQL statements](https://developers.cloudflare.com/d1/sql-api/sql-statements/)
+[PreviousPrepared statement methods](https://developers.cloudflare.com/d1/worker-api/prepared-statements/)[NextCLI commands](https://developers.cloudflare.com/d1/cli-commands/)
 
 Was this helpful?
 

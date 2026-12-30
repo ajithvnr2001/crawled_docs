@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/model-context-protocol/protocol/tools/
 title: Tools \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:04:05.779943+00:00
+fetched_at: 2026-12-30T09:06:24.811917+00:00
 ---
 
 # Tools · Cloudflare Agents docs
@@ -22,21 +22,13 @@ fetched_at: 2026-10-28T08:04:05.779943+00:00
 
 # Tools
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDefine toolsTool resultsTool descriptionsInput validation with ZodServe tools with createMcpHandlerTools that need stateNext steps
 
 MCP tools are functions that an [MCP server](https://developers.cloudflare.com/agents/model-context-protocol/) exposes for clients to call. An LLM can invoke a tool to look up data, run a calculation, or call an API. The MCP server executes the tool and returns its result.
 
 Define tools on an `McpServer` from `@modelcontextprotocol/server` and serve it with [`createMcpHandler`](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/).
-
-Experimental WebMCP adapter
-
-The Agents SDK also includes the experimental `agents/experimental/webmcp` adapter for bridging tools from a remote MCP server to Chrome's native `navigator.modelContext` API. This API is under active development and may change between releases.
-
-### [WebMCP example](https://github.com/cloudflare/agents/tree/main/examples/webmcp)
-
-Bridge tools from a remote MCP server into Chrome's experimental WebMCP API.
 
 ## Define tools
 

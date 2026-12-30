@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/configure-device-agent/pac-files/
 title: Determine when to use PAC files \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:11.830957+00:00
+fetched_at: 2026-12-30T09:06:24.679552+00:00
 ---
 
 # Determine when to use PAC files · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Determine when to use PAC files
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat are PAC files? Use casesWhere are PAC files hosted?Create a PAC file Best practices
 
@@ -69,7 +69,7 @@ For detailed instructions on creating a PAC file, refer to [Enable Gateway proxy
 
   * Avoid complex logic and nested conditions, as they might slow down processing time.
   * Place frequently accessed URLs and conditions at the top for faster processing.
-  * Test your PAC file logic on multiple devices before deployment with tools such as an [online proxy PAC file tester ↗︎](https://thorsen.pm/proxyforurl).
+  * Test your PAC file logic on multiple devices before deployment with tools such as an [online proxy PAC file tester ↗︎](https://thorsenlabs.com/pac).
   * When users download a PAC file from a central location, the download must complete within 30 seconds or most browsers will time out.
   * Requests must complete with an HTTP response code `200`.
   * Requests must have an uncompressed body smaller than 1 MB (megabyte).

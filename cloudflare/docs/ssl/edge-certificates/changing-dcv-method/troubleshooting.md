@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/
 title: Troubleshooting Domain Control Validation \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:53.484536+00:00
+fetched_at: 2026-12-30T09:06:25.279482+00:00
 ---
 
 # Troubleshooting Domain Control Validation · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:53.484536+00:00
 
 # Troubleshooting
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick checklistRequest another DCV attemptBlocked validation URLRedirectionDNS settings and records CAA records Stale or conflicting DCV recordsCertificate authority (CA) errors Rate limiting CAA records block issuance Multiple perspective validation errors DNS lookup errors Rejected identifier Internal errorsDCV token values changedValidation method changed to TXT HTTP DCV not available for your certificate HTTP DCV configured but falling back to TXT over time Certificate renewal falling back to TXT
 
@@ -170,7 +170,7 @@ Selecting a different CA is only available with [Advanced Certificate Manager](h
 
 ### Rate limiting
 
-As mentioned in [Certificate authorities](https://developers.cloudflare.com/ssl/reference/certificate-authorities/), specific CAs may have their own limitations. If you use Let’s Encrypt and receive the error below, it means you hit the [duplicate certificate limit ↗︎](https://letsencrypt.org/docs/duplicate-certificate-limit/) imposed by Let's Encrypt.
+As mentioned in [Certificate authorities](https://developers.cloudflare.com/ssl/reference/certificate-authorities/), specific CAs may have their own limitations. If you use Let’s Encrypt and receive the error below, it means you hit the [duplicate certificate limit ↗︎](https://letsencrypt.org/docs/rate-limits/#new-certificates-per-exact-set-of-identifiers) imposed by Let's Encrypt.
 
 `The authority has rate limited these domains. Please wait for the rate limit to expire or try another authority.`
 
@@ -285,7 +285,11 @@ Once the fallback occurs, Cloudflare generates TXT tokens that you must place ma
 
 ### Certificate renewal falling back to TXT
 
-At certificate renewal, Cloudflare always attempts HTTP DCV first, regardless of the method used at initial issuance. Renewal completes automatically via HTTP only if all of the following conditions are met:
+Caution
+
+In a [partial (CNAME) setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/), a manually managed renewal that uses TXT stays in **Pending Validation** until you add the new TXT records at your authoritative DNS provider. To automate TXT renewals, use [Delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/) with an [advanced certificate](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/). Cloudflare manages the TXT records for you, but Delegated DCV does not make renewals use HTTP.
+
+For a certificate currently using TXT, automatic renewal via HTTP requires all of these conditions:
 
   * All hostnames on the certificate are proxied through Cloudflare.
   * All hostnames resolve to the Cloudflare IP addresses assigned to the zone.
@@ -293,9 +297,23 @@ At certificate renewal, Cloudflare always attempts HTTP DCV first, regardless of
 
 
 
-If any condition is not met, renewal falls back to your configured method and you must manually place new DCV records. Renewal tokens are generated 30 days before certificate expiry.
+Cloudflare generates renewal tokens when the auto renewal period starts, which depends on the certificate validity period. For certificates with a 90-day validity period, renewal starts 30 days before expiry. Advanced certificates with shorter validity periods, such as 30 or 14 days, enter renewal closer to expiry. For the auto renewal period of each validity period, refer to [Validity periods and renewal](https://developers.cloudflare.com/ssl/reference/certificate-validity-periods/).
 
-To avoid manual renewal steps in a partial setup, consider using [Delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/), which lets Cloudflare manage DCV on your behalf even when you control the authoritative DNS.
+#### Renewal checks by validation method
+
+Renewal checks depend on the current validation method of the certificate pack.
+
+**TXT certificates** : Cloudflare checks all three conditions, including the IP addresses assigned to the zone. If any check fails, the renewal uses TXT.
+
+**HTTP certificates** : Cloudflare keeps HTTP for the renewal and does not compare public DNS results with the IP addresses assigned to the zone. Cloudflare switches the renewal to TXT when the certificate no longer meets structural requirements, for example after you add a wildcard hostname. HTTP DCV can also fall back to TXT after continuous failures, as described in HTTP DCV configured but falling back to TXT over time.
+
+Therefore, two zones with the same DNS configuration can renew differently. A certificate already using HTTP skips the address comparison, while a certificate using TXT must pass it to switch to HTTP.
+
+#### Cloudflare IP address eligibility
+
+The address check compares public DNS results with the IP addresses assigned to your zone. A valid Cloudflare IP address fails this check when it is not assigned to your zone. This failure can occur even when the hostname is proxied and traffic reaches Cloudflare.
+
+To troubleshoot an unexpected TXT renewal, check the current validation method. Compare public DNS results for each hostname with the IP addresses assigned to your zone.
 
 [PreviousDomain control validation flow](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/dcv-flow/)[NextOverview](https://developers.cloudflare.com/ssl/edge-certificates/geokey-manager/)
 
