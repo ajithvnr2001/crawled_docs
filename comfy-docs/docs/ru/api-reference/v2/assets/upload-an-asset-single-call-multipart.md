@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/api-reference/v2/assets/upload-an-asset-single-call-multipart/
 title: Upload an asset (single-call multipart) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T14:56:40.365511+00:00
+fetched_at: 2026-12-31T15:08:50.245406+00:00
 ---
 
 # Upload an asset (single-call multipart) - ComfyUI

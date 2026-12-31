@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/assets/asset-metadata/
 title: Asset metadata - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T14:56:43.830505+00:00
+fetched_at: 2026-12-31T15:08:53.402976+00:00
 ---
 
 # Asset metadata - ComfyUI
@@ -741,7 +741,6 @@ Ejemplo:
     
     
     { "client": "acme" }
-    
 
 ¿Esta página le ayudó?
 

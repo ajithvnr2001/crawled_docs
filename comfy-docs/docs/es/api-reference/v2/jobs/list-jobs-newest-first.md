@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/jobs/list-jobs-newest-first/
 title: List jobs, newest first - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T14:56:42.970762+00:00
+fetched_at: 2026-12-31T15:08:52.227072+00:00
 ---
 
 # List jobs, newest first - ComfyUI

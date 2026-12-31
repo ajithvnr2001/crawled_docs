@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/v2/jobs/a-jobs-recorded-inputs-and-where-each-came-from/
 title: A job's recorded inputs and where each came from - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T14:56:42.634383+00:00
+fetched_at: 2026-12-31T15:08:52.848316+00:00
 ---
 
 # A job's recorded inputs and where each came from - ComfyUI

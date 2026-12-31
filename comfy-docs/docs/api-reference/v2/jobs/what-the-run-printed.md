@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/v2/jobs/what-the-run-printed/
 title: What the run printed - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T14:56:44.561521+00:00
+fetched_at: 2026-12-31T15:08:53.732436+00:00
 ---
 
 # What the run printed - ComfyUI
