@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/plugin-options/
 title: LiveKit: plugin options - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:45.494755+00:00
+fetched_at: 2026-12-31T15:32:54.071949+00:00
 ---
 
 # LiveKit: plugin options - Fish Audio
@@ -70,6 +70,8 @@ The [Duplex API](https://docs.fish.audio/features/duplex-api): Live 3 hears and 
         voice="933563129e564b19a115bedd57b7406a",  # Sarah
     )
     
+
+Function tools on your `Agent` work as with any LiveKit LLM: your LLM calls them. The plugin can speak words your LLM writes before the call, such as “Let me check”, without waiting for the result.
 
 Option| Default| Change it to  
 ---|---|---  

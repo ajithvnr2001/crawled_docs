@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/tools/
 title: Voice Agent Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T15:22:52.414311+00:00
+fetched_at: 2026-12-31T15:32:53.357661+00:00
 ---
 
 # Voice Agent Tools - Fish Audio
@@ -53,7 +53,6 @@ Type| Executed by| Use it for
 [Webhook](https://docs.fish.audio/agents/build/webhook-tools)| Fish Audio: we call your HTTP endpoint during the conversation| Order lookups, CRM reads, bookings, and anything else your backend can answer  
 [Client](https://docs.fish.audio/agents/build/client-tools)| Your app: the SDK hands the call to code you register| Navigation, UI updates, device actions, and anything else only the client can do  
 [System](https://docs.fish.audio/agents/build/system-tools)| The platform: no code involved| Hanging up the call  
-[Integration](https://docs.fish.audio/agents/build/integrations)| The platform, in an account you connect| Salesforce, Freshdesk, and ServiceNow records, texts from your Twilio number, and Grok Build (formerly Cursor) coding tasks  
   
 Webhook and client tools are **custom tools** : you define a name, a description, and parameters, and the agent fills in the parameter values when it calls. A tool can check every call against its parameter schema before it runs, see [Parameters and validation](https://docs.fish.audio/agents/build/webhook-tools#parameters-and-validation). System tools are ready-made. Enable them with a switch on each agent.
 

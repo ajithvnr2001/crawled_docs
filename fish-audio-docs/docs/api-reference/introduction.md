@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:46.048302+00:00
+fetched_at: 2026-12-31T15:32:54.440022+00:00
 ---
 
 # Introduction - Fish Audio
@@ -22,6 +22,7 @@ Back to top
   * Create a Voice Clone
   * Generate Speech
   * Edit Recorded Speech
+  * Change the Voice of a Recording
   * Design a Voice
   * Streaming and live conversations
   * Rate Limits
@@ -73,6 +74,10 @@ Use our [/v1/tts endpoint](https://docs.fish.audio/api-reference/endpoint/openap
 ## Edit Recorded Speech
 
 Use our [/v1/audio/infill endpoint](https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill) to regenerate part of a recording with drama-3 and get the whole take back.
+
+## Change the Voice of a Recording
+
+Use the [Voice Changer](https://fish.audio/app/voice-changer?utm_source=docs&utm_medium=content&utm_content=api-introduction) in the web app. With the API, [transcribe the recording](https://docs.fish.audio/features/speech-to-text), then [speak the text](https://docs.fish.audio/features/text-to-speech#use-a-specific-voice) in the voice you choose, with a new delivery.
 
 ## Design a Voice
 

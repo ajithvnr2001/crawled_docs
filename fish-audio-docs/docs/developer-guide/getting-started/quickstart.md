@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:54:24.906333+00:00
+fetched_at: 2026-12-31T15:32:54.215337+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -293,7 +293,7 @@ See [Errors](https://docs.fish.audio/api-reference/errors) for the full table an
 
 ## Customizing Your Voice
 
-The examples above use the default voice. To use a different voice, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio?utm_source=docs&utm_medium=content&utm_content=quickstart). You can find the model ID in the URL or use the copy button when viewing any voice. A voice you created or cloned is used the same way: pass its ID as `reference_id`. To find the ID, open [My Voices](https://fish.audio/app/my-voices/?utm_source=docs&utm_medium=content&utm_content=quickstart), open the voice’s menu, and choose **Copy Model Id**. To list your own voices from code, call `GET /model?self=true` (Python: `client.voices.list(self_only=True)`; JavaScript: `client.voices.search({ self: true })`; Go: `client.Voices.List(ctx, &fishaudio.ListVoicesParams{SelfOnly: true})`); see [Manage Voices](https://docs.fish.audio/features/manage-voices). Choose a voice to try:
+The examples above do not set a voice. To choose one and keep it on every request, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio?utm_source=docs&utm_medium=content&utm_content=quickstart). You can find the model ID in the URL or use the copy button when viewing any voice. A voice you created or cloned is used the same way: pass its ID as `reference_id`. To find the ID, open [My Voices](https://fish.audio/app/my-voices/?utm_source=docs&utm_medium=content&utm_content=quickstart), open the voice’s menu, and choose **Copy Model Id**. To list your own voices from code, call `GET /model?self=true` (Python: `client.voices.list(self_only=True)`; JavaScript: `client.voices.search({ self: true })`; Go: `client.Voices.List(ctx, &fishaudio.ListVoicesParams{SelfOnly: true})`); see [Manage Voices](https://docs.fish.audio/features/manage-voices). Choose a voice to try:
 
   * E-Girl Voice
 

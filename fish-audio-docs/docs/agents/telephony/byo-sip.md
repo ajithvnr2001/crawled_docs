@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/byo-sip/
 title: Bring Your Own Number to Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:11.853384+00:00
+fetched_at: 2026-12-31T15:32:53.482319+00:00
 ---
 
 # Bring Your Own Number to Voice Agents - Fish Audio
@@ -20,6 +20,8 @@ Back to top
   * Carrier walkthroughs
     * Twilio Elastic SIP Trunking
     * Vobiz
+    * Telnyx
+    * 3CX
     * Asterisk, FreePBX, and other SIP platforms
   * Outbound calls and transfers
     * Caller ID on transfers
@@ -42,7 +44,7 @@ Import a number you already own by pointing your carrier’s SIP trunk at Fish A
 
 Copy pageCopy page
 
-If your numbers already live at a carrier, you can connect them to your agents without porting anything. Point the carrier’s SIP trunk at Fish Audio and import the number: it stays with your carrier, who keeps billing you for the telephone-network legs, and on Fish Audio the calls bill as ordinary agent sessions. Imported numbers carry no monthly rental and no telephony charges of any kind: no phone surcharge, no transfer fees; the call bills like a web session. This works with any carrier or PBX that speaks SIP trunking: Twilio Elastic SIP Trunking, Asterisk or FreePBX, and most SIP providers. It is also the only way to use non-US/CA numbers, which the purchasable inventory does not cover.
+If your numbers already live at a carrier, you can connect them to your agents without porting anything. Point the carrier’s SIP trunk at Fish Audio and import the number: it stays with your carrier, who keeps billing you for the telephone-network legs, and on Fish Audio the calls bill as ordinary agent sessions. Imported numbers carry no monthly rental and no telephony charges of any kind: no phone surcharge, no transfer fees; the call bills like a web session. This works with any carrier or PBX that speaks SIP trunking: Twilio Elastic SIP Trunking, Telnyx, 3CX, Asterisk or FreePBX, and most SIP providers. It is also the only way to use non-US/CA numbers, which the purchasable inventory does not cover.
 
 ## How it works
 
@@ -75,7 +77,7 @@ Origination URI
 
 
 
-On the workspace **Phone numbers** page, choose **Import number**. Enter the number in E.164 format, set at least one inbound authentication factor, and optionally fill in the **Outbound calling (termination)** section, including any **Custom SIP headers** (one `X-Name: value` per line). The same form is available later from the number’s row menu as **Edit configuration**.
+On the workspace **Phone numbers** page, choose **Import number** and pick your carrier under **Provider** to see its setup steps. Enter the number in E.164 format, set at least one inbound authentication factor, and optionally fill in the **Outbound calling (termination)** section, including any **Custom SIP headers** (one `X-Name: value` per line). The same form is available later from the number’s row menu as **Edit configuration**.
 
 Import with the same endpoint that purchases numbers, using the `sip` provider variant:
 
@@ -116,6 +118,7 @@ Field| Description
 `termination_auth_username`| Optional digest username for your termination; requires the password and a `termination_uri`.  
 `termination_auth_password`| The matching digest password.  
 `termination_headers`| Optional: custom `X-` headers for every call through the termination, up to 20; see Custom SIP headers.  
+`carrier`| Optional: your carrier. One of `twilio`, `telnyx`, `3cx`, `asterisk`, or `other`.  
   
 At least one inbound factor (digest credentials and/or allowed addresses) is required; a `422` reports what is missing. A `409` means the number is already on the platform. A `502` means trunk provisioning failed. The number is not added, so correct the settings and import it again.
 
@@ -174,7 +177,7 @@ On the trunk’s **Numbers** tab, add the phone number. Twilio routes its calls 
 
 Import on Fish Audio
 
-Twilio’s origination does not answer digest challenges, so authenticate by source address: allow Twilio’s published signaling IP ranges for the regions you use (see [Twilio’s IP address list](https://www.twilio.com/docs/sip-trunking/ip-addresses)). In the console, the **Twilio Elastic SIP Trunking preset** button fills the ranges and sets the transport for you.
+Twilio’s origination does not answer digest challenges, so authenticate by source address: allow Twilio’s published signaling IP ranges for the regions you use (see [Twilio’s IP address list](https://www.twilio.com/docs/sip-trunking/ip-addresses)). In the console, pick **Twilio** under **Provider** and the ranges are filled in.
 
 5
 
@@ -191,6 +194,22 @@ For [cold transfers](https://docs.fish.audio/agents/telephony/transfers), enable
 ### Vobiz
 
 Follow the [Vobiz integration guide](https://docs.fish.audio/developer-guide/integrations/vobiz) to connect a Vobiz number, including Indian numbers, for inbound and outbound calls.
+
+### Telnyx
+
+  * **Trunk** : an FQDN connection to `sip.fish.audio:5060` over TCP, with `+E.164` numbers.
+  * **Inbound** : allow [Telnyx’s signaling addresses](https://sip.telnyx.com).
+  * **Outbound** : set the termination to `sip.telnyx.com`, with the connection’s credentials.
+
+
+
+### 3CX
+
+  * **Trunk** : a Generic SIP Trunk to `sip.fish.audio:5060` over TCP.
+  * **Inbound** : allow your 3CX server’s public IP address.
+  * **Outbound** : set the termination to the carrier behind your 3CX.
+
+
 
 ### Asterisk, FreePBX, and other SIP platforms
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/realtime/
 title: Streaming Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:00.767248+00:00
+fetched_at: 2026-12-31T15:32:53.742184+00:00
 ---
 
 # Streaming Text to Speech - Fish Audio
@@ -289,7 +289,7 @@ On `s3-pro`, chunking is managed automatically by the service: `chunk_length` an
 
 ## Set the voice, speed and delivery
 
-The other samples on this page use the default voice. To speak in another voice, pass its id as `reference_id`, for example `reference_id="9a9cf47702da476aa4629e2506d4a857"` (a public English voice; replace it with any voice from the [Voice Library](https://docs.fish.audio/overview/platform) or your own [clone](https://docs.fish.audio/features/voice-cloning)). The id is the last part of the voice’s page URL (`https://fish.audio/m/<id>`). Set the voice and speed when the stream starts. To change either, start a new stream:
+The other samples on this page do not set a voice. To choose one, pass its id as `reference_id`, for example `reference_id="9a9cf47702da476aa4629e2506d4a857"` (a public English voice; replace it with any voice from the [Voice Library](https://docs.fish.audio/overview/platform) or your own [clone](https://docs.fish.audio/features/voice-cloning)). The id is the last part of the voice’s page URL (`https://fish.audio/m/<id>`). Set the voice and speed when the stream starts. To change either, start a new stream:
 
   * Python
 

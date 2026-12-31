@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T15:22:52.598091+00:00
+fetched_at: 2026-12-31T15:32:53.972627+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -174,7 +174,7 @@ Install the SDK first, in a module: `go mod init first-request && go get github.
 
 ## Use a specific voice
 
-Pass a **voice model id** (`reference_id`). Find ids in the [Voice Library](https://docs.fish.audio/overview/platform) or create your own via [Voice Cloning](https://docs.fish.audio/features/voice-cloning).
+Pass a **voice model id** (`reference_id`) to choose the voice and keep it the same on every request. Find ids in the [Voice Library](https://docs.fish.audio/overview/platform) or create your own via [Voice Cloning](https://docs.fish.audio/features/voice-cloning).
 
 Python
 

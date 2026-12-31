@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop from a recorded file - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.779876+00:00
+fetched_at: 2026-12-31T15:32:53.583615+00:00
 ---
 
 # Build a voice agent loop from a recorded file - Fish Audio
@@ -179,7 +179,7 @@ For the lowest latency, feed your LLM’s token stream straight into [`stream_we
 
 ## Reply in the caller’s voice
 
-The reply uses the default voice. To use a saved voice, pass its ID as `reference_id`, or clone the caller’s voice from the same clip you just transcribed by passing `references` instead. See [Instant voice cloning](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning).
+The recipe does not set a voice. To keep one voice across replies, pass the ID of a saved voice as `reference_id`. Passing `references` instead clones the speaker of the clip you just transcribed, for that request only. See [Instant voice cloning](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning).
 
 This recipe handles one recorded utterance at a time. To listen to a live conversation, with turn detection, interruptions and backchannels, see [Build a realtime voice agent](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent).
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/webhook-tools/
 title: Webhook Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:54:25.917166+00:00
+fetched_at: 2026-12-31T15:32:54.363261+00:00
 ---
 
 # Webhook Tools for Voice Agents - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * Create a webhook tool
   * Parameters and validation
+    * Nested objects
   * Argument templating
     * Values in a JSON body
   * Authentication headers
@@ -124,6 +125,14 @@ A rejected call appears in the conversation’s tool-call history as a failed ca
 Tools created before validation existed keep the schema they always had, with every parameter required, and run in `legacy` mode, so nothing about them changes. To turn validation on for one of them, first untick **Required** on the parameters that are actually optional. Most calls of existing tools leave some parameter empty, so turning validation on with everything required rejects those calls at once. The Builder asks you to confirm in that case. Changing the schema never changes the mode, and the mode can be changed on its own.
 
 Over the API, send the schema as `parameters`. The older `arguments` list is still accepted: each entry becomes a required string parameter and the tool stays in `legacy` mode. A tool created with `parameters` starts in `strict` mode unless you set `parameter_mode` yourself. Reads return both `parameters` and `arguments`, and a single request cannot carry both.
+
+### Nested objects
+
+  * **Describe every level** : Give each nested object a `description` that says what it is and when to leave it out.
+  * **Repeating objects** : When an object holds another of the same shape, say so in the tool description.
+  * **Validation checks shape** : A call with the right shape and the wrong value still reaches your endpoint.
+
+
 
 ## Argument templating
 
