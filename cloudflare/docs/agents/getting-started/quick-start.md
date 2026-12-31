@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/getting-started/quick-start/
 title: Build your first Durable Agent \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T08:45:50.864003+00:00
+fetched_at: 2026-12-31T09:04:42.819095+00:00
 ---
 
 # Build your first Durable Agent · Cloudflare Agents docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-25T08:45:50.864003+00:00
 
 # Build your first Durable Agent
 
-Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisitesCreate a projectConfigure WranglerRun a harness on a Durable ObjectRun the agent locallyGive the agent a workspaceConnect over WebSocketsDeploy to CloudflareNext steps
+OverviewPrerequisitesCreate a projectConfigure the projectRun a harness on a Durable ObjectRun the agent locallyGive the agent a workspaceConnect over WebSocketsDeploy to CloudflareNext steps
 
 A Durable Agent is a [Durable Object](https://developers.cloudflare.com/durable-objects/) with the Agents SDK [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) installed. The Lifecycle starts the [capabilities](https://developers.cloudflare.com/agents/runtime/capabilities/) you add to the object. The most important one is the harness: the agent loop that calls the model, runs tools, and decides when the agent is done.
 
@@ -37,6 +37,7 @@ You do not need an API key. The agent uses [Workers AI](https://developers.cloud
 ## Prerequisites
 
   * A [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up)
+  * The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`
   * Node.js 22.19 or later
 
 
@@ -44,14 +45,8 @@ You do not need an API key. The agent uses [Workers AI](https://developers.cloud
 ## Create a project
 
   1. Create a Worker project:
-
-npmyarnpnpm
          
-         npm create cloudflare@latest -- my-agent --type=hello-world --lang=ts
-         
-         yarn create cloudflare my-agent --type=hello-world --lang=ts
-         
-         pnpm create cloudflare@latest my-agent --type=hello-world --lang=ts
+         cf init my-agent
 
   2. Go to the project directory and install the Agents SDK, the Pi packages, and Cloudflare Computer:
          
@@ -72,51 +67,38 @@ The Pi packages are optional peer dependencies of `agents`, at `~1.11.0`. Instal
 
 
 
-## Configure Wrangler
+## Configure the project
 
-Add the `AI` binding and a SQLite-backed Durable Object to your Wrangler configuration file:
-    
-    
-    {
-    	"name": "my-agent",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	// Set this to today's date
-    	"compatibility_date": "2026-12-24",
-    	"compatibility_flags": ["nodejs_compat"],
-    	"ai": {
-    		"binding": "AI",
-    	},
-    	"durable_objects": {
-    		"bindings": [{ "name": "Assistant", "class_name": "Assistant" }],
-    	},
-    	"exports": {
-    		"Assistant": { "type": "durable-object", "storage": "sqlite" },
-    	},
-    }
-    
-    
-    name = "my-agent"
-    main = "src/index.ts"
-    upload_source_maps = true
-    # Set this to today's date
-    compatibility_date = "2026-12-24"
-    compatibility_flags = [ "nodejs_compat" ]
-    
-    [ai]
-    binding = "AI"
-    
-    [[durable_objects.bindings]]
-    name = "Assistant"
-    class_name = "Assistant"
-    
-    [exports.Assistant]
-    type = "durable-object"
-    storage = "sqlite"
+Replace `cloudflare.config.ts` to add the `AI` binding and a SQLite-backed Durable Object:
 
-  * `ai` adds the [Workers AI](https://developers.cloudflare.com/workers-ai/) binding as `env.AI`. 
-    * `exports` declares the class with `"storage": "sqlite"`. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database. Refer to [Durable Object class exports](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/).
-    * The `agents` package requires the `nodejs_compat` flag.
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "my-agent",
+    		entrypoint,
+    		compatibilityDate: "2026-12-17",
+    		compatibilityFlags: ["nodejs_compat"],
+    		exports: {
+    			Assistant: exports.durableObject({ storage: "sqlite" }),
+    		},
+    		env: {
+    			AI: bindings.ai({ dev: { remote: true } }),
+    			Assistant: bindings.durableObject({
+    				worker: "my-agent",
+    				exportName: "Assistant",
+    			}),
+    		},
+    	},
+    });
+
+  * `AI` adds the [Workers AI](https://developers.cloudflare.com/workers-ai/) binding as `env.AI`. Workers AI has no local version, so `remote: true` sends model calls to your account during local development.
+  * `exports` declares the class with SQLite storage. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database.
+  * The `agents` package requires the `nodejs_compat` flag.
 
 
 
@@ -242,19 +224,17 @@ Here is what each part does:
 Generate types for the `Env` interface:
     
     
-    npx wrangler types
+    cf workers types
 
 ## Run the agent locally
 
   1. Start the development server:
          
-         npx wrangler dev
-
-The `AI` binding always runs remotely, so Wrangler asks you to log in the first time.
+         cf dev
 
   2. In another terminal, send the agent called `demo` a prompt:
          
-         curl -X POST http://localhost:8787/agents/assistant/demo \
+         curl -X POST http://localhost:5173/agents/assistant/demo \
            -d "What is 47 times 19? Reply with the number only."
          
          { "status": "done", "text": "893" }
@@ -263,7 +243,7 @@ The `AI` binding always runs remotely, so Wrangler asks you to log in the first 
 
   3. Read the transcript:
          
-         curl http://localhost:8787/agents/assistant/demo
+         curl http://localhost:5173/agents/assistant/demo
 
 
 
@@ -367,7 +347,7 @@ src/index.tsts
 Ask the agent to use it:
     
     
-    curl -X POST http://localhost:8787/agents/assistant/demo \
+    curl -X POST http://localhost:5173/agents/assistant/demo \
       -d "Write a haiku about Durable Objects to haiku.md, then list the files."
 
 Pi calls `write`, then `ls`, and answers with what it found. The file stays in the `demo` agent's workspace for the next prompt. For the other workspace options, such as running JavaScript, refer to [Filesystem tools](https://developers.cloudflare.com/agents/tools/filesystem/).
@@ -433,7 +413,7 @@ src/index.tsts
 Connect with [`wscat` ↗︎](https://github.com/websockets/wscat) and type a prompt:
     
     
-    npx wscat -c ws://localhost:8787/agents/assistant/demo
+    npx wscat -c ws://localhost:5173/agents/assistant/demo
     
     
     Connected (press CTRL+C to quit)
@@ -612,7 +592,7 @@ src/index.tsts
 ## Deploy to Cloudflare
     
     
-    npx wrangler deploy
+    cf deploy
 
 Your agent is now running on Cloudflare's global network at `https://my-agent.<YOUR_SUBDOMAIN>.workers.dev/agents/assistant/demo`.
 

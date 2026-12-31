@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/getting-started/learn-the-runtime/
 title: Learn the runtime \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:16.440286+00:00
+fetched_at: 2026-12-31T09:04:43.589410+00:00
 ---
 
 # Learn the runtime · Cloudflare Agents docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-30T08:19:16.440286+00:00
 
 # Learn the runtime
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisitesCreate a projectConfigure WranglerWrite the agentRun the agent locallyConnect a clientHow it worksDeploy to CloudflareTroubleshooting Requests to /agents/... return 404 The object cannot determine its name onRequest() or a capability never runsNext steps
+OverviewPrerequisitesCreate a projectConfigure the projectWrite the agentRun the agent locallyConnect a clientHow it worksDeploy to CloudflareTroubleshooting Requests to /agents/... return 404 The object cannot determine its name onRequest() or a capability never runsNext steps
 
 An agent on Cloudflare runs in a [Durable Object](https://developers.cloudflare.com/durable-objects/). The Agents SDK [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) runs inside that Durable Object and starts the capabilities you add to it. A harness, such as the Pi harness in [Build your first Durable Agent](https://developers.cloudflare.com/agents/getting-started/quick-start/), is one of those capabilities.
 
@@ -29,21 +29,16 @@ This guide leaves the harness out so you can see the runtime on its own. You bui
 ## Prerequisites
 
   * A [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up)
-  * Node.js 22 or later
+  * The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`
+  * Node.js 22.19 or later
 
 
 
 ## Create a project
 
   1. Create a Worker project:
-
-npmyarnpnpm
          
-         npm create cloudflare@latest -- my-agent --type=hello-world --lang=ts
-         
-         yarn create cloudflare my-agent --type=hello-world --lang=ts
-         
-         pnpm create cloudflare@latest my-agent --type=hello-world --lang=ts
+         cf init my-agent
 
   2. Go to the project directory and install the Agents SDK:
          
@@ -62,47 +57,37 @@ npmyarnpnpmbun
 
 
 
-## Configure Wrangler
+## Configure the project
 
-Add a SQLite-backed Durable Object to your Wrangler configuration file:
+Replace `cloudflare.config.ts` to add a SQLite-backed Durable Object:
+
+cloudflare.config.tsts
     
     
-    {
-    	"name": "my-agent",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	// Set this to today's date
-    	"compatibility_date": "2026-10-30",
-    	"compatibility_flags": ["nodejs_compat"],
-    	"durable_objects": {
-    		"bindings": [{ "name": "Counter", "class_name": "Counter" }],
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "my-agent",
+    		entrypoint,
+    		compatibilityDate: "2026-12-17",
+    		compatibilityFlags: ["nodejs_compat"],
+    		exports: {
+    			Counter: exports.durableObject({ storage: "sqlite" }),
+    		},
+    		env: {
+    			Counter: bindings.durableObject({
+    				worker: "my-agent",
+    				exportName: "Counter",
+    			}),
+    		},
     	},
-    	"exports": {
-    		"Counter": { "type": "durable-object", "storage": "sqlite" },
-    	},
-    }
-    
-    
-    name = "my-agent"
-    main = "src/index.ts"
-    upload_source_maps = true
-    # Set this to today's date
-    compatibility_date = "2026-10-30"
-    compatibility_flags = [ "nodejs_compat" ]
-    
-    [[durable_objects.bindings]]
-    name = "Counter"
-    class_name = "Counter"
-    
-    [exports.Counter]
-    type = "durable-object"
-    storage = "sqlite"
+    });
 
-  * `name` in the binding becomes the property on `env`, for example `env.Counter`.
-  * `class_name` must match the exported class name.
-
-
-  * `exports` declares the class with `"storage": "sqlite"`. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database. Refer to [Durable Object class exports](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/).
+  * The key under `env` becomes the property on `env`, for example `env.Counter`.
+  * `exportName` must match the exported class name.
+  * `exports` declares the class with SQLite storage. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database.
   * The `agents` package requires the `nodejs_compat` flag.
 
 
@@ -263,23 +248,23 @@ Here is what each part does:
 Generate types for the `Env` interface:
     
     
-    npx wrangler types
+    cf workers types
 
 ## Run the agent locally
 
   1. Start the development server:
          
-         npx wrangler dev
+         cf dev
 
   2. In another terminal, increment the counter called `demo`:
          
-         curl -X POST http://localhost:8787/agents/counter/demo
+         curl -X POST http://localhost:5173/agents/counter/demo
          
          { "count": 1 }
 
   3. Read the state of a different counter. Each name is a separate agent:
          
-         curl http://localhost:8787/agents/counter/other
+         curl http://localhost:5173/agents/counter/other
          
          { "count": 0 }
 
@@ -298,7 +283,7 @@ client.mjsjs
     const counter = new AgentClient({
     	agent: "Counter",
     	name: "demo",
-    	host: "localhost:8787",
+    	host: "localhost:5173",
     	onStateUpdate: (state) => console.log("count is now", state.count),
     });
     
@@ -358,16 +343,16 @@ Clients can also replace the state directly with `agent.setState()`. To check or
 ## Deploy to Cloudflare
     
     
-    npx wrangler deploy
+    cf deploy
 
-Your agent is now running on Cloudflare's global network. To call it, replace `localhost:8787` with your `workers.dev` URL. A deployed Worker uses HTTPS and WSS.
+Your agent is now running on Cloudflare's global network. To call it, replace `localhost:5173` with your `workers.dev` URL. A deployed Worker uses HTTPS and WSS.
 
 ## Troubleshooting
 
 ### Requests to `/agents/...` return 404
 
   * Export the Durable Object class from your Worker's main module.
-  * Check that `class_name` in the binding and the key in `exports` match the exported class name.
+  * Check that `exportName` in the binding and the key in `exports` match the exported class name.
   * The default route is `/agents/{binding}/{name}`, with the binding name in kebab case. A binding called `Counter` is reached at `/agents/counter/...`, and `MyAgent` at `/agents/my-agent/...`.
 
 

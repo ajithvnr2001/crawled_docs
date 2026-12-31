@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/tools/browser/
 title: Browser \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T08:45:48.937745+00:00
+fetched_at: 2026-12-31T09:04:43.194482+00:00
 ---
 
 # Browser · Cloudflare Agents docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-25T08:45:48.937745+00:00
 
 # Browser
 
-Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewReturn to the same browser Use it with Pi Durable Tabs, logins, and interruptions Use it in Pi's code mode Use another harnessInternal hostnames Add internal hostnames Let the model choose what a host serves LimitsLive View and human takeover Hand off to a person Close the browserRecordingYour own code on the browser Listen for CDP events The host connection Page dialogs Run your own code on the model's tabsBrowser APIRead pages without a browserLegacy browser tools Basic pattern Configuration Session lifecycle Host-side helpers Approval and human handoff Legacy CDP methods Session recording Kitesurf Quick Action tools Browser agent exampleRelated resources
+OverviewReturn to the same browser Use it with Pi Durable Tabs, logins, and interruptions Use it in Pi's code mode Use another harnessInternal hostnames Add internal hostnames Let the model choose what a host serves LimitsLive View and human takeover Hand off to a person Close the browserRecordingYour own code on the browser Listen for CDP events The host connection Page dialogs Run your own code on the model's tabsBrowser APIRead pages without a browserLegacy browser tools Basic pattern Configuration Session lifecycle Host-side helpers Approval and human handoff Legacy CDP methods Session recording Kitesurf Quick Action toolsRelated resources
 
 Give your agent a browser it can return to on later turns. [Browser Run](https://developers.cloudflare.com/browser-run/) keeps the remote browser open, so your agent can continue from the same page with its tabs, cookies, and login session intact while the browser session remains alive.
 
@@ -167,7 +167,7 @@ Configure the model, browser, Worker Loader, and Durable Object bindings:
     	"name": "persistent-browser-agent",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-24",
+    	"compatibility_date": "2026-12-30",
     	"compatibility_flags": ["nodejs_compat"],
     	"ai": { "binding": "AI" },
     	"browser": { "binding": "BROWSER" },
@@ -182,7 +182,7 @@ Configure the model, browser, Worker Loader, and Durable Object bindings:
     name = "persistent-browser-agent"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-24"
+    compatibility_date = "2026-12-30"
     compatibility_flags = [ "nodejs_compat" ]
     
     [ai]
@@ -1232,14 +1232,6 @@ Pass `actions` to choose the tools, `maxChars` to bound results, and `options` f
 Every Quick Action result is bounded to `maxChars`, which defaults to 50,000 characters, to protect the model context window while preserving the result shape. Host-supplied request options, such as `cookies`, `authenticate`, `gotoOptions`, and `viewport`, are passed once through `options` and are not exposed to the model.
 
 Quick Actions require a Worker `compatibility_date` of `2026-03-24` or later and `remote: true` on the browser binding for local `wrangler dev`.
-
-### Browser agent example
-
-The browser agent example uses the legacy tools. It covers Browser Run setup, tool definitions, and screenshot capture.
-
-### [Browser agent](https://developers.cloudflare.com/agents/examples/browser-agent/)
-
-Build an agent that can browse the web, inspect pages, capture screenshots, and debug frontend issues.
 
 ## Related resources
 

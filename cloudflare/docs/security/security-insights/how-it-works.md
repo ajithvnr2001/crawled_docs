@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security/security-insights/how-it-works/
 title: How it works \u00b7 Security dashboard docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-19T07:36:53.994598+00:00
+fetched_at: 2026-12-31T09:04:43.829763+00:00
 ---
 
 # How it works · Security dashboard docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-19T07:36:53.994598+00:00
 
 # How it works
 
-Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewScan propertiesScan frequencyEnable or disable scansStart a new scan
+OverviewScan propertiesScan frequencySecurity probesEnable or disable scansStart a new scan
 
 Cloudflare runs regular security scans on your account. These scans check your Cloudflare account settings, DNS record configurations, and product configurations — such as SSL/TLS, WAF, and Access — across all domains in your account.
 
@@ -58,6 +58,12 @@ Enterprise | Daily | Yes
 Caution
 
 Automated scans for Free accounts may be paused due to account inactivity. To ensure scans continue to run, regularly review Security Insights in the Cloudflare dashboard or through the [API](https://developers.cloudflare.com/api/resources/security_center/).
+
+## Security probes
+
+Security Insights performs a small number of probes for certain checks. These probes send requests to your hostnames to identify potential security issues.
+
+To identify this traffic, refer to the [probe source IP addresses (JSON)](https://developers.cloudflare.com/security/security-insights/static/bot-ips.json) and the [Security Insights user agent](https://developers.cloudflare.com/fundamentals/reference/cloudflare-site-crawling/#specific-products).
 
 ## Enable or disable scans
 

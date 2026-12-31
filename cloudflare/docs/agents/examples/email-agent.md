@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/examples/email-agent/
 title: Email agent \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:25.114812+00:00
+fetched_at: 2026-12-31T09:04:43.426124+00:00
 ---
 
 # Email agent · Cloudflare Agents docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-30T08:19:25.114812+00:00
 
 # Email agent
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites Domain setup Wrangler configurationQuick startSending outbound email Using sendEmail()Routing inbound mail createAddressBasedEmailResolver createSecureReplyEmailResolver createCatchAllEmailResolver Combining resolversHandling emails in your Agent The AgentEmail interface Parsing email content Detecting auto-reply emails Replying to emails Deferred replies Forwarding emails Rejecting emailsError handling Common error codesSecure reply routing How it works Setup Enforcement behaviorComplete exampleAPI reference EmailAddress sendEmail routeAgentEmail createSecureReplyEmailResolver signAgentHeadersNext steps
+OverviewPrerequisites Domain setupCreate the projectQuick start Test locally DeploySending outbound email Using sendEmail()Routing inbound mail createAddressBasedEmailResolver createSecureReplyEmailResolver createCatchAllEmailResolver Combining resolversHandling emails in your Agent The AgentEmail interface Parsing email content Detecting auto-reply emails Replying to emails Deferred replies Forwarding emails Rejecting emailsError handling Common error codesSecure reply routing How it works Setup Enforcement behaviorComplete exampleAPI reference EmailAddress sendEmail routeAgentEmail createSecureReplyEmailResolver signAgentHeadersNext steps
 
 Agents can send and receive email with Cloudflare [Email Service](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/). This guide shows how to send outbound email with the Workers binding, route inbound mail into Agents, and handle follow-up replies securely.
 
@@ -29,11 +29,11 @@ Agents can send and receive email with Cloudflare [Email Service](https://develo
 Before using email with Agents, you need:
 
   1. A domain onboarded to [Cloudflare Email Service](https://developers.cloudflare.com/email-service/).
-  2. A `send_email` binding in `wrangler.jsonc` for outbound email.
-  3. An Email Service routing rule that sends inbound mail to your Worker.
-  4. Optional: an `EMAIL_SECRET` secret if you want secure reply routing.
+  2. The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`.
 
 
+
+You can build the agent and test inbound mail locally before the domain is ready.
 
 ### Domain setup
 
@@ -46,29 +46,86 @@ Before using email with Agents, you need:
 
 DNS changes usually complete within 5-15 minutes for domains using Cloudflare DNS, but can take up to 24 hours to propagate globally.
 
-### Wrangler configuration
+## Create the project
+    
+    
+    cf init email-agent
+    cd email-agent
 
-Add the email binding to your Worker:
-    
-    
-    {
-      "$schema": "./node_modules/wrangler/config-schema.json",
-      "send_email": [
-        {
-          "name": "EMAIL",
-          "remote": true
-        }
-      ]
-    }
-    
-    
-    [[send_email]]
-    name = "EMAIL"
-    remote = true
+Install the Agents SDK and [postal-mime ↗︎](https://www.npmjs.com/package/postal-mime), which parses raw email:
 
-The `remote = true` option lets you call the real Email Service API during local development with `wrangler dev`.
+npmyarnpnpmbun
+    
+    
+    npm i agents postal-mime
+    
+    
+    yarn add agents postal-mime
+    
+    
+    pnpm add agents postal-mime
+    
+    
+    bun add agents postal-mime
+
+Replace `cloudflare.config.ts` to add a `sendEmail` binding for outbound email, a secret for secure reply routing, and a Durable Object for the agent:
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "email-agent",
+    		entrypoint,
+    		compatibilityDate: "2026-12-17",
+    		compatibilityFlags: ["nodejs_compat"],
+    		exports: {
+    			EmailAgent: exports.durableObject({ storage: "sqlite" }),
+    		},
+    		env: {
+    			EMAIL: bindings.sendEmail({ dev: { remote: true } }),
+    			EMAIL_SECRET: bindings.secret(),
+    			EmailAgent: bindings.durableObject({
+    				worker: "email-agent",
+    				exportName: "EmailAgent",
+    			}),
+    		},
+    	},
+    });
+
+With `remote: true`, `cf dev` calls the real Email Service API during local development.
+
+Create a `.env` file with a long random value for `EMAIL_SECRET`. Do not commit this file:
+
+.envtxt
+    
+    
+    EMAIL_SECRET="<RANDOM_VALUE>"
+
+In `vite.config.ts`, add the `agents()` plugin, which compiles the `@callable()` decorator. Keep the rest of the file:
+
+vite.config.tsts
+    
+    
+    import { cloudflare } from "@cloudflare/vite-plugin";
+    import agents from "agents/vite";
+    import { defineConfig } from "vite-plus";
+    
+    export default defineConfig({
+    	plugins: [agents(), cloudflare()],
+    	// ...
+    });
 
 ## Quick start
+
+The examples on this page send from `example.com`. Before you deploy, use addresses on your onboarded domain instead.
+
+Replace `src/index.ts`:
+
+src/index.jsjs
     
     
     import { Agent, callable, routeAgentEmail } from "agents";
@@ -81,8 +138,8 @@ The `remote = true` option lets you call the real Email Service API during local
     		await this.sendEmail({
     			binding: this.env.EMAIL,
     			to,
-    			from: "support@yourdomain.com",
-    			replyTo: "support@yourdomain.com",
+    			from: "support@example.com",
+    			replyTo: "support@example.com",
     			subject: "Welcome to our service",
     			text: "Thanks for signing up. Reply to this email if you need help.",
     		});
@@ -109,6 +166,8 @@ The `remote = true` option lets you call the real Email Service API during local
     		});
     	},
     };
+
+src/index.tsts
     
     
     import { Agent, callable, routeAgentEmail } from "agents";
@@ -121,8 +180,8 @@ The `remote = true` option lets you call the real Email Service API during local
     		await this.sendEmail({
     			binding: this.env.EMAIL,
     			to,
-    			from: "support@yourdomain.com",
-    			replyTo: "support@yourdomain.com",
+    			from: "support@example.com",
+    			replyTo: "support@example.com",
     			subject: "Welcome to our service",
     			text: "Thanks for signing up. Reply to this email if you need help.",
     		});
@@ -150,11 +209,42 @@ The `remote = true` option lets you call the real Email Service API during local
     	},
     } satisfies ExportedHandler<Env>;
 
+To call `sendWelcomeEmail()` from a client, route requests to the agent with `routeAgentRequest()` and [authenticate them](https://developers.cloudflare.com/agents/runtime/routing/authentication/) first. Otherwise, anyone can send email from your domain. For more information, refer to [Callable methods](https://developers.cloudflare.com/agents/agent-class/callable-methods/).
+
+### Test locally
+
+Start the dev server:
+    
+    
+    cf dev
+
+In another terminal, send the agent a test email:
+    
+    
+    curl --request POST 'http://localhost:5173/cdn-cgi/local/email' \
+      --url-query 'from=customer@example.com' \
+      --url-query 'to=support@example.com' \
+      --data-raw 'From: Customer <customer@example.com>
+    To: support@example.com
+    Subject: Question about my order
+    Message-ID: <1@example.com>
+    
+    Where is my order?'
+
+The agent named `support` logs the sender and subject. `cf dev` does not send the reply. It saves the reply to an `.eml` file and prints the path.
+
+### Deploy
+    
+    
+    cf deploy --secrets-file .env
+
+Then [create a routing rule](https://developers.cloudflare.com/email-service/get-started/route-emails/) in Email Service that sends the `support` address on your domain to the `email-agent` Worker.
+
 ## Sending outbound email
 
 ### Using `sendEmail()`
 
-`sendEmail()` sends outbound email through a `send_email` binding that you pass explicitly. It automatically injects agent routing headers (`X-Agent-Name`, `X-Agent-ID`) into every message, and optionally signs them with HMAC-SHA256 so that replies can be routed back to the same agent instance.
+`sendEmail()` sends outbound email through a `sendEmail` binding that you pass explicitly. It automatically injects agent routing headers (`X-Agent-Name`, `X-Agent-ID`) into every message, and optionally signs them with HMAC-SHA256 so that replies can be routed back to the same agent instance.
     
     
     class MyAgent extends Agent {
@@ -163,8 +253,8 @@ The `remote = true` option lets you call the real Email Service API during local
     		const result = await this.sendEmail({
     			binding: this.env.EMAIL,
     			to,
-    			from: { email: "billing@yourdomain.com", name: "Billing Bot" },
-    			replyTo: "billing@yourdomain.com",
+    			from: { email: "billing@example.com", name: "Billing Bot" },
+    			replyTo: "billing@example.com",
     			subject: `Receipt for order ${orderId}`,
     			text: `Your receipt for order ${orderId} is ready.`,
     			secret: this.env.EMAIL_SECRET,
@@ -181,8 +271,8 @@ The `remote = true` option lets you call the real Email Service API during local
     		const result = await this.sendEmail({
     			binding: this.env.EMAIL,
     			to,
-    			from: { email: "billing@yourdomain.com", name: "Billing Bot" },
-    			replyTo: "billing@yourdomain.com",
+    			from: { email: "billing@example.com", name: "Billing Bot" },
+    			replyTo: "billing@example.com",
     			subject: `Receipt for order ${orderId}`,
     			text: `Your receipt for order ${orderId} is ready.`,
     			secret: this.env.EMAIL_SECRET,
@@ -489,12 +579,13 @@ Use `this.replyToEmail()` to send a reply through the inbound email's reply chan
     
     
     class MyAgent extends Agent {
+    	initialState = {};
+    
     	async onEmail(email) {
     		const raw = await email.getRaw();
     		const parsed = await PostalMime.parse(raw);
     
     		this.setState({
-    			...this.state,
     			pendingReply: {
     				to: email.from,
     				messageId: parsed.messageId,
@@ -511,7 +602,7 @@ Use `this.replyToEmail()` to send a reply through the inbound email's reply chan
     		await this.sendEmail({
     			binding: this.env.EMAIL,
     			to: pendingReply.to,
-    			from: "support@yourdomain.com",
+    			from: "support@example.com",
     			subject: `Re: ${pendingReply.subject}`,
     			text: body,
     			inReplyTo: pendingReply.messageId,
@@ -521,13 +612,18 @@ Use `this.replyToEmail()` to send a reply through the inbound email's reply chan
     }
     
     
-    class MyAgent extends Agent {
+    type State = {
+    	pendingReply?: { to: string; messageId?: string; subject?: string };
+    };
+    
+    class MyAgent extends Agent<Env, State> {
+    	initialState: State = {};
+    
     	async onEmail(email: AgentEmail) {
     		const raw = await email.getRaw();
     		const parsed = await PostalMime.parse(raw);
     
     		this.setState({
-    			...this.state,
     			pendingReply: {
     				to: email.from,
     				messageId: parsed.messageId,
@@ -544,7 +640,7 @@ Use `this.replyToEmail()` to send a reply through the inbound email's reply chan
     		await this.sendEmail({
     			binding: this.env.EMAIL,
     			to: pendingReply.to,
-    			from: "support@yourdomain.com",
+    			from: "support@example.com",
     			subject: `Re: ${pendingReply.subject}`,
     			text: body,
     			inReplyTo: pendingReply.messageId,
@@ -608,7 +704,8 @@ When sending emails via `sendEmail()` or `replyToEmail()`, handle these common e
     				body: "Thanks for your email!",
     			});
     		} catch (error) {
-    			switch (error.code) {
+    			const { code, message } = error;
+    			switch (code) {
     				case "E_SENDER_NOT_VERIFIED":
     					console.error("Sender domain not verified. Verify in dashboard.");
     					break;
@@ -622,7 +719,7 @@ When sending emails via `sendEmail()` or `replyToEmail()`, handle these common e
     					console.error("Email content exceeds size limit.");
     					break;
     				default:
-    					console.error("Email sending failed:", error.message);
+    					console.error("Email sending failed:", message);
     			}
     		}
     	}
@@ -637,7 +734,8 @@ When sending emails via `sendEmail()` or `replyToEmail()`, handle these common e
     				body: "Thanks for your email!",
     			});
     		} catch (error) {
-    			switch (error.code) {
+    			const { code, message } = error as Error & { code?: string };
+    			switch (code) {
     				case "E_SENDER_NOT_VERIFIED":
     					console.error("Sender domain not verified. Verify in dashboard.");
     					break;
@@ -651,7 +749,7 @@ When sending emails via `sendEmail()` or `replyToEmail()`, handle these common e
     					console.error("Email content exceeds size limit.");
     					break;
     				default:
-    					console.error("Email sending failed:", error.message);
+    					console.error("Email sending failed:", message);
     			}
     		}
     	}
@@ -684,15 +782,9 @@ When your agent sends emails and expects replies, use secure reply routing to pr
 
 ### Setup
 
-  1. Store the signing key as a Wrangler secret. Do not put it in `vars` or commit it to source control:
-
-npmyarnpnpm
+  1. Declare `EMAIL_SECRET: bindings.secret()` in `cloudflare.config.ts`, and put the signing key in `.env` for local development. Do not commit that file. To upload the key, deploy with it:
          
-         npx wrangler secret put EMAIL_SECRET
-         
-         yarn wrangler secret put EMAIL_SECRET
-         
-         pnpm wrangler secret put EMAIL_SECRET
+         cf deploy --secrets-file .env
 
   2. Use the combined resolver pattern:
          
@@ -778,12 +870,14 @@ Here is a complete Email Service agent that sends outbound mail and handles secu
     import PostalMime from "postal-mime";
     
     export class EmailAgent extends Agent {
+    	initialState = { emails: [] };
+    
     	@callable()
     	async sendWelcome(to) {
     		return this.sendEmail({
     			binding: this.env.EMAIL,
     			to,
-    			from: "support@yourdomain.com",
+    			from: "support@example.com",
     			subject: "Welcome!",
     			text: "Thanks for signing up.",
     			secret: this.env.EMAIL_SECRET,
@@ -796,13 +890,16 @@ Here is a complete Email Service agent that sends outbound mail and handles secu
     
     		console.log(`Email from ${email.from}: ${parsed.subject}`);
     
-    		const emails = this.state.emails || [];
-    		emails.push({
-    			from: email.from,
-    			subject: parsed.subject,
-    			receivedAt: new Date().toISOString(),
+    		this.setState({
+    			emails: [
+    				...this.state.emails,
+    				{
+    					from: email.from,
+    					subject: parsed.subject,
+    					receivedAt: new Date().toISOString(),
+    				},
+    			],
     		});
-    		this.setState({ ...this.state, emails });
     
     		await this.replyToEmail(email, {
     			fromName: "Support Bot",
@@ -848,19 +945,19 @@ Here is a complete Email Service agent that sends outbound mail and handles secu
     } from "agents/email";
     import PostalMime from "postal-mime";
     
-    interface Env {
-    	EmailAgent: DurableObjectNamespace<EmailAgent>;
-    	EMAIL: SendEmail;
-    	EMAIL_SECRET: string;
-    }
+    type State = {
+    	emails: { from: string; subject?: string; receivedAt: string }[];
+    };
     
-    export class EmailAgent extends Agent<Env> {
+    export class EmailAgent extends Agent<Env, State> {
+    	initialState: State = { emails: [] };
+    
     	@callable()
     	async sendWelcome(to: string) {
     		return this.sendEmail({
     			binding: this.env.EMAIL,
     			to,
-    			from: "support@yourdomain.com",
+    			from: "support@example.com",
     			subject: "Welcome!",
     			text: "Thanks for signing up.",
     			secret: this.env.EMAIL_SECRET,
@@ -873,13 +970,16 @@ Here is a complete Email Service agent that sends outbound mail and handles secu
     
     		console.log(`Email from ${email.from}: ${parsed.subject}`);
     
-    		const emails = this.state.emails || [];
-    		emails.push({
-    			from: email.from,
-    			subject: parsed.subject,
-    			receivedAt: new Date().toISOString(),
+    		this.setState({
+    			emails: [
+    				...this.state.emails,
+    				{
+    					from: email.from,
+    					subject: parsed.subject,
+    					receivedAt: new Date().toISOString(),
+    				},
+    			],
     		});
-    		this.setState({ ...this.state, emails });
     
     		await this.replyToEmail(email, {
     			fromName: "Support Bot",
@@ -890,7 +990,7 @@ Here is a complete Email Service agent that sends outbound mail and handles secu
     }
     
     export default {
-    	async email(message, env: Env) {
+    	async email(message, env) {
     		const secureReplyResolver = createSecureReplyEmailResolver(
     			env.EMAIL_SECRET,
     			{
@@ -931,14 +1031,14 @@ Here is a complete Email Service agent that sends outbound mail and handles secu
     
     async sendEmail(options: {
     	binding: EmailSendBinding;
-    	to: string | EmailAddress | (string | EmailAddress)[];
+    	to: string | string[];
     	from: string | EmailAddress;
     	subject: string;
     	text?: string;
     	html?: string;
     	replyTo?: string | EmailAddress;
-    	cc?: string | EmailAddress | (string | EmailAddress)[];
-    	bcc?: string | EmailAddress | (string | EmailAddress)[];
+    	cc?: string | string[];
+    	bcc?: string | string[];
     	inReplyTo?: string;
     	headers?: Record<string, string>;
     	secret?: string;
@@ -948,15 +1048,15 @@ Send an outbound email through the Email Service binding. Automatically injects 
 
 Option | Description  
 ---|---  
-`binding` | The `send_email` binding (for example, `this.env.EMAIL`). Required.  
-`to` | Recipient address, array of addresses, or `EmailAddress` object(s)  
+`binding` | The `sendEmail` binding (for example, `this.env.EMAIL`). Required.  
+`to` | Recipient address or array of addresses  
 `from` | Sender address or `EmailAddress` object  
 `subject` | Email subject line  
 `text` | Plain text body (at least one of `text`/`html` required)  
 `html` | HTML body (at least one of `text`/`html` required)  
 `replyTo` | Reply-to address or `EmailAddress` object  
-`cc` | CC recipient address, array of addresses, or `EmailAddress` object(s)  
-`bcc` | BCC recipient address, array of addresses, or `EmailAddress` object(s)  
+`cc` | CC recipient address or array of addresses  
+`bcc` | BCC recipient address or array of addresses  
 `inReplyTo` | Message-ID for threading (sets the `In-Reply-To` header)  
 `headers` | Additional custom headers (agent headers take precedence if they collide)  
 `secret` | Secret for HMAC signing of agent routing headers  
@@ -1035,7 +1135,7 @@ Receive events from external services.
 
 Complete API reference for the Agents SDK.
 
-[PreviousBrowser agent](https://developers.cloudflare.com/agents/examples/browser-agent/)[NextOverview](https://developers.cloudflare.com/agents/agent-class/)
+[PreviousVoice agent](https://developers.cloudflare.com/agents/examples/voice-agent/)[NextBuild an Interactive ChatGPT App](https://developers.cloudflare.com/agents/examples/chatgpt-app/)
 
 Was this helpful?
 

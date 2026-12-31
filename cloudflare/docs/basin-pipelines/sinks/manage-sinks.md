@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-pipelines/sinks/manage-sinks/
 title: Manage sinks \u00b7 Cloudflare Basin Pipelines Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.924882+00:00
+fetched_at: 2026-12-31T09:04:42.545582+00:00
 ---
 
 # Manage sinks · Cloudflare Basin Pipelines Docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:59.924882+00:00
 
 # Manage sinks
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a sink Dashboard Wrangler CLIView sink configuration Dashboard Wrangler CLIUpdate sink credentials Dashboard APIDelete a sink Dashboard Wrangler CLILimitations
 
@@ -62,7 +62,7 @@ npmyarnpnpm
     
     pnpm wrangler basin pipelines sinks create <SINK_NAME> --type r2 --bucket my-bucket
 
-For sink-specific configuration options, refer to [Available sinks](https://developers.cloudflare.com/basin-pipelines/sinks/available-sinks/).
+For sink-specific configuration options, refer to [Available sinks](https://developers.cloudflare.com/basin-pipelines/sinks/available-sinks/). To write to an R2 bucket in the FedRAMP Moderate jurisdiction, refer to [Data location](https://developers.cloudflare.com/basin-pipelines/platform/data-location/).
 
 Alternatively, to use the interactive setup wizard that helps you configure a stream, sink, and pipeline, run the `basin pipelines setup` command:
 
@@ -190,7 +190,7 @@ Deleting a sink stops all data writes to that destination.
 ## Limitations
 
   * Only a sink's credentials and, with the API, its rolling policy can be changed after creation. To change anything else, you must delete and recreate the sink.
-  * The Basin Catalog Sink does not currently support writing to R2 buckets into a different jurisdiction.
+  * Sinks support R2 buckets in the default jurisdiction and, in beta, the FedRAMP Moderate jurisdiction. For availability and setup, refer to [Jurisdictional restrictions](https://developers.cloudflare.com/basin-pipelines/platform/data-location/#jurisdictional-restrictions).
 
 
 

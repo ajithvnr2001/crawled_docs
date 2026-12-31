@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/getting-started/
 title: Getting started \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T08:45:50.103079+00:00
+fetched_at: 2026-12-31T09:04:43.518084+00:00
 ---
 
 # Getting started · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-25T08:45:50.103079+00:00
 
 # Getting started
 
-Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Create a project2\. Configure wrangler3\. Define the agent4\. Connect a React client5\. Run it6\. Add persistent memory7\. Add custom tools8\. Add lifecycle hooksNext steps
+OverviewPrerequisites1\. Create a project2\. Configure the project3\. Define the agent4\. Connect a React client5\. Run it6\. Add persistent memory7\. Add custom tools8\. Add lifecycle hooksNext steps
 
 Build a chat agent with persistent memory, built-in file tools, and streaming — step by step.
 
@@ -43,6 +43,7 @@ By the end of this tutorial you will have a Think agent that:
 
   * Node.js 24+
   * A Cloudflare account with Workers AI access
+  * The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`
   * Familiarity with TypeScript and Cloudflare Workers
 
 
@@ -52,56 +53,66 @@ By the end of this tutorial you will have a Think agent that:
     
     mkdir my-think-agent && cd my-think-agent
     npm init -y
+    npm pkg set type=module
 
 Install dependencies:
-    
-    
-    npm install @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider @ai-sdk/react react react-dom
-    npm install -D wrangler @cloudflare/vite-plugin @cloudflare/workers-types @vitejs/plugin-react @tailwindcss/vite tailwindcss typescript vite
 
-## 2\. Configure wrangler
+npmyarnpnpm
+    
+    
+    npm i @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider @ai-sdk/react react react-dom
+    
+    
+    yarn add @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider @ai-sdk/react react react-dom
+    
+    
+    pnpm add @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider @ai-sdk/react react react-dom
 
-Create `wrangler.jsonc`:
+npmyarnpnpm
     
     
-    {
-    	"name": "my-think-agent",
-    	"compatibility_date": "2026-01-28",
-    	"compatibility_flags": ["nodejs_compat"],
-    	"ai": { "binding": "AI" },
-    	"assets": {
-    		"not_found_handling": "single-page-application",
-    		"run_worker_first": ["/agents/*"]
+    npm i -D cf @cloudflare/vite-plugin @cloudflare/workers-types @vitejs/plugin-react @tailwindcss/vite tailwindcss typescript vite
+    
+    
+    yarn add -D cf @cloudflare/vite-plugin @cloudflare/workers-types @vitejs/plugin-react @tailwindcss/vite tailwindcss typescript vite
+    
+    
+    pnpm add -D cf @cloudflare/vite-plugin @cloudflare/workers-types @vitejs/plugin-react @tailwindcss/vite tailwindcss typescript vite
+
+## 2\. Configure the project
+
+Create `cloudflare.config.ts`:
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/server.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "my-think-agent",
+    		entrypoint,
+    		compatibilityDate: "2026-12-17",
+    		compatibilityFlags: ["nodejs_compat"],
+    		assets: {
+    			notFoundHandling: "single-page-application",
+    			runWorkerFirst: ["/agents/*"],
+    		},
+    		exports: {
+    			MyAgent: exports.durableObject({ storage: "sqlite" }),
+    		},
+    		env: {
+    			AI: bindings.ai({ dev: { remote: true } }),
+    			MyAgent: bindings.durableObject({
+    				worker: "my-think-agent",
+    				exportName: "MyAgent",
+    			}),
+    		},
     	},
-    	"durable_objects": {
-    		"bindings": [{ "class_name": "MyAgent", "name": "MyAgent" }]
-    	},
-    	"migrations": [{ "new_sqlite_classes": ["MyAgent"], "tag": "v1" }],
-    	"main": "src/server.ts",
-    	"upload_source_maps": true
-    }
-    
-    
-    name = "my-think-agent"
-    compatibility_date = "2026-01-28"
-    compatibility_flags = [ "nodejs_compat" ]
-    main = "src/server.ts"
-    upload_source_maps = true
-    
-    [ai]
-    binding = "AI"
-    
-    [assets]
-    not_found_handling = "single-page-application"
-    run_worker_first = [ "/agents/*" ]
-    
-    [[durable_objects.bindings]]
-    class_name = "MyAgent"
-    name = "MyAgent"
-    
-    [[migrations]]
-    new_sqlite_classes = [ "MyAgent" ]
-    tag = "v1"
+    });
+
+Workers AI has no local version, so `remote: true` sends model calls to your account during local development.
 
 Create `vite.config.ts`:
     
@@ -312,7 +323,7 @@ Create `index.html`:
 ## 5\. Run it
     
     
-    npx vite dev
+    cf dev
 
 Open the browser and send a message. The agent responds with streaming text, and workspace file tools are available to the model automatically.
 
@@ -382,7 +393,16 @@ Refer to [Context](https://developers.cloudflare.com/agents/harnesses/think/cont
 
 ## 7\. Add custom tools
 
-Override `getTools()` to add your own tools alongside the built-in workspace tools:
+Override `getTools()` to add your own tools alongside the built-in workspace tools.
+
+This weather tool needs an API key from [WeatherAPI ↗︎](https://www.weatherapi.com/). Declare `WEATHER_KEY: bindings.secret()` in `env` in `cloudflare.config.ts`, and put the key in a `.env` file for local development. Do not commit that file:
+
+.envtxt
+    
+    
+    WEATHER_KEY="your-weatherapi-key"
+
+To upload the key when you deploy, run `cf deploy --secrets-file .env`.
     
     
     import { tool } from "ai";

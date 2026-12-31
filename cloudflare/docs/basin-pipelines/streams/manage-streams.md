@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-pipelines/streams/manage-streams/
 title: Manage streams \u00b7 Cloudflare Basin Pipelines Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:27.218299+00:00
+fetched_at: 2026-12-31T09:04:42.612538+00:00
 ---
 
 # Manage streams · Cloudflare Basin Pipelines Docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:27.218299+00:00
 
 # Manage streams
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-pipelines/streams/manage-streams/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a stream Dashboard Wrangler CLI Schema configurationView stream configuration Dashboard Wrangler CLIUpdate HTTP ingest settings DashboardDelete a stream Dashboard Wrangler CLI
 
@@ -60,6 +60,8 @@ npmyarnpnpm
     
     
     pnpm wrangler basin pipelines streams create <STREAM_NAME>
+
+To create a stream in the FedRAMP Moderate jurisdiction, refer to [Data location](https://developers.cloudflare.com/basin-pipelines/platform/data-location/).
 
 Alternatively, to use the interactive setup wizard that helps you configure a stream, sink, and pipeline, run the `basin pipelines setup` command:
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/queue-tasks/
 title: Queue tasks \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T08:38:20.481669+00:00
+fetched_at: 2026-12-31T09:04:43.983695+00:00
 ---
 
 # Queue tasks · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-22T08:38:20.481669+00:00
 
 # Queue tasks
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewQueueItem typeCore methods queue() dequeue() dequeueAll() dequeueAllByCallback() getQueue() getQueues()How queue processing worksQueue callback methodsUse cases Background processing Batch operationsError handlingBest practicesIntegration with other featuresLimitationsQueue vs ScheduleNext steps
 
@@ -103,10 +103,10 @@ Adds a task to the queue for future execution.
 
 ### `dequeue()`
 
-Removes a specific task from the queue by ID. This method is synchronous.
+Removes a specific task from the queue by ID. This method is asynchronous and waits for Lifecycle readiness before cancelling the job. `await` the call when subsequent code depends on removal completing.
     
     
-    dequeue(id: string): void
+    async dequeue(id: string): Promise<boolean>
 
 **Parameters:**
 
@@ -114,39 +114,51 @@ Removes a specific task from the queue by ID. This method is synchronous.
 
 
 
+**Returns:** A `Promise` that resolves to `true` if a pending task was removed, or `false` if no task matched `id`
+
 **Example:**
     
     
     // Remove a specific task
-    agent.dequeue("abc123def");
+    const removed = await agent.dequeue("abc123def");
+    if (!removed) {
+    	console.log("Task was not found in the queue");
+    }
     
     
     // Remove a specific task
-    agent.dequeue("abc123def");
+    const removed = await agent.dequeue("abc123def");
+    if (!removed) {
+    	console.log("Task was not found in the queue");
+    }
 
 ### `dequeueAll()`
 
-Removes all tasks from the queue. This method is synchronous.
+Removes all pending tasks from the queue. This method is asynchronous; `await` the call when subsequent code depends on the queue being cleared.
     
     
-    dequeueAll(): void
+    async dequeueAll(): Promise<number>
+
+**Returns:** A `Promise` that resolves to the number of pending tasks removed (`0` if the queue was empty)
 
 **Example:**
     
     
     // Clear the entire queue
-    agent.dequeueAll();
+    const removedCount = await agent.dequeueAll();
+    console.log(`Removed ${removedCount} queued tasks`);
     
     
     // Clear the entire queue
-    agent.dequeueAll();
+    const removedCount = await agent.dequeueAll();
+    console.log(`Removed ${removedCount} queued tasks`);
 
 ### `dequeueAllByCallback()`
 
-Removes all tasks that match a specific callback method. This method is synchronous.
+Removes all pending tasks that match a specific callback method. This method is asynchronous; `await` the call when subsequent code depends on removal completing.
     
     
-    dequeueAllByCallback(callback: string): void
+    async dequeueAllByCallback(callback: string): Promise<number>
 
 **Parameters:**
 
@@ -154,15 +166,19 @@ Removes all tasks that match a specific callback method. This method is synchron
 
 
 
+**Returns:** A `Promise` that resolves to the number of matching pending tasks removed (`0` if no pending tasks matched)
+
 **Example:**
     
     
     // Remove all email processing tasks
-    agent.dequeueAllByCallback("processEmail");
+    const removedCount = await agent.dequeueAllByCallback("processEmail");
+    console.log(`Removed ${removedCount} email tasks`);
     
     
     // Remove all email processing tasks
-    agent.dequeueAllByCallback("processEmail");
+    const removedCount = await agent.dequeueAllByCallback("processEmail");
+    console.log(`Removed ${removedCount} email tasks`);
 
 ### `getQueue()`
 

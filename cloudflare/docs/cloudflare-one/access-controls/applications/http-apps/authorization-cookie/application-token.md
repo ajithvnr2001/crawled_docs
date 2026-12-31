@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/
 title: Application token \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:24.874882+00:00
+fetched_at: 2026-12-31T09:04:42.380876+00:00
 ---
 
 # Application token · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-18T09:55:24.874882+00:00
 
 # Application token
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHeaderPayload Identity-based authentication Service token authenticationSignature
 
@@ -38,7 +38,7 @@ As shown above, the JWT contains three Base64-URL values separated by dots:
 
 
 
-Your origin must [validate the token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) to reject requests that bypass Access. You can instead configure Cloudflare Tunnel to validate tokens with [**Protect with Access**](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#access). Using a tunnel alone does not enable token validation. Checking that the header exists is not sufficient.
+Your origin must [validate the token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) to reject requests that bypass Access. For `RS256` tokens, you can instead configure Cloudflare Tunnel to validate tokens with [**Protect with Access**](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#access). Using a tunnel alone does not enable token validation. Checking that the header exists is not sufficient.
 
 ## Header
     
@@ -155,7 +155,7 @@ sub | Contains an empty string when authentication was through a service token.
   
 ## Signature
 
-Cloudflare generates the signature by signing the encoded header and payload using the SHA-256 algorithm (RS256). In RS256, a private key signs the JWTs and a separate [public key](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/#access-signing-keys) verifies the signature.
+Access signs the encoded header and payload with `RS256` by default. Applications can opt in to [`ML-DSA-44` post-quantum signing](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/#post-quantum-jwt-signing). Use the corresponding [public key](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/#access-signing-keys) to verify the signature.
 
 For more information on JWTs, refer to [jwt.io ↗︎](https://jwt.io/).
 

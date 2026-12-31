@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/
 title: Validate JWTs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:25.454069+00:00
+fetched_at: 2026-12-31T09:04:42.497154+00:00
 ---
 
 # Validate JWTs · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-18T09:55:25.454069+00:00
 
 # Validate JWTs
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAccess signing keysVerify the JWT manuallyProgrammatic verification Get your AUD tag Cloudflare Workers example Golang example Python example JavaScript (Node.js) example
+OverviewAccess signing keysPost-quantum JWT signingVerify the JWT manuallyProgrammatic verification Get your AUD tag Cloudflare Workers example Golang example Python example JavaScript (Node.js) example
 
 When Cloudflare sends a request to your origin, the request will include an [application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/) as a `Cf-Access-Jwt-Assertion` request header. Requests made through a browser will also pass the token as a `CF_Authorization` cookie.
 
@@ -32,7 +32,7 @@ Cloudflare signs the token with a key pair unique to your account. You should va
 
 ## Access signing keys
 
-The public key for the signing key pair is located at `https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/certs`, where `<your-team-name>` is your Cloudflare One team name.
+For `RS256` (the default), get the public keys from `https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/certs`, where `<your-team-name>` is your Cloudflare One team name. For `ML-DSA-44`, refer to Post-quantum JWT signing.
 
 By default, Access rotates the signing key every 6 weeks. This means you will need to programmatically or manually update your keys as they rotate. Previous keys remain valid for 7 days after rotation to allow time for you to make the update.
 
@@ -89,9 +89,25 @@ Avoid key rotation issues
 
 
 
+## Post-quantum JWT signing
+
+In beta, Access can use `ML-DSA-44` to sign the application JWT it sends to your origin. Signing is configured per application. Applications use `RS256` by default.
+
+Keep `RS256` for applications that use Cloudflare Tunnel's [**Protect with Access**](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#access) to validate JWTs. `cloudflared` does not support validating `ML-DSA-44` Access JWTs.
+
+  1. Before switching an application, verify that your JWT validation library and runtime support `ML-DSA-44`. Allow `ML-DSA-44` in your validator's list of accepted algorithms for the application. Configure the validator to fetch the JSON Web Key Set (JWKS) from `https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/keys` and match the token's `kid` header to a key in that set. This endpoint returns the account's `RS256` keys and any provisioned `ML-DSA-44` keys. The `/cdn-cgi/access/certs` endpoint only returns `RS256` keys.
+  2. In the [Access signing keys API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/keys/methods/update/), set `enable_post_quantum_keys` to `true` to provision `ML-DSA-44` keys for your account. You cannot remove these keys once provisioned. Omit the key rotation interval to leave it unchanged.
+  3. [Get the current application configuration](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/applications/methods/get/), then [update the application](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/applications/methods/update/) with `assertion_alg` set to `ML-DSA-44`. The update replaces the configuration, so include all existing writable settings in the `PUT` request, not just `assertion_alg`. To switch back, repeat the update with `assertion_alg` set to `RS256`.
+
+
+
+Optional claims may be omitted
+
+`ML-DSA-44` signatures are larger than `RS256` signatures, leaving less room for claims in the JWT. To stay within browser cookie size limits, Access may omit group membership, custom OIDC claims, or custom SAML attributes. If your application needs the full identity, use the [user identity endpoint](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/#user-identity). Do not treat a missing `groups` claim as proof that the user belongs to no groups.
+
 ## Verify the JWT manually
 
-To verify the token manually:
+To verify an `RS256` token manually:
 
   1. Copy the JWT from the `Cf-Access-Jwt-Assertion` request header.
   2. Go to [jwt.io ↗︎](https://jwt.io/).
@@ -107,6 +123,8 @@ Also confirm that `aud` contains your application's AUD tag, `exp` is in the fut
 ## Programmatic verification
 
 You can run an automated script on your origin server to validate incoming requests. The provided sample code gets the application token from a request and checks its signature against your public key. You will need to insert your own team domain and Application Audience (AUD) tag into the sample code.
+
+The examples that fetch keys from `/cdn-cgi/access/certs` use `RS256`. Changing the key URL alone does not make these examples compatible with `ML-DSA-44`. To validate those tokens, follow the post-quantum JWT signing guidance.
 
 ### Get your AUD tag
 

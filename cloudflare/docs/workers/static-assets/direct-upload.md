@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/static-assets/direct-upload/
 title: Direct Uploads \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T08:38:17.538140+00:00
+fetched_at: 2026-12-31T09:04:42.297911+00:00
 ---
 
 # Direct Uploads · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-22T08:38:17.538140+00:00
 
 # Direct Uploads
 
-Last updated Dec 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUpload manifest LimitationsUpload Static AssetsCreate/Deploy New Version Update asset configuration without re-uploading files Upload static assets without a Worker scriptProgrammatic Example
 
@@ -137,6 +137,7 @@ If all assets have been previously uploaded, `buckets` will be empty, and `jwt` 
 ### Limitations
 
   * Limits differ based on account plan. Refer to [Account Plan Limits](https://developers.cloudflare.com/workers/platform/limits/#account-plan-limits) for more information on limitations of static assets.
+  * Cloudflare does not provide a way to list or download the asset files of an existing Worker version. To recover or audit a past version, keep a copy of your build output for each version, and use your source repository as the source of truth. To verify files later, save the manifest of file paths and hashes that you submit for each version.
 
 
 

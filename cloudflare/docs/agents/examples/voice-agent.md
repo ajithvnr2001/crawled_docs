@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/examples/voice-agent/
 title: Voice agent \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T08:45:50.938280+00:00
+fetched_at: 2026-12-31T09:04:43.015003+00:00
 ---
 
 # Voice agent · Cloudflare Agents docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-25T08:45:50.938280+00:00
 
 # Voice agent
 
-Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Create the project2\. Configure wrangler3\. Build the server4\. Build the client5\. Run itAdding pipeline hooksUsing third-party providersNext steps
+OverviewPrerequisites1\. Create the project2\. Configure the project3\. Build the server4\. Build the client5\. Run itAdding pipeline hooksUsing third-party providersNext steps
 
 Build a voice agent that listens to users, thinks with an LLM, and speaks back — all in real-time over WebSocket. Beta
 
@@ -36,74 +36,110 @@ By the end of this guide you will have:
 ## Prerequisites
 
   * A Cloudflare account with [Workers AI](https://developers.cloudflare.com/workers-ai/) access
-  * Node.js 18+
+  * Node.js 22.19 or later
+  * The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`
 
 
 
 ## 1\. Create the project
-
-Scaffold a new Workers project with Vite and React, then update `agents` to a version that includes `agents/voice`:
     
     
-    npm create cloudflare@latest voice-agent -- --template cloudflare/agents-starter
+    cf init voice-agent
     cd voice-agent
-    npm install agents@latest
 
-The starter gives you a working Vite + React + Cloudflare Workers setup. You will replace the server and client code in the following steps.
+Install the Agents SDK, the AI SDK, and React:
 
-## 2\. Configure wrangler
+npmyarnpnpmbun
+    
+    
+    npm i agents ai @ai-sdk/provider zod react react-dom
+    
+    
+    yarn add agents ai @ai-sdk/provider zod react react-dom
+    
+    
+    pnpm add agents ai @ai-sdk/provider zod react react-dom
+    
+    
+    bun add agents ai @ai-sdk/provider zod react react-dom
 
-Update `wrangler.jsonc` to include a Workers AI binding and a Durable Object for your voice agent:
+npmyarnpnpmbun
+    
+    
+    npm i -D @vitejs/plugin-react @types/react @types/react-dom
+    
+    
+    yarn add -D @vitejs/plugin-react @types/react @types/react-dom
+    
+    
+    pnpm add -D @vitejs/plugin-react @types/react @types/react-dom
+    
+    
+    bun add -d @vitejs/plugin-react @types/react @types/react-dom
+
+## 2\. Configure the project
+
+Replace `cloudflare.config.ts` to add a Workers AI binding and a Durable Object for your voice agent:
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "voice-agent",
+    		entrypoint,
+    		compatibilityDate: "2026-12-17",
+    		compatibilityFlags: ["nodejs_compat"],
+    		exports: {
+    			MyVoiceAgent: exports.durableObject({ storage: "sqlite" }),
+    		},
+    		env: {
+    			AI: bindings.ai({ dev: { remote: true } }),
+    			MyVoiceAgent: bindings.durableObject({
+    				worker: "voice-agent",
+    				exportName: "MyVoiceAgent",
+    			}),
+    		},
+    	},
+    });
+
+Workers AI has no local version, so `remote: true` sends model calls to your account during local development.
+
+In `vite.config.ts`, add the React plugin before the Cloudflare plugin. Keep the rest of the file:
+
+vite.config.tsts
+    
+    
+    import { cloudflare } from "@cloudflare/vite-plugin";
+    import react from "@vitejs/plugin-react";
+    import { defineConfig } from "vite-plus";
+    
+    export default defineConfig({
+    	plugins: [react(), cloudflare()],
+    	// ...
+    });
+
+In `tsconfig.json`, add the browser types and JSX to `compilerOptions`:
+
+tsconfig.jsonjson
     
     
     {
-    	"name": "voice-agent",
-    	// Set this to today's date
-    	"compatibility_date": "2026-12-24",
-    	"compatibility_flags": ["nodejs_compat"],
-    	"main": "src/server.ts",
-    	"upload_source_maps": true,
-    	"ai": {
-    		"binding": "AI"
-    	},
-    	"durable_objects": {
-    		"bindings": [
-    			{
-    				"name": "MyVoiceAgent",
-    				"class_name": "MyVoiceAgent"
-    			}
-    		]
-    	},
-    	"migrations": [
-    		{
-    			"tag": "v1",
-    			"new_sqlite_classes": ["MyVoiceAgent"]
-    		}
-    	]
+    	"compilerOptions": {
+    		"lib": ["es2024", "dom", "dom.iterable"],
+    		"jsx": "react-jsx"
+    		// ...
+    	}
     }
-    
-    
-    name = "voice-agent"
-    # Set this to today's date
-    compatibility_date = "2026-12-24"
-    compatibility_flags = [ "nodejs_compat" ]
-    main = "src/server.ts"
-    upload_source_maps = true
-    
-    [ai]
-    binding = "AI"
-    
-    [[durable_objects.bindings]]
-    name = "MyVoiceAgent"
-    class_name = "MyVoiceAgent"
-    
-    [[migrations]]
-    tag = "v1"
-    new_sqlite_classes = [ "MyVoiceAgent" ]
 
 ## 3\. Build the server
 
-Replace `src/server.ts` with the following. The `withVoice` mixin adds the full voice pipeline — STT, sentence chunking, TTS, and conversation persistence — to a standard `Agent` class.
+Replace `src/index.ts` with the following. The `withVoice` mixin adds the full voice pipeline — STT, sentence chunking, TTS, and conversation persistence — to a standard `Agent` class.
+
+src/index.jsjs
     
     
     import { Agent, routeAgentRequest } from "agents";
@@ -164,6 +200,8 @@ Replace `src/server.ts` with the following. The `withVoice` mixin adds the full 
     		);
     	},
     };
+
+src/index.tsts
     
     
     import { Agent, routeAgentRequest, type Connection } from "agents";
@@ -243,9 +281,30 @@ Key points:
 
 ## 4\. Build the client
 
-Replace `src/client.tsx` with a React component using the `useVoiceAgent` hook. The hook manages the WebSocket connection, mic capture, audio playback, and interrupt detection.
+Create `index.html` in the project root:
+
+index.htmlhtml
     
     
+    <!doctype html>
+    <html lang="en">
+    	<head>
+    		<meta charset="UTF-8" />
+    		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    		<title>Voice agent</title>
+    	</head>
+    	<body>
+    		<div id="root"></div>
+    		<script type="module" src="/src/client.tsx"></script>
+    	</body>
+    </html>
+
+Create `src/client.tsx` with a React component using the `useVoiceAgent` hook. The hook manages the WebSocket connection, mic capture, audio playback, and interrupt detection.
+
+src/client.tsxtsx
+    
+    
+    import { createRoot } from "react-dom/client";
     import { useVoiceAgent } from "agents/voice/react";
     
     function App() {
@@ -296,15 +355,17 @@ Replace `src/client.tsx` with a React component using the `useVoiceAgent` hook. 
     		</div>
     	);
     }
+    
+    createRoot(document.getElementById("root")!).render(<App />);
 
 The `status` field cycles through `"idle"` → `"listening"` → `"thinking"` → `"speaking"` → `"listening"`, giving you everything you need to build a responsive UI.
 
 ## 5\. Run it
     
     
-    npm run dev
+    cf dev
 
-Open the app in your browser, select **Start Call** , and speak. You will see the transcript appear in real time, and the agent's response will play through your speakers.
+Open the URL that `cf dev` prints in your browser, select **Start Call** , and speak. You will see the transcript appear in real time, and the agent's response will play through your speakers.
 
 ## Adding pipeline hooks
 
@@ -352,7 +413,23 @@ Returning `null` from `afterTranscribe` drops the utterance entirely — useful 
 
 ## Using third-party providers
 
-Swap in third-party STT or TTS providers without changing your agent logic:
+You can use third-party STT or TTS providers without changing your agent logic. Install the provider packages:
+
+npmyarnpnpmbun
+    
+    
+    npm i @cloudflare/voice-deepgram @cloudflare/voice-elevenlabs
+    
+    
+    yarn add @cloudflare/voice-deepgram @cloudflare/voice-elevenlabs
+    
+    
+    pnpm add @cloudflare/voice-deepgram @cloudflare/voice-elevenlabs
+    
+    
+    bun add @cloudflare/voice-deepgram @cloudflare/voice-elevenlabs
+
+Add `DEEPGRAM_API_KEY: bindings.secret()` and `ELEVENLABS_API_KEY: bindings.secret()` to `env` in `cloudflare.config.ts`, and put their values in a `.env` file. Do not commit that file. To upload the keys when you deploy, run `cf deploy --secrets-file .env`. Then set the providers on your agent:
     
     
     import { ElevenLabsTTS } from "@cloudflare/voice-elevenlabs";
@@ -406,7 +483,7 @@ Build text-based AI chat with AIChatAgent and useAgentChat.
 
 Use Workers AI, OpenAI, Anthropic, Gemini, or any provider with your agents.
 
-[PreviousSlack agent](https://developers.cloudflare.com/agents/examples/slack-agent/)[NextBrowser agent](https://developers.cloudflare.com/agents/examples/browser-agent/)
+[PreviousSlack agent](https://developers.cloudflare.com/agents/examples/slack-agent/)[NextEmail agent](https://developers.cloudflare.com/agents/examples/email-agent/)
 
 Was this helpful?
 

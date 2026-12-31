@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/rollbacks/
 title: Rollbacks \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:31.758501+00:00
+fetched_at: 2026-12-31T09:04:42.070259+00:00
 ---
 
 # Rollbacks · Cloudflare Pages docs
@@ -18,13 +18,17 @@ fetched_at: 2026-11-28T09:57:31.758501+00:00
 
 # Rollbacks
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRelated resources
 
 Rollbacks allow you to instantly revert your project to a previous production deployment. For rollbacks and gradual deployments on Cloudflare Workers, refer to [Workers Rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/).
 
 Any production deployment that has been successfully built, and has not been deleted, is a valid rollback target. Deployments older than 30 days are deleted, except your 100 most recent and your current production deployment, and you cannot roll back to a deleted deployment. For more information, refer to [Deployments limits](https://developers.cloudflare.com/pages/platform/limits/#deployments). When your project has rolled back to a previous deployment, you may still roll back to deployments that are newer than your current version. Note that preview deployments are not valid rollback targets.
+
+Note
+
+Cloudflare does not provide a way to download the files of an existing deployment. This includes static assets, the compiled Pages Functions bundle, `_worker.js`, and `_routes.json`. To recover or audit a past deployment, keep a copy of your build output for each deployment, and use your source repository as the source of truth.
 
 To perform a rollback:
 

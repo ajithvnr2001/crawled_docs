@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-pipelines/reference/wrangler-commands/
 title: Wrangler commands \u00b7 Cloudflare Basin Pipelines Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:26.079555+00:00
+fetched_at: 2026-12-31T09:04:42.708850+00:00
 ---
 
 # Wrangler commands · Cloudflare Basin Pipelines Docs
@@ -18,7 +18,9 @@ fetched_at: 2026-10-08T07:05:26.079555+00:00
 
 # Wrangler commands
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-pipelines/reference/wrangler-commands/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
+OverviewJurisdiction
 
 Use the `basin pipelines` command family to manage resources:
 
@@ -65,6 +67,18 @@ npmyarnpnpm
     
     
     pnpm wrangler basin pipelines list
+
+## Jurisdiction
+
+In Wrangler 4.178.0 or later, `--jurisdiction` (alias `-J`) specifies the jurisdiction for `basin pipelines streams create`, `basin pipelines sinks create`, and `basin pipelines setup`. The flag accepts `fedramp`. If you omit the flag, Wrangler creates resources in the default jurisdiction.
+
+  * `streams create` creates the stream in the jurisdiction.
+  * `sinks create` sets the sink's jurisdiction and checks that the R2 bucket exists in it. Generated R2 credentials are scoped to the bucket in that jurisdiction.
+  * `setup` creates the stream, sink, and R2 bucket in the jurisdiction, and enables Basin Catalog in it for Basin Catalog sinks.
+
+
+
+For setup and examples, refer to [Data location](https://developers.cloudflare.com/basin-pipelines/platform/data-location/).
 
 [PreviousTerraform](https://developers.cloudflare.com/basin-pipelines/reference/terraform/)
 

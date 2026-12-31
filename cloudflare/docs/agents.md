@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/
 title: Agents \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:23.550828+00:00
+fetched_at: 2026-12-31T09:04:43.631367+00:00
 ---
 
 # Agents · Cloudflare Agents docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-30T08:19:23.550828+00:00
 
 # Build Agents on Cloudflare
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Get started Example agents
 
@@ -74,18 +74,18 @@ Build your first agent with the Pi harness. The [Pi harness](https://developers.
 npmyarnpnpmbun
     
     
-    npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/chord
+    npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord
     
     
-    yarn add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/chord
+    yarn add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord
     
     
-    pnpm add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/chord
+    pnpm add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord
     
     
-    bun add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/chord
+    bun add agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord
 
-The Pi packages are optional peer dependencies of `agents`, at `~1.4.0`. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports one Pi minor version. Install the versions your package manager resolves for `agents`.
+The Pi packages are optional peer dependencies of `agents`, at `~1.11.0`. Install all of them at the same version. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports at most two Pi minor versions. Install the versions your package manager resolves for `agents`.
 
 To start from a complete app with a browser UI, a Cloudflare Computer workspace, and code execution, deploy the Pi harness example:
 
@@ -107,15 +107,11 @@ Build a streaming AI chat agent with tools and human-in-the-loop approvals.
 
 [Slack agent](https://developers.cloudflare.com/agents/examples/slack-agent/)
 
-Build an agent that responds to Slack messages, mentions, and commands.
+Build an agent that replies to direct messages and mentions in Slack.
 
 [Voice agent](https://developers.cloudflare.com/agents/examples/voice-agent/)
 
 Build a real-time voice agent with speech-to-text and text-to-speech.
-
-[Browser agent](https://developers.cloudflare.com/agents/examples/browser-agent/)
-
-Build an agent that can inspect pages, capture screenshots, and use browser tools.
 
 [Email agent](https://developers.cloudflare.com/agents/examples/email-agent/)
 

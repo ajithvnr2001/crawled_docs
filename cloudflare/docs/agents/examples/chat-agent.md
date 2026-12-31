@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/examples/chat-agent/
 title: Chat agent \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-25T08:45:50.673907+00:00
+fetched_at: 2026-12-31T09:04:43.793738+00:00
 ---
 
 # Chat agent · Cloudflare Agents docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-25T08:45:50.673907+00:00
 
 # Chat agent
 
-Last updated Dec 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Create the project2\. Configure Wrangler3\. Write the server What each tool type does4\. Write the client Key client concepts5\. Run locally6\. DeployWhat you builtNext steps
+Overview1\. Create the project2\. Configure the project3\. Write the server What each tool type does4\. Write the client Key client concepts5\. Run locally6\. DeployWhat you builtNext steps
 
 Build a chat agent that streams AI responses, calls server-side tools, executes client-side tools in the browser, and asks for user approval before sensitive actions.
 
@@ -28,75 +28,121 @@ Build a chat agent that streams AI responses, calls server-side tools, executes 
 
 **Time:** ~15 minutes
 
-This tutorial starts from a minimal Hello World Worker so you can see each moving part. If you want a complete starter app with the same core pieces already wired together, start with the [quick start](https://developers.cloudflare.com/agents/getting-started/quick-start/) and then return here to understand how the chat pieces fit together.
+This tutorial starts from a new Worker project, so you can see each moving part.
 
 **Prerequisites:**
 
-  * Node.js 18+
+  * Node.js 22.19 or later
   * A Cloudflare account (free tier works)
+  * The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`
 
 
 
 ## 1\. Create the project
     
     
-    npm create cloudflare@latest chat-agent
-
-Select **"Hello World" Worker** when prompted. Then install the dependencies:
-    
-    
+    cf init chat-agent
     cd chat-agent
-    npm install agents @cloudflare/ai-chat ai @ai-sdk/provider zod
 
-## 2\. Configure Wrangler
+Install the Agents SDK, the AI SDK, and React:
 
-Replace your `wrangler.jsonc` with:
+npmyarnpnpmbun
     
     
-    {
-    	"name": "chat-agent",
-    	"main": "src/server.ts",
-    	"upload_source_maps": true,
-    	// Set this to today's date
-    	"compatibility_date": "2026-12-24",
-    	"compatibility_flags": ["nodejs_compat"],
-    	"ai": { "binding": "AI" },
-    	"durable_objects": {
-    		"bindings": [{ "name": "ChatAgent", "class_name": "ChatAgent" }],
+    npm i agents @cloudflare/ai-chat ai @ai-sdk/provider @ai-sdk/react zod react react-dom
+    
+    
+    yarn add agents @cloudflare/ai-chat ai @ai-sdk/provider @ai-sdk/react zod react react-dom
+    
+    
+    pnpm add agents @cloudflare/ai-chat ai @ai-sdk/provider @ai-sdk/react zod react react-dom
+    
+    
+    bun add agents @cloudflare/ai-chat ai @ai-sdk/provider @ai-sdk/react zod react react-dom
+
+npmyarnpnpmbun
+    
+    
+    npm i -D @vitejs/plugin-react @types/react @types/react-dom
+    
+    
+    yarn add -D @vitejs/plugin-react @types/react @types/react-dom
+    
+    
+    pnpm add -D @vitejs/plugin-react @types/react @types/react-dom
+    
+    
+    bun add -d @vitejs/plugin-react @types/react @types/react-dom
+
+## 2\. Configure the project
+
+Replace `cloudflare.config.ts` with:
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "chat-agent",
+    		entrypoint,
+    		compatibilityDate: "2026-12-17",
+    		compatibilityFlags: ["nodejs_compat"],
+    		exports: {
+    			ChatAgent: exports.durableObject({ storage: "sqlite" }),
+    		},
+    		env: {
+    			AI: bindings.ai({ dev: { remote: true } }),
+    			ChatAgent: bindings.durableObject({
+    				worker: "chat-agent",
+    				exportName: "ChatAgent",
+    			}),
+    		},
     	},
-    	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatAgent"] }],
-    }
-    
-    
-    name = "chat-agent"
-    main = "src/server.ts"
-    upload_source_maps = true
-    # Set this to today's date
-    compatibility_date = "2026-12-24"
-    compatibility_flags = [ "nodejs_compat" ]
-    
-    [ai]
-    binding = "AI"
-    
-    [[durable_objects.bindings]]
-    name = "ChatAgent"
-    class_name = "ChatAgent"
-    
-    [[migrations]]
-    tag = "v1"
-    new_sqlite_classes = [ "ChatAgent" ]
+    });
 
 Key settings:
 
-  * `ai` binds Workers AI — no API key needed
-  * `durable_objects` registers your chat agent class
-  * `new_sqlite_classes` enables SQLite storage for message persistence
+  * `bindings.ai()` binds Workers AI, so you do not need an API key. Workers AI has no local version, so `remote: true` sends model calls to your account during local development.
+  * `bindings.durableObject()` lets the Worker route requests to your chat agent class.
+  * `storage: "sqlite"` enables SQLite storage for message persistence.
 
 
+
+In `vite.config.ts`, add the React plugin before the Cloudflare plugin. Keep the rest of the file:
+
+vite.config.tsts
+    
+    
+    import { cloudflare } from "@cloudflare/vite-plugin";
+    import react from "@vitejs/plugin-react";
+    import { defineConfig } from "vite-plus";
+    
+    export default defineConfig({
+    	plugins: [react(), cloudflare()],
+    	// ...
+    });
+
+In `tsconfig.json`, add the browser types and JSX to `compilerOptions`:
+
+tsconfig.jsonjson
+    
+    
+    {
+    	"compilerOptions": {
+    		"lib": ["es2024", "dom", "dom.iterable"],
+    		"jsx": "react-jsx"
+    		// ...
+    	}
+    }
 
 ## 3\. Write the server
 
-Create `src/server.ts`. This is where your agent lives:
+Replace `src/index.ts`. This is where your agent lives:
+
+src/index.jsjs
     
     
     import { AIChatAgent } from "@cloudflare/ai-chat";
@@ -183,6 +229,8 @@ Create `src/server.ts`. This is where your agent lives:
     				}),
     			},
     			stopWhen: stepCountIs(5),
+    			// With reasoning on, this model can put its whole answer in the reasoning
+    			reasoning: "none",
     		});
     
     		return result.toUIMessageStreamResponse();
@@ -197,6 +245,8 @@ Create `src/server.ts`. This is where your agent lives:
     		);
     	},
     };
+
+src/index.tsts
     
     
     import { AIChatAgent } from "@cloudflare/ai-chat";
@@ -283,6 +333,8 @@ Create `src/server.ts`. This is where your agent lives:
     				}),
     			},
     			stopWhen: stepCountIs(5),
+    			// With reasoning on, this model can put its whole answer in the reasoning
+    			reasoning: "none",
     		});
     
     		return result.toUIMessageStreamResponse();
@@ -308,124 +360,33 @@ Tool | `execute`? | `needsApproval`? | Behavior
   
 ## 4\. Write the client
 
+Create `index.html` in the project root:
+
+index.htmlhtml
+    
+    
+    <!doctype html>
+    <html lang="en">
+    	<head>
+    		<meta charset="UTF-8" />
+    		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    		<title>Chat agent</title>
+    	</head>
+    	<body>
+    		<div id="root"></div>
+    		<script type="module" src="/src/client.tsx"></script>
+    	</body>
+    </html>
+
 Create `src/client.tsx`:
+
+src/client.tsxtsx
     
     
+    import { createRoot } from "react-dom/client";
     import { useAgent } from "agents/react";
     import { useAgentChat, getToolApproval } from "@cloudflare/ai-chat/react";
-    
-    function Chat() {
-    	const agent = useAgent({ agent: "ChatAgent" });
-    
-    	const {
-    		messages,
-    		sendMessage,
-    		clearHistory,
-    		addToolApprovalResponse,
-    		status,
-    	} = useAgentChat({
-    		agent,
-    		// Handle client-side tools (tools with no server execute function)
-    		onToolCall: async ({ toolCall, addToolOutput }) => {
-    			if (toolCall.toolName === "getUserTimezone") {
-    				addToolOutput({
-    					toolCallId: toolCall.toolCallId,
-    					output: {
-    						timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    						localTime: new Date().toLocaleTimeString(),
-    					},
-    				});
-    			}
-    		},
-    	});
-    
-    	return (
-    		<div>
-    			<div>
-    				{messages.map((msg) => (
-    					<div key={msg.id}>
-    						<strong>{msg.role}:</strong>
-    						{msg.parts.map((part, i) => {
-    							if (part.type === "text") {
-    								return <span key={i}>{part.text}</span>;
-    							}
-    
-    							// Render approval UI for tools that need confirmation
-    							if (part.state === "approval-requested") {
-    								const approval = getToolApproval(part);
-    								if (!approval) return null;
-    								return (
-    									<div key={part.toolCallId}>
-    										<p>
-    											Approve <strong>{part.toolName}</strong>?
-    										</p>
-    										<pre>{JSON.stringify(part.input, null, 2)}</pre>
-    										<button
-    											onClick={() =>
-    												addToolApprovalResponse({
-    													id: approval.id,
-    													approved: true,
-    												})
-    											}
-    										>
-    											Approve
-    										</button>
-    										<button
-    											onClick={() =>
-    												addToolApprovalResponse({
-    													id: approval.id,
-    													approved: false,
-    												})
-    											}
-    										>
-    											Reject
-    										</button>
-    									</div>
-    								);
-    							}
-    
-    							// Show completed tool results
-    							if (part.state === "output-available") {
-    								return (
-    									<details key={part.toolCallId}>
-    										<summary>{part.toolName} result</summary>
-    										<pre>{JSON.stringify(part.output, null, 2)}</pre>
-    									</details>
-    								);
-    							}
-    
-    							return null;
-    						})}
-    					</div>
-    				))}
-    			</div>
-    
-    			<form
-    				onSubmit={(e) => {
-    					e.preventDefault();
-    					const input = e.currentTarget.elements.namedItem("message");
-    					sendMessage({ text: input.value });
-    					input.value = "";
-    				}}
-    			>
-    				<input name="message" placeholder="Try: What's the weather in Paris?" />
-    				<button type="submit" disabled={status === "streaming"}>
-    					Send
-    				</button>
-    			</form>
-    
-    			<button onClick={clearHistory}>Clear history</button>
-    		</div>
-    	);
-    }
-    
-    export default function App() {
-    	return <Chat />;
-    }
-    
-    
-    import { useAgent } from "agents/react";
-    import { useAgentChat, getToolApproval } from "@cloudflare/ai-chat/react";
+    import { getToolName, isToolUIPart } from "ai";
     
     function Chat() {
     	const agent = useAgent({ agent: "ChatAgent" });
@@ -457,6 +418,7 @@ Create `src/client.tsx`:
     							if (part.type === "text") {
     								return <span key={i}>{part.text}</span>;
     							}
+    							if (!isToolUIPart(part)) return null;
     
     							// Render approval UI for tools that need confirmation
     							if (part.state === "approval-requested") {
@@ -465,7 +427,7 @@ Create `src/client.tsx`:
     								return (
     									<div key={part.toolCallId}>
     										<p>
-    											Approve <strong>{part.toolName}</strong>?
+    											Approve <strong>{getToolName(part)}</strong>?
     										</p>
     										<pre>{JSON.stringify(part.input, null, 2)}</pre>
     										<button
@@ -496,7 +458,7 @@ Create `src/client.tsx`:
     							if (part.state === "output-available") {
     								return (
     									<details key={part.toolCallId}>
-    										<summary>{part.toolName} result</summary>
+    										<summary>{getToolName(part)} result</summary>
     										<pre>{JSON.stringify(part.output, null, 2)}</pre>
     									</details>
     								);
@@ -529,9 +491,7 @@ Create `src/client.tsx`:
     	);
     }
     
-    export default function App() {
-    	return <Chat />;
-    }
+    createRoot(document.getElementById("root")!).render(<Chat />);
 
 ### Key client concepts
 
@@ -545,13 +505,12 @@ Create `src/client.tsx`:
 
 ## 5\. Run locally
 
-Generate types and start the dev server:
+Start the dev server:
     
     
-    npx wrangler types
-    npm run dev
+    cf dev
 
-Try these prompts:
+Open the URL that `cf dev` prints, by default `http://localhost:5173/`, and try these prompts:
 
   * **"What is the weather in Tokyo?"** — calls the server-side `getWeather` tool
   * **"What timezone am I in?"** — calls the client-side `getUserTimezone` tool (the browser provides the answer)
@@ -562,7 +521,7 @@ Try these prompts:
 ## 6\. Deploy
     
     
-    npx wrangler deploy
+    cf deploy
 
 Your agent is now live on Cloudflare's global network. Messages persist in SQLite, streams resume on disconnect, and the agent hibernates when idle to save resources.
 
