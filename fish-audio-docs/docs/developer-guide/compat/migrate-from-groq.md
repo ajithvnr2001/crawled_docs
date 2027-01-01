@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-groq/
 title: Migrate from Groq - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:59.711240+00:00
+fetched_at: 2027-01-01T15:57:24.221344+00:00
 ---
 
 # Migrate from Groq - Fish Audio
@@ -31,7 +31,7 @@ Point the official Groq SDKs at Fish Audio: TTS, transcription, and the model ca
 
 Copy pageCopy page
 
-Configure the client once. The Groq SDK speaks the OpenAI protocol and appends `/openai/v1` to its base URL itself, so give it the bare `/compat` base:
+You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) in `FISH_API_KEY`. Configure the client once. The Groq SDK speaks the OpenAI protocol and appends `/openai/v1` to its base URL itself, so give it the bare `/compat` base:
 
 Python
 
@@ -59,7 +59,7 @@ Node
     });
     
 
-`/openai/v1` speaks the same protocol the OpenAI SDK uses, so everything in [Migrate from OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai) applies here too. Model names your Groq code already sends keep working: `playai-tts` maps to `fish-audio/s2.1-pro`, and `whisper-large-v3`, `whisper-large-v3-turbo`, and `distil-whisper-large-v3-en` map to `fish-audio/transcribe-1`. Anything outside the catalog returns a 400.
+`/openai/v1` speaks the same protocol the OpenAI SDK uses, so everything in [Migrate from OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai) applies here too. Model names your Groq code already sends keep working: `playai-tts` maps to `fish-audio/s2.1-pro`, and `whisper-large-v3`, `whisper-large-v3-turbo`, and `distil-whisper-large-v3-en` map to `fish-audio/transcribe-1`. Anything outside the catalog returns a 400. `transcribe-1` was retired on December 31, 2026, and these transcription names are served by `transcribe-2-pro`; see [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).
 
 Feature| Supported  
 ---|---  

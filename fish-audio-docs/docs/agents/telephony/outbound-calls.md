@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/outbound-calls/
 title: Outbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:11.525129+00:00
+fetched_at: 2027-01-01T15:57:26.660811+00:00
 ---
 
 # Outbound Calls with Voice Agents - Fish Audio
@@ -201,7 +201,7 @@ Unlike most [Agents API errors](https://docs.fish.audio/api-reference/agent-erro
 
 Status| Reason| Cause  
 ---|---|---  
-`402`| `insufficient_credit`| Out of API credit; top up first.  
+`402`| `insufficient_credit`| Out of API credit; top up first on the [Agents billing page](https://fish.ai/app/billing).  
 `403`| `outbound_disabled`| Outbound calling is switched off for this workspace.  
 `404`| `number_not_found`, `agent_not_found`| The id doesn’t exist, isn’t yours, or the number was released.  
 `409`| `agent_not_published`| [Publish](https://docs.fish.audio/agents/deploy/versions-publishing) the agent first.  

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:59.885135+00:00
+fetched_at: 2027-01-01T15:57:23.633465+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -110,12 +110,12 @@ Model| What it is
 `fish-audio/drama-3`| Expressive TTS you direct line by line, for content and entertainment; not with timestamps (ElevenLabs `with-timestamps`, `sync_alignment=true`) or on `/v1/tts/live`  
 `fish-audio/s2.1-pro`| Production multilingual TTS with voice cloning (legacy)  
 `fish-audio/s2-pro`| Expressive TTS for narration and multi-speaker content (legacy)  
-`fish-audio/s1`| Multilingual TTS (deprecated; retires December 31, 2026, then served by `s3-pro`)  
+`fish-audio/s1`| Retired December 31, 2026; served by `s3-pro`  
 `fish-audio/transcribe-2-pro`| Speech-to-text for recordings, with speakers and audio tags (recommended)  
 `fish-audio/transcribe-1-pro`| Speech-to-text for recordings, with speakers and audio tags (legacy; followed by `transcribe-2-pro`)  
-`fish-audio/transcribe-1`| Multilingual speech-to-text with word-level timestamps (deprecated; retires December 31, 2026, then served by `transcribe-2-pro`)  
+`fish-audio/transcribe-1`| Retired December 31, 2026; served by `transcribe-2-pro`  
   
-`transcribe-1` needs no language hint. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) on each protocol’s transcription endpoint: send `model="fish-audio/transcribe-2-pro"` on the OpenAI protocol, or `model_id="fish-audio/transcribe-2-pro"` with `diarize=true` on the ElevenLabs protocol to get a speaker on every word.
+No language hint is needed. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) on each protocol’s transcription endpoint: send `model="fish-audio/transcribe-2-pro"` on the OpenAI protocol, or `model_id="fish-audio/transcribe-2-pro"` with `diarize=true` on the ElevenLabs protocol to get a speaker on every word.
 
 ## Voices
 

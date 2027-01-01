@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-31T15:32:53.972627+00:00
+fetched_at: 2027-01-01T15:57:20.317332+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -46,7 +46,7 @@ How to generate speech with the Fish Audio API and the Python, JavaScript, and G
 
 Copy pageCopy page
 
-Generate natural speech from text with the recommended `s3-pro` model, or with `s2.1-pro`, `drama-3`, `s2-pro`, and the deprecated `s1`, from the API directly, the Python library, or JavaScript.
+Generate natural speech from text with the recommended `s3-pro` model, or with `s2.1-pro`, `drama-3`, and `s2-pro`, from the API directly, the Python library, or JavaScript.
 
 ## Use it in the web app
 
@@ -210,7 +210,7 @@ API (curl)
   * **`s2.1-pro`** : improved quality, latency, and throughput over S2-Pro, with TTFA and DPA guarantees available under an enterprise agreement.
   * **`drama-3`** : model you direct in plain language, with sounds, pauses, and paired scoped tags for specific words, such as `<whisper>…</whisper>`. See [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3).
   * **`s2-pro`** : previous-generation S2 model with multi-speaker and natural-language expression control.
-  * **`s1`** : previous generation, `(parenthesis)` emotion tags. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+  * **`s1`** : retired on December 31, 2026. Requests that specify `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
 In the API, select with the `model` request header; requests without it use `s3-pro`. The current Python SDK client (`fishaudio`), JavaScript SDK and Go SDK default to `s3-pro`; the legacy Python `fish_audio_sdk.Session` sends `speech-1.5`, and earlier SDK versions default to other models, see [Default model by SDK version](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1#default-model-by-sdk-version). See [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview). An unknown model name, such as a typo (`s3-pro-fre`), is not an error: the request is served and billed as `s3-pro`. Check the spelling, above all for `s3-pro-free`.
 
@@ -555,7 +555,7 @@ Go
     
 
   * **Default** : omit `language`, or send `"auto"` or an empty string, and the language is detected for each text chunk. This is the same behavior as before the field was added.
-  * **Regional conventions** (`s2.1-pro`, `s2-pro`, `s1`): Spanish without a region follows Spain conventions, so `$300` becomes “trescientos dólares” and decimals use a comma. Send `es-MX` for Mexican readings (“pesos”, “punto”). For Traditional Chinese, send `zh-TW`, which uses its own rules. Portuguese follows Brazilian conventions, with or without the `BR` region.
+  * **Regional conventions** (`s2.1-pro`, `s2-pro`): Spanish without a region follows Spain conventions, so `$300` becomes “trescientos dólares” and decimals use a comma. Send `es-MX` for Mexican readings (“pesos”, “punto”). For Traditional Chinese, send `zh-TW`, which uses its own rules. Portuguese follows Brazilian conventions, with or without the `BR` region.
   * **Tags without rules** : a tag with no dedicated normalization rules skips normalization instead of failing. See Supported normalization languages.
   * **Mixed-language text** : leave `language` unset.
   * **`s3-pro`** : regional tags are normalized with their base language. See S3 Pro normalization.
@@ -581,7 +581,7 @@ On the hosted API, `s3-pro` uses context-aware text normalization: it reads numb
 
 #### Other models
 
-Normalization rules for s2.1-pro, s2-pro, and s1
+Normalization rules for s2.1-pro and s2-pro
 
 These models use dedicated rules for the languages below. Tags match case-insensitively, and `_` is read as `-`.
 

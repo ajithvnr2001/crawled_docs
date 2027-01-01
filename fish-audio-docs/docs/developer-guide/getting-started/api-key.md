@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-key/
 title: Get Your API Key - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-31T15:32:54.531974+00:00
+fetched_at: 2027-01-01T15:57:26.554053+00:00
 ---
 
 # Get Your API Key - Fish Audio

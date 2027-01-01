@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/javascript/api-reference/
 title: JavaScript SDK Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:56.908794+00:00
+fetched_at: 2027-01-01T15:57:25.706349+00:00
 ---
 
 # JavaScript SDK Reference - Fish Audio
@@ -282,7 +282,7 @@ Transcribe audio to text.
     
 
 Parameters: `request` (STTRequest), `requestOptions?` (for example `timeoutInSeconds`)   
-Returns: `STTResponse` `model` is sent as the `model` header. Without it, and without a `model` header in `requestOptions.headers`, the request is served and billed as `transcribe-1`, and the SDK emits a Node.js `DeprecationWarning` (code `FISH_AUDIO_DEPRECATED_MODEL`) once. See [Speech to Text](https://docs.fish.audio/features/speech-to-text).
+Returns: `STTResponse` `model` is sent as the `model` header. Without it, and without a `model` header in `requestOptions.headers`, the request is served and billed as `transcribe-2-pro`, and the SDK emits a Node.js `DeprecationWarning` (code `FISH_AUDIO_DEPRECATED_MODEL`) once. See [Speech to Text](https://docs.fish.audio/features/speech-to-text).
 
 ### convertRealtime()
 
@@ -1205,7 +1205,7 @@ The TTS model, sent as the `model` header.
     type Backends = "s1" | "s2-pro" | "s2.1-pro" | "s2.1-pro-free" | "drama-3" | "s3-pro" | "s3-pro-free" | (string & {});
     
 
-The default is `s3-pro`. `s3-pro-free` is its free tier and replaces `s2.1-pro-free`, so send `s3-pro-free` instead of `s2.1-pro-free`. Any other string is accepted, so a model released after this SDK version works without an update. `s1` is deprecated and retires on December 31, 2026; see [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+The default is `s3-pro`. `s3-pro-free` is its free tier and replaces `s2.1-pro-free`, so send `s3-pro-free` instead of `s2.1-pro-free`. Any other string is accepted, so a model released after this SDK version works without an update. `s1` was retired on December 31, 2026; requests that specify it are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
 ## Response Classes
 

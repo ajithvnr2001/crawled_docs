@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:00.201650+00:00
+fetched_at: 2027-01-01T15:57:21.533760+00:00
 ---
 
 # Changelog - Fish Audio
@@ -23,6 +23,21 @@ Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
 
+S1 and transcribe-1 retired; launch prices end
+
+Fish Audio
+
+January 1, 2027
+
+## S1 and transcribe-1 retired; launch prices end
+
+`s1` and `transcribe-1` were retired on December 31, 2026. Requests that name them are still accepted, and are served by the successor models:
+
+  * **`s1`** : requests that specify it are served and billed as `s3-pro`, at the same list price. On `s3-pro`, HTTP requests whose text has no words, such as only punctuation (`...`), return `400`; S1 accepted them.
+  * **`transcribe-1`** : the requests it served, including `POST /v1/asr` requests with no `model` header and those through the compatible endpoints, are served and billed as `transcribe-2-pro`.
+
+The launch and promotion prices ended on January 1, 2027, 00:00 PT (08:00 UTC): `transcribe-2-pro` is $0.16 / audio hour, `transcribe-stream-2` is $0.26 / session hour, and the standard Agents conversation rate is $0.07 per minute on Pay as you go and Starter (lower on Growth and Scale).[Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations) | [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1) | [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) | [Agents pricing](https://docs.fish.audio/agents/pricing)
+
 Python SDK 1.23.2: closing a session while it connects
 
 Fish Audio
@@ -32,6 +47,16 @@ December 27, 2026
 ## Python SDK 1.23.2: closing a session while it connects
 
 In `fish-audio-sdk` 1.23.2, `aclose()` on an async realtime speech-to-text or Duplex session also ends the session when it lands just as the connection opens. Before, with unlucky timing, `aclose()` could keep waiting while the session went on sending audio.[Realtime speech to text](https://docs.fish.audio/features/speech-to-text/realtime) | [Duplex API](https://docs.fish.audio/features/duplex-api) | [Release notes](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.23.2)
+
+Voice Agents Android SDK 1.1.0
+
+Fish Audio
+
+December 25, 2026
+
+## Voice Agents Android SDK 1.1.0
+
+`agent-android-core` 1.1.0 lets your app use a call’s audio. `inputLevel` and `outputLevel` follow how loud the microphone and the agent are, for a meter or an orb. Audio frame listeners hand you each side’s audio as PCM, to record or analyze it. `setOutputVolume` sets how loud the agent plays without touching the phone’s volume. With `mutedSpeechDetection` on, a `MutedSpeech` event tells you when the user talks into a muted microphone. `EchoCancellationMode.SOFTWARE` uses WebRTC’s software echo canceller, for phones on which the agent hears itself.Client tools gain a fallback for calls to tools that have no handler of their own, and `unregisterClientTool` removes a tool.The API only adds to 1.0.0, so an app built against 1.0.0 needs no change. One behavior is different: hanging up a connected call with `endSession` now shows it as ended at once, with `status` `ENDED` and `endReason` `user_hangup`, instead of when the call has left the room. The release also fixes 15 bugs, among them a mute made while a call was connecting that was dropped, and a phone with its clock set ahead that could not start calls.[Android SDK](https://docs.fish.audio/agents/deploy/android) | [Release notes](https://github.com/fishaudio/fish-agent-android/blob/1.1.0/CHANGELOG.md)
 
 SDKs: fixes in Python 1.23.1 and JavaScript 0.23.1
 

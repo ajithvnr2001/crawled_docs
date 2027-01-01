@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T15:22:52.823744+00:00
+fetched_at: 2027-01-01T15:57:24.074610+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -102,7 +102,7 @@ Protocol fields with no Fish counterpart are filled with neutral constants; donâ
   * OpenAI `verbose_json`: the Whisper-engine internals (`avg_logprob`, `no_speech_prob`, `compression_ratio`, `temperature`, `seek`, `tokens`) are neutral constants.
   * ElevenLabs STT `language_probability` is always `1.0`, and `words[].logprob` is always `0`. Neither is a confidence score.
   * ElevenLabs STT `words[].speaker_id` is `null` unless you send `diarize=true`.
-  * `language` in responses echoes your request, never a detection result. Send none and you get `language: ""` alongside `language_probability: 1.0`.
+  * `language` in OpenAI `verbose_json` and `language_code` in ElevenLabs STT echo your request, never a detection result. Send none and the field is `""`, on ElevenLabs alongside `language_probability: 1.0`.
 
 
 

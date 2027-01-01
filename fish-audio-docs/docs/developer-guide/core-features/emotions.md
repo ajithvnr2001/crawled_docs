@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/emotions/
 title: Emotion Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.504112+00:00
+fetched_at: 2027-01-01T15:57:23.775930+00:00
 ---
 
 # Emotion Control - Fish Audio
@@ -320,9 +320,9 @@ Long Pause| `[long-break]`| Extended pause in speech
   
 ## S1 (legacy) syntax
 
-S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. The API does not convert `(parenthesis)` tags to `[bracket]` cues, so rewrite them in S2 syntax. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+S1 was retired on December 31, 2026. Requests that specify `s1` are served by `s3-pro`. The API does not convert `(parenthesis)` tags to `[bracket]` cues, so rewrite them in S2 syntax. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
-The **S2-Pro** and **S2.1-Pro** family models use `[bracket]` cues with free-form natural language. The previous-generation **S1** model uses the same emotion names but requires `(parentheses)` and a fixed tag set:
+The **S2-Pro** and **S2.1-Pro** family models use `[bracket]` cues with free-form natural language. The retired previous-generation **S1** model used the same emotion names with `(parentheses)` and a fixed tag set:
     
     
     (happy) What a beautiful day!

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
 title: Migrate from ElevenLabs to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:00.018686+00:00
+fetched_at: 2027-01-01T15:57:24.401149+00:00
 ---
 
 # Migrate from ElevenLabs to Fish Audio - Fish Audio
@@ -82,7 +82,7 @@ Node
     });
     
 
-ElevenLabs voice names and voice IDs, such as `Rachel`, do not exist on Fish Audio and return 400 “Reference not found”; pass a Fish voice ID ([Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices)). The two changes that matter when migrating:
+ElevenLabs voice names and voice IDs, such as `Rachel`, do not exist on Fish Audio and return 400 “Reference not found”; pass a Fish voice ID ([Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices)). ElevenLabs gives December 31, 2026 as the expiry date of its own [Default voices](https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices). To replace one, [choose a Fish voice](https://docs.fish.audio/developer-guide/getting-started/migration#voices) and pass its ID. The two changes that matter when migrating:
 
   1. **Voices are your Fish voices.** ElevenLabs preset names (`Rachel`, …) don’t exist here. Pass the ID of a voice from your [Fish voice library](https://docs.fish.audio/developer-guide/getting-started/migration#voices) for the same voice on every call. `default` (also `-`) leaves the voice to the model. `client.voices.get_all()` lists your voices (Voice library).
   2. **Keep your`model_id`, or pick a Fish model.** Existing values like `eleven_multilingual_v2` are accepted as-is and served by Fish `s2.1-pro`, so your code runs unchanged. To choose a different model, pass its Fish name, e.g. `fish-audio/s3-pro`; see [Models](https://docs.fish.audio/developer-guide/getting-started/migration#models).
@@ -246,9 +246,9 @@ Option| Why it’s refused
 `source_url`, `cloud_storage_url`| remote audio would not be fetched  
 `enable_logging=false`| zero-retention mode cannot be honored  
   
-For speaker labels and event tags, name a Pro model in `model_id`: `fish-audio/transcribe-2-pro` keeps event tags in the transcript (`tag_audio_events=false` leaves them out), and `diarize=true` puts a speaker on every word as `speaker_N`. With `diarize=true` and no Fish model named (`scribe_v1`, for example), a Pro model is selected for you; naming `fish-audio/transcribe-1` with it returns a 400. See [Speech to Text](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) for what the Pro models return; here, `diarize=false` does not remove the speaker markers from `text`.
+For speaker labels and event tags, name a Pro model in `model_id`: `fish-audio/transcribe-2-pro` keeps event tags in the transcript (`tag_audio_events=false` leaves them out), and `diarize=true` puts a speaker on every word as `speaker_N`. With `diarize=true` and no Fish model named (`scribe_v1`, for example), a Pro model is selected for you. If your code still names `fish-audio/transcribe-1`, which was retired on December 31, 2026, change it to `fish-audio/transcribe-2-pro`. See [Speech to Text](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) for what the Pro models return; here, `diarize=false` does not remove the speaker markers from `text`.
 
-**`tag_audio_events` is the one that bites on migration.** ElevenLabs defaults it to `true` and their examples pass it explicitly, so code copied from an ElevenLabs project frequently sends it, and gets a 400 on `transcribe-1`, the model `scribe_v1` maps to. Name `fish-audio/transcribe-2-pro` in `model_id` to keep the tags, or drop the parameter.
+**Check`tag_audio_events` when you migrate.** ElevenLabs defaults it to `true` and their examples pass it explicitly, so code copied from an ElevenLabs project frequently sends it. With `scribe_v1`, `tag_audio_events=true` returns a 400: `audio event tagging is not supported by this gateway`. Name `fish-audio/transcribe-2-pro` in `model_id` instead to keep the tags, or drop the parameter.
 
 Booleans count as requested only when true: `False`, `"False"`, `0`, and `off` are treated as unset, so default SDK serialization never trips any of these.
 

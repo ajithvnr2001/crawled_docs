@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter/
 title: Migrate from OpenRouter - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:59.812505+00:00
+fetched_at: 2027-01-01T15:57:25.828422+00:00
 ---
 
 # Migrate from OpenRouter - Fish Audio
@@ -32,7 +32,7 @@ Point the official OpenRouter TypeScript SDK at Fish Audio: TTS, STT, and the mo
 
 Copy pageCopy page
 
-Configure the client once. `serverURL` takes the `/api/v1` prefix:
+You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) in `FISH_API_KEY`. Configure the client once. `serverURL` takes the `/api/v1` prefix:
     
     
     import { OpenRouter } from "@openrouter/sdk";

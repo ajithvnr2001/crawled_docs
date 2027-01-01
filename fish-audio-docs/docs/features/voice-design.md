@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-design/
 title: Voice Design - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:46.821695+00:00
+fetched_at: 2027-01-01T15:57:24.504362+00:00
 ---
 
 # Voice Design - Fish Audio
@@ -66,7 +66,7 @@ Get generated audio directly without creating batches, samples, or voice models.
 
 ## Quick start
 
-Send a JSON request with a prompt and receive generated candidates. The current candidate audio payload is WAV bytes encoded as base64.
+Set `FISH_API_KEY` to your [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) first. Send a JSON request with a prompt and receive generated candidates. The current candidate audio payload is WAV bytes encoded as base64.
 
 API (curl)
 

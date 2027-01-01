@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:44.388576+00:00
+fetched_at: 2027-01-01T15:57:21.999842+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -68,7 +68,7 @@ The API is a voice protocol. Browser, WebRTC, or telephony connections to your a
 
 Option| Listen| Think| Speak| Phone and hosting  
 ---|---|---|---|---  
-**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing) ListenThinkSpeakPhone and hosting| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.065 / min](https://docs.fish.audio/agents/pricing) (standard rate) ListenThinkSpeakPhone and hosting| Fish Audio hosts it all. Use our LLM or bring your own.  
 **[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour ListenThinkSpeakPhone and hosting| Fish Audio: one speech-to-speech model| You  
 **[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included. ListenThinkSpeakPhone and hosting| Fish AudioYour LLMFish Audio| You  
 **Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect. ListenThinkSpeakPhone and hosting| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
@@ -708,7 +708,7 @@ Choose a voice in the same language, and instruct your LLM to reply in it. Calle
 
 ## Connection errors and recovery
 
-Handle an HTTP refusal during the WebSocket upgrade separately from a close after the connection opens: `401` indicates a missing or invalid API key, `402` indicates insufficient API credit or a key spend limit reached, `403` indicates a scoped API key missing the `realtime:write` scope, and `429` indicates a concurrency limit or server capacity refusal (honor `Retry-After` when supplied and retry with backoff and jitter).
+Handle an HTTP refusal during the WebSocket upgrade separately from a close after the connection opens: `401` indicates a missing or invalid API key, `402` indicates insufficient API credit (add it on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=duplex-api)) or a key spend limit reached, `403` indicates a scoped API key missing the `realtime:write` scope, and `429` indicates a concurrency limit or server capacity refusal (honor `Retry-After` when supplied and retry with backoff and jitter).
 
 WebSocket close code| Meaning and next step  
 ---|---  

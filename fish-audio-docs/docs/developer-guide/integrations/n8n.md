@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/n8n/
 title: n8n - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:45.431894+00:00
+fetched_at: 2027-01-01T15:57:23.238614+00:00
 ---
 
 # n8n - Fish Audio
@@ -64,7 +64,7 @@ The package was previously published as `n8n-nodes-fishaudio`. Workflows that us
   2. Search for “Fish Audio API”
   3. Enter your API key from [fish.audio/app/api-keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=n8n)
 
-n8n checks the key when you save.
+n8n checks the key when you save. Paid models use API credit: add it on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=n8n-setup).
 
 ## Text to speech
 
@@ -110,7 +110,7 @@ They need `@fishaudio/n8n-nodes-fishaudio` 0.5.0 or later.
 
 ## When a request fails
 
-The error’s description gives the API’s reason, the Fish Audio trace ID and the error code, if the API returned them. Include them when you contact support. With **Continue On Fail** , all of it is in the `error` field of the output item. Text that is empty or only spaces fails that item, with “Text is empty”. If the text is an expression, check that the field it reads has a value. Older n8n versions that drop the API response from the error do not show these details.
+The error’s description gives the API’s reason, the Fish Audio trace ID and the error code, if the API returned them. Include them when you contact support. With **Continue On Fail** , all of it is in the `error` field of the output item. Text that is empty or only spaces fails that item, with “Text is empty”. If the text is an expression, check that the field it reads has a value. A `402` means that you have no API credit for the model, or that the key reached its spend limit. Add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=n8n-402), or raise the key’s limit on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=n8n-402). Older n8n versions that drop the API response from the error do not show these details.
 
 ## Versions
 
@@ -132,7 +132,7 @@ Node added on| Generate| Transcribe
 0.5.x| `s2.1-pro`| `transcribe-1-pro`  
 0.4.0 or earlier| `s2-pro`| `transcribe-1`  
   
-Two things change when you update a node from an early version:
+`s1` and `transcribe-1` were retired on December 31, 2026. A node that still sends one of them is served and billed as `s3-pro` or `transcribe-2-pro`. See [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations). Two things change when you update a node from an early version:
 
   * **From 0.3.1 or earlier:** Generate with no model chosen switches from `s1` to `s2-pro`.
   * **From 0.4.0 or earlier:** Transcribe starts to return timestamps. To keep the old output, turn **Include Timestamps** off.

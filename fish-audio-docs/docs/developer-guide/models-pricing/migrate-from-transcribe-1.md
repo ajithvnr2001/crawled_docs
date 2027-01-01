@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1/
 title: Migrate from transcribe-1 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:49.007220+00:00
+fetched_at: 2027-01-01T15:57:22.957190+00:00
 ---
 
 # Migrate from transcribe-1 - Fish Audio
@@ -13,8 +13,7 @@ fetched_at: 2026-12-27T14:43:49.007220+00:00
 
 Back to top
 
-  * What is changing
-  * What happens if you do nothing
+  * What changed
   * Migrate to transcribe-2-pro
     * Send the model header
     * Keep plain transcripts, if you need them
@@ -30,11 +29,11 @@ Models & Pricing
 
 Copy pageCopy page
 
-transcribe-1 will be retired on December 31, 2026. Move your speech-to-text requests from transcribe-1 to transcribe-2-pro.
+transcribe-1 was retired on December 31, 2026, and its requests are served by transcribe-2-pro. Move your speech-to-text requests from transcribe-1 to transcribe-2-pro.
 
 Copy pageCopy page
 
-This guide is for you if your speech-to-text requests are served by `transcribe-1`. That includes requests you did not explicitly send to `transcribe-1`:
+This guide is for you if your speech-to-text requests were served by `transcribe-1`. That includes requests you did not explicitly send to `transcribe-1`:
 
   * `POST /v1/asr` requests with no `model` header, or with a value that is not an exact, lowercase match, such as `Transcribe-1-Pro`.
   * The Python and JavaScript SDKs, when you don’t set the `model` header.
@@ -44,21 +43,17 @@ This guide is for you if your speech-to-text requests are served by `transcribe-
 
 
 
-## What is changing
+## What changed
 
-`transcribe-1` is deprecated and will be retired on December 31, 2026. After that date, every request that `transcribe-1` serves today is served by `transcribe-2-pro`. Requests keep working, and no error is returned. We recommend that you switch to `transcribe-2-pro`, our recommended speech-to-text model, before then, so you can test your transcripts on your own schedule.
+`transcribe-1` was retired on December 31, 2026. Every request that `transcribe-1` served is served by `transcribe-2-pro` and billed as `transcribe-2-pro`, at $0.16 / audio hour, less than the $0.36 / audio hour of `transcribe-1`. Requests that name `transcribe-1`, or no model, are still accepted. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). Your transcripts can differ from what `transcribe-1` returned, depending on where you send the request:
 
-## What happens if you do nothing
+  * On `POST /v1/asr`, also with no `model` header or with `transcribe-1`, `text` can include speaker markers such as `<|speaker:0|>` when more than one person speaks, and emotion and vocal-event cues such as `[laughter]`.
+  * On `POST /v1/asr`, the response also includes `speaker_turns` when timestamps are requested, unless you send `diarize=false`.
+  * On the compatible endpoints and in OpenAI Realtime-compatible transcription sessions, the model names and defaults that `transcribe-1` served still return plain text, without speaker markers or cues.
+  * If you send a `language` it recognizes, `transcribe-2-pro` passes it to the model, which uses it to transcribe. `POST /v1/asr` reports a hint it recognizes as the response’s `language` and `language_code` when the transcript agrees with it. Send only the language actually spoken. See [Language hints with transcribe-2-pro](https://docs.fish.audio/features/speech-to-text#language-hints-with-transcribe-2-pro).
+  * On `POST /v1/asr`, errors from the model add `code` and `request_id` to `status` and `message`. Errors about the key, credit, or concurrency have only `status` and `message`.
 
-After December 31, 2026, your requests are served by `transcribe-2-pro` and billed as `transcribe-2-pro`, at $0.16 / audio hour, less than the $0.36 / audio hour of `transcribe-1`. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). Your transcripts can still change, because `transcribe-2-pro` returns more than `transcribe-1` by default:
-
-  * `text` can include speaker markers such as `<|speaker:0|>` when more than one person speaks.
-  * `text` can include emotion and vocal-event cues such as `[laughter]`.
-  * With timestamps requested, the response also includes `speaker_turns`.
-  * If you send `language`, `transcribe-2-pro` passes it to the model, which uses it to transcribe, and reports a hint it recognizes as the response’s `language` and `language_code` when the transcript agrees with it. Send only the language actually spoken. See [Language hints with transcribe-2-pro](https://docs.fish.audio/features/speech-to-text#language-hints-with-transcribe-2-pro).
-  * Error bodies add `code` and `request_id` to `status` and `message`.
-
-The steps below cover each of these changes.
+The compatible endpoints keep the response format of their own protocol: see [Migrate from OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai), [Migrate from ElevenLabs](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs), and [Realtime protocol](https://docs.fish.audio/developer-guide/compat/realtime-protocol). The steps below cover each of these changes.
 
 ## Migrate to transcribe-2-pro
 
@@ -107,7 +102,7 @@ JavaScript
 
 ### Keep plain transcripts, if you need them
 
-If your code expects `text` without speaker markers or event cues, send `diarize=false` and `tag_audio_events=false`:
+If your code calls `POST /v1/asr` and expects `text` without speaker markers or event cues, send `diarize=false` and `tag_audio_events=false`:
     
     
     curl --request POST https://api.fish.audio/v1/asr \
@@ -122,7 +117,7 @@ With the Python SDK (`fish-audio-sdk` 1.9.0 or later), pass `diarize=False` and 
 
 ### If you use a compatible endpoint
 
-The OpenAI-, Groq-, OpenRouter-, and ElevenLabs-compatible endpoints, and OpenAI Realtime-compatible transcription sessions, keep working after December 31, 2026, and their requests are served by `transcribe-2-pro`. You don’t need to change the model name you send. On the ElevenLabs-compatible endpoint, name `fish-audio/transcribe-2-pro` in `model_id`; you can then send `tag_audio_events=false` to leave out event cues and, on the REST endpoint, `diarize=true` for a speaker on every word. `diarize=false` does not remove speaker markers there. The OpenAI-, Groq-, and OpenRouter-compatible endpoints and OpenAI Realtime-compatible transcription sessions don’t accept either option. If your application needs transcripts without speaker markers, or without cues on those endpoints and sessions, move to the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) with `model: transcribe-2-pro`, and test before December 31, 2026.
+The OpenAI-, Groq-, OpenRouter-, and ElevenLabs-compatible endpoints, and OpenAI Realtime-compatible transcription sessions, keep working. The requests that `transcribe-1` served there are billed as `transcribe-2-pro` and still return plain text, without speaker markers or cues. You don’t need to change the model name you send. To get speaker markers and cues there, name `fish-audio/transcribe-2-pro` as the model. On the ElevenLabs-compatible endpoint, you can then send `tag_audio_events=false` to leave out event cues and, on the REST endpoint, `diarize=true` for a speaker on every word. `diarize=false` does not remove speaker markers there. The OpenAI-, Groq-, and OpenRouter-compatible endpoints and OpenAI Realtime-compatible transcription sessions don’t accept either option. To choose markers and cues separately, use the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) with `model: transcribe-2-pro`.
 
 ### Check your error handling
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:01.127866+00:00
+fetched_at: 2027-01-01T15:57:20.604889+00:00
 ---
 
 # Streaming Speech to Text - Fish Audio
@@ -408,7 +408,7 @@ A session lasts up to 3 hours and a turn up to 60 seconds (past 50 seconds of tu
 
 Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as their own line item, Realtime ASR:
 
-  * **`transcribe-stream-2`** : launch promotion price of $0.12 / session hour through December 31, 2026; $0.26 / session hour from January 1, 2027 (08:00 UTC).
+  * **`transcribe-stream-2`** : $0.26 / session hour.
   * **Pro speaker diarization (`results.diarization_mode: "pro"` on `transcribe-stream-2`)**: +$0.06 / session hour add-on, billed per second as a separate Realtime ASR line item (`diarization-pro`) while Pro diarization is active.
   * **`transcribe-stream-1`** : $0.36 / session hour.
 

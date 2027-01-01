@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/choose-voice-agent/
 title: Choose how to build a voice agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:58.616548+00:00
+fetched_at: 2027-01-01T15:57:21.676476+00:00
 ---
 
 # Choose how to build a voice agent - Fish Audio
@@ -52,7 +52,7 @@ You pick every part, or bring a model you trained (fine-tuned): speech recogniti
 
 Option| Listen| Think| Speak| Phone and hosting  
 ---|---|---|---|---  
-**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing) ListenThinkSpeakPhone and hosting| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.065 / min](https://docs.fish.audio/agents/pricing) (standard rate) ListenThinkSpeakPhone and hosting| Fish Audio hosts it all. Use our LLM or bring your own.  
 **[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour ListenThinkSpeakPhone and hosting| Fish Audio: one speech-to-speech model| You  
 **[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included. ListenThinkSpeakPhone and hosting| Fish AudioYour LLMFish Audio| You  
 **Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect. ListenThinkSpeakPhone and hosting| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
@@ -64,7 +64,7 @@ Compare| Agent Platform| Fish Realtime| Duplex API| Your own pipeline
 Hears tone of voice| Only in realtime mode¹| Yes (Realtime1-Mini)| If your own model reads the audio| No: a transcript  
 You can replace| LLM¹, voice, speech recognition¹| Voice| LLM, voice, speech recognition| Every part, turn-taking included  
 Languages| 52¹| [Evaluated on English calls only](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#language)| 8| 52 language hints for speech to text, 68 for text to speech  
-Price| From [$0.0325 / min](https://docs.fish.audio/agents/pricing) through Dec 31, 2026| [$1.20 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#fish-realtime)| [$1.00 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#duplex-api) \+ your LLM| [$0.12 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#api-pricing) speech to text through Dec 31, 2026, + text to speech and your LLM  
+Price| From [$0.065 / min](https://docs.fish.audio/agents/pricing) (standard rate)| [$1.20 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#fish-realtime)| [$1.00 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#duplex-api) \+ your LLM| [$0.26 / session hour](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#api-pricing) speech to text + text to speech and your LLM  
   
 ¹ Agent Platform: the default, Live 3, listens itself and speaks 8 languages; a text-to-speech voice (the cascade) speaks the others and listens through speech recognition, Deepgram Nova-3 by default. [Realtime mode](https://docs.fish.audio/agents/build/realtime-mode) runs Realtime1-Mini alone, without your LLM or speech recognition, evaluated on English calls only; picked as the LLM of a pipeline, it reads the transcript.
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/capabilities/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T17:59:58.471942+00:00
+fetched_at: 2027-01-01T15:57:20.422270+00:00
 ---
 
 # Overview - Fish Audio
@@ -65,7 +65,7 @@ Audio ⇄ Audio A voice agent listens, thinks, and speaks. Choose how much of th
 
 Option| Listen| Think| Speak| Phone and hosting  
 ---|---|---|---|---  
-**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing) ListenThinkSpeakPhone and hosting| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.065 / min](https://docs.fish.audio/agents/pricing) (standard rate) ListenThinkSpeakPhone and hosting| Fish Audio hosts it all. Use our LLM or bring your own.  
 **[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour ListenThinkSpeakPhone and hosting| Fish Audio: one speech-to-speech model| You  
 **[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included. ListenThinkSpeakPhone and hosting| Fish AudioYour LLMFish Audio| You  
 **Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect. ListenThinkSpeakPhone and hosting| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
@@ -140,7 +140,7 @@ Prices and rate limits.
 
 [Pricing and rate limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)
 
-`s1` and `transcribe-1` retire on December 31, 2026: [Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations).
+`s1` and `transcribe-1` were retired on December 31, 2026; their requests are served by `s3-pro` and `transcribe-2-pro`: [Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations).
 
 ## In the web app
 

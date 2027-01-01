@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/errors/
 title: Errors & Retries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.442599+00:00
+fetched_at: 2027-01-01T15:57:25.944783+00:00
 ---
 
 # Errors & Retries - Fish Audio
@@ -66,7 +66,7 @@ Exception| Raised when| Notes
 `APIError`| the API answered with an error status| Base of the status classes below; carries `.status`, `.message`, `.body` and `.headers`  
 `BadRequestError`| `400`| Invalid parameter, or an unknown `reference_id` in text to speech. Since 1.10.0  
 `AuthenticationError`| `401`| Invalid API key. A missing key raises `ValueError` when the client is made  
-`PaymentRequiredError`| `402`| No API credit left. Since 1.10.0  
+`PaymentRequiredError`| `402`| No API credit left, or the API key reached its spend limit. Add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=python-sdk-errors), or raise the key’s limit on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=python-sdk-errors). Since 1.10.0  
 `PermissionError`| `403`| Key lacks permission for the resource  
 `NotFoundError`| `404`| Voice model id not found, for example in `client.voices.get()`  
 `ConflictError`| `409`| The request conflicts with the current state; `.reason` says with what, such as `draft_changed`. Since 1.13.0  

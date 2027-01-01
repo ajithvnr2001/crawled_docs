@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/echo-cancellation/
 title: Echo Cancellation - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:47.649875+00:00
+fetched_at: 2027-01-01T15:57:20.890245+00:00
 ---
 
 # Echo Cancellation - Fish Audio
@@ -57,7 +57,7 @@ Where you record the user| Do this
 Web page or app: Browser, iOS, Android| Add the code for your platform  
 Python on a laptop, kiosk or robot| Add one file, `echo_free_audio.py`  
 Node.js on a laptop, kiosk or robot| Record and play in a browser page  
-Agent Platform, with a Fish Audio Agents SDK| Nothing: on by default ([web, React Native](https://github.com/fishaudio/fish-agent-sdk/blob/main/packages/client/src/transport/livekit.ts), [iOS](https://github.com/fishaudio/fish-agent-ios/blob/main/docs/ios.md), [Android](https://github.com/fishaudio/fish-agent-android/blob/main/docs/android.md#echo-cancellation))  
+Agent Platform, with a Fish Audio Agents SDK| Nothing: on by default ([web, React Native](https://github.com/fishaudio/fish-agent-sdk/blob/main/packages/client/src/transport/livekit.ts), [iOS](https://github.com/fishaudio/fish-agent-ios/blob/main/docs/ios.md), [Android](https://github.com/fishaudio/fish-agent-android/blob/main/docs/audio.md#echo-cancellation))  
 [LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit) agent, web or mobile client| Nothing: on by default in the JavaScript, Swift and Android clients  
 [Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat) agent, web client| Nothing with [Daily](https://docs.daily.co/docs/guides/features/dial-in-dial-out#echo-cancellation-and-noise-suppression-on-phone-and-sip-audio) or SmallWebRTC. WebSocket plays at a forced rate: test it in Firefox  
 Pipecat agent, mobile client| Test it; do not add a second microphone  
@@ -562,7 +562,7 @@ On Android, try the other echo canceller first. Muting is the surest fix, but th
 Your agent| Do this  
 ---|---  
 Agent Platform| Turn on [Echo guard](https://docs.fish.audio/agents/build/configuration#echo-guard); set [`interruption_sensitivity`](https://docs.fish.audio/agents/build/configuration#interruptions) to `low`  
-Agents SDK for Android, 1.1.0 or later| Use [`EchoCancellationMode.SOFTWARE`](https://github.com/fishaudio/fish-agent-android/blob/main/docs/android.md#echo-cancellation)  
+Agents SDK for Android, 1.1.0 or later| Use [`EchoCancellationMode.SOFTWARE`](https://github.com/fishaudio/fish-agent-android/blob/main/docs/audio.md#echo-cancellation)  
 Python| Mute: `MUTE_WHILE_PLAYING = True` in `echo_free_audio.py`  
 LiveKit agent with STT, LLM and TTS| Mute: `AgentSession(turn_handling={"interruption": {"enabled": False}})`  
 Pipecat agent| Mute: add a [mute strategy](https://docs.pipecat.ai/pipecat/fundamentals/user-input-muting), below  

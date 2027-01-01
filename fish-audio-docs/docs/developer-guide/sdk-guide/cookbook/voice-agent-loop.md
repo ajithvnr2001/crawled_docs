@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop from a recorded file - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-31T15:32:53.583615+00:00
+fetched_at: 2027-01-01T15:57:22.099415+00:00
 ---
 
 # Build a voice agent loop from a recorded file - Fish Audio
@@ -56,7 +56,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-2-pro`, the recommended model. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Install the SDK first: `pip install --upgrade fish-audio-sdk` or `npm install fish-audio`.
+A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-2-pro`, the recommended model. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-2-pro`. Install the SDK first: `pip install --upgrade fish-audio-sdk` or `npm install fish-audio`.
 
 The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later.
 

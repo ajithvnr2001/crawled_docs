@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token/
 title: Mint One-Time Ephemeral Token - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:10.224263+00:00
+fetched_at: 2027-01-01T15:57:26.385790+00:00
 ---
 
 # Mint One-Time Ephemeral Token - Fish Audio
@@ -455,7 +455,7 @@ Status| `code`| Cause
 `400`| `invalid_allowed_origin`| An `allowed_origins` entry is not an exact `http://` or `https://` origin or contains wildcards, credentials, paths, queries, or fragments.  
 `401`| —| Missing, invalid, expired, or revoked `sk-fish-` API key.  
 `402`| `api_key_spend_limit_exceeded`| Parent API key reached its USD spend limit (`limit_usd`, `spent_usd`, `resets_at` included).  
-`402`| `insufficient_credit`| Team has no available API credit, has a payment hold, or billing scope is closed.  
+`402`| `insufficient_credit`| Team has no available API credit, has a payment hold, or billing scope is closed. If credit ran out, add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=mint-ephemeral-token).  
 `403`| `classic_key_cannot_mint`| Caller authenticated with a Classic API key instead of a Scoped key.  
 `403`| `ephemeral_token_cannot_mint`| Caller authenticated with an `ek-fish-` ephemeral token.  
 `403`| `api_key_scope_forbidden`| Calling scoped key lacks `tokens:mint` or one or more requested `scopes` (`required_scope`, `required_scopes`, and `missing_scopes` when applicable).  

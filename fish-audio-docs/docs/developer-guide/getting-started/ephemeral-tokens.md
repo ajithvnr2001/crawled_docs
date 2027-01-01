@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens/
 title: One-Time Ephemeral Tokens - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:45.663535+00:00
+fetched_at: 2027-01-01T15:57:26.173134+00:00
 ---
 
 # One-Time Ephemeral Tokens - Fish Audio
@@ -335,7 +335,7 @@ Full request, response, rate limit, and error reference.
 
 ## API Key Types, Scopes, and Spend Limits
 
-Configure Scoped keys, all 12 scopes, and per-key USD spend caps.
+Configure Scoped keys, all scopes, and per-key USD spend caps.
 
 ## WebSocket Realtime Speech to Text
 

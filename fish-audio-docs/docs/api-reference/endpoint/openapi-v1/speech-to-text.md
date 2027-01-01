@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
 title: Speech to Text API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-28T18:00:09.499808+00:00
+fetched_at: 2027-01-01T15:57:25.019648+00:00
 ---
 
 # Speech to Text API - Fish Audio
@@ -345,9 +345,8 @@ Header value| Use it for
 ---|---  
 `transcribe-2-pro`| Recommended. Recordings up to 60 minutes, with the same speaker markers, speaker turns, and cues as `transcribe-1-pro`. Adds `text_format`, `verbatim`, and `keyterms`, and uses your `language` hint.  
 `transcribe-1-pro`| The previous Pro model. Recordings up to 60 minutes, including multi-speaker conversations: speaker markers and speaker turns, with emotion and vocal-event cues preserved.  
-`transcribe-1`| Deprecated, retiring on December 31, 2026. General transcription of short recordings. Used when the `model` header is missing or not an exact match.  
   
-`transcribe-1-pro` and `transcribe-2-pro` are the Pro models. Send `model: transcribe-2-pro` (or `model: transcribe-1-pro`) with every request, written exactly, in lowercase. If the header is missing, or its value is not an exact match (for example `Transcribe-1-Pro`, `transcribe-2pro`, or `transcribe-2`), the request is served and billed as `transcribe-1`, and no error is returned; `text_format`, `verbatim`, and `keyterms` are then ignored. If you expected a Pro model but the transcript has no speaker markers and you did not send `diarize=false`, check the header. This applies to the API playground on this page too: set its `model` header to the model you want. The model belongs in the header for both multipart and MessagePack requests; a `model` field in the request body is ignored. See Limits for recording length and request size. To link the request to your own distributed trace, also send a W3C `traceparent` header. See [Tracing & Performance Analysis](https://docs.fish.audio/api-reference/observability).
+`transcribe-1-pro` and `transcribe-2-pro` are the Pro models. Send `model: transcribe-2-pro` (or `model: transcribe-1-pro`) with every request, written exactly, in lowercase. If the header is missing, or its value is not an exact match (for example `Transcribe-1-Pro`, `transcribe-2pro`, or `transcribe-2`), the request is served and billed as `transcribe-2-pro`, and no error is returned. `transcribe-1`, which served such requests until December 31, 2026, is retired. This applies to the API playground on this page too: set its `model` header to the model you want. The model belongs in the header for both multipart and MessagePack requests; a `model` field in the request body is ignored. See Limits for recording length and request size. To link the request to your own distributed trace, also send a W3C `traceparent` header. See [Tracing & Performance Analysis](https://docs.fish.audio/api-reference/observability).
 
 ## Request fields
 
@@ -357,7 +356,7 @@ Field| Required| Default| Description
 ---|---|---|---  
 `audio`| Yes| —| Exactly one audio file per request: a file upload for multipart, or binary bytes for MessagePack. The format is detected from the file contents, not the file name. See Supported audio formats.  
 `language`| No| Unset| Optional language hint, such as `en`, `zh`, or `ja`. With `transcribe-1-pro`, send a lowercase ISO 639-1 code; the language is detected automatically either way. `transcribe-2-pro` passes the hint to the model and also takes ISO 639-3 codes, English names, and locales. An empty multipart value counts as unset. See Language.  
-`ignore_timestamps`| No| `true`| Default `true` (no timestamps). Set to `false` to get word-level `segments` and `speaker_turns`. Timestamps add processing time.  
+`ignore_timestamps`| No| `true`| Default `true` (no timestamps). Set to `false` to get word-level `segments` and, unless `diarize=false`, `speaker_turns`. Timestamps add processing time.  
 `tag_audio_events`| No| `true`| `true`: bracketed emotion and vocal-event cues such as `[laughter]` or `[高兴]` stay in `text` and in `speaker_turns`. `false`: the cues are removed. Timestamps, `duration`, and billing do not change.  
 `diarize`| No| `auto`| `auto` or `true`: return `speaker_turns` when timestamps are requested. `false`: omit `speaker_turns` and the speaker markers in `text`; the rest of the transcript does not change.  
 `num_speakers`| No| Unset| The expected number of speakers, an integer of 1 or more. Cannot be combined with `min_speakers` or `max_speakers`.  
@@ -372,7 +371,7 @@ In multipart forms, send `true` or `false` for `ignore_timestamps`. Any value ot
   * In MessagePack, send `tag_audio_events` and `verbatim` as booleans, `diarize` as a boolean or one of the lowercase strings `auto`, `true`, or `false`, `text_format` as the string `written` or `spoken`, speaker counts as integers, not floats or strings, and `keyterms` as an array of strings. `nil` means the default; for `keyterms`, `nil` and an empty array mean no key terms.
   * Any other value, a repeated multipart field, or a conflicting combination returns 400 with code `invalid_parameter`. So does a key term that breaks the key term rules.
 
-`text_format`, `verbatim`, and `keyterms` apply to `transcribe-2-pro` only. `transcribe-1-pro` ignores them. **If you use`transcribe-1`:** send `audio`, `language`, and `ignore_timestamps`. The other fields apply to the Pro models; send them only with `model: transcribe-1-pro` or `model: transcribe-2-pro`.
+`text_format`, `verbatim`, and `keyterms` apply to `transcribe-2-pro` only. `transcribe-1-pro` ignores them.
 
 ### Examples
     
@@ -446,7 +445,7 @@ Field| Description
 `language_code`| Two-letter ISO 639-1 code for the language, such as `en`. Omitted when unknown. If the language cannot be determined and you sent a `language` hint, this reports your hint. With `transcribe-2-pro`, it reports the language of a hint the model recognizes, such as `pt` for `pt-BR`, when the transcript agrees with it. See Language.  
 `request_id`| A unique ID for this request, also present in Pro model error bodies and in the `x-request-id` response header. Platform and network-edge errors do not carry it. Include it when you contact support.  
   
-A field that is not returned is absent from the JSON, never `null`. Do not depend on the order of keys in the JSON. **If you use`transcribe-1`:** rely on `text`, `duration`, `segments`, `language`, and `language_code`. Speaker markers, `speaker_turns`, and `request_id` are features of the Pro models.
+A field that is not returned is absent from the JSON, never `null`. Do not depend on the order of keys in the JSON.
 
 The SDKs select the model through the `model` header. In Python, pass `model="transcribe-2-pro"` to `asr.transcribe()` (`fish-audio-sdk` 1.5.0 or later; on earlier versions, pass `request_options=RequestOptions(additional_headers={"model": "transcribe-2-pro"})`). In JavaScript, pass `model: "transcribe-2-pro"` in the request to `speechToText.convert()` (`fish-audio` 0.2.0 or later; on 0.1.0, pass `{ headers: { model: "transcribe-2-pro" } }` as the second argument). In Go, set `Model: fishaudio.ASRModelTranscribe2Pro` in `TranscribeParams` (`fish-audio-go` 1.3.0 or later). Select `transcribe-1-pro` the same way. `fish-audio-sdk` 1.9.0 or later and `fish-audio` 0.6.0 or later also send `tag_audio_events`, `diarize`, the speaker-count hints, `text_format`, `verbatim`, and `keyterms`, under the same names, and `fish-audio-go` 1.4.0 or later sends them from `TranscribeParams.Pro` (`ASRProOptions`); with earlier versions, call the API directly, as in the examples above. The Python SDK returns the fields listed above (`fish-audio-sdk` 1.4.0 or later; earlier versions keep only `text`, `duration`, and `segments`). The JavaScript SDK returns the whole response body; its `STTResponse` type declares `text`, `duration`, `segments`, `request_id` (0.4.0 or later), and `speaker_turns` (0.6.0 or later).
 
@@ -550,7 +549,7 @@ With `transcribe-2-pro`:
   * **Request size:** for long recordings, send compressed audio such as MP3, Opus, or AAC. An hour of 128 kbps MP3 is about 55 MiB. A request that is too large returns 413.
   * **One conversation per request:** send the whole recording in one request. Timestamps and speaker labels then cover the whole recording. Do not split a conversation, because labels are consistent only within one response.
 
-**If you use`transcribe-1`:** it is designed for short recordings; for recordings longer than a few minutes, use `transcribe-2-pro`. It accepts up to 50 MiB per request; keep MP3 and Opus files under 25 MiB. A request that exceeds the size limit returns 413 or 400. A long request can fail with 503 if it exceeds the processing-time limit. Retry, and if it keeps failing, use `transcribe-2-pro` or split the audio.
+
 
 ### Processing time and timeouts
 
@@ -567,7 +566,7 @@ With `transcribe-2-pro`:
   * The Pro models accept WAV, MP3, AAC (including M4A/MP4), FLAC, Ogg (Opus or Vorbis), WebM/Matroska, and MOV, including browser recordings. For a video file, they use the first audio track. Send the original file bytes; no conversion is needed.
   * Not supported: AIFF, CAF, WMA, AMR, AC-3, and raw (headerless) PCM. These return 400.
 
-**If you use`transcribe-1`:** it accepts WAV, MP3, AAC (including M4A/MP4), FLAC, and Ogg (Opus or Vorbis). Browser WebM recordings (for example, from `MediaRecorder`) may not be accepted; convert them to Ogg/Opus, MP3, or WAV first.
+
 
 ## Errors
 
@@ -597,7 +596,7 @@ Status| `code`| Meaning| Retry?
 400| `audio_too_short`| The audio is too short to transcribe.| No  
 400| —| The request body could not be read.| No  
 401| —| Missing or invalid API key.| No  
-402| —| Insufficient API credit.| No  
+402| —| Insufficient API credit, or the API key reached its spend limit. Add API credit on [API Billing](https://fish.audio/app/developers/billing/?utm_source=docs&utm_medium=content&utm_content=speech-to-text-api), or raise the key’s limit on [API Keys](https://fish.audio/app/api-keys?utm_source=docs&utm_medium=content&utm_content=speech-to-text-api).| No  
 413| `request_too_large`| The request is too large. It may come from the network edge without a JSON body.| No  
 415| `unsupported_media_type`| Unsupported `Content-Type`.| No  
 429| — (rarely `upstream_rejected`)| Usually your account is at its concurrency limit. No `Retry-After` header is sent.| Yes, with backoff  
@@ -616,7 +615,7 @@ Other 4xx (not 429)| `upstream_rejected`| Rare: the request was rejected during 
   * Requests that return an error response are not billed.
   * With the Python SDK, the raw error body is in the exception’s `body` attribute; parse it with `json.loads` to read `code` and `request_id`.
 
-**If you use`transcribe-1`:** its errors are JSON with `status` and `message`. Rely only on these two fields and on the HTTP status. See [Errors](https://docs.fish.audio/api-reference/errors) for retry and SDK exception examples.
+See [Errors](https://docs.fish.audio/api-reference/errors) for retry and SDK exception examples.
 
 cURL
 
@@ -788,9 +787,9 @@ model
 
 enum<string>
 
-default:transcribe-1
+default:transcribe-2-pro
 
-The speech-to-text model. `transcribe-2-pro` is recommended. `transcribe-1-pro` is the previous Pro model. `transcribe-1` is deprecated and retires on December 31, 2026. If the header is missing or its value is not an exact match, the request is served and billed as `transcribe-1`, without an error. Send it for multipart and MessagePack requests alike; a `model` field in the body is ignored.
+The speech-to-text model. `transcribe-2-pro` is the default and recommended model. `transcribe-1-pro` is the previous Pro model. `transcribe-1` retired on December 31, 2026: requests naming `transcribe-1`, omitting the header, or passing a value that is not an exact match are served and billed as `transcribe-2-pro`, without an error. Send it for multipart and MessagePack requests alike; a `model` field in the body is ignored.
 
 Available options: 
 
@@ -810,7 +809,7 @@ file
 
 required
 
-The recording, exactly one per request: a file part in a multipart form, or binary (`bin`) bytes in MessagePack. The format is detected from the contents, not the file name. The Pro models accept WAV, MP3, AAC (including M4A/MP4), FLAC, Ogg (Opus or Vorbis), WebM/Matroska and MOV (the first audio track of a video); `transcribe-1` accepts WAV, MP3, AAC, FLAC and Ogg. AIFF, Core Audio Format, WMA, AMR, AC-3 and raw (headerless) PCM are not supported. Base64 audio in a JSON body is not supported either.
+The recording, exactly one per request: a file part in a multipart form, or binary (`bin`) bytes in MessagePack. The format is detected from the contents, not the file name. Accepted formats are WAV, MP3, AAC (including M4A/MP4), FLAC, Ogg (Opus or Vorbis), WebM/Matroska and MOV (the first audio track of a video). AIFF, Core Audio Format, WMA, AMR, AC-3 and raw (headerless) PCM are not supported. Base64 audio in a JSON body is not supported either.
 
 language
 
@@ -904,7 +903,7 @@ application/json
 
 The transcript. The request is synchronous: the response arrives when the whole file has been transcribed.
 
-A transcript. A field that is not returned is absent from the JSON, never `null`; do not depend on the order of the keys. With `transcribe-1`, rely on `text`, `duration`, `segments`, `language` and `language_code`: speaker markers, `speaker_turns` and `request_id` are features of the Pro models (`transcribe-1-pro`, `transcribe-2-pro`).
+A transcript. A field that is not returned is absent from the JSON, never `null`; do not depend on the order of the keys. `transcribe-1` is retired; requests naming it are served by `transcribe-2-pro` and return the `transcribe-2-pro` response shape.
 
 text
 

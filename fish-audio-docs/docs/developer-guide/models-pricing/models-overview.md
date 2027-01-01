@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:44.665157+00:00
+fetched_at: 2027-01-01T15:57:22.727945+00:00
 ---
 
 # Models Overview - Fish Audio
@@ -18,7 +18,7 @@ Back to top
   * Text to Speech
   * Speech to Text
   * Voice Design
-  * Legacy and Deprecated Models
+  * Legacy and Retired Models
   * Support
 
 
@@ -84,20 +84,20 @@ Text to speech: S2.1-Pro branches into three model series. S3 Pro is for accurat
 
 `voice-design-1`. A new voice from a text description, in seconds.
 
-## Legacy and Deprecated Models
+## Legacy and Retired Models
 
-Legacy & deprecated models
+Legacy & retired models
 
-These models are still served. For new projects, use the models above.
+The legacy models are still served; requests for the retired models are served by their successors. For new projects, use the models above.
 
 Model| Status| Notes  
 ---|---|---  
 `s2.1-pro`| Legacy| TTFA and DPA guarantees available under an enterprise agreement. 83 languages.  
 `s2-pro`| Legacy| Previous-generation S2 model. Open weights under the [Fish Audio Research License](https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md).  
-`s1`| Deprecated, retiring December 31, 2026| 4 billion parameters, 0.008 WER, `(parenthesis)` emotion tags. After retirement, requests for `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).  
+`s1`| Retired December 31, 2026| Requests for `s1` are served by `s3-pro`. The API does not convert S1’s `(parenthesis)` emotion tags, so rewrite them as `[bracket]` tags. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).  
 `transcribe-1-pro`| Legacy| Recordings with speakers and audio tags. Followed by `transcribe-2-pro`.  
 `transcribe-stream-1`| Legacy| Live audio with turn detection. The realtime endpoint’s default when no model is named. Followed by `transcribe-stream-2`.  
-`transcribe-1`| Deprecated, retiring December 31, 2026| Short recordings. Serves speech-to-text requests whose `model` header is missing or not an exact match. After retirement, those requests are served by `transcribe-2-pro`. See [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).  
+`transcribe-1`| Retired December 31, 2026| Its requests, including those whose `model` header is missing or not an exact match, are served by `transcribe-2-pro`. See [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).  
   
 Full specifications, languages, and control syntax: [Legacy Models](https://docs.fish.audio/developer-guide/models-pricing/models/legacy), including [Transcribe 1](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#transcribe-1). Retirement dates: [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations).
 

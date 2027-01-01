@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/asr/
 title: Transcribe audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T15:22:53.734047+00:00
+fetched_at: 2027-01-01T15:57:26.461259+00:00
 ---
 
 # Transcribe audio - Fish Audio
@@ -37,7 +37,7 @@ Copy pageCopy page
 
 ## Transcribe a file
 
-Use a recording such as `hello.mp3` from the [quickstart](https://docs.fish.audio/cli/quickstart). Batch transcription returns the complete result in one response.
+Files default to `transcribe-2-pro`. If a script still specifies `--model transcribe-1`, Fish processes and bills the request as `transcribe-2-pro`. You can omit `--model` or set it to `transcribe-2-pro`. Check the [migration guide](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1) for changes to speaker labels and timestamps. Use a recording such as `hello.mp3` from the [quickstart](https://docs.fish.audio/cli/quickstart). Batch transcription returns the complete result in one response.
     
     
     fa asr hello.mp3 --timestamps --language en --json

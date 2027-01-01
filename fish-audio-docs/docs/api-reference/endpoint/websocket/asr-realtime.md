@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime/
 title: WebSocket Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-27T14:43:43.245656+00:00
+fetched_at: 2027-01-01T15:57:25.298394+00:00
 ---
 
 # WebSocket Realtime Speech to Text - Fish Audio
@@ -407,7 +407,7 @@ A browser cannot see why an upgrade was refused: the `WebSocket` fires `error`, 
 
 ### Sessions and billing
 
-Each open connection counts against your speech-to-text concurrency limit, together with your `/v1/asr` requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as Realtime ASR. `transcribe-stream-2` is billed at a launch promotion price of $0.12 / session hour through December 31, 2026, and $0.26 / session hour from January 1, 2027 (08:00 UTC); `transcribe-stream-1` is $0.36 / session hour. On `transcribe-stream-2`, setting `results.diarization_mode: "pro"` adds $0.06 / session hour, billed per second while Pro diarization is active (see Diarization mode). See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+Each open connection counts against your speech-to-text concurrency limit, together with your `/v1/asr` requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as Realtime ASR. `transcribe-stream-2` is $0.26 / session hour; `transcribe-stream-1` is $0.36 / session hour. On `transcribe-stream-2`, setting `results.diarization_mode: "pro"` adds $0.06 / session hour, billed per second while Pro diarization is active (see Diarization mode). See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
 ### Refused connections
 
