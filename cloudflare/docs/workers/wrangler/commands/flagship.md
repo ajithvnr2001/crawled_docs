@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/commands/flagship/
 title: Flagship \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:43.956878+00:00
+fetched_at: 2027-01-01T09:29:21.762138+00:00
 ---
 
 # Flagship · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:57:43.956878+00:00
 
 # Flagship
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthenticationApp IDsCommon workflowsCommands
 
@@ -90,7 +90,7 @@ Use uppercase `AND` and `OR` outside quoted values to combine conditions. Quote 
     	--default hidden \
     	--rule 'serve=shown; when=title equals "WAR AND PEACE" OR country in ["US","CA"]'
 
-For deeply nested condition groups, use `--rule-json`. Wrangler validates both compact rules and JSON rules before sending requests.
+For deeply nested condition groups or [case-insensitive comparisons](https://developers.cloudflare.com/flagship/targeting/operators/#case-sensitivity), use `--rule-json`. The `case_sensitive` option requires Wrangler v4.178.0 or later. Wrangler validates both compact rules and JSON rules before sending requests.
 
 Change one existing rule without rewriting the full rule set:
     
@@ -1332,10 +1332,6 @@ Context attribute used for sticky bucketing
 
 Fallback variation when bucketing cannot run
 
-  * `--force``boolean` alias: --ydefault: false
-
-Skip the confirmation prompt when this split replaces existing targeting rules
-
   * `--json``boolean` default: false
 
 Return output as JSON
@@ -1390,7 +1386,7 @@ Use a specific auth profile
 
 ## `flagship flags rollout`
 
-Roll out one variation to a percentage of traffic
+Roll out one variation to a percentage of traffic. Updates the flag's existing rollout rule in place, or adds one after the existing rules
 
 npmyarnpnpm
     
@@ -1417,19 +1413,15 @@ Variation to roll out
 
   * `--percentage``number` required
 
-Percentage of traffic to serve the rollout variation (0-100)
+Percentage of traffic to serve the rollout variation (0-100). A new rollout runs after existing targeting rules; 0 removes the rollout
 
   * `--by``string`
 
-Context attribute used for sticky bucketing
+Context attribute used for sticky bucketing. When updating an existing rollout, omitting this keeps its current attribute; pass targetingKey to reset it
 
   * `--from-variation``string` alias: --from
 
 Fallback variation for the remaining traffic
-
-  * `--force``boolean` alias: --ydefault: false
-
-Skip the confirmation prompt when this rollout replaces existing targeting rules
 
   * `--json``boolean` default: false
 

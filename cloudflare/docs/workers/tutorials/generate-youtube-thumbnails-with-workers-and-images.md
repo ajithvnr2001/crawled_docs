@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/tutorials/generate-youtube-thumbnails-with-workers-and-images/
 title: Generate YouTube thumbnails with Workers and Cloudflare Image Resizing \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T08:35:52.387148+00:00
+fetched_at: 2027-01-01T09:29:23.098668+00:00
 ---
 
 # Generate YouTube thumbnails with Workers and Cloudflare Image Resizing · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-21T08:35:52.387148+00:00
 
 # Generate YouTube thumbnails with Workers and Cloudflare Image Resizing
 
-Last updated Dec 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startLearning goalsUpload your image Upload with the dashboard Upload with the APICreate a Worker to transform text to imageCreate a Worker to display the original imageAdd custom text on your imageRelated resources
 
@@ -540,7 +540,7 @@ You should see the resized image with the text `Hello Workers!`.
 
 ![Follow the steps above to generate your resized image.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1280,height=720,format=webp/_astro/thumbnail.z6EOGa1_.png)
 
-You will now make text applied dynamic. Making your text dynamic will allow you change the text and have it update on the image automatically.
+You will now make text applied dynamic. Making your text dynamic will allow you to change the text and have it update on the image automatically.
 
 To add dynamic text, append any text attached to the `/thumbnail` URL using query parameters and pass it down to the `text-to-image` Worker URL as a parameter.
     

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/traces/
 title: Traces \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:06.358229+00:00
+fetched_at: 2027-01-01T09:29:22.860138+00:00
 ---
 
 # Traces · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-13T09:17:06.358229+00:00
 
 # Traces
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview What is Workers tracing? Automatic instrumentation Custom spans How to enable tracing Exporting OpenTelemetry traces to a 3rd party destination Sampling Limits and pricing Data location
 
@@ -95,7 +95,7 @@ The default sampling rate is `1`, meaning 100% of requests will be traced if tra
 
 With sampling, you can trace a percentage of incoming requests in your Cloudflare Worker. This allows you to manage volume and costs, while still providing meaningful insights into your application.
 
-The valid sampling range is from `0` to `1`, where `0` indicates zero out of one hundred invocations will be traced, and `1` indicates every requests will be traced, and a number such a `0.05` indicates five out of one hundred requests will be traced.
+The valid sampling range is from `0` to `1`, where `0` indicates zero out of one hundred invocations will be traced, and `1` indicates every request will be traced, and a number such as `0.05` indicates five out of one hundred requests will be traced.
 
 If you have not specified a sampling rate, it defaults to `1`, meaning 100% of requests will be traced.
     

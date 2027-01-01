@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/targeting/
 title: Targeting rules \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:49.413929+00:00
+fetched_at: 2027-01-01T09:29:21.448169+00:00
 ---
 
 # Targeting rules · Cloudflare Flagship docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-20T06:57:49.413929+00:00
 
 # Targeting rules
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow rules workCondition structureLogical groupingLearn more
 
@@ -46,20 +46,23 @@ Each condition compares an attribute from the evaluation context against a value
   * **Attribute** — The context key to evaluate (for example, `userId`, `country`, `plan`).
   * **Operator** — The comparison to perform. Flagship supports [13 operators](https://developers.cloudflare.com/flagship/targeting/operators/).
   * **Value** — The value to compare against. Can be a string, number, or array depending on the operator.
+  * **`case_sensitive`** (optional boolean) — Controls whether string comparisons are [case-sensitive](https://developers.cloudflare.com/flagship/targeting/operators/#case-sensitivity). Defaults to `true`.
 
 
 
 If the evaluation context does not include the attribute referenced by a condition, that condition does not match.
 
-The following rule matches an enterprise profile with the `beta` tag:
+The following rule matches any capitalization of `enterprise` in `profile.plan`, but `tags` must contain `beta` in lowercase:
     
     
     {
+    	"priority": 1,
     	"conditions": [
     		{
     			"attribute": "profile.plan",
     			"operator": "equals",
-    			"value": "enterprise"
+    			"value": "enterprise",
+    			"case_sensitive": false
     		},
     		{ "attribute": "tags", "operator": "has", "value": "beta" }
     	],
@@ -95,7 +98,7 @@ Use the smallest set of context attributes necessary to express the rule. This k
 
 
 
-[PreviousPython SDK](https://developers.cloudflare.com/flagship/sdk/python/)[NextOperators](https://developers.cloudflare.com/flagship/targeting/operators/)
+[PreviousOFREP providers](https://developers.cloudflare.com/flagship/sdk/ofrep/)[NextOperators](https://developers.cloudflare.com/flagship/targeting/operators/)
 
 Was this helpful?
 

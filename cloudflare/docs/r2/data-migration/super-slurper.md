@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/data-migration/super-slurper/
 title: Super Slurper \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:45.189498+00:00
+fetched_at: 2027-01-01T09:29:22.701690+00:00
 ---
 
 # Super Slurper · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:45.189498+00:00
 
 # Super Slurper
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/data-migration/super-slurper/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to use Super SlurperUse Super Slurper to migrate data to R2 Source bucket options Destination R2 bucket optionsSupported cloud storage providers Tested S3-compatible storage providersCreate credentials for storage providers Amazon S3 Google Cloud StorageCaveats ETags Archive storage classes
 
@@ -153,7 +153,7 @@ To create credentials with your custom role:
 
   1. Log in to your Google Cloud console.
   2. Go to **IAM & Admin** > **Service Accounts**.
-  3. Create a service account with the your custom role.
+  3. Create a service account with your custom role.
   4. Go to the **Keys** tab of the service account you created.
   5. Select **Add Key** > **Create a new key** and download the JSON key file.
 

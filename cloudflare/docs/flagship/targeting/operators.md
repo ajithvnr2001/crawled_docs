@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/targeting/operators/
 title: Operators \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:49.484745+00:00
+fetched_at: 2027-01-01T09:29:21.208479+00:00
 ---
 
 # Operators · Cloudflare Flagship docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-20T06:57:49.484745+00:00
 
 # Operators
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewOperator referenceOperator categories Equality operators Comparison operators String operators Array operatorsContext value behavior
+OverviewOperator referenceOperator categories Equality operators Comparison operators String operators Array operatorsCase sensitivityContext value behavior
 
 Flagship supports 13 comparison operators for targeting rule conditions. Each operator compares an attribute from the [evaluation context](https://developers.cloudflare.com/flagship/concepts/#evaluation-context) against a specified value.
 
@@ -48,7 +48,7 @@ Operator | Description | Example | Rule value type
 
 `equals`, `not_equals`
 
-Use these operators for exact scalar matching. String comparisons are case-sensitive.
+Use these operators for exact scalar matching. String comparisons are case-sensitive by default.
 
 ### Comparison operators
 
@@ -60,7 +60,7 @@ These operators work with numeric values and ISO 8601 datetime strings. Provide 
 
 `contains`, `starts_with`, `ends_with`
 
-These operators perform substring matching against the attribute value. All string comparisons are case-sensitive.
+These operators perform substring matching against the attribute value. String comparisons are case-sensitive by default.
 
 ### Array operators
 
@@ -69,6 +69,16 @@ These operators perform substring matching against the attribute value. All stri
 For `in` and `not_in`, the rule value must be an array. Flagship checks whether a scalar attribute belongs to that array.
 
 For `has` and `not_has`, the context attribute must be an array. Flagship checks whether that array contains the rule's scalar value.
+
+## Case sensitivity
+
+Set `"case_sensitive": false` on an individual condition to ignore case when comparing two strings. You can set it on conditions inside nested `AND` or `OR` groups, but not on a group or rule. It does not affect percentage rollouts.
+
+The equality, string, and array operators support this setting. For `in`, `not_in`, `has`, and `not_has`, Flagship compares each array element separately. Comparisons involving non-string values are unchanged.
+
+Flagship uses locale-independent lowercasing, not full Unicode case folding. For example, `ß` does not match `SS`.
+
+The Flagship API rejects `"case_sensitive": false` for `greater_than`, `less_than`, `greater_than_or_equals`, and `less_than_or_equals`.
 
 ## Context value behavior
 

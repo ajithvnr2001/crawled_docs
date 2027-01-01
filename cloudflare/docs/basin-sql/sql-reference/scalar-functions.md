@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/
 title: Scalar functions \u00b7 Basin SQL docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:54.648981+00:00
+fetched_at: 2027-01-01T09:29:23.510427+00:00
 ---
 
 # Scalar functions · Basin SQL docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-04T02:58:54.648981+00:00
 
 # Scalar functions
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCore functions arrow_cast arrow_typeof coalesce get_field greatest least named_struct nullif nvl nvl2 overlay structCrypto functions digest md5 sha224 sha256 sha384 sha512Datetime functions current_date current_time date_bin date_part date_trunc from_unixtime make_date make_time now to_char to_date to_local_time to_time to_timestamp to_timestamp_micros to_timestamp_millis to_timestamp_nanos to_timestamp_seconds to_unixtimeEncoding functions decode encodeJSON functions json_as_text json_contains json_get json_get_array json_get_bool json_get_float json_get_int json_get_json json_get_str json_lengthMath functions abs cbrt ceil degrees exp factorial floor gcd Hyperbolic functions isnan iszero lcm ln log log2 log10 nanvl pi power radians random round signum sqrt Trigonometric functions truncRegex functions regexp_count regexp_instr regexp_like regexp_match regexp_replaceString functions ascii bit_length btrim chr concat concat_ws contains ends_with levenshtein lower ltrim octet_length repeat replace rtrim split_part starts_with to_hex upper uuidUnicode functions character_length find_in_set initcap left lpad reverse right rpad strpos substr substr_index translate
+OverviewCore functions arrow_cast arrow_typeof coalesce get_field greatest least named_struct nullif nvl nvl2 overlay structCrypto functions digest md5 sha224 sha256 sha384 sha512Datetime functions current_date current_time date_bin date_part date_trunc from_unixtime make_date make_time now to_char to_date to_local_time to_time to_timestamp to_timestamp_micros to_timestamp_millis to_timestamp_nanos to_timestamp_seconds to_unixtimeEncoding functions decode encodeHash functions xxh3JSON functions json_as_text json_contains json_get json_get_array json_get_bool json_get_float json_get_int json_get_json json_get_str json_lengthMath functions abs cbrt ceil degrees exp factorial floor gcd Hyperbolic functions isnan iszero lcm ln log log2 log10 nanvl pi power radians random round signum sqrt Trigonometric functions truncNetwork functions ip_in_cidr ip_is_private ip_normalize ip_version is_ipv4 is_ipv6Regex functions regexp_count regexp_instr regexp_like regexp_match regexp_replaceString functions ascii bit_length btrim chr concat concat_ws contains ends_with levenshtein lower ltrim octet_length repeat replace rtrim split_part starts_with to_hex upper uuidUnicode functions character_length find_in_set initcap left lpad reverse right rpad strpos substr substr_index translate
 
 Scalar functions transform individual values and can be used in `SELECT`, `WHERE`, `GROUP BY`, `HAVING`, and `ORDER BY` clauses.
 
@@ -413,6 +413,21 @@ Encodes binary data to a string. Supported encoding: `base64`.
 
 * * *
 
+## Hash functions
+
+### xxh3
+
+Returns the 64-bit XXH3 hash of a string as an unsigned integer. Returns NULL if the input is NULL.
+
+XXH3 is a fast, non-cryptographic hash. For cryptographic hashes, refer to Crypto functions.
+    
+    
+    SELECT customer_id, xxh3(customer_id) AS hash
+    FROM my_namespace.sales_data
+    LIMIT 5
+
+* * *
+
 ## JSON functions
 
 Note
@@ -760,6 +775,75 @@ Truncates a number to a specified number of decimal places.
     SELECT trunc(total_amount, 0) AS truncated
     FROM my_namespace.sales_data
     WHERE total_amount IS NOT NULL
+    LIMIT 5
+
+* * *
+
+## Network functions
+
+Network functions operate on IPv4 and IPv6 addresses stored as strings. These functions treat IPv4-mapped IPv6 addresses, such as `::ffff:10.0.0.1`, as IPv6.
+
+### ip_in_cidr
+
+Returns true if an IP address is in a CIDR range. Returns false if the address and the range have different IP versions. Returns NULL if the address is NULL or invalid.
+
+The CIDR range must be a string literal with a prefix length, such as `'10.0.0.0/8'`. Column references, NULL, and invalid ranges return an error. `ip_in_cidr` ignores host bits in the range, so `'10.1.2.3/8'` is equivalent to `'10.0.0.0/8'`.
+    
+    
+    SELECT client_ip, ip_in_cidr(client_ip, '10.0.0.0/8') AS in_range
+    FROM my_namespace.access_logs
+    LIMIT 5
+
+### ip_is_private
+
+Returns true if an IP address is a private IPv4 address (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/16`) or a unique local IPv6 address (`fc00::/7`). Returns NULL if the input is NULL or not a valid IP address.
+
+Loopback and link-local addresses, such as `127.0.0.1` and `fe80::1`, return false.
+    
+    
+    SELECT client_ip
+    FROM my_namespace.access_logs
+    WHERE ip_is_private(client_ip)
+    LIMIT 5
+
+### ip_normalize
+
+Returns the canonical text form of an IP address. For example, `2001:0DB8:0:0:0:0:0:1` becomes `2001:db8::1`. Returns NULL if the input is NULL or not a valid IP address.
+
+Use this function to group or compare IPv6 addresses written in different formats.
+    
+    
+    SELECT ip_normalize(client_ip) AS ip, COUNT(*) AS requests
+    FROM my_namespace.access_logs
+    GROUP BY ip_normalize(client_ip)
+    ORDER BY requests DESC
+    LIMIT 5
+
+### ip_version
+
+Returns `4` for an IPv4 address and `6` for an IPv6 address. Returns NULL if the input is NULL or not a valid IP address.
+    
+    
+    SELECT ip_version(client_ip) AS version, COUNT(*) AS requests
+    FROM my_namespace.access_logs
+    GROUP BY ip_version(client_ip)
+
+### is_ipv4
+
+Returns true if a string is a valid IPv4 address. Returns false for any other string. Returns NULL if the input is NULL.
+    
+    
+    SELECT client_ip, is_ipv4(client_ip) AS is_v4
+    FROM my_namespace.access_logs
+    LIMIT 5
+
+### is_ipv6
+
+Returns true if a string is a valid IPv6 address. Returns false for any other string. Returns NULL if the input is NULL.
+    
+    
+    SELECT client_ip, is_ipv6(client_ip) AS is_v6
+    FROM my_namespace.access_logs
     LIMIT 5
 
 * * *

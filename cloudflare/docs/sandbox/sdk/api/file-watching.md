@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/api/file-watching/
 title: File watching (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:21.483015+00:00
+fetched_at: 2027-01-01T09:29:23.169980+00:00
 ---
 
 # File watching (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:21.483015+00:00
 
 # File watching
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/api/file-watching/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethods watch()Types FileWatchSSEEvent FileWatchEventType WatchOptions parseSSEStream()Glob pattern supportNotesRelated resources
 
@@ -48,7 +48,7 @@ Watch a directory for filesystem changes. Returns an SSE stream of events.
     * `recursive` \- Watch subdirectories recursively (default: `true`)
     * `include` \- Glob patterns to include (for example, `['*.ts', '*.js']`). Cannot be used together with `exclude`.
     * `exclude` \- Glob patterns to exclude (default: `['.git', 'node_modules', '.DS_Store']`). Cannot be used together with `include`.
-    * `sessionId` \- Session to run the watch in (if omittied, will use the default session unless `enableDefaultSession` is set to false)
+    * `sessionId` \- Session to run the watch in (if omitted, will use the default session unless `enableDefaultSession` is set to false)
 
 
 

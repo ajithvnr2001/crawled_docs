@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/reference/client-api/
 title: Vectorize API \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:46.037310+00:00
+fetched_at: 2027-01-01T09:29:22.783311+00:00
 ---
 
 # Vectorize API · Cloudflare Vectorize docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:46.037310+00:00
 
 # Vectorize API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOperations Insert vectors Upsert vectors Query vectors Query vectors by ID Get vectors by ID Delete vectors by ID Retrieve index details List Vectors Create Metadata Index Delete Metadata Index List Metadata Indexes Get Index InfoVectorsBinding to a WorkerTypeScript Types
 
@@ -274,7 +274,7 @@ npmyarnpnpm
 A vector represents the vector embedding output from a machine learning model.
 
   * `id` \- a unique `string` identifying the vector in the index. This should map back to the ID of the document, object or database identifier that the vector values were generated from.
-  * `namespace` \- an optional partition key within a index. Operations are performed per-namespace, so this can be used to create isolated segments within a larger index.
+  * `namespace` \- an optional partition key within an index. Operations are performed per-namespace, so this can be used to create isolated segments within a larger index.
   * `values` \- an array of `number`, `Float32Array`, or `Float64Array` as the vector embedding itself. This must be a dense array, and the length of this array must match the `dimensions` configured on the index.
   * `metadata` \- an optional set of key-value pairs that can be used to store additional metadata alongside a vector.
 
@@ -314,7 +314,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-31",
       	env: {
       		PROD_SEARCH: bindings.vectorize({ name: "production-doc-search" }),
       	},

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/miniflare/migrations/from-v2/
 title: Migrating from Version 2 \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:56.013634+00:00
+fetched_at: 2027-01-01T09:29:22.654553+00:00
 ---
 
 # Migrating from Version 2 · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:17:56.013634+00:00
 
 # Migrating from Version 2
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/testing/miniflare/migrations/from-v2/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCLI ChangesAPI Changes Updated Options Removed Options Updated Methods Removed Methods Removed Packages
 
@@ -63,7 +63,7 @@ We have tried to keep Miniflare v3's API close to Miniflare v2 where possible, b
 
   * `cfFetch`
 
-    * Renamed to `cf`. Either accepts a `boolean`, `string` (as before), or an object to use a the `cf` object for incoming requests.
+    * Renamed to `cf`. Either accepts a `boolean`, `string` (as before), or an object to use as the `cf` object for incoming requests.
 
 
 

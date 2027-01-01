@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/cache/
 title: Cache \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:33.545412+00:00
+fetched_at: 2027-01-01T09:29:21.572531+00:00
 ---
 
 # Cache · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:33.545412+00:00
 
 # Cache
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundAccessing CacheHeadersMethods Put Match DeleteRelated resources
 
@@ -113,6 +113,12 @@ Responses returned by `cache.match()` do not include the `Cache-Tag` header. If 
 Otherwise, a purge by tag that runs between your `match()` and `put()` calls leaves the new entry without tags. Later purges by tag do not remove that entry. A purge by URL does.
 
 To keep tags on every write, copy them into a custom header when you first store the response. Then restore `Cache-Tag` from that header before each `put()`.
+
+#### Cache Rules
+
+If a [Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/) set to **Bypass cache** matches the `request`, `cache.put()` does not store the response. The promise still resolves, so your Worker does not see an error. `cache.match()` then returns `undefined`.
+
+To store the response, change the rule or override it from your Worker. For more information, refer to [Cache API and bypass rules](https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/#cache-api-and-bypass-rules).
 
 #### Parameters
 

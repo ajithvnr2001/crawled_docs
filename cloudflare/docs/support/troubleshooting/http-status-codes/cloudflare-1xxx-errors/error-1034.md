@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/
 title: Error 1034 \u00b7 Cloudflare Support docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:36.736328+00:00
+fetched_at: 2027-01-01T09:29:21.486009+00:00
 ---
 
 # Error 1034 · Cloudflare Support docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:36.736328+00:00
 
 # Error 1034
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewError 1034: Edge IP Restricted Common causes
 
@@ -51,6 +51,22 @@ If you are using a SaaS provider that uses [Cloudflare for SaaS](https://develop
   3. Contacting your SaaS provider's support team if you continue to experience this error after verifying your configuration.
 
 
+
+#### Moving away from a SaaS provider
+
+If you recently stopped pointing a hostname at a SaaS provider that uses [Cloudflare for SaaS](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/) (for example, when you move a site from a website builder to your own Cloudflare zone or to a Worker), some visitors may receive a `1034` error for a while.
+
+When the hostname no longer points to the provider, the provider's custom hostname for it enters a **Moved** state and is no longer authorized to serve the hostname on the provider's IP addresses. DNS changes take time to reach every client. Visitors whose DNS resolvers still return the provider's previous IP addresses connect to those addresses and receive a `1034` error. Visitors whose resolvers return the current IP addresses for your hostname are served normally, so the error can be intermittent.
+
+This is expected behavior and does not indicate a problem with your zone.
+
+**Resolution** :
+
+If the DNS records in your Cloudflare zone are correct, you do not need to change anything. The error stops for each visitor once the DNS answer cached by their resolver expires.
+
+To check whether a client is still using the previous IP addresses, look up your hostname from the affected client (for example, with `dig` or `nslookup`) and compare the IP addresses returned with those returned by a public resolver.
+
+If a client still receives a `1034` error when it connects to the current IP addresses for your hostname, contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) with the hostname, the IP address the client connected to, and the Ray ID shown on the error page.
 
 #### Zone routing through a BYOIP address map from a different account
 

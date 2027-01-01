@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/routing/workers-dev/
 title: workers.dev \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-30T09:06:25.728923+00:00
+fetched_at: 2027-01-01T09:29:22.559581+00:00
 ---
 
 # workers.dev · Cloudflare Workers docs
@@ -22,11 +22,11 @@ fetched_at: 2026-12-30T09:06:25.728923+00:00
 
 # workers.dev
 
-Last updated Dec 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure workers.devManage access to workers.devBrowser Integrity Check on workers.devDisabling workers.dev Disabling workers.dev in the dashboard Disabling workers.dev in the Wrangler configuration fileLimitationsRelated resources
 
-Cloudflare Workers accounts come with a `workers.dev` subdomain that is configurable in the Cloudflare dashboard. Your `workers.dev` subdomain allows you getting started quickly by deploying Workers without first onboarding your custom domain to Cloudflare.
+Cloudflare Workers accounts come with a `workers.dev` subdomain that is configurable in the Cloudflare dashboard. Your `workers.dev` subdomain allows you to get started quickly by deploying Workers without first onboarding your custom domain to Cloudflare.
 
 It's recommended to run production Workers on a [Workers route or custom domain](https://developers.cloudflare.com/workers/configuration/routing/), rather than on your `workers.dev` subdomain. Your `workers.dev` subdomain is treated as a [Free website ↗︎](https://www.cloudflare.com/plans/) and is intended for personal or hobby projects that aren't business-critical.
 

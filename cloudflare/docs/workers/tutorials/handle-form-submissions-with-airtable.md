@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/tutorials/handle-form-submissions-with-airtable/
 title: Handle form submissions with Airtable \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:35.159791+00:00
+fetched_at: 2027-01-01T09:29:22.476437+00:00
 ---
 
 # Handle form submissions with Airtable · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:35.159791+00:00
 
 # Handle form submissions with Airtable
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you start1\. Create a form2\. Create a Worker project3\. Configure an Airtable base4\. Submit data to AirtableConclusionRelated resources
 
@@ -38,7 +38,7 @@ Build a form
 
 If this is your first time building a form and you would like to follow a tutorial to create a form with Cloudflare Pages, refer to the [HTML forms](https://developers.cloudflare.com/pages/tutorials/forms) tutorial.
 
-Review a simplified example of the form used in this tuttorial. Note that the `action` parameter of the `<form>` tag should point to the deployed Workers application that you will build in this tutorial.
+Review a simplified example of the form used in this tutorial. Note that the `action` parameter of the `<form>` tag should point to the deployed Workers application that you will build in this tutorial.
 
 Your front-end codehtml
     
@@ -138,7 +138,7 @@ Phone Number | "Phone number"
 Subject | "Single line text"  
 Message | "Long text"  
   
-Note that the field names are case-sensitive. If you change the field names, you will need to exactly match your new field names in the API request you make to Airtable later in the tutorial. Finally, you can optionally rename your table -- by defaulte it will have a name like Table 1. In the below code, we assume the table has been renamed with a more descriptive name, like `Form Submissions`.
+Note that the field names are case-sensitive. If you change the field names, you will need to exactly match your new field names in the API request you make to Airtable later in the tutorial. Finally, you can optionally rename your table -- by default it will have a name like Table 1. In the below code, we assume the table has been renamed with a more descriptive name, like `Form Submissions`.
 
 Next, navigate to [Airtable's API page ↗︎](https://airtable.com/api) and select your new base. Note that you must be logged into Airtable to see your base information. In the API documentation page, find your **Airtable base ID**.
 
@@ -269,7 +269,7 @@ Add a `vars` table at the end of your Wrangler file:
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-31",
     	"vars": {
     		"AIRTABLE_BASE_ID": "exampleBaseId",
     		"AIRTABLE_TABLE_NAME": "Form Submissions"
@@ -282,7 +282,7 @@ Add a `vars` table at the end of your Wrangler file:
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-31"
     
     [vars]
     AIRTABLE_BASE_ID = "exampleBaseId"

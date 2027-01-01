@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/reference/time-travel/
 title: Time Travel and backups \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:57.786466+00:00
+fetched_at: 2027-01-01T09:29:23.233214+00:00
 ---
 
 # Time Travel and backups · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:57.786466+00:00
 
 # Time Travel and backups
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBookmarksTimestampsRequirementsRetrieve a bookmarkRestore a databaseUndo a restoreExport D1 into R2 using WorkflowsNotes
 
@@ -57,7 +57,7 @@ Bookmarks are also leveraged by [Sessions API](https://developers.cloudflare.com
 Time Travel supports two timestamp formats:
 
   * [Unix timestamps ↗︎](https://developer.mozilla.org/en-US/docs/Glossary/Unix_time), which correspond to seconds since January 1st, 1970 at midnight. This is always in UTC.
-  * The [JavaScript date-time string format ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#date_time_string_format), which is a simplified version of the ISO-8601 timestamp format. An valid date-time string for the July 27, 2023 at 11:18AM in Americas/New_York (EST) would look like `2023-07-27T11:18:53.000-04:00`.
+  * The [JavaScript date-time string format ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#date_time_string_format), which is a simplified version of the ISO-8601 timestamp format. A valid date-time string for the July 27, 2023 at 11:18AM in Americas/New_York (EST) would look like `2023-07-27T11:18:53.000-04:00`.
 
 
 

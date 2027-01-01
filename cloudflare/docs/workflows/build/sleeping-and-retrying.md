@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/
 title: Sleeping and retrying \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:45.049833+00:00
+fetched_at: 2027-01-01T09:29:21.857190+00:00
 ---
 
 # Sleeping and retrying · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:45.049833+00:00
 
 # Sleeping and retrying
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSleep a Workflow Sleep for a relative period Sleep until a fixed dateRetry steps Set a dynamic retry delayForce a Workflow instance to failRegister rollback handlersCatch Workflow errors
 
@@ -120,7 +120,7 @@ After a sleep has started, the same call does not throw, even when the Workflow 
 
 ## Retry steps
 
-Each call to `step.do` in a Workflow accepts an optional `StepConfig`, which allows you define the retry behaviour for that step.
+Each call to `step.do` in a Workflow accepts an optional `StepConfig`, which allows you to define the retry behaviour for that step.
 
 If you do not provide your own retry configuration, Workflows applies the following defaults:
     

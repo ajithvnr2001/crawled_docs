@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/reference/cli-commands/
 title: CLI commands \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T08:29:48.138963+00:00
+fetched_at: 2027-01-01T09:29:22.364281+00:00
 ---
 
 # CLI commands · Cloudflare Flagship docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-24T08:29:48.138963+00:00
 
 # CLI commands
 
-Last updated Dec 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin Authenticate Bind Flagship to your WorkerLocal flag storeQuick startManage appsCreate flags Boolean flags Explicit variations Disabled flagsTarget users with rules Rule syntax Conditions Multiple rulesInspect flagsUpdate flags Update metadata and variations Change the default variation Replace, append, or clear all rules List rules Reorder rules Change one rule Delete one rule Partially update lightweight fields (patch) Replace variations or targeting rules (update)Run releases and kill switches Enable and disable Roll out one variation Split traffic across variations Percentage rollouts and traffic splitsEvaluate flagsAudit changesDelete flagsAutomate with JSON outputCommand reference
 
@@ -85,7 +85,7 @@ cloudflare.config.tsts
     worker: {
     	name: "my-worker",
     	// Set this to today's date
-    	compatibilityDate: "2026-12-24",
+    	compatibilityDate: "2026-12-31",
     	entrypoint,
     	env: {
     		FLAGS: bindings.flagship(),
@@ -466,7 +466,9 @@ Field | Required | Description
 `conditions` | Yes | Array of condition objects or logical `AND`/`OR` groups. Pass `[]` to match every context.  
 `rollout` | No | Optional `{ "percentage": number, "attribute": string }` object for sticky percentage bucketing.  
   
-Create a flag with an inline rule and percentage rollout:
+For details about individual conditions, including [case sensitivity](https://developers.cloudflare.com/flagship/targeting/operators/#case-sensitivity), refer to [Condition structure](https://developers.cloudflare.com/flagship/targeting/#condition-structure).
+
+Create a flag with an inline rule and a 25% rollout. The `plan` comparison ignores case, but `country` must match `US` or `CA` in uppercase:
     
     
     cf flagship apps flags create <APP_ID> \
@@ -474,7 +476,22 @@ Create a flag with an inline rule and percentage rollout:
     	--variations '{"on":true,"off":false}' \
     	--default-variation off \
     	--enabled true \
-    	--rules '[{"priority":1,"serve_variation":"on","conditions":[{"attribute":"plan","operator":"equals","value":"enterprise"},{"attribute":"country","operator":"in","value":["US","CA"]}],"rollout":{"percentage":25,"attribute":"user_id"}}]'
+    	--rules '[
+    		{
+    			"priority": 1,
+    			"serve_variation": "on",
+    			"conditions": [
+    				{
+    					"attribute": "plan",
+    					"operator": "equals",
+    					"value": "enterprise",
+    					"case_sensitive": false
+    				},
+    				{ "attribute": "country", "operator": "in", "value": ["US", "CA"] }
+    			],
+    			"rollout": { "percentage": 25, "attribute": "user_id" }
+    		}
+    	]'
 
 For multi-rule or nested `AND`/`OR` configurations, save the rules in `rules.json` and pass its contents to `--rules`:
 
@@ -569,13 +586,33 @@ Use `AND` and `OR` to combine conditions. `AND` has higher precedence than `OR`.
 For `in` and `not_in`, pass a bracketed list. For `has` and `not_has`, pass the scalar array member to find. Wrangler rejects malformed lists, empty list items, unterminated quotes, and unbalanced brackets before sending the request.
 
 Use `--rule-json` for deeply nested logical groups or if you prefer to pass the API rule shape directly. Wrangler validates `--rule-json` against the Flagship rule schema and rejects unknown or conflicting fields.
+
+[Case-insensitive comparisons](https://developers.cloudflare.com/flagship/targeting/operators/#case-sensitivity) require Wrangler v4.178.0 or later. Set `"case_sensitive": false` on a condition with `--rule-json` or `--add-rule-json`. The compact `--rule` and `--add-rule` syntax does not support this option. In this example, `plan` matches both `enterprise` and `Enterprise`:
     
     
     wrangler flagship flags create <APP_ID> beta-features \
     	-V on=true \
     	-V off=false \
     	--default off \
-    	--rule-json '{"serve_variation":"on","conditions":[{"logical_operator":"OR","clauses":[{"attribute":"beta","operator":"equals","value":true},{"attribute":"plan","operator":"equals","value":"enterprise"}]}]}'
+    	--rule-json '{
+    		"serve_variation": "on",
+    		"conditions": [
+    			{
+    				"logical_operator": "OR",
+    				"clauses": [
+    					{ "attribute": "beta", "operator": "equals", "value": true },
+    					{
+    						"attribute": "plan",
+    						"operator": "equals",
+    						"value": "enterprise",
+    						"case_sensitive": false
+    					}
+    				]
+    			}
+    		]
+    	}'
+
+`flags get` and `flags rules list` mark these conditions with `(case-insensitive)`.
 
 ### Multiple rules
 
@@ -808,7 +845,7 @@ Change the variation served by a rule:
     	--priority 1 \
     	--serve off
 
-Change the conditions on a rule:
+Use `--when` to replace all conditions on a rule. This restores case-sensitive matching, even if the previous conditions ignored case:
     
     
     wrangler flagship flags rules update <APP_ID> premium-banner \

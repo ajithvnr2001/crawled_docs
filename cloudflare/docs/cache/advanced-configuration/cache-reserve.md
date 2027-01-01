@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/
 title: Cache Reserve \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:40.512075+00:00
+fetched_at: 2027-01-01T09:29:21.319519+00:00
 ---
 
 # Cache Reserve · Cloudflare Cache (CDN) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:40.512075+00:00
 
 # Cache Reserve
 
-Last updated Sep 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable Cache ReserveCache Reserve asset eligibilityPurge behaviorLimitsUsagePricing Cache Reserve pricing Storage usage OperationsCache Reserve billing examplesTips and best practicesCache Reserve AnalyticsCache Reserve clear button
 
@@ -115,7 +115,19 @@ In most cases, a Cache Reserve miss will result in both one class A and one clas
 
 ### Cache Reserve pricing
 
-| Rates| Storage| $0.015 / GB-month  
+Storage pricing change
+
+Cache Reserve storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month:
+
+  * **New pay-as-you-go subscriptions:** If you subscribe or re-subscribe on or after January 1, 2027, you pay $0.0185 / GB-month from the start.
+  * **Existing pay-as-you-go subscriptions:** If your subscription started before January 1, 2027, you keep the $0.015 / GB-month rate until March 15, 2027, then pay $0.0185 / GB-month.
+  * **Contract customers:** Your current contract rates stay the same until your contract renews.
+
+
+
+Class A and Class B operation rates stay the same. For details, refer to the [changelog](https://developers.cloudflare.com/changelog/post/2026-12-16-cache-reserve-storage-pricing/).
+
+| Rates| Storage| $0.0185 / GB-month  
 ---|---  
 Class A Operations (writes)| $4.50 / million requests  
 Class B Operations (reads)| $0.36 / million requests  
@@ -159,6 +171,8 @@ Purging by URL deletes content from Cache Reserve. Purging by tag, hostname, pre
 
 ## Cache Reserve billing examples
 
+These examples use the new storage rate of $0.0185 / GB-month. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 #### Example 1
 
 Assuming 1,000 assets (each 1 GB) are written to Cache Reserve at the start of the month and each asset is read 1,000 times, the estimated cost for the month would be:
@@ -167,8 +181,8 @@ Assuming 1,000 assets (each 1 GB) are written to Cache Reserve at the start of t
 ---|---|---|---  
 Class B Operations | (1,000 assets) * (1,000 reads per asset) | 1,000,000 | $0.36  
 Class A Operations | (1,000 assets) * (1 write per asset) | 1,000 | $4.50  
-Storage | (1,000 assets) * (1GB per asset) | 1,000 GB-months | $15.00  
-**TOTAL** |  |  | **$19.86**  
+Storage | (1,000 assets) * (1GB per asset) | 1,000 GB-months | $18.50  
+**TOTAL** |  |  | **$23.36**  
 |  |  |   
   
 Note
@@ -190,8 +204,8 @@ the estimated cost for the month would be:
 ---|---|---|---  
 Class B Operations | (1,000,000 assets) * (2 reads per day) * (30 days) | 60,000,000 | $21.60  
 Class A Operations | (1,000,000 assets) * (1 write per day) * (30 days) | 30,000,000 | $135.00  
-Storage | (1,000,000 assets) * (1MB per asset) | 1,000 GB-months | $15.00  
-**TOTAL** |  |  | **$171.60**  
+Storage | (1,000,000 assets) * (1MB per asset) | 1,000 GB-months | $18.50  
+**TOTAL** |  |  | **$175.10**  
 |  |  |   
   
 Note

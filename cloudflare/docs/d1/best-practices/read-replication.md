@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/read-replication/
 title: Global read replication \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:59.093662+00:00
+fetched_at: 2027-01-01T09:29:23.322476+00:00
 ---
 
 # Global read replication · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:59.093662+00:00
 
 # Global read replication
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrimary database instance vs read replicasBenefits of read replicationUse Sessions API Enable read replication Start a session without constraints Enable read replication via CLI or REST API Disable read replication via CLI or REST API
 
@@ -141,7 +141,7 @@ Read replica database instance | A database instance containing a copy of the or
 
 A system with multiple read replicas located around the world improves the performance of databases:
 
-  * The query latency decreases for users located close to the read replicas. By shortening the physical distance between a the database instance and the user, read query latency decreases, resulting in a faster application.
+  * The query latency decreases for users located close to the read replicas. By shortening the physical distance between the database instance and the user, read query latency decreases, resulting in a faster application.
   * The read throughput increases by distributing load across multiple replicas. Since multiple database instances are able to serve read-only requests, your application can serve a larger number of queries at any given time.
 
 

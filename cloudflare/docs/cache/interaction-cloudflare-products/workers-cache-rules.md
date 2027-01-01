@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/
 title: How Workers interact with Cache Rules \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:45.469032+00:00
+fetched_at: 2027-01-01T09:29:21.415041+00:00
 ---
 
 # How Workers interact with Cache Rules · Cloudflare Cache (CDN) docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:05:45.469032+00:00
 
 # How Workers interact with Cache Rules
 
-Last updated May 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrecedence orderCompatibility flags Compatibility date behavior Example (Older compatibility date)
+OverviewPrecedence orderCompatibility flags Compatibility date behavior Example (Older compatibility date)Cache API and bypass rules
 
 When you use both [Cache Rules](https://developers.cloudflare.com/cache/how-to/cache-rules/) and [Workers](https://developers.cloudflare.com/workers/) on the same request, the Worker's cache settings take priority — but only when the required compatibility flags are enabled.
 
@@ -68,6 +68,38 @@ If your Worker uses a compatibility date before the dates listed above, you must
 A Cache Rule bypasses cache for `example.com/foo`. A Worker with a compatibility date before `2025-04-02` sets `cacheEverything: true` via `fetch()`. Because the compatibility date is too old for `request_cf_overrides_cache_rules` to be active by default, the Cache Rule wins and the response is not cached.
 
 Similarly, if you use the Cache API and your compatibility date is before `2025-04-19`, `cache_api_compat_flags` is not active. Even if you manually add `cache_api_request_cf_overrides_cache_rules` to your configuration, it has no effect because the Cache API does not recognize compatibility flags without `cache_api_compat_flags`.
+
+## Cache API and bypass rules
+
+Cache Rules also apply to [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/) requests. Cloudflare evaluates the rule against the request that you pass as the cache key.
+
+If a matching rule is set to [**Bypass cache**](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#bypass-cache), `cache.put()` does not store the response. The promise still resolves, so your Worker does not see an error. `cache.match()` then returns `undefined` for that key.
+
+To find these requests in [Cloudflare Logs](https://developers.cloudflare.com/logs/), filter by a [`ClientRequestSource`](https://developers.cloudflare.com/logs/reference/clientrequestsource/) of `edgeWorkerCacheAPI`. The `PUT` request from `cache.put()` has an `EdgeResponseStatus` of `413`. The `GET` request from `cache.match()` has an `EdgeResponseStatus` of `504`, which is the same status as a normal cache miss.
+
+To store these responses, change the rule expression so that it does not match your cache keys. To keep the rule as it is, set `cacheEverything: true` in the `cf` object of the request. Use that request for both `cache.put()` and `cache.match()`:
+    
+    
+    const cache = caches.default;
+    const cacheKey = new Request(url, {
+    	cf: { cacheEverything: true },
+    });
+    
+    await cache.put(cacheKey, response.clone());
+    const cachedResponse = await cache.match(cacheKey);
+    
+    
+    const cache = caches.default;
+    const cacheKey = new Request(url, {
+    	cf: { cacheEverything: true },
+    });
+    
+    await cache.put(cacheKey, response.clone());
+    const cachedResponse = await cache.match(cacheKey);
+
+This override requires the Cache API compatibility flags. For the sites that it applies to, refer to [`cache_api_request_cf_overrides_cache_rules`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#cache-api-request-cf-overrides-cache-rules).
+
+A bypass rule can exist to keep user-specific responses out of the cache. Before you change or override it, make sure that the response is safe to share between visitors. Otherwise, use a cache key that is different for each user.
 
 [PreviousCustomize cache behavior with Workers](https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers/)[NextEnable cache in an R2 bucket](https://developers.cloudflare.com/cache/interaction-cloudflare-products/r2/)
 

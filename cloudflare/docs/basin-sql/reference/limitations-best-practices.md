@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-sql/reference/limitations-best-practices/
 title: Limitations and best practices \u00b7 Basin SQL docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:44.496889+00:00
+fetched_at: 2027-01-01T09:29:23.554287+00:00
 ---
 
 # Limitations and best practices · Basin SQL docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:44.496889+00:00
 
 # Limitations and best practices
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick referenceUnsupported SQL featuresUnsupported expression patternsRuntime constraintsCommon error codesBest practices
 
@@ -32,7 +32,7 @@ SELECT, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT | Yes |
 Column aliases (`AS`) | Yes |   
 Expressions (CASE, CAST, LIKE, BETWEEN, IN, arithmetic) | Yes | Full expression support  
 EXPLAIN | Yes | Returns execution plan as text or JSON  
-Scalar functions | Yes | Math, string, datetime, regex, crypto, array, map, struct, JSON  
+Scalar functions | Yes | Math, string, datetime, regex, crypto, hash, array, map, struct, JSON, network  
 Aggregate functions | Yes | Basic, approximate, statistical, bitwise, boolean, positional  
 Approximate aggregates | Yes | `approx_distinct`, `approx_median`, `approx_percentile_cont`, `approx_top_k`  
 Struct / Array / Map column types | Yes | Bracket notation, `get_field()`, array functions, map functions  
