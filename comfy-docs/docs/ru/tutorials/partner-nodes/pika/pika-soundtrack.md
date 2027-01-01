@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/pika/pika-soundtrack/
 title: Pika Soundtrack \u0432 ComfyUI: AI-\u0441\u0430\u0443\u043d\u0434\u0442\u0440\u0435\u043a\u0438 \u0434\u043b\u044f 10-\u043c\u0438\u043d\u0443\u0442\u043d\u043e\u0433\u043e \u0432\u0438\u0434\u0435\u043e - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.887365+00:00
+fetched_at: 2027-01-01T15:40:28.512222+00:00
 ---
 
 # Pika Soundtrack в ComfyUI: AI-саундтреки для 10-минутного видео - ComfyUI
@@ -107,7 +107,7 @@ Pika
 
 **Pika SFX** генерирует один звуковой эффект по описанию длительностью от 1 до 20 секунд, а **Pika Music** создаёт песню по промпту стиля и необязательному тексту песни длительностью от 10 до 360 секунд или делает кавер-версию исходной песни той же длительности. Об этих двух узлах см. в разделе [Pika Music и Pika SFX](https://docs.comfy.org/ru/tutorials/partner-nodes/pika/pika-audio). Описание видеомоделей Pika, включая узел flex, который генерирует изображение и звук одновременно, см. в разделе [Pika H3 Flex](https://docs.comfy.org/ru/tutorials/partner-nodes/pika/pika-h3-flex). Все аудиоузлы Pika используют один и тот же API, а оплата рассчитывается по секундам сгенерированного аудио. Актуальные цены см. в разделе [Цены на партнёрские узлы](https://docs.comfy.org/ru/tutorials/partner-nodes/pricing).
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

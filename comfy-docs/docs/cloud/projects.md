@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/cloud/projects/
 title: Comfy Cloud Projects: Switch and Manage Projects in the Editor - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:49.594967+00:00
+fetched_at: 2027-01-01T15:40:26.644405+00:00
 ---
 
 # Comfy Cloud Projects: Switch and Manage Projects in the Editor - ComfyUI
@@ -46,10 +46,10 @@ The project switcher sits left of the workflow tabs. Click the project name, the
 
 ## Create a project
 
-Start from **Create project** at the bottom of the switcher, or from **New project** in your profile menu. The dialog sets:
+Start from **Create project** at the bottom of the switcher. The dialog sets:
 
   * **Name** and **Description**. Leave the name empty to get **Untitled 1** , **Untitled 2** , and so on.
-  * **Members** : pick workspace members and give each one **Project admin** , **Editor** , or **Viewer**. Workspace owners can see every member’s outputs in the project.
+  * **Members** : pick workspace members and give each one **Project admin** , **Editor** , or **Viewer**. Everyone with access to the project can see media uploaded or generated in it, and workspace owners can see project assets.
   * **Run on** : **Comfy cloud** uses shared Cloud infrastructure, while **Own machines only** keeps the project’s runs on your own machines.
 
 
@@ -84,6 +84,8 @@ Yes, with **Copy to project…** in the Workflows panel. The workflow is copied,
 Why can I not create a project?
 
 The plan sets how many projects the workspace can keep active. At the limit, the dialog offers an upgrade. A workspace whose plan does not include projects cannot create any.
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 

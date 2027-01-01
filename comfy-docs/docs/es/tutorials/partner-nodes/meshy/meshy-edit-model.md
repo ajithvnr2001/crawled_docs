@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/meshy/meshy-edit-model/
 title: Meshy Edit Model en ComfyUI: cambia la forma de una malla 3D con una frase y 5 vistas de referencia - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:45.559817+00:00
+fetched_at: 2027-01-01T15:40:30.599857+00:00
 ---
 
 # Meshy Edit Model en ComfyUI: cambia la forma de una malla 3D con una frase y 5 vistas de referencia - ComfyUI
@@ -103,7 +103,7 @@ Abrir la plantilla desde la Biblioteca de plantillas carga ambos archivos por ti
 
 Si, en cambio, quieres animar al personaje editado, consulta [Meshy: Video to Motion](https://docs.comfy.org/es/tutorials/partner-nodes/meshy/meshy-video-to-motion). Para los nodos de generación y el resto de las opciones de Meshy, consulta [Meshy 7.5](https://docs.comfy.org/es/tutorials/partner-nodes/meshy/meshy-7-5).
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

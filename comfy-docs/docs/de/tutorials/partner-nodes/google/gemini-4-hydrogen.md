@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/google/gemini-4-hydrogen/
 title: Gemini 4 Hydrogen: Image zu Prompt in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:45.716119+00:00
+fetched_at: 2027-01-01T15:40:32.110994+00:00
 ---
 
 # Gemini 4 Hydrogen: Image zu Prompt in ComfyUI - ComfyUI
@@ -21,7 +21,7 @@ Nach oben
 
 
 
-Google
+LLM
 
 # Gemini 4 Hydrogen: Image zu Prompt in ComfyUI
 
@@ -72,6 +72,10 @@ Wenn Sie also in diesem Dokument einen fehlenden Core-Node finden, kann das dara
 
 Die offizielle Vorlage lädt ein Bild, sendet es zusammen mit einem Prompt an `Gemini 4 Hydrogen`, der einen standardmäßigen positiven Prompt für KI-Kunst anfordert, und zeigt die Antwort anschließend in `Preview Any` an und schreibt sie in eine Textdatei. ![Gemini 4 Hydrogen Workflow, der ein Bild liest und einen Prompt schreibt](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_google_gemini_4_hydrogen-1.webp)
 
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
 ## Workflow herunterladen
 
 JSON herunterladen oder in der Vorlagenbibliothek nach „Google: Gemini 4 Hydrogen“ suchen
@@ -117,12 +121,14 @@ Bisher wird nur Hydrogen mit einer Vorlage ausgeliefert. Um Neon, Argon oder Car
 
 ## Hinweise
 
-Die Vorlage Gemini 4 Hydrogen erfordert ComfyUI 0.46.0 oder höher. Frühere Builds listen die Gemini 4-Modelle nicht im Node `Google Gemini` auf. Es gibt noch keine Cloud-Version dieser Vorlage.
+Die Vorlage Gemini 4 Hydrogen erfordert ComfyUI 0.46.0 oder höher. Frühere Builds listen die Gemini 4-Modelle nicht im Node `Google Gemini` auf.
 
   * Dieser Workflow läuft auf Ihrem Comfy-Konto und wird mit denselben Credits wie die anderen Partner-Nodes abgerechnet. Unter [Preise für Partner-Nodes](https://docs.comfy.org/de/tutorials/partner-nodes/pricing) finden Sie die Preise pro Modell, unter [Nebenläufigkeitslimits](https://docs.comfy.org/de/tutorials/partner-nodes/concurrency-limits), wie viele Anfragen Sie gleichzeitig ausführen können.
   * Der ursprüngliche Gemini-Chat-Workflow, einschließlich des Beispiels `Batch Images`, bleibt auf der Seite [Google Gemini](https://docs.comfy.org/de/tutorials/partner-nodes/google/gemini).
 
 
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 
@@ -130,4 +136,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/google/gemini-4-hydrogen.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/google/gemini-4-hydrogen)
 
-[Crystal Upscale](https://docs.comfy.org/de/tutorials/partner-nodes/clarityai/crystal-upscale)[Nano Banana 2.1](https://docs.comfy.org/de/tutorials/partner-nodes/google/nano-banana-2-1)
+[Gemini Helium](https://docs.comfy.org/de/tutorials/partner-nodes/google/gemini-helium)[Gemma 4](https://docs.comfy.org/de/tutorials/llm/gemma4/gemma4)

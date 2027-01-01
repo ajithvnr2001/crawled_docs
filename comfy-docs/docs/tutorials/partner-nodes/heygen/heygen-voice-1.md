@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/heygen/heygen-voice-1/
 title: HeyGen Voice 1.0 in ComfyUI: Voice Cloning and Text to Speech - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-24T11:54:42.016265+00:00
+fetched_at: 2027-01-01T15:40:26.403301+00:00
 ---
 
 # HeyGen Voice 1.0 in ComfyUI: Voice Cloning and Text to Speech - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-24T11:54:42.016265+00:00
 > Source: https://docs.comfy.org/tutorials/partner-nodes/heygen/heygen-voice-1/
 
 ## On this page
+
+Back to top
 
   * What HeyGen Voice 1.0 is good at
   * Example output
@@ -19,6 +21,7 @@ fetched_at: 2026-10-24T11:54:42.016265+00:00
   * Node controls
     * HeyGen Voice 1.0 Instant Clone
     * HeyGen Voice 1.0 Text to Speech
+    * HeyGen Voice 1.0 Instant Clone Text to Speech
   * Limits
   * Get started
 
@@ -30,38 +33,26 @@ HeyGen
 
 Copy pageCopy page
 
-Clone a voice from one recording and speak any script with HeyGen Voice 1.0 in ComfyUI: the Instant Clone and Text to Speech partner nodes.
+Clone a voice from one recording and speak any script with HeyGen Voice 1.0 in ComfyUI: clone and speak in one node, or reuse a saved voice.
 
 Copy pageCopy page
 
-**HeyGen Voice 1.0** turns a short recording of one speaker into a reusable voice, then speaks any script in that voice. There is no training wait: the clone is created from the clip you connect, and the returned `voice_id` is all the text-to-speech node needs. It is built for narration in your own voice, character dialogue, and multilingual voiceover. In ComfyUI the feature runs through two partner nodes: **HeyGen Voice 1.0 Instant Clone** takes the recording and returns a `voice_id`, and **HeyGen Voice 1.0 Text to Speech** speaks written text in that voice. Both are cloud API nodes: they need a Comfy account with credits and download no local model. Cloning is free and text to speech is billed per 1K characters. See [Partner Node pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing) for the rates. The template wires the two nodes together and saves both outputs: the spoken audio, and a text file with the `voice_id` so the same voice can be reused in a later session without cloning again.
+**HeyGen Voice 1.0** turns a short recording of one speaker into a reusable voice, then speaks any script in that voice. There is no training wait: the clone is created from the clip you connect, and the returned `voice_id` is all the text-to-speech node needs. It is built for narration in your own voice, character dialogue, and multilingual voiceover. In ComfyUI the feature runs through three partner nodes: **HeyGen Voice 1.0 Instant Clone Text to Speech** clones and speaks in one step, **HeyGen Voice 1.0 Instant Clone** takes the recording and returns a `voice_id` to reuse, and **HeyGen Voice 1.0 Text to Speech** speaks written text in a saved voice. All are cloud API nodes: they need a Comfy account with credits and download no local model. Cloning is free and text to speech is billed per 1K characters. See [Partner Node pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing) for the rates. The template wires the two nodes together and saves both outputs: the spoken audio, and a text file with the `voice_id` so the same voice can be reused in a later session without cloning again.
 
-## 
-
-​
-
-What HeyGen Voice 1.0 is good at
+## What HeyGen Voice 1.0 is good at
 
   * **Clone from a short recording** : 10 seconds of clear speech is enough, and up to 3 minutes of the clip is used
   * **Reuse the voice** : the `voice_id` output plugs into text to speech, or into `custom_voice_id` on HeyGen Avatar Video and HeyGen Talking Photo
-  * **Two speeds** : `heygen-voice-1-turbo` is faster and costs half as much as `heygen-voice-1`
+  * **Two speeds** : `heygen-voice-1-turbo` is faster and costs about a quarter as much as `heygen-voice-1`
   * **Expressiveness control** : `expressiveness_boost` stays close to the recording at low values and adds emotion at high values
 
 
 
-## 
-
-​
-
-Example output
+## Example output
 
 Cloning a voice from one recording, then speaking a script in that voice: ![HeyGen Voice 1.0 workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_heygen_voice_1-1.webp)
 
-## 
-
-​
-
-Use it
+## Use it
 
 This runs on the same Comfy account and is billed in the same credits as running it in ComfyUI below. See [Partner Nodes pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing) for per-model rates and [Concurrency limits](https://docs.comfy.org/tutorials/partner-nodes/concurrency-limits) for how many requests you can have in flight.
 
@@ -90,11 +81,7 @@ Workflows in this guide can be found in the [Workflow Templates](https://docs.co
 
 So, if you find any core node missing in this document, it might be because the new core nodes have not yet been released in the latest stable version. Please wait for the next stable release.
 
-## 
-
-​
-
-HeyGen Voice 1.0 workflow
+## HeyGen Voice 1.0 workflow
 
 Clone the voice, write the script, and run. The template keeps both nodes in one graph so the `voice_id` is passed straight from the clone to the text-to-speech node.
 
@@ -112,11 +99,17 @@ Download JSON or search “HeyGen Voice 1.0” in Template Library
 
 Load into the `LoadAudio` node that feeds HeyGen Voice 1.0 Instant Clone
 
-### 
+**Faster draft variant** The template library also packages the same clone and speak pair as **HeyGen Voice 1.0 Turbo: Voice Clone to Speech** , with `heygen-voice-1-turbo` preselected on the text-to-speech node for faster drafts.
 
-​
+## Run on Comfy Cloud
 
-Steps to run
+Open in Comfy Cloud
+
+## Download Workflow
+
+Download JSON or search “HeyGen Voice 1.0 Turbo” in Template Library
+
+### Steps to run
 
   1. **Load a recording** : connect one speaker, at least 10 seconds of clear speech, in the **LoadAudio** node. Only the first 3 minutes are used
   2. **Clone the voice** : on **HeyGen Voice 1.0 Instant Clone** , set `language` to the language spoken in the recording and pick `similarity`. Change `seed` to clone again and get a slightly different voice
@@ -127,17 +120,9 @@ Steps to run
 
 
 
-## 
+## Node controls
 
-​
-
-Node controls
-
-### 
-
-​
-
-HeyGen Voice 1.0 Instant Clone
+### HeyGen Voice 1.0 Instant Clone
 
 Control| Values| Effect  
 ---|---|---  
@@ -147,25 +132,35 @@ Control| Values| Effect
 `remove_background_noise`| on by default| Cleans the recording before cloning  
 `seed`| default 42| Change it to clone again; each clone is a slightly different voice  
   
-### 
-
-​
-
-HeyGen Voice 1.0 Text to Speech
+### HeyGen Voice 1.0 Text to Speech
 
 Control| Values| Effect  
 ---|---|---  
-`model`| `heygen-voice-1`, `heygen-voice-1-turbo`| Turbo is faster and costs half as much  
+`model`| `heygen-voice-1`, `heygen-voice-1-turbo`| Turbo is faster and costs about a quarter as much  
 `voice_id`| a cloned voice ID| Output of the Instant Clone node  
 `text`| 1 to 5000 characters| The script to speak. Speech longer than about 12 minutes fails, so split very long Chinese or Japanese text  
 `language`| `auto` or a language| Set it for closely related languages such as Serbian or Malay, which auto-detection can confuse  
 `expressiveness_boost`| 0.0 to 1.0, default 0.5| Higher values are more expressive; lower values stay closer to the original voice  
   
-## 
+### HeyGen Voice 1.0 Instant Clone Text to Speech
 
-​
+Clones the voice and speaks the script in one node, so there is no `voice_id` to pass on. It returns the audio directly.
 
-Limits
+Control| Values| Effect  
+---|---|---  
+`model`| `heygen-voice-1`, `heygen-voice-1-turbo`| Turbo is faster and costs about a quarter as much  
+`audio`| one audio clip| Recording of one speaker. Only the first 3 minutes are used  
+`text`| 1 to 5000 characters| The script to speak  
+`recording_language`| `auto` or a language| Language spoken in the recording, when auto-detection gets it wrong  
+`language`| `auto` or a language| Language to speak, when the script is not in the recording’s language  
+`similarity`| `medium`, `high`, `extra_high`, `max` (default)| How closely the voice follows the recording  
+`remove_background_noise`| on by default| Cleans the recording before cloning  
+`expressiveness_boost`| 0.0 to 1.0, default 0.5| Higher values are more expressive; lower values stay closer to the original voice  
+`seed`| default 42| Change it to clone again; each clone is a slightly different voice  
+  
+Use the combined node when the voice is used once. Use **Instant Clone** and **Text to Speech** instead when the `voice_id` has to outlive the run, for example as `custom_voice_id` on HeyGen Avatar Video or Talking Photo. The standalone **Instant Clone** node is marked deprecated for new workflows: it still clones and returns a `voice_id`, and the combined node covers its main case.
+
+## Limits
 
   * The clone uses the first 3 minutes of the recording, and 10 seconds of clear speech is the practical minimum.
   * Text is limited to 5000 characters, about 12 minutes of speech. Plain prose only; anything else is rejected.
@@ -175,16 +170,14 @@ Limits
 
 
 
-## 
-
-​
-
-Get started
+## Get started
 
   1. Update ComfyUI to the latest version
   2. Go to Template Library, search for `HeyGen Voice 1.0`
 
 
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 
@@ -192,4 +185,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/heygen/heygen-voice-1.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/heygen/heygen-voice-1)
 
-[Video To Music](https://docs.comfy.org/tutorials/partner-nodes/sonilo/video-to-music)[SFX 2.0](https://docs.comfy.org/tutorials/partner-nodes/mirelo/mirelo-sfx)
+[Music 1.5](https://docs.comfy.org/tutorials/partner-nodes/sonilo/music-1-5)[SFX 2.0](https://docs.comfy.org/tutorials/partner-nodes/mirelo/mirelo-sfx)

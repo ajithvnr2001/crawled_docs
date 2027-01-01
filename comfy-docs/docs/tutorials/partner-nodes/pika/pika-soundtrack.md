@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/pika/pika-soundtrack/
 title: Pika Soundtrack in ComfyUI: AI soundtracks for a 10-minute video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.362537+00:00
+fetched_at: 2027-01-01T15:40:27.189260+00:00
 ---
 
 # Pika Soundtrack in ComfyUI: AI soundtracks for a 10-minute video - ComfyUI
@@ -107,7 +107,7 @@ Opening the template from Template Library loads the file for you. If you import
 
 **Pika SFX** generates one sound effect from a description, 1 to 20 seconds long, and **Pika Music** writes a song from a style prompt and optional lyrics, 10 to 360 seconds, or covers a source song at its own length. For those two, see [Pika Music and Pika SFX](https://docs.comfy.org/tutorials/partner-nodes/pika/pika-audio). For Pika’s video models, including the flex node that generates picture and sound together, see [Pika H3 Flex](https://docs.comfy.org/tutorials/partner-nodes/pika/pika-h3-flex). All Pika audio nodes run on the same API and are billed by the second of generated audio. See [Partner node pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing) for the current rate.
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

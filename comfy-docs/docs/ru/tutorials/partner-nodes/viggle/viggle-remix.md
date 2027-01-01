@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/viggle/viggle-remix/
 title: Viggle Video Remix \u0432 ComfyUI: \u0437\u0430\u043c\u0435\u043d\u0430 \u0433\u043b\u0430\u0432\u043d\u043e\u0433\u043e \u0433\u0435\u0440\u043e\u044f \u043a\u043b\u0438\u043f\u0430 \u043d\u0430 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0430, \u0434\u043e 90 \u0441\u0435\u043a\u0443\u043d\u0434 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.644752+00:00
+fetched_at: 2027-01-01T15:40:28.157269+00:00
 ---
 
 # Viggle Video Remix в ComfyUI: замена главного героя клипа на персонажа, до 90 секунд - ComfyUI
@@ -151,7 +151,7 @@ Viggle
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

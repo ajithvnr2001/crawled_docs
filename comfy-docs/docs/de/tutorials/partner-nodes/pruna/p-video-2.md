@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/pruna/p-video-2/
 title: Pruna P-Video-2: Text und Bild zu Video in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:50.915295+00:00
+fetched_at: 2027-01-01T15:40:26.702042+00:00
 ---
 
 # Pruna P-Video-2: Text und Bild zu Video in ComfyUI - ComfyUI
@@ -137,13 +137,21 @@ Der Beispiel-Workflow verwendet dieses Beispielbild:
 
 Erstellen Sie aus Referenzmaterial einen Clip. Fügen Sie den Node **Pruna P-Video-2 Pro Reference to Video** hinzu und benennen Sie jede Referenz im Prompt: `@Image1` bis `@Image9`, `@Video1` bis `@Video3`, `@Audio1` bis `@Audio3`, in der Reihenfolge der Verbindungen.
 
-  * Bilder: bis zu 9, einschließlich eines optionalen ersten und letzten Frames. Videos: bis zu 3, jeweils 2 bis 15 Sekunden bei bis zu 60 fps, bei über 1080p herunterskaliert. Audio: bis zu 3 Clips. Alle Referenzen zusammen sind auf 12 begrenzt. Videos sind insgesamt auf 15 Sekunden begrenzt, Audio insgesamt ebenfalls auf 15 Sekunden.
+  * Bilder: bis zu 9, einschließlich eines optionalen ersten und letzten Frames. Videos: bis zu 3, jeweils 2 bis 15 Sekunden bei bis zu 60 fps, oberhalb von 1080p heruntergerechnet. Audio: bis zu 3 Clips. Alle Referenzen zusammen sind auf 12 begrenzt. Videos sind insgesamt auf 15 Sekunden begrenzt, Audio insgesamt ebenfalls auf 15 Sekunden.
   * `duration` reicht von 5 bis 14 Sekunden. `mode` wägt Preis und Geschwindigkeit gegeneinander ab: `speed` rendert schneller, `cost` ist günstiger.
   * `aspect_ratio` auf `adaptive` folgt dem Seitenverhältnis, das die meisten Referenzen teilen. Bei aktiviertem `enhance_prompt` wählt stattdessen der umgeschriebene Prompt das Seitenverhältnis.
   * `keep_audio` verwendet einen verbundenen Audio-Clip als Soundtrack. Audio, dessen Länge höchstens eine Sekunde von `duration` abweicht, bestimmt die Videolänge; längeres Audio wird auf `duration` gekürzt, und kürzerem Audio folgt generierter Ton.
   * `enhance_prompt` ist standardmäßig auf `turbo` gesetzt. Lassen Sie es eingeschaltet, wenn der Prompt Referenzen anhand ihrer Nummer nennt, da die Umschreibung die Bezeichnungen beibehält. `off` reproduziert einen Seed exakt, und ein erstes oder letztes Frame verwendet immer `turbo`.
 
-Für diesen Node wird noch keine Vorlage mitgeliefert. Fügen Sie ihn über das Node-Menü hinzu und verbinden Sie Ihre eigenen Referenzen.
+![Pruna P-Video-2 Pro Reference to Video workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_reference-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+Laden Sie die JSON herunter oder suchen Sie in der Vorlagenbibliothek nach „Pruna P-Video-2 Pro Reference: Put a Subject in Another World“
 
 ## P-Video-2 Pro: Avatar
 
@@ -152,7 +160,15 @@ Verwandeln Sie ein Porträt in ein sprechendes Video. Fügen Sie den Node **Prun
   * `script`: Der Node liest Ihren Text mit der ausgewählten `voice` und `language` vor. `voice_prompt` legt Tonfall, Sprechtempo und Akzent fest und wird selbst nicht gesprochen.
   * `audio`: Ihre eigene Aufzeichnung wird lippensynchronisiert. Sie muss mindestens 1 Sekunde Sprache enthalten.
 
-Das Video ist so lang wie die Sprache und wird bei 3 Minuten gekürzt. Das Porträt behält sein Seitenverhältnis zwischen 1:2 und 4:1; breitere oder höhere Bilder werden auf 16:9 oder 9:16 zugeschnitten. `prompt` beschreibt die Szene und hat standardmäßig den Wert `The person is talking.` Die Auflösung ist 480p, 768p (Standard), 1080p, 2k oder 4k, wobei die drei größeren Größen das 768p-Rendering upscalen. `2k` akzeptiert bis zu 150 Sekunden verbundenes Audio und `4k` bis zu 60 Sekunden.
+Das Video entspricht in seiner Länge der Sprachausgabe und wird bei 3 Minuten gekürzt. Das Porträt behält sein Seitenverhältnis zwischen 1:2 und 4:1; breitere oder höhere Bilder werden auf 16:9 oder 9:16 zugeschnitten. `prompt` beschreibt die Szene und hat standardmäßig den Wert `The person is talking.` Die Auflösung beträgt 480p, 768p (Standard), 1080p, 2k oder 4k, wobei die drei größeren Größen das 768p-Rendering upscalen. `2k` akzeptiert bis zu 150 Sekunden verbundenes Audio und `4k` bis zu 60 Sekunden. ![Pruna P-Video-2 Pro Avatar workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_avatar-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+Laden Sie die JSON herunter oder suchen Sie in der Vorlagenbibliothek nach „Pruna P-Video-2 Pro Avatar: Portrait to Talking Video“
 
 ## Optionen für Text zu Video und Bild zu Video
 
@@ -166,10 +182,12 @@ Option| Werte| Standard| Hinweise
 `enhance_prompt`| Ein / Aus| Ein| Erweitert. Für exakte Seed-Reproduzierbarkeit deaktivieren  
 `seed`| 0 bis 2147483647| 42| Exakte Reproduzierbarkeit erfordert, dass enhance_prompt deaktiviert ist  
   
+Zuletzt geändert am 1. Januar 2027
+
 War diese Seite hilfreich?
 
 JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/pruna/p-video-2.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/pruna/p-video-2)
 
-[V6 und V6 Max](https://docs.comfy.org/de/tutorials/partner-nodes/pixverse/pixverse-v6)[Pruna P-Video Upscale](https://docs.comfy.org/de/tutorials/partner-nodes/pruna/p-video-upscale)
+[PixVerse Video](https://docs.comfy.org/de/tutorials/partner-nodes/pixverse/pixverse-video)[Pruna P-Video Upscale](https://docs.comfy.org/de/tutorials/partner-nodes/pruna/p-video-upscale)

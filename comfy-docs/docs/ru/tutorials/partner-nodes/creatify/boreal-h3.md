@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/creatify/boreal-h3/
 title: Creatify Boreal-H3 \u0432 ComfyUI: 15-\u0441\u0435\u043a\u0443\u043d\u0434\u043d\u044b\u0435 \u0432\u0438\u0434\u0435\u043e\u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d\u0438\u044f \u0441\u043e \u0437\u0432\u0443\u043a\u043e\u043c, \u0434\u043e 2K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:48.883491+00:00
+fetched_at: 2027-01-01T15:40:29.701343+00:00
 ---
 
 # Creatify Boreal-H3 в ComfyUI: 15-секундные видеообъявления со звуком, до 2K - ComfyUI
@@ -128,7 +128,7 @@ Creatify
 
 **Creatify Aurora 2.0 Avatar** превращает одну фотографию вместе с речевым или музыкальным клипом в говорящее или поющее видео. Он и узлы Boreal-H3 описаны на [странице обзора Creatify](https://docs.comfy.org/ru/tutorials/partner-nodes/creatify/creatify-video). Boreal-H3 тарифицируется по разрешению и длительности, а прикреплённые референсы увеличивают стоимость. Актуальные кредиты указаны в разделе [Цены на партнёрские узлы](https://docs.comfy.org/ru/tutorials/partner-nodes/pricing).
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

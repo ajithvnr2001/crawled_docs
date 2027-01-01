@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/pruna/p-video-2/
 title: Pruna P-Video-2 in ComfyUI: text, image, reference, and avatar video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-20T13:06:57.438912+00:00
+fetched_at: 2027-01-01T15:40:26.356587+00:00
 ---
 
 # Pruna P-Video-2 in ComfyUI: text, image, reference, and avatar video - ComfyUI
@@ -145,6 +145,10 @@ Build a clip from reference material. Add the **Pruna P-Video-2 Pro Reference to
 
 ![Pruna P-Video-2 Pro Reference to Video workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_reference-1.webp)
 
+## Run on Comfy Cloud
+
+Open in Comfy Cloud
+
 ## Download Workflow
 
 Download JSON or search “Pruna P-Video-2 Pro Reference: Put a Subject in Another World” in Template Library
@@ -157,6 +161,10 @@ Turn a portrait into a talking video. Add the **Pruna P-Video-2 Pro Avatar** nod
   * `audio`: your own recording is lip-synced. It needs at least 1 second of speech.
 
 The video matches the speech length and is cut at 3 minutes. The portrait keeps its aspect ratio between 1:2 and 4:1; wider or taller images are cropped to 16:9 or 9:16. `prompt` describes the scene and defaults to `The person is talking.` Resolution is 480p, 768p (default), 1080p, 2k, or 4k, and the three larger sizes upscale the 768p render. `2k` accepts up to 150 seconds of connected audio and `4k` up to 60 seconds. ![Pruna P-Video-2 Pro Avatar workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_avatar-1.webp)
+
+## Run on Comfy Cloud
+
+Open in Comfy Cloud
 
 ## Download Workflow
 
@@ -174,6 +182,8 @@ Option| Values| Default| Notes
 `enhance_prompt`| on / off| on| Advanced. Turn off for exact seed reproducibility  
 `seed`| 0 to 2147483647| 42| Exact reproducibility requires enhance_prompt off  
   
+Last modified on January 1, 2027
+
 Was this page helpful?
 
 YesNo

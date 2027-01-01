@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/quiver/quiver-arrow-2-5/
 title: Quiver Arrow 2.5 in ComfyUI: bearbeitbare SVG-Dateien aus Text oder Bild sowie 9-Symbol-Sets - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.305266+00:00
+fetched_at: 2027-01-01T15:40:31.452970+00:00
 ---
 
 # Quiver Arrow 2.5 in ComfyUI: bearbeitbare SVG-Dateien aus Text oder Bild sowie 9-Symbol-Sets - ComfyUI
@@ -141,7 +141,7 @@ Steuerelement| Werte| Wirkung
   
 Die SVG-Nodes sind Cloud-API-Nodes: Sie benötigen ein Comfy-Konto mit Credits und laden keine Modelldateien lokal herunter. Die drei Vorlagen benötigen ComfyUI 0.49.3 oder später.
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

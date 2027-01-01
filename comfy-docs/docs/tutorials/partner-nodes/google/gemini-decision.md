@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/google/gemini-decision/
 title: Gemini Decision: Gate, Score, Classify and Pick in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:50.445255+00:00
+fetched_at: 2027-01-01T15:40:27.856071+00:00
 ---
 
 # Gemini Decision: Gate, Score, Classify and Pick in ComfyUI - ComfyUI
@@ -134,7 +134,7 @@ Setting| What it does
 
 
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

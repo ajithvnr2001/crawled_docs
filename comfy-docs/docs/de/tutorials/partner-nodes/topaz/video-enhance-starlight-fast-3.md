@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3/
 title: Topaz Starlight Fast 3 in ComfyUI: Schnelles KI-Upscaling von Videos auf 4K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:45.000080+00:00
+fetched_at: 2027-01-01T15:40:30.959633+00:00
 ---
 
 # Topaz Starlight Fast 3 in ComfyUI: Schnelles KI-Upscaling von Videos auf 4K - ComfyUI
@@ -107,7 +107,7 @@ Die Auflösung ist die einzige Einstellung, die dieses Modell ergänzt: Es gibt 
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/heygen/heygen-voice-1/
 title: HeyGen Voice 1.0 in ComfyUI: Stimmen klonen und Text zu Sprache - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:46.949065+00:00
+fetched_at: 2027-01-01T15:40:27.451013+00:00
 ---
 
 # HeyGen Voice 1.0 in ComfyUI: Stimmen klonen und Text zu Sprache - ComfyUI
@@ -101,6 +101,10 @@ In die `LoadAudio`-Node laden, die HeyGen Voice 1.0 Instant Clone versorgt
 
 **Schnellere Entwurfsvariante** Die Vorlagenbibliothek enthält dasselbe Paar aus Klon- und Sprech-Node zusätzlich als **HeyGen Voice 1.0 Turbo: Voice Clone to Speech** , wobei auf der Text-to-Speech-Node `heygen-voice-1-turbo` für schnellere Entwürfe vorausgewählt ist.
 
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
 ## Workflow herunterladen
 
 JSON herunterladen oder in der Vorlagenbibliothek nach „HeyGen Voice 1.0 Turbo: Voice Clone to Speech“ suchen
@@ -172,6 +176,8 @@ Verwenden Sie den kombinierten Node, wenn die Stimme nur einmal zum Einsatz komm
   2. Öffnen Sie die Vorlagenbibliothek und suchen Sie nach `HeyGen Voice 1.0`
 
 
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

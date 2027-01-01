@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/google/gemini-decision/
 title: Gemini Decision \u0432 ComfyUI: \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u0446\u0438\u044f, \u043e\u0446\u0435\u043d\u043a\u0430, \u043a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f \u0438 \u0432\u044b\u0431\u043e\u0440 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:48.795137+00:00
+fetched_at: 2027-01-01T15:40:29.172211+00:00
 ---
 
 # Gemini Decision в ComfyUI: фильтрация, оценка, классификация и выбор - ComfyUI
@@ -134,7 +134,7 @@ Google
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

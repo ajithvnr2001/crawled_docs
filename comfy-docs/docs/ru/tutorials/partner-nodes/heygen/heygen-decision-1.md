@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/heygen/heygen-decision-1/
 title: HeyGen Decision 1 \u0432 ComfyUI: \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u00ab\u0434\u0430/\u043d\u0435\u0442\u00bb \u0438 \u043e\u0446\u0435\u043d\u043a\u0430 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:48.142489+00:00
+fetched_at: 2027-01-01T15:40:29.025009+00:00
 ---
 
 # HeyGen Decision 1 в ComfyUI: проверка «да/нет» и оценка - ComfyUI
@@ -125,7 +125,7 @@ HeyGen
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

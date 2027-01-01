@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/meshy/meshy-edit-model/
 title: Meshy Edit Model: 3D-Mesh aus einem Satz und 5 Referenzansichten in ComfyUI umformen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.783868+00:00
+fetched_at: 2027-01-01T15:40:31.779106+00:00
 ---
 
 # Meshy Edit Model: 3D-Mesh aus einem Satz und 5 Referenzansichten in ComfyUI umformen - ComfyUI
@@ -103,7 +103,7 @@ Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, werden beide Dateien f�
 
 Um die bearbeitete Figur stattdessen zu animieren, lesen Sie [Meshy: Video to Motion](https://docs.comfy.org/de/tutorials/partner-nodes/meshy/meshy-video-to-motion). Für die Generierungs-Nodes und die übrigen Meshy-Optionen lesen Sie [Meshy 7.5](https://docs.comfy.org/de/tutorials/partner-nodes/meshy/meshy-7-5).
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

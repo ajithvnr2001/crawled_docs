@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/typesafe/typesafe-jev/
 title: TypeSafe Jev: Gate, Score, Classify und Pick in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.952869+00:00
+fetched_at: 2027-01-01T15:40:30.840742+00:00
 ---
 
 # TypeSafe Jev: Gate, Score, Classify und Pick in ComfyUI - ComfyUI
@@ -137,7 +137,7 @@ Einstellung| Funktion
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

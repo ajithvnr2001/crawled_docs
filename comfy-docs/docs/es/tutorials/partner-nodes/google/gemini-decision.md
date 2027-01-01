@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/google/gemini-decision/
 title: Gemini Decision: decide, punt\u00faa, clasifica y elige en ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:46.024751+00:00
+fetched_at: 2027-01-01T15:40:30.645147+00:00
 ---
 
 # Gemini Decision: decide, puntúa, clasifica y elige en ComfyUI - ComfyUI
@@ -134,7 +134,7 @@ Configuración| Qué hace
 
 
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

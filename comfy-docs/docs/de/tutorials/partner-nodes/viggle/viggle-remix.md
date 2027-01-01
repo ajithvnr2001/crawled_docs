@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/viggle/viggle-remix/
 title: Viggle Video Remix in ComfyUI: Hauptperson eines Clips durch eine Figur ersetzen, bis zu 90 Sekunden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:44.722044+00:00
+fetched_at: 2027-01-01T15:40:31.053148+00:00
 ---
 
 # Viggle Video Remix in ComfyUI: Hauptperson eines Clips durch eine Figur ersetzen, bis zu 90 Sekunden - ComfyUI
@@ -151,7 +151,7 @@ Modellversionen| `V4` (Standard) oder `V3`| `V4` (Standard) oder `V3`
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

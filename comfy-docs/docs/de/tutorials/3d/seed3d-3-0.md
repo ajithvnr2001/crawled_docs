@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/3d/seed3d-3-0/
 title: Seed3D 3.0: KI-Bild zu 3D-Meshes und 8K-PBR-Texturen in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:42.304256+00:00
+fetched_at: 2027-01-01T15:40:32.323880+00:00
 ---
 
 # Seed3D 3.0: KI-Bild zu 3D-Meshes und 8K-PBR-Texturen in ComfyUI - ComfyUI
@@ -105,7 +105,7 @@ Vorderansicht des Objekts, hier eine geschuppte Kreatur auf einem schlichten dun
 
 **So führen Sie es aus** : Feines Oberflächenrelief beginnt bei `high`; `low` und `medium` sind für schnelle Entwürfe gedacht. `texture_resolution` ist standardmäßig 4k, und das Modell wird als `glb` oder `usdz` zusammen mit den PNGs für Grundfarbe, Metallic und Roughness exportiert. Das Modell wird unter `ComfyUI/output/3d/` mit dem Präfix `seed3d_3_0` geschrieben. Benötigt ComfyUI **0.49.0** oder neuer.
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

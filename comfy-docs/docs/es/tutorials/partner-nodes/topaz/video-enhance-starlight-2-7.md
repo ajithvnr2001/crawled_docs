@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7/
 title: Topaz Starlight 2.7: ampliaci\u00f3n de video con IA a 4K con nitidez ajustable - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:47.806221+00:00
+fetched_at: 2027-01-01T15:40:29.391774+00:00
 ---
 
 # Topaz Starlight 2.7: ampliación de video con IA a 4K con nitidez ajustable - ComfyUI
@@ -124,7 +124,7 @@ El archivo de plantilla conserva el nombre `api_topaz_starlight_precise25.json` 
 
 
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

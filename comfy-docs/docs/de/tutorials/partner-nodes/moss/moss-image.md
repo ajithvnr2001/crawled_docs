@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/moss/moss-image/
 title: MOSS Image in ComfyUI: Text zu Bild und Layout zu Bild bis 2K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.025464+00:00
+fetched_at: 2027-01-01T15:40:31.865945+00:00
 ---
 
 # MOSS Image in ComfyUI: Text zu Bild und Layout zu Bild bis 2K - ComfyUI
@@ -104,7 +104,7 @@ Einstellung| Werte| Hinweise
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

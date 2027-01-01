@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/3d/comfy-tatami/
 title: Comfy Tatami en ComfyUI: 5 mapas de material PBR desde imagen y texto - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:44.810666+00:00
+fetched_at: 2027-01-01T15:40:31.110646+00:00
 ---
 
 # Comfy Tatami en ComfyUI: 5 mapas de material PBR desde imagen y texto - ComfyUI
@@ -182,7 +182,7 @@ Codificador de texto Qwen3-VL para MiniMax H3, 27.1 GB. Colócalo en `ComfyUI/mo
 
 VAE de MiniMax H3 Image, 1.17 GB. Colócalo en `ComfyUI/models/vae/`
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

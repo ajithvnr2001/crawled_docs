@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7/
 title: Topaz Starlight 2.7: AI video upscaling to 4K with adjustable sharpness - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.597467+00:00
+fetched_at: 2027-01-01T15:40:26.888864+00:00
 ---
 
 # Topaz Starlight 2.7: AI video upscaling to 4K with adjustable sharpness - ComfyUI
@@ -124,7 +124,7 @@ The template file is still named `api_topaz_starlight_precise25.json` from the S
 
 
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/rodin/rigging/
 title: Rodin 3D Rigging: 3D-Charakter automatisch riggen und 220 Stock-Animationen in ComfyUI abspielen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:45.084073+00:00
+fetched_at: 2027-01-01T15:40:31.285668+00:00
 ---
 
 # Rodin 3D Rigging: 3D-Charakter automatisch riggen und 220 Stock-Animationen in ComfyUI abspielen - ComfyUI
@@ -100,7 +100,7 @@ Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, wird das Bild für Sie 
 
 Wenn Sie ein Modell zuerst als Low-Poly-Mesh neu aufbauen möchten, lesen Sie [Rodin 3D Smart Low-Poly](https://docs.comfy.org/de/tutorials/partner-nodes/rodin/polygen). Für die Generierungs-Nodes, die einen Charakter von Grund auf erstellen, lesen Sie [Rodin-Modellgenerierung](https://docs.comfy.org/de/tutorials/partner-nodes/rodin/model-generation).
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

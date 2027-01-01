@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3/
 title: Topaz Starlight Fast 3 \u0432 ComfyUI: \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0432\u0438\u0434\u0435\u043e \u0434\u043e 4K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.722256+00:00
+fetched_at: 2027-01-01T15:40:28.248622+00:00
 ---
 
 # Topaz Starlight Fast 3 в ComfyUI: быстрое увеличение разрешения видео до 4K - ComfyUI
@@ -107,7 +107,7 @@ Topaz Starlight Fast 3 - это модель увеличения разреше
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

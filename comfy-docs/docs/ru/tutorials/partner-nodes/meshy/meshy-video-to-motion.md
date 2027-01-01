@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-video-to-motion/
 title: Meshy Video to Motion \u0432 ComfyUI: 3D-\u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044f \u0438\u0437 \u0432\u0438\u0434\u0435\u043e \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c\u044e 2\u201360 \u0441\u0435\u043a\u0443\u043d\u0434 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.401049+00:00
+fetched_at: 2027-01-01T15:40:29.767930+00:00
 ---
 
 # Meshy Video to Motion в ComfyUI: 3D-анимация из видео длительностью 2–60 секунд - ComfyUI
@@ -101,7 +101,7 @@ Meshy: Video to Motion записывает движение одного чел
 
 Чтобы изменить форму модели до анимации, см. [Meshy: Edit Model](https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-edit-model). Об узлах генерации и остальных параметрах Meshy см. в [Meshy 7.5](https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-7-5).
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

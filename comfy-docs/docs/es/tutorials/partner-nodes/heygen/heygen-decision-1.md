@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/heygen/heygen-decision-1/
 title: HeyGen Decision 1 en ComfyUI: compuerta de s\u00ed/no y puntuaci\u00f3n - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:46.483895+00:00
+fetched_at: 2027-01-01T15:40:30.552647+00:00
 ---
 
 # HeyGen Decision 1 en ComfyUI: compuerta de sí/no y puntuación - ComfyUI
@@ -125,7 +125,7 @@ Configuración| Qué hace
 
 
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

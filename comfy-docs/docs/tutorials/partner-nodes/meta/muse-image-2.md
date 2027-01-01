@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/meta/muse-image-2/
 title: Muse Image 2.0: 2.5MP AI image generation and editing in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.018872+00:00
+fetched_at: 2027-01-01T15:40:27.571165+00:00
 ---
 
 # Muse Image 2.0: 2.5MP AI image generation and editing in ComfyUI - ComfyUI
@@ -109,7 +109,7 @@ Download JSON or search “Muse Image 2.0: Image Edit” in Template Library
 
 Reference images attach to the `image_1` to `image_10` inputs, and the prompt addresses them as `@Image1`, `@Image2` and so on in connection order. State what has to stay fixed before describing the change, so the edit keeps the face, pose and framing you want.
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

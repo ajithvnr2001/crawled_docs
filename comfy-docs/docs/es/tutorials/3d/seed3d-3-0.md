@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/3d/seed3d-3-0/
 title: Seed3D 3.0: de imagen con IA a mallas 3D y texturas PBR 8K en ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:44.642967+00:00
+fetched_at: 2027-01-01T15:40:31.003350+00:00
 ---
 
 # Seed3D 3.0: de imagen con IA a mallas 3D y texturas PBR 8K en ComfyUI - ComfyUI
@@ -105,7 +105,7 @@ Vista frontal del objeto, aquí una criatura escamada sobre un fondo oscuro y un
 
 **Para ejecutarlo** : el relieve fino de la superficie comienza en `high`; `low` y `medium` son para borradores rápidos. `texture_resolution` es 4k por defecto y el modelo se exporta como `glb` o `usdz` junto a los PNG de color base, metalicidad y rugosidad. El modelo se guarda en `ComfyUI/output/3d/` con el prefijo `seed3d_3_0`. Requiere ComfyUI **0.49.0** o posterior.
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

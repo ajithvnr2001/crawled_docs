@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/google/gemini-4-hydrogen/
 title: Gemini 4 Hydrogen: \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435 \u0432 \u043f\u0440\u043e\u043c\u043f\u0442 \u0432 ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:33.037071+00:00
+fetched_at: 2027-01-01T15:40:28.969175+00:00
 ---
 
 # Gemini 4 Hydrogen: изображение в промпт в ComfyUI - ComfyUI
@@ -21,7 +21,7 @@ fetched_at: 2026-12-03T08:49:33.037071+00:00
 
 
 
-Google
+LLM
 
 # Gemini 4 Hydrogen: изображение в промпт в ComfyUI
 
@@ -72,6 +72,10 @@ Gemini 4 Hydrogen входит в число текстовых моделей G
 
 Официальный шаблон загружает одно изображение, отправляет его в `Gemini 4 Hydrogen` вместе с промптом, который запрашивает стандартный позитивный промпт для AI-арта, а затем показывает ответ в `Preview Any` и записывает его в текстовый файл. ![Рабочий процесс Gemini 4 Hydrogen, который читает изображение и записывает промпт](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_google_gemini_4_hydrogen-1.webp)
 
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
 ## Скачать рабочий процесс
 
 Скачайте JSON или найдите «Gemini 4 Hydrogen» в Библиотеке шаблонов
@@ -117,12 +121,14 @@ Gemini 4 Carbon| `LOW`, `MEDIUM`, `HIGH`| `MEDIUM`| 32768
 
 ## Примечания
 
-Шаблон Gemini 4 Hydrogen требует ComfyUI 0.46.0 или более поздней версии. В более ранних сборках модели Gemini 4 не отображаются в узле `Google Gemini`. Версии этого шаблона в Comfy Cloud пока нет.
+Шаблон Gemini 4 Hydrogen требует ComfyUI 0.46.0 или более поздней версии. В более ранних сборках модели Gemini 4 не отображаются в узле `Google Gemini`.
 
   * Этот рабочий процесс выполняется на вашем аккаунте Comfy и оплачивается теми же кредитами, что и другие партнёрские узлы. Тарифы для каждой модели указаны в разделе [Кредиты партнёрских узлов](https://docs.comfy.org/ru/tutorials/partner-nodes/pricing), а о количестве одновременных запросов см. в разделе [Ограничения параллелизма](https://docs.comfy.org/ru/tutorials/partner-nodes/concurrency-limits).
   * Оригинальный рабочий процесс чата Gemini, включая пример с `Batch Images`, остаётся на странице [Google Gemini](https://docs.comfy.org/ru/tutorials/partner-nodes/google/gemini).
 
 
+
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 
@@ -130,4 +136,4 @@ Gemini 4 Carbon| `LOW`, `MEDIUM`, `HIGH`| `MEDIUM`| 32768
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/tutorials/partner-nodes/google/gemini-4-hydrogen.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/tutorials/partner-nodes/google/gemini-4-hydrogen)
 
-[Crystal Upscale](https://docs.comfy.org/ru/tutorials/partner-nodes/clarityai/crystal-upscale)[Nano Banana 2.1](https://docs.comfy.org/ru/tutorials/partner-nodes/google/nano-banana-2-1)
+[Gemini Helium](https://docs.comfy.org/ru/tutorials/partner-nodes/google/gemini-helium)[Gemma 4](https://docs.comfy.org/ru/tutorials/llm/gemma4/gemma4)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/rodin/polygen/
 title: Rodin 3D Smart Low-Poly \u0432 ComfyUI: \u043d\u0438\u0437\u043a\u043e\u043f\u043e\u043b\u0438\u0433\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0435 \u0441\u0435\u0442\u043a\u0438 \u043d\u0430 2,000 \u0442\u0440\u0435\u0443\u0433\u043e\u043b\u044c\u043d\u0438\u043a\u043e\u0432 \u043f\u043e 5 \u0444\u043e\u0442\u043e - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.333478+00:00
+fetched_at: 2027-01-01T15:40:28.878721+00:00
 ---
 
 # Rodin 3D Smart Low-Poly в ComfyUI: низкополигональные сетки на 2,000 треугольников по 5 фото - ComfyUI
@@ -99,7 +99,7 @@ Rodin 3D Smart Low-Poly пересобирает детализированны�
 
 Чтобы оснастить низкополигональный результат скелетом и стандартной анимацией, см. [Риггинг Rodin 3D](https://docs.comfy.org/ru/tutorials/partner-nodes/rodin/rigging). Об узлах генерации, которые создают модель с нуля, см. [Генерация моделей Rodin](https://docs.comfy.org/ru/tutorials/partner-nodes/rodin/model-generation).
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/google/nano-banana-3/
 title: Nano Banana 3: generaci\u00f3n y edici\u00f3n de im\u00e1genes con IA y capas en ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:40.473200+00:00
+fetched_at: 2027-01-01T15:40:30.700552+00:00
 ---
 
 # Nano Banana 3: generación y edición de imágenes con IA y capas en ComfyUI - ComfyUI
@@ -17,10 +17,11 @@ Volver arriba
   * Úsalo
   * Flujos de trabajo
     * Texto a imagen
-    * Edición de imágenes
-    * Descomposición en capas
-    * De imagen a SVG
-    * Escalar
+    * Editar imagen
+    * Descomposición de capas
+    * Convertir una imagen a SVG
+    * SVG por capas
+    * Upscale
   * Configuraciones que importan
   * ¿Qué modelo elegir?
   * Empezar
@@ -82,6 +83,8 @@ Por lo tanto, si notas que falta algún nodo central en este documento, puede de
 
 ## Flujos de trabajo
 
+# 
+
 ### Texto a imagen
 
 ## Ejecutar en Comfy Cloud
@@ -90,11 +93,11 @@ Abrir en Comfy Cloud
 
 ## Descargar flujo de trabajo
 
-Descargar JSON o buscar “Nano Banana 3: Text to Image” en la biblioteca de plantillas
+Descarga el JSON o busca “Nano Banana 3: Text to Image” en la biblioteca de plantillas
 
-Escribe la descripción de la imagen que quieres y ejecuta el flujo de trabajo. No necesitas archivos de entrada: el prompt es la única entrada y el resultado se guarda como PNG. ![Escena de estudio de una mano de juguete regordeta que sujeta un plátano gigante, rodeada de accesorios de juguete 3D flotantes sobre un fondo amarillo con un estallido de sol](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_pro_3_t2i.png)
+Escribe la descripción de la imagen que quieres y ejecuta el flujo de trabajo. No necesitas archivos de entrada: el prompt es la única entrada y el resultado se guarda como un PNG. ![Escena de estudio de una mano de juguete rechoncha sujetando un plátano gigante, rodeada de accesorios de juguete 3D flotantes sobre un fondo de rayos de sol amarillo](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_pro_3_t2i.png)
 
-### Edición de imágenes
+### Editar imagen
 
 ## Ejecutar en Comfy Cloud
 
@@ -102,7 +105,7 @@ Abrir en Comfy Cloud
 
 ## Descargar flujo de trabajo
 
-Descarga el JSON o busca “Nano Banana 3: Image Edit” en la biblioteca de plantillas
+Descargar JSON o buscar “Nano Banana 3: Image Edit” en Template Library
 
 **Materiales de entrada**
 
@@ -110,11 +113,11 @@ Descarga el JSON o busca “Nano Banana 3: Image Edit” en la biblioteca de pla
 
 La fotografía de la piscina que usa el flujo de trabajo
 
-La plantilla ejecuta un solo nodo de edición: `Load Image` alimenta a `Nano Banana 3`, y `Image Compare` muestra el resultado junto a la imagen original. Carga tu propia imagen, describe el cambio y ejecuta el flujo de trabajo. Para encadenar ediciones, agrega un segundo nodo `Nano Banana 3`, conecta la salida de imagen del primer nodo a su entrada `images` y describe allí el siguiente cambio.
+La plantilla ejecuta un solo nodo de edición: `Load Image` alimenta `Nano Banana 3` y `Image Compare` muestra el resultado junto a la original. Carga tu propia imagen, describe el cambio y ejecuta el flujo de trabajo. Para encadenar ediciones, agrega un segundo nodo `Nano Banana 3`, conecta la salida de imagen del primer nodo a su entrada `images` y describe ahí el siguiente cambio.
 
-![Casa de mediados de siglo con una piscina en primer plano y dos personas en la terraza](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/nano_banana_3_pool_base.jpg)![La misma escena de la piscina con una gran criatura garabateada de color rosa de pie detrás de la casa y dos pequeños garabatos naranjas en la terraza](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_pro_3_image_edit.png)
+![Casa de mediados de siglo con una piscina en primer plano y dos personas en la terraza](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/nano_banana_3_pool_base.jpg)![La misma escena de la piscina con una gran criatura de garabato rosa detrás de la casa y dos pequeños garabatos naranjas en la terraza](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_pro_3_image_edit.png)
 
-### Descomposición en capas
+### Descomposición de capas
 
 ## Ejecutar en Comfy Cloud
 
@@ -124,19 +127,39 @@ Abrir en Comfy Cloud
 
 Descarga el JSON o busca “Layer Decomposition: Nano Banana 3” en la biblioteca de plantillas
 
-## Descargar imagen de ejemplo
+## Descargar imagen de muestra
 
 La escena de calle lluviosa que usa el flujo de trabajo
 
-Carga una imagen y pide una división en el prompt, por ejemplo “divide esta escena en un fondo limpio, el carrito de venta, el cono de helado, el chacal y el pequeño perro negro”. Una ejecución devuelve varias imágenes: un fondo limpio y una capa transparente de lienzo completo por cada sujeto. Los resultados del mismo tamaño llegan como un solo lote, así que usa `Image From Batch` para elegir una capa. La cantidad de capas proviene del prompt, no de un widget. Si en cambio pides un solo sujeto, el nodo lo aísla en un PNG transparente. ![Las capas que devuelve el flujo de trabajo: un fondo limpio, el carrito de venta, el cono de helado, el chacal y el pequeño perro negro, cada uno aislado en su propio lienzo transparente](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/api_nano_banana_pro_3_layer_split.png)
+Carga una imagen y pide una división en el prompt, por ejemplo: «divide esta escena en un fondo limpio, el carrito de ventas, el cono de helado, el chacal y el perro negro pequeño». Una ejecución devuelve varias imágenes: un fondo limpio y una capa transparente de lienzo completo por cada sujeto. Los resultados del mismo tamaño llegan como un solo lote, así que usa `Image From Batch` para elegir una capa. La cantidad de capas proviene del prompt, no de un widget. Si en su lugar pides un solo sujeto, el mismo nodo lo aísla en un PNG transparente. ![Las capas que devuelve el flujo de trabajo: un fondo limpio, el carrito de ventas, el cono de helado, el chacal y el perro negro pequeño, cada uno aislado en su propio lienzo transparente](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/api_nano_banana_pro_3_layer_split.png)
 
-### De imagen a SVG
+### Convertir una imagen a SVG
 
-`Nano Banana 3 SVG` toma una imagen junto con una instrucción y devuelve un documento SVG en su salida `svg`, además del render del modelo en su salida `image`. Conecta `Save SVG` para el archivo vectorial y `Save Image` para la vista previa. Los gráficos planos se convierten en trazados reales, por lo que un póster, un logotipo o una etiqueta quedan editables. Las fotografías dentro del diseño permanecen como capas de imagen incrustadas de alta resolución, que es como el modelo las mantiene intactas. Las ilustraciones densas pueden volver simplificadas, así que pide detalle vectorial denso y usa `thinking_level` en `HIGH` cuando la fidelidad sea importante. Las ejecuciones de SVG tardan varios minutos y cuestan más que una ejecución de imagen.
+`Nano Banana 3 SVG` toma una imagen junto con una instrucción y devuelve un documento SVG en su salida `svg` y el render propio del modelo en su salida `image`. Conecta `Save SVG` para el archivo vectorial y `Save Image` para la vista previa. Los gráficos planos se convierten en trazados reales, por lo que un póster, un logotipo o una etiqueta vuelven editables. Las fotografías dentro del diseño permanecen como capas de imagen incrustadas de alta resolución, que es cómo el modelo las mantiene intactas. El arte denso puede volver simplificado, así que pide detalle vectorial denso y usa `thinking_level` `HIGH` cuando la fidelidad importe. Las ejecuciones de SVG tardan varios minutos y cuestan más que una ejecución de imagen.
 
-### Escalar
+### SVG por capas
 
-Escala una imagen de baja resolución a 8K. La plantilla envía la imagen a `Nano Banana 3` en `8K` con el prompt `upscale this. refine details. preserve text. retain composition.` y guarda el resultado junto a la fuente. ![Pabellón brutalista escalado con Nano Banana 3 a 8K](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_3_upscale.png)
+Esta plantilla ejecuta el mismo nodo `Nano Banana 3 SVG` que Image to SVG de arriba, así que no hay un interruptor de capas aparte. Lo que hace que el resultado tenga capas es el prompt: este nombra cuatro grupos de nivel superior con ids descriptivos para el fondo, el sol, la hoja de monstera y la flor de strelitzia, y eso es lo que se abre en un editor vectorial como cuatro capas que puedes activar o desactivar. `Save SVG` escribe el documento editable y `Save Image` escribe el render del propio modelo. ![El SVG por capas que devuelve el flujo de trabajo: una lámina botánica mostrada como cuatro hojas apiladas, una flor de ave del paraíso en la de arriba y una hoja de monstera y un disco solar en una hoja inferior](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/api_nano_banana_pro_3_svg_layering.png)
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descargar JSON o buscar “Nano Banana 3: Layered SVG” en Template Library
+
+**Materiales de entrada**
+
+## Descargar imagen de ejemplo
+
+La lámina botánica plana que convierte el flujo de trabajo
+
+Dos configuraciones de este nodo se comportan de forma distinta a las de los nodos de imagen, así que conviene conocerlas antes de editar el prompt. Aquí `resolution` es `1K` o `2K` y solo define qué tan nítidas se mantienen las fotografías incrustadas en el SVG al ampliarlas o imprimirlas; ambas se ven igual a tamaño normal. La plantilla usa `1K` con `thinking_level` `MEDIUM`, y `HIGH` es el nivel al que recurrir cuando la ilustración es densa. El nodo también acepta hasta 14 imágenes de entrada, así que si quitas `Load Image` y describes la ilustración en el prompt, se crea un nuevo SVG por capas desde cero, mientras que las referencias adicionales guían una edición del diseño que ya tienes.
+
+### Upscale
+
+Haz upscale de una imagen de baja resolución a 8K. La plantilla envía la imagen a `Nano Banana 3` a `8K` con el prompt `upscale this. refine details. preserve text. retain composition.` y guarda el resultado junto a la fuente. ![Pabellón brutalista con upscale mediante Nano Banana 3 a 8K](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_3_upscale.png)
 
 ## Ejecutar en Comfy Cloud
 
@@ -150,7 +173,7 @@ Descarga el JSON o busca “Nano Banana 3: Image Upscale” en la Biblioteca de 
 
 La fotografía de baja resolución que usa el flujo de trabajo
 
-El modelo vuelve a dibujar el detalle fino cuando escala, así que el texto pequeño y las texturas pueden cambiar. Para escalar sin prompt, agrega el nodo `Gemini Nano Banana 3 Upscale` desde la Biblioteca de nodos y conecta una imagen. Tiene un único ajuste `resolution`: `2K` duplica el tamaño hasta unos 4 MP, `4K` (predeterminado) escala 4x para entradas de hasta unos 2 MP y, en caso contrario, 2x hasta unos 16.7 MP, y `8K` escala 4x y necesita una entrada mayor de unos 2 MP o con un lado largo de 4096 px. Cada imagen de un lote se escala y se factura por separado, y una entrada que ya está en el límite se devuelve al tamaño del límite, que puede ser menor que la entrada.
+El modelo vuelve a dibujar detalles finos cuando hace upscale, así que el texto pequeño y las texturas pueden cambiar. Para hacer un upscale sin prompt, agrega el nodo `Gemini Nano Banana 3 Upscale` desde la Biblioteca de nodos y conecta una imagen. Tiene un único ajuste `resolution`: `2K` duplica el tamaño hasta aproximadamente 4 MP, `4K` (predeterminado) escala 4x para entradas de hasta aproximadamente 2 MP y, en caso contrario, 2x hasta aproximadamente 16.7 MP, y `8K` escala 4x y necesita una entrada de más de aproximadamente 2 MP o con un lado largo de 4096 px. Cada imagen de un lote recibe upscale y se cobra por separado, y una entrada que ya está en el límite vuelve con el tamaño del límite, que puede ser menor que la entrada.
 
 ## Configuraciones que importan
 
@@ -181,11 +204,13 @@ Modelo| Resoluciones de salida| Niveles de razonamiento| Ideal para
 ## Empezar
 
   1. Actualiza ComfyUI a 0.47.5 o superior: los flujos de trabajo usan el nodo `Nano Banana 3`
-  2. Haz doble clic en el lienzo y busca “Nano Banana 3”, o abre la Biblioteca de plantillas y elige Texto a imagen, Edición de imagen, Descomposición en capas o Escalado de imagen
+  2. Haz doble clic en el lienzo y busca “Nano Banana 3”, o abre la Biblioteca de plantillas y elige Texto a imagen, Edición de imagen, Descomposición en capas, SVG por capas o Escalado de imagen
   3. Introduce un prompt. Para editar, carga antes una imagen en el nodo `Load Image`
   4. Elige la resolución y el nivel de razonamiento, y ejecuta el flujo de trabajo
 
 La sintaxis de los prompts y el material de referencia del propio modelo están documentados en el [Nano Banana cookbook](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb#nano-banana-3) de Google.
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

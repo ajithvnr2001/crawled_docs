@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/moss/moss-image/
 title: MOSS Image \u0432 ComfyUI: \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0439 \u043f\u043e \u0442\u0435\u043a\u0441\u0442\u0443 \u0438 \u043f\u043e \u043a\u043e\u043c\u043f\u043e\u043d\u043e\u0432\u043a\u0435 \u0434\u043e 2K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.182819+00:00
+fetched_at: 2027-01-01T15:40:28.562775+00:00
 ---
 
 # MOSS Image в ComfyUI: создание изображений по тексту и по компоновке до 2K - ComfyUI
@@ -104,7 +104,7 @@ MOSS
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

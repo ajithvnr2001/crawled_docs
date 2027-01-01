@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/google/nano-banana-3/
 title: Nano Banana 3: AI Image Generation, Editing and Layers in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:40.267124+00:00
+fetched_at: 2027-01-01T15:40:27.940869+00:00
 ---
 
 # Nano Banana 3: AI Image Generation, Editing and Layers in ComfyUI - ComfyUI
@@ -20,6 +20,7 @@ Back to top
     * Image Edit
     * Layer Decomposition
     * Image to SVG
+    * Layered SVG
     * Upscale
   * Settings that matter
   * Which model should you pick?
@@ -134,6 +135,26 @@ Load an image and ask for a split in the prompt, for example “split this scene
 
 `Nano Banana 3 SVG` takes an image plus an instruction and returns an SVG document on its `svg` output and the model’s own render on its `image` output. Connect `Save SVG` for the vector file and `Save Image` for the preview. Flat graphics convert to real paths, so a poster, a logo or a label comes back editable. Photographs inside the design stay as embedded high-resolution image layers, which is how the model keeps them intact. Dense artwork can come back simplified, so ask for dense vector detail and use `thinking_level` `HIGH` when fidelity matters. SVG runs take several minutes and cost more than an image run.
 
+### Layered SVG
+
+This template runs the same `Nano Banana 3 SVG` node as Image to SVG above, so there is no separate layering switch. What makes the result layered is the prompt: this one names four top-level groups with descriptive ids for the background, the sun, the monstera leaf and the strelitzia flower, which is what opens in a vector editor as four layers you can toggle. `Save SVG` writes the editable document and `Save Image` writes the model’s own render of it. ![The layered SVG the workflow returns: a botanical print shown as four stacked sheets, a bird of paradise flower on the top one and a monstera leaf and sun disc on a sheet below](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/api_nano_banana_pro_3_svg_layering.png)
+
+## Run on Comfy Cloud
+
+Open in Comfy Cloud
+
+## Download Workflow
+
+Download JSON or search “Nano Banana 3: Layered SVG” in Template Library
+
+**Input materials**
+
+## Download Sample Image
+
+The flat botanical print the workflow converts
+
+Two settings on this node behave differently from the image nodes, so they are worth knowing before you edit the prompt. `resolution` is `1K` or `2K` here and only sets how sharp the photographs embedded in the SVG stay when zoomed or printed; both look the same at normal size. The template runs `1K` at `thinking_level` `MEDIUM`, and `HIGH` is the level to reach for when the artwork is dense. The node also accepts up to 14 input images, so removing `Load Image` and describing the artwork in the prompt creates a new layered SVG from nothing, while extra references guide an edit of the design you already have.
+
 ### Upscale
 
 Upscale a low-resolution image to 8K. The template sends the image to `Nano Banana 3` at `8K` with the prompt `upscale this. refine details. preserve text. retain composition.` and saves the result next to the source. ![Brutalist pavilion upscaled with Nano Banana 3 at 8K](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_3_upscale.png)
@@ -181,11 +202,13 @@ Model| Output resolutions| Thinking levels| Best for
 ## Get started
 
   1. Update ComfyUI to 0.47.5 or newer: the workflows use the `Nano Banana 3` node
-  2. Double-click the canvas and search for “Nano Banana 3”, or open the Template Library and pick Text to Image, Image Edit, Layer Decomposition or Image Upscale
+  2. Double-click the canvas and search for “Nano Banana 3”, or open the Template Library and pick Text to Image, Image Edit, Layer Decomposition, Layered SVG or Image Upscale
   3. Enter a prompt. For editing, load an image into the `Load Image` node first
   4. Choose the resolution and thinking level, then run the workflow
 
 The prompt syntax and the model’s own reference material are documented in Google’s [Nano Banana cookbook](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb#nano-banana-3).
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 

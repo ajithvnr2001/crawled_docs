@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/heygen/heygen-voice-1/
 title: HeyGen Voice 1.0 \u0432 ComfyUI: \u043a\u043b\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0433\u043e\u043b\u043e\u0441\u0430 \u0438 \u0441\u0438\u043d\u0442\u0435\u0437 \u0440\u0435\u0447\u0438 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:34.497298+00:00
+fetched_at: 2027-01-01T15:40:26.550922+00:00
 ---
 
 # HeyGen Voice 1.0 в ComfyUI: клонирование голоса и синтез речи - ComfyUI
@@ -101,6 +101,10 @@ HeyGen
 
 **Более быстрый черновой вариант** В Библиотеке шаблонов та же пара «клонирование и синтез» также доступна как **HeyGen Voice 1.0 Turbo: Voice Clone to Speech** : на узле синтеза речи заранее выбран `heygen-voice-1-turbo` для более быстрых черновиков.
 
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
 ## Скачать рабочий процесс
 
 Скачайте JSON или найдите «HeyGen Voice 1.0 Turbo» в Библиотеке шаблонов
@@ -172,6 +176,8 @@ HeyGen
   2. Откройте Библиотеку шаблонов и найдите `HeyGen Voice 1.0`
 
 
+
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

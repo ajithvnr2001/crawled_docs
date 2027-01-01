@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7/
 title: Topaz Starlight 2.7: KI-Video-Upscaling auf 4K mit einstellbarer Sch\u00e4rfe - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.511343+00:00
+fetched_at: 2027-01-01T15:40:31.152616+00:00
 ---
 
 # Topaz Starlight 2.7: KI-Video-Upscaling auf 4K mit einstellbarer Schärfe - ComfyUI
@@ -124,7 +124,7 @@ Die Vorlagendatei heißt weiterhin `api_topaz_starlight_precise25.json` aus der 
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

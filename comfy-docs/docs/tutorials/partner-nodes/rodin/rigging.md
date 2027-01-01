@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/rodin/rigging/
 title: Rodin 3D Rigging: auto-rig a 3D character and play 220 stock animations in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.750106+00:00
+fetched_at: 2027-01-01T15:40:27.068673+00:00
 ---
 
 # Rodin 3D Rigging: auto-rig a 3D character and play 220 stock animations in ComfyUI - ComfyUI
@@ -100,7 +100,7 @@ Opening the template from Template Library loads the image for you. Importing th
 
 To rebuild a model as a low-poly mesh first, see [Rodin 3D Smart Low-Poly](https://docs.comfy.org/tutorials/partner-nodes/rodin/polygen). For the generation nodes that build a character from scratch, see [Rodin model generation](https://docs.comfy.org/tutorials/partner-nodes/rodin/model-generation).
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

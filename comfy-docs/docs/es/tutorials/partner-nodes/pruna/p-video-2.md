@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/tutorials/partner-nodes/pruna/p-video-2/
-title: Pruna P-Video-2: texto e imagen a video en ComfyUI - ComfyUI
+title: Pruna P-Video-2 en ComfyUI: video desde texto, imagen, referencias y avatar - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:03:54.634684+00:00
+fetched_at: 2027-01-01T15:40:26.283924+00:00
 ---
 
-# Pruna P-Video-2: texto e imagen a video en ComfyUI - ComfyUI
+# Pruna P-Video-2 en ComfyUI: video desde texto, imagen, referencias y avatar - ComfyUI
 
 > Source: https://docs.comfy.org/es/tutorials/partner-nodes/pruna/p-video-2/
 
@@ -20,21 +20,23 @@ Volver arriba
   * P-Video-2: Imagen a vídeo
     * Pasos para ejecutar
     * Activo de entrada
-  * Referencia de opciones del nodo
+  * P-Video-2 Pro: de referencia a video
+  * P-Video-2 Pro: Avatar
+  * Opciones de texto a video e imagen a video
 
 
 
 Pruna
 
-# Pruna P-Video-2: texto e imagen a video en ComfyUI
+# Pruna P-Video-2 en ComfyUI: video desde texto, imagen, referencias y avatar
 
 Copiar páginaCopiar página
 
-Genera video desde texto o una imagen inicial con los nodos asociados de Pruna P-Video-2 en ComfyUI: clips de 1 a 20 segundos, 720p o 1080p, audio nativo y modo borrador.
+Genera video con los nodos asociados de Pruna P-Video-2 en ComfyUI: texto e imagen a video, clips Pro con referencias y retratos parlantes desde guion o audio.
 
 Copiar páginaCopiar página
 
-Pruna P-Video-2 es el modelo de generación de video de Pruna enfocado en la calidad, disponible en ComfyUI a través de dos nodos asociados: **Pruna P-Video-2 Text to Video** y **Pruna P-Video-2 Image to Video**. Produce clips de 1 a 20 segundos en 720p o 1080p, a 24 o 48 fps, en siete relaciones de aspecto (16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 1:1), con audio nativo: ambiente, efectos de sonido y diálogos con sincronización labial generados a partir del prompt. El nodo de imagen a video anima un primer fotograma con un último fotograma opcional, y ambos nodos aceptan una entrada de audio opcional que impulsa el movimiento y se convierte en la banda sonora. El modo borrador renderiza vistas previas más rápidas y con menos detalle, facturadas al 60% de la tarifa estándar, así que puedes iterar sobre la composición antes de comprometerte con un render de calidad completa. Los nodos se ejecutan por completo en los servidores de Pruna a través de la API de Comfy. No necesitas descargar modelos ni contar con una GPU local; solo necesitas una cuenta de la API de Comfy con créditos.
+Pruna P-Video-2 es el modelo de generación de video de Pruna enfocado en la calidad, disponible en ComfyUI a través de cuatro nodos asociados: **Pruna P-Video-2 Text to Video** , **Pruna P-Video-2 Image to Video** , **Pruna P-Video-2 Pro Reference to Video** y **Pruna P-Video-2 Pro Avatar**. Los nodos de texto e imagen a video producen clips de 1 a 20 segundos en 720p o 1080p, a 24 o 48 fps, en siete relaciones de aspecto (16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 1:1), con audio nativo: ambiente, efectos de sonido y diálogos con sincronización labial generados a partir del prompt. El nodo de imagen a video anima un primer fotograma con un último fotograma opcional, y ambos nodos aceptan una entrada de audio opcional que impulsa el movimiento y se convierte en la banda sonora. El modo borrador renderiza vistas previas más rápidas y con menos detalle, facturadas al 60% de la tarifa estándar, así que puedes iterar sobre la composición antes de comprometerte con un render de calidad completa. Los nodos se ejecutan por completo en los servidores de Pruna a través de la API de Comfy. No necesitas descargar modelos ni contar con una GPU local; solo necesitas una cuenta de la API de Comfy con créditos.
 
 Para usar los Nodos asociados, debes asegurarte de haber iniciado sesión correctamente y de estar utilizando un entorno de red permitido. Consulta la sección [Descripción general de los Nodos asociados](https://docs.comfy.org/es/tutorials/partner-nodes/overview) de la documentación para conocer los requisitos específicos de uso de los Nodos asociados.
 
@@ -61,24 +63,18 @@ Los flujos de trabajo de esta guía se encuentran en las [Plantillas de flujos d
 
 Por lo tanto, si notas que falta algún nodo central en este documento, puede deberse a que los nuevos nodos centrales aún no se han publicado en la última versión estable. Espera al próximo lanzamiento estable.
 
-## 
-
-​
-
-En qué destaca P-Video-2
+## En qué destaca P-Video-2
 
   * **Audio nativo** : genera una banda sonora con ambiente, efectos de sonido y diálogos con sincronización labial, o sigue una pista de audio conectada
   * **Salida flexible** : 720p o 1080p a 24 o 48 fps, de 1 a 20 segundos (o duración `auto` elegida a partir del prompt), siete relaciones de aspecto
   * **Modo borrador** : vistas previas más rápidas y menos detalladas al 60% de la tarifa estándar
   * **Primer y último fotograma** : la función imagen a video anima entre dos imágenes con relaciones de aspecto muy similares
+  * **Referencias** : imágenes, video y audio guían un clip Pro, citados como `@Image1`, `@Video1` y `@Audio1`
+  * **Retratos parlantes** : el nodo Avatar sincroniza los labios de un retrato con un guion escrito o tu propia grabación
 
-El precio depende de la resolución y del modo borrador, con facturación por segundo. Consulta [Precios](https://docs.comfy.org/es/tutorials/partner-nodes/pricing) para ver los detalles.
+Consulta [Precios](https://docs.comfy.org/es/tutorials/partner-nodes/pricing) para ver las tarifas de texto e imagen a video; los dos nodos Pro se facturan por segundo según la resolución y el modo, más el material de referencia que lleven.
 
-## 
-
-​
-
-P-Video-2: de texto a video
+## P-Video-2: de texto a video
 
 Genera un video a partir de un prompt de texto. ![Flujo de trabajo de Pruna P-Video-2 de texto a video](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_t2v-1.webp)
 
@@ -90,11 +86,7 @@ Abrir en Comfy Cloud
 
 Descarga JSON o busca “Prune P-Video 2: Text to Video” en la biblioteca de plantillas
 
-### 
-
-​
-
-Pasos para ejecutar
+### Pasos para ejecutar
 
   1. **Ingresa tu prompt** : describe la escena, su movimiento y su sonido en el nodo **Pruna P-Video-2 Text to Video** (hasta 5000 caracteres)
   2. **Establece la duración y la resolución** : elige entre 1 y 20 segundos o `auto`, y luego 720p (aproximadamente 0.9 megapíxeles) o 1080p (aproximadamente 2 megapíxeles)
@@ -104,22 +96,14 @@ Pasos para ejecutar
 
 
 
-### 
-
-​
-
-Consejos
+### Consejos
 
   * `enhance_prompt` (activado de forma predeterminada) reescribe los prompts cortos con más detalle. Desactívalo para reproducir un resultado exactamente con la misma semilla
   * Puedes desactivar `generate_audio` para obtener un clip sin sonido
 
 
 
-## 
-
-​
-
-P-Video-2: Imagen a vídeo
+## P-Video-2: Imagen a vídeo
 
 Anima una imagen y conviértela en un video, con un último cuadro opcional. ![Flujo de trabajo Pruna P-Video-2 Imagen a vídeo](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_i2v-1.webp)
 
@@ -131,11 +115,7 @@ Abrir en Comfy Cloud
 
 Descarga el JSON o busca “Prune P-Video 2: Image to Video” en la Biblioteca de plantillas
 
-### 
-
-​
-
-Pasos para ejecutar
+### Pasos para ejecutar
 
   1. **Sube un primer cuadro** : conecta un nodo **LoadImage**. La salida conserva la relación de aspecto de esta imagen
   2. **Opcional: sube un último cuadro** : el video termina en esta imagen. Su relación de aspecto debe ser cercana a la del primer cuadro
@@ -145,11 +125,7 @@ Pasos para ejecutar
 
 
 
-### 
-
-​
-
-Activo de entrada
+### Activo de entrada
 
 El flujo de trabajo de ejemplo usa esta imagen de muestra:
 
@@ -157,11 +133,44 @@ El flujo de trabajo de ejemplo usa esta imagen de muestra:
 
 
 
-## 
+## P-Video-2 Pro: de referencia a video
 
-​
+Crea un clip a partir de material de referencia. Añade el nodo **Pruna P-Video-2 Pro Reference to Video** y nombra cada referencia en el prompt en el orden en que la conectas: `@Image1` a `@Image9`, `@Video1` a `@Video3` y `@Audio1` a `@Audio3`.
 
-Referencia de opciones del nodo
+  * Imágenes: hasta 9, contando un primer y un último fotograma opcionales. Videos: hasta 3, de 2 a 15 segundos cada uno a un máximo de 60 fps, con reducción de escala por encima de 1080p. Audio: hasta 3 clips. Todas las referencias juntas se limitan a 12. Los videos se limitan a 15 segundos en total y el audio a 15 segundos en total.
+  * `duration` va de 5 a 14 segundos. `mode` cambia precio por velocidad: `speed` renderiza más rápido y `cost` es más barato.
+  * `aspect_ratio` en `adaptive` sigue la relación que comparten la mayoría de las referencias. Con `enhance_prompt` activado, el prompt reescrito elige la relación.
+  * `keep_audio` usa un único clip de audio conectado como banda sonora. El audio que esté a un segundo o menos de `duration` define la duración del video, el audio más largo se corta a `duration` y tras el más corto se añade sonido generado.
+  * `enhance_prompt` viene en `turbo`. Mantenlo activado cuando el prompt cite referencias por número, porque la reescritura conserva las etiquetas. `off` reproduce una semilla de forma exacta y un primer o último fotograma siempre usa `turbo`.
+
+![Flujo de trabajo de Pruna P-Video-2 Pro Reference to Video](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_reference-1.webp)
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Pruna P-Video-2 Pro Reference: Put a Subject in Another World” en Template Library
+
+## P-Video-2 Pro: Avatar
+
+Convierte un retrato en un video que habla. Agrega el nodo **Pruna P-Video-2 Pro Avatar** y elige cómo habla la persona:
+
+  * `script`: el nodo lee tu texto con la `voice` y el `language` seleccionados. `voice_prompt` define el tono, el ritmo y el acento, y no se pronuncia.
+  * `audio`: tu propia grabación se sincroniza con los labios. Necesita al menos 1 segundo de voz.
+
+El video tiene la misma duración que la voz y se corta a los 3 minutos. El retrato conserva su relación de aspecto entre 1:2 y 4:1; las imágenes más anchas o más altas se recortan a 16:9 o 9:16. `prompt` describe la escena y usa `The person is talking.` de forma predeterminada. La resolución es 480p, 768p (predeterminada), 1080p, 2k o 4k, y los tres tamaños más grandes aplican upscale al render de 768p. `2k` admite hasta 150 segundos de audio conectado y `4k` hasta 60 segundos. ![Pruna P-Video-2 Pro Avatar workflow](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_pruna_p_video_2_pro_avatar-1.webp)
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Pruna P-Video-2 Pro Avatar: Portrait to Talking Video” en la Biblioteca de plantillas
+
+## Opciones de texto a video e imagen a video
 
 Opción| Valores| Predeterminado| Notas  
 ---|---|---|---  
@@ -173,10 +182,12 @@ Opción| Valores| Predeterminado| Notas
 `enhance_prompt`| on / off| on| Avanzado. Desactívalo para lograr una reproducibilidad exacta de la semilla  
 `seed`| 0 a 2147483647| 42| La reproducibilidad exacta requiere `enhance_prompt` desactivado  
   
+Última modificación el 1 de enero de 2027
+
 ¿Esta página le ayudó?
 
 SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/tutorials/partner-nodes/pruna/p-video-2.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/tutorials/partner-nodes/pruna/p-video-2)
 
-[V6 y V6 Max](https://docs.comfy.org/es/tutorials/partner-nodes/pixverse/pixverse-v6)[Generación de video](https://docs.comfy.org/es/tutorials/partner-nodes/runway/video-generation)
+[PixVerse Video](https://docs.comfy.org/es/tutorials/partner-nodes/pixverse/pixverse-video)[Pruna P-Video Upscale](https://docs.comfy.org/es/tutorials/partner-nodes/pruna/p-video-upscale)

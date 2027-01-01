@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/quiver/quiver-arrow-2-5/
 title: Quiver Arrow 2.5: editable SVG from text or image, plus 9-icon sets, in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.957946+00:00
+fetched_at: 2027-01-01T15:40:27.239765+00:00
 ---
 
 # Quiver Arrow 2.5: editable SVG from text or image, plus 9-icon sets, in ComfyUI - ComfyUI
@@ -141,7 +141,7 @@ Control| Values| Effect
   
 The SVG nodes are cloud API nodes: they need a Comfy account with credits and download no model files locally. The three templates need ComfyUI 0.49.3 or later.
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

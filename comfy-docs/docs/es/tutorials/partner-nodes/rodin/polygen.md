@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/rodin/polygen/
 title: Rodin 3D Smart Low-Poly en ComfyUI: mallas low-poly de 2,000 tri\u00e1ngulos a partir de 5 fotos - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:46.594288+00:00
+fetched_at: 2027-01-01T15:40:30.792909+00:00
 ---
 
 # Rodin 3D Smart Low-Poly en ComfyUI: mallas low-poly de 2,000 triángulos a partir de 5 fotos - ComfyUI
@@ -99,7 +99,7 @@ Al abrir la plantilla desde la biblioteca de plantillas, la imagen se carga auto
 
 Para aplicar rigging al resultado low-poly con un esqueleto y una animación predeterminada, consulta [Rigging 3D de Rodin](https://docs.comfy.org/es/tutorials/partner-nodes/rodin/rigging). Para los nodos de generación que crean un modelo desde cero, consulta [Generación de modelos de Rodin](https://docs.comfy.org/es/tutorials/partner-nodes/rodin/model-generation).
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

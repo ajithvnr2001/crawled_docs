@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/meshy/meshy-video-to-motion/
 title: Meshy Video to Motion: de un video de 2 a 60 segundos a una animaci\u00f3n 3D reutilizable en ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:46.415542+00:00
+fetched_at: 2027-01-01T15:40:30.169469+00:00
 ---
 
 # Meshy Video to Motion: de un video de 2 a 60 segundos a una animación 3D reutilizable en ComfyUI - ComfyUI
@@ -101,7 +101,7 @@ Abrir la plantilla desde la Biblioteca de plantillas carga ambos archivos por ti
 
 Para cambiar la forma de un modelo antes de animarlo, consulta [Meshy: Edit Model](https://docs.comfy.org/es/tutorials/partner-nodes/meshy/meshy-edit-model). Para conocer los nodos de generación y el resto de las opciones de Meshy, consulta [Meshy 7.5](https://docs.comfy.org/es/tutorials/partner-nodes/meshy/meshy-7-5).
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

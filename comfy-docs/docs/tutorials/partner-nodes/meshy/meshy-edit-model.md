@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-edit-model/
 title: Meshy Edit Model: reshape a 3D mesh from one sentence and 5 reference views in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.143929+00:00
+fetched_at: 2027-01-01T15:40:27.766383+00:00
 ---
 
 # Meshy Edit Model: reshape a 3D mesh from one sentence and 5 reference views in ComfyUI - ComfyUI
@@ -103,7 +103,7 @@ Opening the template from Template Library loads both files for you. Importing t
 
 To animate the edited character instead, see [Meshy: Video to Motion](https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-video-to-motion). For the generation nodes and the rest of the Meshy options, see [Meshy 7.5](https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-7-5).
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

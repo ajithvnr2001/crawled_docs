@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/rodin/polygen/
 title: Rodin 3D Smart Low-Poly: 2,000-triangle low-poly meshes from 5 photos in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.527179+00:00
+fetched_at: 2027-01-01T15:40:27.022668+00:00
 ---
 
 # Rodin 3D Smart Low-Poly: 2,000-triangle low-poly meshes from 5 photos in ComfyUI - ComfyUI
@@ -99,7 +99,7 @@ Opening the template from Template Library loads the image for you. Importing th
 
 To rig the low-poly result with a skeleton and a stock animation, see [Rodin 3D Rigging](https://docs.comfy.org/tutorials/partner-nodes/rodin/rigging). For the generation nodes that build a model from scratch, see [Rodin model generation](https://docs.comfy.org/tutorials/partner-nodes/rodin/model-generation).
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

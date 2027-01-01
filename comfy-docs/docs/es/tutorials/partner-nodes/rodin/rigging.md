@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/rodin/rigging/
 title: Rodin 3D Rigging en ComfyUI: rigging autom\u00e1tico de personajes 3D y 220 animaciones predefinidas - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:47.000135+00:00
+fetched_at: 2027-01-01T15:40:29.875721+00:00
 ---
 
 # Rodin 3D Rigging en ComfyUI: rigging automático de personajes 3D y 220 animaciones predefinidas - ComfyUI
@@ -100,7 +100,7 @@ Abrir la plantilla desde Template Library carga la imagen automáticamente. Impo
 
 Para reconstruir primero un modelo como malla low-poly, consulta [Rodin 3D Smart Low-Poly](https://docs.comfy.org/es/tutorials/partner-nodes/rodin/polygen). Para los nodos de generación que crean un personaje desde cero, consulta [Generación de modelos de Rodin](https://docs.comfy.org/es/tutorials/partner-nodes/rodin/model-generation).
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

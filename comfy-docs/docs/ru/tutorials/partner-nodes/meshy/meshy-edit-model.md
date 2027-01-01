@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-edit-model/
 title: Meshy Edit Model: \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0444\u043e\u0440\u043c\u0443 3D-\u0441\u0435\u0442\u043a\u0438 \u043e\u0434\u043d\u0438\u043c \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u0435\u043c \u0438 5 \u0440\u0435\u0444\u0435\u0440\u0435\u043d\u0441\u043d\u044b\u043c\u0438 \u0432\u0438\u0434\u0430\u043c\u0438 \u0432 ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:48.513169+00:00
+fetched_at: 2027-01-01T15:40:29.125396+00:00
 ---
 
 # Meshy Edit Model: изменить форму 3D-сетки одним предложением и 5 референсными видами в ComfyUI - ComfyUI
@@ -103,7 +103,7 @@ Meshy: Edit Model изменяет форму уже имеющейся у ва�
 
 Чтобы вместо этого анимировать отредактированного персонажа, см. [Meshy: Video to Motion](https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-video-to-motion). Об узлах генерации и остальных возможностях Meshy см. в разделе [Meshy 7.5](https://docs.comfy.org/ru/tutorials/partner-nodes/meshy/meshy-7-5).
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/cloud/projects/
 title: Proyectos de Comfy Cloud: cambiar y administrar proyectos en el editor - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:56.389007+00:00
+fetched_at: 2027-01-01T15:40:27.532707+00:00
 ---
 
 # Proyectos de Comfy Cloud: cambiar y administrar proyectos en el editor - ComfyUI
@@ -46,10 +46,10 @@ El selector de proyectos está a la izquierda de las pestañas de flujos de trab
 
 ## Crear un proyecto
 
-Comienza desde **Create project** en la parte inferior del selector, o desde **New project** en tu menú de perfil. El diálogo configura lo siguiente:
+Comienza desde **Create project** en la parte inferior del selector. El diálogo configura lo siguiente:
 
   * **Nombre** y **Descripción**. Deja el nombre vacío para obtener **Untitled 1** , **Untitled 2** , etcétera.
-  * **Miembros** : elige miembros del espacio de trabajo y asigna a cada uno **Project admin** , **Editor** o **Viewer**. Los propietarios del espacio de trabajo pueden ver las salidas de todos los miembros en el proyecto.
+  * **Miembros** : elige miembros del espacio de trabajo y asigna a cada uno **Project admin** , **Editor** o **Viewer**. Cualquier persona con acceso al proyecto puede ver los recursos multimedia subidos o generados en él, y los propietarios del espacio de trabajo pueden ver los recursos del proyecto.
   * **Ejecutar en** : **Comfy cloud** usa la infraestructura compartida de Cloud, mientras que **Own machines only** mantiene las ejecuciones del proyecto en tus propias máquinas.
 
 
@@ -84,6 +84,8 @@ Sí, con **Copy to project…** en el panel Workflows. El flujo de trabajo se co
 ¿Por qué no puedo crear un proyecto?
 
 El plan define cuántos proyectos puede mantener activos el espacio de trabajo. Al llegar al límite, el cuadro de diálogo ofrece una mejora de plan. Un espacio de trabajo cuyo plan no incluye proyectos no puede crear ninguno.
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/rodin/rigging/
 title: Rodin 3D Rigging \u0432 ComfyUI: \u0430\u0432\u0442\u043e-\u0440\u0438\u0433\u0433\u0438\u043d\u0433 3D-\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0430 \u0438 220 \u0441\u0442\u043e\u043a\u043e\u0432\u044b\u0445 \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u0439 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.474128+00:00
+fetched_at: 2027-01-01T15:40:28.776699+00:00
 ---
 
 # Rodin 3D Rigging в ComfyUI: авто-риггинг 3D-персонажа и 220 стоковых анимаций - ComfyUI
@@ -100,7 +100,7 @@ Rodin 3D Rigging создаёт скелет и веса скиннинга дл
 
 Чтобы сначала пересобрать модель в виде низкополигональной сетки, см. [Rodin 3D Smart Low-Poly](https://docs.comfy.org/ru/tutorials/partner-nodes/rodin/polygen). Об узлах генерации, которые создают персонажа с нуля, см. [Генерация моделей Rodin](https://docs.comfy.org/ru/tutorials/partner-nodes/rodin/model-generation).
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

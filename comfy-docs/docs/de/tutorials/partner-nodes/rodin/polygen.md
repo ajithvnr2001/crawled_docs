@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/rodin/polygen/
 title: Rodin 3D Smart Low-Poly in ComfyUI: Low-Poly-Meshes mit 2.000 Dreiecken aus 5 Fotos - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.862906+00:00
+fetched_at: 2027-01-01T15:40:31.334194+00:00
 ---
 
 # Rodin 3D Smart Low-Poly in ComfyUI: Low-Poly-Meshes mit 2.000 Dreiecken aus 5 Fotos - ComfyUI
@@ -99,7 +99,7 @@ Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, wird das Bild für Sie 
 
 Um das Low-Poly-Ergebnis mit einem Skelett und einer Standardanimation zu versehen, siehe [Rodin 3D Rigging](https://docs.comfy.org/de/tutorials/partner-nodes/rodin/rigging). Für die Generierungs-Nodes, die ein Modell von Grund auf erstellen, siehe [Rodin-Modellgenerierung](https://docs.comfy.org/de/tutorials/partner-nodes/rodin/model-generation).
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/topaz/hyperion-3/
 title: Topaz Hyperion 3: Videokonvertierung von SDR zu HDR und von 8 Bit zu 10 Bit - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:44.480628+00:00
+fetched_at: 2027-01-01T15:40:31.201998+00:00
 ---
 
 # Topaz Hyperion 3: Videokonvertierung von SDR zu HDR und von 8 Bit zu 10 Bit - ComfyUI
@@ -130,7 +130,7 @@ Auflösung und Bildrate werden von der Eingabe übernommen, daher wird hier nich
 
 
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

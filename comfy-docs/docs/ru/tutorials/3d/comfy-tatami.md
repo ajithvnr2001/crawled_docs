@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/3d/comfy-tatami/
 title: Comfy Tatami \u0432 ComfyUI: 5 PBR-\u043a\u0430\u0440\u0442 \u0438\u0437 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f \u0438 \u0442\u0435\u043a\u0441\u0442\u0430 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:47.714729+00:00
+fetched_at: 2027-01-01T15:40:29.835987+00:00
 ---
 
 # Comfy Tatami в ComfyUI: 5 PBR-карт из изображения и текста - ComfyUI
@@ -182,7 +182,7 @@ MiniMax H3 Image, INT8, 21 GB. Поместите в `ComfyUI/models/diffusion_m
 
 VAE для MiniMax H3 Image, 1.17 GB. Поместите в `ComfyUI/models/vae/`
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

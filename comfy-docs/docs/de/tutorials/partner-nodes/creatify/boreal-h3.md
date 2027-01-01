@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/creatify/boreal-h3/
 title: Creatify Boreal-H3 in ComfyUI: 15-Sekunden-Videoads mit Ton, bis zu 2K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:42.874538+00:00
+fetched_at: 2027-01-01T15:40:32.285553+00:00
 ---
 
 # Creatify Boreal-H3 in ComfyUI: 15-Sekunden-Videoads mit Ton, bis zu 2K - ComfyUI
@@ -128,7 +128,7 @@ Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, werden beide Dateien f�
 
 **Creatify Aurora 2.0 Avatar** verwandelt ein Foto zusammen mit einem Sprach- oder Gesangsclip in ein sprechendes oder singendes Video. Sowohl dieser Node als auch die Boreal-H3-Nodes werden auf der [Creatify-Übersichtsseite](https://docs.comfy.org/de/tutorials/partner-nodes/creatify/creatify-video) behandelt. Boreal-H3 rechnet nach Auflösung und Dauer ab, und verbundene Referenzen erhöhen die Kosten. Die aktuellen Credits finden Sie unter [Preise für Partner-Nodes](https://docs.comfy.org/de/tutorials/partner-nodes/pricing).
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

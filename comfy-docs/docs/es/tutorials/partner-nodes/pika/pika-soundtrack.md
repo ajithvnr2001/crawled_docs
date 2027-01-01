@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/pika/pika-soundtrack/
 title: Pika Soundtrack en ComfyUI: bandas sonoras con IA para un video de 10 minutos - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:46.118920+00:00
+fetched_at: 2027-01-01T15:40:30.506100+00:00
 ---
 
 # Pika Soundtrack en ComfyUI: bandas sonoras con IA para un video de 10 minutos - ComfyUI
@@ -107,7 +107,7 @@ Abrir la plantilla desde Template Library carga el archivo por ti. Si en su luga
 
 **Pika SFX** genera un efecto de sonido a partir de una descripción, de 1 a 20 segundos de duración, y **Pika Music** crea una canción a partir de un prompt de estilo y letra opcional, de 10 a 360 segundos, o hace una versión de una canción fuente con su propia duración. Para esos dos, consulta [Pika Music y Pika SFX](https://docs.comfy.org/es/tutorials/partner-nodes/pika/pika-audio). Para los modelos de video de Pika, incluido el nodo flex que genera imagen y sonido juntos, consulta [Pika H3 Flex](https://docs.comfy.org/es/tutorials/partner-nodes/pika/pika-h3-flex). Todos los nodos de audio de Pika se ejecutan en la misma API y se facturan por cada segundo de audio generado. Consulta [Precios de nodos de socios](https://docs.comfy.org/es/tutorials/partner-nodes/pricing) para conocer la tarifa actual.
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

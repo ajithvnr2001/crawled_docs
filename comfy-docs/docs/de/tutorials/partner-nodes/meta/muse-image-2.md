@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/meta/muse-image-2/
 title: Muse Image 2.0: KI-Bildgenerierung und -bearbeitung mit 2,5 MP in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.685882+00:00
+fetched_at: 2027-01-01T15:40:32.008831+00:00
 ---
 
 # Muse Image 2.0: KI-Bildgenerierung und -bearbeitung mit 2,5 MP in ComfyUI - ComfyUI
@@ -109,7 +109,7 @@ JSON herunterladen oder in der Vorlagenbibliothek nach „Muse Image 2.0: Image 
 
 Referenzbilder werden an die Eingänge `image_1` bis `image_10` angehängt, und der Prompt spricht sie in Verbindungsreihenfolge als `@Image1`, `@Image2` und so weiter an. Legen Sie fest, was unverändert bleiben muss, bevor Sie die Änderung beschreiben, damit die Bearbeitung Gesicht, Pose und Bildausschnitt beibehält, wie Sie es möchten.
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

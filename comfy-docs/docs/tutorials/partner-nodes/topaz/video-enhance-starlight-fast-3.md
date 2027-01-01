@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3/
 title: Topaz Starlight Fast 3: fast AI video upscaling to 4K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:51.821599+00:00
+fetched_at: 2027-01-01T15:40:26.841912+00:00
 ---
 
 # Topaz Starlight Fast 3: fast AI video upscaling to 4K - ComfyUI
@@ -107,7 +107,7 @@ Resolution is the only setting this model adds: there is no sharpness slider. HD
 
 
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/heygen/heygen-decision-1/
 title: HeyGen Decision 1: Yes/No Gate and Scoring in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:50.781625+00:00
+fetched_at: 2027-01-01T15:40:27.658813+00:00
 ---
 
 # HeyGen Decision 1: Yes/No Gate and Scoring in ComfyUI - ComfyUI
@@ -125,7 +125,7 @@ Setting| What it does
 
 
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

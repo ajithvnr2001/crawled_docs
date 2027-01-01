@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/viggle/viggle-remix/
 title: Viggle Video Remix in ComfyUI: swap the lead of a clip for a character, up to 90 seconds - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:52.043596+00:00
+fetched_at: 2027-01-01T15:40:26.751341+00:00
 ---
 
 # Viggle Video Remix in ComfyUI: swap the lead of a clip for a character, up to 90 seconds - ComfyUI
@@ -151,7 +151,7 @@ Model versions| `V4` (default) or `V3`| `V4` (default) or `V3`
 
 
 
-Last modified on December 24, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

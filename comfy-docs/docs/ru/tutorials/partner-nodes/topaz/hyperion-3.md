@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/topaz/hyperion-3/
 title: Topaz Hyperion 3 \u0432 ComfyUI: \u043f\u0440\u0435\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0435 \u0432\u0438\u0434\u0435\u043e \u0438\u0437 SDR \u0432 HDR \u0438 \u0438\u0437 8 \u0431\u0438\u0442 \u0432 10 \u0431\u0438\u0442 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:50.119895+00:00
+fetched_at: 2027-01-01T15:40:28.839077+00:00
 ---
 
 # Topaz Hyperion 3 в ComfyUI: преобразование видео из SDR в HDR и из 8 бит в 10 бит - ComfyUI
@@ -130,7 +130,7 @@ Topaz Hyperion 3 представляет собой модель преобра
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

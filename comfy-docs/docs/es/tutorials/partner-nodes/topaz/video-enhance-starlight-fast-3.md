@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/topaz/video-enhance-starlight-fast-3/
 title: Topaz Starlight Fast 3: ampliaci\u00f3n r\u00e1pida de video con IA a 4K - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:47.174070+00:00
+fetched_at: 2027-01-01T15:40:29.924009+00:00
 ---
 
 # Topaz Starlight Fast 3: ampliación rápida de video con IA a 4K - ComfyUI
@@ -107,7 +107,7 @@ La resolución es el único ajuste que agrega este modelo: no hay control de nit
 
 
 
-Última modificación el 24 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

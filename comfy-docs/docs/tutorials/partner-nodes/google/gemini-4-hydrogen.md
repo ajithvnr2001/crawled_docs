@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/google/gemini-4-hydrogen/
 title: Gemini 4 Hydrogen: Image to Prompt in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:38.675939+00:00
+fetched_at: 2027-01-01T15:40:28.027854+00:00
 ---
 
 # Gemini 4 Hydrogen: Image to Prompt in ComfyUI - ComfyUI
@@ -21,7 +21,7 @@ Back to top
 
 
 
-Google
+LLM
 
 # Gemini 4 Hydrogen: Image to Prompt in ComfyUI
 
@@ -72,6 +72,10 @@ So, if you find any core node missing in this document, it might be because the 
 
 The official template loads one image, sends it to `Gemini 4 Hydrogen` together with a prompt that asks for a standard AI art positive prompt, then shows the reply in `Preview Any` and writes it to a text file. ![Gemini 4 Hydrogen workflow reading an image and writing a prompt](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_google_gemini_4_hydrogen-1.webp)
 
+## Run on Comfy Cloud
+
+Open in Comfy Cloud
+
 ## Download Workflow
 
 Download JSON or search “Gemini 4 Hydrogen” in Template Library
@@ -117,12 +121,14 @@ Only Hydrogen ships with a template so far. To try Neon, Argon or Carbon, duplic
 
 ## Notes
 
-The Gemini 4 Hydrogen template requires ComfyUI 0.46.0 or later. Earlier builds do not list the Gemini 4 models in the `Google Gemini` node. There is no Comfy Cloud version of this template yet.
+The Gemini 4 Hydrogen template requires ComfyUI 0.46.0 or later. Earlier builds do not list the Gemini 4 models in the `Google Gemini` node.
 
   * This workflow runs on your Comfy account and is billed in the same credits as the other partner nodes. See [Partner Nodes pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing) for per-model rates and [Concurrency limits](https://docs.comfy.org/tutorials/partner-nodes/concurrency-limits) for how many requests you can have in flight.
   * The original Gemini chat workflow, including the `Batch Images` example, stays on the [Google Gemini](https://docs.comfy.org/tutorials/partner-nodes/google/gemini) page.
 
 
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 
@@ -130,4 +136,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/google/gemini-4-hydrogen.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/google/gemini-4-hydrogen)
 
-[Crystal Upscale](https://docs.comfy.org/tutorials/partner-nodes/clarityai/crystal-upscale)[Nano Banana 2.1](https://docs.comfy.org/tutorials/partner-nodes/google/nano-banana-2-1)
+[Gemini Helium](https://docs.comfy.org/tutorials/partner-nodes/google/gemini-helium)[Gemma 4](https://docs.comfy.org/tutorials/llm/gemma4/gemma4)

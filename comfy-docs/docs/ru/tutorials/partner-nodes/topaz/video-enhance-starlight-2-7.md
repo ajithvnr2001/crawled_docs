@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/topaz/video-enhance-starlight-2-7/
 title: Topaz Starlight 2.7 \u0432 ComfyUI: \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0432\u0438\u0434\u0435\u043e \u0434\u043e 4K \u0441 \u043d\u0430\u0441\u0442\u0440\u0430\u0438\u0432\u0430\u0435\u043c\u043e\u0439 \u0440\u0435\u0437\u043a\u043e\u0441\u0442\u044c\u044e - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:49.806852+00:00
+fetched_at: 2027-01-01T15:40:28.294570+00:00
 ---
 
 # Topaz Starlight 2.7 в ComfyUI: увеличение разрешения видео до 4K с настраиваемой резкостью - ComfyUI
@@ -124,7 +124,7 @@ Topaz Starlight 2.7 — это модель увеличения разреше�
 
 
 
-Последнее изменение 24 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

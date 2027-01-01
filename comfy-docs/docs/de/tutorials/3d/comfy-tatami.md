@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/3d/comfy-tatami/
 title: Comfy Tatami in ComfyUI: Bild und Text zu 5 PBR-Material-Maps - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:42.123766+00:00
+fetched_at: 2027-01-01T15:40:32.372710+00:00
 ---
 
 # Comfy Tatami in ComfyUI: Bild und Text zu 5 PBR-Material-Maps - ComfyUI
@@ -182,7 +182,7 @@ Qwen3-VL Text-Encoder für MiniMax H3, 27.1 GB. In `ComfyUI/models/text_encoders
 
 MiniMax H3 Image VAE, 1.17 GB. In `ComfyUI/models/vae/` ablegen
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

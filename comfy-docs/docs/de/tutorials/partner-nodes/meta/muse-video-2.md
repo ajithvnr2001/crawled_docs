@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/meta/muse-video-2/
 title: Muse Video 2.0 in ComfyUI: KI-Videogenerierung mit Audio bis 30 Sekunden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-24T14:43:43.397166+00:00
+fetched_at: 2027-01-01T15:40:31.686691+00:00
 ---
 
 # Muse Video 2.0 in ComfyUI: KI-Videogenerierung mit Audio bis 30 Sekunden - ComfyUI
@@ -151,7 +151,7 @@ JSON herunterladen oder in der Template Library nach „Muse Video 2.0: Video Ex
 
 `duration` ist die Länge des hinzugefügten Abschnitts, nicht die Länge des fertigen Clips, und der Node gibt nur die Fortsetzung zurück. Fügen Sie diese mit dem Originalclip zusammen, wenn Sie eine durchgehende Datei wünschen. Der Eingabeclip folgt denselben Grenzwerten von 24 fps, Größe, 4 Sekunden und 50 MB wie der Workflow zum Bearbeiten.
 
-Zuletzt geändert am 24. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

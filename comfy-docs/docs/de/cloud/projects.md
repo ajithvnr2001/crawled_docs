@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/cloud/projects/
 title: Comfy Cloud Projects: Projekte im Editor wechseln und verwalten - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:19:50.843609+00:00
+fetched_at: 2027-01-01T15:40:27.494125+00:00
 ---
 
 # Comfy Cloud Projects: Projekte im Editor wechseln und verwalten - ComfyUI
@@ -46,10 +46,10 @@ Der Projektwechsler befindet sich links neben den Workflow-Tabs. Klicken Sie auf
 
 ## Projekt erstellen
 
-Sie starten über **Create project** unten im Projektwechsler oder über **New project** in Ihrem Profilmenü. Im Dialog legen Sie Folgendes fest:
+Sie starten über **Create project** unten im Projektwechsler. Im Dialog legen Sie Folgendes fest:
 
   * **Name** und **Beschreibung**. Lassen Sie den Namen leer, um **Untitled 1** , **Untitled 2** usw. zu erhalten.
-  * **Mitglieder** : Wählen Sie Workspace-Mitglieder aus und weisen Sie jedem **Project admin** , **Editor** oder **Viewer** zu. Workspace-Inhaber können die Ausgänge jedes Mitglieds im Projekt sehen.
+  * **Mitglieder** : Wählen Sie Workspace-Mitglieder aus und weisen Sie jedem **Project admin** , **Editor** oder **Viewer** zu. Alle Personen mit Zugriff auf das Projekt können dort hochgeladene oder erzeugte Medien sehen, und Workspace-Inhaber können die Assets des Projekts sehen.
   * **Run on** : **Comfy cloud** nutzt die gemeinsam genutzte Cloud-Infrastruktur, während **Own machines only** die Ausführungen des Projekts auf Ihren eigenen Rechnern belässt.
 
 
@@ -84,6 +84,8 @@ Ja, mit **Copy to project…** im Workflows-Bereich. Der Workflow wird kopiert, 
 Warum kann ich kein Projekt erstellen?
 
 Der Tarif legt fest, wie viele Projekte der Workspace aktiv halten kann. Beim Erreichen des Limits bietet der Dialog ein Upgrade an. Ein Workspace, dessen Tarif keine Projekte umfasst, kann keine erstellen.
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 
