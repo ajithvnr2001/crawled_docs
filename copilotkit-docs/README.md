@@ -4,7 +4,7 @@ Crawls **https://docs.copilotkit.ai/** completely (sitemap + `llms.txt` + subdom
 
 ## Results (verified)
 
-> Last verified: 2027-01-01 — see `docs/_last_verified.json` (rewritten daily by GitHub Actions).
+> Last verified: 2027-01-02 — see `docs/_last_verified.json` (rewritten daily by GitHub Actions).
 
 | Scope | Coverage |
 |---|---|
