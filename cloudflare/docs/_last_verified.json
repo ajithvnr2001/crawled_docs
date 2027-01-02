@@ -1,12 +1,12 @@
 {
-  "date": "2027-01-01",
-  "at": "2027-01-01T09:29:20.990724+00:00",
+  "date": "2027-01-02",
+  "at": "2027-01-02T08:54:01.013492+00:00",
   "new": {
-    "developers": 1,
+    "developers": 0,
     "blog": 0,
     "www": 0
   },
-  "refreshed": 21,
-  "stale_total": 21,
-  "total_index": 23204
+  "refreshed": 0,
+  "stale_total": 0,
+  "total_index": 23205
 }
