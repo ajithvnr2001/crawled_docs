@@ -354,3 +354,4 @@
 {"url": "https://docs.fish.audio/agents/build/integrations/", "file": "agents/build/integrations.md", "title": "Integrations for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/agents/build/integrations/servicenow/", "file": "agents/build/integrations/servicenow.md", "title": "ServiceNow Integration for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/agents/build/integrations/twilio-sms/", "file": "agents/build/integrations/twilio-sms.md", "title": "Twilio SMS Integration for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/integrations/sillytavern/", "file": "developer-guide/integrations/sillytavern.md", "title": "SillyTavern - Fish Audio", "method": "scrapling+scrapegraph"}

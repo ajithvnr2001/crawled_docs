@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/ai-agents/
 title: Connect your agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-29T15:54:26.672712+00:00
+fetched_at: 2027-01-02T14:43:21.795467+00:00
 ---
 
 # Connect your agent - Fish Audio
@@ -41,7 +41,7 @@ Grok Build (formerly Cursor)| MCP server| [Set up Grok Build](https://docs.fish.
 Antigravity CLI| MCP server| [Set up Antigravity](https://docs.fish.audio/overview/ai-agents/antigravity-cli)  
 OpenClaw| Speech plugin| [Set up OpenClaw](https://docs.fish.audio/developer-guide/integrations/openclaw)  
 Hermes Agent| Voice plugin| [Set up Hermes](https://docs.fish.audio/developer-guide/integrations/hermes-agent)  
-Muse| Custom connector with an API key| [Set up Muse](https://docs.fish.audio/overview/ai-agents/muse)  
+Muse| Custom connector| [Set up Muse](https://docs.fish.audio/overview/ai-agents/muse)  
 Another agent| MCP server| `https://api.fish.audio/mcp` (Streamable HTTP, OAuth)  
   
 The MCP server gives your agent Fish Audio’s tools. The OpenClaw and Hermes Agent plugins make the agent itself speak. To write code that calls the Fish Audio API, add the [skills for coding agents](https://docs.fish.audio/developer-guide/resources/coding-agents). For shell scripts and CI, use the [CLI](https://docs.fish.audio/cli/quickstart).
@@ -67,8 +67,8 @@ The [tools reference](https://docs.fish.audio/overview/mcp/tools) lists the rest
 
 ## Sign-in and billing
 
-  * **MCP server, on its own or through the Claude Code and Codex plugin:** sign in with your Fish Audio account through OAuth in the browser, choose the team the connection can access and, if asked, [verify it’s you](https://docs.fish.audio/overview/mcp). [Credits](https://docs.fish.audio/overview/mcp#credits) covers which balance pays and what common tools cost.
-  * **OpenClaw and Hermes Agent plugins, and Muse:** use a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key). Never paste it into a chat.
+  * **MCP server, on its own, in Muse, or through the Claude Code and Codex plugin:** sign in with your Fish Audio account through OAuth in the browser, choose the team the connection can access and, if asked, [verify it’s you](https://docs.fish.audio/overview/mcp). [Credits](https://docs.fish.audio/overview/mcp#credits) covers which balance pays and what common tools cost.
+  * **OpenClaw and Hermes Agent plugins:** use a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key). Never paste it into a chat. Muse [can use one too](https://docs.fish.audio/overview/ai-agents/muse#use-an-api-key-instead).
 
 
 
