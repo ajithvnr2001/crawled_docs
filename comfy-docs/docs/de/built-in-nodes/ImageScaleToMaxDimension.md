@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/ImageScaleToMaxDimension/
 title: Bild auf maximale Abmessung skalieren - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:37:31.411317+00:00
+fetched_at: 2027-01-02T14:19:29.648238+00:00
 ---
 
 # Bild auf maximale Abmessung skalieren - ComfyUI Built-in Node Documentation - ComfyUI
@@ -31,7 +31,8 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 "bilinear"  
 "nearest-exact"  
 "bilinear"  
-"bicubic”  
+"bicubic"  
+"ravu”  
 `Maximale Größe`| Die maximale Dimension für das skalierte Bild (Standard: 512)| INT| Ja| 0 bis 16384  
   
 ## Ausgaben
@@ -44,7 +45,9 @@ Ausgabename| Beschreibung| Datentyp
 
 * * *
 
-**Source fingerprint (SHA-256):** `83eba56d9f673fb570edc6504fd82f1274ead1d3e055a1a8bcc207c178388015`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

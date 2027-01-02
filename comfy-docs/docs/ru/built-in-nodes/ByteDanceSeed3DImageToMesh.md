@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeed3DImageToMesh/
-title: ByteDanceSeed3DImageToMesh - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seed3D 3.0: \u0438\u0437 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0439 \u0432 3D-\u0441\u0435\u0442\u043a\u0443 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:30.257622+00:00
+fetched_at: 2027-01-02T14:19:26.761401+00:00
 ---
 
-# ByteDanceSeed3DImageToMesh - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seed3D 3.0: из изображений в 3D-сетку - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeed3DImageToMesh/
 
 3d
 
-# ByteDanceSeed3DImageToMesh - ComfyUI Built-in Node Documentation
+# ByteDance Seed3D 3.0: из изображений в 3D-сетку - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -75,7 +75,7 @@ fetched_at: 2026-12-21T16:43:30.257622+00:00
 
 **Source fingerprint (SHA-256):** `a712e922acbb26b117e690864d947995ad7a4e9750194223d77591a1917fb4c1`
 
-Последнее изменение 21 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 
@@ -83,4 +83,4 @@ fetched_at: 2026-12-21T16:43:30.257622+00:00
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/ByteDanceSeed3DImageToMesh.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/ByteDanceSeed3DImageToMesh)
 
-[Hy3D 3.6: Текст в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)[ByteDanceSeed3DImageToModel](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeed3DImageToModel)
+[Hy3D 3.6: Текст в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)[ByteDance Seed3D 3.0: из изображений в 3D-модель](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeed3DImageToModel)

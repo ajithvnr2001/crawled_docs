@@ -1,25 +1,25 @@
 ---
 url: https://docs.comfy.org/de/built-in-nodes/ByteDance2ReferenceNodeV2/
-title: ByteDance Seedance 2.5 Referenz zu Video - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seedance 2.6 Referenz zu Video - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:37:02.951624+00:00
+fetched_at: 2027-01-02T14:19:30.792621+00:00
 ---
 
-# ByteDance Seedance 2.5 Referenz zu Video - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seedance 2.6 Referenz zu Video - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/de/built-in-nodes/ByteDance2ReferenceNodeV2/
 
 Bytedance
 
-# ByteDance Seedance 2.5 Referenz zu Video - ComfyUI Built-in Node Documentation
+# ByteDance Seedance 2.6 Referenz zu Video - ComfyUI Built-in Node Documentation
 
 Seite kopierenSeite kopieren
 
-ByteDance Seedance 2.5 Reference to Video erzeugt, bearbeitet oder erweitert Videos mit ByteDance Seedance-Modellen (Seedance 2.5, 2.5 Draft, 2.0
+Der Node ByteDance Seedance 2.5 Reference to Video generiert, bearbeitet oder verlängert Videos mit ByteDance-Seedance-Modellen (Seedance 2.6, 2.5, 2.5 Draft
 
 Seite kopierenSeite kopieren
 
-ByteDance Seedance 2.5 Reference to Video erzeugt, bearbeitet oder erweitert Videos mit ByteDance Seedance-Modellen (Seedance 2.5, 2.5 Draft, 2.0, 2.0 Fast und 2.0 Mini), gesteuert durch einen Text-Prompt und optionale Referenzbilder, -videos, -audios oder zuvor hochgeladene Bibliotheks-Assets. Der Node lädt die Referenzen hoch, übermittelt eine Generierungsaufgabe, wartet auf deren Abschluss und gibt die fertige Videodatei zurück. Wenn Sie `Seedance 2.5 Draft` auswählen, wird stattdessen eine schnelle 480p-Vorschau gerendert; verbinden Sie die resultierende `draft_task_id` mit dem Node ByteDance Seedance 2.5 Draft to Final Video, um das 1080p oder 4k-Final zu rendern.
+Der Node ByteDance Seedance 2.5 Reference to Video generiert, bearbeitet oder verlängert Videos mit ByteDance-Seedance-Modellen (Seedance 2.6, 2.5, 2.5 Draft, 2.0, 2.0 Fast und 2.0 Mini), gesteuert durch einen Text-Prompt und optionale Referenzbilder, -videos, -audios oder zuvor hochgeladene Bibliotheks-Assets. Er lädt die Referenzen hoch, übermittelt eine Generierungsaufgabe, wartet auf deren Abschluss und gibt die fertige Videodatei zurück. Die Auswahl von `Seedance 2.5 Draft` rendert stattdessen eine schnelle 480p-Vorschau; verbinden Sie die resultierende `draft_task_id` mit dem Node ByteDance Seedance 2.5 Draft to Final Video, um das 1080p- oder 4k-Endvideo zu rendern.
 
 ## Eingaben
 
@@ -27,7 +27,9 @@ ByteDance Seedance 2.5 Reference to Video erzeugt, bearbeitet oder erweitert Vid
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`Modell`| Modellauswahl. Seedance 2.5 für das neueste Modell, Videos bis zu 30 Sekunden und mp4-Ausgabe; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren `draft_task_id`-Ausgabe das 1080p oder 4k-Final im Node ByteDance Seedance 2.5 Draft to Final Video rendert; Seedance 2.5 Flash für 480p- und 720p-Videos bis 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast für Geschwindigkeitsoptimierung; Mini für die schnellste, kostengünstigste Generierung. Die Auswahl eines Modells ändert die unten angezeigten Eingabe-Widgets.| DYNAMIC_COMBO| Ja| ”Seedance 2.5"  
+`Modell`| Modellauswahl. Seedance 2.6 für das neueste Modell, 720p- bis 4k-Videos bis zu 30 Sekunden; Seedance 2.6 Flash für kostengünstigere 480p- bis 1080p-Videos bis zu 30 Sekunden; Seedance 2.5 für 480p- bis 4k-Videos bis zu 30 Sekunden; Seedance 2.5 Draft für eine schnelle 480p-Vorschau, deren `draft_task_id`-Ausgabe in dem Node ByteDance Seedance 2.5 Draft to Final Video das 1080p- oder 4k-Endvideo rendert; Seedance 2.5 Flash für 480p- und 720p-Videos bis zu 30 Sekunden; Seedance 2.0 für maximale Qualität und 4k; Fast für Geschwindigkeitsoptimierung; Mini für die schnellste und kostengünstigste Generierung. Die Auswahl eines Modells ändert die unten angezeigten Eingabe-Widgets.| DYNAMIC_COMBO| Ja| ”Seedance 2.6"  
+"Seedance 2.6 Flash"  
+"Seedance 2.5"  
 "Seedance 2.5 Draft"  
 "Seedance 2.5 Flash"  
 "Seedance 2.0"  
@@ -37,6 +39,66 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `Wasserzeichen`| Gibt an, ob dem Video ein Wasserzeichen hinzugefügt wird. Standard: False. Erweiterte Einstellung.| BOOLEAN| Ja| true  
 false  
   
+### Seedance 2.6 Eingaben
+
+Diese Eingaben erscheinen, wenn `model` auf “Seedance 2.6” gesetzt ist.
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`prompt`| Text-Prompt für die Videogenerierung. Setzen Sie gesprochene Zeilen in doppelte Anführungszeichen, um den generierten Dialog zu steuern. Standard: leerer String.| STRING| Ja| Mehrzeiliger Text  
+`resolution`| Auflösung des Ausgabevideos. Standard: 720p. Verwenden Sie exakt den kleingeschriebenen Wert `"4k"`, um in 4k zu rendern.| COMBO| Ja| ”720p"  
+"1080p"  
+"4k”  
+`ratio`| Seitenverhältnis des Ausgabevideos. Standard: 16:9.| COMBO| Ja| ”16:9"  
+"4:3"  
+"1:1"  
+"3:4"  
+"9:16"  
+"21:9"  
+"adaptive”  
+`duration`| Dauer des Ausgabevideos in Sekunden (4 bis 30). Standard: 5.| INT| Ja| 4 bis 30  
+`generate_audio`| Audiogenerierung für das Ausgabevideo aktivieren. Standard: True.| BOOLEAN| Ja| true  
+false  
+`task_type`| Was mit den Referenzmedien geschehen soll. Jeder Wert außer auto wird bei der Task-Übermittlung validiert, sodass nicht passende Einstellungen vor Beginn der Generierung fehlschlagen.  
+auto: Das Modell leitet die Aufgabe aus Prompt und Eingaben ab; Einstellungen, die seiner Auslegung widersprechen, schlagen erst nach Beginn der Generierung fehl.  
+reference: Ein neues Video anhand der Referenzbilder, -videos und -audios generieren.  
+edit: Ein verbundenes Referenzvideo ändern (hinzufügen, entfernen, ersetzen); die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips bei, und die Widgets `duration` und `ratio` werden ignoriert.  
+extend: Ein verbundenes Referenzvideo vorwärts oder rückwärts fortsetzen; der Prompt sollte „extend forward“, „extend backward“ oder „continue“ enthalten, das Seitenverhältnis folgt dem Quellclip, und die Ausgabe enthält nur das neu generierte Segment in der von Ihnen festgelegten Dauer, nicht den Quellclip. Standard: auto.| COMBO| Ja| ”auto"  
+"reference"  
+"edit"  
+"extend”  
+`output_format`| Containerformat des Ausgabevideos. Standard: mp4.| COMBO| Ja| ”mp4”  
+  
+### Seedance 2.6 Flash Eingaben
+
+Diese Eingaben erscheinen, wenn `model` auf “Seedance 2.6 Flash” gesetzt ist.
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`prompt`| Text-Prompt für die Videogenerierung. Setzen Sie gesprochene Zeilen in doppelte Anführungszeichen, um den generierten Dialog zu steuern. Standard: leerer String.| STRING| Ja| Mehrzeiliger Text  
+`resolution`| Auflösung des Ausgabevideos. (Standard: `"720p"`)| COMBO| Ja| ”480p"  
+"720p"  
+"1080p”  
+`ratio`| Seitenverhältnis des Ausgabevideos. Standard: 16:9.| COMBO| Ja| ”16:9"  
+"4:3"  
+"1:1"  
+"3:4"  
+"9:16"  
+"21:9"  
+"adaptive”  
+`duration`| Dauer des Ausgabevideos in Sekunden (4 bis 30). Standard: 5.| INT| Ja| 4 bis 30  
+`generate_audio`| Audiogenerierung für das Ausgabevideo aktivieren. Standard: True.| BOOLEAN| Ja| true  
+false  
+`task_type`| Was mit den Referenzmedien geschehen soll. Jeder Wert außer auto wird bei der Task-Übermittlung validiert, sodass nicht passende Einstellungen vor Beginn der Generierung fehlschlagen.  
+auto: Das Modell leitet die Aufgabe aus Prompt und Eingaben ab; Einstellungen, die seiner Auslegung widersprechen, schlagen erst nach Beginn der Generierung fehl.  
+reference: Ein neues Video anhand der Referenzbilder, -videos und -audios generieren.  
+edit: Ein verbundenes Referenzvideo ändern (hinzufügen, entfernen, ersetzen); die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips bei, und die Widgets `duration` und `ratio` werden ignoriert.  
+extend: Ein verbundenes Referenzvideo vorwärts oder rückwärts fortsetzen; der Prompt sollte „extend forward“, „extend backward“ oder „continue“ enthalten, das Seitenverhältnis folgt dem Quellclip, und die Ausgabe enthält nur das neu generierte Segment in der von Ihnen festgelegten Dauer, nicht den Quellclip. Standard: auto.| COMBO| Ja| ”auto"  
+"reference"  
+"edit"  
+"extend”  
+`output_format`| Containerformat des Ausgabevideos. Standard: mp4.| COMBO| Ja| ”mp4”  
+  
 ### Seedance 2.5 Eingaben
 
 Diese Eingaben erscheinen, wenn `model` auf “Seedance 2.5” gesetzt ist.
@@ -44,7 +106,7 @@ Diese Eingaben erscheinen, wenn `model` auf “Seedance 2.5” gesetzt ist.
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
 `prompt`| Text-Prompt für die Videogenerierung. Setzen Sie gesprochene Zeilen in doppelte Anführungszeichen, um den generierten Dialog zu steuern. Standard: leerer String.| STRING| Ja| Mehrzeiliger Text  
-`resolution`| Auflösung des Ausgabevideos. Standard: 720p. Verwenden Sie für 4k genau den kleingeschriebenen Wert `"4k"`. Das Modell Seedance 2.5 Draft rendert nur in 480p; für 4k rendern Sie das finale Video des Drafts mit dem Node ByteDance Seedance 2.5 Draft to Final Video und setzen dort `resolution` auf `"4k"` (Standard dieses Nodes: `"1080p"`). Wenn Sie den Draft erneut ausführen, stellen Sie zuvor dessen Seed-Steuerung auf fest (oder fügen Sie die `draft_task_id` des geprüften Drafts in diesen Node ein); sonst erzeugt der erneute Lauf einen neuen Draft, und das finale Video entspricht nicht dem geprüften.| COMBO| Ja| ”480p"  
+`resolution`| Auflösung des Ausgabevideos. Standard: 720p. Verwenden Sie exakt den kleingeschriebenen Wert `"4k"`, um in 4k zu rendern. Das Modell Seedance 2.5 Draft rendert nur 480p; um 4k zu erhalten, rendern Sie das Endvideo des Drafts mit dem Node ByteDance Seedance 2.5 Draft to Final Video und setzen Sie dessen `resolution` auf `"4k"` (Standard ist `"1080p"`). Wenn Sie den Draft erneut ausführen, stellen Sie dessen Seed-Steuerung zunächst auf fixiert (oder fügen Sie die `draft_task_id` des von Ihnen geprüften Drafts in diesen Node ein); andernfalls erzeugt die erneute Ausführung einen neuen Draft, und das Endvideo entspricht nicht dem von Ihnen geprüften.| COMBO| Ja| ”480p"  
 "720p"  
 "1080p"  
 "4k”  
@@ -55,14 +117,14 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 "9:16"  
 "21:9"  
 "adaptive”  
-`duration`| Dauer des Ausgabevideos in Sekunden (4-30). Standard: 5.| INT| Ja| 4 bis 30  
-`generate_audio`| Aktiviert die Audiogenerierung für das Ausgabevideo. Standard: True.| BOOLEAN| Ja| true  
+`duration`| Dauer des Ausgabevideos in Sekunden (4 bis 30). Standard: 5.| INT| Ja| 4 bis 30  
+`generate_audio`| Audiogenerierung für das Ausgabevideo aktivieren. Standard: True.| BOOLEAN| Ja| true  
 false  
-`task_type`| Was mit den Referenzmedien gemacht werden soll. Jeder Wert außer auto wird beim Absenden der Aufgabe validiert, sodass nicht passende Einstellungen fehlschlagen, bevor die Generierung beginnt.  
-auto: Das Modell leitet die Aufgabe aus dem Prompt und den Eingaben ab; Einstellungen, die seiner Interpretation widersprechen, schlagen erst fehl, nachdem die Generierung begonnen hat.  
-reference: Generiert ein neues Video, gesteuert durch die Referenzbilder, -videos und -audios.  
-edit: Ändert ein verbundenes Referenzvideo (hinzufügen, entfernen, ersetzen); die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips, und die Widgets `duration` und `ratio` werden ignoriert.  
-extend: Setzt ein verbundenes Referenzvideo vorwärts oder rückwärts fort; der Prompt sollte “extend forward”, “extend backward” oder “continue” lauten, das Seitenverhältnis folgt dem Quellclip, und die Ausgabe enthält nur das neu generierte Segment in der von Ihnen festgelegten Dauer, nicht den Quellclip. Standard: auto.| COMBO| Ja| ”auto"  
+`task_type`| Was mit den Referenzmedien geschehen soll. Jeder Wert außer auto wird bei der Task-Übermittlung validiert, sodass nicht passende Einstellungen vor Beginn der Generierung fehlschlagen.  
+auto: Das Modell leitet die Aufgabe aus Prompt und Eingaben ab; Einstellungen, die seiner Auslegung widersprechen, schlagen erst nach Beginn der Generierung fehl.  
+reference: Ein neues Video anhand der Referenzbilder, -videos und -audios generieren.  
+edit: Ein verbundenes Referenzvideo ändern (hinzufügen, entfernen, ersetzen); die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips bei, und die Widgets `duration` und `ratio` werden ignoriert.  
+extend: Ein verbundenes Referenzvideo vorwärts oder rückwärts fortsetzen; der Prompt sollte „extend forward“, „extend backward“ oder „continue“ enthalten, das Seitenverhältnis folgt dem Quellclip, und die Ausgabe enthält nur das neu generierte Segment in der von Ihnen festgelegten Dauer, nicht den Quellclip. Standard: auto.| COMBO| Ja| ”auto"  
 "reference"  
 "edit"  
 "extend”  
@@ -70,7 +132,7 @@ extend: Setzt ein verbundenes Referenzvideo vorwärts oder rückwärts fort; der
   
 ### Seedance 2.5 Draft Eingaben
 
-Diese Eingaben erscheinen, wenn `model` auf “Seedance 2.5 Draft” gesetzt ist. Der Parametersatz entspricht dem obigen Seedance 2.5, außer dass `resolution` nur `"480p"` anbietet (Standard `"480p"`).
+Diese Eingaben erscheinen, wenn `model` auf “Seedance 2.5 Draft” gesetzt ist. Der Parametersatz entspricht dem oben beschriebenen Seedance 2.5, mit der Ausnahme, dass `resolution` nur `"480p"` anbietet (Standard `"480p"`).
 
 ### Seedance 2.5 Flash Eingaben
 
@@ -88,14 +150,14 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 "9:16"  
 "21:9"  
 "adaptive”  
-`duration`| Dauer des Ausgabevideos in Sekunden (4-30). Standard: 5.| INT| Ja| 4 bis 30  
-`generate_audio`| Aktiviert die Audiogenerierung für das Ausgabevideo. Standard: True.| BOOLEAN| Ja| true  
+`duration`| Dauer des Ausgabevideos in Sekunden (4 bis 30). Standard: 5.| INT| Ja| 4 bis 30  
+`generate_audio`| Audiogenerierung für das Ausgabevideo aktivieren. Standard: True.| BOOLEAN| Ja| true  
 false  
-`task_type`| Was mit den Referenzmedien gemacht werden soll. Jeder Wert außer auto wird beim Absenden der Aufgabe validiert, sodass nicht passende Einstellungen fehlschlagen, bevor die Generierung beginnt.  
-auto: Das Modell leitet die Aufgabe aus dem Prompt und den Eingaben ab; Einstellungen, die seiner Interpretation widersprechen, schlagen erst fehl, nachdem die Generierung begonnen hat.  
-reference: Generiert ein neues Video, gesteuert durch die Referenzbilder, -videos und -audios.  
-edit: Ändert ein verbundenes Referenzvideo (hinzufügen, entfernen, ersetzen); die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips, und die Widgets `duration` und `ratio` werden ignoriert.  
-extend: Setzt ein verbundenes Referenzvideo vorwärts oder rückwärts fort; der Prompt sollte “extend forward”, “extend backward” oder “continue” lauten, das Seitenverhältnis folgt dem Quellclip, und die Ausgabe enthält nur das neu generierte Segment in der von Ihnen festgelegten Dauer, nicht den Quellclip. Standard: auto.| COMBO| Ja| ”auto"  
+`task_type`| Was mit den Referenzmedien geschehen soll. Jeder Wert außer auto wird bei der Task-Übermittlung validiert, sodass nicht passende Einstellungen vor Beginn der Generierung fehlschlagen.  
+auto: Das Modell leitet die Aufgabe aus Prompt und Eingaben ab; Einstellungen, die seiner Auslegung widersprechen, schlagen erst nach Beginn der Generierung fehl.  
+reference: Ein neues Video anhand der Referenzbilder, -videos und -audios generieren.  
+edit: Ein verbundenes Referenzvideo ändern (hinzufügen, entfernen, ersetzen); die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips bei, und die Widgets `duration` und `ratio` werden ignoriert.  
+extend: Ein verbundenes Referenzvideo vorwärts oder rückwärts fortsetzen; der Prompt sollte „extend forward“, „extend backward“ oder „continue“ enthalten, das Seitenverhältnis folgt dem Quellclip, und die Ausgabe enthält nur das neu generierte Segment in der von Ihnen festgelegten Dauer, nicht den Quellclip. Standard: auto.| COMBO| Ja| ”auto"  
 "reference"  
 "edit"  
 "extend”  
@@ -119,8 +181,8 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 "9:16"  
 "21:9"  
 "adaptive”  
-`duration`| Dauer des Ausgabevideos in Sekunden (4-15). Standard: 7.| INT| Ja| 4 bis 15  
-`generate_audio`| Aktiviert die Audiogenerierung für das Ausgabevideo. Standard: True.| BOOLEAN| Ja| true  
+`duration`| Dauer des Ausgabevideos in Sekunden (4 bis 15). Standard: 7.| INT| Ja| 4 bis 15  
+`generate_audio`| Audiogenerierung für das Ausgabevideo aktivieren. Standard: True.| BOOLEAN| Ja| true  
 false  
   
 ### Seedance 2.0 Fast und Seedance 2.0 Mini Eingaben
@@ -139,47 +201,49 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 "9:16"  
 "21:9"  
 "adaptive”  
-`duration`| Dauer des Ausgabevideos in Sekunden (4-15). Standard: 7.| INT| Ja| 4 bis 15  
-`generate_audio`| Aktiviert die Audiogenerierung für das Ausgabevideo. Standard: True.| BOOLEAN| Ja| true  
+`duration`| Dauer des Ausgabevideos in Sekunden (4 bis 15). Standard: 7.| INT| Ja| 4 bis 15  
+`generate_audio`| Audiogenerierung für das Ausgabevideo aktivieren. Standard: True.| BOOLEAN| Ja| true  
 false  
   
 ### Referenzeingaben
 
-Diese erweiterbaren Referenz-Slots sind für alle Modelle verfügbar. Die maximale Anzahl an Slots unterscheidet sich je Modell: Seedance 2.5 unterstützt bis zu 30 Bilder, 10 Videos, 10 Audios und 30 Assets; Seedance 2.5 Flash unterstützt bis zu 10 Bilder, 5 Videos, 5 Audios und 10 Assets; Seedance 2.0, 2.0 Fast und 2.0 Mini unterstützen bis zu 9 Bilder, 3 Videos, 3 Audios und 9 Assets. Seedance 2.5 Draft verwendet dieselben Grenzwerte wie Seedance 2.5.
+Diese erweiterbaren Referenz-Slots sind für alle Modelle verfügbar. Die maximale Anzahl von Slots unterscheidet sich je Modell: Seedance 2.6 und Seedance 2.5 unterstützen bis zu 30 Bilder, 10 Videos, 10 Audios und 30 Assets; Seedance 2.6 Flash und Seedance 2.5 Flash unterstützen bis zu 10 Bilder, 5 Videos, 5 Audios und 10 Assets; Seedance 2.0, 2.0 Fast und 2.0 Mini unterstützen bis zu 9 Bilder, 3 Videos, 3 Audios und 9 Assets. Seedance 2.5 Draft teilt die Limits von Seedance 2.5.
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`reference_images`| Erweiterbarer Slot: Verbinden Sie 1..N Referenzbilder, die die Ausgabe steuern. Das Anzahllimit gilt pro Modell (siehe Modellabschnitte). Bilder werden auf ihr Seitenverhältnis (0,4 bis 2,5) validiert und automatisch auf eine maximale Seitenlänge von 6000 Pixeln herunterskaliert.| IMAGE| Nein| 1..9 Slots (Seedance 2.0-Familie)  
-1..30 Slots (Seedance 2.5 / 2.5 Draft)  
-1..10 Slots (Seedance 2.5 Flash)  
-`reference_videos`| Erweiterbarer Slot: Verbinden Sie 1..N Referenzvideos. Das Anzahllimit gilt pro Modell (siehe Modellabschnitte). Jedes Video muss mindestens 1,8 Sekunden lang sein und muss in die Pixelgrenzen für das ausgewählte Modell und die Auflösung passen.| VIDEO| Nein| 1..3 Slots (Seedance 2.0-Familie)  
-1..10 Slots (Seedance 2.5 / 2.5 Draft)  
+`reference_images`| Erweiterbarer Slot: Verbinden Sie 1..N Referenzbilder, die die Ausgabe leiten. Das Mengenlimit hängt vom Modell ab (siehe Modellabschnitte). Bilder werden auf ihr Seitenverhältnis (0,4 bis 2,5) validiert und automatisch auf eine maximale Seite von 6000 Pixeln herunterskaliert.| IMAGE| Nein| 1..9 Slots (Seedance 2.0-Familie)  
+1..30 Slots (Seedance 2.6 / 2.5 / 2.5 Draft)  
+1..10 Slots (Seedance 2.6 Flash / 2.5 Flash)  
+`reference_videos`| Erweiterbarer Slot: Verbinden Sie 1..N Referenzvideos. Das Mengenlimit hängt vom Modell ab (siehe Modellabschnitte). Jedes Video muss mindestens 1,8 Sekunden lang sein und muss in die Pixelgrenzen für das ausgewählte Modell und die ausgewählte Auflösung passen.| VIDEO| Nein| 1..3 Slots (Seedance 2.0-Familie)  
+1..10 Slots (Seedance 2.6 / 2.5 / 2.5 Draft)  
+1..5 Slots (Seedance 2.6 Flash / 2.5 Flash)  
+`reference_audios`| Erweiterbarer Slot: Verbinden Sie 1..N Referenz-Audiospuren. Das Mengenlimit hängt vom Modell ab (siehe Modellabschnitte). Jedes Audio muss mindestens 1,8 Sekunden lang sein.| AUDIO| Nein| 1..3 Slots (Seedance 2.0-Familie)  
+1..10 Slots (Seedance 2.6 / 2.5 / 2.5 Draft)  
 1..5 Slots (Seedance 2.5 Flash)  
-`reference_audios`| Erweiterbarer Slot: Verbinden Sie 1..N Referenz-Audiospuren. Das Anzahllimit gilt pro Modell (siehe Modellabschnitte). Jedes Audio muss mindestens 1,8 Sekunden lang sein.| AUDIO| Nein| 1..3 Slots (Seedance 2.0-Familie)  
-1..10 Slots (Seedance 2.5 / 2.5 Draft)  
-1..5 Slots (Seedance 2.5 Flash)  
-`reference_assets`| Erweiterbarer Slot: Verbinden Sie 1..N Asset-ID-Strings für Medien, die bereits in die virtuelle Seedance-Bibliothek hochgeladen wurden. Jedes Asset muss Active sein. Sie können im Prompt mit Tokens wie `asset1` oder `asset 1` auf ein Asset verweisen; der Node ersetzt sie durch die Positionsbezeichnung des Assets (zum Beispiel “Image 2” oder “Video 1”).| STRING| Nein| 1..9 Slots (Seedance 2.0-Familie)  
-1..30 Slots (Seedance 2.5 / 2.5 Draft)  
+`reference_assets`| Erweiterbarer Slot: Verbinden Sie 1..N Asset-ID-Strings für Medien, die bereits in die virtuelle Seedance-Bibliothek hochgeladen wurden. Jedes Asset muss den Status Active haben. Sie können im Prompt mit Tokens wie `asset1` oder `asset 1` auf ein Asset verweisen; der Node ersetzt sie durch die positionelle Bezeichnung des Assets (zum Beispiel “Image 2” oder “Video 1”).| STRING| Nein| 1..9 Slots (Seedance 2.0-Familie)  
+1..30 Slots (Seedance 2.6 / 2.5 / 2.5 Draft)  
 1..10 Slots (Seedance 2.5 Flash)  
-`auto_downscale`| Skaliert Referenzvideos automatisch herunter, die das Pixelbudget des Modells für die ausgewählte Auflösung überschreiten. Das Seitenverhältnis bleibt erhalten; Videos, die bereits innerhalb der Grenzen liegen, bleiben unverändert. Standard: True.| BOOLEAN| Nein| true  
+`auto_downscale`| Referenzvideos, die das Pixelbudget des Modells für die ausgewählte Auflösung überschreiten, automatisch herunterskalieren. Das Seitenverhältnis bleibt erhalten; Videos, die bereits innerhalb der Grenzen liegen, bleiben unverändert. Standard: True.| BOOLEAN| Nein| true  
 false  
-`auto_upscale`| Skaliert Referenzvideos automatisch hoch, die unter der minimalen Pixelanzahl des Modells für die ausgewählte Auflösung liegen. Das Seitenverhältnis bleibt erhalten; Videos, die das Minimum bereits erfüllen, bleiben unverändert. Hinweis: Das Hochskalieren einer niedrig aufgelösten Quelle fügt keine echten Details hinzu und kann Generierungen mit geringerer Qualität erzeugen. Standard: False. Erweiterte Einstellung.| BOOLEAN| Nein| true  
+`auto_upscale`| Referenzvideos, die unter der Mindestpixelzahl des Modells für die ausgewählte Auflösung liegen, automatisch hochskalieren. Das Seitenverhältnis bleibt erhalten; Videos, die das Minimum bereits erfüllen, bleiben unverändert. Hinweis: Das Hochskalieren einer niedrig aufgelösten Quelle fügt keine echten Details hinzu und kann zu Generierungen mit geringerer Qualität führen. Standard: False. Erweiterte Einstellung.| BOOLEAN| Nein| true  
 false  
   
-**Hinweis:** Zum Ausführen des Nodes ist mindestens ein Referenzbild, -video oder -Asset erforderlich (Seedance 2.5 und Seedance 2.5 Flash akzeptiert auch reine Audio-Referenzen). Referenzvideos und -audios müssen jeweils mindestens 1,8 Sekunden lang sein, und die kombinierte Dauer aller Referenzvideos (und separat aller Referenz-Audios) darf die maximale Gesamtsekundenzahl des ausgewählten Modells nicht überschreiten. Referenzbilder müssen ein Seitenverhältnis zwischen etwa 2:5 und 5:2 (0,4 bis 2,5) haben, mindestens 300x300 Pixel groß sein und werden automatisch auf eine maximale Seitenlänge von 6000 Pixeln herunterskaliert. Die Optionen `task_type` “edit” und “extend” sind nur mit Seedance 2.5 und Seedance 2.5 Flash verfügbar und erfordern beide mindestens ein Referenzvideo; bei Verwendung von “edit” behält die Ausgabe die eigene Länge und das Seitenverhältnis des Quellclips, und die Widgets `duration` und `ratio` werden ignoriert; bei Verwendung von “extend” enthält die Ausgabe nur das neu generierte Segment in der von Ihnen festgelegten Dauer. Referenzierte Assets müssen den Status Active haben, andernfalls schlägt die Aufgabe fehl. Jeder Lauf gibt seine Task-ID als `draft_task_id` zurück, aber nur die ID eines `Seedance 2.5 Draft`-Laufs kann vom Node ByteDance Seedance 2.5 Draft to Final Video gerendert werden; bei jedem anderen Modell muss die Ausgabe unverbunden bleiben, andernfalls schlägt der Lauf fehl.
+**Hinweis:** Mindestens ein Referenzbild, -video oder -Asset ist erforderlich, um den Node auszuführen (Seedance 2.6, Seedance 2.6 Flash, Seedance 2.5 und Seedance 2.5 Flash akzeptieren auch reine Audio-Referenzen). Referenzvideos und -audios müssen jeweils mindestens 1,8 Sekunden lang sein, und die Gesamtdauer aller Referenzvideos (und separat aller Referenzaudios) darf die maximale Gesamtdauer in Sekunden des ausgewählten Modells nicht überschreiten. Referenzbilder müssen ein Seitenverhältnis zwischen etwa 2:5 und 5:2 (0,4 bis 2,5) haben, mindestens 300x300 Pixel groß sein und werden automatisch auf eine maximale Seite von 6000 Pixeln herunterskaliert. Die Optionen `task_type` “edit” und “extend” sind nur mit Seedance 2.6, Seedance 2.6 Flash, Seedance 2.5 und Seedance 2.5 Flash verfügbar, und beide erfordern mindestens ein Referenzvideo; bei “edit” behält die Ausgabe die eigene Länge und das Seitenverhältnis des Quellclips bei und die Widgets `duration` und `ratio` werden ignoriert, und bei “extend” enthält die Ausgabe nur das neu generierte Segment in der von Ihnen festgelegten Dauer. Referenzierte Assets müssen den Status Active haben, andernfalls schlägt die Aufgabe fehl. Jeder Lauf gibt seine Task-ID als `draft_task_id` zurück, aber nur die ID eines `Seedance 2.5 Draft`-Laufs kann vom Node ByteDance Seedance 2.5 Draft to Final Video gerendert werden; bei jedem anderen Modell muss die Ausgabe daher unverbunden bleiben, andernfalls schlägt der Lauf fehl.
 
 ## Ausgaben
 
-Ausgabename| Beschreibung| Datentyp  
+Ausgabenname| Beschreibung| Datentyp  
 ---|---|---  
 `video`| Das generierte Video, das vom Anbieter heruntergeladen wird, sobald die Generierungsaufgabe abgeschlossen ist. Enthält Audio, wenn die Audiogenerierung aktiviert ist.| VIDEO  
-`draft_task_id`| Task-ID, die vom Lauf zurückgegeben wird. Nur ein `Seedance 2.5 Draft`-Lauf erzeugt einen Entwurf, den der Node ByteDance Seedance 2.5 Draft to Final Video rendern kann; bei jedem anderen Modell muss die Ausgabe unverbunden bleiben, andernfalls schlägt der Lauf fehl.| STRING  
+`draft_task_id`| Von der Ausführung zurückgegebene Task-ID. Nur ein `Seedance 2.5 Draft`-Lauf erzeugt einen Draft, den der Node ByteDance Seedance 2.5 Draft to Final Video rendern kann; bei jedem anderen Modell muss die Ausgabe unverbunden bleiben, andernfalls schlägt die Ausführung fehl.| STRING  
   
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2ReferenceNodeV2/de.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `f32da9d9dd54f073be528192f4e225712f8f0d9367315203b70b7a06f60c389a`
+**Source fingerprint (SHA-256):** `f228467b570181aafe0451bbccc5fe7da9c0c9c87898e72c0f12b350bb2ab326`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 
@@ -187,4 +251,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/ByteDance2ReferenceNodeV2.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/ByteDance2ReferenceNodeV2)
 
-[ByteDance Seedance 2.5 Referenz zu Video (Legacy)](https://docs.comfy.org/de/built-in-nodes/ByteDance2ReferenceNode)[ByteDance Seedance 2.5 Text zu Video](https://docs.comfy.org/de/built-in-nodes/ByteDance2TextToVideoNode)
+[ByteDance Seedance 2.5 Referenz zu Video (Legacy)](https://docs.comfy.org/de/built-in-nodes/ByteDance2ReferenceNode)[ByteDance Seedance 2.6 Text zu Video](https://docs.comfy.org/de/built-in-nodes/ByteDance2TextToVideoNode)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/ResizeImageMaskNode/
 title: Redimensionar imagen/m\u00e1scara - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T14:52:02.724240+00:00
+fetched_at: 2027-01-02T14:19:27.647940+00:00
 ---
 
 # Redimensionar imagen/máscara - ComfyUI Built-in Node Documentation - ComfyUI
@@ -15,22 +15,18 @@ Imagen
 
 Copiar páginaCopiar página
 
-El nodo Redimensionar Imagen/Máscara proporciona múltiples métodos para cambiar las dimensiones de una imagen o máscara de entrada.
+El nodo Resize Image/Mask proporciona múltiples métodos para cambiar las dimensiones de una imagen o máscara de entrada.
 
 Copiar páginaCopiar página
 
-El nodo Redimensionar Imagen/Máscara proporciona múltiples métodos para cambiar las dimensiones de una imagen o máscara de entrada. Puede escalar mediante un multiplicador, establecer dimensiones específicas, igualar el tamaño de otra entrada o ajustarse según la cantidad de píxeles, utilizando diversos métodos de interpolación para garantizar la calidad.
+El nodo Resize Image/Mask proporciona múltiples métodos para cambiar las dimensiones de una imagen o máscara de entrada. Puede escalar mediante un multiplicador, establecer dimensiones específicas, coincidir con el tamaño de otra entrada o ajustar según el recuento de píxeles, utilizando varios métodos de interpolación para la calidad.
 
-## 
+## Entradas
 
-​
-
-Entradas
-
-Parámetro| Descripción| Tipo de Dato| Obligatorio| Rango  
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`input`| La imagen o máscara que se va a redimensionar.| IMAGE o MASK| Sí| N/A  
-`resize_type`| El método utilizado para determinar el nuevo tamaño. Los parámetros requeridos cambian según el tipo seleccionado.| COMBO| Sí| `SCALE_BY`  
+`entrada`| La imagen o máscara que se va a redimensionar.| IMAGE o MASK| Sí| N/A  
+`tipo_de_redimensionado`| El método utilizado para determinar el nuevo tamaño. Los parámetros requeridos cambian según el tipo seleccionado.| COMBO| Sí| `SCALE_BY`  
 `SCALE_DIMENSIONS`  
 `SCALE_LONGER_DIMENSION`  
 `SCALE_SHORTER_DIMENSION`  
@@ -39,39 +35,39 @@ Parámetro| Descripción| Tipo de Dato| Obligatorio| Rango
 `SCALE_TOTAL_PIXELS`  
 `MATCH_SIZE`  
 `SCALE_TO_MULTIPLE`  
-`multiplier`| El factor de escala. Obligatorio cuando `resize_type` es `SCALE_BY` (predeterminado: 1.00).| FLOAT| No| 0.01 a 8.0  
-`width`| El ancho objetivo en píxeles. Obligatorio cuando `resize_type` es `SCALE_DIMENSIONS` o `SCALE_WIDTH` (predeterminado: 512).| INT| No| 0 a 8192  
-`height`| La altura objetivo en píxeles. Obligatorio cuando `resize_type` es `SCALE_DIMENSIONS` o `SCALE_HEIGHT` (predeterminado: 512).| INT| No| 0 a 8192  
-`crop`| El método de recorte a aplicar cuando las dimensiones no coinciden con la relación de aspecto. Solo disponible cuando `resize_type` es `SCALE_DIMENSIONS` o `MATCH_SIZE` (predeterminado: “center”).| COMBO| No| `"disabled"`  
+`STRETCH_TO_MULTIPLE`  
+`multiplier`| El factor de escala. Obligatorio cuando `tipo_de_redimensionado` es `SCALE_BY` (predeterminado: 1.00).| FLOAT| No| 0.01 a 8.0  
+`width`| La anchura objetivo en píxeles. Obligatorio cuando `tipo_de_redimensionado` es `SCALE_DIMENSIONS` o `SCALE_WIDTH` (predeterminado: 512).| INT| No| 0 a 16384  
+`height`| La altura objetivo en píxeles. Obligatorio cuando `tipo_de_redimensionado` es `SCALE_DIMENSIONS` o `SCALE_HEIGHT` (predeterminado: 512).| INT| No| 0 a 16384  
+`crop`| El método de recorte que se aplica cuando las dimensiones no coinciden con la relación de aspecto. Solo está disponible cuando `tipo_de_redimensionado` es `SCALE_DIMENSIONS` o `MATCH_SIZE` (predeterminado: “center”).| COMBO| No| `"disabled"`  
 `"center"`  
-`longer_size`| El tamaño objetivo para el lado más largo de la imagen. Obligatorio cuando `resize_type` es `SCALE_LONGER_DIMENSION` (predeterminado: 512).| INT| No| 0 a 8192  
-`shorter_size`| El tamaño objetivo para el lado más corto de la imagen. Obligatorio cuando `resize_type` es `SCALE_SHORTER_DIMENSION` (predeterminado: 512).| INT| No| 0 a 8192  
-`megapixels`| El número total objetivo de megapíxeles. Obligatorio cuando `resize_type` es `SCALE_TOTAL_PIXELS` (predeterminado: 1.0).| FLOAT| No| 0.01 a 16.0  
-`match`| Una imagen o máscara cuyas dimensiones se utilizarán para redimensionar la entrada. Obligatorio cuando `resize_type` es `MATCH_SIZE`.| IMAGE o MASK| No| N/A  
-`multiple`| El número por el que se hacen divisibles el ancho y la altura; útil para la alineación de latentes (por ejemplo, 8 o 64). Obligatorio cuando `resize_type` es `SCALE_TO_MULTIPLE` (predeterminado: 8).| INT| No| 1 a 8192  
-`scale_method`| El algoritmo de interpolación utilizado para el escalado (predeterminado: “area”).| COMBO| Sí| `"nearest-exact"`  
+`longer_size`| El tamaño objetivo para el lado más largo de la imagen. Obligatorio cuando `tipo_de_redimensionado` es `SCALE_LONGER_DIMENSION` (predeterminado: 512).| INT| No| 0 a 16384  
+`shorter_size`| El tamaño objetivo para el lado más corto de la imagen. Obligatorio cuando `tipo_de_redimensionado` es `SCALE_SHORTER_DIMENSION` (predeterminado: 512).| INT| No| 0 a 16384  
+`megapixels`| El número total objetivo de megapíxeles. Obligatorio cuando `tipo_de_redimensionado` es `SCALE_TOTAL_PIXELS` (predeterminado: 1.0).| FLOAT| No| 0.01 a 16.0  
+`match`| Una imagen o máscara cuyas dimensiones se usarán para redimensionar la entrada y que coincida con ellas. Obligatorio cuando `tipo_de_redimensionado` es `MATCH_SIZE`.| IMAGE o MASK| No| N/A  
+`multiple`| El número por el que se hacen divisibles la anchura y la altura; útil para la alineación de latentes (p. ej., 8 o 64). Obligatorio cuando `tipo_de_redimensionado` es `SCALE_TO_MULTIPLE` o `STRETCH_TO_MULTIPLE` (predeterminado: 8). `SCALE_TO_MULTIPLE` redimensiona al tamaño redondeado hacia abajo al múltiplo más cercano, que nunca es mayor que la entrada, y recorta al centro a ese tamaño; devuelve la entrada sin cambios cuando una dimensión es menor que `multiple`. `STRETCH_TO_MULTIPLE` reduce cada dimensión hasta el múltiplo más cercano sin recortar, pero nunca por debajo de `multiple`. Una dimensión menor que `multiple` se eleva hasta `multiple`.| INT| No| 1 a 16384  
+`método_de_escala`| El algoritmo de interpolación utilizado para el escalado (predeterminado: “area”).| COMBO| Sí| `"nearest-exact"`  
 `"bilinear"`  
 `"area"`  
 `"bicubic"`  
 `"lanczos"`  
+`"ravu"`  
   
-**Nota:** El parámetro `crop` solo está disponible y es relevante cuando `resize_type` está configurado como `SCALE_DIMENSIONS` o `MATCH_SIZE`. Al usar `SCALE_WIDTH` o `SCALE_HEIGHT`, la otra dimensión se escala automáticamente para mantener la relación de aspecto original.
+**Nota:** El parámetro `crop` solo está disponible y es relevante cuando `tipo_de_redimensionado` está establecido en `SCALE_DIMENSIONS` o `MATCH_SIZE`. Al usar `SCALE_WIDTH` o `SCALE_HEIGHT`, la otra dimensión se escala automáticamente para mantener la relación de aspecto original.
 
-## 
+## Salidas
 
-​
-
-Salidas
-
-Nombre de Salida| Descripción| Tipo de Dato  
+Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`resized`| La imagen o máscara redimensionada, que coincide con el tipo de dato de la entrada.| IMAGE o MASK  
+`resized`| La imagen o máscara redimensionada, que coincide con el tipo de datos de la entrada.| IMAGE o MASK  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeImageMaskNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `774795dae382b2baf828a1cbd8b860bad2e9c2977f9555d4ea1b282c8f8b0e12`
+**Source fingerprint (SHA-256):** `6155e5d5d98a2c7b14099bb42f4234f8da1a0fe714a10c16096546fbf6ad0a8c`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

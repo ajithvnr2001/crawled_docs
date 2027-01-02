@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/TextGenerateV2/
 title: Text generieren - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:18.562353+00:00
+fetched_at: 2027-01-02T14:19:29.304185+00:00
 ---
 
 # Text generieren - ComfyUI Built-in Node Documentation - ComfyUI
@@ -15,28 +15,31 @@ Text
 
 Seite kopierenSeite kopieren
 
-Der Node Generate Text verwendet ein CLIP-Modell, um aus einem Prompt Text zu erzeugen.
+Der Generate Text Node verwendet ein CLIP-Modell, um aus einem Prompt Text zu erzeugen.
 
 Seite kopierenSeite kopieren
 
-Der Node Generate Text verwendet ein CLIP-Modell, um aus einem Prompt Text zu erzeugen. Anders als der ältere Node mit einem einzelnen Anhang akzeptiert er erweiterbare Stapel von Bildern, Videos und Audiodateien als zusätzlichen Kontext, sodass Sie ein komplettes Referenzset in einem einzigen Node übergeben können. Sie steuern die Ausgabelänge, ob Sampling verwendet wird und ob die eigene Chat-Vorlage und der Thinking-Modus des Modells angewendet werden.
+Der Generate Text Node verwendet ein CLIP-Modell, um aus einem Prompt Text zu erzeugen. Anders als der ältere Node mit Einzelanhang akzeptiert er erweiterbare Stapel von Bildern, Videoclips und Audiodateien als zusätzlichen Kontext, sodass Sie einen gesamten Referenzsatz in einem Node einfüttern können. Sie steuern die Ausgabelänge, ob Sampling verwendet wird und ob das eigene Chat-Template und der Thinking-Modus des Modells angewendet werden. Ein verbundener Modellstatus trägt eine Unterhaltung über mehrere Turns hinweg.
 
 ## Eingaben
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`clip`| Das CLIP-Modell, das verwendet wird, um den Prompt zu tokenisieren und den Text zu erzeugen.| CLIP| Ja| -  
+`clip`| Das CLIP-Modell, das verwendet wird, um den Prompt zu tokenisieren und den Text zu generieren.| CLIP| Ja| -  
 `Prompt`| Der Prompt, der die Generierung steuert. Unterstützt mehrere Zeilen und dynamische Prompts (Standard: leerer String).| STRING| Ja| -  
-`Bilder`| Erweiterbare Gruppe von bis zu 50 Bildern, `image1` bis `image50`, die als visueller Kontext für das Modell dient.| AUTOGROW| Nein| 0 bis 50 Bilder  
-`Videos`| Erweiterbare Gruppe von bis zu 100 Videoeingaben, `video1` bis `video100`. Jedes Video ist ein Stapel von Frames, für die 24 FPS angenommen und die intern auf die Framerate des Modells unterabgetastet werden.| AUTOGROW| Nein| 0 bis 100 Videos  
-`Audios`| Erweiterbare Gruppe von bis zu 100 Audioeingaben, `audio1` bis `audio100`, die als Audiokontext für das Modell dient.| AUTOGROW| Nein| 0 bis 100 Audiodateien  
-`max_length`| Maximale Anzahl der zu erzeugenden Tokens (Standard: 512).| INT| Ja| 1 bis 32768  
-`sampling_mode`| `on` sampelt die Ausgabe und zeigt die unten aufgeführten Sampling-Parameter an. `off` erzeugt gierig ohne Zufalls-Sampling.| DYNAMIC_COMBO| Ja| `"on"`  
+`Bilder`| Erweiterbare Gruppe von bis zu 50 Bildern, `image1` bis `image50`, die als visueller Kontext für das Modell verwendet werden.| AUTOGROW| Nein| 0 bis 50 Bilder  
+`Videos`| Erweiterbare Gruppe von bis zu 100 Videoeingaben, `video1` bis `video100`. Jedes Video ist ein Stapel von Frames, für den 24 FPS angenommen werden und der intern auf die Bildrate des Modells heruntergesampelt wird.| AUTOGROW| Nein| 0 bis 100 Videoclips  
+`Audios`| Erweiterbare Gruppe von bis zu 100 Audioeingaben, `audio1` bis `audio100`, die als Audiokontext für das Modell verwendet werden.| AUTOGROW| Nein| 0 bis 100 Audiodateien  
+`max_length`| Maximale Anzahl an Token, die generiert werden (Standard: 512).| INT| Ja| 1 bis 32768  
+`sampling_mode`| `on` führt ein Sampling der Ausgabe durch und zeigt die unten stehenden Sampling-Parameter an. `off` generiert greedy ohne Zufalls-Sampling.| DYNAMIC_COMBO| Ja| `"on"`  
 `"off"`  
-`Nachdenken`| Arbeitet im Thinking-Modus, wenn das Modell dies unterstützt (Standard: False).| BOOLEAN| Nein| True oder False  
-`use_default_template`| Verwendet den eingebauten System-Prompt oder die Chat-Vorlage, falls das Modell eine besitzt (Standard: True). Erweiterter Parameter.| BOOLEAN| Nein| True oder False  
-`mtp`| Spekulative Dekodierung mit dem Multi-Token-Prediction-Kopf des Checkpoints. Ohne MTP-Gewichte hat dies keine Wirkung. `"auto"` passt die Draft-Tiefe und -Breite an die beobachteten Token-Übereinstimmungen und Ausführungskosten an, `"2"` bis `"5"` legen eine konstante Draft-Tiefe fest, und die `tree`-Modi fixieren sowohl Breite als auch Tiefe. Die gesampelte Ausgabe bleibt korrekt verteilt, unterscheidet sich jedoch für denselben Seed von der Nicht-MTP-Ausgabe (Standard: `"auto"`).| COMBO| Nein| `"auto"`  
+`Nachdenken`| Im Thinking-Modus arbeiten, wenn das Modell diesen unterstützt (Standard: False).| BOOLEAN| Nein| True oder False  
+`use_default_template`| Eingebautes System-Prompt oder Chat-Template verwenden, falls das Modell eines besitzt (Standard: True). Erweiterter Parameter.| BOOLEAN| Nein| True oder False  
+`mtp`| Spekulative Dekodierung. `"auto"` verwendet adaptives natives MTP, wenn verfügbar, andernfalls den gebündelten DFlash-Drafter, wenn einer vorhanden ist, und passt die Draft-Tiefe und -Breite an die beobachteten Token-Übereinstimmungen und Ausführungskosten an; `"2"` bis `"5"` legen eine konstante Draft-Tiefe fest, und die `tree`-Modi legen sowohl Breite als auch Tiefe fest. `"dflash8"` und `"dflash16"` legen die gebündelte DFlash-Verifizierungsbreite fest, und `"dflash auto"` passt zwischen ihnen an. `"off"` verwendet die normale Generierung. Die nativen MTP-Modi haben keine Wirkung auf Checkpoints ohne MTP-Gewichte. `"dflash8"`, `"dflash16"` und `"dflash auto"` benötigen einen Checkpoint mit einem DFlash-Drafter und werfen ohne einen einen Fehler (ein DFlash-Drafter funktioniert auch ohne nativen MTP-Head), und `"dflash16"` benötigt zusätzlich ein Backend mit Unterstützung für die 16-Zeilen-Verifikation. Die gesampelte Ausgabe unterscheidet sich bei gleichem Seed von der normalen Generierung (Standard: `"auto"`).| COMBO| Nein| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
@@ -45,34 +48,38 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `"tree2s2"`  
 `"tree3s1"`  
 `"tree4s1m8"`  
-`system_prompt`| Ersetzt den System-Prompt in der Chat-Vorlage des Modells. Wird ignoriert, wenn die Standardvorlage nicht verwendet wird. Verbinden Sie eine STRING-Eingabe, anstatt sie im Node einzugeben (Standard: leer).| STRING| Nein| -  
+`system_prompt`| Ersetzt den System-Prompt im Chat-Template des Modells. Wird ignoriert, wenn das Standard-Template nicht verwendet wird. Verbinden Sie eine STRING-Eingabe, anstatt im Node zu tippen (Standard: leer).| STRING| Nein| -  
+`model_state`| Setzt die von diesem Modellstatus gehaltene Unterhaltung fort und erweitert sie um diesen Turn. Der Prompt sollte ein einzelner Text-Turn sein.| MODEL_STATE| Nein| -  
   
 ### Sampling-Parameter (wenn `sampling_mode` `"on"` ist)
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`temperature`| Steuert die Zufälligkeit der Ausgabe. Niedrigere Werte machen die Ausgabe vorhersagbarer, höhere Werte kreativer (Standard: 0.7).| FLOAT| Ja| 0.01 bis 2.0  
-`top_k`| Begrenzt den Sampling-Pool auf die K wahrscheinlichsten nächsten Tokens. Ein Wert von 0 deaktiviert den Filter (Standard: 64).| INT| Ja| 0 bis 1000  
-`top_p`| Nucleus-Sampling: behält die kleinste Menge der wahrscheinlichsten Tokens, deren kumulative Wahrscheinlichkeit diesen Wert erreicht (Standard: 0.95).| FLOAT| Ja| 0.0 bis 1.0  
+`temperature`| Steuert die Zufälligkeit der Ausgabe. Niedrigere Werte machen die Ausgabe vorhersehbarer, höhere Werte kreativer (Standard: 0.7).| FLOAT| Ja| 0.01 bis 2.0  
+`top_k`| Begrenzt den Sampling-Pool auf die K wahrscheinlichsten nächsten Token. Ein Wert von 0 deaktiviert den Filter (Standard: 64).| INT| Ja| 0 bis 1000  
+`top_p`| Nucleus-Sampling: behält die kleinste Menge der wahrscheinlichsten Token, deren kumulative Wahrscheinlichkeit diesen Wert erreicht (Standard: 0.95).| FLOAT| Ja| 0.0 bis 1.0  
 `min_p`| Mindestwahrscheinlichkeit, die ein Token erreichen muss, um im Pool zu bleiben (Standard: 0.05).| FLOAT| Ja| 0.0 bis 1.0  
-`repetition_penalty`| Bestraft bereits erzeugte Tokens, um Wiederholungen zu reduzieren. Ein Wert von 1.0 bewirkt keine Strafe (Standard: 1.05).| FLOAT| Ja| 0.0 bis 5.0  
-`presence_penalty`| Bestraft neue Tokens danach, ob sie bisher im Text vorkamen, und ermutigt das Modell, zu neuen Themen zu wechseln (Standard: 0.0).| FLOAT| Ja| 0.0 bis 5.0  
+`repetition_penalty`| Bestraft Token, die bereits generiert wurden, um Wiederholungen zu reduzieren. Ein Wert von 1.0 bedeutet keine Bestrafung (Standard: 1.05).| FLOAT| Ja| 0.0 bis 5.0  
+`presence_penalty`| Bestraft neue Token danach, ob sie bereits im bisherigen Text vorgekommen sind, und ermutigt das Modell, zu neuen Themen zu wechseln (Standard: 0.0).| FLOAT| Ja| 0.0 bis 5.0  
 `seed`| Zahl zur Initialisierung des Zufallszahlengenerators für reproduzierbare Ergebnisse (Standard: 0).| INT| Ja| 0 bis 18446744073709551615  
   
-**Hinweis:** Die oben genannten Sampling-Parameter existieren nur, wenn `sampling_mode` `"on"` ist. Bei `"off"` erzeugt der Node Text ohne Zufalls-Sampling, und die Parameter sind ausgeblendet. **Hinweis:** Wenn die Ausgabe des Modells einen Reasoning-Block mit `<think>` öffnet, teilt der Node ihn auf: `generated_text` enthält die Antwort und `thinking` enthält das Reasoning, wobei das öffnende Tag entfernt wurde. Andernfalls enthält `generated_text` alles, was das Modell erzeugt hat, und `thinking` ist leer. Reasoning, das durch `max_length` abgeschnitten wurde, bleibt in `generated_text`.
+**Hinweis:** Verbinden Sie einen `model_state`, der von einem früheren Turn oder von Save Model State zurückgegeben wurde, um eine Unterhaltung fortzusetzen: Der Turn wird an diesen Status angehängt und eine Kopie zurückgegeben, sodass derselbe Status wiederverwendet werden kann. Wenn der Status bereits eine Unterhaltung enthält, wird `system_prompt` nicht erneut gesendet. **Hinweis:** Die oben genannten Sampling-Parameter existieren nur, wenn `sampling_mode` `"on"` ist. Bei `"off"` generiert der Node Text ohne Zufalls-Sampling und die Parameter sind ausgeblendet. **Hinweis:** Wenn die Ausgabe des Modells einen Reasoning-Block mit `<think>` öffnet, teilt der Node ihn auf: `generated_text` enthält die Antwort und `thinking` enthält die Begründung mit entferntem öffnendem Tag. Andernfalls enthält `generated_text` alles, was das Modell erzeugt hat, und `thinking` ist leer. Reasoning, das durch `max_length` abgeschnitten wurde, bleibt in `generated_text`.
 
 ## Ausgaben
 
-Ausgabenname| Beschreibung| Datentyp  
+Ausgabename| Beschreibung| Datentyp  
 ---|---|---  
-`generated_text`| Der vom Modell erzeugte Text, wobei ein etwaiger Reasoning-Block in die Ausgabe `thinking` ausgelagert wird.| STRING  
-`thinking`| Der vom Modell erzeugte Reasoning-Block mit entferntem öffnendem Tag `<think>`. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat.| STRING  
+`Generierter Text`| Der vom Modell generierte Text, wobei ein etwaiger Reasoning-Block in die Ausgabe `thinking` abgetrennt wird.| STRING  
+`Denken`| Der vom Modell erzeugte Reasoning-Block mit entferntem öffnendem `<think>`-Tag. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat.| STRING  
+`model_state`| Eine Kopie des Eingabestatus, erweitert um diesen Turn; die Eingabe bleibt unverändert.| MODEL_STATE  
   
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/de.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `b61210726faa495a342a5eaaebe64f800ec1d2af4e2fc1321d8c3d7c594bd9ca`
+**Source fingerprint (SHA-256):** `714f5044d4b47be63287151e9e2fe1f0986d69d1e92aaef0e47333e823aad287`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 
@@ -80,4 +87,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/TextGenerateV2.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/TextGenerateV2)
 
-[Text kürzen](https://docs.comfy.org/de/built-in-nodes/TruncateText)[Und](https://docs.comfy.org/de/built-in-nodes/ComfyAndNode)
+[Text kürzen](https://docs.comfy.org/de/built-in-nodes/TruncateText)[Ideogram 4.6 Magic Prompt](https://docs.comfy.org/de/built-in-nodes/Ideogram46MagicPrompt)

@@ -1,0 +1,71 @@
+---
+url: https://docs.comfy.org/built-in-nodes/MetaMuseVideoExtendApi/
+title: Meta Muse Video Extend - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2027-01-02T14:19:16.570256+00:00
+---
+
+# Meta Muse Video Extend - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/built-in-nodes/MetaMuseVideoExtendApi/
+
+Meta
+
+# Meta Muse Video Extend - ComfyUI Built-in Node Documentation
+
+Copy pageCopy page
+
+Meta Muse Video Extend continues an existing video guided by a text prompt, using Meta’s Muse Video model.
+
+Copy pageCopy page
+
+Meta Muse Video Extend continues an existing video guided by a text prompt, using Meta’s Muse Video model.
+
+## Inputs
+
+### Common Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`model`| Model to use.| DYNAMIC_COMBO| Yes| `"muse-video-2.0"`  
+  
+Selecting a model in the list shows the settings that model supports. The only available model is `muse-video-2.0`; its settings are listed below.
+
+### muse-video-2.0 Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`video`| Video to extend. Billed per second of input video.| VIDEO| Yes| 4 to 30 seconds  
+`prompt`| Describes how the video continues (at least 1 character).| STRING| Yes| Multiline text (at least 1 character)  
+`ratio`| Aspect ratio of the output video.| COMBO| Yes| `"16:9"`  
+`"9:16"`  
+`"4:3"`  
+`"3:4"`  
+`"1:1"`  
+`"21:9"`  
+`duration`| Length of the added video in seconds (default: 10).| INT| Yes| 4 to 30  
+`seed`| Seed to determine if node should re-run; the API has no seed, so actual results are nondeterministic regardless of this value (default: 42).| INT| Yes| 0 to 2147483647  
+  
+**Note:** The input video must be 24 fps, at least 4 seconds long, at most 50 MB when encoded as MP4, and one of these sizes: 1280x720, 720x1280, 960x720, 720x960, 720x720 or 1680x720. The prompt must contain at least one character.
+
+## Outputs
+
+Output Name| Description| Data Type  
+---|---|---  
+`VIDEO`| The extended video with audio.| VIDEO  
+  
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MetaMuseVideoExtendApi/en.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `8a770cf07270fb8e00b48470ff2f516434603cf9fafd0b3cfc57071cf89c05ef`
+
+Last modified on January 1, 2027
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/MetaMuseVideoExtendApi.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/MetaMuseVideoExtendApi)
+
+[Meta Muse Video Edit](https://docs.comfy.org/built-in-nodes/MetaMuseVideoEditApi)[Viggle Video Remix](https://docs.comfy.org/built-in-nodes/ViggleVideoRemixNode)

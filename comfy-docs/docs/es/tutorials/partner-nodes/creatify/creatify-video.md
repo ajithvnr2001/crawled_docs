@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/creatify/creatify-video/
 title: Creatify en ComfyUI: anuncios en video con Boreal-H3 y avatares Aurora 2.0 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:48:16.043030+00:00
+fetched_at: 2027-01-02T14:19:24.529628+00:00
 ---
 
 # Creatify en ComfyUI: anuncios en video con Boreal-H3 y avatares Aurora 2.0 - ComfyUI
@@ -30,7 +30,7 @@ Ejecuta Creatify en ComfyUI con tres nodos asociados: Boreal-H3 de texto, fotogr
 
 Copiar páginaCopiar página
 
-Creatify es una plataforma de anuncios en video con IA. Tres nodos asociados incorporan dos de sus modelos a ComfyUI: **Boreal-H3** , un modelo H3 entrenado posteriormente para anuncios en video, y **Aurora 2.0** , que convierte una foto junto con un clip de voz o de canción en un video de una persona que habla o canta. Los tres se ejecutan en los servidores de Creatify mediante la API de Comfy. No se descarga nada ni se usa una GPU local; necesitas una cuenta de Comfy con créditos. Cada render se factura según la resolución y la duración.
+Creatify es una plataforma de anuncios en video con IA. Tres nodos asociados incorporan dos de sus modelos a ComfyUI: **Boreal-H3** , un modelo H3 entrenado posteriormente para anuncios en video, y **Aurora 2.0** , que convierte una foto junto con un clip de voz o de canción en un video de una persona que habla o canta. Los tres flujos de trabajo de Boreal-H3 tienen su propia página: [Creatify Boreal-H3](https://docs.comfy.org/es/tutorials/partner-nodes/creatify/boreal-h3). Los tres se ejecutan en los servidores de Creatify mediante la API de Comfy. No se descarga nada ni se usa una GPU local; necesitas una cuenta de Comfy con créditos. Cada render se factura según la resolución y la duración.
 
 Para usar los Nodos asociados, debes asegurarte de haber iniciado sesión correctamente y de estar utilizando un entorno de red permitido. Consulta la sección [Descripción general de los Nodos asociados](https://docs.comfy.org/es/tutorials/partner-nodes/overview) de la documentación para conocer los requisitos específicos de uso de los Nodos asociados.
 
@@ -53,9 +53,29 @@ Agrega el nodo **Creatify Boreal-H3 Reference to Video** para construir la escen
 
 ## Aurora 2.0: Avatar
 
-Agrega el nodo **Creatify Aurora 2.0 Avatar** , carga una foto y un clip de audio, y devuelve un video de una persona hablando o cantando con la misma duración que el audio, sin modificarlo.
+Agrega el nodo **Creatify Aurora 2.0 Avatar** y carga un retrato y un clip de voz o canción. El clip dura lo mismo que el audio y mantiene el audio sin cambios.
 
-  * La foto necesita al menos 256 píxeles por lado y una relación entre 1:4 y 4:1. El video conserva esa relación.
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Creatify Aurora 2.0: Talking Avatar” en Template Library
+
+**Materiales de entrada**
+
+## glitter_girl_portrait.png
+
+Retrato de frente. El video mantiene su relación de aspecto
+
+## glitter_girl_speech.flac
+
+Pista de voz de 10 segundos. El clip dura exactamente lo mismo
+
+Si abres la plantilla desde Template Library, se cargan ambos archivos automáticamente. Si en su lugar importas el JSON descargado, descarga los dos archivos y selecciónalos en los nodos de imagen y audio.
+
+  * La foto necesita al menos 256 píxeles por lado y una relación entre 1:4 y 4:1. El video mantiene esa relación.
   * El audio puede durar hasta 60 segundos, o 14 segundos en 2k, así que usa 1080p para clips más largos.
   * La resolución es 480p, 720p (predeterminada), 1080p o 2k.
   * `text_prompt` es opcional y puede describir la escena, la cámara, la iluminación, la expresión o el movimiento.
@@ -66,10 +86,12 @@ Aurora 2.0 cobra por segundo de audio. Su salida no es reproducible: `seed` solo
 
 Los nodos replican los endpoints de la API de Creatify: [Boreal-H3](https://docs.creatify.ai/api-documentation/boreal/model-boreal-h3) y [Aurora 2.0](https://docs.creatify.ai/api-documentation/aurora/model-aurora-2).
 
+Última modificación el 1 de enero de 2027
+
 ¿Esta página le ayudó?
 
 SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/tutorials/partner-nodes/creatify/creatify-video.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/tutorials/partner-nodes/creatify/creatify-video)
 
-[Crystal Video Upscale](https://docs.comfy.org/es/tutorials/partner-nodes/clarityai/crystal-video-upscale)[Gemini Omni Flash 1.2](https://docs.comfy.org/es/tutorials/partner-nodes/google/gemini-omni-flash-1-2)
+[Creatify Boreal-H3](https://docs.comfy.org/es/tutorials/partner-nodes/creatify/boreal-h3)[Recast Pro](https://docs.comfy.org/es/tutorials/partner-nodes/fal/recast-pro)

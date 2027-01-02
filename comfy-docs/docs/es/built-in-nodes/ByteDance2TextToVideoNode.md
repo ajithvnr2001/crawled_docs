@@ -1,57 +1,71 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/ByteDance2TextToVideoNode/
-title: ByteDance Seedance 2.0 Texto a Video - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seedance 2.6 de texto a v\u00eddeo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:34.670995+00:00
+fetched_at: 2027-01-02T14:19:28.858085+00:00
 ---
 
-# ByteDance Seedance 2.0 Texto a Video - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seedance 2.6 de texto a vídeo - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/ByteDance2TextToVideoNode/
 
 Bytedance
 
-# ByteDance Seedance 2.0 Texto a Video - ComfyUI Built-in Node Documentation
+# ByteDance Seedance 2.6 de texto a vídeo - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
-Este nodo genera un video a partir de un prompt de texto usando los modelos Seedance 2.5 o 2.0 de ByteDance.
+Este nodo genera un video a partir de un prompt de texto utilizando los modelos Seedance 2.6, 2.5 o 2.0 de ByteDance.
 
 Copiar páginaCopiar página
 
-Este nodo genera un video a partir de un prompt de texto usando los modelos Seedance 2.5 o 2.0 de ByteDance. Envía el prompt al modelo seleccionado, espera a que el video termine de procesarse y devuelve el archivo de video resultante. Seleccionar el modelo `Seedance 2.5 Draft` genera una vista previa rápida en 480p; conecta la salida `draft_task_id` resultante al nodo ByteDance Seedance 2.5 Draft to Final Video para generar el video final en 1080p.
+Este nodo genera un video a partir de un prompt de texto utilizando los modelos Seedance 2.6, 2.5 o 2.0 de ByteDance. Envía el prompt al modelo seleccionado, espera a que el video termine de procesarse y devuelve el archivo de video resultante. Seleccionar el modelo `Seedance 2.5 Draft` genera en su lugar una vista previa rápida en 480p; conecta el `draft_task_id` resultante al nodo ByteDance Seedance 2.5 Draft to Final Video para renderizar el final en 1080p o 4k.
 
-## 
+## Entradas
 
-​
-
-Entradas
-
-### 
-
-​
-
-Entradas comunes
+### Entradas comunes
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`modelo`| El modelo Seedance que se usará para la generación de video. Seedance 2.5 es el modelo más reciente, compatible con videos de hasta 30 segundos y salida mp4; Seedance 2.5 Draft genera una vista previa rápida en 480p cuya salida `draft_task_id` genera el video final en 1080p en el nodo ByteDance Seedance 2.5 Draft to Final Video; Seedance 2.0 es para máxima calidad y 4k; Seedance 2.0 Fast es para optimización de velocidad; Seedance 2.0 Mini es para la generación más rápida y de menor costo. Al seleccionar un modelo, se muestran entradas adicionales para el prompt, la resolución, la relación de aspecto, la duración y la generación de audio.| DYNAMIC_COMBO| Sí| `"Seedance 2.5"`  
+`modelo`| El modelo Seedance que se usará para la generación de video. Seedance 2.6 es el modelo más reciente, compatible con videos de 720p a 4k de hasta 30 segundos y salida mp4; Seedance 2.6 Flash para videos de 480p a 1080p de menor costo de hasta 30 segundos; Seedance 2.5 admite videos de 480p a 4k de hasta 30 segundos y salida mp4; Seedance 2.5 Draft renderiza una vista previa rápida en 480p cuyo resultado `draft_task_id` renderiza el resultado final en 1080p o 4k en el nodo ByteDance Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash para videos de 480p y 720p de hasta 30 segundos; Seedance 2.0 es para máxima calidad y 4k; Seedance 2.0 Fast está optimizado para la velocidad; Seedance 2.0 Mini es para la generación más rápida y de menor costo. Al seleccionar un modelo se muestran entradas adicionales para el prompt, la resolución, la relación de aspecto, la duración y la generación de audio.| DYNAMIC_COMBO| Sí| `"Seedance 2.6"`  
+`"Seedance 2.6 Flash"`  
+`"Seedance 2.5"`  
 `"Seedance 2.5 Draft"`  
+`"Seedance 2.5 Flash"`  
 `"Seedance 2.0"`  
 `"Seedance 2.0 Fast"`  
 `"Seedance 2.0 Mini"`  
-`semilla`| Controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de `seed`. (predeterminado: 0)| INT| No| 0 a 2147483647  
+`semilla`| Controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de seed. (predeterminado: 0)| INT| No| 0 a 2147483647  
 `marca_de_agua`| Indica si se debe agregar una marca de agua al video. (predeterminado: False) Esta es una configuración avanzada.| BOOLEAN| No| True / False  
   
-### 
+### Entradas de Seedance 2.6
 
-​
-
-Entradas de Seedance 2.5
+Estas entradas aparecen cuando se selecciona `Seedance 2.6`.
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`prompt`| Prompt de texto para la generación de video. Pon las líneas habladas entre comillas dobles para dirigir el diálogo generado.| STRING| Sí| —  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado.| STRING| Sí| —  
+`resolution`| Resolución del video de salida. Use el valor exacto en minúsculas `"4k"` para renderizar en 4k. (predeterminado: `"720p"`)| COMBO| Sí| `"720p"`  
+`"1080p"`  
+`"4k"`  
+`ratio`| Relación de aspecto del video de salida. (predeterminado: `"16:9"`)| COMBO| Sí| `"16:9"`  
+`"4:3"`  
+`"1:1"`  
+`"3:4"`  
+`"9:16"`  
+`"21:9"`  
+`"adaptive"`  
+`duration`| Duración del video de salida en segundos. (predeterminado: 5)| INT| Sí| 4 a 30  
+`generate_audio`| Habilita la generación de audio para el video de salida. (predeterminado: True)| BOOLEAN| Sí| True / False  
+`output_format`| Formato de contenedor del video de salida. (predeterminado: `"mp4"`)| COMBO| Sí| `"mp4"`  
+  
+### Entradas de Seedance 2.6 Flash
+
+Estas entradas aparecen cuando se selecciona `Seedance 2.6 Flash`.
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado.| STRING| Sí| —  
 `resolution`| Resolución del video de salida. (predeterminado: `"720p"`)| COMBO| Sí| `"480p"`  
 `"720p"`  
 `"1080p"`  
@@ -66,19 +80,51 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `generate_audio`| Habilita la generación de audio para el video de salida. (predeterminado: True)| BOOLEAN| Sí| True / False  
 `output_format`| Formato de contenedor del video de salida. (predeterminado: `"mp4"`)| COMBO| Sí| `"mp4"`  
   
-### 
+### Entradas de Seedance 2.5
 
-​
-
-Entradas de Seedance 2.5 Draft
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado.| STRING| Sí| —  
+`resolution`| Resolución del video de salida. Use el valor exacto en minúsculas `"4k"` para renderizar en 4k. El modelo Seedance 2.5 Draft renderiza solo en 480p; para obtener 4k, renderice el resultado final del borrador con el nodo ByteDance Seedance 2.5 Draft to Final Video y configure el `resolution` de ese nodo en `"4k"` (su valor predeterminado es `"1080p"`). Si vuelve a ejecutar el Draft, configure primero su control de seed en fijo (o pegue en ese nodo el `draft_task_id` del borrador que revisó); de lo contrario, la nueva ejecución crea un borrador nuevo y el resultado final no coincidirá con el que revisó. (predeterminado: `"720p"`)| COMBO| Sí| `"480p"`  
+`"720p"`  
+`"1080p"`  
+`"4k"`  
+`ratio`| Relación de aspecto del video de salida. (predeterminado: `"16:9"`)| COMBO| Sí| `"16:9"`  
+`"4:3"`  
+`"1:1"`  
+`"3:4"`  
+`"9:16"`  
+`"21:9"`  
+`"adaptive"`  
+`duration`| Duración del video de salida en segundos. (predeterminado: 5)| INT| Sí| 4 a 30  
+`generate_audio`| Habilita la generación de audio para el video de salida. (predeterminado: True)| BOOLEAN| Sí| True / False  
+`output_format`| Formato de contenedor del video de salida. (predeterminado: `"mp4"`)| COMBO| Sí| `"mp4"`  
+  
+### Entradas de Seedance 2.5 Draft
 
 Estas entradas aparecen cuando se selecciona `Seedance 2.5 Draft`. El conjunto de parámetros coincide con el de Seedance 2.5 anterior, excepto que `resolution` ofrece solo `"480p"` (predeterminado `"480p"`).
 
-### 
+### Entradas de Seedance 2.5 Flash
 
-​
+Estas entradas aparecen cuando se selecciona `Seedance 2.5 Flash`.
 
-Entradas de Seedance 2.0
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado.| STRING| Sí| —  
+`resolution`| Resolución del video de salida. (predeterminado: `"720p"`)| COMBO| Sí| `"480p"`  
+`"720p"`  
+`ratio`| Relación de aspecto del video de salida. (predeterminado: `"16:9"`)| COMBO| Sí| `"16:9"`  
+`"4:3"`  
+`"1:1"`  
+`"3:4"`  
+`"9:16"`  
+`"21:9"`  
+`"adaptive"`  
+`duration`| Duración del video de salida en segundos. (predeterminado: 5)| INT| Sí| 4 a 30  
+`generate_audio`| Habilita la generación de audio para el video de salida. (predeterminado: True)| BOOLEAN| Sí| True / False  
+`output_format`| Formato de contenedor del video de salida. (predeterminado: `"mp4"`)| COMBO| Sí| `"mp4"`  
+  
+### Entradas de Seedance 2.0
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -97,11 +143,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `duration`| Duración del video de salida en segundos. (predeterminado: 7)| INT| Sí| 4 a 15  
 `generate_audio`| Habilita la generación de audio para el video de salida. (predeterminado: True)| BOOLEAN| Sí| True / False  
   
-### 
-
-​
-
-Entradas de Seedance 2.0 Fast y Seedance 2.0 Mini
+### Entradas de Seedance 2.0 Fast y Seedance 2.0 Mini
 
 Compartidas por Seedance 2.0 Fast y Seedance 2.0 Mini; ambos modelos exponen los mismos parámetros.
 
@@ -120,24 +162,22 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `duration`| Duración del video de salida en segundos. (predeterminado: 7)| INT| Sí| 4 a 15  
 `generate_audio`| Habilita la generación de audio para el video de salida. (predeterminado: True)| BOOLEAN| Sí| True / False  
   
-**Nota:** El selector `model` es dinámico; las entradas que se muestran en cada sección de modelo aparecen cuando se selecciona ese modelo. El prompt debe tener al menos 1 carácter después de eliminar los espacios en blanco. Los límites de resolución y duración dependen del modelo seleccionado: Seedance 2.5 admite 480p/720p/1080p y de 4 a 30 segundos, Seedance 2.0 admite 480p/720p/1080p/4k y de 4 a 15 segundos, y Seedance 2.0 Fast y Seedance 2.0 Mini admiten solo 480p/720p y de 4 a 15 segundos; Seedance 2.5 Draft admite solo 480p y de 4 a 30 segundos. Cada ejecución devuelve su ID de tarea como `draft_task_id`, pero solo el ID de una ejecución de `Seedance 2.5 Draft` puede ser renderizado por el nodo ByteDance Seedance 2.5 Draft to Final Video, por lo que con cualquier otro modelo la salida debe dejarse desconectada; de lo contrario, la ejecución falla. El valor de `seed` solo controla si el nodo se vuelve a ejecutar; no hace que los resultados sean deterministas.
+**Nota:** El selector `model` es dinámico; las entradas que se muestran en cada sección de modelo aparecen cuando se selecciona ese modelo. El prompt debe tener al menos 1 carácter después de eliminar los espacios en blanco. Los límites de resolución y duración dependen del modelo seleccionado: Seedance 2.5 admite 480p/720p/1080p/4k y de 4 a 30 segundos, Seedance 2.0 admite 480p/720p/1080p/4k y de 4 a 15 segundos, y Seedance 2.0 Fast y Seedance 2.0 Mini admiten solo 480p/720p y de 4 a 15 segundos; Seedance 2.5 Draft admite solo 480p y de 4 a 30 segundos. Seedance 2.5 Flash admite 480p/720p y de 4 a 30 segundos. Seedance 2.6 admite 720p/1080p/4k y de 4 a 30 segundos. Seedance 2.6 Flash admite 480p/720p/1080p y de 4 a 30 segundos. Cada ejecución devuelve su ID de tarea como `draft_task_id`, pero solo el ID de una ejecución de `Seedance 2.5 Draft` puede ser renderizado por el nodo ByteDance Seedance 2.5 Draft to Final Video, por lo que con cualquier otro modelo la salida debe dejarse sin conectar; de lo contrario, la ejecución falla. El valor de `seed` solo controla si el nodo se vuelve a ejecutar; no hace que los resultados sean deterministas.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
 `video`| El archivo de video generado.| VIDEO  
-`draft_task_id`| ID de tarea devuelto por la ejecución. Solo una ejecución de `Seedance 2.5 Draft` produce un borrador que el nodo ByteDance Seedance 2.5 Draft to Final Video puede renderizar; con cualquier otro modelo, la salida debe dejarse desconectada, de lo contrario la ejecución falla.| STRING  
+`draft_task_id`| ID de tarea devuelto por la ejecución. Solo una ejecución de `Seedance 2.5 Draft` produce un borrador que el nodo ByteDance Seedance 2.5 Draft to Final Video puede renderizar; con cualquier otro modelo la salida debe dejarse sin conectar; de lo contrario, la ejecución falla.| STRING  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2TextToVideoNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `2abad0c4eab5a1286c8da9237bcec52b275c40188b3b7dc9eede5d5f4cbb11d3`
+**Source fingerprint (SHA-256):** `a160c6c29bbf51b42bfdac66e6a8ca7e235db02ffde53dfb6188081521aaf81a`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 
@@ -145,4 +185,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/ByteDance2TextToVideoNode.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/ByteDance2TextToVideoNode)
 
-[ByteDance Seedance 2.5 Referencia a vídeo](https://docs.comfy.org/es/built-in-nodes/ByteDance2ReferenceNodeV2)[Crear asset de video usando ByteDance](https://docs.comfy.org/es/built-in-nodes/ByteDanceCreateVideoAsset)
+[ByteDance Seedance 2.6 de referencia a vídeo](https://docs.comfy.org/es/built-in-nodes/ByteDance2ReferenceNodeV2)[Crear asset de video usando ByteDance](https://docs.comfy.org/es/built-in-nodes/ByteDanceCreateVideoAsset)

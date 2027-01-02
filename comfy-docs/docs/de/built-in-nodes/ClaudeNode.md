@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/ClaudeNode/
 title: Anthropic Claude - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:37:07.494868+00:00
+fetched_at: 2027-01-02T14:19:30.270727+00:00
 ---
 
 # Anthropic Claude - ComfyUI Built-in Node Documentation - ComfyUI
@@ -15,26 +15,28 @@ Anthropic
 
 Seite kopierenSeite kopieren
 
-Erzeugt Textantworten von den Claude-Modellen von Anthropic.
+Generieren Sie Textantworten mit den Claude-Modellen von Anthropic.
 
 Seite kopierenSeite kopieren
 
-Erzeugt Textantworten von den Claude-Modellen von Anthropic. Geben Sie einen Text-Prompt und optional ein oder mehrere Bilder für multimodalen Kontext an; der Node gibt die vom Modell generierte Textantwort zurück.
+Generieren Sie Textantworten mit den Claude-Modellen von Anthropic. Geben Sie einen Text-Prompt und optional ein oder mehrere Bilder als multimodalen Kontext an; der Node gibt die vom Modell generierte Textantwort zurück.
 
 ## Eingaben
 
-Die Eingaben sind in gemeinsame Einstellungen, modellspezifische Einstellungen, die angezeigt werden, wenn ein Modell ausgewählt wird, und optionale Referenzbilder unterteilt.
+Die Eingaben sind in gemeinsame Einstellungen, modellspezifische Einstellungen, die bei Auswahl eines Modells erscheinen, und optionale Referenzbilder gruppiert.
 
 ### Gemeinsame Eingaben
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`Modell`| Das Claude-Modell, das zum Generieren der Antwort verwendet wird. Durch Auswahl eines Modells werden unten modellspezifische Einstellungen eingeblendet.| DYNAMIC_COMBO| Ja| `"Opus 5.5"`  
+`Modell`| Das Claude-Modell, das zur Generierung der Antwort verwendet wird. Bei Auswahl eines Modells werden unten die modellspezifischen Einstellungen eingeblendet.| DYNAMIC_COMBO| Ja| `"Opus 5.6"`  
+`"Opus 5.5"`  
 `"Opus 5"`  
 `"Opus 4.8"`  
 `"Fable 5.2"`  
 `"Fable 5.1"`  
 `"Fable 5"`  
+`"Sonnet 5.6"`  
 `"Sonnet 5.5"`  
 `"Sonnet 5"`  
 `"Opus 4.7"`  
@@ -45,16 +47,16 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `Seed`| Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. (Standard: 0)| INT| Ja| 0 bis 2147483647  
 `System-Prompt`| Grundlegende Anweisungen, die das Verhalten des Modells bestimmen. (Standard: leerer String)| STRING| Nein| N/A  
   
-### Opus 5.5, Opus 5, Fable 5.2, Fable 5.1 und Fable 5 Eingaben
+### Opus 5.6, Opus 5.5, Opus 5, Fable 5.2, Fable 5.1, Fable 5 und Sonnet 5.6 Eingaben
 
-Diese fünf Modelle verwenden dieselben Einstellungen. Sie bieten keine Temperatureinstellung, und Reasoning ist immer aktiviert.
+Diese sieben Modelle verwenden dieselben Einstellungen. Sie bieten keine Temperatureinstellung und das Reasoning ist immer aktiviert.
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`max_tokens`| Maximale Anzahl zu generierender Tokens (enthält Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 1024 bis 64000 (Opus 5.5)  
+`max_tokens`| Maximale Anzahl von Tokens, die generiert werden (einschließlich Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 1024 bis 64000 (Opus 5.6, Opus 5.5, Sonnet 5.6)  
 8192 bis 64000 (Fable 5.2)  
 4096 bis 64000 (Opus 5, Fable 5.1, Fable 5)  
-`reasoning_effort`| Aufwand für erweitertes Thinking. Reasoning ist für dieses Modell immer aktiviert. (Standard: “high”)| COMBO| Ja| `"low"`  
+`reasoning_effort`| Aufwand für erweitertes Denken. Reasoning ist für dieses Modell immer aktiviert. (Standard: “high”)| COMBO| Ja| `"low"`  
 `"medium"`  
 `"high"`  
 `"xhigh"`  
@@ -66,9 +68,9 @@ Diese drei Modelle verwenden dieselben Einstellungen. Sie bieten keine Temperatu
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`max_tokens`| Maximale Anzahl zu generierender Tokens (enthält Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 1024 bis 64000 (Sonnet 5.5)  
+`max_tokens`| Maximale Anzahl von Tokens, die generiert werden (einschließlich Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 1024 bis 64000 (Sonnet 5.5)  
 4096 bis 64000 (Opus 4.8, Sonnet 5)  
-`reasoning_effort`| Aufwand für erweitertes Thinking. `"off"` deaktiviert Reasoning. (Standard: “off”)| COMBO| Ja| `"off"`  
+`reasoning_effort`| Aufwand für erweitertes Denken. `"off"` deaktiviert Reasoning. (Standard: “off”)| COMBO| Ja| `"off"`  
 `"low"`  
 `"medium"`  
 `"high"`  
@@ -81,14 +83,14 @@ Diese drei Modelle verwenden dieselben Einstellungen.
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`max_tokens`| Maximale Anzahl zu generierender Tokens (enthält Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 4096 bis 64000  
-`temperature`| Steuert die Zufälligkeit. 0.0 ist deterministisch, 1.0 ist am zufälligsten. Wird für Opus 4.7 und jedes Modell ignoriert, wenn `reasoning_effort` gesetzt ist. (Standard: 1.0)| FLOAT| Ja| 0.0 bis 1.0 (Schrittweite: 0.01)  
-`reasoning_effort`| Aufwand für erweitertes Thinking. `"off"` deaktiviert Reasoning. (Standard: “off”)| COMBO| Ja| `"off"`  
+`max_tokens`| Maximale Anzahl von Tokens, die generiert werden (einschließlich Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 4096 bis 64000  
+`temperature`| Steuert die Zufälligkeit. 0.0 ist deterministisch, 1.0 ist am zufälligsten. Wird für Opus 4.7 und jedes Modell ignoriert, wenn `reasoning_effort` gesetzt ist. (Standard: 1.0)| FLOAT| Ja| 0.0 bis 1.0 (Schritt: 0.01)  
+`reasoning_effort`| Aufwand für erweitertes Denken. `"off"` deaktiviert Reasoning. (Standard: “off”)| COMBO| Ja| `"off"`  
 `"low"`  
 `"medium"`  
 `"high"`  
   
-`reasoning_effort` bietet `"off"`, `"low"`, `"medium"` und `"high"` für alle drei Modelle. Opus 4.7, Opus 4.6 und Sonnet 4.6 akzeptieren zusätzlich `"max"`, und Opus 4.7 akzeptiert außerdem `"xhigh"`.
+`reasoning_effort` bietet bei allen drei Modellen `"off"`, `"low"`, `"medium"` und `"high"`. Opus 4.7, Opus 4.6 und Sonnet 4.6 akzeptieren zusätzlich `"max"`, und Opus 4.7 akzeptiert außerdem `"xhigh"`.
 
 ### Haiku 4.5 Eingaben
 
@@ -96,39 +98,41 @@ Dieses Modell bietet keine `reasoning_effort`-Einstellung.
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`max_tokens`| Maximale Anzahl zu generierender Tokens (enthält Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 4096 bis 64000  
-`temperature`| Steuert die Zufälligkeit. 0.0 ist deterministisch, 1.0 ist am zufälligsten. Wird für Opus 4.7 und jedes Modell ignoriert, wenn `reasoning_effort` gesetzt ist. (Standard: 1.0)| FLOAT| Ja| 0.0 bis 1.0 (Schrittweite: 0.01)  
+`max_tokens`| Maximale Anzahl von Tokens, die generiert werden (einschließlich Reasoning-Tokens, wenn aktiviert). (Standard: 32768)| INT| Ja| 4096 bis 64000  
+`temperature`| Steuert die Zufälligkeit. 0.0 ist deterministisch, 1.0 ist am zufälligsten. Wird für Opus 4.7 und jedes Modell ignoriert, wenn `reasoning_effort` gesetzt ist. (Standard: 1.0)| FLOAT| Ja| 0.0 bis 1.0 (Schritt: 0.01)  
   
 ### Referenzeingaben
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`Bilder`| Optionale(s) Bild(er), die als Kontext für das Modell verwendet werden. Bis zu 20 Bilder. Erweiterbarer Slot: 1 bis 20 Elemente verbinden (`image_1` … `image_20`).| IMAGE| Nein| 0 bis 20 Bilder  
+`Bilder`| Optionale(s) Bild(er), die als Kontext für das Modell verwendet werden. Bis zu 20 Bilder. Erweiterbarer Slot: Verbinden Sie 1 bis 20 Elemente (`image_1` … `image_20`).| IMAGE| Nein| 0 bis 20 Bilder  
   
 ### Parametereinschränkungen
 
   * **Bildlimit:** Pro Anfrage können maximal 20 Bilder angegeben werden. Wenn mehr als 20 Bilder verbunden werden, wird ein Fehler ausgelöst.
   * **Prompt erforderlich:** Der Prompt muss mindestens ein Zeichen enthalten, das kein Leerzeichen ist. Ein leerer Prompt löst einen Validierungsfehler aus.
-  * **Prompt-Länge:** Der Prompt ist auf 500000 Zeichen und `system_prompt` auf 100000 Zeichen begrenzt; bei Haiku 4.5 liegen die Grenzen bei 100000 und 20000.
-  * **Temperaturbehandlung:** Wenn Thinking aktiviert ist, verlangt die Anthropic-API, dass die Temperatur nicht gesetzt ist (Standard ist 1.0). Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.5 und Sonnet 5 bieten keine Temperatureinstellung. Opus 4.7 ignoriert `temperature`, und jedes Modell, bei dem `reasoning_effort` auf etwas anderes als `"off"` gesetzt ist, ignoriert sie ebenfalls.
-  * **Reasoning-/Thinking-Verhalten:** Die Einstellung `reasoning_effort` steuert, ob Thinking aktiviert ist. Bei Opus 5.5, Opus 5, Fable 5.2, Fable 5.1 und Fable 5 ist Reasoning immer aktiviert. Haiku 4.5 unterstützt kein Reasoning. Wenn Thinking aktiviert ist, verwendet der Node adaptives Thinking: Anthropic wählt das Reasoning-Budget anhand des angeforderten Aufwands. Wenn `reasoning_effort` bei Sonnet 5.5 `"off"` ist, verwendet die Anfrage `between_tools`-Thinking anstelle von deaktiviertem Thinking, sodass die Antwort weiterhin kein Reasoning enthält.
-  * **Mindestwert für max_tokens:** `max_tokens` akzeptiert Werte ab 1024 bei Opus 5.5 und Sonnet 5.5, ab 8192 bei Fable 5.2 sowie ab 4096 bei allen anderen Modellen.
-  * **Sicherheitsverweigerung:** Wenn Claude die Anfrage aus Sicherheitsgründen nicht beantwortet, löst der Node einen Fehler aus, der Sie bittet, den Prompt umzuformulieren oder ein anderes Modell zu verwenden.
-  * **Ausgabetext:** Thinking- und Reasoning-Blöcke sind nicht in der Ausgabe enthalten; es wird nur der generierte Text zurückgegeben.
+  * **Prompt-Länge:** Der Prompt ist auf 500.000 Zeichen und `system_prompt` auf 100.000 Zeichen begrenzt; bei Haiku 4.5 betragen die Grenzen 100.000 und 20.000.
+  * **Temperaturbehandlung:** Wenn Thinking aktiviert ist, verlangt die Anthropic-API, dass die Temperatur nicht gesetzt ist (standardmäßig ist sie 1.0). Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Fable 5.2, Fable 5.1, Fable 5, Sonnet 5.6, Sonnet 5.5 und Sonnet 5 bieten keine Temperatureinstellung. Opus 4.7 ignoriert `temperature`, und jedes Modell mit `reasoning_effort` auf einen anderen Wert als `"off"` ignoriert sie ebenfalls.
+  * **Reasoning-/Thinking-Verhalten:** Die Einstellung `reasoning_effort` steuert, ob Thinking aktiviert ist. Opus 5.6, Opus 5.5, Opus 5, Fable 5.2, Fable 5.1, Fable 5 und Sonnet 5.6 haben Reasoning immer aktiviert. Haiku 4.5 unterstützt kein Reasoning. Wenn Thinking aktiviert ist, verwendet der Node adaptives Thinking, sodass Anthropic das Reasoning-Budget für den angeforderten Aufwand wählt. Wenn `reasoning_effort` bei Sonnet 5.5 `"off"` ist, verwendet die Anfrage `between_tools`-Thinking anstelle von deaktiviertem Thinking, sodass die Antwort dennoch kein Reasoning enthält.
+  * **Mindestwert für`max_tokens`:** `max_tokens` akzeptiert Werte ab 1024 bei Opus 5.6, Opus 5.5, Sonnet 5.6 und Sonnet 5.5, ab 8192 bei Fable 5.2 und ab 4096 bei allen anderen Modellen.
+  * **Sicherheitsablehnung:** Wenn Claude die Anfrage aus Sicherheitsgründen ablehnt, löst der Node einen Fehler aus und fordert Sie auf, den Prompt umzuformulieren oder ein anderes Modell zu versuchen.
+  * **Ausgabetext:** Thinking- und Reasoning-Blöcke sind nicht in der Ausgabe enthalten; nur der generierte Text wird zurückgegeben.
 
 
 
 ## Ausgaben
 
-Name der Ausgabe| Beschreibung| Datentyp  
+Ausgabename| Beschreibung| Datentyp  
 ---|---|---  
-`output`| Die generierte Textantwort des Claude-Modells. Thinking-/Reasoning-Blöcke sind nicht enthalten. Wenn kein Text generiert wird, wird “Empty response from Claude model.” zurückgegeben.| STRING  
+`output`| Die vom Claude-Modell generierte Textantwort. Thinking-/Reasoning-Blöcke sind nicht enthalten. Wenn kein Text generiert wird, wird “Empty response from Claude model.” zurückgegeben.| STRING  
   
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ClaudeNode/de.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `28810aabb3563e6099e24fe4eed921999cf6863ee0bde246999961df7c51e6e9`
+**Source fingerprint (SHA-256):** `935ff27baacfd0c12f25d6f44d50c106feeb6b2c3c84977d560f645360aea624`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 
@@ -136,4 +140,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/ClaudeNode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/ClaudeNode)
 
-[BriaUpscaleExact](https://docs.comfy.org/de/built-in-nodes/BriaUpscaleExact)[ByteDance Seed](https://docs.comfy.org/de/built-in-nodes/ByteDanceSeedNode)
+[MOSS Image](https://docs.comfy.org/de/built-in-nodes/MossImageNode)[ByteDance Seed](https://docs.comfy.org/de/built-in-nodes/ByteDanceSeedNode)

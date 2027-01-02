@@ -1,7 +1,7 @@
 {
   "url": "https://docs.comfy.org/built-in-nodes/ImageScaleToMaxDimension/",
   "file": "built-in-nodes/ImageScaleToMaxDimension.md",
-  "title": "ImageScaleToMaxDimension - ComfyUI Built-in Node Documentation - ComfyUI",
+  "title": "Scale Image to Max Dimension - ComfyUI Built-in Node Documentation - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-24T11:54:50.241854+00:00"
+  "fetched_at": "2027-01-02T14:19:31.952879+00:00"
 }

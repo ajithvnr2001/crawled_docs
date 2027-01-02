@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/GeminiNodeV3/
 title: Google Gemini - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:50.854821+00:00
+fetched_at: 2027-01-02T14:19:28.249873+00:00
 ---
 
 # Google Gemini - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,31 +21,24 @@ Copiar páginaCopiar página
 
 Genera respuestas de texto con los modelos Gemini de Google. Proporciona un prompt de texto y, opcionalmente, una o más imágenes, clips de audio, videos o archivos como contexto multimodal. El modelo seleccionado determina qué ajustes adicionales aparecen.
 
-## 
+## Entradas
 
-​
-
-Entradas
-
-### 
-
-​
-
-Entradas comunes
+### Entradas comunes
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`model`| El modelo Gemini utilizado para generar la respuesta. El modelo seleccionado determina qué entradas adicionales se muestran.| DYNAMIC_COMBO| Sí| `"Gemini 3.8 Flash"`  
+`model`| El modelo Gemini utilizado para generar la respuesta. El modelo seleccionado determina qué entradas adicionales se muestran.| DYNAMIC_COMBO| Sí| `"Gemini Helium"`  
+`"Gemini 4 Neon"`  
+`"Gemini 4 Hydrogen"`  
+`"Gemini 4 Argon"`  
+`"Gemini 4 Carbon"`  
+`"Gemini 3.8 Flash"`  
 `"Gemini 3.7 Flash"`  
 `"Gemini 3.5 Flash"`  
 `"Gemini 3.1 Pro"`  
 `"Gemini 3.1 Flash-Lite"`  
   
-### 
-
-​
-
-Entradas multimedia
+### Entradas multimedia
 
 Estas entradas multimedia ampliables están disponibles para todas las opciones de modelo.
 
@@ -55,11 +48,87 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `audio`| Clip de audio opcional para usar como contexto del modelo. Ranura ampliable: `audio_1`.| AUDIO| No| 1 clip de audio  
 `video`| Clip de video opcional para usar como contexto del modelo. Ranura ampliable: `video_1`.| VIDEO| No| 1 clip de video  
   
-### 
+### Entradas de Gemini Helium
 
-​
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Entrada de texto para el modelo. Incluye instrucciones detalladas, preguntas o contexto. No debe estar vacía.| STRING| Sí| Texto multilínea (debe contener al menos un carácter que no sea espacio en blanco)  
+`video_processing`| Cómo lee el modelo el video adjunto. `auto` usa `static` hasta unos 5 minutos y `agentic` para videos más largos; `static` muestrea fotogramas a una tasa fija y los envía todos como contexto; `agentic` permite que el modelo navegue por la línea de tiempo por sí mismo y cargue solo los fotogramas, el audio o la transcripción que necesita, lo que consume muchos menos tokens de entrada en videos largos.| COMBO| Sí| `"auto"`  
+`"static"`  
+`"agentic"` (predeterminado: `"static"`)  
+`files`| Archivo(s) opcional(es) para usar como contexto del modelo. Acepta entradas del nodo Gemini Input Files.| GEMINI_INPUT_FILES| No| N/A  
+`thinking_level`| Con qué intensidad razona internamente el modelo antes de responder. HIGH mejora la calidad en tareas difíciles, pero consume más tokens (de pensamiento) y es más lento.| COMBO| Sí| `"MINIMAL"`  
+`"LOW"`  
+`"MEDIUM"`  
+`"HIGH"`  
+`"XHIGH"` (predeterminado: `"HIGH"`)  
+`max_output_tokens`| Máximo de tokens a generar, incluido el pensamiento interno del modelo. Con `thinking_level` HIGH, un valor bajo puede no dejar espacio para la respuesta; aumenta este valor si las respuestas vuelven vacías o truncadas. El modelo se detiene antes cuando termina, por lo que un límite mayor no cuesta nada extra en respuestas cortas.| INT| Sí| 16-65536 (predeterminado: 32768)  
+`seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
+`system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
+  
+### Entradas de Gemini 4 Neon
 
-Entradas de Gemini 3.8 Flash
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Entrada de texto para el modelo. Incluye instrucciones detalladas, preguntas o contexto. No debe estar vacía.| STRING| Sí| Texto multilínea (debe contener al menos un carácter que no sea espacio en blanco)  
+`video_processing`| Cómo lee el modelo el video adjunto. `static` muestrea fotogramas a una tasa fija y los envía todos como contexto; `agentic` permite que el modelo navegue por la línea de tiempo por sí mismo y cargue solo los fotogramas, el audio o la transcripción que necesita, lo que consume muchos menos tokens de entrada en videos largos.| COMBO| Sí| `"static"`  
+`"agentic"` (predeterminado: `"static"`)  
+`files`| Archivo(s) opcional(es) para usar como contexto del modelo. Acepta entradas del nodo Gemini Input Files.| GEMINI_INPUT_FILES| No| N/A  
+`thinking_level`| Con qué intensidad razona internamente el modelo antes de responder. HIGH mejora la calidad en tareas difíciles, pero consume más tokens (de pensamiento) y es más lento.| COMBO| Sí| `"LOW"`  
+`"MEDIUM"`  
+`"HIGH"`  
+`"XHIGH"` (predeterminado: `"HIGH"`)  
+`max_output_tokens`| Máximo de tokens a generar, incluido el pensamiento interno del modelo. Con `thinking_level` HIGH, un valor bajo puede no dejar espacio para la respuesta; aumenta este valor si las respuestas vuelven vacías o truncadas. El modelo se detiene antes cuando termina, por lo que un límite mayor no cuesta nada extra en respuestas cortas.| INT| Sí| 16-65536 (predeterminado: 32768)  
+`seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
+`system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
+  
+### Entradas de Gemini 4 Hydrogen
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Entrada de texto para el modelo. Incluye instrucciones detalladas, preguntas o contexto. No debe estar vacía.| STRING| Sí| Texto multilínea (debe contener al menos un carácter que no sea espacio en blanco)  
+`video_processing`| Cómo lee el modelo el video adjunto. `static` muestrea fotogramas a una tasa fija y los envía todos como contexto; `agentic` permite que el modelo navegue por la línea de tiempo por sí mismo y cargue solo los fotogramas, el audio o la transcripción que necesita, lo que consume muchos menos tokens de entrada en videos largos.| COMBO| Sí| `"static"`  
+`"agentic"` (predeterminado: `"static"`)  
+`files`| Archivo(s) opcional(es) para usar como contexto del modelo. Acepta entradas del nodo Gemini Input Files.| GEMINI_INPUT_FILES| No| N/A  
+`thinking_level`| Con qué intensidad razona internamente el modelo antes de responder. HIGH mejora la calidad en tareas difíciles, pero consume más tokens (de pensamiento) y es más lento.| COMBO| Sí| `"LOW"`  
+`"MEDIUM"`  
+`"HIGH"`  
+`"XHIGH"` (predeterminado: `"HIGH"`)  
+`max_output_tokens`| Máximo de tokens a generar, incluido el pensamiento interno del modelo. Con `thinking_level` HIGH, un valor bajo puede no dejar espacio para la respuesta; aumenta este valor si las respuestas vuelven vacías o truncadas. El modelo se detiene antes cuando termina, por lo que un límite mayor no cuesta nada extra en respuestas cortas.| INT| Sí| 16-65536 (predeterminado: 32768)  
+`seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
+`system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
+  
+### Entradas de Gemini 4 Argon
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Entrada de texto para el modelo. Incluye instrucciones detalladas, preguntas o contexto. No debe estar vacía.| STRING| Sí| Texto multilínea (debe contener al menos un carácter que no sea espacio en blanco)  
+`video_processing`| Cómo lee el modelo el video adjunto. `static` muestrea fotogramas a una tasa fija y los envía todos como contexto; `agentic` permite que el modelo navegue por la línea de tiempo por sí mismo y cargue solo los fotogramas, el audio o la transcripción que necesita, lo que consume muchos menos tokens de entrada en videos largos.| COMBO| Sí| `"static"`  
+`"agentic"` (predeterminado: `"static"`)  
+`files`| Archivo(s) opcional(es) para usar como contexto del modelo. Acepta entradas del nodo Gemini Input Files.| GEMINI_INPUT_FILES| No| N/A  
+`thinking_level`| Con qué intensidad razona internamente el modelo antes de responder. HIGH mejora la calidad en tareas difíciles, pero consume más tokens (de pensamiento) y es más lento.| COMBO| Sí| `"LOW"`  
+`"MEDIUM"`  
+`"HIGH"` (predeterminado: `"MEDIUM"`)  
+`max_output_tokens`| Máximo de tokens a generar, incluido el pensamiento interno del modelo. Con `thinking_level` HIGH, un valor bajo puede no dejar espacio para la respuesta; aumenta este valor si las respuestas vuelven vacías o truncadas. El modelo se detiene antes cuando termina, por lo que un límite mayor no cuesta nada extra en respuestas cortas.| INT| Sí| 16-32768 (predeterminado: 32768)  
+`seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
+`system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
+  
+### Entradas de Gemini 4 Carbon
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Entrada de texto para el modelo. Incluye instrucciones detalladas, preguntas o contexto. No debe estar vacía.| STRING| Sí| Texto multilínea (debe contener al menos un carácter que no sea espacio en blanco)  
+`video_processing`| Cómo lee el modelo el video adjunto. `static` muestrea fotogramas a una tasa fija y los envía todos como contexto; `agentic` permite que el modelo navegue por la línea de tiempo por sí mismo y cargue solo los fotogramas, el audio o la transcripción que necesita, lo que consume muchos menos tokens de entrada en videos largos.| COMBO| Sí| `"static"`  
+`"agentic"` (predeterminado: `"static"`)  
+`files`| Archivo(s) opcional(es) para usar como contexto del modelo. Acepta entradas del nodo Gemini Input Files.| GEMINI_INPUT_FILES| No| N/A  
+`thinking_level`| Con qué intensidad razona internamente el modelo antes de responder. HIGH mejora la calidad en tareas difíciles, pero consume más tokens (de pensamiento) y es más lento.| COMBO| Sí| `"LOW"`  
+`"MEDIUM"`  
+`"HIGH"` (predeterminado: `"MEDIUM"`)  
+`max_output_tokens`| Máximo de tokens a generar, incluido el pensamiento interno del modelo. Con `thinking_level` HIGH, un valor bajo puede no dejar espacio para la respuesta; aumenta este valor si las respuestas vuelven vacías o truncadas. El modelo se detiene antes cuando termina, por lo que un límite mayor no cuesta nada extra en respuestas cortas.| INT| Sí| 16-32768 (predeterminado: 32768)  
+`seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
+`system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
+  
+### Entradas de Gemini 3.8 Flash
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -74,11 +143,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
 `system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
   
-### 
-
-​
-
-Entradas de Gemini 3.7 Flash
+### Entradas de Gemini 3.7 Flash
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -93,11 +158,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
 `system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
   
-### 
-
-​
-
-Entradas de Gemini 3.5 Flash
+### Entradas de Gemini 3.5 Flash
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -113,11 +174,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
 `system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
   
-### 
-
-​
-
-Entradas de Gemini 3.1 Pro
+### Entradas de Gemini 3.1 Pro
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -131,11 +188,7 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
 `system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
   
-### 
-
-​
-
-Entradas de Gemini 3.1 Flash-Lite
+### Entradas de Gemini 3.1 Flash-Lite
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -149,13 +202,9 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 `seed`| Semilla para el muestreo. Establece 0 para una semilla aleatoria. No se garantiza una salida determinista.| INT| Sí| 0-2147483647 (predeterminado: 42)  
 `system_prompt`| Instrucciones fundamentales que dictan el comportamiento del modelo.| STRING| Sí| Texto multilínea (predeterminado: vacío)  
   
-Nota: Para Gemini 3.8 Flash, `temperature` y `top_p` no están disponibles, y `video_processing` solo está disponible para esta opción de modelo. Las opciones y el valor predeterminado de `thinking_level` varían según el modelo, como se indica arriba. Nota: La entrada `prompt` no debe estar vacía. El nodo valida que contenga al menos un carácter que no sea espacio en blanco. Nota: El nodo sube hasta los primeros 10 elementos multimedia como URLs, priorizando video, luego audio y después imágenes. Cualquier elemento multimedia restante se envía en línea como base64. El total de contenido multimedia en línea está limitado a 18 MB; si se supera, el nodo genera un error que te pide reducir el número o el tamaño de los elementos multimedia adjuntos.
+Nota: Para Gemini Helium, Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Argon, Gemini 4 Carbon y Gemini 3.8 Flash, `temperature` y `top_p` no están disponibles, y `video_processing` solo está disponible para estas opciones de modelo. Las opciones y el valor predeterminado de `thinking_level` varían según el modelo, como se indica arriba. Gemini Helium también ofrece `auto` en `video_processing`: usa `static` hasta unos 5 minutos y `agentic` para videos más largos. Nota: La entrada `prompt` no debe estar vacía. El nodo valida que contenga al menos un carácter que no sea espacio en blanco. Nota: El nodo sube hasta los primeros 10 elementos multimedia como URLs, priorizando video, luego audio y después imágenes. Cualquier elemento multimedia restante se envía en línea como base64. El total de contenido multimedia en línea está limitado a 18 MB; si se supera, el nodo genera un error que te pide reducir el número o el tamaño de los elementos multimedia adjuntos.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
@@ -165,7 +214,9 @@ Nombre de salida| Descripción| Tipo de datos
 
 * * *
 
-**Source fingerprint (SHA-256):** `d04d1e97a9c213297899291ad30db14a9f946b07506d0377fead4e29510c5ad9`
+**Source fingerprint (SHA-256):** `2ceb7a7b13895ba26789edece8d0390a292f7006ec92f88fd780d501884461f9`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

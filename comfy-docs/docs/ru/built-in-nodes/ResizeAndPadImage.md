@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/ResizeAndPadImage/
 title: \u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0440\u0430\u0437\u043c\u0435\u0440\u0430 \u0438 \u0437\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:55.948550+00:00
+fetched_at: 2027-01-02T14:19:25.847169+00:00
 ---
 
 # Изменение размера и заполнение изображения - ComfyUI Built-in Node Documentation - ComfyUI
@@ -34,7 +34,8 @@ Transform
 "bicubic"  
 "nearest-exact"  
 "bilinear"  
-"lanczos”  
+"lanczos"  
+"ravu”  
   
 ## Выходные параметры
 
@@ -46,7 +47,9 @@ Transform
 
 * * *
 
-**Source fingerprint (SHA-256):** `01566327d46043d1ff9ce404b4df8f49e853d0b01d07cc189fb843157dac1cac`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`
+
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

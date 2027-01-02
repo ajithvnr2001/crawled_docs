@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/ByteDanceSeed3DImageToModel/
-title: ByteDanceSeed3DImageToModel - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seed3D 3.0: imagen(es) a modelo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:28.445272+00:00
+fetched_at: 2027-01-02T14:19:28.507218+00:00
 ---
 
-# ByteDanceSeed3DImageToModel - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seed3D 3.0: imagen(es) a modelo - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/ByteDanceSeed3DImageToModel/
 
 3d
 
-# ByteDanceSeed3DImageToModel - ComfyUI Built-in Node Documentation
+# ByteDance Seed3D 3.0: imagen(es) a modelo - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -71,7 +71,7 @@ Nombre de salida| Descripción| Tipo de dato
 
 **Source fingerprint (SHA-256):** `6df8810b9a8e84b3a9c9b596bbdebb3ec027add1d2db5b45d7add2b556513077`
 
-Última modificación el 21 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 
@@ -79,4 +79,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/ByteDanceSeed3DImageToModel.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/ByteDanceSeed3DImageToModel)
 
-[ByteDanceSeed3DImageToMesh](https://docs.comfy.org/es/built-in-nodes/ByteDanceSeed3DImageToMesh)[Hi3D: Imagen a modelo](https://docs.comfy.org/es/built-in-nodes/Hi3DImageToModelNode)
+[ByteDance Seed3D 3.0: imagen(es) a malla](https://docs.comfy.org/es/built-in-nodes/ByteDanceSeed3DImageToMesh)[Hi3D: Imagen a modelo](https://docs.comfy.org/es/built-in-nodes/Hi3DImageToModelNode)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/queue/
 title: Poner en cola solicitudes de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:08.085048+00:00
+fetched_at: 2027-01-02T14:19:22.926613+00:00
 ---
 
 # Poner en cola solicitudes de Comfy Router - ComfyUI
@@ -156,7 +156,7 @@ Una solicitud que tuvo éxito responde `200` con la salida nativa del modelo, el
   * **Una URL en el almacenamiento de Comfy** : caduca. [Recursos de resultados](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado) indica cuánto duran las URL de cada modelo.
   * **Una URL propia del proveedor** : cuando Router no puede copiar un archivo al almacenamiento de Comfy, el resultado conserva la URL propia del proveedor. Para ese resultado, la recolección responde `410` con `result_expired` 5 minutos después de que finalice la solicitud.
 
-Para conservar los archivos de una ejecución en tu espacio de trabajo de Comfy Cloud, consulta [Guardar las salidas de Router en tu espacio de trabajo](https://docs.comfy.org/es/development/comfy-router/save-outputs).
+Puedes volver a recoger un resultado sin cargo mientras Router lo conserve. Si perdiste el `request_id` o no sabes si un resultado todavía se conserva, consulta [Obtener un resultado de nuevo](https://docs.comfy.org/es/development/comfy-router/save-outputs#obtener-un-resultado-de-nuevo) antes de reenviar, porque un nuevo envío es un nuevo cargo. Para conservar los archivos de una ejecución en tu espacio de trabajo de Comfy Cloud, consulta [Guardar las salidas de Router en tu espacio de trabajo](https://docs.comfy.org/es/development/comfy-router/save-outputs).
 
 ## Cancelar una solicitud
 
@@ -212,7 +212,7 @@ La `Idempotency-Key` hace que reintentar un envío sea seguro, y la cola conserv
 
   * **Reutiliza la clave cuando reintentes el mismo envío.** Si se pierde la respuesta de un envío, vuelve a enviar la misma solicitud con la misma clave. Router no encola una segunda ejecución: responde con el identificador de la solicitud original y `Idempotent-Replayed: true`. Todas las personas del espacio de trabajo comparten las claves, y Router conserva cada clave durante 24 horas después de que envíes la solicitud. Usa una clave nueva para cada nueva ejecución. Consulta [Encabezados](https://docs.comfy.org/es/development/comfy-router/headers) para ver las reglas completas de la clave.
   * **Pagas lo mismo que cobra la ruta síncrona.** Una ejecución en cola se factura de la misma manera que el mismo cuerpo de solicitud en la ruta síncrona. Una solicitud que agota el tiempo de espera en la cola nunca llega al proveedor, y no se te cobra por ella. Para consultar precios y cantidades de créditos, consulta [Precios de Comfy Router](https://router.comfy.org/pricing/).
-  * **Recoge el resultado a tiempo.** Un resultado que Router ya no conserva responde `410` con `result_expired`. Para volver a ejecutar el modelo, envía una nueva solicitud. Consulta Recoger resultados sin un proceso de larga duración para saber cuánto tiempo conserva Router un resultado.
+  * **Recoge el resultado a tiempo.** Un resultado que Router ya no conserva responde `410` con `result_expired`. Si guardaste las salidas de la ejecución, [obtenlas de tu espacio de trabajo](https://docs.comfy.org/es/development/comfy-router/save-outputs#obtener-un-resultado-de-nuevo). Para volver a ejecutar el modelo, envía una nueva solicitud, que es un nuevo cargo. Consulta Recoger resultados sin un proceso de larga duración para saber cuánto tiempo conserva Router un resultado.
 
 
 
@@ -265,7 +265,7 @@ Una vez que puedas poner una ejecución en cola y recuperarla, estas páginas cu
 
 
 
-Última modificación el 19 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/GeminiNodeV3/
 title: Google Gemini - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:37:22.664051+00:00
+fetched_at: 2027-01-02T14:19:30.163876+00:00
 ---
 
 # Google Gemini - ComfyUI Built-in Node Documentation - ComfyUI
@@ -27,7 +27,8 @@ Erzeugen Sie Textantworten mit den Gemini-Modellen von Google. Geben Sie einen T
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`Modell`| Das Gemini-Modell, das zur Generierung der Antwort verwendet wird. Das ausgewählte Modell bestimmt, welche zusätzlichen Eingaben angezeigt werden.| DYNAMIC_COMBO| Ja| `"Gemini 4 Neon"`  
+`Modell`| Das Gemini-Modell, das zur Generierung der Antwort verwendet wird. Das ausgewählte Modell bestimmt, welche zusätzlichen Eingaben angezeigt werden.| DYNAMIC_COMBO| Ja| `"Gemini Helium"`  
+`"Gemini 4 Neon"`  
 `"Gemini 4 Hydrogen"`  
 `"Gemini 4 Argon"`  
 `"Gemini 4 Carbon"`  
@@ -46,6 +47,24 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `images`| Optionales Bild oder optionale Bilder, die als Kontext für das Modell verwendet werden. Bis zu 16 Bilder. Erweiterbarer Slot: Verbinden Sie Bilder mit `image_1` bis `image_16`.| IMAGE| Nein| Bis zu 16 Bilder  
 `audio`| Optionaler Audioclip, der als Kontext für das Modell verwendet wird. Erweiterbarer Slot: `audio_1`.| AUDIO| Nein| 1 Audioclip  
 `video`| Optionaler Videoclip, der als Kontext für das Modell verwendet wird. Erweiterbarer Slot: `video_1`.| VIDEO| Nein| 1 Videoclip  
+  
+### Gemini Helium Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`prompt`| Texteingabe für das Modell. Fügen Sie detaillierte Anweisungen, Fragen oder Kontext hinzu. Darf nicht leer sein.| STRING| Ja| Mehrzeiliger Text (muss mindestens ein Nicht-Leerzeichen enthalten)  
+`video_processing`| Wie das Modell das angehängte Video liest. `auto` verwendet `static` bis etwa 5 Minuten und `agentic` für längere Videos; `static` tastet Frames mit einer festen Rate ab und sendet alle als Kontext; `agentic` lässt das Modell selbst durch die Zeitleiste navigieren und nur die Frames, Audio- oder Transkriptdaten laden, die es benötigt, was bei langen Videos deutlich weniger Eingabe-Token kostet.| COMBO| Ja| `"auto"`  
+`"static"`  
+`"agentic"` (Standard: `"static"`)  
+`files`| Optionale Datei(en), die als Kontext für das Modell verwendet werden. Akzeptiert Eingaben vom Gemini Input Files-Node.| GEMINI_INPUT_FILES| Nein| N/A  
+`thinking_level`| Wie stark das Modell intern nachdenkt, bevor es antwortet. HIGH verbessert die Qualität bei schwierigen Aufgaben, kostet aber mehr (Thinking-)Token und ist langsamer.| COMBO| Ja| `"MINIMAL"`  
+`"LOW"`  
+`"MEDIUM"`  
+`"HIGH"`  
+`"XHIGH"` (Standard: `"HIGH"`)  
+`max_output_tokens`| Maximale Anzahl der zu generierenden Token, einschließlich des internen Denkens des Modells. Bei thinking_level HIGH kann ein niedriger Wert keinen Platz für die Antwort lassen; erhöhen Sie diesen Wert, wenn Antworten leer oder abgeschnitten zurückkommen. Das Modell stoppt frühzeitig, wenn es fertig ist, sodass eine höhere Obergrenze für kurze Antworten nichts extra kostet.| INT| Ja| 16-65536 (Standard: 32768)  
+`seed`| Seed für das Sampling. Auf 0 für einen zufälligen Seed setzen. Deterministische Ausgabe ist nicht garantiert.| INT| Ja| 0-2147483647 (Standard: 42)  
+`system_prompt`| Grundlegende Anweisungen, die das Verhalten des Modells vorgeben.| STRING| Ja| Mehrzeiliger Text (Standard: leer)  
   
 ### Gemini 4 Neon Eingaben
 
@@ -183,7 +202,7 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `seed`| Seed für das Sampling. Auf 0 für einen zufälligen Seed setzen. Deterministische Ausgabe ist nicht garantiert.| INT| Ja| 0-2147483647 (Standard: 42)  
 `system_prompt`| Grundlegende Anweisungen, die das Verhalten des Modells vorgeben.| STRING| Ja| Mehrzeiliger Text (Standard: leer)  
   
-Hinweis: Für Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Argon, Gemini 4 Carbon und Gemini 3.8 Flash sind `temperature` und `top_p` nicht verfügbar, und `video_processing` ist nur für diese Modelloptionen verfügbar. Die `thinking_level`-Optionen und Standardwerte unterscheiden sich je nach Modell wie oben aufgeführt. Hinweis: Die Eingabe `prompt` darf nicht leer sein. Der Node validiert, dass sie mindestens ein Nicht-Leerzeichen enthält. Hinweis: Der Node lädt die ersten bis zu 10 Medienelemente als URLs hoch, wobei Video, dann Audio, dann Bilder priorisiert werden. Alle verbleibenden Medien werden inline als Base64 gesendet. Die gesamten Inline-Medien sind auf 18 MB begrenzt; bei Überschreitung löst der Node einen Fehler aus, der Sie auffordert, die Anzahl oder Größe der angehängten Medien zu reduzieren.
+Hinweis: Für Gemini Helium, Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Argon, Gemini 4 Carbon und Gemini 3.8 Flash sind `temperature` und `top_p` nicht verfügbar, und `video_processing` ist nur für diese Modelloptionen verfügbar. Die `thinking_level`-Optionen und Standardwerte unterscheiden sich je nach Modell wie oben aufgeführt. Gemini Helium bietet für `video_processing` außerdem `auto`: es verwendet `static` bis etwa 5 Minuten und `agentic` für längere Videos. Hinweis: Die Eingabe `prompt` darf nicht leer sein. Der Node validiert, dass sie mindestens ein Nicht-Leerzeichen enthält. Hinweis: Der Node lädt die ersten bis zu 10 Medienelemente als URLs hoch, wobei Video, dann Audio, dann Bilder priorisiert werden. Alle verbleibenden Medien werden inline als Base64 gesendet. Die gesamten Inline-Medien sind auf 18 MB begrenzt; bei Überschreitung löst der Node einen Fehler aus, der Sie auffordert, die Anzahl oder Größe der angehängten Medien zu reduzieren.
 
 ## Ausgaben
 
@@ -195,7 +214,9 @@ Ausgabenname| Beschreibung| Datentyp
 
 * * *
 
-**Source fingerprint (SHA-256):** `40356dfafae45adc452586ba42d03da6e40378801b9acf625ba6b88d7f96b58b`
+**Source fingerprint (SHA-256):** `2ceb7a7b13895ba26789edece8d0390a292f7006ec92f88fd780d501884461f9`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

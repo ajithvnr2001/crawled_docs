@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/deploy/overview/
 title: ComfyUI bereitstellen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:28.558005+00:00
+fetched_at: 2027-01-02T14:19:23.869591+00:00
 ---
 
 # ComfyUI bereitstellen - ComfyUI
@@ -78,27 +78,30 @@ Auf der Developer Platform erstellen Sie einen Build aus dem Workflow, veröffen
 
 ## Deployment aus dem Cloud-Editor ausführen
 
-Wie Sie ein Deployment aus dem Editor von Comfy Cloud erstellen, Ihre Workflows darauf ausführen und es stoppen oder löschen, erfahren Sie unter [Benutzerdefinierte Builds zu Comfy Cloud hinzufügen](https://docs.comfy.org/de/development/deploy/cloud-custom-builds). Der Editor von Comfy Cloud kann eines der Deployments Ihres Workspace ausführen, sodass Sie gegen dieselbe ComfyUI-Version, dieselben Custom Nodes und dieselben Modelle bauen wie der Endpunkt. Diesen Umschalter gibt es nur in Comfy Cloud; die lokale App und die Desktop-App haben ihn nicht. Der Umschalter ist die Schaltfläche in der [Run-Leiste](https://docs.comfy.org/de/interface/overview#run-leiste), links neben **Run**. Er zeigt ein Statussymbol, und sein Tooltip nennt, was dieser Browser ausführt: **Läuft auf Comfy Cloud** oder das von Ihnen gewählte Deployment. Wählen Sie ihn aus, um das Menü **Run on** zu öffnen.
+Wie Sie ein Deployment aus dem Editor von Comfy Cloud erstellen, Ihre Workflows darauf ausführen und es stoppen oder löschen, erfahren Sie unter [Benutzerdefinierte Builds zu Comfy Cloud hinzufügen](https://docs.comfy.org/de/development/deploy/cloud-custom-builds). Der Editor von Comfy Cloud kann eines der Deployments Ihres Workspace ausführen, sodass Sie gegen dieselbe ComfyUI-Version, dieselben Custom Nodes und dieselben Modelle bauen wie der Endpunkt. Diesen Umschalter gibt es nur in Comfy Cloud; die lokale App und die Desktop-App haben ihn nicht. Der Umschalter ist die Schaltfläche in der [Run-Leiste](https://docs.comfy.org/de/interface/overview#run-leiste), links neben **Run**. Er zeigt ein Statussymbol und den Namen dessen, was dieser Browser ausführt: **Comfy Cloud** oder das von Ihnen gewählte Deployment, bei einem Deployment mit eigenem Namen und einem Build zusätzlich der Build-Name und die Release-Version daneben. In schmalen Fenstern wird der Name ausgeblendet und nur das Symbol angezeigt. Der Tooltip lautet **Wird auf Comfy Cloud ausgeführt** oder nennt das gewählte Deployment in derselben Form. Wählen Sie ihn aus, um das Menü **Run on** zu öffnen.
 
   * **Comfy Cloud** verwendet den Node-Satz von Comfy und ist der Ausgangspunkt des Editors, sofern der Workspace kein Standard-Deployment hat.
-  * Jede weitere Zeile ist ein Deployment im aktuellen Workspace. Die erste Zeile ist der Name des Builds oder, wenn kein Build vorhanden ist, der eigene Name des Deployments; die zweite Zeile enthält den Namen oder die Kurz-ID des Deployments mit dem Release, das es gerade ausführt. Eine Zeile, die nicht bereit ist, zeigt **Gestoppt** oder **Wird gestartet** , und jede Zeile meldet außerdem, ob dieses Deployment den geöffneten Workflow ausführen kann: **Führt diesen Workflow aus** , **Fehlende N Nodes** oder **Nicht geprüft**.
-  * **Workspace-Standard verwenden** erscheint, wenn der Workspace ein Standard-Deployment hat und dieser Browser eine eigene Auswahl getroffen hat. Damit verwerfen Sie die Auswahl und laden den Workspace-Standard neu.
-  * **Benutzerdefiniertes Deployment erstellen** öffnet die Developer Platform, auf der Sie ein Deployment mit Ihren eigenen Custom Nodes und Modellen einrichten.
+  * Jede weitere Zeile ist ein Deployment im aktuellen Workspace. Die Zeile beginnt mit dem Namen des Deployments, oder dem Build-Namen, wenn das Deployment keinen eigenen Namen hat, gefolgt vom Build-Namen oder einer kurzen Deployment-ID. Rechts zeigt sie **Gestoppt** oder **Wird gestartet** , solange das Deployment nicht bereit ist, sonst die Version des Releases. Wenn der geöffnete Workflow nur auf einigen Zeilen läuft, teilt sich die Liste in die Abschnitte **Kompatible Builds** und **Inkompatible Builds**.
+  * **Workspace-Standard** erscheint für Inhaber des Workspace im Standardprojekt: im Team-Tarif, wenn der Workspace Deployments hat oder ein Standard gelöscht wurde, in anderen Tarifen nur, wenn ein Standard gesetzt ist oder gelöscht wurde. Sein Untermenü legt fest, wo Mitglieder ohne eigene Auswahl starten: **Comfy Cloud** oder ein Deployment; in anderen Tarifen wird nur **Comfy Cloud** angeboten. Eine Änderung lädt diesen Browser neu, wenn er dem Workspace-Standard folgt.
+  * **Builds verwalten** erscheint, wenn der Workspace Deployments hat, und öffnet die Builds-Seite auf der Developer Platform.
+  * **Eigenen Build erstellen** richtet ein Deployment mit eigenen Custom Nodes und Modellen ein. Es öffnet den Build-Editor eingebettet in den Editor von Comfy Cloud, wenn diese Ansicht verfügbar ist, und sonst den Dialog Custom Build erstellen, der Sie zur Developer Platform führt.
 
 Ein gestopptes Deployment führt keine Aufträge aus, bis es auf der Developer Platform gestartet wird, und ein startendes Deployment führt keine aus, bis es bereit ist. Der Tooltip der Schaltfläche sagt das aus. Wenn Sie ein Deployment auswählen, wird der Editor neu geladen, weil der Node-Katalog und das JavaScript der Custom Nodes beim Start des Editors festgelegt werden. Ihre geöffneten Tabs kehren nach dem Neuladen zurück, und wenn ein Workflow ungespeicherte Änderungen hat, fragt der Editor vor dem Wechsel, ob gespeichert werden soll. Workflows, die Sie danach in die Warteschlange stellen, laufen auf diesem Deployment. Ein Deployment behält seine Adresse, während sein Inhaber es auf neuere Releases umstellt, und der Umschalter bietet dann **Neu laden** an, damit der Editor die neuen Nodes übernimmt. Existiert eine Auswahl nicht mehr, fällt der Umschalter auf Comfy Cloud zurück. Um den Editor über einen Link auf einem Deployment zu öffnen, verwenden Sie `https://cloud.comfy.org/?workspace=<workspace id>&deployment=<deployment id>`. Der Link wechselt bei Bedarf zuerst zu diesem Workspace und lädt dann den Editor für das Deployment. Ein Link wird abgelehnt, wenn der Workspace keiner ist, den Sie öffnen können, oder wenn das Deployment nicht mehr existiert oder zu einem anderen Workspace gehört; der Editor führt dann weiter aus, was er zuvor ausgeführt hat. Die Schaltfläche erscheint, sobald die Deployment-Liste Ihres Workspace geladen ist, und Comfy Cloud bietet sie nur an, wenn Sie mit Ihrem Konto und nicht mit einem API-Schlüssel angemeldet sind. Ohne sie läuft der Editor auf Comfy Cloud, und Deployment-Links werden abgelehnt. Ein Workspace ohne Deployments zeigt im Menü **Dieser Workspace hat noch keine Deployments.** an.
 
 ### Standard-Deployment für einen Workspace festlegen
 
-Workspace-Inhaber legen fest, wo Mitglieder starten:
+Im Team-Tarif legen Inhaber des Workspace unter **Run on → Workspace-Standard** fest, wo Mitglieder starten:
 
-  * **Als Workspace-Standard festlegen** erscheint, nachdem Sie ein Deployment ausgewählt haben, das noch nicht der Standard ist. Es macht dieses Deployment zum Ausgangspunkt für alle Mitglieder, die noch keines ausgewählt haben.
-  * **Workspace-Standard aufheben** erscheint, solange ein Standard gesetzt ist, und führt Mitglieder ohne eigene Auswahl zurück zu Comfy Cloud.
+  * Wählen Sie ein verfügbares Deployment, um es zum Ausgangspunkt für alle Mitglieder zu machen, die noch keines ausgewählt haben.
+  * Wählen Sie **Comfy Cloud** , um den Standard aufzuheben und diese Mitglieder auf Comfy Cloud starten zu lassen.
 
-
+In anderen Tarifen bietet das Untermenü nur **Comfy Cloud** an, um einen bereits gesetzten Standard aufzuheben.
 
 ## Workflows aus Ihrer Anwendung ausführen
 
 Wenn ein Deployment **Bereit** ist, lesen Sie [Workflows ausführen](https://docs.comfy.org/de/development/run-workflows/overview), um es aus Ihrer Anwendung aufzurufen. Die [Comfy SDKs](https://docs.comfy.org/de/development/api-development/sdks) funktionieren mit Comfy Cloud und mit Ihren Deployments. Ein selbst gehostetes ComfyUI benötigt den [API-Proxy](https://docs.comfy.org/de/development/comfyui-server/api-proxy), um Comfy API v2 bereitzustellen.
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

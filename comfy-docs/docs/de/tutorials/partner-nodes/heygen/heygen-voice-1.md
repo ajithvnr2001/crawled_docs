@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/heygen/heygen-voice-1/
 title: HeyGen Voice 1.0 in ComfyUI: Stimmen klonen und Text zu Sprache - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2027-01-01T15:40:27.451013+00:00
+fetched_at: 2027-01-02T14:19:24.994434+00:00
 ---
 
 # HeyGen Voice 1.0 in ComfyUI: Stimmen klonen und Text zu Sprache - ComfyUI
@@ -18,6 +18,7 @@ Nach oben
   * Verwenden
   * HeyGen Voice 1.0 Workflow
     * Schritte zum Ausführen
+  * Workflow für sofortiges Klonen
   * Node-Steuerung
     * HeyGen Voice 1.0 Instant Clone
     * HeyGen Voice 1.0 Text to Speech
@@ -119,6 +120,24 @@ JSON herunterladen oder in der Vorlagenbibliothek nach „HeyGen Voice 1.0 Turbo
   6. **Ergebnis speichern** : Die Vorlage schreibt das Audio mit **SaveAudioAdvanced** und die Stimmen-ID mit **SaveText** unter `output/HeyGen_Voice_id/`
 
 
+
+## Workflow für sofortiges Klonen
+
+Klonen Sie die Stimme und lassen Sie das Skript in einem Node sprechen, ohne eine `voice_id` weitergeben zu müssen und ohne dass der Klon danach beibehalten wird. Die Vorlage schreibt das gesprochene Audio mit **SaveAudioAdvanced**. ![Vorschau des HeyGen Voice 1.0-Workflows für Instant Clone Text to Speech](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_heygen_voice_1_instant_clone-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „HeyGen Voice 1.0: Instant Clone TTS“ suchen
+
+## casual_voice_reference.wav
+
+Aufzeichnung einer einzelnen sprechenden Person. Mindestens 10 Sekunden klare Sprache; nur die ersten 3 Minuten werden verwendet
+
+Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, wird die Datei für Sie geladen. Wenn Sie stattdessen die heruntergeladene JSON-Datei importieren, laden Sie `casual_voice_reference.wav` herunter und wählen Sie die Datei im Node **LoadAudio** aus.
 
 ## Node-Steuerung
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/ImageScaleToMaxDimension/
 title: Escalar imagen a dimensi\u00f3n m\u00e1xima - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:57.564580+00:00
+fetched_at: 2027-01-02T14:19:28.138621+00:00
 ---
 
 # Escalar imagen a dimensión máxima - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,7 @@ Copiar páginaCopiar página
 
 El nodo `ImageScaleToMaxDimension` redimensiona imágenes para que encajen dentro de una dimensión máxima especificada, manteniendo la relación de aspecto original. Calcula si la imagen está orientada en formato vertical u horizontal, luego escala la dimensión más grande para que coincida con el tamaño objetivo, ajustando proporcionalmente la dimensión más pequeña. El nodo admite múltiples métodos de escalado ascendente para diferentes requisitos de calidad y rendimiento.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de dato| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -35,14 +31,11 @@ Parámetro| Descripción| Tipo de dato| Obligatorio| Rango
 "bilinear"  
 "nearest-exact"  
 "bilinear"  
-"bicubic”  
+"bicubic"  
+"ravu”  
 `tamaño_máximo`| La dimensión máxima para la imagen escalada (predeterminado: 512)| INT| Sí| 0 a 16384  
   
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de dato  
 ---|---|---  
@@ -52,7 +45,9 @@ Nombre de salida| Descripción| Tipo de dato
 
 * * *
 
-**Source fingerprint (SHA-256):** `be113c1a98ab9d884b2c728b790c41fb236857d59af567e43e2be0ef0362cc5e`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/built-in-nodes/TextGenerate/
 title: Generate Text (DEPRECATED) - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:08.940805+00:00
+fetched_at: 2027-01-02T14:19:31.405342+00:00
 ---
 
 # Generate Text (DEPRECATED) - ComfyUI Built-in Node Documentation - ComfyUI
@@ -37,8 +37,11 @@ Parameter| Description| Data Type| Required| Range
 `max_length`| The maximum number of tokens the model will generate. The default value is 512.| INT| Yes| 1 to 32768  
 `thinking`| Operate in thinking mode if the model supports it. The default value is False.| BOOLEAN| No| True or False  
 `use_default_template`| Use the built in system prompt/template if the model has one. The default value is True. This is an advanced parameter.| BOOLEAN| No| True or False  
-`mtp`| Speculative decoding with the checkpoint’s multi-token-prediction head. Has no effect without MTP weights. `"auto"` adapts the draft depth and breadth to the observed token matches and execution cost, `"2"` to `"5"` pin a constant draft depth, and the `tree` modes pin both breadth and depth. Sampled output stays correctly distributed but differs from non-MTP output for the same seed (default: `"auto"`).| COMBO| No| `"auto"`  
+`mtp`| Speculative decoding. `"auto"` uses adaptive native MTP when available and adapts the draft depth and breadth to the observed token matches and execution cost; `"2"` to `"5"` pin a constant draft depth, and the `tree` modes pin both breadth and depth. Those native MTP modes have no effect on checkpoints without MTP weights. `"dflash8"` and `"dflash16"` fix the bundled DFlash verification width, and `"dflash auto"` adapts between them; they need a checkpoint with a DFlash drafter and raise an error without one (a DFlash drafter works even without a native MTP head), and `"dflash16"` also needs a backend with 16-row verification support. `"off"` uses ordinary generation. Sampled output differs from ordinary generation for the same seed (default: `"auto"`).| COMBO| No| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
@@ -77,6 +80,8 @@ Output Name| Description| Data Type
 * * *
 
 **Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 

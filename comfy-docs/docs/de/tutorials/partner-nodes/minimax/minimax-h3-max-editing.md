@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/minimax/minimax-h3-max-editing/
 title: MiniMax H3 Max Editing in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:49.246029+00:00
+fetched_at: 2027-01-02T14:19:24.615507+00:00
 ---
 
 # MiniMax H3 Max Editing in ComfyUI - ComfyUI
@@ -15,6 +15,7 @@ Nach oben
 
   * MiniMax H3 Max: Cast Swap
   * MiniMax H3 Max: Seitenverhältnis neu einrahmen
+  * MiniMax H3 Max: Lip Sync
   * MiniMax H3 Max Nodes zum Bearbeiten
 
 
@@ -29,7 +30,7 @@ Darsteller tauschen, Bildausschnitt ändern, Szenen verlängern oder einfügen, 
 
 Seite kopierenSeite kopieren
 
-Sechs MiniMax H3 Max Editing-Nodes nehmen ein Video oder ein Standbild als Ausgangspunkt und bearbeiten dieses Material. Sie laufen wie die anderen H3 API-Nodes über Ihr Comfy API-Konto und wurden in ComfyUI 0.44.0 hinzugefügt. Drei davon werden mit Workflow-Vorlagen ausgeliefert: **Cast Swap** (`api_minimax_h3_max_recast`), **Aspect Ratio Reframe** (`api_minimax_h3_max_reframe`) und **Camera Control** (`api_minimax_h3_max_camera_control`). Die anderen drei finden Sie in der Node-Bibliothek unter **Partner Nodes > video > MiniMax** und können direkt in Ihren eigenen Workflow eingesetzt werden. Die ersten beiden werden unten beschrieben; die [Camera Control-Vorlage](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_minimax_h3_max_camera_control.json) lässt ein Standbild umkreisen und legt eine Musikspur unter den Clip. Zur Generierung mit MiniMax H3, H3 Max und H3 Max Turbo lesen Sie [MiniMax H3 API-Videogenerierung](https://docs.comfy.org/de/tutorials/partner-nodes/minimax/minimax-h3).
+Sechs MiniMax H3 Max Editing-Nodes nehmen ein Video oder ein Standbild als Ausgangspunkt und bearbeiten dieses Material. Sie laufen wie die anderen H3 API-Nodes über Ihr Comfy API-Konto und wurden in ComfyUI 0.44.0 hinzugefügt. Vier davon werden mit Workflow-Vorlagen ausgeliefert: **Cast Swap** (`api_minimax_h3_max_recast`), **Aspect Ratio Reframe** (`api_minimax_h3_max_reframe`), **Lip Sync** (`api_minimax_h3_max_lipsync`) und **Camera Control** (`api_minimax_h3_max_camera_control`). Die anderen beiden finden Sie in der Node-Bibliothek unter **Partner Nodes > video > MiniMax** und können direkt in Ihren eigenen Workflow eingesetzt werden. Die ersten drei werden unten beschrieben; die [Camera Control-Vorlage](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_minimax_h3_max_camera_control.json) lässt ein Standbild umkreisen und legt eine Musikspur unter den Clip. Zur Generierung mit MiniMax H3, H3 Max und H3 Max Turbo lesen Sie [MiniMax H3 API-Videogenerierung](https://docs.comfy.org/de/tutorials/partner-nodes/minimax/minimax-h3).
 
 Um die Partner-Nodes zu verwenden, müssen Sie sicherstellen, dass Sie ordnungsgemäß angemeldet sind und sich in einer zulässigen Netzwerkumgebung befinden. Lesen Sie den Abschnitt [Partner Nodes Overview](https://docs.comfy.org/de/tutorials/partner-nodes/overview) der Dokumentation, um die spezifischen Anforderungen für die Verwendung der Partner-Nodes zu verstehen.
 
@@ -109,6 +110,34 @@ Die mitgelieferte Demo verwandelt einen vertikalen Hochformat-Clip in einen 16:9
 
 
 
+## MiniMax H3 Max: Lip Sync
+
+Lassen Sie ein Standbild sprechen. Verbinden Sie ein Bild und eine Audiospur, und der Node animiert den Mund passend zum Audio, während der Rest des Bildes unverändert bleibt. Der Clip ist genau so lang wie das Audio.
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder nach „Lip Sync: MiniMax H3 Max“ in der Vorlagenbibliothek suchen
+
+## Porträt: api_minimax_h3_max_lipsync_input.png
+
+Porträt zum Animieren oder verwenden Sie Ihr eigenes.
+
+## Audiospur: api_minimax_h3_max_lipsync_audio.mp3
+
+Audio, dem der Mund folgt, oder verwenden Sie Ihr eigenes.
+
+Die Vorlage aktiviert `transcription`, daher wird das Audio zuerst transkribiert und die Mundformen folgen den Wörtern. Laden Sie Ihr eigenes Porträt und Ihren eigenen Audioclip, um das mitgelieferte Paar zu ersetzen.
+
+  * **Porträt** : mindestens 256 x 256 Pixel, Seitenverhältnis zwischen 0,4 und 2,5
+  * **Audio** : 5 bis 899 Sekunden. Ein kürzerer Clip wird vor der Generierung abgelehnt
+  * **Auflösung** : 480P, 768P (Standard), 1080P oder 2K. Die Ausgabe behält das unterstützte Seitenverhältnis bei, das dem Bild am nächsten liegt
+
+
+
 ## MiniMax H3 Max Nodes zum Bearbeiten
 
 Node| Funktion| Ausgangsmedien  
@@ -121,6 +150,8 @@ Node| Funktion| Ausgangsmedien
 **MiniMax H3 Max Camera Control**|  Lässt die Kamera im Kreis um das Motiv in einem Standbild kreisen| Ein Bild, plus Endwinkel und Abstand  
   
 In den Prompts für Recast, Extend Video und Insert Video verweisen Sie auf verbundene Referenzen als `@Image1`, `@Video1` oder `@Audio1`, nummeriert in Verbindungsreihenfolge. Recast prüft `@Image`-Tags, Extend Video `@Audio`-Tags und Insert Video `@Image`\- und `@Video`-Tags; ein Tag einer geprüften Art, das über die verbundenen Referenzen dieser Art hinauszeigt, stoppt den Lauf mit einem Fehler, andere Arten werden unverändert durchgereicht. Der Generierungs-Node [Reference to Video](https://docs.comfy.org/de/tutorials/partner-nodes/minimax/minimax-h3#minimax-h3-referenz-zu-video) löst alle drei auf. Preise pro Node und Auflösung finden Sie in der [Minimax-Preistabelle](https://docs.comfy.org/de/tutorials/partner-nodes/pricing).
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

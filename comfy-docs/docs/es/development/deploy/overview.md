@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/deploy/overview/
 title: Implementar ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:47.854416+00:00
+fetched_at: 2027-01-02T14:19:23.459130+00:00
 ---
 
 # Implementar ComfyUI - ComfyUI
@@ -15,6 +15,7 @@ Volver arriba
 
   * Implementar desde la aplicación ComfyUI
   * Ejecutar una implementación desde el editor de Cloud
+    * Establecer la implementación predeterminada de un espacio de trabajo
   * Ejecutar flujos de trabajo desde tu aplicación
 
 
@@ -77,11 +78,30 @@ En la Developer Platform, creas un Build a partir del flujo de trabajo, publicas
 
 ## Ejecutar una implementación desde el editor de Cloud
 
-Para crear una implementación desde el editor de Comfy Cloud, ejecutar tus flujos de trabajo en ella y detenerla o eliminarla, consulta [Agregar builds personalizados a Comfy Cloud](https://docs.comfy.org/es/development/deploy/cloud-custom-builds).
+Para crear una implementación desde el editor de Comfy Cloud, ejecutar tus flujos de trabajo en ella y detenerla o eliminarla, consulta [Agregar builds personalizados a Comfy Cloud](https://docs.comfy.org/es/development/deploy/cloud-custom-builds). El editor de Comfy Cloud puede ejecutar una de las implementaciones de tu espacio de trabajo, de modo que desarrollas contra la misma versión de ComfyUI, los mismos nodos personalizados y los mismos modelos que ejecuta el endpoint. Este selector solo existe en Comfy Cloud; las aplicaciones local y Desktop no lo tienen. El selector es el botón de la [barra Run](https://docs.comfy.org/es/interface/overview#barra-de-ejecuci%C3%B3n), a la izquierda de **Run**. Muestra un icono de estado y el nombre de dónde ejecuta este navegador: **Comfy Cloud** o la implementación que elegiste, junto con el nombre del Build y la versión de Release cuando la implementación tiene nombre propio y un Build. En ventanas estrechas el nombre se oculta y solo se ve el icono. La información sobre herramientas dice **Running on Comfy Cloud** , o **Running on** seguido de la implementación. Selecciónalo para abrir el menú **Run on**.
+
+  * **Comfy Cloud** usa el conjunto de nodos de Comfy y es donde arranca el editor, salvo que el espacio de trabajo tenga una implementación predeterminada.
+  * Cada una de las otras filas es una implementación del espacio de trabajo actual. La fila empieza con el nombre de la implementación, o el nombre del Build cuando la implementación no tiene nombre propio, seguido del nombre del Build o un ID corto de la implementación. A la derecha muestra **Stopped** o **Starting** mientras la implementación no está lista, o la versión de la Release cuando lo está. Cuando el flujo de trabajo abierto solo se ejecuta en algunas filas, la lista se divide en las secciones **Compatible builds** e **Incompatible builds**.
+  * **Workspace default** aparece para los propietarios del espacio de trabajo en el proyecto predeterminado: en un plan de equipo, cuando el espacio de trabajo tiene implementaciones o tenía una predeterminada eliminada; en otros planes, solo cuando ya hay una predeterminada o se eliminó. Su submenú fija dónde empiezan los miembros que no eligen por su cuenta: **Comfy Cloud** o una implementación; en otros planes solo ofrece **Comfy Cloud**. Cambiarlo recarga este navegador cuando sigue la implementación predeterminada del espacio de trabajo.
+  * **Manage builds** aparece cuando el espacio de trabajo tiene implementaciones y abre la página Builds en la Developer Platform.
+  * **Create a custom build** configura una implementación con tus propios nodos personalizados y modelos. Abre el editor de builds integrado en el editor de Comfy Cloud cuando esa vista está disponible y, si no, el diálogo Create a Custom Build, que lleva a la Developer Platform.
+
+Una implementación detenida no ejecuta trabajos hasta que se inicia en la Developer Platform, y una implementación que está arrancando no ejecuta ninguno hasta que está lista. La información sobre herramientas del botón lo indica. Elegir una implementación recarga el editor, porque el catálogo de nodos y el JavaScript de los nodos personalizados quedan fijos al arrancar el editor. Tus pestañas abiertas vuelven tras la recarga, y cuando un flujo de trabajo tiene cambios sin guardar el editor pregunta si quieres guardarlos antes de cambiar. Los flujos de trabajo que encoles después se ejecutan en esa implementación. Una implementación conserva su dirección mientras su propietario la mueve a Releases más nuevas, y entonces el selector ofrece **Reload** para que el editor tome los nodos nuevos. Si una elección ya no existe, el selector vuelve a Comfy Cloud. Para abrir el editor en una implementación desde un enlace, usa `https://cloud.comfy.org/?workspace=<workspace id>&deployment=<deployment id>`. El enlace cambia primero a ese espacio de trabajo cuando hace falta y después carga el editor en la implementación. Un enlace se rechaza cuando el espacio de trabajo no es uno que puedas abrir, o cuando la implementación ya no existe o pertenece a otro espacio de trabajo, y el editor sigue ejecutando lo que ejecutaba antes. El botón aparece cuando se carga la lista de implementaciones de tu espacio de trabajo, y Comfy Cloud solo lo ofrece cuando has iniciado sesión con tu cuenta en lugar de con una API key. Sin él, el editor se ejecuta en Comfy Cloud y los enlaces a implementaciones se rechazan. Un espacio de trabajo sin implementaciones muestra **This workspace has no deployments yet.** en el menú.
+
+### Establecer la implementación predeterminada de un espacio de trabajo
+
+En un plan de equipo, los propietarios del espacio de trabajo eligen dónde empiezan los miembros en **Run on → Workspace default** :
+
+  * Selecciona una implementación disponible para convertirla en el punto de partida de cada miembro que no haya elegido una.
+  * Selecciona **Comfy Cloud** para borrar la predeterminada y que esos miembros empiecen en Comfy Cloud.
+
+En otros planes, el submenú solo ofrece **Comfy Cloud** , para borrar una predeterminada ya establecida.
 
 ## Ejecutar flujos de trabajo desde tu aplicación
 
 Cuando una implementación está **Ready** , consulta [Ejecutar flujos de trabajo](https://docs.comfy.org/es/development/run-workflows/overview) para llamarla desde tu aplicación. Los [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks) funcionan con Comfy Cloud y con tus implementaciones. Un ComfyUI autoalojado necesita el [API Proxy](https://docs.comfy.org/es/development/comfyui-server/api-proxy) para servir Comfy API v2.
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 
@@ -89,4 +109,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/deploy/overview.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/deploy/overview)
 
-[Ejemplos](https://docs.comfy.org/es/development/examples)[Inicio rápido](https://docs.comfy.org/es/development/serverless/quickstart)
+[Ejemplos](https://docs.comfy.org/es/development/examples)[Desplegar en Comfy Cloud](https://docs.comfy.org/es/development/deploy/cloud)

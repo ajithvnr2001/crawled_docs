@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/built-in-nodes/ResizeImageMaskNode/
 title: Resize Image/Mask - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T14:51:59.041068+00:00
+fetched_at: 2027-01-02T14:19:31.486666+00:00
 ---
 
 # Resize Image/Mask - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,7 @@ Copy pageCopy page
 
 The Resize Image/Mask node provides multiple methods to change the dimensions of an input image or mask. It can scale by a multiplier, set specific dimensions, match the size of another input, or adjust based on pixel count, using various interpolation methods for quality.
 
-## 
-
-​
-
-Inputs
+## Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -39,29 +35,27 @@ Parameter| Description| Data Type| Required| Range
 `SCALE_TOTAL_PIXELS`  
 `MATCH_SIZE`  
 `SCALE_TO_MULTIPLE`  
+`STRETCH_TO_MULTIPLE`  
 `multiplier`| The scaling factor. Required when `resize_type` is `SCALE_BY` (default: 1.00).| FLOAT| No| 0.01 to 8.0  
-`width`| The target width in pixels. Required when `resize_type` is `SCALE_DIMENSIONS` or `SCALE_WIDTH` (default: 512).| INT| No| 0 to 8192  
-`height`| The target height in pixels. Required when `resize_type` is `SCALE_DIMENSIONS` or `SCALE_HEIGHT` (default: 512).| INT| No| 0 to 8192  
+`width`| The target width in pixels. Required when `resize_type` is `SCALE_DIMENSIONS` or `SCALE_WIDTH` (default: 512).| INT| No| 0 to 16384  
+`height`| The target height in pixels. Required when `resize_type` is `SCALE_DIMENSIONS` or `SCALE_HEIGHT` (default: 512).| INT| No| 0 to 16384  
 `crop`| The cropping method to apply when dimensions don’t match the aspect ratio. Only available when `resize_type` is `SCALE_DIMENSIONS` or `MATCH_SIZE` (default: “center”).| COMBO| No| `"disabled"`  
 `"center"`  
-`longer_size`| The target size for the longer side of the image. Required when `resize_type` is `SCALE_LONGER_DIMENSION` (default: 512).| INT| No| 0 to 8192  
-`shorter_size`| The target size for the shorter side of the image. Required when `resize_type` is `SCALE_SHORTER_DIMENSION` (default: 512).| INT| No| 0 to 8192  
+`longer_size`| The target size for the longer side of the image. Required when `resize_type` is `SCALE_LONGER_DIMENSION` (default: 512).| INT| No| 0 to 16384  
+`shorter_size`| The target size for the shorter side of the image. Required when `resize_type` is `SCALE_SHORTER_DIMENSION` (default: 512).| INT| No| 0 to 16384  
 `megapixels`| The target total number of megapixels. Required when `resize_type` is `SCALE_TOTAL_PIXELS` (default: 1.0).| FLOAT| No| 0.01 to 16.0  
 `match`| An image or mask whose dimensions the input will be resized to match. Required when `resize_type` is `MATCH_SIZE`.| IMAGE or MASK| No| N/A  
-`multiple`| The number that the width and height are made divisible by; useful for latent alignment (e.g. 8 or 64). Required when `resize_type` is `SCALE_TO_MULTIPLE` (default: 8).| INT| No| 1 to 8192  
+`multiple`| The number that the width and height are made divisible by; useful for latent alignment (e.g. 8 or 64). Required when `resize_type` is `SCALE_TO_MULTIPLE` or `STRETCH_TO_MULTIPLE` (default: 8). `SCALE_TO_MULTIPLE` resizes to the size floored to the nearest multiple, which is never larger than the input, and center-crops to it; it returns the input unchanged when a dimension is smaller than `multiple`. `STRETCH_TO_MULTIPLE` resizes each dimension down to the nearest multiple without cropping, but never below `multiple`. A dimension below `multiple` is raised to `multiple`.| INT| No| 1 to 16384  
 `scale_method`| The interpolation algorithm used for scaling (default: “area”).| COMBO| Yes| `"nearest-exact"`  
 `"bilinear"`  
 `"area"`  
 `"bicubic"`  
 `"lanczos"`  
+`"ravu"`  
   
 **Note:** The `crop` parameter is only available and relevant when the `resize_type` is set to `SCALE_DIMENSIONS` or `MATCH_SIZE`. When using `SCALE_WIDTH` or `SCALE_HEIGHT`, the other dimension is automatically scaled to maintain the original aspect ratio.
 
-## 
-
-​
-
-Outputs
+## Outputs
 
 Output Name| Description| Data Type  
 ---|---|---  
@@ -71,7 +65,9 @@ Output Name| Description| Data Type
 
 * * *
 
-**Source fingerprint (SHA-256):** `774795dae382b2baf828a1cbd8b860bad2e9c2977f9555d4ea1b282c8f8b0e12`
+**Source fingerprint (SHA-256):** `6155e5d5d98a2c7b14099bb42f4234f8da1a0fe714a10c16096546fbf6ad0a8c`
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 

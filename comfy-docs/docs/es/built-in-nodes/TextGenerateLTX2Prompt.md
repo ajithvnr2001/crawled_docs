@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TextGenerateLTX2Prompt/
 title: Generar prompt LTX2 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:35.678518+00:00
+fetched_at: 2027-01-02T14:19:27.571410+00:00
 ---
 
 # Generar prompt LTX2 - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,43 +21,38 @@ Copiar páginaCopiar página
 
 El nodo TextGenerateLTX2Prompt expande un prompt corto del usuario en una descripción audiovisual detallada adecuada para generar video con la serie de modelos de video LTX-2. Agrega automáticamente instrucciones de sistema específicas de la tarea, envía el prompt formateado a un modelo de lenguaje y devuelve el texto mejorado. Cuando se proporciona una imagen de referencia opcional, el nodo cambia al modo imagen a video y expande el prompt a partir del contenido de esa imagen.
 
-## 
+## Entradas
 
-​
-
-Entradas
-
-### 
-
-​
-
-Entradas comunes
+### Entradas comunes
 
 Parámetro| Descripción| Tipo de dato| Obligatorio| Rango  
 ---|---|---|---|---  
 `clip`| El modelo CLIP utilizado para la codificación de texto. El nodo verifica el nombre del tokenizador del modelo para seleccionar las instrucciones correspondientes: los modelos basados en Gemma 4 usan el formato LTX-2.4, mientras que otros modelos usan el formato LTX-2 (Gemma 3).| CLIP| Sí| -  
 `mensaje`| El texto de entrada sin procesar que describe la escena o el concepto que se expandirá en un prompt detallado para la generación de video.| STRING| Sí| -  
 `imagen`| Una imagen de entrada opcional que se usa como primer fotograma del video. Cuando se proporciona, el nodo cambia al modo imagen a video y usa un prompt de sistema que expande el prompt del usuario según el contenido de la imagen.| IMAGE| No| -  
-`video`| Una entrada de video opcional que se usa como contexto adicional. Se pasa al modelo de lenguaje como un lote de imágenes; se asume que está a 24 FPS y se somete a submuestreo a 1 FPS internamente.| IMAGE| No| -  
+`video`| Una entrada de video opcional que se usa como contexto adicional. Se pasa al modelo de lenguaje como un lote de imágenes; se asume que está a 24 FPS y se somete a submuestreo a la velocidad de fotogramas del modelo internamente.| IMAGE| No| -  
 `audio`| Una entrada de audio opcional que se puede usar como contexto adicional para la generación.| AUDIO| No| -  
 `longitud_máxima`| El número máximo de tokens que el modelo de lenguaje puede generar (predeterminado: 512).| INT| Sí| 1 a 32768  
 `modo_de_muestreo`| Controla si se usa muestreo aleatorio durante la generación de texto. Cuando se establece en `"on"`, los parámetros de muestreo a continuación quedan disponibles; con `"off"`, el nodo genera texto sin muestreo aleatorio.| DYNAMIC_COMBO| Sí| `"on"`  
 `"off"`  
 `pensando`| Cuando está habilitado, se le indica al modelo que razone antes de responder. Cualquier bloque de razonamiento se devuelve en la salida `thinking` en lugar de en `generated_text` (predeterminado: False).| BOOLEAN| No| True/False  
-`use_default_template`| Cuando está habilitado, el nodo usa la plantilla de chat predeterminada para el formato (predeterminado: True). Configuración avanzada.| BOOLEAN| No| True/False  
-`mtp`| Decodificación especulativa con la cabeza de predicción de múltiples tokens del checkpoint. No tiene efecto sin los pesos MTP. `"auto"` adapta la profundidad del borrador; `"2"` a `"5"` la fijan. La salida muestreada permanece correctamente distribuida, pero difiere de la salida sin MTP para la misma semilla (predeterminado: `"auto"`).| COMBO| No| `"auto"`  
+`usar_plantilla_predeterminada`| Cuando está habilitado, el nodo usa la plantilla de chat predeterminada para el formato (predeterminado: True). Configuración avanzada.| BOOLEAN| No| True/False  
+`mtp`| Decodificación especulativa. `"auto"` usa MTP nativo adaptativo cuando está disponible y adapta la profundidad y la amplitud del borrador a las coincidencias de tokens observadas y al coste de ejecución; `"2"` a `"5"` fijan una profundidad de borrador constante, y los modos `tree` fijan tanto la amplitud como la profundidad. `"dflash8"` y `"dflash16"` fijan el ancho de verificación de DFlash incluido, y `"dflash auto"` adapta entre ambos. `"off"` usa la generación ordinaria. Los modos MTP nativos no tienen efecto en checkpoints sin pesos MTP. `"dflash8"`, `"dflash16"` y `"dflash auto"` necesitan un checkpoint con un borrador DFlash y dan error sin él (un borrador DFlash funciona incluso sin una cabeza MTP nativa), y `"dflash16"` además necesita un backend con soporte de verificación de 16 filas. La salida muestreada difiere de la generación ordinaria para la misma semilla (predeterminado: `"auto"`).| COMBO| No| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
 `"5"`  
+`"tree2s1"`  
+`"tree2s2"`  
+`"tree3s1"`  
+`"tree4s1m8"`  
 `system_prompt`| Reemplaza el prompt de sistema integrado de LTX-2. Si se deja vacío, el nodo usa sus propias instrucciones: el prompt de imagen a video cuando hay una `image` conectada, y si no el de texto a video. Conecta una entrada STRING en lugar de escribirlo en el nodo (predeterminado: vacío).| STRING| No| -  
   
-### 
-
-​
-
-Parámetros de muestreo (cuando `sampling_mode` es “on”)
+### Parámetros de muestreo (cuando `sampling_mode` es “on”)
 
 Parámetro| Descripción| Tipo de dato| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -80,22 +75,20 @@ Parámetro| Descripción| Tipo de dato| Obligatorio| Rango
 
 
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de dato  
 ---|---|---  
-`generated_text`| El prompt de generación de video mejorado producido por el modelo de lenguaje, con cualquier bloque de razonamiento separado en la salida `thinking`. Si el resultado está vacío, se devuelve el prompt original del usuario.| STRING  
-`thinking`| El bloque de razonamiento que produjo el modelo, sin la etiqueta de apertura `<think>`. Vacío si el modelo no produjo ningún bloque de razonamiento; en los modelos Gemma 4 solo se espera un bloque de razonamiento cuando `thinking` está habilitado.| STRING  
+`texto_generado`| El prompt de generación de video mejorado producido por el modelo de lenguaje, con cualquier bloque de razonamiento separado en la salida `thinking`. Si el resultado está vacío, se devuelve el prompt original del usuario.| STRING  
+`razonamiento`| El bloque de razonamiento que produjo el modelo, sin la etiqueta de apertura `<think>`. Vacío si el modelo no produjo ningún bloque de razonamiento; en los modelos Gemma 4 solo se espera un bloque de razonamiento cuando `thinking` está habilitado.| STRING  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `a601a8bff65e8ee148d09f04ac0afc201dbc9ba5e09a65856400e9be37e085bb`
+**Source fingerprint (SHA-256):** `48b073d5733b437855b0cc0dfdc1f7e60391e33b39c35ff87904c2fc109d8035`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 
@@ -103,4 +96,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/TextGenerateLTX2Prompt.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/TextGenerateLTX2Prompt)
 
-[Generar texto](https://docs.comfy.org/es/built-in-nodes/TextGenerate)[Superponer texto](https://docs.comfy.org/es/built-in-nodes/TextOverlay)
+[Generar texto (OBSOLETO)](https://docs.comfy.org/es/built-in-nodes/TextGenerate)[Superponer texto](https://docs.comfy.org/es/built-in-nodes/TextOverlay)

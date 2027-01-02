@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/ResizeAndPadImage/
 title: Redimensionar y rellenar imagen - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:23.928810+00:00
+fetched_at: 2027-01-02T14:19:27.798093+00:00
 ---
 
 # Redimensionar y rellenar imagen - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,7 @@ Copiar páginaCopiar página
 
 El nodo ResizeAndPadImage redimensiona una imagen para que se ajuste a unas dimensiones específicas, manteniendo su relación de aspecto original. Escala la imagen proporcionalmente para que quepa dentro del ancho y alto objetivo, y luego añade relleno alrededor de los bordes para llenar el espacio restante. El color de relleno y el método de interpolación se pueden personalizar para controlar la apariencia de las áreas rellenas y la calidad del redimensionamiento.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de Dato| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -38,13 +34,10 @@ Parámetro| Descripción| Tipo de Dato| Obligatorio| Rango
 "bicubic"  
 "nearest-exact"  
 "bilinear"  
-"lanczos”  
+"lanczos"  
+"ravu”  
   
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de Salida| Descripción| Tipo de Dato  
 ---|---|---  
@@ -54,7 +47,9 @@ Nombre de Salida| Descripción| Tipo de Dato
 
 * * *
 
-**Source fingerprint (SHA-256):** `01566327d46043d1ff9ce404b4df8f49e853d0b01d07cc189fb843157dac1cac`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

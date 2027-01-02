@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/LtxApiVideoLayoutToRender/
-title: LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation - ComfyUI
+title: LTX Video Layout to Render - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:25.612272+00:00
+fetched_at: 2027-01-02T14:19:31.733982+00:00
 ---
 
-# LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation - ComfyUI
+# LTX Video Layout to Render - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/LtxApiVideoLayoutToRender/
 
 Video
 
-# LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation
+# LTX Video Layout to Render - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -60,7 +60,7 @@ Output Name| Description| Data Type
 
 **Source fingerprint (SHA-256):** `55e7d51501dfe24b99b7069bcd0dc5ecbcbf75525a81d000ca0cc0b63b61d5cd`
 
-Last modified on December 21, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

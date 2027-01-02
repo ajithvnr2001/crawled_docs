@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/queue/
 title: Queue Comfy Router requests - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:51:57.860171+00:00
+fetched_at: 2027-01-02T14:19:22.649012+00:00
 ---
 
 # Queue Comfy Router requests - ComfyUI
@@ -156,7 +156,7 @@ A request that succeeded answers `200` with the model’s native output, the sam
   * **A URL on Comfy storage** : it expires. [Result assets](https://docs.comfy.org/development/comfy-router/reference#result-assets) lists how long each model’s URLs last.
   * **A provider’s own URL** : when Router can’t copy a file onto Comfy storage, the result keeps the provider’s own URL. For that result, the collect answers `410` with `result_expired` 5 minutes after the request finishes.
 
-To keep a run’s files in your Comfy Cloud workspace, see [Save Router outputs to your workspace](https://docs.comfy.org/development/comfy-router/save-outputs).
+You can collect a result again at no charge while Router holds it. If you lost the `request_id` or don’t know whether a result is still held, see [Get a result again](https://docs.comfy.org/development/comfy-router/save-outputs#get-a-result-again) before you resubmit, because a new submit is a new charge. To keep a run’s files in your Comfy Cloud workspace, see [Save Router outputs to your workspace](https://docs.comfy.org/development/comfy-router/save-outputs).
 
 ## Cancel a request
 
@@ -212,7 +212,7 @@ The `Idempotency-Key` makes a retried submit safe, and the queue keeps a finishe
 
   * **Reuse the key when you retry the same submit.** If a submit’s response is lost, send the same request again with the same key. Router doesn’t queue a second run: it answers with the original request’s handle and `Idempotent-Replayed: true`. Keys are shared by everyone in the workspace, and Router holds a key for 24 hours after you submit the request. Use a new key for each new run. See [Headers](https://docs.comfy.org/development/comfy-router/headers) for the key’s full rules.
   * **You pay what the synchronous route charges.** A queued run is metered the same way as the same body on the synchronous route. A request that times out in the queue never reaches the provider, and you aren’t charged for it. For prices and credit amounts, see [Comfy Router pricing](https://router.comfy.org/pricing/).
-  * **Collect in time.** A result that Router no longer holds answers `410` with `result_expired`. To run the model again, submit a new request. See Collect results without a long-running process for how long Router keeps a result.
+  * **Collect in time.** A result that Router no longer holds answers `410` with `result_expired`. If you saved the run’s outputs, [get them from your workspace](https://docs.comfy.org/development/comfy-router/save-outputs#get-a-result-again). To run the model again, submit a new request, which is a new charge. See Collect results without a long-running process for how long Router keeps a result.
 
 
 
@@ -265,7 +265,7 @@ After you can queue and collect a run, these pages cover retries, the full contr
 
 
 
-Last modified on December 17, 2026
+Last modified on January 1, 2027
 
 Was this page helpful?
 

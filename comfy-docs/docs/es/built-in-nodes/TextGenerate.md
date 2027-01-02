@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/TextGenerate/
 title: Generar texto (OBSOLETO) - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:07.385780+00:00
+fetched_at: 2027-01-02T14:19:27.724918+00:00
 ---
 
 # Generar texto (OBSOLETO) - ComfyUI Built-in Node Documentation - ComfyUI
@@ -37,8 +37,11 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 `longitud_máxima`| El número máximo de tokens que generará el modelo. El valor predeterminado es 512.| INT| Sí| 1 a 32768  
 `pensando`| Opera en modo de pensamiento si el modelo lo admite. El valor predeterminado es False.| BOOLEAN| No| True o False  
 `usar_plantilla_predeterminada`| Usa el prompt de sistema/plantilla integrado si el modelo tiene uno. El valor predeterminado es True. Este es un parámetro avanzado.| BOOLEAN| No| True o False  
-`mtp`| Decodificación especulativa con la cabeza de predicción multi-token del checkpoint. No tiene efecto sin pesos MTP. `"auto"` adapta la profundidad y la amplitud del borrador a las coincidencias de tokens observadas y al coste de ejecución; `"2"` a `"5"` fijan una profundidad constante; los modos `tree` fijan tanto la amplitud como la profundidad. La salida muestreada se mantiene correctamente distribuida, pero difiere de la salida sin MTP para la misma semilla (predeterminado: `"auto"`).| COMBO| No| `"auto"`  
+`mtp`| Decodificación especulativa. `"auto"` usa MTP nativo adaptativo cuando está disponible y adapta la profundidad y la amplitud del borrador a las coincidencias de tokens observadas y al coste de ejecución; `"2"` a `"5"` fijan una profundidad de borrador constante, y los modos `tree` fijan tanto la amplitud como la profundidad. `"dflash8"` y `"dflash16"` fijan el ancho de verificación de DFlash incluido, y `"dflash auto"` adapta entre ambos. `"off"` usa la generación ordinaria. Los modos MTP nativos no tienen efecto en checkpoints sin pesos MTP. `"dflash8"`, `"dflash16"` y `"dflash auto"` necesitan un checkpoint con un borrador DFlash y dan error sin él (un borrador DFlash funciona incluso sin una cabeza MTP nativa), y `"dflash16"` además necesita un backend con soporte de verificación de 16 filas. La salida muestreada difiere de la generación ordinaria para la misma semilla (predeterminado: `"auto"`).| COMBO| No| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
@@ -68,8 +71,8 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`generated_text`| El texto generado por el modelo basado en el prompt de entrada y la imagen, video o audio opcionales, con cualquier bloque de razonamiento separado en la salida `thinking`.| STRING  
-`thinking`| El bloque de razonamiento que produjo el modelo, sin la etiqueta de apertura `<think>`. Vacío si el modelo no produjo ningún bloque de razonamiento.| STRING  
+`texto_generado`| El texto generado por el modelo basado en el prompt de entrada y la imagen, video o audio opcionales, con cualquier bloque de razonamiento separado en la salida `thinking`.| STRING  
+`razonamiento`| El bloque de razonamiento que produjo el modelo, sin la etiqueta de apertura `<think>`. Vacío si el modelo no produjo ningún bloque de razonamiento.| STRING  
 `model_state`| Una copia del estado de entrada ampliada con este turno; la entrada queda como estaba.| MODEL_STATE  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/es.md)
@@ -77,6 +80,8 @@ Nombre de salida| Descripción| Tipo de datos
 * * *
 
 **Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

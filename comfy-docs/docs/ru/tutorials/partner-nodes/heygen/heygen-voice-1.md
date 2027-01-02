@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/heygen/heygen-voice-1/
 title: HeyGen Voice 1.0 \u0432 ComfyUI: \u043a\u043b\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0433\u043e\u043b\u043e\u0441\u0430 \u0438 \u0441\u0438\u043d\u0442\u0435\u0437 \u0440\u0435\u0447\u0438 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2027-01-01T15:40:26.550922+00:00
+fetched_at: 2027-01-02T14:19:24.443288+00:00
 ---
 
 # HeyGen Voice 1.0 в ComfyUI: клонирование голоса и синтез речи - ComfyUI
@@ -18,6 +18,7 @@ fetched_at: 2027-01-01T15:40:26.550922+00:00
   * Как использовать
   * Рабочий процесс HeyGen Voice 1.0
     * Как запустить
+  * Рабочий процесс мгновенного клонирования
   * Управление узлом
     * HeyGen Voice 1.0 Instant Clone
     * HeyGen Voice 1.0 Text to Speech
@@ -119,6 +120,24 @@ HeyGen
   6. **Сохраните результат** : шаблон записывает аудио с помощью **SaveAudioAdvanced** , а ID голоса с помощью **SaveText** , в папку `output/HeyGen_Voice_id/`
 
 
+
+## Рабочий процесс мгновенного клонирования
+
+Клонируйте голос и озвучьте сценарий в одном узле: `voice_id` передавать не нужно, а клон после этого не сохраняется. Шаблон записывает озвученное аудио с помощью **SaveAudioAdvanced**. ![Предпросмотр рабочего процесса HeyGen Voice 1.0 Instant Clone Text to Speech](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_heygen_voice_1_instant_clone-1.webp)
+
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
+## Скачать рабочий процесс
+
+Скачайте JSON или найдите «HeyGen Voice 1.0: Instant Clone TTS» в Библиотеке шаблонов
+
+## casual_voice_reference.wav
+
+Запись одного диктора. Не менее 10 секунд чёткой речи; используются только первые 3 минуты
+
+При открытии шаблона из Библиотеки шаблонов файл загружается автоматически. Если вместо этого импортировать скачанный JSON, скачайте `casual_voice_reference.wav` и выберите его в узле **LoadAudio**.
 
 ## Управление узлом
 

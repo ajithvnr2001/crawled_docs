@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/TextGenerateLTX2Prompt/
-title: TextGenerateLTX2Prompt - ComfyUI Built-in Node Documentation - ComfyUI
+title: Generate LTX2 Prompt - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:49:10.298428+00:00
+fetched_at: 2027-01-02T14:19:31.054398+00:00
 ---
 
-# TextGenerateLTX2Prompt - ComfyUI Built-in Node Documentation - ComfyUI
+# Generate LTX2 Prompt - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/TextGenerateLTX2Prompt/
 
 Text
 
-# TextGenerateLTX2Prompt - ComfyUI Built-in Node Documentation
+# Generate LTX2 Prompt - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -21,43 +21,38 @@ Copy pageCopy page
 
 The TextGenerateLTX2Prompt node expands a short user prompt into a detailed, audio-visual description suitable for generating video with the LTX-2 series of video models. It automatically adds task-specific system instructions, sends the formatted prompt to a language model, and returns the enhanced text. When an optional reference image is supplied, the node switches to image-to-video mode and expands the prompt starting from that image’s content.
 
-## 
+## Inputs
 
-​
-
-Inputs
-
-### 
-
-​
-
-Common Inputs
+### Common Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
 `clip`| The CLIP model used for text encoding. The node checks the model’s tokenizer name to select the matching instructions: Gemma 4 based models use the LTX-2.4 format, while other models use the LTX-2 (Gemma 3) format.| CLIP| Yes| -  
 `prompt`| The raw text input describing the scene or concept to be expanded into a detailed video generation prompt.| STRING| Yes| -  
 `image`| An optional input image used as the first frame of the video. When provided, the node switches to image-to-video mode and uses a system prompt that expands the user prompt based on the image’s content.| IMAGE| No| -  
-`video`| An optional video input used as additional context. Passed to the language model as an image batch; assumed to be 24 FPS and subsampled to 1 FPS internally.| IMAGE| No| -  
+`video`| An optional video input used as additional context. Passed to the language model as an image batch; assumed to be 24 FPS and subsampled to the model’s frame rate internally.| IMAGE| No| -  
 `audio`| An optional audio input that can be used as additional context for generation.| AUDIO| No| -  
 `max_length`| The maximum number of tokens the language model is allowed to generate (default: 512).| INT| Yes| 1 to 32768  
 `sampling_mode`| Controls whether random sampling is used during text generation. When set to `"on"`, the sampling parameters below become available; with `"off"` the node generates text without random sampling.| DYNAMIC_COMBO| Yes| `"on"`  
 `"off"`  
 `thinking`| When enabled, the model is instructed to reason before answering. Any reasoning block is returned on the `thinking` output instead of in `generated_text` (default: False).| BOOLEAN| No| True/False  
 `use_default_template`| When enabled, the node uses the default chat template for formatting (default: True). Advanced setting.| BOOLEAN| No| True/False  
-`mtp`| Speculative decoding with the checkpoint’s multi-token-prediction head. Has no effect without MTP weights. `"auto"` adapts the draft depth, `"2"` to `"5"` pin it. Sampled output stays correctly distributed but differs from non-MTP output for the same seed (default: `"auto"`).| COMBO| No| `"auto"`  
+`mtp`| Speculative decoding. `"auto"` uses adaptive native MTP when available and adapts the draft depth and breadth to the observed token matches and execution cost; `"2"` to `"5"` pin a constant draft depth, and the `tree` modes pin both breadth and depth. Those native MTP modes have no effect on checkpoints without MTP weights. `"dflash8"` and `"dflash16"` fix the bundled DFlash verification width, and `"dflash auto"` adapts between them; they need a checkpoint with a DFlash drafter and raise an error without one (a DFlash drafter works even without a native MTP head), and `"dflash16"` also needs a backend with 16-row verification support. `"off"` uses ordinary generation. Sampled output differs from ordinary generation for the same seed (default: `"auto"`).| COMBO| No| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
 `"5"`  
+`"tree2s1"`  
+`"tree2s2"`  
+`"tree3s1"`  
+`"tree4s1m8"`  
 `system_prompt`| Replaces the built-in LTX-2 system prompt. When left empty, the node uses its own instructions: the image-to-video prompt when an `image` is connected, otherwise the text-to-video prompt. Connect a STRING input instead of typing in the node (default: empty).| STRING| No| -  
   
-### 
-
-​
-
-Sampling Parameters (when `sampling_mode` is “on”)
+### Sampling Parameters (when `sampling_mode` is “on”)
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -80,11 +75,7 @@ Parameter| Description| Data Type| Required| Range
 
 
 
-## 
-
-​
-
-Outputs
+## Outputs
 
 Output Name| Description| Data Type  
 ---|---|---  
@@ -95,7 +86,9 @@ Output Name| Description| Data Type
 
 * * *
 
-**Source fingerprint (SHA-256):** `a601a8bff65e8ee148d09f04ac0afc201dbc9ba5e09a65856400e9be37e085bb`
+**Source fingerprint (SHA-256):** `48b073d5733b437855b0cc0dfdc1f7e60391e33b39c35ff87904c2fc109d8035`
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 
@@ -103,26 +96,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/TextGenerateLTX2Prompt.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/TextGenerateLTX2Prompt)
 
-[TextGenerate - ComfyUI Built-in Node DocumentationPrevious](https://docs.comfy.org/built-in-nodes/TextGenerate)[TextOverlay - ComfyUI Built-in Node DocumentationNext](https://docs.comfy.org/built-in-nodes/TextOverlay)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Generate Text (DEPRECATED)](https://docs.comfy.org/built-in-nodes/TextGenerate)[Draw Text Overlay](https://docs.comfy.org/built-in-nodes/TextOverlay)

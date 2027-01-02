@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/heygen/heygen-voice-1/
 title: HeyGen Voice 1.0 en ComfyUI: clonaci\u00f3n de voz y texto a voz - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2027-01-01T15:40:26.601698+00:00
+fetched_at: 2027-01-02T14:19:24.807631+00:00
 ---
 
 # HeyGen Voice 1.0 en ComfyUI: clonación de voz y texto a voz - ComfyUI
@@ -18,6 +18,7 @@ Volver arriba
   * Usarlo
   * Flujo de trabajo de HeyGen Voice 1.0
     * Pasos para ejecutar
+  * Flujo de trabajo de clonación instantánea
   * Controles del nodo
     * HeyGen Voice 1.0 Instant Clone
     * HeyGen Voice 1.0 Text to Speech
@@ -119,6 +120,24 @@ Descarga el JSON o busca “HeyGen Voice 1.0 Turbo” en la Biblioteca de planti
   6. **Guarda el resultado** : la plantilla escribe el audio con **SaveAudioAdvanced** y el ID de voz con **SaveText** , en `output/HeyGen_Voice_id/`
 
 
+
+## Flujo de trabajo de clonación instantánea
+
+Clona la voz y lee el guion en voz alta en un solo nodo, sin `voice_id` que pasar ni clon que se conserve después. La plantilla escribe el audio hablado con **SaveAudioAdvanced**. ![Vista previa del flujo de trabajo de texto a voz con clonación instantánea de HeyGen Voice 1.0](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_heygen_voice_1_instant_clone-1.webp)
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “HeyGen Voice 1.0: Instant Clone TTS” en la Biblioteca de plantillas
+
+## casual_voice_reference.wav
+
+Grabación de un solo hablante. Al menos 10 segundos de voz clara; solo se usan los primeros 3 minutos
+
+Abrir la plantilla desde la Biblioteca de plantillas carga el archivo por ti. Si en su lugar importas el JSON descargado, descarga `casual_voice_reference.wav` y selecciónalo en el nodo **LoadAudio**.
 
 ## Controles del nodo
 

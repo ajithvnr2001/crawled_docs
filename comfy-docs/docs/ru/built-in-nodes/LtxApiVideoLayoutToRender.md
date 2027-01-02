@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/LtxApiVideoLayoutToRender/
-title: LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation - ComfyUI
+title: \u041c\u0430\u043a\u0435\u0442 LTX Video \u0432 \u0440\u0435\u043d\u0434\u0435\u0440 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:31.396967+00:00
+fetched_at: 2027-01-02T14:19:26.216164+00:00
 ---
 
-# LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation - ComfyUI
+# Макет LTX Video в рендер - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/LtxApiVideoLayoutToRender/
 
 Video
 
-# LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation
+# Макет LTX Video в рендер - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -60,7 +60,7 @@ Video
 
 **Source fingerprint (SHA-256):** `55e7d51501dfe24b99b7069bcd0dc5ecbcbf75525a81d000ca0cc0b63b61d5cd`
 
-Последнее изменение 21 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

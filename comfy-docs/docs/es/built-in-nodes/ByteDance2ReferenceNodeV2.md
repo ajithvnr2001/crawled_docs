@@ -1,61 +1,82 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/ByteDance2ReferenceNodeV2/
-title: ByteDance Seedance 2.5 Referencia a v\u00eddeo - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seedance 2.6 de referencia a v\u00eddeo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:34.560108+00:00
+fetched_at: 2027-01-02T14:19:29.052968+00:00
 ---
 
-# ByteDance Seedance 2.5 Referencia a vídeo - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seedance 2.6 de referencia a vídeo - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/ByteDance2ReferenceNodeV2/
 
 Bytedance
 
-# ByteDance Seedance 2.5 Referencia a vídeo - ComfyUI Built-in Node Documentation
+# ByteDance Seedance 2.6 de referencia a vídeo - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
-ByteDance Seedance 2.5 Reference to Video genera, edita o extiende videos usando modelos ByteDance Seedance (Seedance 2.5, 2.5 Draft, 2.0
+ByteDance Seedance 2.5 Reference to Video genera, edita o extiende videos usando modelos ByteDance Seedance (Seedance 2.6, 2.5, 2.5 Draft, 2.0
 
 Copiar páginaCopiar página
 
-ByteDance Seedance 2.5 Reference to Video genera, edita o extiende videos usando modelos ByteDance Seedance (Seedance 2.5, 2.5 Draft, 2.0, 2.0 Fast y 2.0 Mini) guiado por un prompt de texto y, opcionalmente, imágenes, videos, audio de referencia o recursos de biblioteca cargados previamente. Carga las referencias, envía una tarea de generación, espera a que finalice y devuelve el archivo de video terminado. Seleccionar `Seedance 2.5 Draft` renderiza en su lugar una vista previa rápida en 480p; conecta el `draft_task_id` resultante al nodo ByteDance Seedance 2.5 Draft to Final Video para renderizar el final en 1080p.
+ByteDance Seedance 2.5 Reference to Video genera, edita o extiende videos usando modelos ByteDance Seedance (Seedance 2.6, 2.5, 2.5 Draft, 2.0, 2.0 Fast y 2.0 Mini) guiado por un prompt de texto y referencias opcionales de imágenes, videos, audio o assets de biblioteca cargados previamente. Sube las referencias, envía una tarea de generación, espera a que se complete y devuelve el archivo de video finalizado. Seleccionar `Seedance 2.5 Draft` genera en su lugar una vista previa rápida de 480p; conecta el `draft_task_id` resultante al nodo ByteDance Seedance 2.5 Draft to Final Video para renderizar el final en 1080p o 4k.
 
-## 
+## Entradas
 
-​
+### Entradas comunes
 
-Entradas
-
-### 
-
-​
-
-Entradas comunes
-
-Parámetro| Descripción| Tipo de datos| Requerido| Rango  
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`modelo`| Selector de modelo. Seedance 2.5 para el modelo más reciente, videos de hasta 30 segundos y salida mp4; Seedance 2.5 Draft para una vista previa rápida en 480p cuya salida `draft_task_id` renderiza el final en 1080p en el nodo ByteDance Seedance 2.5 Draft to Final Video; Seedance 2.0 para máxima calidad y 4k; Fast para optimización de velocidad; Mini para la generación más rápida y de menor costo. Seleccionar un modelo cambia los widgets de entrada que se muestran a continuación.| DYNAMIC_COMBO| Sí| ”Seedance 2.5"  
+`modelo`| Selector de modelo. Seedance 2.6 para el modelo más reciente, videos de 720p a 4k de hasta 30 segundos; Seedance 2.6 Flash para videos de menor costo de 480p a 1080p de hasta 30 segundos; Seedance 2.5 para videos de 480p a 4k de hasta 30 segundos; Seedance 2.5 Draft para una vista previa rápida en 480p cuya salida `draft_task_id` renderiza el final en 1080p o 4k en el nodo ByteDance Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash para videos de 480p y 720p de hasta 30 segundos; Seedance 2.0 para calidad máxima y 4k; Fast para optimización de velocidad; Mini para la generación más rápida y de menor costo. Al seleccionar un modelo, cambian los widgets de entrada que se muestran a continuación.| DYNAMIC_COMBO| Sí| ”Seedance 2.6"  
+"Seedance 2.6 Flash"  
+"Seedance 2.5"  
 "Seedance 2.5 Draft"  
+"Seedance 2.5 Flash"  
 "Seedance 2.0"  
 "Seedance 2.0 Fast"  
 "Seedance 2.0 Mini”  
 `semilla`| La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. Predeterminado: 0.| INT| Sí| 0 a 2147483647  
-`marca de agua`| Indica si se debe agregar una marca de agua al video. Predeterminado: False. Configuración avanzada.| BOOLEAN| Sí| true  
+`marca de agua`| Si se añade una marca de agua al video. Predeterminado: False. Configuración avanzada.| BOOLEAN| Sí| true  
 false  
   
-### 
+### Entradas de Seedance 2.6
 
-​
+Estas entradas aparecen cuando `model` se establece en “Seedance 2.6”.
 
-Entradas de Seedance 2.5
-
-Estas entradas aparecen cuando `model` se establece en “Seedance 2.5”.
-
-Parámetro| Descripción| Tipo de datos| Requerido| Rango  
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`prompt`| Prompt de texto para la generación de video. Coloca las líneas habladas entre comillas dobles para dirigir el diálogo generado. Predeterminado: cadena vacía.| STRING| Sí| Texto multilínea  
-`resolution`| Resolución del video de salida. Predeterminado: 720p.| COMBO| Sí| ”480p"  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado. Predeterminado: cadena vacía.| STRING| Sí| Texto multilínea  
+`resolution`| Resolución del video de salida. Predeterminado: 720p. Use el valor exacto en minúsculas `"4k"` para renderizar en 4k.| COMBO| Sí| ”720p"  
+"1080p"  
+"4k”  
+`ratio`| Relación de aspecto del video de salida. Predeterminado: 16:9.| COMBO| Sí| ”16:9"  
+"4:3"  
+"1:1"  
+"3:4"  
+"9:16"  
+"21:9"  
+"adaptive”  
+`duration`| Duración del video de salida en segundos (4-30). Predeterminado: 5.| INT| Sí| 4 a 30  
+`generate_audio`| Habilita la generación de audio para el video de salida. Predeterminado: True.| BOOLEAN| Sí| true  
+false  
+`task_type`| Qué hacer con los medios de referencia. Todos los valores excepto auto se validan cuando se envía la tarea, por lo que las configuraciones no coincidentes fallan antes de que comience la generación.  
+auto: el modelo infiere la tarea a partir del prompt y de las entradas, y las configuraciones que entran en conflicto con su interpretación fallan solo después de que ha comenzado la generación.  
+reference: generar un nuevo video guiado por las imágenes, videos y audio de referencia.  
+edit: modificar un video de referencia conectado (añadir, quitar, reemplazar); la salida conserva la duración y la relación de aspecto propias del clip de origen, y los widgets de duración y relación de aspecto se ignoran.  
+extend: continuar un video de referencia conectado hacia adelante o hacia atrás; el prompt debe decir “extend forward”, “extend backward” o “continue”, la relación de aspecto sigue al clip de origen y la salida contiene solo el segmento recién generado con la duración que configuró, no el clip de origen. Predeterminado: auto.| COMBO| Sí| ”auto"  
+"reference"  
+"edit"  
+"extend”  
+`output_format`| Formato de contenedor del video de salida. Predeterminado: mp4.| COMBO| Sí| ”mp4”  
+  
+### Entradas de Seedance 2.6 Flash
+
+Estas entradas aparecen cuando `model` se establece en “Seedance 2.6 Flash”.
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado. Predeterminado: cadena vacía.| STRING| Sí| Texto multilínea  
+`resolution`| Resolución del video de salida. (predeterminado: `"720p"`)| COMBO| Sí| ”480p"  
 "720p"  
 "1080p”  
 `ratio`| Relación de aspecto del video de salida. Predeterminado: 16:9.| COMBO| Sí| ”16:9"  
@@ -68,33 +89,85 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 `duration`| Duración del video de salida en segundos (4-30). Predeterminado: 5.| INT| Sí| 4 a 30  
 `generate_audio`| Habilita la generación de audio para el video de salida. Predeterminado: True.| BOOLEAN| Sí| true  
 false  
-`task_type`| Qué hacer con los medios de referencia. Todos los valores excepto auto se validan cuando se envía la tarea, por lo que las configuraciones que no coincidan fallan antes de que comience la generación.  
-auto: el modelo infiere la tarea a partir del prompt y las entradas, y las configuraciones que entren en conflicto con su interpretación fallan solo después de que haya comenzado la generación.  
-reference: genera un video nuevo guiado por las imágenes, videos y audio de referencia.  
-edit: modifica un video de referencia conectado (agrega, elimina, reemplaza); la salida conserva la duración y la relación de aspecto del clip de origen, y los widgets `duration` y `ratio` se ignoran.  
-extend: continúa un video de referencia conectado hacia adelante o hacia atrás; el prompt debe decir “extend forward”, “extend backward” o “continue”, la relación de aspecto sigue al clip de origen, y la salida contiene solo el segmento recién generado con la duración que establezcas, no el clip de origen. Predeterminado: auto.| COMBO| Sí| ”auto"  
+`task_type`| Qué hacer con los medios de referencia. Todos los valores excepto auto se validan cuando se envía la tarea, por lo que las configuraciones no coincidentes fallan antes de que comience la generación.  
+auto: el modelo infiere la tarea a partir del prompt y de las entradas, y las configuraciones que entran en conflicto con su interpretación fallan solo después de que ha comenzado la generación.  
+reference: generar un nuevo video guiado por las imágenes, videos y audio de referencia.  
+edit: modificar un video de referencia conectado (añadir, quitar, reemplazar); la salida conserva la duración y la relación de aspecto propias del clip de origen, y los widgets de duración y relación de aspecto se ignoran.  
+extend: continuar un video de referencia conectado hacia adelante o hacia atrás; el prompt debe decir “extend forward”, “extend backward” o “continue”, la relación de aspecto sigue al clip de origen y la salida contiene solo el segmento recién generado con la duración que configuró, no el clip de origen. Predeterminado: auto.| COMBO| Sí| ”auto"  
 "reference"  
 "edit"  
 "extend”  
 `output_format`| Formato de contenedor del video de salida. Predeterminado: mp4.| COMBO| Sí| ”mp4”  
   
-### 
+### Entradas de Seedance 2.5
 
-​
+Estas entradas aparecen cuando `model` se establece en “Seedance 2.5”.
 
-Entradas de Seedance 2.5 Draft
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado. Predeterminado: cadena vacía.| STRING| Sí| Texto multilínea  
+`resolution`| Resolución del video de salida. Predeterminado: 720p. Use el valor exacto en minúsculas `"4k"` para renderizar en 4k. El modelo Seedance 2.5 Draft renderiza solo en 480p; para obtener 4k, renderice el final del borrador con el nodo ByteDance Seedance 2.5 Draft to Final Video y establezca el `resolution` de ese nodo en `"4k"` (su valor predeterminado es `"1080p"`). Si vuelve a ejecutar el Draft, configure primero su control de semilla en fijo (o pegue el `draft_task_id` del borrador que revisó en ese nodo); de lo contrario, la nueva ejecución genera un nuevo borrador y el final no coincidirá con el que revisó.| COMBO| Sí| ”480p"  
+"720p"  
+"1080p"  
+"4k”  
+`ratio`| Relación de aspecto del video de salida. Predeterminado: 16:9.| COMBO| Sí| ”16:9"  
+"4:3"  
+"1:1"  
+"3:4"  
+"9:16"  
+"21:9"  
+"adaptive”  
+`duration`| Duración del video de salida en segundos (4-30). Predeterminado: 5.| INT| Sí| 4 a 30  
+`generate_audio`| Habilita la generación de audio para el video de salida. Predeterminado: True.| BOOLEAN| Sí| true  
+false  
+`task_type`| Qué hacer con los medios de referencia. Todos los valores excepto auto se validan cuando se envía la tarea, por lo que las configuraciones no coincidentes fallan antes de que comience la generación.  
+auto: el modelo infiere la tarea a partir del prompt y de las entradas, y las configuraciones que entran en conflicto con su interpretación fallan solo después de que ha comenzado la generación.  
+reference: generar un nuevo video guiado por las imágenes, videos y audio de referencia.  
+edit: modificar un video de referencia conectado (añadir, quitar, reemplazar); la salida conserva la duración y la relación de aspecto propias del clip de origen, y los widgets de duración y relación de aspecto se ignoran.  
+extend: continuar un video de referencia conectado hacia adelante o hacia atrás; el prompt debe decir “extend forward”, “extend backward” o “continue”, la relación de aspecto sigue al clip de origen y la salida contiene solo el segmento recién generado con la duración que configuró, no el clip de origen. Predeterminado: auto.| COMBO| Sí| ”auto"  
+"reference"  
+"edit"  
+"extend”  
+`output_format`| Formato de contenedor del video de salida. Predeterminado: mp4.| COMBO| Sí| ”mp4”  
+  
+### Entradas de Seedance 2.5 Draft
 
 Estas entradas aparecen cuando `model` se establece en “Seedance 2.5 Draft”. El conjunto de parámetros coincide con el de Seedance 2.5 anterior, excepto que `resolution` ofrece solo `"480p"` (predeterminado `"480p"`).
 
-### 
+### Entradas de Seedance 2.5 Flash
 
-​
+Estas entradas aparecen cuando `model` se establece en “Seedance 2.5 Flash”.
 
-Entradas de Seedance 2.0
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`prompt`| Prompt de texto para la generación de video. Coloque las líneas habladas entre comillas dobles para orientar el diálogo generado. Predeterminado: cadena vacía.| STRING| Sí| Texto multilínea  
+`resolution`| Resolución del video de salida. (predeterminado: `"720p"`)| COMBO| Sí| ”480p"  
+"720p”  
+`ratio`| Relación de aspecto del video de salida. Predeterminado: 16:9.| COMBO| Sí| ”16:9"  
+"4:3"  
+"1:1"  
+"3:4"  
+"9:16"  
+"21:9"  
+"adaptive”  
+`duration`| Duración del video de salida en segundos (4-30). Predeterminado: 5.| INT| Sí| 4 a 30  
+`generate_audio`| Habilita la generación de audio para el video de salida. Predeterminado: True.| BOOLEAN| Sí| true  
+false  
+`task_type`| Qué hacer con los medios de referencia. Todos los valores excepto auto se validan cuando se envía la tarea, por lo que las configuraciones no coincidentes fallan antes de que comience la generación.  
+auto: el modelo infiere la tarea a partir del prompt y de las entradas, y las configuraciones que entran en conflicto con su interpretación fallan solo después de que ha comenzado la generación.  
+reference: generar un nuevo video guiado por las imágenes, videos y audio de referencia.  
+edit: modificar un video de referencia conectado (añadir, quitar, reemplazar); la salida conserva la duración y la relación de aspecto propias del clip de origen, y los widgets de duración y relación de aspecto se ignoran.  
+extend: continuar un video de referencia conectado hacia adelante o hacia atrás; el prompt debe decir “extend forward”, “extend backward” o “continue”, la relación de aspecto sigue al clip de origen y la salida contiene solo el segmento recién generado con la duración que configuró, no el clip de origen. Predeterminado: auto.| COMBO| Sí| ”auto"  
+"reference"  
+"edit"  
+"extend”  
+`output_format`| Formato de contenedor del video de salida. Predeterminado: mp4.| COMBO| Sí| ”mp4”  
+  
+### Entradas de Seedance 2.0
 
 Estas entradas aparecen cuando `model` se establece en “Seedance 2.0”.
 
-Parámetro| Descripción| Tipo de datos| Requerido| Rango  
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
 `prompt`| Prompt de texto para la generación de video. Predeterminado: cadena vacía.| STRING| Sí| Texto multilínea  
 `resolution`| Resolución del video de salida.| COMBO| Sí| ”480p"  
@@ -112,15 +185,11 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 `generate_audio`| Habilita la generación de audio para el video de salida. Predeterminado: True.| BOOLEAN| Sí| true  
 false  
   
-### 
-
-​
-
-Entradas de Seedance 2.0 Fast y Seedance 2.0 Mini
+### Entradas de Seedance 2.0 Fast y Seedance 2.0 Mini
 
 Estas entradas aparecen cuando `model` se establece en “Seedance 2.0 Fast” o “Seedance 2.0 Mini”. Ambos modelos comparten el mismo conjunto de entradas.
 
-Parámetro| Descripción| Tipo de datos| Requerido| Rango  
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
 `prompt`| Prompt de texto para la generación de video. Predeterminado: cadena vacía.| STRING| Sí| Texto multilínea  
 `resolution`| Resolución del video de salida.| COMBO| Sí| ”480p"  
@@ -136,36 +205,32 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 `generate_audio`| Habilita la generación de audio para el video de salida. Predeterminado: True.| BOOLEAN| Sí| true  
 false  
   
-### 
+### Entradas de referencia
 
-​
+Estas ranuras de referencia ampliables están disponibles para todos los modelos. El número máximo de ranuras varía según el modelo: Seedance 2.6 y Seedance 2.5 admiten hasta 30 imágenes, 10 videos, 10 audios y 30 recursos; Seedance 2.6 Flash y Seedance 2.5 Flash admiten hasta 10 imágenes, 5 videos, 5 audios y 10 recursos; Seedance 2.0, 2.0 Fast y 2.0 Mini admiten hasta 9 imágenes, 3 videos, 3 audios y 9 recursos. Seedance 2.5 Draft comparte los límites de Seedance 2.5.
 
-Entradas de referencia
-
-Estas ranuras de referencia ampliables están disponibles para todos los modelos. El número máximo de ranuras varía según el modelo: Seedance 2.5 admite hasta 30 imágenes, 10 videos, 10 audios y 30 recursos; Seedance 2.0, 2.0 Fast y 2.0 Mini admiten hasta 9 imágenes, 3 videos, 3 audios y 9 recursos.
-
-Parámetro| Descripción| Tipo de datos| Requerido| Rango  
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`reference_images`| Ranura ampliable: conecta 1..N imágenes de referencia que guían la salida. El límite de cantidad es por modelo (consulta las secciones de modelos). Las imágenes se validan por relación de aspecto (0.4 a 2.5) y se reducen automáticamente a un lado máximo de 6000 píxeles.| IMAGE| No| 1..9 ranuras (familia Seedance 2.0)  
-1..30 ranuras (Seedance 2.5)  
-`reference_videos`| Ranura ampliable: conecta 1..N videos de referencia. El límite de cantidad es por modelo (consulta las secciones de modelos). Cada video debe durar al menos 1.8 segundos y debe ajustarse a los límites de píxeles del modelo y la resolución seleccionados.| VIDEO| No| 1..3 ranuras (familia Seedance 2.0)  
-1..10 ranuras (Seedance 2.5)  
-`reference_audios`| Ranura ampliable: conecta 1..N pistas de audio de referencia. El límite de cantidad es por modelo (consulta las secciones de modelos). Cada audio debe durar al menos 1.8 segundos.| AUDIO| No| 1..3 ranuras (familia Seedance 2.0)  
-1..10 ranuras (Seedance 2.5)  
-`reference_assets`| Ranura ampliable: conecta 1..N cadenas de ID de recurso para medios ya cargados en la biblioteca virtual de Seedance. Cada recurso debe estar Active. Puedes referirte a un recurso en el prompt con tokens como `asset1` o `asset 1`; el nodo los reemplaza con la etiqueta posicional del recurso (por ejemplo, “Image 2” o “Video 1”).| STRING| No| 1..9 ranuras (familia Seedance 2.0)  
-1..30 ranuras (Seedance 2.5)  
+`reference_images`| Ranura ampliable: conecte 1..N imágenes de referencia que guíen la salida. El límite de cantidad es por modelo (consulte las secciones del modelo). Las imágenes se validan por su relación de aspecto (0.4 a 2.5) y se reducen automáticamente a un lado máximo de 6000 píxeles.| IMAGE| No| 1..9 ranuras (familia Seedance 2.0)  
+1..30 ranuras (Seedance 2.6 / 2.5 / 2.5 Draft)  
+1..10 ranuras (Seedance 2.6 Flash / 2.5 Flash)  
+`reference_videos`| Ranura ampliable: conecte 1..N videos de referencia. El límite de cantidad es por modelo (consulte las secciones del modelo). Cada video debe tener al menos 1.8 segundos de duración y debe ajustarse a los límites de píxeles del modelo y la resolución seleccionados.| VIDEO| No| 1..3 ranuras (familia Seedance 2.0)  
+1..10 ranuras (Seedance 2.6 / 2.5 / 2.5 Draft)  
+1..5 ranuras (Seedance 2.6 Flash / 2.5 Flash)  
+`reference_audios`| Ranura ampliable: conecte 1..N pistas de audio de referencia. El límite de cantidad es por modelo (consulte las secciones del modelo). Cada audio debe tener al menos 1.8 segundos de duración.| AUDIO| No| 1..3 ranuras (familia Seedance 2.0)  
+1..10 ranuras (Seedance 2.6 / 2.5 / 2.5 Draft)  
+1..5 ranuras (Seedance 2.5 Flash)  
+`reference_assets`| Ranura ampliable: conecte 1..N cadenas de ID de recursos para medios ya cargados en la biblioteca virtual de Seedance. Cada recurso debe estar Activo. Puede referirse a un recurso en el prompt con tokens como `asset1` o `asset 1`; el nodo los reemplaza por la etiqueta posicional del recurso (por ejemplo, “Image 2” o “Video 1”).| STRING| No| 1..9 ranuras (familia Seedance 2.0)  
+1..30 ranuras (Seedance 2.6 / 2.5 / 2.5 Draft)  
+1..10 ranuras (Seedance 2.5 Flash)  
 `auto_downscale`| Reduce automáticamente la escala de los videos de referencia que superan el presupuesto de píxeles del modelo para la resolución seleccionada. Se conserva la relación de aspecto; los videos que ya están dentro de los límites no se modifican. Predeterminado: True.| BOOLEAN| No| true  
 false  
-`auto_upscale`| Aumenta automáticamente la escala de los videos de referencia que están por debajo del recuento mínimo de píxeles del modelo para la resolución seleccionada. Se conserva la relación de aspecto; los videos que ya cumplen el mínimo no se modifican. Nota: aumentar la escala de una fuente de baja resolución no agrega detalle real y puede producir generaciones de menor calidad. Predeterminado: False. Configuración avanzada.| BOOLEAN| No| true  
+`auto_upscale`| Aumenta automáticamente la escala de los videos de referencia que están por debajo de la cantidad mínima de píxeles del modelo para la resolución seleccionada. Se conserva la relación de aspecto; los videos que ya cumplen el mínimo no se modifican. Nota: aumentar la escala de una fuente de baja resolución no añade detalle real y puede producir generaciones de menor calidad. Predeterminado: False. Configuración avanzada.| BOOLEAN| No| true  
 false  
   
-**Nota:** Se requiere al menos una imagen, un video o un recurso de referencia para ejecutar el nodo (Seedance 2.5 también acepta referencias solo de audio). Los videos y audios de referencia deben durar al menos 1.8 segundos cada uno, y la duración combinada de todos los videos de referencia (y, por separado, de todos los audios de referencia) no debe superar los segundos totales máximos del modelo seleccionado. Las imágenes de referencia deben tener una relación de aspecto entre aproximadamente 2:5 y 5:2 (0.4 a 2.5), medir al menos 300x300 píxeles y se reducen automáticamente a un lado máximo de 6000 píxeles. Las opciones “edit” y “extend” de `task_type` solo están disponibles con Seedance 2.5 y ambas requieren al menos un video de referencia; cuando se usa “edit”, la salida conserva la duración y la relación de aspecto del clip de origen y los widgets `duration` y `ratio` se ignoran; cuando se usa “extend”, la salida contiene solo el segmento recién generado con la duración que establezcas. Los recursos referenciados deben estar en estado Active; de lo contrario, la tarea falla. Cada ejecución devuelve su ID de tarea como `draft_task_id`, pero solo el ID de una ejecución de `Seedance 2.5 Draft` puede ser renderizado por el nodo ByteDance Seedance 2.5 Draft to Final Video; por lo tanto, con cualquier otro modelo la salida debe dejarse sin conectar; de lo contrario, la ejecución falla.
+**Nota:** Se requiere al menos una imagen, un video o un recurso de referencia para ejecutar el nodo (Seedance 2.6, Seedance 2.6 Flash, Seedance 2.5 y Seedance 2.5 Flash también aceptan referencias solo de audio). Los videos y audios de referencia deben tener cada uno al menos 1.8 segundos de duración, y la duración combinada de todos los videos de referencia (y, por separado, de todos los audios de referencia) no debe superar el máximo total de segundos del modelo seleccionado. Las imágenes de referencia deben tener una relación de aspecto entre aproximadamente 2:5 y 5:2 (0.4 a 2.5), medir al menos 300x300 píxeles y se reducen automáticamente a un lado máximo de 6000 píxeles. Las opciones `task_type` “edit” y “extend” solo están disponibles con Seedance 2.6, Seedance 2.6 Flash, Seedance 2.5 y Seedance 2.5 Flash, y ambas requieren al menos un video de referencia; cuando se usa “edit”, la salida conserva la duración y la relación de aspecto propias del clip de origen y los widgets `duration` y `ratio` se ignoran; cuando se usa “extend”, la salida contiene solo el segmento recién generado con la duración que configuró. Los recursos referenciados deben estar en estado Activo; de lo contrario, la tarea falla. Cada ejecución devuelve su ID de tarea como `draft_task_id`, pero solo el ID de una ejecución de `Seedance 2.5 Draft` puede ser renderizado por el nodo ByteDance Seedance 2.5 Draft to Final Video; por lo tanto, con cualquier otro modelo la salida debe dejarse sin conectar, de lo contrario la ejecución falla.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
@@ -176,7 +241,9 @@ Nombre de salida| Descripción| Tipo de datos
 
 * * *
 
-**Source fingerprint (SHA-256):** `12fee29b280ff71e29f268f52131d1c15cf3066e0804356b735b61d97c80a6a9`
+**Source fingerprint (SHA-256):** `f228467b570181aafe0451bbccc5fe7da9c0c9c87898e72c0f12b350bb2ab326`
+
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 
@@ -184,4 +251,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/ByteDance2ReferenceNodeV2.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/ByteDance2ReferenceNodeV2)
 
-[ByteDance Seedance 2.5 Referencia a vídeo (Heredado)](https://docs.comfy.org/es/built-in-nodes/ByteDance2ReferenceNode)[ByteDance Seedance 2.0 Texto a Video](https://docs.comfy.org/es/built-in-nodes/ByteDance2TextToVideoNode)
+[ByteDance Seedance 2.5 Referencia a vídeo (Heredado)](https://docs.comfy.org/es/built-in-nodes/ByteDance2ReferenceNode)[ByteDance Seedance 2.6 de texto a vídeo](https://docs.comfy.org/es/built-in-nodes/ByteDance2TextToVideoNode)

@@ -1,0 +1,57 @@
+---
+url: https://docs.comfy.org/built-in-nodes/Direct3DV3UpsampleStage/
+title: Direct3D-V3 Upsample Stage - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2027-01-02T14:19:15.872017+00:00
+---
+
+# Direct3D-V3 Upsample Stage - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/built-in-nodes/Direct3DV3UpsampleStage/
+
+Direct3d V3
+
+# Direct3D-V3 Upsample Stage - ComfyUI Built-in Node Documentation
+
+Copy pageCopy page
+
+The Direct3D-V3 Upsample Stage node sets up the next stage of the cascade from the previous stage’s sampled latent: it decodes the latent and voxelizes
+
+Copy pageCopy page
+
+The Direct3D-V3 Upsample Stage node sets up the next stage of the cascade from the previous stage’s sampled latent: it decodes the latent and voxelizes the mesh at the higher resolution, reusing the image features of the first stage.
+
+## Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`positive`| The positive conditioning of the previous stage.| CONDITIONING| Yes| N/A  
+`samples`| The previous stage’s sampled latent.| LATENT| Yes| N/A  
+`resolution`| SDF grid of this stage; use the model of the same resolution (default: `"1024"`).| COMBO| Yes| `"1024"`  
+`"1536"`  
+  
+**Note:** The positive input must come from a Direct3D-V3 Conditioning node or a previous Upsample Stage, otherwise the node raises an error.
+
+## Outputs
+
+Output Name| Description| Data Type  
+---|---|---  
+`positive`| Positive conditioning for this stage.| CONDITIONING  
+`negative`| Negative conditioning for this stage.| CONDITIONING  
+`LATENT`| The latent produced for this stage, to feed a sampler; the sampled latent goes to the next Upsample Stage node.| LATENT  
+  
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Direct3DV3UpsampleStage/en.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `2cde6240d7960bac894d1783dffb9397108798f4e68ab4f79cd3fce62808dff7`
+
+Last modified on January 1, 2027
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/Direct3DV3UpsampleStage.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/Direct3DV3UpsampleStage)
+
+[Direct3D-V3 Conditioning](https://docs.comfy.org/built-in-nodes/Direct3DV3Conditioning)[Empty Ace Step 1.5 Latent Audio](https://docs.comfy.org/built-in-nodes/EmptyAceStep1.5LatentAudio)

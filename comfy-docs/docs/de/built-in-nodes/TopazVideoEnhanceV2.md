@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/TopazVideoEnhanceV2/
 title: Topaz Video Enhance - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:19.219272+00:00
+fetched_at: 2027-01-02T14:19:28.947040+00:00
 ---
 
 # Topaz Video Enhance - ComfyUI Built-in Node Documentation - ComfyUI
@@ -19,7 +19,7 @@ Der Topaz Video Enhance V2-Node verleiht Videos mit leistungsstarker Upscaling- 
 
 Seite kopierenSeite kopieren
 
-Der **Topaz Video Enhance V2** -Node verleiht Videos mit leistungsstarker Upscaling- und Wiederherstellungstechnologie neues Leben. Er kann die Auflösung eines Videos mithilfe verschiedener Topaz-Upscaler-Modelle erhöhen, die Bildrate durch Frame-Interpolation anpassen und kreative oder realistische Verbesserungseinstellungen anwenden.
+Der **Topaz Video Enhance V2** -Node verleiht Videos mit leistungsstarker Upscaling- und Wiederherstellungstechnologie neues Leben. Er kann die Auflösung eines Videos mithilfe verschiedener Topaz-Upscaler-Modelle erhöhen, die Bildrate durch Frame-Interpolation anpassen und kreative oder realistische Verbesserungseinstellungen anwenden. **Hinweis:** Dieser Node ist im Quellcode als veraltet markiert.
 
 ## Eingaben
 
@@ -45,27 +45,27 @@ In den folgenden Abschnitten werden die Unterparameter beschrieben, die für jed
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`upscaler_model.upscaler_resolution`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn “Astra 2” ausgewählt ist)| `"FullHD (1080p)"`  
+`Upscaler-Auflösung`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn “Astra 2” ausgewählt ist)| `"FullHD (1080p)"`  
 `"4K (2160p)"`  
-`upscaler_model.creativity`| Kreative Stärke des Upscalings (Standard: 0.5).| FLOAT| Nein| 0.0 bis 1.0 (Schritt 0.1)  
-`upscaler_model.prompt`| Optionaler beschreibender (nicht anweisender) Szenen-Prompt. Begrenzt die Eingabe auf 450 Frames (~15 s bei 30 fps), wenn gesetzt (Standard: leer).| STRING| Nein| -  
-`upscaler_model.sharp`| Schärfe vor der Verbesserung: 0.0=Gaußscher Weichzeichner, 0.5=Durchleitung (Standard), 1.0=USM-Schärfung.| FLOAT| Nein| 0.0 bis 1.0 (Schritt 0.01)  
-`upscaler_model.realism`| Zieht die Ausgabe in Richtung fotografischen Realismus. Bei 0 belassen für den Modellstandard (Standard: 0.0).| FLOAT| Nein| 0.0 bis 1.0 (Schritt 0.01)  
+`Kreativität`| Kreative Stärke des Upscalings (Standard: 0.5).| FLOAT| Nein| 0.0 bis 1.0 (Schritt 0.1)  
+`Prompt`| Optionaler beschreibender (nicht anweisender) Szenen-Prompt. Begrenzt die Eingabe auf 450 Frames (~15 s bei 30 fps), wenn gesetzt (Standard: leer).| STRING| Nein| -  
+`Schärfe`| Schärfe vor der Verbesserung: 0.0=Gaußscher Weichzeichner, 0.5=Durchleitung (Standard), 1.0=USM-Schärfung.| FLOAT| Nein| 0.0 bis 1.0 (Schritt 0.01)  
+`Realismus`| Zieht die Ausgabe in Richtung fotografischen Realismus. Bei 0 belassen für den Modellstandard (Standard: 0.0).| FLOAT| Nein| 0.0 bis 1.0 (Schritt 0.01)  
   
 ### Starlight (Astra) Fast Eingaben
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`upscaler_model.upscaler_resolution`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn dieses Modell ausgewählt ist)| `"FullHD (1080p)"`  
+`Upscaler-Auflösung`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn dieses Modell ausgewählt ist)| `"FullHD (1080p)"`  
 `"4K (2160p)"`  
   
 ### Starlight (Astra) Creative Eingaben
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`upscaler_model.upscaler_resolution`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn dieses Modell ausgewählt ist)| `"FullHD (1080p)"`  
+`Upscaler-Auflösung`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn dieses Modell ausgewählt ist)| `"FullHD (1080p)"`  
 `"4K (2160p)"`  
-`upscaler_model.creativity`| Kreative Stärke des Upscalings (Standard: `"low"`).| COMBO| Nein| `"low"`  
+`Kreativität`| Kreative Stärke des Upscalings (Standard: `"low"`).| COMBO| Nein| `"low"`  
 `"middle"`  
 `"high"`  
   
@@ -73,7 +73,7 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 
 Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
 ---|---|---|---|---  
-`upscaler_model.upscaler_resolution`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn dieses Modell ausgewählt ist)| `"FullHD (1080p)"`  
+`Upscaler-Auflösung`| Ziel-Ausgabeauflösung des Upscalings.| COMBO| Ja (wenn dieses Modell ausgewählt ist)| `"FullHD (1080p)"`  
 `"4K (2160p)"`  
   
 ### apo-8 Eingaben
@@ -108,7 +108,9 @@ Ausgabename| Beschreibung| Datentyp
 
 * * *
 
-**Source fingerprint (SHA-256):** `14627dc772a6a46a645517bd34b545e0986a84561e24bdfe810b67f791ee47e3`
+**Source fingerprint (SHA-256):** `43741440632b65806412688816e639006fcf1c9b95ae4c1c8eabe320d76cbb29`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 
@@ -116,4 +118,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/TopazVideoEnhanceV2.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/TopazVideoEnhanceV2)
 
-[Topaz Video Enhance (Legacy)](https://docs.comfy.org/de/built-in-nodes/TopazVideoEnhance)[Google Veo 3 Erstes und letztes Frame zu Video](https://docs.comfy.org/de/built-in-nodes/Veo3FirstLastFrameNode)
+[Topaz Video Enhance (Legacy)](https://docs.comfy.org/de/built-in-nodes/TopazVideoEnhance)[TopazVideoEnhanceV3](https://docs.comfy.org/de/built-in-nodes/TopazVideoEnhanceV3)

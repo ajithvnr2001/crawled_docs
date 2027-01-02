@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/ResizeAndPadImage/
 title: Bild skalieren und auff\u00fcllen - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:04.898144+00:00
+fetched_at: 2027-01-02T14:19:29.893559+00:00
 ---
 
 # Bild skalieren und auffüllen - ComfyUI Built-in Node Documentation - ComfyUI
@@ -34,7 +34,8 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 "bicubic"  
 "nearest-exact"  
 "bilinear"  
-"lanczos”  
+"lanczos"  
+"ravu”  
   
 ## Ausgaben
 
@@ -46,7 +47,9 @@ Ausgabename| Beschreibung| Datentyp
 
 * * *
 
-**Source fingerprint (SHA-256):** `cc516caee9f466d557e1c8e3c7fcef25acc1e33d181bc4b100302dc93530cb95`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

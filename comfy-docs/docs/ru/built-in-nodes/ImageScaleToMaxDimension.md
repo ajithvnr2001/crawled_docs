@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/ImageScaleToMaxDimension/
 title: \u041c\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043e \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0440\u0430\u0437\u043c\u0435\u0440\u0430 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:29.490114+00:00
+fetched_at: 2027-01-02T14:19:26.090429+00:00
 ---
 
 # Масштабирование до максимального размера - ComfyUI Built-in Node Documentation - ComfyUI
@@ -31,7 +31,8 @@ Upscaling
 "bilinear"  
 "nearest-exact"  
 "bilinear"  
-"bicubic”  
+"bicubic"  
+"ravu”  
 `максимальный размер`| Максимальный размер масштабированного изображения (по умолчанию: 512)| INT| Да| от 0 до 16384  
   
 ## Выходные параметры
@@ -44,7 +45,9 @@ Upscaling
 
 * * *
 
-**Source fingerprint (SHA-256):** `be113c1a98ab9d884b2c728b790c41fb236857d59af567e43e2be0ef0362cc5e`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`
+
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

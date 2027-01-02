@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/de/tutorials/image/ming-image/ming-image-0-1-design/
-title: Ming Image 0.2 Design: RGBA Text zu Bild in ComfyUI - ComfyUI
+title: Ming Image 0.2 Design: Text zu Bild und Bildbearbeitung in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:41.334799+00:00
+fetched_at: 2027-01-02T14:19:25.291217+00:00
 ---
 
-# Ming Image 0.2 Design: RGBA Text zu Bild in ComfyUI - ComfyUI
+# Ming Image 0.2 Design: Text zu Bild und Bildbearbeitung in ComfyUI - ComfyUI
 
 > Source: https://docs.comfy.org/de/tutorials/image/ming-image/ming-image-0-1-design/
 
@@ -19,6 +19,7 @@ Nach oben
     * Schritte zum Ausführen des Workflows
     * Modelle herunterladen
     * Einstellungen vergleichen
+  * Ming Image 0.2 Design: Workflow zur Bildbearbeitung
   * Prompt-Leitfaden
   * Loslegen
 
@@ -26,15 +27,15 @@ Nach oben
 
 Ming Image
 
-# Ming Image 0.2 Design: RGBA Text zu Bild in ComfyUI
+# Ming Image 0.2 Design: Text zu Bild und Bildbearbeitung in ComfyUI
 
 Seite kopierenSeite kopieren
 
-Design-Layouts mit lesbarem Text und Transparenz generieren mit Ming Image 0.2 Design, einem 6B-Modell mit offenen Gewichten von inclusionAI in ComfyUI
+Design-Layouts mit lesbarem Text und Transparenz generieren oder ein Foto zu einem Design-Layout umwandeln mit Ming Image 0.2 Design in ComfyUI
 
 Seite kopierenSeite kopieren
 
-**Ming Image 0.2 Design** ist ein Text-zu-Bild-Modell mit 6B Parametern und offenen Gewichten von inclusionAI (Ant Group), veröffentlicht unter der MIT-Lizenz. Es zielt auf Designarbeit statt auf fotografischen Realismus: UI-Screens, Infografiken, Poster und andere Layouts, die viel Text tragen. Die Ausgaben sind RGBA mit einem echten Alpha-Kanal, sodass ein transparentes Ergebnis direkt in eine Designdatei übernommen werden kann. Der Workflow setzt eine Stufe zur Prompt-Umschreibung vor den Sampler. Qwen3.8-27B erweitert eine kurze Idee vor dem Sampling zu einer strukturierten Layout-Beschreibung, und der Enhancer lässt sich abschalten, wenn Sie Ihren Text genau wie eingegeben senden möchten. **Weiterführende Links**
+**Ming Image 0.2 Design** ist ein Text-zu-Bild- und Bildbearbeitungsmodell mit 6B Parametern und offenen Gewichten von inclusionAI (Ant Group), veröffentlicht unter der MIT-Lizenz. Es zielt auf Designarbeit statt auf fotografischen Realismus: UI-Screens, Infografiken, Poster und andere Layouts, die viel Text tragen. Die Ausgaben sind RGBA mit einem echten Alpha-Kanal, sodass ein transparentes Ergebnis direkt in eine Designdatei übernommen werden kann. Der Workflow setzt eine Stufe zur Prompt-Umschreibung vor den Sampler. Qwen3.8-27B erweitert eine kurze Idee vor dem Sampling zu einer strukturierten Layout-Beschreibung, und der Enhancer lässt sich abschalten, wenn Sie Ihren Text genau wie eingegeben senden möchten. **Weiterführende Links**
 
   * [inclusionAI/Ming-Image (GitHub)](https://github.com/inclusionAI/Ming-Image)
   * [Comfy-Org/Ming-Image (Hugging Face)](https://huggingface.co/Comfy-Org/Ming-Image)
@@ -47,6 +48,7 @@ Seite kopierenSeite kopieren
   * **Lange, strukturierte Layouts** : Seiten, Poster und Infografiken mit vielen Abschnitten, die Abschnitt für Abschnitt zusammengesetzt werden
   * **Textwiedergabe** : Im Prompt in Anführungszeichen gesetzte Zeichenfolgen werden genau befolgt, sodass Beschriftungen, Preise und Überschriften lesbar bleiben
   * **Transparente Ausgabe** : RGBA-Bilder mit einem echten Alpha-Kanal für das Compositing isolierter Elemente
+  * **Bildbearbeitung** : Ein Foto neu inszenieren oder aus Referenzbildern und Begrenzungsrahmen als gestaltete Komposition neu aufbauen
   * **Prompt-Umschreibung** : Ein anweisungsbefolgendes Vision-Sprachmodell erweitert eine kurze Vorgabe zu einer detaillierten Layoutbeschreibung
   * **Offene Gewichte** : MIT-lizenziert, sodass die Checkpoints frei verwendet und feinabgestimmt werden können
 
@@ -140,6 +142,27 @@ Das folgende Raster zeigt denselben Prompt und denselben Seed bei unterschiedlic
 
 4.400 Bilder dieses Workflows auf dem Comfy Hub, mit einem Prompt und einem Seed.
 
+## Ming Image 0.2 Design: Workflow zur Bildbearbeitung
+
+Bearbeiten Sie ein vorhandenes Bild oder setzen Sie ein Foto als gestaltetes Layout neu zusammen. Verbinden Sie Referenzbilder, zeichnen Sie Rechtecke darauf, und der mitgelieferte Subgraph wandelt Ihre Rechtecke und Ihr Layout-JSON in die Beschreibung um, die das Modell liest. ![Vorschau des Workflows zur Bildbearbeitung mit Ming Image 0.2 Design](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_ming_image_01_design_image_edit-1.webp)
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Ming Image 0.2 Design: Image Edit“ suchen
+
+## yellow_arch_daisy_field.png
+
+Beispielfoto zur Bearbeitung. Ersetzen Sie es durch Ihr eigenes Bild
+
+Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, wird die Datei für Sie geladen. Wenn Sie stattdessen das heruntergeladene JSON importieren, laden Sie `yellow_arch_daisy_field.png` herunter und wählen Sie es im Node **LoadImage** aus.
+
+  * **Referenzbilder** : bis zu acht (`image_1` bis `image_8`); nur `image_1` ist erforderlich
+  * **Eingabegröße** : Aktivieren Sie den Node `Resize Image/Mask` (wählen Sie ihn aus und drücken Sie `Ctrl-B`), wenn das Bild größer als 2048 x 2048 ist
+  * **Gewichte** : Die Vorlage für die Bildbearbeitung lädt das Diffusionsmodell, den Textencoder und den VAE aus Modell-Downloads. Der Encoder zum Umschreiben des Prompts wird nicht verwendet
+  * **Prompt** : Beschreiben Sie die Bearbeitung in einfacher Sprache, oder behalten Sie den Rechteck-Builder und lassen Sie ihn Mings Bildunterschrift im Figma-Stil schreiben
+
+
+
 ## Prompt-Leitfaden
 
   * [Prompt-Umschreibung für Text zu Bild](https://github.com/inclusionAI/Ming-Image#text-to-image-prompt-rewriting): die offizielle Prompt-Struktur und der System-Prompt des Rewriters, den der Enhancer dieses Workflows verwendet
@@ -156,10 +179,12 @@ Das folgende Raster zeigt denselben Prompt und denselben Seed bei unterschiedlic
 
 Comfy Desktop und Comfy Cloud folgen den stabilen Releases. Ein Modell, das nur in den neuesten ComfyUI-Builds unterstützt wird, ist dort daher möglicherweise noch nicht verfügbar.
 
+Zuletzt geändert am 1. Januar 2027
+
 War diese Seite hilfreich?
 
 JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/image/ming-image/ming-image-0-1-design.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/image/ming-image/ming-image-0-1-design)
 
-[Mage-Flow](https://docs.comfy.org/de/tutorials/image/mage-flow/mage-flow)[Cosmos-Predict2](https://docs.comfy.org/de/tutorials/image/cosmos/cosmos-predict2-t2i)
+[Mage-Flow](https://docs.comfy.org/de/tutorials/image/mage-flow/mage-flow)[Chroma1](https://docs.comfy.org/de/tutorials/image/chroma/chroma1)

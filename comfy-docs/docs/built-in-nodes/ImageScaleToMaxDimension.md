@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/ImageScaleToMaxDimension/
-title: ImageScaleToMaxDimension - ComfyUI Built-in Node Documentation - ComfyUI
+title: Scale Image to Max Dimension - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-24T11:54:50.241498+00:00
+fetched_at: 2027-01-02T14:19:31.952598+00:00
 ---
 
-# ImageScaleToMaxDimension - ComfyUI Built-in Node Documentation - ComfyUI
+# Scale Image to Max Dimension - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/ImageScaleToMaxDimension/
 
 Upscaling
 
-# ImageScaleToMaxDimension - ComfyUI Built-in Node Documentation
+# Scale Image to Max Dimension - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -21,11 +21,7 @@ Copy pageCopy page
 
 The ImageScaleToMaxDimension node resizes images to fit within a specified maximum dimension while maintaining the original aspect ratio. It calculates whether the image is portrait or landscape oriented, then scales the larger dimension to match the target size while proportionally adjusting the smaller dimension. The node supports multiple upscaling methods for different quality and performance requirements.
 
-## 
-
-​
-
-Inputs
+## Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -35,14 +31,11 @@ Parameter| Description| Data Type| Required| Range
 "bilinear"  
 "nearest-exact"  
 "bilinear"  
-"bicubic”  
+"bicubic"  
+"ravu”  
 `largest_size`| The maximum dimension for the scaled image (default: 512)| INT| Yes| 0 to 16384  
   
-## 
-
-​
-
-Outputs
+## Outputs
 
 Output Name| Description| Data Type  
 ---|---|---  
@@ -52,7 +45,9 @@ Output Name| Description| Data Type
 
 * * *
 
-**Source fingerprint (SHA-256):** `83eba56d9f673fb570edc6504fd82f1274ead1d3e055a1a8bcc207c178388015`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 
@@ -60,4 +55,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/ImageScaleToMaxDimension.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/ImageScaleToMaxDimension)
 
-[ImageScaleBy](https://docs.comfy.org/built-in-nodes/ImageScaleBy)[ImageScaleToTotalPixels](https://docs.comfy.org/built-in-nodes/ImageScaleToTotalPixels)
+[Upscale Image By](https://docs.comfy.org/built-in-nodes/ImageScaleBy)[Scale Image to Total Pixels](https://docs.comfy.org/built-in-nodes/ImageScaleToTotalPixels)

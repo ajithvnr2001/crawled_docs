@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/TextGenerate/
 title: Text generieren (VERALTET) - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:17.779476+00:00
+fetched_at: 2027-01-02T14:19:29.410365+00:00
 ---
 
 # Text generieren (VERALTET) - ComfyUI Built-in Node Documentation - ComfyUI
@@ -37,8 +37,11 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `Maximale Länge`| Die maximale Anzahl an Tokens, die das Modell generiert. Der Standardwert ist 512.| INT| Ja| 1 bis 32768  
 `Thinking`| Im Thinking-Modus arbeiten, wenn das Modell dies unterstützt. Der Standardwert ist False.| BOOLEAN| Nein| True oder False  
 `Standardvorlage verwenden`| Verwendet den integrierten System-Prompt/das integrierte Template, falls das Modell eines besitzt. Der Standardwert ist True. Dies ist ein erweiterter Parameter.| BOOLEAN| Nein| True oder False  
-`mtp`| Spekulatives Decoding mit dem Multi-Token-Prediction-Kopf des Checkpoints. Hat ohne MTP-Gewichte keine Wirkung. `"auto"` passt Draft-Tiefe und -Breite an die beobachteten Token-Übereinstimmungen und die Ausführungskosten an, `"2"` bis `"5"` legen eine konstante Tiefe fest, die `tree`-Modi legen sowohl Breite als auch Tiefe fest. Gesampelte Ausgabe bleibt korrekt verteilt, unterscheidet sich jedoch bei gleichem Seed von der Nicht-MTP-Ausgabe (Standard: `"auto"`).| COMBO| Nein| `"auto"`  
+`mtp`| Spekulative Dekodierung. `"auto"` verwendet adaptives natives MTP, wenn verfügbar, und passt die Draft-Tiefe und -Breite an die beobachteten Token-Übereinstimmungen und Ausführungskosten an; `"2"` bis `"5"` legen eine konstante Draft-Tiefe fest, und die `tree`-Modi legen sowohl Breite als auch Tiefe fest. `"dflash8"` und `"dflash16"` legen die gebündelte DFlash-Verifizierungsbreite fest, und `"dflash auto"` passt zwischen ihnen an. `"off"` verwendet die normale Generierung. Die nativen MTP-Modi haben keine Wirkung auf Checkpoints ohne MTP-Gewichte. `"dflash8"`, `"dflash16"` und `"dflash auto"` benötigen einen Checkpoint mit einem DFlash-Drafter und werfen ohne einen einen Fehler (ein DFlash-Drafter funktioniert auch ohne nativen MTP-Head), und `"dflash16"` benötigt zusätzlich ein Backend mit Unterstützung für die 16-Zeilen-Verifikation. Die gesampelte Ausgabe unterscheidet sich bei gleichem Seed von der normalen Generierung (Standard: `"auto"`).| COMBO| Nein| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
@@ -48,6 +51,7 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `"tree3s1"`  
 `"tree4s1m8"`  
 `system_prompt`| Ersetzt den System-Prompt im Chat-Template des Modells. Wird ignoriert, wenn das Standard-Template nicht verwendet wird. Eine STRING-Eingabe verbinden, anstatt im Node zu tippen (Standard: leer).| STRING| Nein| N/A  
+`model_state`| Setzt die in diesem Modellzustand gehaltene Konversation fort und erweitert sie um diesen Zug. Der Prompt sollte ein einzelner Textzug sein.| MODEL_STATE| Nein| N/A  
   
 ### Sampling-Parameter (wenn `sampling_mode` auf “on” gesetzt ist)
 
@@ -67,14 +71,17 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 
 Ausgabename| Beschreibung| Datentyp  
 ---|---|---  
-`generated_text`| Der vom Modell generierte Text basierend auf dem Eingabe-Prompt und optionalem Bild, Video oder Audio, wobei jeder Reasoning-Block in die `thinking`-Ausgabe ausgelagert wird.| STRING  
-`thinking`| Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat.| STRING  
+`Generierter Text`| Der vom Modell generierte Text basierend auf dem Eingabe-Prompt und optionalem Bild, Video oder Audio, wobei jeder Reasoning-Block in die `thinking`-Ausgabe ausgelagert wird.| STRING  
+`Denken`| Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat.| STRING  
+`model_state`| Eine Kopie des um diesen Zug erweiterten Eingabezustands; die Eingabe bleibt unverändert.| MODEL_STATE  
   
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/de.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `2ac2ffc673f152cc285e256440239de32fcb2a6c86d13374aedd5dacce7a69ee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

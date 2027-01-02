@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/LtxApiVideoLayoutToRender/
-title: LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation - ComfyUI
+title: Dise\u00f1o de v\u00eddeo LTX para renderizar - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:29.367458+00:00
+fetched_at: 2027-01-02T14:19:27.887767+00:00
 ---
 
-# LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation - ComfyUI
+# Diseño de vídeo LTX para renderizar - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/LtxApiVideoLayoutToRender/
 
 Video
 
-# LtxApiVideoLayoutToRender - ComfyUI Built-in Node Documentation
+# Diseño de vídeo LTX para renderizar - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -60,7 +60,7 @@ Nombre de salida| Descripción| Tipo de datos
 
 **Source fingerprint (SHA-256):** `55e7d51501dfe24b99b7069bcd0dc5ecbcbf75525a81d000ca0cc0b63b61d5cd`
 
-Última modificación el 21 de diciembre de 2026
+Última modificación el 1 de enero de 2027
 
 ¿Esta página le ayudó?
 

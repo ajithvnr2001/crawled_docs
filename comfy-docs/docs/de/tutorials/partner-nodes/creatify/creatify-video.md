@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/creatify/creatify-video/
 title: Creatify in ComfyUI: Boreal-H3 Videoanzeigen und Aurora 2.0 Avatare - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:44.979281+00:00
+fetched_at: 2027-01-02T14:19:24.716698+00:00
 ---
 
 # Creatify in ComfyUI: Boreal-H3 Videoanzeigen und Aurora 2.0 Avatare - ComfyUI
@@ -30,7 +30,7 @@ Nutzen Sie Creatify in ComfyUI über drei Partner-Nodes: Boreal-H3 Text, Frame u
 
 Seite kopierenSeite kopieren
 
-Creatify ist eine KI-Plattform für Videowerbung. Drei Partner-Nodes bringen zwei seiner Modelle in ComfyUI: **Boreal-H3** , ein H3-Modell, das für Videowerbung nachtrainiert wurde, und **Aurora 2.0** , das aus einem Foto plus einem Sprach- oder Gesangsclip ein sprechendes oder singendes Video erzeugt. Alle drei laufen über die Comfy API auf den Servern von Creatify. Es wird nichts heruntergeladen und keine lokale GPU verwendet; Sie benötigen ein Comfy-Konto mit Credits. Jedes Rendering wird nach Auflösung und Länge abgerechnet.
+Creatify ist eine KI-Plattform für Videowerbung. Drei Partner-Nodes bringen zwei seiner Modelle in ComfyUI: **Boreal-H3** , ein H3-Modell, das für Videowerbung nachtrainiert wurde, und **Aurora 2.0** , das aus einem Foto plus einem Sprach- oder Gesangsclip ein sprechendes oder singendes Video erzeugt. Die drei Workflows von Boreal-H3 haben eine eigene Seite: [Creatify Boreal-H3](https://docs.comfy.org/de/tutorials/partner-nodes/creatify/boreal-h3). Alle drei laufen über die Comfy API auf den Servern von Creatify. Es wird nichts heruntergeladen und keine lokale GPU verwendet; Sie benötigen ein Comfy-Konto mit Credits. Jedes Rendering wird nach Auflösung und Länge abgerechnet.
 
 Um die Partner-Nodes zu verwenden, müssen Sie sicherstellen, dass Sie ordnungsgemäß angemeldet sind und sich in einer zulässigen Netzwerkumgebung befinden. Lesen Sie den Abschnitt [Partner Nodes Overview](https://docs.comfy.org/de/tutorials/partner-nodes/overview) der Dokumentation, um die spezifischen Anforderungen für die Verwendung der Partner-Nodes zu verstehen.
 
@@ -53,18 +53,40 @@ Fügen Sie den **Creatify Boreal-H3 Reference to Video** Node hinzu, um die Szen
 
 ## Aurora 2.0: Avatar
 
-Fügen Sie den Node **Creatify Aurora 2.0 Avatar** hinzu, laden Sie ein Foto und einen Audioclip, und er gibt ein sprechendes oder singendes Video zurück, das so lang ist wie das Audio, wobei das Audio unverändert bleibt.
+Fügen Sie den Node **Creatify Aurora 2.0 Avatar** hinzu und laden Sie ein Porträt und einen Sprach- oder Gesangsclip. Das Video ist so lang wie das Audio und behält das Audio unverändert bei.
 
-  * Das Foto muss auf jeder Seite mindestens 256 Pixel groß sein und ein Seitenverhältnis zwischen 1:4 und 4:1 haben. Das Video behält dieses Seitenverhältnis bei.
-  * Audio kann bis zu 60 Sekunden lang sein, bei 2k bis zu 14 Sekunden. Verwenden Sie für längere Clips daher 1080p.
-  * Die Auflösung beträgt 480p, 720p (Standard), 1080p oder 2k.
-  * `text_prompt` ist optional und kann die Szene, die Kamera, die Beleuchtung, den Ausdruck oder die Bewegung beschreiben.
+## Auf Comfy Cloud ausführen
 
-Aurora 2.0 rechnet pro Sekunde Audio ab. Die Ausgabe ist nicht reproduzierbar: `seed` entscheidet nur darüber, ob der Node erneut ausgeführt wird.
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Creatify Aurora 2.0: Talking Avatar“ suchen
+
+**Eingabematerialien**
+
+## glitter_girl_portrait.png
+
+Porträt von vorne. Das Video behält sein Seitenverhältnis bei
+
+## glitter_girl_speech.flac
+
+10 Sekunden langer Sprachclip. Das Video ist genau so lang
+
+Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, werden beide Dateien für Sie geladen. Wenn Sie stattdessen das heruntergeladene JSON importieren, laden Sie die beiden Dateien herunter und wählen Sie sie in den Bild- und Audio-Nodes aus.
+
+  * Das Foto benötigt mindestens 256 Pixel an jeder Seite und ein Seitenverhältnis zwischen 1:4 und 4:1. Das Video behält dieses Seitenverhältnis bei.
+  * Audio ist bis zu 60 Sekunden lang, bei 2k bis zu 14 Sekunden; verwenden Sie daher 1080p für längere Clips.
+  * Die Auflösung ist 480p, 720p (Standard), 1080p oder 2k.
+  * `text_prompt` ist optional und kann Szene, Kamera, Beleuchtung, Ausdruck oder Bewegung beschreiben.
+
+Aurora 2.0 rechnet pro Sekunde Audio ab. Die Ausgabe ist nicht reproduzierbar: `seed` entscheidet nur, ob der Node erneut ausgeführt wird.
 
 ## API-Referenz
 
 Die Nodes entsprechen den Creatify-API-Endpunkten: [Boreal-H3](https://docs.creatify.ai/api-documentation/boreal/model-boreal-h3) und [Aurora 2.0](https://docs.creatify.ai/api-documentation/aurora/model-aurora-2).
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 
@@ -72,4 +94,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/creatify/creatify-video.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/creatify/creatify-video)
 
-[Crystal Video Upscale](https://docs.comfy.org/de/tutorials/partner-nodes/clarityai/crystal-video-upscale)[Gemini Omni Flash 1.2](https://docs.comfy.org/de/tutorials/partner-nodes/google/gemini-omni-flash-1-2)
+[Creatify Boreal-H3](https://docs.comfy.org/de/tutorials/partner-nodes/creatify/boreal-h3)[Recast Pro](https://docs.comfy.org/de/tutorials/partner-nodes/fal/recast-pro)

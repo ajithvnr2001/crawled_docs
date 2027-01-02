@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/queue/
 title: Comfy Router-Anfragen in die Warteschlange stellen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-22T14:52:07.915733+00:00
+fetched_at: 2027-01-02T14:19:23.388388+00:00
 ---
 
 # Comfy Router-Anfragen in die Warteschlange stellen - ComfyUI
@@ -156,7 +156,7 @@ Eine erfolgreiche Anfrage antwortet mit `200` und der nativen Ausgabe des Modell
   * **Eine URL auf dem Comfy-Speicher** : Sie läuft ab. [Ergebnis-Assets](https://docs.comfy.org/de/development/comfy-router/reference#result-assets) listet auf, wie lange die URLs der einzelnen Modelle gültig bleiben.
   * **Die eigene URL eines Anbieters** : Wenn Router eine Datei nicht in den Comfy-Speicher kopieren kann, behält das Ergebnis die eigene URL des Anbieters. Für dieses Ergebnis antwortet das Abrufen mit `410` und `result_expired` 5 Minuten, nachdem die Anfrage abgeschlossen ist.
 
-Wenn Sie die Dateien eines Laufs in Ihrem Comfy Cloud Workspace behalten möchten, lesen Sie [Router-Ausgaben in Ihrem Workspace speichern](https://docs.comfy.org/de/development/comfy-router/save-outputs).
+Solange Router ein Ergebnis vorhält, können Sie es kostenlos erneut abrufen. Wenn Sie die `request_id` verloren haben oder nicht wissen, ob ein Ergebnis noch vorgehalten wird, lesen Sie [Ein Ergebnis erneut abrufen](https://docs.comfy.org/de/development/comfy-router/save-outputs#ein-ergebnis-erneut-abrufen), bevor Sie die Anfrage noch einmal absenden, denn ein neues Absenden ist eine neue Abbuchung. Wenn Sie die Dateien eines Laufs in Ihrem Comfy Cloud Workspace behalten möchten, lesen Sie [Router-Ausgaben in Ihrem Workspace speichern](https://docs.comfy.org/de/development/comfy-router/save-outputs).
 
 ## Anfrage abbrechen
 
@@ -212,7 +212,7 @@ Der `Idempotency-Key` macht ein erneutes Absenden sicher, und die Warteschlange 
 
   * **Verwenden Sie den Schlüssel erneut, wenn Sie dasselbe Absenden erneut versuchen.** Wenn die Antwort auf ein Absenden verloren geht, senden Sie dieselbe Anfrage mit demselben Schlüssel erneut. Router stellt keinen zweiten Lauf in die Warteschlange: Er antwortet mit dem Handle der ursprünglichen Anfrage und `Idempotent-Replayed: true`. Schlüssel werden von allen im Workspace gemeinsam genutzt, und Router behält einen Schlüssel 24 Stunden lang nach dem Absenden der Anfrage. Verwenden Sie für jeden neuen Lauf einen neuen Schlüssel. Die vollständigen Regeln zum Schlüssel finden Sie unter [Headers](https://docs.comfy.org/de/development/comfy-router/headers).
   * **Sie zahlen, was die synchrone Route berechnet.** Ein Lauf in der Warteschlange wird genauso abgerechnet wie derselbe Body auf der synchronen Route. Eine Anfrage, die in der Warteschlange in ein Timeout läuft, gelangt nie zum Anbieter, und Sie werden dafür nicht belastet. Preise und Credit-Beträge finden Sie unter [Preise von Comfy Router](https://router.comfy.org/pricing/).
-  * **Rechtzeitig abholen.** Ein Ergebnis, das Router nicht mehr vorhält, antwortet mit `410` und `result_expired`. Um das Modell erneut auszuführen, senden Sie eine neue Anfrage. Unter Ergebnisse ohne langlaufenden Prozess abholen erfahren Sie, wie lange Router ein Ergebnis aufbewahrt.
+  * **Rechtzeitig abholen.** Ein Ergebnis, das Router nicht mehr vorhält, antwortet mit `410` und `result_expired`. Wenn Sie die Ausgaben des Laufs gespeichert haben, [holen Sie sie aus Ihrem Workspace](https://docs.comfy.org/de/development/comfy-router/save-outputs#ein-ergebnis-erneut-abrufen). Um das Modell erneut auszuführen, senden Sie eine neue Anfrage, die eine neue Abbuchung ist. Unter Ergebnisse ohne langlaufenden Prozess abholen erfahren Sie, wie lange Router ein Ergebnis aufbewahrt.
 
 
 
@@ -265,7 +265,7 @@ Nachdem Sie einen Lauf in die Warteschlange stellen und abrufen können, behande
 
 
 
-Zuletzt geändert am 19. Dezember 2026
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

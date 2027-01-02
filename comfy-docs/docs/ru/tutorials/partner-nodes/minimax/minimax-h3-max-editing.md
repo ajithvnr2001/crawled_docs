@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/minimax/minimax-h3-max-editing/
 title: \u0420\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 MiniMax H3 Max \u0432 ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:37.261486+00:00
+fetched_at: 2027-01-02T14:19:24.050141+00:00
 ---
 
 # Редактирование MiniMax H3 Max в ComfyUI - ComfyUI
@@ -15,6 +15,7 @@ fetched_at: 2026-12-03T08:49:37.261486+00:00
 
   * MiniMax H3 Max: замена персонажей
   * MiniMax H3 Max: изменение соотношения сторон
+  * MiniMax H3 Max: синхронизация губ
   * Узлы редактирования MiniMax H3 Max
 
 
@@ -29,7 +30,7 @@ MiniMax
 
 Копировать страницуКопировать страницу
 
-Шесть узлов редактирования MiniMax H3 Max берут видео или статичное изображение в качестве отправной точки и редактируют этот материал. Они работают через вашу учётную запись Comfy API, как и другие API-узлы H3, и были добавлены в ComfyUI 0.44.0. Три из них поставляются с шаблонами рабочих процессов: **Cast Swap** (`api_minimax_h3_max_recast`), **Aspect Ratio Reframe** (`api_minimax_h3_max_reframe`) и **Camera Control** (`api_minimax_h3_max_camera_control`). Остальные три находятся в библиотеке нод в разделе **Partner Nodes > video > MiniMax** и готовы к добавлению в ваш собственный рабочий процесс. Первые два разобраны ниже; [шаблон Camera Control](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_minimax_h3_max_camera_control.json) облетает статичное изображение по орбите и добавляет музыкальное сопровождение под клип. Для генерации с помощью MiniMax H3, H3 Max и H3 Max Turbo см. раздел [MiniMax H3 API Video Generation](https://docs.comfy.org/ru/tutorials/partner-nodes/minimax/minimax-h3).
+Шесть узлов редактирования MiniMax H3 Max берут видео или статичное изображение в качестве отправной точки и редактируют этот материал. Они работают через вашу учётную запись Comfy API, как и другие API-узлы H3, и были добавлены в ComfyUI 0.44.0. Четыре из них поставляются с шаблонами рабочих процессов: **Cast Swap** (`api_minimax_h3_max_recast`), **Aspect Ratio Reframe** (`api_minimax_h3_max_reframe`), **Lip Sync** (`api_minimax_h3_max_lipsync`) и **Camera Control** (`api_minimax_h3_max_camera_control`). Остальные два находятся в библиотеке нод в разделе **Partner Nodes > video > MiniMax** и готовы к добавлению в ваш собственный рабочий процесс. Первые три разобраны ниже; [шаблон Camera Control](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/api_minimax_h3_max_camera_control.json) облетает статичное изображение по орбите и добавляет музыкальное сопровождение под клип. Для генерации с помощью MiniMax H3, H3 Max и H3 Max Turbo см. раздел [MiniMax H3 API Video Generation](https://docs.comfy.org/ru/tutorials/partner-nodes/minimax/minimax-h3).
 
 Чтобы использовать Партнёрские узлы, убедитесь, что вы правильно авторизованы и находитесь в разрешённой сетевой среде. Обратитесь к разделу [Обзор партнёрских узлов](https://docs.comfy.org/ru/tutorials/partner-nodes/overview) документации, чтобы узнать конкретные требования к использованию Партнёрских узлов.
 
@@ -109,6 +110,34 @@ MiniMax
 
 
 
+## MiniMax H3 Max: синхронизация губ
+
+Заставьте неподвижный портрет заговорить. Подключите одно изображение и одну аудиодорожку, и узел анимирует рот в такт аудио, оставляя остальную часть кадра без изменений. Длина клипа точно совпадает с длительностью аудио.
+
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
+## Скачать рабочий процесс
+
+Скачать JSON или выполните поиск «Lip Sync: MiniMax H3 Max» в Библиотеке шаблонов
+
+## Портрет: api_minimax_h3_max_lipsync_input.png
+
+Портрет для анимации или используйте свой.
+
+## Аудиодорожка: api_minimax_h3_max_lipsync_audio.mp3
+
+Аудио, под которое движется рот, или используйте своё.
+
+В шаблоне параметр `transcription` включён, поэтому сначала выполняется транскрибация аудио, а формы рта следуют за словами. Загрузите свой портрет и аудиоклип, чтобы заменить входящую в комплект пару.
+
+  * **Портрет** : не менее 256 x 256 пикселей, соотношение сторон от 0.4 до 2.5
+  * **Аудио** : от 5 до 899 секунд. Более короткий клип отклоняется до генерации
+  * **Разрешение** : 480P, 768P (по умолчанию), 1080P или 2K. На выходе сохраняется поддерживаемое соотношение сторон, ближайшее к исходному изображению
+
+
+
 ## Узлы редактирования MiniMax H3 Max
 
 Узел| Что делает| Исходные материалы  
@@ -121,6 +150,8 @@ MiniMax
 **MiniMax H3 Max Camera Control**|  Облетает камерой вокруг объекта на статичном изображении| Одно изображение плюс конечный угол и расстояние  
   
 В промптах Recast, Extend Video и Insert Video ссылайтесь на прикреплённые референсы как `@Image1`, `@Video1` или `@Audio1`; нумерация идёт в порядке подключения. Recast проверяет теги `@Image`, Extend Video проверяет теги `@Audio`, а Insert Video проверяет теги `@Image` и `@Video`; тег проверяемого типа, указывающий за пределы прикреплённых референсов этого типа, останавливает запуск с ошибкой, а теги остальных типов проходят без изменений. Узел генерации [Reference to Video](https://docs.comfy.org/ru/tutorials/partner-nodes/minimax/minimax-h3#minimax-h3-%D1%80%D0%B5%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%81-%D0%B2-%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE) обрабатывает все три типа. Тарифы для каждого узла и разрешения приведены в [таблице цен MiniMax](https://docs.comfy.org/ru/tutorials/partner-nodes/pricing).
+
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 

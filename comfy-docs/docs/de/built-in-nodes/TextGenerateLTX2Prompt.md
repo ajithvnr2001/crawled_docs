@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/built-in-nodes/TextGenerateLTX2Prompt/
 title: LTX2-Prompt generieren - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:18.248118+00:00
+fetched_at: 2027-01-02T14:19:29.491011+00:00
 ---
 
 # LTX2-Prompt generieren - ComfyUI Built-in Node Documentation - ComfyUI
@@ -37,12 +37,19 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 `"off"`  
 `thinking`| Wenn aktiviert, wird das Modell angewiesen, vor der Antwort Schlussfolgerungen anzustellen. Jeder Reasoning-Block wird auf der Ausgabe `thinking` statt in `generated_text` zurückgegeben (Standard: False).| BOOLEAN| Nein| True/False  
 `use_default_template`| Wenn aktiviert, verwendet der Node die Standard-Chat-Vorlage zur Formatierung (Standard: True). Erweiterte Einstellung.| BOOLEAN| Nein| True/False  
-`mtp`| Spekulatives Decoding mit dem Multi-Token-Prediction-Kopf des Checkpoints. Ohne MTP-Gewichte hat es keine Wirkung. `"auto"` passt die Entwurfstiefe an, `"2"` bis `"5"` legen sie fest. Die gesampelte Ausgabe bleibt korrekt verteilt, unterscheidet sich jedoch bei demselben Seed von der Nicht-MTP-Ausgabe (Standard: `"auto"`).| COMBO| Nein| `"auto"`  
+`mtp`| Spekulative Dekodierung. `"auto"` verwendet adaptives natives MTP, wenn verfügbar, und passt die Draft-Tiefe und -Breite an die beobachteten Token-Übereinstimmungen und Ausführungskosten an; `"2"` bis `"5"` legen eine konstante Draft-Tiefe fest, und die `tree`-Modi legen sowohl Breite als auch Tiefe fest. `"dflash8"` und `"dflash16"` legen die gebündelte DFlash-Verifizierungsbreite fest, und `"dflash auto"` passt zwischen ihnen an. `"off"` verwendet die normale Generierung. Die nativen MTP-Modi haben keine Wirkung auf Checkpoints ohne MTP-Gewichte. `"dflash8"`, `"dflash16"` und `"dflash auto"` benötigen einen Checkpoint mit einem DFlash-Drafter und werfen ohne einen einen Fehler (ein DFlash-Drafter funktioniert auch ohne nativen MTP-Head), und `"dflash16"` benötigt zusätzlich ein Backend mit Unterstützung für die 16-Zeilen-Verifikation. Die gesampelte Ausgabe unterscheidet sich bei gleichem Seed von der normalen Generierung (Standard: `"auto"`).| COMBO| Nein| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
 `"5"`  
+`"tree2s1"`  
+`"tree2s2"`  
+`"tree3s1"`  
+`"tree4s1m8"`  
 `system_prompt`| Ersetzt den integrierten LTX-2-System-Prompt. Wenn er leer gelassen wird, verwendet der Node seine eigenen Anweisungen: den Bild-zu-Video-Prompt, wenn ein `image` verbunden ist, andernfalls den Text-zu-Video-Prompt. Verbinden Sie eine STRING-Eingabe, anstatt im Node zu tippen (Standard: leer).| STRING| Nein| -  
   
 ### Sampling-Parameter (wenn `sampling_mode` auf “on” gesetzt ist)
@@ -73,13 +80,15 @@ Parameter| Beschreibung| Datentyp| Erforderlich| Bereich
 Ausgabename| Beschreibung| Datentyp  
 ---|---|---  
 `generated_text`| Der vom Sprachmodell erzeugte verbesserte Prompt zur Videogenerierung, wobei jeder Reasoning-Block in die Ausgabe `thinking` ausgelagert wird. Wenn das Ergebnis leer ist, wird der ursprüngliche Benutzer-Prompt zurückgegeben.| STRING  
-`thinking`| Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat; bei Gemma-4-Modellen wird ein Reasoning-Block nur erwartet, wenn `thinking` aktiviert ist.| STRING  
+`Denken`| Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat; bei Gemma-4-Modellen wird ein Reasoning-Block nur erwartet, wenn `thinking` aktiviert ist.| STRING  
   
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/de.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `a601a8bff65e8ee148d09f04ac0afc201dbc9ba5e09a65856400e9be37e085bb`
+**Source fingerprint (SHA-256):** `48b073d5733b437855b0cc0dfdc1f7e60391e33b39c35ff87904c2fc109d8035`
+
+Zuletzt geändert am 1. Januar 2027
 
 War diese Seite hilfreich?
 

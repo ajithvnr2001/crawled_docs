@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/built-in-nodes/TextGenerateV2/
 title: Generate Text - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:08.681529+00:00
+fetched_at: 2027-01-02T14:19:31.141831+00:00
 ---
 
 # Generate Text - ComfyUI Built-in Node Documentation - ComfyUI
@@ -35,8 +35,11 @@ Parameter| Description| Data Type| Required| Range
 `"off"`  
 `thinking`| Operate in thinking mode if the model supports it (default: False).| BOOLEAN| No| True or False  
 `use_default_template`| Use the built in system prompt or chat template if the model has one (default: True). Advanced parameter.| BOOLEAN| No| True or False  
-`mtp`| Speculative decoding with the checkpoint’s multi-token-prediction head. Has no effect without MTP weights. `"auto"` adapts the draft depth and breadth to the observed token matches and execution cost, `"2"` to `"5"` pin a constant draft depth, and the `tree` modes pin both breadth and depth. Sampled output stays correctly distributed but differs from non-MTP output for the same seed (default: `"auto"`).| COMBO| No| `"auto"`  
+`mtp`| Speculative decoding. `"auto"` uses adaptive native MTP when available, otherwise the bundled DFlash drafter when one is present, and adapts the draft depth and breadth to the observed token matches and execution cost; `"2"` to `"5"` pin a constant draft depth, and the `tree` modes pin both breadth and depth. Those native MTP modes have no effect on checkpoints without MTP weights. `"dflash8"` and `"dflash16"` fix the bundled DFlash verification width, and `"dflash auto"` adapts between them; they need a checkpoint with a DFlash drafter and raise an error without one (a DFlash drafter works even without a native MTP head), and `"dflash16"` also needs a backend with 16-row verification support. `"off"` uses ordinary generation. Sampled output differs from ordinary generation for the same seed (default: `"auto"`).| COMBO| No| `"auto"`  
 `"off"`  
+`"dflash8"`  
+`"dflash16"`  
+`"dflash auto"`  
 `"2"`  
 `"3"`  
 `"4"`  
@@ -74,7 +77,9 @@ Output Name| Description| Data Type
 
 * * *
 
-**Source fingerprint (SHA-256):** `ce78d42f206895853e4687514e80bef6d6f8fa4d69c574a4b5110565ddb88e83`
+**Source fingerprint (SHA-256):** `714f5044d4b47be63287151e9e2fe1f0986d69d1e92aaef0e47333e823aad287`
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 
@@ -82,4 +87,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/TextGenerateV2.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/TextGenerateV2)
 
-[Truncate Text](https://docs.comfy.org/built-in-nodes/TruncateText)[AutogrowNamesTest](https://docs.comfy.org/built-in-nodes/AutogrowNamesTestNode)
+[Truncate Text](https://docs.comfy.org/built-in-nodes/TruncateText)[Ideogram 4.6 Magic Prompt](https://docs.comfy.org/built-in-nodes/Ideogram46MagicPrompt)

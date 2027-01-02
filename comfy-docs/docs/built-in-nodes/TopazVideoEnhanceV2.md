@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/TopazVideoEnhanceV2/
-title: TopazVideoEnhanceV2 - ComfyUI Built-in Node Documentation - ComfyUI
+title: Topaz Video Enhance - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:49:11.352337+00:00
+fetched_at: 2027-01-02T14:19:31.251329+00:00
 ---
 
-# TopazVideoEnhanceV2 - ComfyUI Built-in Node Documentation - ComfyUI
+# Topaz Video Enhance - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/TopazVideoEnhanceV2/
 
 Topaz
 
-# TopazVideoEnhanceV2 - ComfyUI Built-in Node Documentation
+# Topaz Video Enhance - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -19,19 +19,11 @@ The Topaz Video Enhance V2 node breathes new life into video with powerful upsca
 
 Copy pageCopy page
 
-The **Topaz Video Enhance V2** node breathes new life into video with powerful upscaling and recovery technology. It can increase the resolution of a video using different Topaz upscaler models, adjust the frame rate through frame interpolation, and apply creative or realistic enhancement settings.
+The **Topaz Video Enhance V2** node breathes new life into video with powerful upscaling and recovery technology. It can increase the resolution of a video using different Topaz upscaler models, adjust the frame rate through frame interpolation, and apply creative or realistic enhancement settings. **Note:** This node is marked as deprecated in the source code.
 
-## 
+## Inputs
 
-​
-
-Inputs
-
-### 
-
-​
-
-Common Inputs
+### Common Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -49,11 +41,7 @@ Parameter| Description| Data Type| Required| Range
   
 The following sections describe the sub-parameters that appear for each option of the `upscaler_model` and `interpolation_model` selectors. The `"Disabled"` options do not show any additional parameters.
 
-### 
-
-​
-
-Astra 2 Inputs
+### Astra 2 Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -64,22 +52,14 @@ Parameter| Description| Data Type| Required| Range
 `upscaler_model.sharp`| Pre-enhance sharpness: 0.0=Gaussian blur, 0.5=passthrough (default), 1.0=USM sharpening.| FLOAT| No| 0.0 to 1.0 (step 0.01)  
 `upscaler_model.realism`| Pulls output toward photographic realism. Leave at 0 for the model default (default: 0.0).| FLOAT| No| 0.0 to 1.0 (step 0.01)  
   
-### 
-
-​
-
-Starlight (Astra) Fast Inputs
+### Starlight (Astra) Fast Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
 `upscaler_model.upscaler_resolution`| Target output resolution of the upscale.| COMBO| Yes (when this model is selected)| `"FullHD (1080p)"`  
 `"4K (2160p)"`  
   
-### 
-
-​
-
-Starlight (Astra) Creative Inputs
+### Starlight (Astra) Creative Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -89,22 +69,14 @@ Parameter| Description| Data Type| Required| Range
 `"middle"`  
 `"high"`  
   
-### 
-
-​
-
-Starlight Precise 2.5 Inputs
+### Starlight Precise 2.5 Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
 `upscaler_model.upscaler_resolution`| Target output resolution of the upscale.| COMBO| Yes (when this model is selected)| `"FullHD (1080p)"`  
 `"4K (2160p)"`  
   
-### 
-
-​
-
-apo-8 Inputs
+### apo-8 Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -126,11 +98,7 @@ False
 
 
 
-## 
-
-​
-
-Outputs
+## Outputs
 
 Output Name| Description| Data Type  
 ---|---|---  
@@ -140,7 +108,9 @@ Output Name| Description| Data Type
 
 * * *
 
-**Source fingerprint (SHA-256):** `14627dc772a6a46a645517bd34b545e0986a84561e24bdfe810b67f791ee47e3`
+**Source fingerprint (SHA-256):** `43741440632b65806412688816e639006fcf1c9b95ae4c1c8eabe320d76cbb29`
+
+Last modified on January 1, 2027
 
 Was this page helpful?
 
@@ -148,26 +118,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/TopazVideoEnhanceV2.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/TopazVideoEnhanceV2)
 
-[TopazVideoEnhance - ComfyUI Built-in Node DocumentationPrevious](https://docs.comfy.org/built-in-nodes/TopazVideoEnhance)[Veo3FirstLastFrameNode - ComfyUI Built-in Node DocumentationNext](https://docs.comfy.org/built-in-nodes/Veo3FirstLastFrameNode)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Topaz Video Enhance (Legacy)](https://docs.comfy.org/built-in-nodes/TopazVideoEnhance)[TopazVideoEnhanceV3](https://docs.comfy.org/built-in-nodes/TopazVideoEnhanceV3)

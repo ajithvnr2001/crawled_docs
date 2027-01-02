@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/QuiverIconsNode/
-title: QuiverIconsNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: \u041d\u0430\u0431\u043e\u0440 \u0438\u043a\u043e\u043d\u043e\u043a Quiver - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-21T16:43:31.543772+00:00
+fetched_at: 2027-01-02T14:19:25.520674+00:00
 ---
 
-# QuiverIconsNode - ComfyUI Built-in Node Documentation - ComfyUI
+# Набор иконок Quiver - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/QuiverIconsNode/
 
 Image
 
-# QuiverIconsNode - ComfyUI Built-in Node Documentation
+# Набор иконок Quiver - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -61,7 +61,7 @@ Image
 
 **Source fingerprint (SHA-256):** `d959ae0b1126d1740e26a7b9b8ead10625314b12e4940147acf0427c978a6490`
 
-Последнее изменение 21 декабря 2026 г.
+Последнее изменение 1 января 2027 г.
 
 Была ли эта страница полезной?
 
@@ -69,4 +69,4 @@ Image
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/QuiverIconsNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/QuiverIconsNode)
 
-[Gemini Nano Banana 3](https://docs.comfy.org/ru/built-in-nodes/GeminiNanoBanana3)[Anthropic Claude](https://docs.comfy.org/ru/built-in-nodes/ClaudeNode)
+[Gemini Nano Banana 3](https://docs.comfy.org/ru/built-in-nodes/GeminiNanoBanana3)[Изображение MOSS](https://docs.comfy.org/ru/built-in-nodes/MossImageNode)
